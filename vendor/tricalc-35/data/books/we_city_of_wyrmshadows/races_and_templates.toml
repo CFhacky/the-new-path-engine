@@ -1,0 +1,160 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragons of Faerûn — Web Enhancement: City of Wyrmshadows (Chaulssin)
+# Playable Hybrid Drow Races & Chaulssin Shadow-Draconic Lineage Templates
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Chaulssin Hybrid Drow Races (pp. 4–5)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Shadow Draconic Drow"
+name = "Shadow Draconic Drow"
+species_family = "Elf"
+branch_axis = "dragonblood"
+counts_as = ["Elf", "Drow", "Dragonblood"]
+size = "M"
+speed_feet = 45
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Elf", "Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 2, INT = 2, CHA = 4 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (120 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow natural armor" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow racial skill bonuses" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow racial skill bonuses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow shadow stealth" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow shadow stealth" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Crossbow (Hand)|Rapier|Sword (Short)" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Claws (Ex: 2 claws, 1d3)" }, source = { source = "we_city_of_wyrmshadows", reason = "Draconic claws" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + class levels)" }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow Draconic Drow spell resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Blindness (Ex)" }, source = { source = "we_city_of_wyrmshadows", reason = "Blinded 1 round in bright light, then dazzled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep (+2 vs. Enchantment, +2 Will vs. spells/SLAs, +4 vs. Paralysis)" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow and draconic save bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Sp): 1/day dancing lights, darkness, faerie fire" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow innate spell-like abilities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold (Ex: 5 + 1 per HD, max 15)" }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow planar cold resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Blend (Su: total concealment outside full daylight)" }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow Blend" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Special Abilities (1 per 4 HD, min 1: +2 luck saves, Cause Fear 1/day, DR 5/magic, Evasion, Fast Healing 2, Mirror Image 1/day, or Plane Shift [Shadow] 1/day at 12+ HD)" }, source = { source = "we_city_of_wyrmshadows", reason = "HD-scaled shadow abilities" } },
+]
+summary = "Zar'ithra: Medium Humanoid (Dragonblood, Elf, Extraplanar); +2 Str, +2 Dex, +2 Int, +4 Cha; speed 45 ft.; Darkvision 120 ft., Low-light vision; +1 natural armor; 2 claws (1d3); proficient with hand crossbow, rapier, short sword; SR 11 + class levels; immune to magic sleep, +2 racial vs. Enchantment, +2 Will vs. spells/SLAs, +4 vs. paralysis; +2 Intimidate/Listen/Search/Spot (secret door check within 5 ft.), +6 Move Silently; Light Blindness; 1/day dancing lights, darkness, faerie fire (CL = class levels); Cold Resistance 5 + HD (max 15); Shadow Blend (total concealment outside daylight); +1 shadow special ability per 4 HD (min 1: +2 luck saves, Cause Fear 1/day [CL 5th], DR 5/magic, Evasion, Fast Healing 2, Mirror Image 1/day [CL 5th], or Plane Shift [Plane of Shadow] 1/day [CL 15th, 12+ HD]); Automatic languages: Common, Elven, Undercommon; Favored Class: Sorcerer; LA +5."
+page = 4
+
+[[races]]
+id = "Half-Shadow Dragon Drow"
+name = "Half-Shadow Dragon Drow"
+species_family = "Elf"
+branch_axis = "prebaked_template"
+counts_as = ["Elf", "Drow"]
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Elf"]
+ability_adjustments = { STR = 8, DEX = 2, INT = 4, CHA = 4 }
+favored_class = "Rogue"
+vision = ["Darkvision (120 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "we_city_of_wyrmshadows", reason = "Half-Shadow Dragon Drow natural armor" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Half-Shadow Dragon Drow natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "we_city_of_wyrmshadows", reason = "Half-Shadow Dragon Drow racial skill bonuses" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Half-Shadow Dragon Drow racial skill bonuses" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Crossbow (Hand)|Rapier|Sword (Short)" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wings (Ex: Fly 60 ft., average)" }, source = { source = "we_city_of_wyrmshadows", reason = "Chaulssin zekyl functional wings" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Weapons (Ex: 2 claws 1d4, bite 1d6)" }, source = { source = "we_city_of_wyrmshadows", reason = "Half-dragon claws and bite" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon (Su: 1/day 30-ft. cone of shadows, 1 negative level, Ref DC 10 + 1/2 RHD + Con mod negates)" }, source = { source = "we_city_of_wyrmshadows", reason = "Half-shadow dragon breath weapon" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + class levels)" }, source = { source = "we_city_of_wyrmshadows", reason = "Half-Shadow Dragon Drow spell resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Blindness (Ex)" }, source = { source = "we_city_of_wyrmshadows", reason = "Blinded 1 round in bright light, then dazzled" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Sleep, Paralysis, and Energy Drain (+2 vs. Enchantment, +2 Will vs. spells/SLAs)" }, source = { source = "we_city_of_wyrmshadows", reason = "Half-shadow dragon and drow immunities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drow Blood (Ex: counts as drow and elf for racial effects and items)" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Sp): 1/day dancing lights, darkness, faerie fire" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow innate spell-like abilities" } },
+]
+summary = "Zekyl: Medium Dragon (Elf); +8 Str, +2 Dex, +4 Int, +4 Cha; speed 30 ft., Fly 60 ft. (average); Darkvision 120 ft., Low-light vision; +4 natural armor; 2 claws (1d4) and bite (1d6); proficient with hand crossbow, rapier, short sword; 1/day 30-ft. shadow-cone breath weapon bestowing 1 negative level (Ref DC 10 + 1/2 RHD + Con mod negates); SR 11 + class levels; immune to sleep, paralysis, and energy drain; +2 racial vs. Enchantment, +2 Will vs. spells/SLAs; +2 Intimidate/Listen/Search/Spot (secret door check within 5 ft.); Light Blindness; Drow Blood; 1/day dancing lights, darkness, faerie fire (CL = class levels); Automatic languages: Common, Elven, Undercommon; Favored Class: Rogue; LA +5."
+page = 5
+
+# ------------------------------------------------------------------------------
+# Section 2: Chaulssin Inherited Lineage Templates (pp. 4–5)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Zar'ithra"
+name = "Zar'ithra (Shadow Draconic)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 2, CON = 2, CHA = 2 }
+subtypes = ["Dragonblood", "Extraplanar"]
+vision = ["Darkvision (120 ft.)", "Low-light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d3", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "we_city_of_wyrmshadows", reason = "Zar'ithra natural armor" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Zar'ithra natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "we_city_of_wyrmshadows", reason = "Zar'ithra draconic skills" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Zar'ithra draconic skills" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "we_city_of_wyrmshadows", reason = "Zar'ithra shadow stealth" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Zar'ithra shadow stealth" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shadow Speed (1.5x Base Movement Speeds; 45 ft. land)" }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow planar speed" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Draconic Saves (+4 racial vs. magic sleep and paralysis)" }, source = { source = "we_city_of_wyrmshadows", reason = "Draconic saves" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold (Ex: 5 + 1 per HD, max 15)" }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow planar cold resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shadow Blend (Su: total concealment outside full daylight)" }, source = { source = "we_city_of_wyrmshadows", reason = "Shadow Blend" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shadow Special Abilities (1 per 4 HD, min 1: +2 luck saves, Cause Fear 1/day, DR 5/magic, Evasion, Fast Healing 2, Mirror Image 1/day, or Plane Shift [Shadow] 1/day at 12+ HD)" }, source = { source = "we_city_of_wyrmshadows", reason = "HD-scaled shadow abilities" } },
+]
+summary = "Inherited Chaulssin shadow-draconic template for drow (combines Draconic Creature and Plane-of-Shadow heritage): adds Dragonblood and Extraplanar subtypes, +2 Str, +2 Con, +2 Cha, 1.5x movement speeds (45 ft. land), Low-light vision, +1 natural armor, 2 claws (1d3 Medium), +4 racial saves vs. sleep and paralysis, +2 Intimidate and Spot, +6 Move Silently, Cold Resistance 5 + HD (max 15), Shadow Blend (total concealment outside daylight), +1 shadow ability per 4 HD (min 1), and Favored Class: Sorcerer. CR +2; LA +3."
+page = 4
+
+[[templates]]
+id = "Zekyl"
+name = "Zekyl (Chaulssin Half-Shadow Dragon)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 2
+ability_adjustments = { STR = 8, CON = 2, INT = 2, CHA = 2 }
+type_override = "Dragon"
+vision = ["Darkvision (120 ft.)", "Low-light"]
+natural_attacks = [
+  { name = "Claw", count = 2, damage = "1d4", types = ["Weapon", "Natural", "Melee", "Piercing", "Slashing"] },
+  { name = "Bite", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning", "Piercing", "Slashing"] },
+]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "we_city_of_wyrmshadows", reason = "Zekyl natural armor" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Zekyl natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "we_city_of_wyrmshadows", reason = "Zekyl racial skills" } } }, source = { source = "we_city_of_wyrmshadows", reason = "Zekyl racial skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Wings (Ex: Fly 2x Base Land Speed [60 ft.], Average; manifests even at Medium size)" }, source = { source = "we_city_of_wyrmshadows", reason = "Chaulssin zekyl wings" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breath Weapon (Su: 1/day 30-ft. cone of shadows, 1 negative level, Ref DC 10 + 1/2 RHD + Con mod negates)" }, source = { source = "we_city_of_wyrmshadows", reason = "Half-shadow dragon breath weapon" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Sleep, Paralysis, and Energy Drain" }, source = { source = "we_city_of_wyrmshadows", reason = "Half-shadow dragon immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Drow Blood (Ex: counts as drow and elf for racial effects and items)" }, source = { source = "we_city_of_wyrmshadows", reason = "Drow heritage" } },
+]
+summary = "Inherited Chaulssin half-shadow dragon template for drow: changes type to Dragon (retaining Drow Blood), adds +8 Str, +2 Con, +2 Int, +2 Cha, +4 natural armor, functional wings even at Medium size (Fly 2x land speed [60 ft.], average), Low-light vision, 2 claws (1d4) and bite (1d6), +2 racial Intimidate and Spot, immunity to sleep, paralysis, and energy drain, 1/day 30-ft. shadow-cone breath weapon (1 negative level, Ref DC 10 + 1/2 RHD + Con mod negates), and Favored Class: Rogue. CR +2; LA +3."
+page = 5
+
+[[templates]]
+id = "Draa'zekyl"
+name = "Draa'zekyl (Drow-Dragon)"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+subtypes = ["Elf"]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Drow Blood (Ex: counts as drow and elf for all racial effects, prerequisites, and items)" }, source = { source = "we_city_of_wyrmshadows", reason = "Draa'zekyl dual lineage" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Alternate Form (Su: Juvenile+, 3/day standard action assume 1 specific Medium drow form indefinitely; no HP recovery)" }, source = { source = "we_city_of_wyrmshadows", reason = "Draa'zekyl Alternate Form" } },
+]
+summary = "Inherited Chaulssin drow-dragon template for true shadow dragons (Clan Jaezred apex lineage): retains true shadow dragon statistics, adds Elf/Drow Blood (counts as drow and elf for all racial effects), Favored Class: Sorcerer, and Alternate Form (Su: at Juvenile or older, 3/day as a standard action assume one predetermined Medium drow form indefinitely as polymorph at dragon CL without healing hit points). CR +1; LA +1."
+page = 4

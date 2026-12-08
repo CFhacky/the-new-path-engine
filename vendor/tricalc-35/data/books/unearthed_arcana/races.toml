@@ -1,0 +1,1175 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Unearthed Arcana — Chapter 1: Environmental & Elemental Racial Variants (pp. 6–18)
+#   - Aquatic Races (9 subraces, pp. 7–9; Aquatic Elf is canonical in Monster Manual)
+#   - Arctic Races (9 subraces, pp. 9–11)
+#   - Desert Races (9 subraces, pp. 11–14)
+#   - Jungle Races (9 subraces, pp. 14–16)
+#   - Elemental Races: Air, Earth, Fire, Water (10 subraces, pp. 16–18)
+# Total: 46 playable subraces verified against D&D 3.5e RAW.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Aquatic Racial Variants (pp. 7–9)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Aquatic Dwarf"
+name = "Aquatic Dwarf"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf", "Aquatic"]
+ability_adjustments = { STR = 2, DEX = -4, CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf, Aquatic); land 20 ft. (unreduced by armor/load), swim 20 ft. (+8 Swim, take 10, Run while swimming); +2 Str, -4 Dex, +2 Con, -2 Cha; breathes underwater only; Darkvision 60 ft.; Stonecunning, Weapon Familiarity (dwarven waraxe, dwarven urgrosh), Stability (+4), +2 saves vs. poison and spells/SLAs, +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants, +2 Appraise/Craft (stone/metal); Favored Class: Fighter."
+page = 7
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.7", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.7", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim Speed 20 ft. & Water Breathing Only" }, source = { source = "Unearthed Arcana, p.7", reason = "Aquatic Dwarf trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning & Stability" }, source = { source = "Unearthed Arcana, p.7", reason = "Dwarf racial traits" } },
+]
+
+[[races]]
+id = "Aquatic Gnome"
+name = "Aquatic Gnome"
+species_family = "Gnome"
+branch_axis = "environmental"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome", "Aquatic"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Bard"
+vision = ["Superior Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Gnome, Aquatic); land 20 ft., swim 20 ft. (+8 Swim); -2 Str, +2 Con; breathes underwater only; Superior Low-Light Vision (4x human); Weapon Familiarity (gnome hooked hammer), +2 saves vs. illusions, +1 illusion spell DC, +1 attack vs. goblinoids (no bonus vs. kobolds), +4 dodge AC vs. giants, +2 Sense Motive and Gather Information (no Listen or Craft [Alchemy] bonus), gnome SLAs; Favored Class: Bard."
+page = 7
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.7", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.7", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.7", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.7", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.7", reason = "Well-Traveled" } } }, source = { source = "Unearthed Arcana, p.7", reason = "Well-Traveled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.7", reason = "Well-Traveled" } } }, source = { source = "Unearthed Arcana, p.7", reason = "Well-Traveled" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "DC.SCHOOL.Illusion", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.7", reason = "Gnome illusion DC bonus" } } }, source = { source = "Unearthed Arcana, p.7", reason = "Gnome illusion DC bonus" } },
+]
+
+[[races]]
+id = "Aquatic Goblin"
+name = "Aquatic Goblin"
+species_family = "Goblin"
+branch_axis = "environmental"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid", "Aquatic"]
+ability_adjustments = { STR = -2, CON = 2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Goblinoid, Aquatic); land 30 ft., swim 30 ft. (+8 Swim); -2 Str, +2 Con, -2 Cha; breathes underwater only; Darkvision 60 ft.; +2 racial bonus on Disable Device, Move Silently, Ride, and Sleight of Hand checks; Favored Class: Rogue."
+page = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.8", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin Thievery" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin Thievery" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin Thievery" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin Thievery" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin skill bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin skill bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Goblin skill bonus" } },
+]
+
+[[races]]
+id = "Aquatic Half-Elf"
+name = "Aquatic Half-Elf"
+species_family = "Half-Elf"
+branch_axis = "environmental"
+counts_as = ["Half-Elf", "Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf", "Aquatic"]
+favored_class = "Any"
+vision = ["Superior Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf, Aquatic); land 30 ft., swim 40 ft. (+8 Swim); breathes underwater only; Superior Low-Light Vision (4x human); immunity to magic sleep, +2 saves vs. enchantment, +1 Listen/Search/Spot, +2 Diplomacy, Gather Information, and Survival; Elven Blood; Favored Class: Any."
+page = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf social bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf social bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf social bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Half-Elf social bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Half-Elf Seafaring" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Half-Elf Seafaring" } },
+]
+
+[[races]]
+id = "Aquatic Half-Orc"
+name = "Aquatic Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "environmental"
+counts_as = ["Half-Orc", "Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc", "Aquatic"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc, Aquatic); land 30 ft., swim 30 ft. (+8 Swim); +2 Str, -2 Int (min 3), -2 Cha; breathes underwater only; Darkvision 60 ft.; +2 racial bonus on Diplomacy and Gather Information (Emissaries); Orc Blood; Favored Class: Barbarian."
+page = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Half-Orc Emissaries" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Half-Orc Emissaries" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Half-Orc Emissaries" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Half-Orc Emissaries" } },
+]
+
+[[races]]
+id = "Aquatic Halfling"
+name = "Aquatic Halfling"
+species_family = "Halfling"
+branch_axis = "environmental"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling", "Aquatic"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+vision = ["Superior Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling, Aquatic); land 20 ft., swim 20 ft. (+8 Swim); -2 Str, +2 Dex; breathes underwater only; Superior Low-Light Vision (4x human); +2 Climb, Jump, Listen, Move Silently; +1 racial bonus on all saving throws (+2 morale vs. fear); +1 attack with thrown weapons and slings; Favored Class: Rogue."
+page = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.8", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Halfling athletic bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Halfling athletic bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Halfling athletic bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Halfling athletic bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Halfling keen ears" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Halfling keen ears" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Halfling stealth bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Halfling stealth bonus" } },
+]
+
+[[races]]
+id = "Aquatic Human"
+name = "Aquatic Human"
+species_family = "Human"
+branch_axis = "environmental"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Aquatic"]
+favored_class = "Any"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+bonus_first_level_feat = true
+vision = ["Superior Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Human, Aquatic); land 30 ft., swim 30 ft. (+8 Swim); breathes underwater only; Superior Low-Light Vision (4x human); 1 bonus feat at 1st level; +4 skill points at 1st level and +1/level thereafter; Favored Class: Any."
+page = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Human bonus feat" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic Human bonus feat" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } },
+]
+
+[[races]]
+id = "Aquatic Kobold"
+name = "Aquatic Kobold"
+species_family = "Kobold"
+branch_axis = "environmental"
+counts_as = ["Kobold"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian", "Aquatic"]
+ability_adjustments = { STR = -4, DEX = 2, CON = -2 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Reptilian, Aquatic); land 30 ft., swim 40 ft. (+8 Swim); -4 Str, +2 Dex, -2 Con; breathes underwater only; +1 natural armor; Darkvision 60 ft.; Light Sensitivity; +2 Craft (Trapmaking), Profession (Miner), and Search; Favored Class: Sorcerer."
+page = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Unearthed Arcana, p.8", reason = "Kobold natural armor" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Kobold natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.8", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.8", reason = "Kobold Search bonus" } } }, source = { source = "Unearthed Arcana, p.8", reason = "Kobold Search bonus" } },
+]
+
+[[races]]
+id = "Aquatic Orc"
+name = "Aquatic Orc"
+species_family = "Orc"
+branch_axis = "environmental"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc", "Aquatic"]
+ability_adjustments = { STR = 4, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc, Aquatic); land 30 ft., swim 30 ft. (+8 Swim); +4 Str, -2 Int, -2 Wis, -2 Cha; breathes underwater only; Darkvision 60 ft.; Light Sensitivity; Favored Class: Barbarian."
+page = 9
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.9", reason = "Aquatic swim bonus" } } }, source = { source = "Unearthed Arcana, p.9", reason = "Aquatic swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity" }, source = { source = "Unearthed Arcana, p.9", reason = "Orc racial trait" } },
+]
+
+# ------------------------------------------------------------------------------
+# Arctic Racial Variants (pp. 9–11)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Arctic Dwarf"
+name = "Arctic Dwarf"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { STR = 2, DEX = -4, CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf); base land speed 20 ft. (unreduced by armor/load); +2 Str, -4 Dex, +2 Con, -2 Cha; Darkvision 60 ft.; Cold Endurance (+4 Fort vs. cold weather); Icecunning (+2 Search on ice and stone); Stability (+4); +2 saves vs. poison and spells/SLAs; +1 attack vs. kobolds (replaces orcs/goblinoids); +4 dodge AC vs. giants; +2 Appraise/Craft (ice, stone, metal); Favored Class: Fighter."
+page = 9
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.9", reason = "Arctic racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Icecunning & Stability" }, source = { source = "Unearthed Arcana, p.9", reason = "Arctic Dwarf traits" } },
+]
+
+[[races]]
+id = "Arctic Elf"
+name = "Arctic Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; -2 Str, +2 Dex (no Con penalty); Low-Light Vision; Cold Endurance (+4 Fort vs. cold weather); immunity to magic sleep, +2 saves vs. enchantment; Martial Weapon Proficiency (longsword, rapier, longbow, shortbow); +2 Listen and Spot, +2 Survival in arctic environments, +2 on one chosen Craft skill (no Search bonus or passive secret-door check); Favored Class: Wizard."
+page = 9
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.9", reason = "Arctic Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.9", reason = "Arctic Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.9", reason = "Arctic Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.9", reason = "Arctic Elf keen senses" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Longsword|Rapier|Longbow|Composite Longbow|Shortbow|Composite Shortbow" }, source = { source = "Unearthed Arcana, p.9", reason = "Elf weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.9", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Gnome"
+name = "Arctic Gnome"
+species_family = "Gnome"
+branch_axis = "environmental"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Bard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Gnome); base land speed 20 ft.; -2 Str, +2 Con; Low-Light Vision; Cold Endurance (+4 Fort vs. cold weather); Weapon Familiarity (gnome hooked hammer), +2 saves vs. illusions, +1 illusion spell DC, +1 attack vs. kobolds/goblinoids, +4 dodge AC vs. giants, +2 Listen and Sense Motive (no Craft [Alchemy] bonus), gnome SLAs; Favored Class: Bard."
+page = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.10", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Gnome Listen bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Gnome Listen bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Arctic Gnome Sense Motive" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic Gnome Sense Motive" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "DC.SCHOOL.Illusion", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Gnome illusion DC bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Gnome illusion DC bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Goblin"
+name = "Arctic Goblin"
+species_family = "Goblin"
+branch_axis = "environmental"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, CON = 2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Goblinoid); base land speed 30 ft.; -2 Str, +2 Con, -2 Cha; Low-Light Vision (replaces Darkvision); Cold Endurance (+4 Fort vs. cold weather); +2 Bluff and Sleight of Hand, +4 Ride (no Move Silently bonus); Favored Class: Rogue."
+page = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.10", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Arctic Goblin skill bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic Goblin skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Arctic Goblin skill bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic Goblin skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Goblin Ride bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Goblin Ride bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Half-Elf"
+name = "Arctic Half-Elf"
+species_family = "Half-Elf"
+branch_axis = "environmental"
+counts_as = ["Half-Elf", "Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; Low-Light Vision; Cold Endurance (+4 Fort vs. cold weather); immunity to magic sleep, +2 saves vs. enchantment, +1 Listen/Search/Spot, +2 Gather Information and Survival (replaces +2 Diplomacy); Elven Blood; Favored Class: Any."
+page = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf Gather Information" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Half-Elf Gather Information" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Arctic Half-Elf Survival" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic Half-Elf Survival" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Half-Orc"
+name = "Arctic Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "environmental"
+counts_as = ["Half-Orc", "Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +2 Str, -2 Int (min 3), -2 Cha; Low-Light Vision (replaces Darkvision); Cold Endurance (+4 Fort vs. cold weather); Orc Blood; Favored Class: Barbarian."
+page = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Halfling"
+name = "Arctic Halfling"
+species_family = "Halfling"
+branch_axis = "environmental"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Ranger"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling); base land speed 20 ft.; -2 Str, +2 Dex; Cold Endurance (+4 Fort vs. cold weather); +2 Climb, Jump, Listen, Move Silently, and Swim; +1 racial bonus on all saving throws (+2 morale vs. fear); +1 attack with thrown weapons (no sling bonus); Favored Class: Ranger."
+page = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.10", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Halfling athletic bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Halfling athletic bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Halfling athletic bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Halfling athletic bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Halfling Listen bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Halfling Listen bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Halfling stealth bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Halfling stealth bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.10", reason = "Arctic Halfling Swim bonus" } } }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic Halfling Swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.10", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Kobold"
+name = "Arctic Kobold"
+species_family = "Kobold"
+branch_axis = "environmental"
+counts_as = ["Kobold"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = -2, DEX = 2, CON = -2, WIS = -2 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Reptilian); base land speed 30 ft.; -2 Str, +2 Dex, -2 Con, -2 Wis; +1 natural armor; Darkvision 60 ft.; Light Sensitivity; Cold Endurance (+4 Fort vs. cold weather); +2 Craft (Trapmaking), Profession (Miner), and Search; Favored Class: Sorcerer."
+page = 11
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Unearthed Arcana, p.11", reason = "Kobold natural armor" } } }, source = { source = "Unearthed Arcana, p.11", reason = "Kobold natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.11", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.11", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.11", reason = "Kobold Search bonus" } } }, source = { source = "Unearthed Arcana, p.11", reason = "Kobold Search bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.11", reason = "Arctic racial trait" } },
+]
+
+[[races]]
+id = "Arctic Orc"
+name = "Arctic Orc"
+species_family = "Orc"
+branch_axis = "environmental"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 4, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +4 Str, -2 Int, -2 Wis, -2 Cha; Low-Light Vision (replaces Darkvision; no light sensitivity); Cold Endurance (+4 Fort vs. cold weather); +2 Handle Animal; Favored Class: Barbarian."
+page = 11
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.11", reason = "Arctic Orc Handle Animal" } } }, source = { source = "Unearthed Arcana, p.11", reason = "Arctic Orc Handle Animal" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Endurance (+4 Fortitude vs. Cold Weather)" }, source = { source = "Unearthed Arcana, p.11", reason = "Arctic racial trait" } },
+]
+
+# ------------------------------------------------------------------------------
+# Desert Racial Variants (pp. 11–14)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Desert Dwarf"
+name = "Desert Dwarf"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { DEX = -2, CON = 2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf); base land speed 20 ft. (unreduced by armor/load); -2 Dex, +2 Con (no Cha penalty); Darkvision 60 ft.; Heat Endurance (+4 Fort vs. hot weather); Stability (+4), Weapon Familiarity (dwarven waraxe, dwarven urgrosh), +2 saves vs. poison and spells/SLAs, +1 attack vs. reptilian humanoids and dragons, +4 dodge AC vs. dragons, +2 Knowledge (Architecture and Engineering), Knowledge (Dungeoneering), and Profession (Miner) (no Stonecunning or Craft bonus); Favored Class: Fighter."
+page = 11
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Architecture and Engineering)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.11", reason = "Desert Dwarf lore" } } }, source = { source = "Unearthed Arcana, p.11", reason = "Desert Dwarf lore" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Dungeoneering)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.11", reason = "Desert Dwarf lore" } } }, source = { source = "Unearthed Arcana, p.11", reason = "Desert Dwarf lore" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.11", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Elf"
+name = "Desert Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; -2 Str, +2 Dex (no Con penalty); Low-Light Vision; Heat Endurance (+4 Fort vs. hot weather); immunity to magic sleep, +2 saves vs. enchantment; Martial Weapon Proficiency (scimitar, rapier, shortbow, composite shortbow); +2 Handle Animal, Ride, Search, and Spot (automatic 5-ft. secret door check; no Listen bonus); Favored Class: Wizard."
+page = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Handle Animal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Elf horsemanship" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Elf horsemanship" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Elf horsemanship" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Elf horsemanship" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Elf Search bonus" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Elf Search bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Elf Spot bonus" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Elf Spot bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Scimitar|Rapier|Shortbow|Composite Shortbow" }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Elf weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.12", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Gnome"
+name = "Desert Gnome"
+species_family = "Gnome"
+branch_axis = "environmental"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Bard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Gnome); base land speed 20 ft.; -2 Str, +2 Con; Low-Light Vision; Heat Endurance (+4 Fort vs. hot weather); Weapon Familiarity (gnome hooked hammer), +2 saves vs. illusions, +1 illusion spell DC, +1 attack vs. kobolds/goblinoids, +4 dodge AC vs. giants, +2 Bluff, Diplomacy, and Sense Motive (no Listen or Craft [Alchemy] bonus), gnome SLAs; Favored Class: Bard."
+page = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.12", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Gnome negotiation" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Gnome negotiation" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Gnome negotiation" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Gnome negotiation" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Gnome negotiation" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Gnome negotiation" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "DC.SCHOOL.Illusion", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Gnome illusion DC bonus" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Gnome illusion DC bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.12", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Goblin"
+name = "Desert Goblin"
+species_family = "Goblin"
+branch_axis = "environmental"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, DEX = 2, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Goblinoid); base land speed 30 ft.; -2 Str, +2 Dex, -2 Cha; Low-Light Vision (replaces Darkvision); Heat Endurance (+4 Fort vs. hot weather); +2 Gather Information, +4 Move Silently and Ride; Favored Class: Rogue."
+page = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.12", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Goblin gossip" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Goblin gossip" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Goblin stealth" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Goblin stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Goblin Ride" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Goblin Ride" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.12", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Half-Elf"
+name = "Desert Half-Elf"
+species_family = "Half-Elf"
+branch_axis = "environmental"
+counts_as = ["Half-Elf", "Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; Low-Light Vision; Heat Endurance (+4 Fort vs. hot weather); immunity to magic sleep, +2 saves vs. enchantment, +1 Search and Spot (no Listen bonus), +2 Diplomacy, Gather Information, and Sense Motive; Elven Blood; Favored Class: Any."
+page = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Search" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Search" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Spot" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Spot" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Diplomacy" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Diplomacy" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Gather Information" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Half-Elf Gather Information" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.12", reason = "Desert Half-Elf Sense Motive" } } }, source = { source = "Unearthed Arcana, p.12", reason = "Desert Half-Elf Sense Motive" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.12", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Half-Orc"
+name = "Desert Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "environmental"
+counts_as = ["Half-Orc", "Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { CON = 2, INT = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +2 Con, -2 Int (min 3; no Str bonus or Cha penalty); Low-Light Vision (replaces Darkvision); Heat Endurance (+4 Fort vs. hot weather); Run as a racial bonus feat; Orc Blood; Favored Class: Barbarian."
+page = 13
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "Run" }, ignore_prerequisites = true }, source = { source = "Unearthed Arcana, p.13", reason = "Desert Half-Orc bonus Run feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.13", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Halfling"
+name = "Desert Halfling"
+species_family = "Halfling"
+branch_axis = "environmental"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling); base land speed 20 ft.; -2 Str, +2 Dex; Heat Endurance (+4 Fort vs. hot weather); +2 Hide (stacks with +4 Small size), Listen, Move Silently, and Sleight of Hand (no Climb or Jump bonus); +1 all saves (+2 morale vs. fear); +1 attack with thrown weapons and slings; Favored Class: Rogue."
+page = 13
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.13", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.13", reason = "Desert Halfling Hide" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Desert Halfling Hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.13", reason = "Desert Halfling Sleight of Hand" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Desert Halfling Sleight of Hand" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.13", reason = "Halfling Listen" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Halfling Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.13", reason = "Halfling Move Silently" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Halfling Move Silently" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.13", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Kobold"
+name = "Desert Kobold"
+species_family = "Kobold"
+branch_axis = "environmental"
+counts_as = ["Kobold"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = -4, DEX = 2, WIS = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Reptilian); base land speed 30 ft.; -4 Str, +2 Dex, -2 Wis (no Con penalty); +1 natural armor; Darkvision 60 ft.; no Light Sensitivity; Heat Endurance (+4 Fort vs. hot weather); +2 Craft (Trapmaking), Search, and Survival (no Profession [Miner] bonus); Favored Class: Rogue."
+page = 13
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Unearthed Arcana, p.13", reason = "Kobold natural armor" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Kobold natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.13", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.13", reason = "Kobold Search" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Kobold Search" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.13", reason = "Desert Kobold Survival" } } }, source = { source = "Unearthed Arcana, p.13", reason = "Desert Kobold Survival" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.13", reason = "Desert racial trait" } },
+]
+
+[[races]]
+id = "Desert Orc"
+name = "Desert Orc"
+species_family = "Orc"
+branch_axis = "environmental"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 4, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +4 Str, -2 Int, -2 Wis, -2 Cha; Low-Light Vision (replaces Darkvision); Light Sensitivity; Heat Endurance (+4 Fort vs. hot weather); Endurance as a racial bonus feat; Favored Class: Barbarian."
+page = 13
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "Endurance" }, ignore_prerequisites = true }, source = { source = "Unearthed Arcana, p.13", reason = "Desert Orc bonus Endurance feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat Endurance (+4 Fortitude vs. Hot Weather)" }, source = { source = "Unearthed Arcana, p.13", reason = "Desert racial trait" } },
+]
+
+# ------------------------------------------------------------------------------
+# Jungle Racial Variants (pp. 14–16)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Jungle Dwarf"
+name = "Jungle Dwarf"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Ranger"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf); base land speed 20 ft. (unreduced by armor/load); +2 Con, -2 Cha; Low-Light Vision (replaces Darkvision); Stability (+4), Weapon Familiarity (dwarven waraxe, dwarven urgrosh), +2 saves vs. poison and spells/SLAs, +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants, +2 Heal, Knowledge (Nature), Spot, and Survival (no Stonecunning or stone/metal Craft bonus); Favored Class: Ranger."
+page = 14
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf lore" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf lore" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf lore" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf lore" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf keen sight" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf keen sight" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf survival" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Jungle Dwarf survival" } },
+]
+
+[[races]]
+id = "Jungle Elf"
+name = "Jungle Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; +2 Dex, -2 Con; Low-Light Vision; immunity to magic sleep, +2 saves vs. enchantment; Martial Weapon Proficiency (handaxe, rapier, short sword, shortbow, composite shortbow); +2 Knowledge (History), Listen, Search, and Spot (no automatic 5-ft. secret door check); Favored Class: Wizard."
+page = 14
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (History)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Jungle Elf lore" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Jungle Elf lore" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Elf Listen" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Elf Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Elf Search" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Elf Search" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.14", reason = "Elf Spot" } } }, source = { source = "Unearthed Arcana, p.14", reason = "Elf Spot" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Handaxe|Rapier|Short Sword|Shortbow|Composite Shortbow" }, source = { source = "Unearthed Arcana, p.14", reason = "Jungle Elf weapon proficiencies" } },
+]
+
+[[races]]
+id = "Jungle Gnome"
+name = "Jungle Gnome"
+species_family = "Gnome"
+branch_axis = "environmental"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, CON = 2 }
+favored_class = "Bard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Gnome); base land speed 20 ft.; -2 Str, +2 Con; Low-Light Vision; Weapon Familiarity (gnome hooked hammer), +2 saves vs. illusions, +1 illusion spell DC, +1 attack vs. goblinoids (no bonus vs. kobolds or dodge vs. giants), +2 Climb, Craft (Shipmaking), Swim, and Use Rope (no Listen or Craft [Alchemy] bonus), gnome SLAs; Favored Class: Bard."
+page = 15
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.15", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Gnome rivercraft" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Gnome rivercraft" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Gnome rivercraft" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Gnome rivercraft" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Use Rope", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Gnome rivercraft" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Gnome rivercraft" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "DC.SCHOOL.Illusion", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Gnome illusion DC bonus" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Gnome illusion DC bonus" } },
+]
+
+[[races]]
+id = "Jungle Goblin"
+name = "Jungle Goblin"
+species_family = "Goblin"
+branch_axis = "environmental"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, DEX = 2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Goblinoid); land 30 ft., climb 20 ft. (+8 Climb, take 10 while climbing, uses Dex modifier for Climb); -2 Str, +2 Dex, -2 Cha; Low-Light Vision (replaces Darkvision); +4 Jump and +4 Ride (no Move Silently bonus); Favored Class: Barbarian."
+page = 15
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.15", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Goblin Climb speed" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Goblin Climb speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Goblin Jump" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Goblin Jump" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Goblin Ride" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Goblin Ride" } },
+]
+
+[[races]]
+id = "Jungle Half-Elf"
+name = "Jungle Half-Elf"
+species_family = "Half-Elf"
+branch_axis = "environmental"
+counts_as = ["Half-Elf", "Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; Low-Light Vision; immunity to magic sleep, +2 saves vs. enchantment, +1 Listen/Search/Spot, +2 Bluff and Sense Motive (replaces Diplomacy and Gather Information); Elven Blood; Favored Class: Any."
+page = 15
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Elf intrigue" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Elf intrigue" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Elf intrigue" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Elf intrigue" } },
+]
+
+[[races]]
+id = "Jungle Half-Orc"
+name = "Jungle Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "environmental"
+counts_as = ["Half-Orc", "Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +2 Str, -2 Int (min 3), -2 Cha; Low-Light Vision (replaces Darkvision); +2 Climb and Jump; Orc Blood; Favored Class: Barbarian."
+page = 15
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Orc athletics" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Orc athletics" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Orc athletics" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Half-Orc athletics" } },
+]
+
+[[races]]
+id = "Jungle Halfling"
+name = "Jungle Halfling"
+species_family = "Halfling"
+branch_axis = "environmental"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Barbarian"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling); base land speed 20 ft.; -2 Str, +2 Dex; Martial Weapon Proficiency (throwing axe, handaxe, shortbow, composite shortbow); Poison Use (never self-poisons); +2 Fortitude vs. poison (replaces +1 all saves and +2 vs. fear); +2 Climb, Jump, Listen, and Move Silently; +1 attack with thrown weapons (no sling bonus); Favored Class: Barbarian."
+page = 15
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.15", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Halfling Climb" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Halfling Climb" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Halfling Jump" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Halfling Jump" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Halfling Listen" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Halfling Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.15", reason = "Halfling Move Silently" } } }, source = { source = "Unearthed Arcana, p.15", reason = "Halfling Move Silently" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Throwing Axe|Handaxe|Shortbow|Composite Shortbow" }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Halfling weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Use" }, source = { source = "Unearthed Arcana, p.15", reason = "Jungle Halfling trait" } },
+]
+
+[[races]]
+id = "Jungle Kobold"
+name = "Jungle Kobold"
+species_family = "Kobold"
+branch_axis = "environmental"
+counts_as = ["Kobold"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = -4, DEX = 2, INT = -2 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Reptilian); base land speed 30 ft.; -4 Str, +2 Dex, -2 Int (no Con penalty); +1 natural armor; Darkvision 60 ft.; Light Sensitivity; Altitude Adaptation (always acclimated to high altitude); +2 Climb (uses Dex modifier instead of Str) and +2 Search (no Craft [Trapmaking] or Profession [Miner] bonus); Favored Class: Sorcerer."
+page = 16
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Unearthed Arcana, p.16", reason = "Kobold natural armor" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Kobold natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.16", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Jungle Kobold Climb" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Jungle Kobold Climb" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Kobold Search" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Kobold Search" } },
+]
+
+[[races]]
+id = "Jungle Orc"
+name = "Jungle Orc"
+species_family = "Orc"
+branch_axis = "environmental"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 4, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +4 Str, -2 Int, -2 Wis, -2 Cha; Low-Light Vision (replaces Darkvision); Light Sensitivity; +2 Heal and Survival; Favored Class: Barbarian."
+page = 16
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Heal", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Jungle Orc self-reliance" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Jungle Orc self-reliance" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Jungle Orc self-reliance" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Jungle Orc self-reliance" } },
+]
+
+# ------------------------------------------------------------------------------
+# Elemental Racial Variants: Air, Earth, Fire, Water (pp. 16–18)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Air Gnome"
+name = "Air Gnome"
+species_family = "Gnome"
+branch_axis = "elemental"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Bard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Gnome); base land speed 20 ft.; -2 Str, +2 Dex (replaces +2 Con); Low-Light Vision; Breathless (immune to drowning, suffocation, inhalation attacks); +1 attack vs. earth creatures, -2 saves vs. earth abilities; +4 dodge AC vs. Large+ earth creatures (replaces giants; no +1 attack vs. kobolds/goblinoids); Weapon Familiarity (gnome hooked hammer), +2 saves vs. illusions, +1 illusion DC, +2 Listen and Craft (Alchemy), gnome SLAs; Favored Class: Bard."
+page = 16
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.16", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Gnome Listen" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Gnome Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Gnome Alchemy" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Gnome Alchemy" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "DC.SCHOOL.Illusion", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.16", reason = "Gnome illusion DC bonus" } } }, source = { source = "Unearthed Arcana, p.16", reason = "Gnome illusion DC bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breathless (Ex)" }, source = { source = "Unearthed Arcana, p.16", reason = "Air racial trait" } },
+]
+
+[[races]]
+id = "Air Goblin"
+name = "Air Goblin"
+species_family = "Goblin"
+branch_axis = "elemental"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, DEX = 4, CON = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Goblinoid); base land speed 30 ft.; -2 Str, +4 Dex, -2 Con (no Cha penalty); Darkvision 60 ft.; Breathless (immune to drowning, suffocation, inhalation attacks); +1 attack vs. earth creatures, -2 saves vs. earth abilities; +4 Move Silently (no Ride bonus); Favored Class: Rogue."
+page = 17
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.17", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.17", reason = "Goblin Move Silently" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Goblin Move Silently" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breathless (Ex)" }, source = { source = "Unearthed Arcana, p.17", reason = "Air racial trait" } },
+]
+
+[[races]]
+id = "Earth Dwarf"
+name = "Earth Dwarf"
+species_family = "Dwarf"
+branch_axis = "elemental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { STR = 2, DEX = -2, CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf); base land speed 20 ft. (unreduced by armor/load); +2 Str, -2 Dex, +2 Con, -2 Cha; Darkvision 60 ft.; +1 attack vs. air creatures, -2 saves vs. air abilities; Improved Stonecunning (+4 Search), +4 Appraise and Craft (stone/metal), Stability (+4), +2 saves vs. poison, +4 dodge AC vs. giants (no +2 saves vs. spells or +1 attack vs. orcs/goblinoids); Favored Class: Fighter."
+page = 17
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Stonecunning (+4 Search) & Earth Craft (+4 Appraise/Craft)" }, source = { source = "Unearthed Arcana, p.17", reason = "Earth Dwarf traits" } },
+]
+
+[[races]]
+id = "Earth Kobold"
+name = "Earth Kobold"
+species_family = "Kobold"
+branch_axis = "elemental"
+counts_as = ["Kobold"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = -2, CON = -2 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Reptilian); base land speed 30 ft.; -2 Str, -2 Con (no Dex bonus); +1 natural armor; Darkvision 60 ft.; Light Sensitivity; +1 attack vs. air creatures, -2 saves vs. air abilities; +4 Craft (Trapmaking) on stone traps, +2 Profession (Miner) and Search; Favored Class: Sorcerer."
+page = 17
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Unearthed Arcana, p.17", reason = "Kobold natural armor" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Kobold natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.17", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.17", reason = "Kobold Search" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Kobold Search" } },
+]
+
+[[races]]
+id = "Fire Elf"
+name = "Fire Elf"
+species_family = "Elf"
+branch_axis = "elemental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2, INT = 2, CHA = -2 }
+favored_class = "Wizard"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; +2 Dex, -2 Con, +2 Int, -2 Cha; Low-Light Vision; Resistance to Fire 5; +1 attack vs. water creatures, -2 saves vs. water abilities; immunity to magic sleep, +2 saves vs. enchantment, Martial Weapon Proficiency (longsword, rapier, longbow, shortbow), +2 Listen/Search/Spot (5-ft. secret door check); Favored Class: Wizard."
+page = 17
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.17", reason = "Elf Listen" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Elf Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.17", reason = "Elf Search" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Elf Search" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.17", reason = "Elf Spot" } } }, source = { source = "Unearthed Arcana, p.17", reason = "Elf Spot" } },
+  { phase = "race", action = { action = "grant_tag", tag = "WEAPONPROF|Longsword|Rapier|Longbow|Composite Longbow|Shortbow|Composite Shortbow" }, source = { source = "Unearthed Arcana, p.17", reason = "Elf weapon proficiencies" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Fire 5" }, source = { source = "Unearthed Arcana, p.17", reason = "Fire racial trait" } },
+]
+
+[[races]]
+id = "Fire Half-Elf"
+name = "Fire Half-Elf"
+species_family = "Half-Elf"
+branch_axis = "elemental"
+counts_as = ["Half-Elf", "Elf", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+favored_class = "Any"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Elf); base land speed 30 ft.; Low-Light Vision; +1 attack vs. water creatures, -1 saves vs. water abilities; immunity to magic sleep, +2 saves vs. enchantment, +1 Listen/Search/Spot, +2 Diplomacy and Gather Information; Ignan bonus language; Elven Blood; Favored Class: Any."
+page = 18
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf keen senses" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf Diplomacy" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf Diplomacy" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf Gather Information" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Half-Elf Gather Information" } },
+]
+
+[[races]]
+id = "Fire Hobgoblin"
+name = "Fire Hobgoblin"
+species_family = "Hobgoblin"
+branch_axis = "elemental"
+counts_as = ["Hobgoblin", "Goblinoid"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { DEX = 2, CON = 2, INT = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+summary = "Medium Humanoid (Goblinoid); base land speed 30 ft.; +2 Dex, +2 Con, +2 Int, -2 Cha; Low-Light Vision (replaces Darkvision); Resistance to Fire 5; +1 attack vs. water creatures, -2 saves vs. water abilities (no Move Silently bonus); Favored Class: Fighter; Level Adjustment +1."
+page = 17
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Fire 5" }, source = { source = "Unearthed Arcana, p.17", reason = "Fire racial trait" } },
+]
+
+[[races]]
+id = "Water Half-Orc"
+name = "Water Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "elemental"
+counts_as = ["Half-Orc", "Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); base land speed 30 ft.; +2 Str, -2 Int (min 3), -2 Cha; Darkvision 60 ft.; +1 attack vs. fire creatures, -1 saves vs. fire abilities; Aquan bonus language; Orc Blood; Favored Class: Barbarian."
+page = 18
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Ancestry (+1 attack vs. Fire, -1 saves vs. Fire)" }, source = { source = "Unearthed Arcana, p.18", reason = "Water Half-Orc trait" } },
+]
+
+[[races]]
+id = "Water Halfling"
+name = "Water Halfling"
+species_family = "Halfling"
+branch_axis = "elemental"
+counts_as = ["Halfling"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling"]
+ability_adjustments = { STR = -2, DEX = 2, CON = 2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling); land 20 ft., swim 20 ft. (+8 Swim, breathes air and water); -2 Str, +2 Dex, +2 Con; +1 attack vs. fire creatures, -2 saves vs. fire abilities; +2 Climb, Jump, Listen, Move Silently; +1 all saves (+2 morale vs. fear); +1 attack with thrown weapons and slings; Favored Class: Rogue."
+page = 18
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Size", source = { source = "Unearthed Arcana, p.18", reason = "Small size Hide bonus" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Small size Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Water racial swim bonus" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Water racial swim bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Halfling Climb" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Halfling Climb" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Halfling Jump" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Halfling Jump" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Halfling Listen" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Halfling Listen" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Halfling Move Silently" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Halfling Move Silently" } },
+]
+
+[[races]]
+id = "Water Orc"
+name = "Water Orc"
+species_family = "Orc"
+branch_axis = "elemental"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 4, CON = 2, INT = -2, WIS = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Orc); land 30 ft., swim 30 ft. (+8 Swim, breathes air and water); +4 Str, +2 Con, -2 Int, -2 Wis, -2 Cha; Darkvision 60 ft.; Light Sensitivity; +1 attack vs. fire creatures, -2 saves vs. fire abilities; Favored Class: Barbarian."
+page = 18
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.18", reason = "Water racial swim bonus" } } }, source = { source = "Unearthed Arcana, p.18", reason = "Water racial swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity" }, source = { source = "Unearthed Arcana, p.18", reason = "Orc racial trait" } },
+]

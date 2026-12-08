@@ -1,0 +1,532 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Libris Mortis: The Book of the Dead — Deities, Spells, Positoxins, Equipment & Undead Grafts
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Nerull is canonically defined in phb.
+#   - Deathbound, Hunger, and Undeath domains plus 45 reprinted LM spells
+#     (including Veil of Undeath) are canonically defined in spell_compendium.
+#   - Weapon/armor special abilities (Ectoplasmic Feedback, Ghost Strike, Ghost Ward,
+#     Necrotic Focus, Profane, Profane Burst, Sacred, Sacred Burst) and reprinted
+#     armor/shields/rods/wondrous items (Exoskeleton Armor, Ghost Shroud, Ghoul Shell Armor,
+#     Shadow Veil, Vampire Hide Armor, Wight Hide Shield, Wrapped Tower, Zombie Hide Armor,
+#     Rod of Defiance, Rod of Undead Mastery, Scepter of the Netherworld, Cloak of Turn Resistance,
+#     Ghost Net, Ghoul Gauntlets, Globe of Sunlight, Goggles of Day, Goggles of Lifesight)
+#     are canonically defined in magic_item_compendium.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Undead Pantheon Deities (4, Ch. 1, pp. 17–21)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Afflux"
+name = "Afflux"
+alignment = "NE"
+domains = ["Deathbound", "Evil", "Knowledge", "Undeath"]
+favored_weapon = "Short Sword"
+pantheon = "Undead"
+page = 17
+
+[[deities]]
+id = "Doresain"
+name = "Doresain"
+alignment = "CE"
+domains = ["Chaos", "Evil", "Hunger"]
+favored_weapon = "Scimitar"
+pantheon = "Undead"
+page = 18
+
+[[deities]]
+id = "Evening Glory"
+name = "Evening Glory"
+alignment = "TN"
+domains = ["Charm", "Magic", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Undead"
+page = 19
+
+[[deities]]
+id = "Orcus"
+name = "Orcus"
+alignment = "CE"
+domains = ["Chaos", "Darkness", "Death", "Evil"]
+favored_weapon = "Heavy Mace"
+pantheon = "Undead"
+page = 20
+
+# ------------------------------------------------------------------------------
+# Section 2: Libris Mortis Exclusive Spells (11, Ch. 4, pp. 66–69)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Haunt Shift"
+name = "Haunt Shift"
+school = "Necromancy"
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Will negates, SR Yes. Converts up to 1d4/CL (max 20d4) HD of corporeal/incorporeal undead in a 40-ft.-radius burst into haunting presences bound to unattended objects or sites (or frees existing haunting presences back into undead forms)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Necrotic Awareness"
+name = "Necrotic Awareness"
+school = "Necromancy"
+class_levels = { Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F (Mother Cyst); 1 std; 60 ft.; Concentration, up to 1 min/level (D); None, SR No. 60-ft. cone detects presence, count, and exact location of creatures bearing necrotic cysts (or mother cysts)."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 1 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Bloat"
+name = "Necrotic Bloat"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F (Mother Cyst); 1 std; Medium; Instantaneous; None, SR No. Agitates target's internal necrotic cyst to deal 1d6 damage/CL (max 10d6; half is vile damage unhealable outside consecrated ground) with no saving throw or spell resistance."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Burst"
+name = "Necrotic Burst"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (Mother Cyst); 1 std; Medium; Instantaneous; Fortitude partial, SR No. Ruptures target's necrotic cyst: on failed Fortitude save target dies instantly and cyst tears free as a free-willed Skulking Cyst on round 2; on save deals 1d6 damage/CL (max 15d6, half vile) and cyst persists."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Cyst"
+name = "Necrotic Cyst"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F (Mother Cyst); 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Implants an permanent internal undead cyst inside a living creature (blocked by Protection from Evil): victim takes -2 on saves vs. Necromancy, +1d6 vile damage per natural attack hit from undead, and becomes vulnerable to all cyst-targeting spells."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Necrotic Domination"
+name = "Necrotic Domination"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, F (Mother Cyst); 1 round; Close; 1 day/level; Will negates, SR No. Dominates any humanoid bearing a necrotic cyst as Dominate Person (Protection from Evil does not suppress control once cyst is implanted)."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Empowerment"
+name = "Necrotic Empowerment"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (Mother Cyst); 1 std; Personal; 1 round/level; None, SR No. Draws vigor from caster's own Mother Cyst (+8 enhancement to Dex, Int, and Wis, +8 natural armor, +5 competence on Fortitude saves, and 100 temporary HP), temporarily disabling other Mother Cyst spellcasting while active."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Eruption"
+name = "Necrotic Eruption"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, F (Mother Cyst); 1 std; Medium; Instantaneous; Fortitude partial, SR No. Detonates target's cyst as Necrotic Burst (slaying primary victim on failed Fortitude save and spawning a Skulking Cyst, or 1d6/CL max 15d6 half-vile damage on save), and splashes all creatures within 20 ft. on primary failure for 1d6/CL (max 15d6, half vile) and secondary Necrotic Cyst infection."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Scrying"
+name = "Necrotic Scrying"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F (Mother Cyst); 1 std; Unlimited; 1 min/level (D); None, SR No. Uses any living creature bearing a necrotic cyst at any distance on the same plane as a scrying sensor (caster sees or hears through the cyst with no save or SR)."
+page = 69
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "1 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Termination"
+name = "Necrotic Termination"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+summary = "V, S, F (Mother Cyst), XP (1,000); 1 std; Medium; Instantaneous; Fortitude partial, SR No. Cyst devours victim's body AND soul permanently on failed Fortitude save (preventing Raise Dead, Resurrection, True Resurrection, Wish, and Miracle; spawns Skulking Cyst); on save deals 1d6/CL (max 25d6, half vile)."
+page = 69
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 1000, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Necrotic Tumor"
+name = "Necrotic Tumor"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F (Mother Cyst); 1 std; Medium; Permanent or 1 day/level; Fortitude partial, SR No. Envelops cyst-bearer's brain: failed Fortitude save permanently enslaves ANY living creature to the caster's telepathic will; successful save still dominates the target for 1 day/CL as Dominate Monster."
+page = 69
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Permanent or 1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Special Items, Weapons & Alchemical Gear (6, Ch. 5, pp. 73–74)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Brittlebone"
+name = "Brittlebone"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable", "Special"]
+page = 73
+summary = "Alchemical unguent (Craft [Alchemy] DC 20; 1 flask treats 1 Medium skeleton, x2 per size above Medium): reduces animated skeleton's natural armor by 2 (min 0), but upon destruction its bones explode to deal 1 piercing damage per HD (Reflex DC 15 half) to all creatures within reach."
+
+[[equipment]]
+id = "Bullet (Priest's)"
+name = "Priest's Bullet"
+cost_gp = 20.0
+weight_lb = 0.5
+type_tags = ["Ammunition", "Bullet", "Alchemical", "Special"]
+page = 73
+summary = "Thin-walled glass sling bullet (Craft [Glassblowing] DC 15) filled with holy water: deals normal sling bullet damage plus +1d4 holy water damage on hit against undead and evil outsiders (no splash damage)."
+
+[[equipment]]
+id = "Embalming Fire"
+name = "Embalming Fire"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable", "Special"]
+page = 73
+summary = "Alchemical corpse treatment (Craft [Alchemy] DC 20; 1 flask per Medium zombie): first time the animated zombie takes >= 1 damage, it erupts in harmless blue flames for 1 minute, adding +1d6 fire damage to its slam attacks."
+
+[[equipment]]
+id = "Ghostoil"
+name = "Ghostoil"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Consumable", "Special"]
+page = 73
+summary = "Alchemical oil (Craft [Alchemy] DC 25; full-round action coats 1 Medium weapon or 10 ammunition pieces): coated weapon strikes incorporeal creatures without the 50% incorporeal miss chance for 2 rounds."
+
+[[equipment]]
+id = "Holy Water Sprinkler"
+name = "Holy Water Sprinkler"
+cost_gp = 62.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "OneHanded", "Special"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 74
+summary = "Hollow-headed heavy mace holding 1 pint of holy or unholy water (8 charges; full-round action to refill): each melee hit expends 1 charge to splash target for +1 holy/unholy water damage against undead or opposed outsiders."
+
+[[equipment]]
+id = "Liquid Night"
+name = "Liquid Night"
+cost_gp = 150.0
+weight_lb = 0.5
+type_tags = ["Alchemical", "Consumable", "Special"]
+page = 74
+summary = "Alchemical sunblock fluid (Craft [Alchemy] DC 25; full-round action coats 1 Medium creature): protects light-sensitive or sunlight-vulnerable undead from all harmful effects of bright light and sunlight for 1 hour."
+
+# ------------------------------------------------------------------------------
+# Section 4: Positoxins (7, Ch. 5, pp. 74–75)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Gravedust"
+name = "Gravedust"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 74
+summary = "Positoxin (corporeal undead only; Contact Fortitude DC 10; Craft [Alchemy] DC 20 + Turn Undead): initial 1 Dex drain, secondary 1d4 Dex drain (cannot reduce Dex below 1)."
+
+[[equipment]]
+id = "Bloodwine"
+name = "Bloodwine"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 74
+summary = "Garlic-laced crimson positoxin (corporeal undead only; Injury Fortitude DC 11, or Ingested by living host for 1 hr to afflict blood-drainers at Fortitude DC 9; -2 save for garlic-averse undead; Craft [Alchemy] DC 22): initial 1d4 Cha damage, secondary 2d4 Cha damage."
+
+[[equipment]]
+id = "Celestial Essence"
+name = "Celestial Essence"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 74
+summary = "Luminous golden positoxin (corporeal undead only; Injury Fortitude DC 14; Craft [Alchemy] DC 28 + Turn Undead): initial 1d6 Wis damage, secondary 2d6 Wis damage."
+
+[[equipment]]
+id = "Lichbane"
+name = "Lichbane"
+cost_gp = 650.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 75
+summary = "Bone-white anti-caster positoxin (corporeal undead only; Injury Fortitude DC 17; Craft [Alchemy] DC 34 + Turn Undead): initial 1 Int drain + 1 Wis drain + 1 Cha drain, secondary 1d4 Int + 1d4 Wis + 1d4 Cha damage."
+
+[[equipment]]
+id = "Boneshard Paste"
+name = "Boneshard Paste"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 74
+summary = "Pale bone-grit positoxin (corporeal undead only; Contact Fortitude DC 13; Craft [Alchemy] DC 26 + Turn Undead): initial 1 Str drain, secondary 1d4 Str drain (cannot reduce Str below 1)."
+
+[[equipment]]
+id = "Liquid Mortality"
+name = "Liquid Mortality"
+cost_gp = 1250.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 75
+summary = "Lethal positive-energy positoxin (corporeal undead only; Injury Fortitude DC 20; Craft [Alchemy] DC 40 + Turn Undead): initial 1d4 Str drain, secondary 2d4 Str drain; CAN reduce an undead's Strength to 0, utterly destroying it."
+
+[[equipment]]
+id = "Sunlight Oil"
+name = "Sunlight Oil"
+cost_gp = 1300.0
+weight_lb = 0.0
+type_tags = ["Positoxin", "Alchemical", "Consumable"]
+page = 75
+summary = "Solar-infused positoxin (corporeal undead only; Contact Fortitude DC 16; spoils after 24 hrs in darkness; Craft [Alchemy] DC 32 + Turn Undead): initial 1d3 Str drain, secondary 1d3 Dex drain + 1d3 Str drain."
+
+# ------------------------------------------------------------------------------
+# Section 5: Magic Rods & Wondrous Items (9, Ch. 5, pp. 78–79)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Nightstick"
+name = "Nightstick"
+cost_gp = 7500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+page = 78
+summary = "Dark-stained wooden rod inset with holy/unholy symbols (CL 10th): anyone possessing the rod who already has Turn or Rebuke Undead gains +4 extra Turn/Rebuke Undead attempts per day."
+
+[[equipment]]
+id = "Bagpipes of the Damned"
+name = "Bagpipes of the Damned"
+cost_gp = 3000.0
+weight_lb = 6.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 78
+summary = "Wondrous wind instrument (CL 10th): DC 15 Perform (Wind Instruments) check grants all undead within 60 ft. a +4 bonus to turn resistance for 10 rounds."
+
+[[equipment]]
+id = "Ectoplasmic Ichor"
+name = "Ectoplasmic Ichor"
+cost_gp = 500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 78
+summary = "Translucent paste (CL 7th; standard action coats 1 Medium or smaller weapon, shield, armor, or object): allows incorporeal creatures to wield or interact with the coated object as if corporeal for 1 hour."
+
+[[equipment]]
+id = "Husk Globe"
+name = "Husk Globe"
+cost_gp = 8500.0
+weight_lb = 50.0
+type_tags = ["Magic", "Wondrous"]
+page = 78
+summary = "Crystal preservation globe housing a ritually sacrificed humanoid corpse (CL 10th): 1/week speaking the corpse's true name lets a questioner ask up to 10 questions answered telepathically within 30 ft. using the corpse's living knowledge and newly imparted facts."
+
+[[equipment]]
+id = "Lyre of the Restful Soul"
+name = "Lyre of the Restful Soul"
+cost_gp = 3000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+page = 79
+summary = "Wondrous stringed instrument (CL 10th): DC 15 Perform (String Instruments) check imposes a -4 turn resistance penalty on all undead within 60 ft. (minimum effective 1 HD) for 10 rounds."
+
+[[equipment]]
+id = "Night Caller"
+name = "Night Caller"
+cost_gp = 7000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+page = 79
+summary = "Heavy iron-like crystal dragon whistle (CL 5th): blown over an occupied grave at night or in darkness (1/week), animates one corpse as a loyal zombie as Animate Dead (maximum 2 active Night Caller zombies at once)."
+
+[[equipment]]
+id = "Nycoptic Manuscripts"
+name = "Nycoptic Manuscripts"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+page = 79
+summary = "Twin ancient papyrus scrolls (CL 10th): spending 1d4 rounds consulting the scrolls grants a +5 competence bonus on Knowledge (Arcana) checks concerning necromancy."
+
+[[equipment]]
+id = "Unholy Shrouds (Lesser)"
+name = "Unholy Shrouds (Lesser)"
+cost_gp = 3600.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 79
+summary = "Single-use funerary wrappings (CL 12th; 10 min to wrap corpse + command word): animates wrapped corpse as an uncontrolled Ghast, then crumbles to dust."
+
+[[equipment]]
+id = "Unholy Shrouds (Greater)"
+name = "Unholy Shrouds (Greater)"
+cost_gp = 6400.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+page = 79
+summary = "Single-use funerary wrappings (CL 16th; 10 min to wrap corpse + command word): animates wrapped corpse as an uncontrolled Wraith, then crumbles to dust."
+
+# ------------------------------------------------------------------------------
+# Section 6: Undead Grafts (14, Ch. 5, pp. 79–80)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bonemail"
+name = "Bonemail"
+cost_gp = 16000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "BonemailGraftNA", source = { source = "libris_mortis", reason = "Bonemail undead graft" } } }, source = { source = "libris_mortis", reason = "Bonemail undead graft" } },
+]
+page = 79
+summary = "Undead Graft (skin; Graft Flesh + Stoneskin): interlocking grafted bone plates grant a +2 natural armor bonus to AC."
+
+[[equipment]]
+id = "Bodak's Eye"
+name = "Bodak's Eye"
+cost_gp = 25000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (eye socket; Graft Flesh + Finger of Death): 1/day as a standard action, project a 30-ft. death gaze against one target (Fortitude DC 15 negates; slain victims do not rise as bodaks)."
+
+[[equipment]]
+id = "Enervating Arm"
+name = "Enervating Arm"
+cost_gp = 40000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "libris_mortis", reason = "Enervating Arm undead graft" } } }, source = { source = "libris_mortis", reason = "Enervating Arm undead graft" } },
+]
+page = 80
+summary = "Undead Graft (arm; Graft Flesh + Enervation): desiccated undead limb grants +4 inherent bonus to Strength and 2/day melee touch attack bestowing 1 negative level (Fortitude DC 14 to remove; missed touches are not expended)."
+
+[[equipment]]
+id = "Eye of Flame"
+name = "Eye of Flame"
+cost_gp = 10800.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (eye socket; Graft Flesh + Fireball/Flame Strike): crimson socketed gem produces a 10d6 Fireball 1/day on command (Reflex DC 14 half; half fire damage, half untyped divine damage)."
+
+[[equipment]]
+id = "Ghostly Arm"
+name = "Ghostly Arm"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (arm; Graft Flesh + Ethereal Jaunt): incorporeal gray arm cannot manipulate solid objects, but delivers a secondary incorporeal melee touch attack dealing 1d6 corrupting damage (no Str bonus or penalty)."
+
+[[equipment]]
+id = "Mohrg's Tongue"
+name = "Mohrg's Tongue"
+cost_gp = 24000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (mouth; Graft Flesh + Ghoul Touch): clawed cartilaginous tongue delivers a secondary melee touch attack that paralyzes a living target for 1d4 minutes (Fortitude DC 17 negates)."
+
+[[equipment]]
+id = "Mummified Eye"
+name = "Mummified Eye"
+cost_gp = 50000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (eye socket; Graft Flesh + Eyebite): dry unblinking orb lets the grafted creature cast Eyebite 1/day as a 12th-level caster."
+
+[[equipment]]
+id = "Mummified Hand"
+name = "Mummified Hand"
+cost_gp = 16200.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (hand; Graft Flesh + Contagion): wrapped hand grants a slam natural attack (damage as a zombie of wearer's size, 1d6 Medium) and 3/day declared Mummy Rot delivery on slam (Fortitude DC 16 negates; expended on miss)."
+
+[[equipment]]
+id = "Paralyzing Arm"
+name = "Paralyzing Arm"
+cost_gp = 40000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "libris_mortis", reason = "Paralyzing Arm undead graft" } } }, source = { source = "libris_mortis", reason = "Paralyzing Arm undead graft" } },
+]
+page = 80
+summary = "Undead Graft (arm; Graft Flesh + Ghoul Touch): preserved undead limb grants +4 inherent bonus to Strength and 2/day melee touch paralyzing a living target for 1d6+2 minutes (Fortitude DC 14 negates; elves immune; missed touches not expended)."
+
+[[equipment]]
+id = "Skeletal Hand"
+name = "Skeletal Hand"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (hand; Graft Flesh + Animate Dead): bony hand grants a claw natural attack dealing damage as a skeleton of the grafted creature's size (1d4 Medium)."
+
+[[equipment]]
+id = "Undead Skin"
+name = "Undead Skin"
+cost_gp = 16000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (skin; Graft Flesh + Stoneskin): mottled gray hide grants 25% resistance to critical hits and sneak attacks (as light fortification; does not stack with similar fortification)."
+
+[[equipment]]
+id = "Vampiric Fangs"
+name = "Vampiric Fangs"
+cost_gp = 25000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+page = 80
+summary = "Undead Graft (teeth; Graft Flesh + Vampiric Touch): pinning a living foe in a grapple drains blood for 1d4 Con damage per round and grants 5 temporary HP (lasting up to 1 hour) per drain."
+
+[[equipment]]
+id = "Weakening Arm"
+name = "Weakening Arm"
+cost_gp = 40000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "libris_mortis", reason = "Weakening Arm undead graft" } } }, source = { source = "libris_mortis", reason = "Weakening Arm undead graft" } },
+]
+page = 80
+summary = "Undead Graft (arm; Graft Flesh + Ray of Enfeeblement): skeletal forelimb grants +4 inherent bonus to Strength and 2/day melee touch dealing 1d6 Strength damage (no save; missed touches not expended)."
+
+[[equipment]]
+id = "Zombie Arm"
+name = "Zombie Arm"
+cost_gp = 25000.0
+weight_lb = 0.0
+type_tags = ["Undead Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Inherent", source = { source = "libris_mortis", reason = "Zombie Arm undead graft" } } }, source = { source = "libris_mortis", reason = "Zombie Arm undead graft" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "libris_mortis", reason = "Zombie Arm Dex penalty" } } }, source = { source = "libris_mortis", reason = "Zombie Arm Dex penalty" } },
+]
+page = 80
+summary = "Undead Graft (arm; Graft Flesh + Animate Dead): rotting limb grants +2 inherent bonus to Strength, imposes a permanent -2 Dexterity penalty, and provides a slam attack dealing damage as a zombie of the wearer's size (1d6 Medium)."

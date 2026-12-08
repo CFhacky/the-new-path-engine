@@ -1,0 +1,981 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Chapter 3 & Chapter 8:
+# Torture & Execution Devices, Alchemical Evil Items, Drugs, Vermin/Vile/Psychic
+# Poisons, Optional Evil Spell Components, and Exotic Rutterkin/Kython Gear
+# (pp. 35–46, 53, 101, 112, 171, 178)
+#
+# Semantic Authority & .LST Hygiene Notes:
+#   - Stripped unexpanded OUTPUTNAME placeholders and category prefixes.
+#   - Merged 4 split `Torture Device (Iron Maidem/...)` typo rows into a single
+#     canonical `Iron Maiden` item documenting all 4 spike settings.
+#   - Fixed `.lst` typos (`Mushroon Powder` -> `Mushroom Powder`, etc.).
+#   - Omitted 3 DMG core poisons (`Small centipede poison`, `Medium spider venom`,
+#     `Large scorpion venom`) already defined in `dmg/magic_arms.toml`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Nonmagical Tool Modifiers (2, pp. 37–39)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Masterwork (Torture Device)"
+name = "Masterwork (Torture Device)"
+cost_gp = 50.0
+type_tags = ["MasterworkQuality", "TortureDevice"]
+item_types = ["Masterwork"]
+summary = "Finely crafted torture implement: grants an additional +1 circumstance bonus on Intimidate checks made during torture."
+page = 37
+
+[[equipment_modifiers]]
+id = "Masterwork (Execution Device)"
+name = "Masterwork (Execution Device)"
+cost_gp = 50.0
+type_tags = ["MasterworkQuality", "ExecutionDevice"]
+item_types = ["Masterwork"]
+summary = "Finely balanced execution apparatus: grants a +2 circumstance bonus on Profession (Executioner) checks."
+page = 39
+
+# ------------------------------------------------------------------------------
+# Section 2: Torture & Execution Devices (14, pp. 37–39)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Branding Iron"
+name = "Branding Iron"
+cost_gp = 2.0
+weight_lb = 4.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Heated iron brand: deals 1d3 fire damage per application and grants +3 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Torturer's Serrated Dagger"
+name = "Torturer's Serrated Dagger"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Hooked flensing knife: deals 2d4 damage to a restrained victim and grants +4 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Molten Lead Ladle"
+name = "Molten Lead Ladle"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Hot lead poured onto a bound prisoner: deals 1d3 fire damage and grants +3 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Iron Maiden"
+name = "Iron Maiden"
+cost_gp = 200.0
+weight_lb = 250.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Spiked iron sarcophagus (Escape Artist DC 27): adjustable spikes deal 1 dmg (+6 Intimidate) on Low, 5 dmg (+8) on Medium, 10 dmg (+10) on Severe, or 50 dmg (+12) on Terminal."
+page = 38
+
+[[equipment]]
+id = "Jaw Breaker"
+name = "Jaw Breaker"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Screw-driven iron mouth gag: deals 2d4 damage and grants +4 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Torturer's Needle"
+name = "Torturer's Needle"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Long slender torture needle: deals 1 piercing damage and grants +2 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Pillory"
+name = "Pillory"
+cost_gp = 50.0
+weight_lb = 50.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Wooden head-and-wrist stocks (Escape Artist DC 20): deals 1d6 nonlethal/exposure damage per day and grants +2 circumstance bonus on Intimidate."
+page = 38
+
+[[equipment]]
+id = "Torture Rack"
+name = "Torture Rack"
+cost_gp = 150.0
+weight_lb = 200.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Winch-driven stretching frame (Escape Artist DC 22): deals 1 cumulative damage per turn of the wheel and grants +2 circumstance bonus on Intimidate."
+page = 38
+
+[[equipment]]
+id = "Torturer's Scalpel"
+name = "Torturer's Scalpel"
+cost_gp = 4.0
+weight_lb = 0.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Razor surgical blade: deals 1d6 slashing damage to a restrained victim and grants +4 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Thumbscrew"
+name = "Thumbscrew"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "TortureDevice"]
+summary = "Crushing iron finger-clamp: deals 1d2 damage and grants +3 circumstance bonus on Intimidate checks during torture."
+page = 38
+
+[[equipment]]
+id = "Crucifixion Cross"
+name = "Crucifixion Cross"
+cost_gp = 1.0
+weight_lb = 50.0
+type_tags = ["Goods", "ExecutionDevice"]
+summary = "Heavy timber execution cross: Profession (Executioner) DC 15, Escape Artist DC 28; deals gradual suffocation/exposure damage."
+page = 39
+
+[[equipment]]
+id = "Draw and Quarter Harness"
+name = "Draw and Quarter Harness"
+cost_gp = 0.3
+weight_lb = 1.0
+type_tags = ["Goods", "ExecutionDevice"]
+summary = "Four-team rope harness: Profession (Executioner) DC 18, Escape Artist DC 25 (botched check deals 5d6 tearing damage)."
+page = 39
+
+[[equipment]]
+id = "Hangman's Noose"
+name = "Hangman's Noose"
+cost_gp = 0.3
+weight_lb = 1.0
+type_tags = ["Goods", "ExecutionDevice"]
+summary = "Gallows rope: Profession (Executioner) DC 18, Escape Artist vs. Use Rope check (botched drop strangles for 1d3 damage/round)."
+page = 39
+
+[[equipment]]
+id = "Headsman's Axe"
+name = "Headsman's Axe"
+cost_gp = 20.0
+weight_lb = 20.0
+type_tags = ["Goods", "ExecutionDevice"]
+summary = "Weighted executioner's block axe: Profession (Executioner) DC 18 to decapitate cleanly on the block (botched blow resolves as a standard coup de grace)."
+page = 39
+
+# ------------------------------------------------------------------------------
+# Section 3: Alchemical Items & Optional Vile Spell Components (16, pp. 35, 45–46)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Feather Powder"
+name = "Feather Powder"
+cost_gp = 70.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Component"]
+summary = "Ground intelligent avian/celestial feathers: optional component doubling the duration of a flight spell as Extend Spell without raising slot level."
+page = 45
+
+[[equipment]]
+id = "Festering Bomb"
+name = "Festering Bomb"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+summary = "Thrown splash flask of diseased offal (10-ft. increment): direct hit and 5-ft. splash force Fortitude DC 12 or contract filth fever."
+page = 35
+
+[[equipment]]
+id = "Karras Stone Knife"
+name = "Karras Stone Knife"
+cost_gp = 250.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical"]
+summary = "Brittle volcanic-stone sacrificial dagger: grants +2 competence bonus on Knowledge (Religion) checks when conducting sacrifices."
+page = 35
+
+[[equipment]]
+id = "Violated Bomb"
+name = "Violated Bomb"
+cost_gp = 3000.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+summary = "Thrown unholy alchemical grenade (10-ft. increment): deals 2d6 vile damage on a direct hit and 2 points of vile splash damage within 5 ft."
+page = 35
+
+[[equipment]]
+id = "Weeping Stone"
+name = "Weeping Stone"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical"]
+summary = "Alchemical stone exuding despairing fumes: living creatures within 10 ft. take -1 morale penalty on saving throws (Will DC 12 negates)."
+page = 35
+
+[[equipment]]
+id = "Chromatic Dragon Heart"
+name = "Chromatic Dragon Heart"
+cost_gp = 6.0
+weight_lb = 2.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional spell component (fresh/preserved chromatic dragon heart): 30% chance to add +2d6 bonus damage to a damaging spell."
+page = 45
+
+[[equipment]]
+id = "Demon Heart"
+name = "Demon Heart"
+cost_gp = 18.0
+weight_lb = 1.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional spell component (fresh/preserved demon heart): 25% chance to increase a damaging spell's total damage by +10%."
+page = 45
+
+[[equipment]]
+id = "Devil Heart"
+name = "Devil Heart"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional spell component (fresh/preserved devil heart): 10% chance that the cast spell is retained in memory/slot without being expended."
+page = 45
+
+[[equipment]]
+id = "Humanoid Brain"
+name = "Humanoid Brain"
+cost_gp = 0.04
+weight_lb = 1.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional evil spell component: 50% chance to double the spell's range (as Enlarge Spell)."
+page = 45
+
+[[equipment]]
+id = "Humanoid Child Eye"
+name = "Humanoid Child Eye"
+cost_gp = 0.02
+weight_lb = 0.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional evil spell component: 20% chance to double the spell's duration (as Extend Spell)."
+page = 45
+
+[[equipment]]
+id = "Humanoid Finger"
+name = "Humanoid Finger"
+cost_gp = 0.01
+weight_lb = 0.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional evil spell component: 40% chance to grant a +1 profane bonus on the spell's attack roll."
+page = 45
+
+[[equipment]]
+id = "Humanoid Heart"
+name = "Humanoid Heart"
+cost_gp = 0.1
+weight_lb = 0.5
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional evil spell component: 10% chance to grant +2 effective caster level on the spell."
+page = 45
+
+[[equipment]]
+id = "Metallic Dragon Heart"
+name = "Metallic Dragon Heart"
+cost_gp = 7.0
+weight_lb = 2.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional evil spell component (15+ HD metallic dragon heart): 40% chance to increase the spell's saving throw DC by +1."
+page = 45
+
+[[equipment]]
+id = "Soul in Larval Form"
+name = "Soul in Larval Form"
+cost_gp = 250.0
+weight_lb = 1.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Lower-Planar petitioner larva: provides 10 XP toward magic item crafting or +2 saving throw DC as an optional spell component."
+page = 46
+
+[[equipment]]
+id = "Soul in Receptacle"
+name = "Soul in Receptacle"
+cost_gp = 200.0
+weight_lb = 0.5
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Trapped soul in gem/talisman: satisfies Soul spell components, provides 10 XP for magic crafting, or grants +10 profane bonus on CL checks vs. SR."
+page = 46
+
+[[equipment]]
+id = "Yugoloth Brain"
+name = "Yugoloth Brain"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Component", "Consumable"]
+summary = "Optional evil spell component: 10% chance that targets receive no saving throw against a spell that normally allows one."
+page = 46
+
+# ------------------------------------------------------------------------------
+# Section 4: Addictive Drugs (10, pp. 41–43)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Agony"
+name = "Agony (Liquid Pain)"
+cost_gp = 200.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Drug", "Component"]
+summary = "Distilled torture essence (Ingested Fort DC 18, Addiction Extreme): Initial stunned 1d4 rds & dazed 1d4+1 min; Secondary +1d4+1 enhancement Cha for 1d10x10 min; also usable for 3 XP magic crafting or +2 CL on an [Evil] spell."
+page = 42
+
+[[equipment]]
+id = "Baccaran"
+name = "Baccaran"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Pastelike hallucinogen (Ingested Fort DC 14, Addiction Low): Initial 1d4 Str damage; Secondary +1d4+1 enhancement Wis for 1d10+15 min (-4 checks vs. living creatures)."
+page = 42
+
+[[equipment]]
+id = "Devilweed"
+name = "Devilweed"
+cost_gp = 6.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Smoked wyvern-leaf tobacco (Inhaled Fort DC 15, Addiction Low): Initial 1 Wis damage; Secondary +2 alchemical Str for 1d3 hours (user acts shaken)."
+page = 42
+
+[[equipment]]
+id = "Luhix"
+name = "Luhix"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Abyssal wound-powder (Injury Fort DC 25, Addiction Vicious): Initial 1d2 damage to all 6 stats & wracking pain 1 min; Secondary +2 alchemical bonus to all 6 stats and pain immunity for 1d2 hours (2nd dose in 24 hr = Fort DC 25 or death)."
+page = 43
+
+[[equipment]]
+id = "Mordayn Vapor"
+name = "Mordayn Vapor"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Dreammist tea vapor (Inhaled Fort DC 17, Addiction High): Initial hypnotic visions 1d20+10 min; Secondary 1d4 Con and 1d4 Wis damage."
+page = 43
+
+[[equipment]]
+id = "Mushroom Powder"
+name = "Mushroom Powder"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Blue-cap fungus dust (Inhaled Fort DC 15, Addiction Medium): Initial +2 alchemical Int and Cha for 1 hour (-2 Wis, -2 Fort saves); Secondary 1 Str damage."
+page = 43
+
+[[equipment]]
+id = "Redflower Leaves"
+name = "Redflower Leaves"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Crushed crimson leaves (Ingested Fort DC 10, Addiction Low): for 10 min, spend a full-round action focusing on one target to gain +4 competence on your next attack roll that round."
+page = 43
+
+[[equipment]]
+id = "Sannish"
+name = "Sannish"
+cost_gp = 15.0
+weight_lb = 0.1
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Bluish wolf-milk liquor (Ingested Fort DC 9, Addiction Medium): Initial 1 Wis damage; Secondary complete immunity to pain-induced penalties for 1d4 hours (-2 initiative)."
+page = 43
+
+[[equipment]]
+id = "Terran Brandy"
+name = "Terran Brandy"
+cost_gp = 500.0
+weight_lb = 0.5
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Green fey-distilled spirit (Ingested Fort DC 19, Addiction Low): Initial +2 effective caster level for 1d20+20 min; Secondary 2 Constitution damage."
+page = 43
+
+[[equipment]]
+id = "Vodare"
+name = "Vodare"
+cost_gp = 40.0
+weight_lb = 0.0
+type_tags = ["Goods", "Consumable", "Drug"]
+summary = "Bitter brown powder (Ingested Fort DC 13, Addiction High): Initial +2 Intimidate and +2 morale on saves vs. fear, but -4 Bluff and Diplomacy for 1d4 hours."
+page = 43
+
+# ------------------------------------------------------------------------------
+# Section 5: Vermin, Fiendish & Vile Poisons + Psychic Poisons (43, pp. 44–45, 101)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Tiny Centipede Poison"
+name = "Tiny Centipede Poison"
+cost_gp = 40.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 11, Craft DC 15): primary 1 Dex, secondary 1 Dex."
+page = 44
+
+[[equipment]]
+id = "Medium Centipede Poison"
+name = "Medium Centipede Poison"
+cost_gp = 110.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 13, Craft DC 15): primary 1d3 Dex, secondary 1d3 Dex."
+page = 44
+
+[[equipment]]
+id = "Large Centipede Poison"
+name = "Large Centipede Poison"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 16, Craft DC 18): primary 1d4 Dex, secondary 1d4 Dex."
+page = 44
+
+[[equipment]]
+id = "Huge Centipede Poison"
+name = "Huge Centipede Poison"
+cost_gp = 210.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 18, Craft DC 20): primary 1d6 Dex, secondary 1d6 Dex."
+page = 44
+
+[[equipment]]
+id = "Gargantuan Centipede Poison"
+name = "Gargantuan Centipede Poison"
+cost_gp = 950.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 26, Craft DC 20): primary 1d8 Dex, secondary 1d8 Dex."
+page = 44
+
+[[equipment]]
+id = "Colossal Centipede Poison"
+name = "Colossal Centipede Poison"
+cost_gp = 2900.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 36, Craft DC 30): primary 2d6 Dex, secondary 2d6 Dex."
+page = 44
+
+[[equipment]]
+id = "Tiny Scorpion Venom"
+name = "Tiny Scorpion Venom"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 11, Craft DC 15): primary 1d2 Str, secondary 1d2 Str."
+page = 44
+
+[[equipment]]
+id = "Small Scorpion Venom"
+name = "Small Scorpion Venom"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 11, Craft DC 15): primary 1d3 Str, secondary 1d3 Str."
+page = 44
+
+[[equipment]]
+id = "Medium Scorpion Venom"
+name = "Medium Scorpion Venom"
+cost_gp = 175.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 15, Craft DC 18): primary 1d4 Str, secondary 1d4 Str."
+page = 44
+
+[[equipment]]
+id = "Huge Scorpion Venom"
+name = "Huge Scorpion Venom"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 26, Craft DC 25): primary 1d8 Str, secondary 1d8 Str."
+page = 44
+
+[[equipment]]
+id = "Gargantuan Scorpion Venom"
+name = "Gargantuan Scorpion Venom"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 36, Craft DC 32): primary 2d6 Str, secondary 2d6 Str."
+page = 44
+
+[[equipment]]
+id = "Colossal Scorpion Venom"
+name = "Colossal Scorpion Venom"
+cost_gp = 9000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 54, Craft DC 35): primary 2d8 Str, secondary 2d8 Str."
+page = 44
+
+[[equipment]]
+id = "Tiny Spider Venom"
+name = "Tiny Spider Venom"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 11, Craft DC 15): primary 1d2 Str, secondary 1d2 Str."
+page = 44
+
+[[equipment]]
+id = "Small Spider Venom"
+name = "Small Spider Venom"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 11, Craft DC 15): primary 1d3 Str, secondary 1d3 Str."
+page = 44
+
+[[equipment]]
+id = "Large Spider Venom"
+name = "Large Spider Venom"
+cost_gp = 175.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 16, Craft DC 18): primary 1d6 Str, secondary 1d6 Str."
+page = 44
+
+[[equipment]]
+id = "Huge Spider Venom"
+name = "Huge Spider Venom"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 22, Craft DC 20): primary 1d8 Str, secondary 1d8 Str."
+page = 44
+
+[[equipment]]
+id = "Gargantuan Spider Venom"
+name = "Gargantuan Spider Venom"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 31, Craft DC 26): primary 2d6 Str, secondary 2d6 Str."
+page = 44
+
+[[equipment]]
+id = "Colossal Spider Venom"
+name = "Colossal Spider Venom"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 35, Craft DC 28): primary 2d8 Str, secondary 2d8 Str."
+page = 44
+
+[[equipment]]
+id = "Bebilith Venom"
+name = "Bebilith Venom"
+cost_gp = 900.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 20, Craft DC 20): primary 1d6 Con, secondary 2d6 Con."
+page = 44
+
+[[equipment]]
+id = "Devilseye"
+name = "Devilseye"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 20, Craft DC 22): primary -1 Spell Resistance (1 hr), secondary -1d3 Spell Resistance (1 hr)."
+page = 44
+
+[[equipment]]
+id = "Lifebane"
+name = "Lifebane"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Vile injury poison (Fort DC 20, Craft DC 25): primary 1d6 vile Con damage, secondary 1d6 vile Con damage."
+page = 44
+
+[[equipment]]
+id = "Eyeblast"
+name = "Eyeblast"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Injury poison (Fort DC 22, Craft DC 23): primary blindness (1d4 hr), secondary permanent blindness."
+page = 44
+
+[[equipment]]
+id = "Balor Bile"
+name = "Balor Bile"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Contact poison (Fort DC 25, Craft DC 25): primary 1d6 Str, secondary 1d6 Str."
+page = 44
+
+[[equipment]]
+id = "Vilestar"
+name = "Vilestar"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Vile contact poison (Fort DC 24, Craft DC 34): primary 2d6 vile Str damage, secondary 2d6 vile Str damage."
+page = 44
+
+[[equipment]]
+id = "Sasson Juice"
+name = "Sasson Juice"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Contact poison (Fort DC 18, Craft DC 22): primary 1d4 Dex, secondary 1d4 Dex."
+page = 44
+
+[[equipment]]
+id = "Sufferfume"
+name = "Sufferfume"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Inhaled poison (Fort DC 20, Craft DC 21): primary 1 damage to all 6 ability scores, secondary 1 damage to all 6 ability scores."
+page = 44
+
+[[equipment]]
+id = "Urthanyk"
+name = "Urthanyk"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Inhaled poison (Fort DC 19, Craft DC 26): primary 1d6 Str, secondary 1d6 Str."
+page = 44
+
+[[equipment]]
+id = "Mist of Nourn"
+name = "Mist of Nourn"
+cost_gp = 7000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Inhaled poison (Fort DC 25, Craft DC 35): primary 1d8 Con, secondary 1d8 Con."
+page = 44
+
+[[equipment]]
+id = "Ishentav"
+name = "Ishentav"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Inhaled poison (Fort DC 13, Craft DC 25): primary 1d6 Str, secondary 1d6 Str."
+page = 44
+
+[[equipment]]
+id = "Burning Angel Wing Fumes"
+name = "Burning Angel Wing Fumes"
+cost_gp = 2800.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Inhaled poison (Fort DC 18, Craft DC 27): primary 1d6 Cha, secondary 2d6 Cha."
+page = 44
+
+[[equipment]]
+id = "Basilisk Breath"
+name = "Basilisk Breath"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+summary = "Inhaled poison (Fort DC 17, Craft DC 26): primary 1d6 Con, secondary 1d6 Con."
+page = 44
+
+[[equipment]]
+id = "Darin-Tasith"
+name = "Darin-Tasith (Psychic Poison)"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Creature psychic poison component (CL 7th): primary 1d6 Int, secondary 1d6 Int."
+page = 101
+
+[[equipment]]
+id = "Karadach"
+name = "Karadach (Psychic Poison)"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Creature psychic poison component (CL 7th): primary 1d6 Wis, secondary 1d6 Wis."
+page = 101
+
+[[equipment]]
+id = "Estadrach"
+name = "Estadrach (Psychic Poison)"
+cost_gp = 1800.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Creature psychic poison component (CL 9th): primary 1d8 Wis, secondary 2d6 Wis."
+page = 101
+
+[[equipment]]
+id = "Stradda"
+name = "Stradda (Psychic Poison)"
+cost_gp = 1600.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Creature or object psychic poison component (CL 8th): primary 1d6 Cha, secondary 1d6 Cha."
+page = 101
+
+[[equipment]]
+id = "Nishita"
+name = "Nishita (Psychic Poison)"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Object psychic poison component (CL 7th): primary 1d6 Int, secondary 1d6 Int."
+page = 101
+
+[[equipment]]
+id = "Vashita"
+name = "Vashita (Psychic Poison)"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Object psychic poison component (CL 7th): primary 1d6 Wis, secondary 1d6 Wis."
+page = 101
+
+[[equipment]]
+id = "Lanshita"
+name = "Lanshita (Psychic Poison)"
+cost_gp = 2200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Object psychic poison component (CL 11th): primary 2d6 Cha, secondary 2d6 Cha."
+page = 101
+
+[[equipment]]
+id = "Blue Unlyn"
+name = "Blue Unlyn (Psychic Poison)"
+cost_gp = 1600.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Area psychic poison component (CL 8th): primary 1d6 Int, secondary 1d6 Int."
+page = 101
+
+[[equipment]]
+id = "Red Unlyn"
+name = "Red Unlyn (Psychic Poison)"
+cost_gp = 1600.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Area psychic poison component (CL 8th): primary 1d6 Wis, secondary 1d6 Wis."
+page = 101
+
+[[equipment]]
+id = "Amber Unlyn"
+name = "Amber Unlyn (Psychic Poison)"
+cost_gp = 1600.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Area psychic poison component (CL 8th): primary 1d6 Cha, secondary 1d6 Cha."
+page = 101
+
+[[equipment]]
+id = "Violet Unlyn"
+name = "Violet Unlyn (Psychic Poison)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Area psychic poison component (CL 10th): primary 1d6 Int, secondary 2d6 Int."
+page = 101
+
+[[equipment]]
+id = "Black Unlyn"
+name = "Black Unlyn (Psychic Poison)"
+cost_gp = 2600.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Component", "Consumable"]
+summary = "Area psychic poison component (CL 13th): primary 1d6 Int, 1d6 Wis, and 1d6 Cha; secondary 1d6 Int, 1d6 Wis, and 1d6 Cha."
+page = 101
+
+# ------------------------------------------------------------------------------
+# Section 6: Exotic Rutterkin, Kython & Class Mundane Weapons/Armor (12)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Axe (Rutterkin Double)"
+name = "Rutterkin Double Axe"
+cost_gp = 60.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Double"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Axe (Rutterkin Double)"
+material = "Steel"
+summary = "Crescent-bladed Abyssal exotic double weapon (1d8/1d8, x3)."
+page = 171
+
+[[equipment]]
+id = "Snap-Tong"
+name = "Snap-Tong"
+cost_gp = 30.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Snap-Tong"
+material = "Steel"
+summary = "Spring-jawed rutterkin pincer polearm dealing 2d6 piercing damage and latching onto Medium or smaller foes in a grapple."
+page = 171
+
+[[equipment]]
+id = "Three-Armed Blade"
+name = "Three-Armed Blade"
+cost_gp = 25.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Slashing", "Thrown"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Three-Armed Blade"
+material = "Steel"
+summary = "Three-spoked rutterkin throwing star (20-ft. range increment, 1d10 slashing)."
+page = 171
+
+[[equipment]]
+id = "Razor Armor"
+name = "Razor Armor"
+cost_gp = 150.0
+weight_lb = 30.0
+armor_bonus = 4
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Standard"]
+slot = "body"
+proficiency = "Scale Mail"
+material = "Steel"
+summary = "Barbed razor-edged scale mail: deals 2d6 slashing damage automatically on a successful grapple check."
+page = 35
+
+[[equipment]]
+id = "Tatterdemalion"
+name = "Tatterdemalion"
+cost_gp = 0.0
+weight_lb = 20.0
+armor_bonus = 4
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Masterwork", "Specific"]
+slot = "body"
+proficiency = "Light"
+material = "Cloth"
+summary = "Masterwork rag-armor woven by a 3rd-level+ Cancer Mage (+4 armor AC, +5 max Dex, -1 ACP, 15% ASF; functions as padded armor for anyone else)."
+page = 53
+
+[[equipment]]
+id = "Kython Boneblade"
+name = "Kython Boneblade"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Kython"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Boneblade"
+summary = "Bio-organic serrated bone sword grown by kythons (+1 masterwork attack bonus, 1d10 slashing, 19-20/x2)."
+page = 178
+
+[[equipment]]
+id = "Kython Mouth Launcher"
+name = "Kython Mouth Launcher"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Kython"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Mouth Launcher"
+summary = "Extendable inner-jaw bio-weapon lunging from a kython's maw for 2d6 piercing damage."
+page = 178
+
+[[equipment]]
+id = "Kython Mucus Pod"
+name = "Kython Mucus Pod"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Thrown", "Kython"]
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Mucus Pod"
+summary = "Bio-organic pod launching hardening resin (20-ft. increment) that entangles and glues targets (Ref DC 16)."
+page = 178
+
+[[equipment]]
+id = "Kython Acid Spitter"
+name = "Kython Acid Spitter"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Kython"]
+damage = "3d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Acid Spitter"
+summary = "Shoulder-mounted kython bio-gland firing a 10-ft.-increment ranged touch glob dealing 3d6 acid damage."
+page = 178
+
+[[equipment]]
+id = "Kython Bone Shard Crossbow"
+name = "Kython Bone Shard Crossbow"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Piercing", "Kython"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Bone Shard Crossbow"
+summary = "Living kython crossbow firing venomous bone shards (20-ft. increment, 1d8 piercing + kython poison)."
+page = 178
+
+[[equipment]]
+id = "Kython Extra Armor"
+name = "Kython Extra Armor"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Goods", "Kython"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_vile_darkness", reason = "Kython Extra Armor" } } }, source = { source = "book_of_vile_darkness", reason = "Kython Extra Armor" } },
+]
+summary = "Thickened chitinous kython carapace bio-weapon granting +2 natural armor bonus."
+page = 178
+
+[[equipment]]
+id = "Kython Phase Organ"
+name = "Kython Phase Organ"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Goods", "Kython"]
+summary = "Slaughterking/slaymaster bio-organ (+1 CR) allowing the kython to shift incorporeal or corporeal 1/round as a free action."
+page = 178

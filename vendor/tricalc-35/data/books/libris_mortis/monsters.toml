@@ -1,0 +1,875 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Libris Mortis: The Book of the Dead — Templates & Monsters (Ch. 6, pp. 83–132)
+#   - Section 1: Playable & Monster Templates (11, pp. 99–129)
+#   - Section 2: Monsters & Playable Deathlock Race (38, pp. 83–132)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Templates (11, pp. 99–129)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Necropolitan"
+name = "Necropolitan"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 0
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Resist Control (+2 profane Will vs. Control Undead)" }, source = { source = "LM p.114", reason = "Necropolitan Resist Control" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +2 (Ex)" }, source = { source = "LM p.114", reason = "Necropolitan Turn Resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Unnatural Resilience (Ex)" }, source = { source = "LM p.114", reason = "Necropolitan natural HP/ability healing" } },
+]
+summary = "Acquired undead template for any humanoid or monstrous humanoid undergoing the 24-hour Ritual of Crucimigration (3,000 gp fee; loses 1 level + 1,000 XP). Type becomes Undead (Augmented) with all HD converted to d12s (Con —), retaining class features and gaining Turn Resistance +2, Resist Control (+2 profane bonus on Will saves vs. Control Undead), and Unnatural Resilience (heals HP and ability damage naturally like a living creature). Level Adjustment +0."
+page = 114
+
+[[templates]]
+id = "Evolved Undead"
+name = "Evolved Undead"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 2, CHA = 2 }
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { stat = { stat = "INT", min = 3 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "EvolvedUndeadAC", source = { source = "LM p.100", reason = "Evolved Undead AC bonus" } } }, source = { source = "LM p.100", reason = "Evolved Undead AC bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 3 (Ex)" }, source = { source = "LM p.100", reason = "Evolved Undead Fast Healing 3" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Evolved Spell-Like Ability 1/day" }, source = { source = "LM p.100", reason = "Evolved Undead 1/day SLA" } },
+]
+summary = "Repeatable acquired template for any intelligent undead (Int 3+): gains +2 Cha (+2 Str and +1 natural armor if corporeal, or +1 deflection AC if incorporeal), Fast Healing 3, and one 1/day spell-like ability rolled/selected from the Evolved Undead table (CL = HD). CR +1; Level Adjustment +1 per application."
+page = 99
+
+[[templates]]
+id = "Ghost Brute"
+name = "Ghost Brute"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { CHA = 8 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.102", reason = "Ghost Brute stealth" } } }, source = { source = "LM p.102", reason = "Ghost Brute stealth" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.102", reason = "Ghost Brute senses" } } }, source = { source = "LM p.102", reason = "Ghost Brute senses" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.102", reason = "Ghost Brute senses" } } }, source = { source = "LM p.102", reason = "Ghost Brute senses" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.102", reason = "Ghost Brute senses" } } }, source = { source = "LM p.102", reason = "Ghost Brute senses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Manifestation (Su), Rejuvenation (Su), & Turn Resistance +2 (Ex)" }, source = { source = "LM p.102", reason = "Ghost Brute traits" } },
+]
+summary = "Acquired incorporeal undead template for animals, low-Int magical beasts (Int 1–2), or plants with Cha >= 6 (fly 30 ft. perfect). Type becomes Undead (Augmented, Incorporeal), Cha +8, deflection AC = max(Cha, +1), Manifestation, Rejuvenation, Turn Resistance +2, and 1–3 Ghost Brute special attacks (Bloodcurdling Howl, Corrupting Touch, Loom, Slavering Doom). CR +2."
+page = 101
+
+[[templates]]
+id = "Gravetouched Ghoul"
+name = "Gravetouched Ghoul"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 4, INT = 2, WIS = 4, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "GravetouchedGhoulNA", source = { source = "LM p.103", reason = "Gravetouched Ghoul natural armor" } } }, source = { source = "LM p.103", reason = "Gravetouched Ghoul natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ghoul Fever (Su), Paralysis (Ex), Turn Resistance +2 (Ex), & Multiattack" }, source = { source = "LM p.103", reason = "Gravetouched Ghoul traits" } },
+]
+summary = "Acquired undead template blessed by Doresain for corporeal aberrations, fey, giants, humanoids, or monstrous humanoids with Int/Wis/Cha >= 3. Type becomes Undead (Augmented, d12 HD); gains Str +2, Dex +4, Int +2, Wis +4, Cha +2, +2 natural armor, bite + 2 claws with Paralysis (1d4+1 rds, elves immune) and Ghoul Fever, Multiattack bonus feat, and Turn Resistance +2. CR +1 (or +2 at 4+ HD); Level Adjustment +2."
+page = 103
+
+[[templates]]
+id = "Half-Vampire"
+name = "Half-Vampire"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, CHA = 2 }
+damage_reduction = ["5/silver or magic"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "HalfVampireNA", source = { source = "LM p.106", reason = "Half-Vampire natural armor" } } }, source = { source = "LM p.106", reason = "Half-Vampire natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.106", reason = "Half-Vampire racial skill" } } }, source = { source = "LM p.106", reason = "Half-Vampire racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.106", reason = "Half-Vampire racial skill" } } }, source = { source = "LM p.106", reason = "Half-Vampire racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.106", reason = "Half-Vampire racial skill" } } }, source = { source = "LM p.106", reason = "Half-Vampire racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.106", reason = "Half-Vampire racial skill" } } }, source = { source = "LM p.106", reason = "Half-Vampire racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.106", reason = "Half-Vampire racial skill" } } }, source = { source = "LM p.106", reason = "Half-Vampire racial skill" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 1 (below half HP), Cold/Electricity Resistance 5, & Improved Initiative" }, source = { source = "LM p.106", reason = "Half-Vampire traits" } },
+]
+summary = "Inherited template for any living humanoid or monstrous humanoid of vampiric parentage: retains base type, gains Str +2, Dex +2, Cha +2, +2 natural armor, slam attack, DR 5/silver or magic, Fast Healing 1 (when at 1 HP to half max HP), Cold and Electricity Resistance 5, Improved Initiative, +2 racial Bluff/Hide/Listen/Move Silently/Spot, and one chosen vampiric gift (Blood Drain [with Blood Dependency], Charm Gaze, or Children of the Night). CR +1 (or +2 at 6+ HD); Level Adjustment +2."
+page = 106
+
+[[templates]]
+id = "Hooded Pupil"
+name = "Hooded Pupil"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = 2, WIS = 2, CHA = 2 }
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "HoodedPupilNA", source = { source = "LM p.108", reason = "Hooded Pupil natural armor" } } }, source = { source = "LM p.108", reason = "Hooded Pupil natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } } }, source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } } }, source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } } }, source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } } }, source = { source = "LM p.108", reason = "Hooded Pupil racial skill" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Drink Blood (Su), Clutch of Orcus 1/day (Sp), Spider Climb (Su), & Cold Resistance 5" }, source = { source = "LM p.108", reason = "Hooded Pupil traits" } },
+]
+summary = "Acquired template for living corporeal giants or humanoids initiated as mortal disciples of undead masters: retains living type, gains Str +2, Wis +2, Cha +2, +2 natural armor, Cold Resistance 5, Spider Climb at will, Clutch of Orcus 1/day, Drink Blood (1d4 Con drain + 5 temp HP on pin), Alertness, Improved Initiative, Lightning Reflexes, and +2 racial Hide/Listen/Move Silently/Spot. CR +1; Level Adjustment +2."
+page = 108
+
+[[templates]]
+id = "Mummified Creature"
+name = "Mummified Creature"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 3
+ability_adjustments = { STR = 8, INT = -4, WIS = 4, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/-"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Despair (Su), Mummy Rot (Su), & Vulnerability to Fire (Ex)" }, source = { source = "LM p.110", reason = "Mummified Creature traits" } },
+]
+summary = "Acquired undead template for corporeal aberrations, animals (cohort), dragons, fey, giants, humanoids, magical beasts, or monstrous humanoids. Type becomes Undead (Augmented, d12 HD), land speed -10 ft. (min 10 ft.), natural armor min +10 (or +4 above base), Str +8, Int -4 (min 1), Wis +4, Cha +4, DR 5/-, slam with Mummy Rot, Despair aura, Toughness, and Vulnerability to Fire. CR +3; Level Adjustment +4."
+page = 110
+
+[[templates]]
+id = "Necromental"
+name = "Necromental"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "NecromentalNA", source = { source = "LM p.112", reason = "Necromental natural armor" } } }, source = { source = "LM p.112", reason = "Necromental natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Energy Drain (Su), Create Spawn (Su), Fast Healing 3 (Ex), & Great Fortitude" }, source = { source = "LM p.112", reason = "Necromental traits" } },
+]
+summary = "Acquired undead template for any Elemental (retains Air/Earth/Fire/Water subtype). Type becomes mindless NE Undead (Augmented, Int —, Wis 10, Cha 1), +3 natural armor, slam bestows 1 negative level (Fort DC 10 + 1/2 HD), Create Spawn (slain elementals become necromentals), Fast Healing 3, and Great Fortitude. CR +1."
+page = 112
+
+[[templates]]
+id = "Revived Fossil"
+name = "Revived Fossil"
+kind = "acquired"
+playability = "non_playable"
+ability_adjustments = { DEX = -2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/adamantine"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Cold (Ex) & Petrified Stone Skeleton" }, source = { source = "LM p.118", reason = "Revived Fossil traits" } },
+]
+summary = "Acquired mindless undead template for fossilized corporeal creatures with skeletal systems (Int —, Wis 10, Cha 1, Dex -2). Loses flight/class features; gains size-based natural armor (+6 Tiny to +30 Colossal) and construct-style bonus HP (+10 Small to +80 Colossal), 2 claws, Immunity to Cold, and DR 10/adamantine. CR scales by HD (1 to 11)."
+page = 118
+
+[[templates]]
+id = "Swarm-Shifter"
+name = "Swarm-Shifter"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Swarm Form (Su)" }, source = { source = "LM p.123", reason = "Swarm-Shifter alternate swarm form" } },
+]
+summary = "Acquired template (repeatable for additional swarm forms) for any corporeal undead with Int >= 3: increases all base movement speeds by +10 ft. and grants standard-action Swarm Form (Su) to disperse into and reform from a specific undead swarm (undead bat, beetle, centipede, fly, locust, maggot, rat, scorpion, spider, or tomb mote swarm). CR +1 (+2 for tomb mote swarm)."
+page = 123
+
+[[templates]]
+id = "Umbral Creature"
+name = "Umbral Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Strength Damage Touch (Su), Create Spawn (Su), & Turn Resistance +2 (Ex)" }, source = { source = "LM p.128", reason = "Umbral Creature traits" } },
+]
+summary = "Acquired incorporeal shadow-undead template for corporeal aberrations, animals, dragons, giants, magical beasts, monstrous humanoids, plants, or vermin with Cha >= 8 (fly 40 ft. good). Gains deflection AC = max(Cha, +1), incorporeal touch dealing size-scaled Strength damage (1d4 Tiny to 2d8 Huge+; 0 Str slays and spawns new umbral creature), Inescapable Craving (Strength), and Turn Resistance +2. CR +2."
+page = 128
+
+# ------------------------------------------------------------------------------
+# Section 2: Monsters & Playable Deathlock Race (38, pp. 83–132)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Angel of Decay"
+name = "Angel of Decay"
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 26, DEX = 4, INT = 10, WIS = 10, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 26
+racial_hit_die = 12
+damage_reduction = ["10/adamantine and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.83", reason = "Angel of Decay natural armor" } } }, source = { source = "LM p.83", reason = "Angel of Decay natural armor" } },
+]
+summary = "Large CE Undead (CR 15; fly 50 ft. good; Space/Reach 10 ft./10 ft.). 2 claws (2d6+13) and 2 wing slams (1d6+6) with Rotting Touch (1d6 vile damage, heals Angel 5 HP); 15-ft. Rotting Aura (5d6 rot damage/rd, Ref DC 27 half), Unholy Grace (+Cha deflection AC and saves), Immunity to Acid and Cold, DR 10/adamantine and magic, SR 24."
+page = 83
+
+[[races]]
+id = "Atropal Scion"
+name = "Atropal Scion"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 4, INT = 6, WIS = 12, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.84", reason = "Atropal Scion natural armor" } } }, source = { source = "LM p.84", reason = "Atropal Scion natural armor" } },
+]
+summary = "Medium CE Undead fragment of a stillborn godling (CR 11; fly 30 ft. perfect). Bleeding touch deals 1d6 Con drain; 60-ft. Negative Energy Aura (-2 negative levels to living, +2 turn resistance/Fast Healing 5 to undead), 30-ft. Death Gaze (1d4 negative levels, Fort DC 19), Rebuke/Command Undead as 9th-level Cleric, Unholy Grace, Fast Healing 5, Turn Resistance +4, DR 10/adamantine, SLAs (Animate Dead, Cone of Cold, Create Undead, Desecrate, Plane Shift, Teleport)."
+page = 84
+
+[[races]]
+id = "Blaspheme"
+name = "Blaspheme"
+size = "M"
+speed_feet = 40
+creature_type = "Undead"
+ability_adjustments = { STR = 18, DEX = 2, INT = -6, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.85", reason = "Blaspheme natural armor" } } }, source = { source = "LM p.85", reason = "Blaspheme natural armor" } },
+]
+summary = "Medium NE Undead created atop desecrated altars (CR 9). Bite (2d6+13) inflicts Blasphemous Contact (1d6 Str damage, Fort DC 19; Inescapable Craving for flesh); Erratic Charge (+2 dodge AC while charging), Immunity to Cold, Turn Resistance +4, DR 5/slashing."
+page = 85
+
+[[races]]
+id = "Bleakborn"
+name = "Bleakborn"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 12, DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.86", reason = "Bleakborn ice-crusted hide" } } }, source = { source = "LM p.86", reason = "Bleakborn ice-crusted hide" } },
+]
+summary = "Medium NE Undead (Cold) (CR 7). Slam (1d6+9 + 2d6 cold); 30-ft. Heat-Draining Aura deals 2d6 cold/rd to living creatures and heals the Bleakborn 2 HP per victim (up to 80 temp HP), Contingent Healing 10, Fire Lover (fire heals 1 HP per 3 fire damage instead of Cold vulnerability), Create Spawn, Turn Resistance +2."
+page = 86
+
+[[races]]
+id = "Blood Amniote"
+name = "Blood Amniote"
+size = "H"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 8, DEX = 10, WIS = -8, CHA = -8 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+damage_reduction = ["10/-"]
+summary = "Huge mindless NE oozelike Undead sac of congealed blood (CR 9; climb 20 ft.; Space/Reach 15 ft./10 ft.). Slam (2d6+6 + 1d4 Con drain); Blood Call (60-ft. burst draws blood from wounded foes for 1d4 Con drain, Fort DC 15), Fast Healing 5, Self-Spawn (splits into two smaller amniotes at 0 HP unless slain by fire/positive energy), DR 10/-."
+page = 87
+
+[[races]]
+id = "Bloodmote Cloud"
+name = "Bloodmote Cloud"
+size = "F"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -9, DEX = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+summary = "Fine mindless NE Undead (Swarm) of blood-drinking undead mosquitoes (CR 6; fly 20 ft. good; Space/Reach 10 ft./0 ft.). Swarm attack (2d6) plus Blood Drain (1d3 Con damage/rd) and Distraction (Fort DC 15), weapon damage immunity, Diet Dependent (blood)."
+page = 88
+
+[[races]]
+id = "Bone Rat Swarm"
+name = "Bone Rat Swarm"
+size = "T"
+speed_feet = 15
+creature_type = "Undead"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+summary = "Tiny mindless NE Undead (Swarm) of skeletal rats (CR 3; climb 15 ft.; Space/Reach 10 ft./0 ft.). Swarm attack (1d6), Distraction (Fort DC 12), half damage from slashing and piercing weapons, Immunity to Cold, DR 5/bludgeoning."
+page = 88
+
+[[races]]
+id = "Boneyard"
+name = "Boneyard"
+size = "H"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 20, DEX = 4, INT = 8, WIS = 10, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.89", reason = "Boneyard natural armor" } } }, source = { source = "LM p.89", reason = "Boneyard natural armor" } },
+]
+summary = "Huge CE serpentine mass of animated bones (CR 14; fly 60 ft. good; Space/Reach 15 ft./10 ft.). Bite (2d8+15) with Improved Grab, Bone Subsumption (rips 2d4 Str/Dex/Con drain of bones from grappled victim) and Utter Subsumption, Summon Skeletons (35 HD/day), Fast Healing 10, Immunity to Cold, DR 10/-, SR 24."
+page = 89
+
+[[races]]
+id = "Brain in a Jar"
+name = "Brain in a Jar"
+size = "T"
+speed_feet = 0
+creature_type = "Undead"
+ability_adjustments = { DEX = 4, INT = 6, WIS = 2, CHA = 6 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "LM p.90", reason = "Brain in a Jar telekinetic deflection" } } }, source = { source = "LM p.90", reason = "Brain in a Jar telekinetic deflection" } },
+]
+summary = "Tiny Evil/Neutral preserved psionic-like Undead brain (CR 4; fly 30 ft. good; Str —). Mind Thrust (3d10, Will DC 14), Rebuke/Command Undead as 3rd-level Cleric, Madness backlash, Turn Resistance +4, Telepathy 100 ft., and psi/SLAs (3/day Suggestion, Telekinesis; 1/day Dominate Person)."
+page = 90
+
+[[races]]
+id = "Carcass Eater"
+name = "Carcass Eater"
+size = "S"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = -2, DEX = 6, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.91", reason = "Carcass Eater natural armor" } } }, source = { source = "LM p.91", reason = "Carcass Eater natural armor" } },
+]
+summary = "Small graveyard-burrowing scavenger Animal (CR 1/2; burrow 10 ft.). Bite (1d4-1) and 2 claws (1d2-1); Blood Frenzy (+2 Str and +2 Con until combat ends upon dealing damage), Scent, Track, Weapon Finesse."
+page = 91
+
+[[races]]
+id = "Cinderspawn"
+name = "Cinderspawn"
+size = "L"
+speed_feet = 50
+creature_type = "Undead"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 2, DEX = 10, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.91", reason = "Cinderspawn natural armor" } } }, source = { source = "LM p.91", reason = "Cinderspawn natural armor" } },
+]
+summary = "Large CE Undead (Fire) born of creatures slain on the Elemental Plane of Fire (CR 6; Space/Reach 10 ft./10 ft.). Slam (1d8+1 + 2d6 cold frostfire + 1d6 Cha drain, Will DC 18), Frostfire Shield (attackers take 1d6+10 cold), Elemental Turning Vulnerability (Water clerics), Immunity to Fire, Vulnerability to Cold."
+page = 91
+
+[[races]]
+id = "Corpse Rat Swarm"
+name = "Corpse Rat Swarm"
+size = "T"
+speed_feet = 15
+creature_type = "Undead"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -6, DEX = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+summary = "Tiny mindless NE Undead (Swarm) of rotting zombie rats (CR 4; climb 15 ft.; Space/Reach 10 ft./0 ft.). Swarm attack (2d6) plus Filth Fever disease (Fort DC 14) and Distraction (Fort DC 14), half damage from piercing/bludgeoning, DR 5/slashing."
+page = 92
+
+[[races]]
+id = "Crypt Chanter"
+name = "Crypt Chanter"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 8, INT = 4, WIS = 4, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.93", reason = "Incorporeal deflection AC" } }, source = { source = "LM p.93", reason = "Incorporeal deflection AC" } },
+]
+summary = "Medium CE Undead (Incorporeal) (CR 7; fly 30 ft. good). Incorporeal touch (1d4); Draining Melody enthralls hearing creatures within 60 ft. (Will DC 18) and bestows 1 negative level per round listened (slain victims spawn new crypt chanters), Daylight Powerlessness, Turn Resistance +2."
+page = 93
+
+[[races]]
+id = "Deathlock"
+name = "Deathlock"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { DEX = 4, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 12
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.94", reason = "Deathlock natural armor" } } }, source = { source = "LM p.94", reason = "Deathlock natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2 (Ex)" }, source = { source = "LM p.94", reason = "Deathlock Turn Resistance" } },
+]
+summary = "Medium Undead spellcaster corpse animated by residual arcane knowledge (CR 3; 3d12 RHD + LA +3; advances by character class). Dex +4, Int +4, Wis +2, Cha +4, +1 natural armor, Turn Resistance +2, and innate SLAs (at will: Detect Magic, Inflict Minor Wounds, Read Magic; 3/day: Cause Fear, Magic Missile, Summon Monster I; 2/day: Death Knell, Ghoul Glyph). Favored Class: Sorcerer."
+page = 94
+
+[[races]]
+id = "Desiccator"
+name = "Desiccator"
+size = "S"
+speed_feet = 20
+creature_type = "Undead"
+subtypes = ["Water"]
+ability_adjustments = { STR = 6, DEX = 2, INT = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.94", reason = "Desiccator natural armor" } } }, source = { source = "LM p.94", reason = "Desiccator natural armor" } },
+]
+summary = "Small NE Undead (Water) born on the Elemental Plane of Water (CR 2; swim 60 ft.). Slam (1d6+4) with Fatiguing Touch (Fort DC 13), 15-ft. cone Desiccating Breath every 1d4 rds (2d6 dehydration damage, 4d6 vs. water/plant creatures, Fort DC 15 half), Elemental Turning Vulnerability (Fire clerics)."
+page = 94
+
+[[races]]
+id = "Dire Maggot"
+name = "Dire Maggot"
+size = "L"
+speed_feet = 30
+creature_type = "Vermin"
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.95", reason = "Dire Maggot natural armor" } } }, source = { source = "LM p.95", reason = "Dire Maggot natural armor" } },
+]
+summary = "Large mindless carrion Vermin (CR 2; Space/Reach 10 ft./5 ft.). Bite (1d8+4) secretes Paralytic Saliva (paralyzes 1d4 rounds, Fort DC 15 negates), Scent, Vermin traits."
+page = 95
+
+[[races]]
+id = "Dream Vestige"
+name = "Dream Vestige"
+size = "H"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 10, INT = 8, WIS = 10, CHA = 10 }
+vision = ["Blindsight (120 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.96", reason = "Dream Vestige deflection AC" } }, source = { source = "LM p.96", reason = "Dream Vestige deflection AC" } },
+]
+summary = "Huge CE Undead (Incorporeal) nightmare entity (CR 16; fly 40 ft. perfect; Space/Reach 15 ft./20 ft.). 4 incorporeal tendrils (3d6 + 1d4 Int damage) with Form Consumption (absorbs victims reduced to 0 Int for +10 temp HP/HD), Desecrating Aura, Frightful Presence (DC 23), Dream Travel, Self-Spawn, DR 10/-, SR 28."
+page = 96
+
+[[races]]
+id = "Entomber"
+name = "Entomber"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 12, INT = -4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+damage_reduction = ["5/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.97", reason = "Entomber natural armor" } } }, source = { source = "LM p.97", reason = "Entomber natural armor" } },
+]
+summary = "Medium LE grave-digging Undead (CR 5; burrow 10 ft.). Slam (1d6+9) with Entomb (drives Large or smaller target underground to suffocate on failed Reflex DC 20) and Exhume (surfaces buried corpses up to 20 ft. deep), DR 5/silver."
+page = 97
+
+[[races]]
+id = "Entropic Reaper"
+name = "Entropic Reaper"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 18, DEX = 4, WIS = 10, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 12
+damage_reduction = ["10/cold iron and lawful"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.98", reason = "Entropic Reaper natural armor" } } }, source = { source = "LM p.98", reason = "Entropic Reaper natural armor" } },
+]
+summary = "Medium CE Undead (Chaotic, Extraplanar) from the Negative Energy Plane (CR 12). Master of the Scythe (+5 attack/damage with any scythe) and Entropic Blade (scythe hits inflict negative-energy dissolution for 2d6/rd until Fort DC 21 passes), Plane Shift 1/day, Fast Healing 10, DR 10/cold iron and lawful, SR 22."
+page = 98
+
+[[races]]
+id = "Forsaken Shell"
+name = "Forsaken Shell"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 10, DEX = 2 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.100", reason = "Forsaken Shell natural armor" } } }, source = { source = "LM p.100", reason = "Forsaken Shell natural armor" } },
+]
+summary = "Medium CE Undead animated flayed skin (CR 6; burrow 15 ft.). Skin slap (1d6+7) with Improved Grab and Constrict (1d6+7 + suffocation), Create Spawn (skinned humanoids rise as forsaken shells + zombies), +4 racial Hide."
+page = 100
+
+[[races]]
+id = "Grave Dirt Golem"
+name = "Grave Dirt Golem"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["5/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.105", reason = "Grave Dirt Golem natural armor" } } }, source = { source = "LM p.105", reason = "Grave Dirt Golem natural armor" } },
+]
+summary = "Large mindless Construct formed of graveyard soil (CR 9; Space/Reach 10 ft./10 ft.). 2 slams (2d8+6) inflicting Soiled Wound (+2d6 negative energy damage; heals undead), Berserk, Immunity to Magic (Move Earth drives back/deals 3d12; Disintegrate slows; Earthquake heals), DR 5/adamantine and bludgeoning."
+page = 105
+
+[[races]]
+id = "Tombstone Golem"
+name = "Tombstone Golem"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 18, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.105", reason = "Tombstone Golem natural armor" } } }, source = { source = "LM p.105", reason = "Tombstone Golem natural armor" } },
+]
+summary = "Large mindless Construct carved from consecrated/desecrated gravestones (CR 13; variant Stone Golem; Space/Reach 10 ft./10 ft.). 2 slams (2d10+9), free-action Slay Living 1/1d4 rounds on slam hit (Fort DC 17 or die), Immunity to Magic, DR 10/adamantine."
+page = 105
+
+[[races]]
+id = "Hulking Corpse"
+name = "Hulking Corpse"
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 16, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.109", reason = "Hulking Corpse natural armor" } } }, source = { source = "LM p.109", reason = "Hulking Corpse natural armor" } },
+]
+summary = "Large mindless CE Undead juggernaut (CR 9; Space/Reach 10 ft./10 ft.). 2 claws (1d8+8) and bite (2d6+4) with Improved Grab and Rend (2d8+12), Turn Resistance +4, DR 5/bludgeoning and magic."
+page = 109
+
+[[races]]
+id = "Murk"
+name = "Murk"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.112", reason = "Murk deflection AC" } }, source = { source = "LM p.112", reason = "Murk deflection AC" } },
+]
+summary = "Medium CE Undead (Incorporeal) blot of murky gloom (CR 3; fly 30 ft. good). Incorporeal touch drains 1d4 Wisdom (heals Murk 5 HP) and inflicts Confer Negative Energy (victim is harmed by positive energy and healed by negative energy for 1 min, Will DC 12), Inescapable Craving (Wisdom)."
+page = 112
+
+[[races]]
+id = "Plague Blight"
+name = "Plague Blight"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 8, DEX = 10, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.115", reason = "Plague Blight natural armor" } } }, source = { source = "LM p.115", reason = "Plague Blight natural armor" } },
+]
+summary = "Medium Evil Undead born from magical plague victims (CR 6). Slam (1d8+6) inflicts supernatural Gangrenous Touch rot (2d6 dmg/rd until cured or dead -> crumbles to dust, Fort DC 15), 10-ft. Gangrenous Stench (nauseated, Fort DC 15), Resistant to Blows (halves bludgeoning damage), Turn Resistance +2, DR 5/slashing."
+page = 115
+
+[[races]]
+id = "Quell"
+name = "Quell"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.116", reason = "Quell deflection AC" } }, source = { source = "LM p.116", reason = "Quell deflection AC" } },
+]
+summary = "Medium LE Undead (Incorporeal) divine-magic suppressor (CR 3; fly 60 ft. good). Incorporeal touch (1d4 + 1d4 Cha damage); Intercession & Coupled Intercession (pack of quells makes turning check to sever divine casters within 60 ft. from deity spellcasting/turning for 24 hrs), Daylight Powerlessness, Turn Resistance +4."
+page = 116
+
+[[races]]
+id = "Raiment"
+name = "Raiment"
+size = "S"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 4, WIS = 2, CHA = -4 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.117", reason = "Raiment natural armor" } } }, source = { source = "LM p.117", reason = "Raiment natural armor" } },
+]
+summary = "Small mindless NE Undead animated burial garment of a murder victim (CR 1). 2 coat sleeves (1d2+3) with Improved Grab, Engulf/Wrap (transfers half of damage taken to enveloped victim), and Constrict (1d2+3), DR 5/magic."
+page = 117
+
+[[races]]
+id = "Skin Kite"
+name = "Skin Kite"
+size = "S"
+speed_feet = 10
+creature_type = "Undead"
+ability_adjustments = { DEX = 8, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+summary = "Small NE Undead flying membrane of stolen skin (CR 3; fly 40 ft. good; Space/Reach 2.5 ft./0 ft.). Touch (1d4) with Meld and Steal Skin (1d4 Cha drain/rd; at 0 Cha tears off victim's skin to Launch Kite spawning a new skin kite), Diet Dependent (skin)."
+page = 119
+
+[[races]]
+id = "Skirr"
+name = "Skirr"
+size = "H"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 12, DEX = 4, INT = -8, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.120", reason = "Skirr natural armor" } } }, source = { source = "LM p.120", reason = "Skirr natural armor" } },
+]
+summary = "Huge NE winged gargoyle-like Undead predator (CR 7; fly 50 ft. average; Space/Reach 15 ft./10 ft.). Bite (2d8+6) and 2 claws (2d6+3) with Improved Grab and Tear Flesh, Flyby Attack, Diet Dependent (meat)."
+page = 120
+
+[[races]]
+id = "Skulking Cyst"
+name = "Skulking Cyst"
+size = "S"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { DEX = 8, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.120", reason = "Skulking Cyst natural armor" } } }, source = { source = "LM p.120", reason = "Skulking Cyst natural armor" } },
+]
+summary = "Small CE Undead mass of viscera spawned by ruptured necrotic cysts (CR 4; climb 30 ft., swim 30 ft.). 2 intestine loops (1d4) with Attach, Blood Drain (1d4 Con), and Necrotic Cyst implantation (1/day, Fort DC 15); Darkness 3/day, Fire Resistance 5, Turn Resistance +2, +8 racial Hide/Move Silently."
+page = 120
+
+[[races]]
+id = "Slaughter Wight"
+name = "Slaughter Wight"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 14, DEX = 10, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.121", reason = "Slaughter Wight natural armor" } } }, source = { source = "LM p.121", reason = "Slaughter Wight natural armor" } },
+]
+summary = "Medium CE apex Wight (CR 8). Vicious Slam (1d8+10, 17–20/x3 with Augmented Critical) bestowing 2 negative levels per hit (4 on crit; Fort DC 22) and triggering Death Master & Eviscerator fear bursts; Create Spawn (wights), +8 racial Move Silently."
+page = 121
+
+[[races]]
+id = "Slaymate"
+name = "Slaymate"
+size = "S"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.122", reason = "Slaymate natural armor" } } }, source = { source = "LM p.122", reason = "Slaymate natural armor" } },
+]
+summary = "Small NE child-like Undead born of caregiver betrayal (CR 2). Bite (1d3+1) transmits supernatural Pale Wasting disease (Fort DC 14); Pale Aura reduces metamagic spell-slot level cost by -1 (min +0 above base spell level) for any Necromancy spell prepared or cast within 10 ft."
+page = 122
+
+[[races]]
+id = "Spectral Lyrist"
+name = "Spectral Lyrist"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.123", reason = "Spectral Lyrist deflection AC" } }, source = { source = "LM p.123", reason = "Spectral Lyrist deflection AC" } },
+]
+summary = "Medium CE Undead (Incorporeal) ghostly minstrel (CR 4; fly 60 ft. good). Incorporeal touch drains 1d4 Charisma (Fort DC 18 negates); Bardic Music as 4th-level Bard (Fascinate, Inspire Competence, Inspire Courage +1, Suggestion), Alter Appearance (Disguise Self at will), Inescapable Craving (Charisma)."
+page = 123
+
+[[races]]
+id = "Tomb Mote"
+name = "Tomb Mote"
+size = "T"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = -2, DEX = 6, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+damage_reduction = ["2/cold iron or magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.128", reason = "Tomb Mote natural armor" } } }, source = { source = "LM p.128", reason = "Tomb Mote natural armor" } },
+]
+summary = "Tiny CE grave-filth Undead (CR 2; swim 20 ft.; Space/Reach 2.5 ft./0 ft.). Bite (1d4-1) transmits Corpse Blisters disease (Fort DC 13), Quickness (extra move or standard action every round as continuous Haste), DR 2/cold iron or magic."
+page = 128
+
+[[races]]
+id = "Visage"
+name = "Visage"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 8, INT = 4, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.130", reason = "Visage deflection AC" } }, source = { source = "LM p.130", reason = "Visage deflection AC" } },
+]
+summary = "Medium CE Undead (Chaotic, Evil, Extraplanar, Incorporeal) created by Orcus (CR 9; fly 40 ft. perfect). 2 incorporeal claws (1d8) + Sneak Attack +4d6, Assume Identity (steals slain victim's persona/memories), Lucidity Control (Major Image phantasm, Will DC 21), Dominate Person 1/day, Positive Energy Immunity, Turn Resistance +4, DR 10/magic, SR 15."
+page = 130
+
+[[races]]
+id = "Voidwraith"
+name = "Voidwraith"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Air", "Incorporeal"]
+ability_adjustments = { DEX = 10, INT = -2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "LM p.131", reason = "Voidwraith deflection AC" } }, source = { source = "LM p.131", reason = "Voidwraith deflection AC" } },
+]
+summary = "Medium NE Undead (Air, Incorporeal) vacuum spirit (CR 6; fly 60 ft. perfect). Incorporeal touch (1d4 + 1d2 Con drain Steal Breath), 10-ft. Airless Aura (forces immediate suffocation checks and extinguishes flames), Elemental Turning Vulnerability (Earth clerics), +4 racial Hide."
+page = 131
+
+[[races]]
+id = "Wheep"
+name = "Wheep"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 22, DEX = 4, INT = -4, WIS = 4, CHA = 10 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+damage_reduction = ["5/magic and piercing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "LM p.132", reason = "Wheep natural armor" } } }, source = { source = "LM p.132", reason = "Wheep natural armor" } },
+]
+summary = "Medium LE eyeless weeping Undead (CR 11). 2 claws (1d8+11) and bite (1d6+5) coated in black Poison Tears (Fort DC 19, initial/secondary 2d6 Con damage), Weeping Dirge (60-ft. sonic lament inflicts -2 attack/damage/saves/checks or cowering, Will DC 19), Unholy Grace, Fast Healing 10, Turn Resistance +4, DR 5/magic and piercing."
+page = 132

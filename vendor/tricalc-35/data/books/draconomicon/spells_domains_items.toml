@@ -1,0 +1,1331 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Draconomicon: The Book of Dragons — Spells, Dragoncraft & Magic Items
+#
+# Governance & Cross-Book Deduplication Notes:
+# - Spells:
+#   * `Shivering Touch` and `Shivering Touch (Lesser)` are already authored in
+#     `frostburn/spells_and_equipment.toml`.
+#   * `Hoard Gullet` is authored in `dragon_magic`; `Tail Sweep` is authored in
+#     `races_of_the_dragon`; `Bolt of Glory`, `Crown of Glory`, `Dragonbreath`
+#     (4th/5th-level Evocation), `Energy Vortex`, `Monstrous Thrall`, and `True
+#     Domination` are authored in `complete_divine` & `spell_compendium`;
+#     `Burning Blood`, `Energy Immunity`, and `Whirling Blade` are authored in
+#     `complete_arcane` & `spell_compendium`; and 36 additional Draconomicon
+#     spells (`Animate Breath`, `Antidragon Aura`, `Antimagic Ray`, `Aura of
+#     Evasion`, `Aura of Terror`, `Blinding Breath`, `Breath Flare`, `Breath
+#     Weapon Admixture`, `Breath Weapon Substitution`, `Cheat`, `Cloak of
+#     Bravery`, `Contingent Energy Resistance`, `Death Dragon`, `Dispelling
+#     Breath`, `Draconic Might`, `Dragon Ally`, `Dragon Ally (Greater)`,
+#     `Dragon Ally (Lesser)`, `Dragonsight`, `Dragonskin`, `Earthbind`, `Entice
+#     Gift`, `Fell the Greatest Foe`, `Find the Gap`, `Flight of the Dragon`,
+#     `Hide from Dragons`, `Imperious Glare`, `Maddening Whispers`, `Magic Fang
+#     (Superior)`, `Mesmerizing Glare`, `Miser's Envy`, `Phantasmal Thief`,
+#     `Razorfangs`, `Rebuking Breath`, `Scale Weakening`, `Scintillating Scales`,
+#     `Sensory Deprivation`, `Sharptooth`, `Shield of Warding`, `Sound Lance`,
+#     `Stunning Breath`, `Stunning Breath (Greater)`, `Suppress Breath Weapon`,
+#     `Voice of the Dragon`, `Vulnerability`, `Wingbind`, `Wings of Air`, and
+#     `Wings of Air (Greater)`) are authored in `spell_compendium`.
+#   * The 4 Draconomicon-exclusive spells not reprinted under those IDs
+#     (`Deafening Breath`, `Draconic Polymorph`, 3rd-level Transmutation
+#     `Dragon Breath`, and `Lower Spell Resistance`) are authored below.
+# - Domains & Deities:
+#   * `Dragon`, `Greed`, `Wealth`, `Glory`, and `Domination` domains are already
+#     authored in `spell_compendium` and `complete_divine`.
+#   * `Bahamut` and `Tiamat` are authored in `complete_divine`; `Aasterinian`,
+#     `Astilabor`, `Chronepsis`, `Falazure`, `Garyx`, `Hlal`, `Io`, `Lendys`,
+#     and `Tamara` are authored in `races_of_the_dragon`.
+# - Grafts & Magic Items:
+#   * All 10 Draconic Grafts are authored in `races_of_the_dragon`.
+#   * `Boots of Dragonstriding`, `Dragon's-Eye Amulet`, `Dragonfang Gauntlets`,
+#     `Dragonrider Armor (Black..White)`, `Goggles of Draconic Vision`,
+#     `Ring of Dragon Friendship`, `Veil of Allure`, and `Wyrmfang Amulet` are
+#     already authored in `magic_item_compendium` and omitted here.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Draconomicon-Exclusive Spells (4 Spells, pp. 79, 112–113)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Deafening Breath"
+name = "Deafening Breath"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "S, B (breath weapon); 1 std (cast together with breath weapon); Personal; Instantaneous; Fortitude partial, SR No. Infuses your breath weapon with thunderous sonic energy that deals extra sonic damage equal to its base energy damage (or +2d6/age category for non-damaging breaths) and permanently deafens targets failing a Fortitude save (ineffective in magical silence)."
+page = 79
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, energy = "sonic", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Draconic Polymorph"
+name = "Draconic Polymorph"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V; 1 std; Personal; 1 min/level (D); None, SR No. Functions as polymorph on yourself, except your Hit Dice cap increases to 20 HD (still capped at your caster level) and you gain an additional +8 enhancement bonus to Strength and +2 enhancement bonus to Constitution in the assumed form."
+page = 79
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dragon Breath"
+name = "Dragon Breath"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (dragon scale); 1 std; Personal; 10 min/level (D); Reflex half or Fortitude negates, SR Yes. Grants a chosen true dragon breath weapon (30-ft. cone or 60-ft. line) usable once every 1d4 rounds for 1d8 energy damage per 2 caster levels (max 5d8; or metallic sleep/paralysis/slow/repulsion/weakening gas); Sorcerers cast at +1 caster level."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lower Spell Resistance"
+name = "Lower Spell Resistance"
+school = "Transmutation"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Close (1 creature); 1 min/level; Fortitude negates (target takes -1 save penalty per caster level), SR No. Reduces target creature's Spell Resistance by 1 per caster level (maximum reduction 15, minimum SR 0)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 minute/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Dragoncraft Special Materials & Modifiers (15 Modifiers, pp. 116–117)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Dragoncraft (Weapon)"
+name = "Dragoncraft (Weapon)"
+cost_gp = 300.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon", "Dragoncraft"]
+item_types = ["Weapon"]
+replaces = ["MWORKW"]
+summary = "Dragoncrafter weapon fashioned from dragon bone, horn, claw, or fang (+300 gp weapon / +6 gp ammunition): counts as masterwork (+1 attack) and deals +1 energy damage matching the donor dragon's breath weapon (nonstacking with magic energy damage)."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft (Light Armor)"
+name = "Dragoncraft (Light Armor)"
+cost_gp = 3000.0
+armor_check_penalty_delta = 2
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Dragoncraft"]
+item_types = ["Armor"]
+armor_types = ["Light"]
+replaces = ["MWORKA"]
+summary = "Dragoncrafter light dragonhide armor (+3,000 gp): nonmetal masterwork, reduces armor check penalty by 2 (minimum 0), and grants extraordinary Resistance 5 to the donor dragon's breath energy."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft (Medium Armor)"
+name = "Dragoncraft (Medium Armor)"
+cost_gp = 6000.0
+armor_check_penalty_delta = 2
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Dragoncraft"]
+item_types = ["Armor"]
+armor_types = ["Medium"]
+replaces = ["MWORKA"]
+summary = "Dragoncrafter medium dragonhide armor (+6,000 gp): nonmetal masterwork, treated as Light armor for movement and proficiency, reduces armor check penalty by 2 (minimum 0), and grants extraordinary Resistance 5 to the donor dragon's breath energy."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft (Heavy Armor)"
+name = "Dragoncraft (Heavy Armor)"
+cost_gp = 11000.0
+armor_check_penalty_delta = 2
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Dragoncraft"]
+item_types = ["Armor"]
+armor_types = ["Heavy"]
+replaces = ["MWORKA"]
+summary = "Dragoncrafter heavy dragonhide armor (+11,000 gp): nonmetal masterwork, treated as Medium armor for movement and proficiency, reduces armor check penalty by 2 (minimum 0), and grants extraordinary Resistance 5 to the donor dragon's breath energy."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft (Shield)"
+name = "Dragoncraft (Shield)"
+cost_gp = 3000.0
+armor_check_penalty_delta = 2
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield", "Dragoncraft"]
+item_types = ["Shield"]
+replaces = ["MWORKA"]
+summary = "Dragoncrafter dragonhide shield (+3,000 gp): nonmetal masterwork, reduces armor check penalty by 2 (minimum 0), and grants extraordinary Resistance 5 to the donor dragon's breath energy (does not stack with dragoncraft armor resistance of the same type)."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft Hide (Acid)"
+name = "Dragoncraft Hide (Acid)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Black, Copper, Green, Rust, or Styx dragonhide: grants extraordinary Acid Resistance 5."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft Hide (Cold)"
+name = "Dragoncraft Hide (Cold)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Crystal, Silver, Topaz, or White dragonhide: grants extraordinary Cold Resistance 5."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft Hide (Electricity)"
+name = "Dragoncraft Hide (Electricity)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Blue, Bronze, Oceanus, or Sapphire dragonhide: grants extraordinary Electricity Resistance 5."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft Hide (Fire)"
+name = "Dragoncraft Hide (Fire)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Brass, Gold, Pyroclastic, or Red dragonhide: grants extraordinary Fire Resistance 5."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragoncraft Hide (Sonic)"
+name = "Dragoncraft Hide (Sonic)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Battle, Emerald, or Howling dragonhide: grants extraordinary Sonic Resistance 5."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragonfang Edge (Acid)"
+name = "Dragonfang Edge (Acid)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Weapon"]
+item_types = ["Weapon"]
+summary = "Carved from acid-breathing dragon fang/claw: deals +1 acid damage per hit (does not stack with magical acid weapon properties)."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragonfang Edge (Cold)"
+name = "Dragonfang Edge (Cold)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Weapon"]
+item_types = ["Weapon"]
+summary = "Carved from cold-breathing dragon fang/claw: deals +1 cold damage per hit (does not stack with magical cold weapon properties)."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragonfang Edge (Electricity)"
+name = "Dragonfang Edge (Electricity)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Weapon"]
+item_types = ["Weapon"]
+summary = "Carved from lightning-breathing dragon fang/claw: deals +1 electricity damage per hit (does not stack with magical electricity weapon properties)."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragonfang Edge (Fire)"
+name = "Dragonfang Edge (Fire)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Weapon"]
+item_types = ["Weapon"]
+summary = "Carved from fire-breathing dragon fang/claw: deals +1 fire damage per hit (does not stack with magical fire weapon properties)."
+page = 117
+
+[[equipment_modifiers]]
+id = "Dragonfang Edge (Sonic)"
+name = "Dragonfang Edge (Sonic)"
+cost_gp = 0.0
+type_tags = ["Dragoncraft", "Weapon"]
+item_types = ["Weapon"]
+summary = "Carved from sonic-breathing dragon fang/claw: deals +1 sonic damage per hit (does not stack with magical sonic weapon properties)."
+page = 117
+
+# ------------------------------------------------------------------------------
+# Section 3: Dragoncraft Bows & Mantles (12 Items, pp. 117–118)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Dragonbone Bow (Composite Longbow)"
+name = "Dragonbone Bow (Composite Longbow)"
+cost_gp = 500.0
+weight_lb = 3.0
+damage = "1d8"
+crit_mult = "x3"
+wield = "TwoHanded"
+proficiency = "Longbow"
+slot = "weapon"
+type_tags = ["Weapon", "Martial", "Ranged", "Projectile", "Piercing", "Bow", "Longbow", "Composite", "Masterwork", "Dragoncraft"]
+summary = "Masterwork dragoncraft composite longbow carved from a single dragon bone (base 200 gp + 300 gp masterwork; +100 gp per point of Str rating): increases range increment by +20 ft. to 130 ft."
+page = 117
+
+[[equipment]]
+id = "Dragonbone Bow (Composite Shortbow)"
+name = "Dragonbone Bow (Composite Shortbow)"
+cost_gp = 475.0
+weight_lb = 2.0
+damage = "1d6"
+crit_mult = "x3"
+wield = "TwoHanded"
+proficiency = "Shortbow"
+slot = "weapon"
+type_tags = ["Weapon", "Martial", "Ranged", "Projectile", "Piercing", "Bow", "Shortbow", "Composite", "Masterwork", "Dragoncraft"]
+summary = "Masterwork dragoncraft composite shortbow carved from a single dragon bone (base 175 gp + 300 gp masterwork; +75 gp per point of Str rating): increases range increment by +20 ft. to 90 ft."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Black)"
+name = "Dragonhide Mantle (Black)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple black-dragoncraft shoulder cloak: grants extraordinary Acid Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Blue)"
+name = "Dragonhide Mantle (Blue)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple blue-dragoncraft shoulder cloak: grants extraordinary Electricity Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Brass)"
+name = "Dragonhide Mantle (Brass)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple brass-dragoncraft shoulder cloak: grants extraordinary Fire Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Bronze)"
+name = "Dragonhide Mantle (Bronze)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple bronze-dragoncraft shoulder cloak: grants extraordinary Electricity Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Copper)"
+name = "Dragonhide Mantle (Copper)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple copper-dragoncraft shoulder cloak: grants extraordinary Acid Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Gold)"
+name = "Dragonhide Mantle (Gold)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple gold-dragoncraft shoulder cloak: grants extraordinary Fire Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Green)"
+name = "Dragonhide Mantle (Green)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple green-dragoncraft shoulder cloak: grants extraordinary Acid Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Red)"
+name = "Dragonhide Mantle (Red)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple red-dragoncraft shoulder cloak: grants extraordinary Fire Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (Silver)"
+name = "Dragonhide Mantle (Silver)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple silver-dragoncraft shoulder cloak: grants extraordinary Cold Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+[[equipment]]
+id = "Dragonhide Mantle (White)"
+name = "Dragonhide Mantle (White)"
+cost_gp = 3800.0
+weight_lb = 25.0
+slot = "none"
+type_tags = ["Dragoncraft", "Cape"]
+summary = "Supple white-dragoncraft shoulder cloak: grants extraordinary Cold Resistance 5 and +2 circumstance bonus on Intimidate checks against dragons."
+page = 117
+
+# ------------------------------------------------------------------------------
+# Section 4: Specific Magic Armor, Shields & Weapons (17 Items, pp. 82, 118–119)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Armor of Dragonshape (Black)"
+name = "Armor of Dragonshape (Black)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 black-dragoncraft hide armor (counts as Light armor, Acid Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium black dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Blue)"
+name = "Armor of Dragonshape (Blue)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 blue-dragoncraft hide armor (counts as Light armor, Electricity Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium blue dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Brass)"
+name = "Armor of Dragonshape (Brass)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 brass-dragoncraft hide armor (counts as Light armor, Fire Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium brass dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Bronze)"
+name = "Armor of Dragonshape (Bronze)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 bronze-dragoncraft hide armor (counts as Light armor, Electricity Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium bronze dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Copper)"
+name = "Armor of Dragonshape (Copper)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 copper-dragoncraft hide armor (counts as Light armor, Acid Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium copper dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Gold)"
+name = "Armor of Dragonshape (Gold)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 gold-dragoncraft hide armor (counts as Light armor, Fire Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium gold dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Green)"
+name = "Armor of Dragonshape (Green)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 green-dragoncraft hide armor (counts as Light armor, Acid Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium green dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Red)"
+name = "Armor of Dragonshape (Red)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 red-dragoncraft hide armor (counts as Light armor, Fire Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium red dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (Silver)"
+name = "Armor of Dragonshape (Silver)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 silver-dragoncraft hide armor (counts as Light armor, Cold Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium silver dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Dragonshape (White)"
+name = "Armor of Dragonshape (White)"
+cost_gp = 23165.0
+weight_lb = 25.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Dragoncraft", "Specific"]
+summary = "+3 white-dragoncraft hide armor (counts as Light armor, Cold Resistance 5): wearers with Wild Shape can transform 1/day into a Small or Medium white dragon for up to 1 hour without expending a Wild Shape use (CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Armor of Mobility"
+name = "Armor of Mobility"
+cost_gp = 16160.0
+weight_lb = 15.0
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+summary = "+2 leather armor granting the wearer Evasion (as a Rogue; CL 7th)."
+page = 118
+
+[[equipment]]
+id = "Bulwark of Antimagic"
+name = "Bulwark of Antimagic"
+cost_gp = 27580.0
+weight_lb = 45.0
+armor_bonus = 5
+max_dex_bonus = 2
+armor_check_penalty = -9
+arcane_failure_percent = 50
+wield = "OneHanded"
+slot = "shield"
+type_tags = ["Shield", "Tower", "Magic", "Nonmetal", "Specific"]
+summary = "+1 wooden tower shield: 1/day on command emanates an antimagic field for 11 minutes (CL 11th)."
+page = 118
+
+[[equipment]]
+id = "Dragonarmor of Invincibility"
+name = "Dragonarmor of Invincibility"
+cost_gp = 166350.0
+weight_lb = 50.0
+armor_bonus = 12
+max_dex_bonus = 0
+armor_check_penalty = -6
+arcane_failure_percent = 40
+slot = "body"
+type_tags = ["Armor", "Heavy", "Magic", "Barding", "Specific"]
+summary = "+5 half-plate dragon barding (165,000 gp + half-plate barding cost by size; Medium 166,350 gp): bladed/spiked harness grants +12 total armor bonus and +5 enhancement bonus on attack and damage rolls with all of the dragon's natural weapons (CL 20th)."
+page = 82
+
+[[equipment]]
+id = "Dragondodger Armor"
+name = "Dragondodger Armor"
+cost_gp = 15675.0
+weight_lb = 15.0
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+slot = "body"
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+summary = "+3 leather armor granting Evasion specifically against breath weapons (functions even if carrying a medium or heavy load; CL 9th)."
+page = 118
+
+[[equipment]]
+id = "Blade of Dragondoom"
+name = "Blade of Dragondoom"
+cost_gp = 34350.0
+weight_lb = 8.0
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 19
+wield = "TwoHanded"
+base_item = "Greatsword"
+proficiency = "Greatsword"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific"]
+summary = "+3 greatsword: 3/day smite a dragon to deal +1d6 extra damage per size category the dragon is larger than Medium (+1d6 Large, +2d6 Huge, +3d6 Gargantuan, +4d6 Colossal; CL 12th)."
+page = 118
+
+[[equipment]]
+id = "Bow of the Mighty Dragonhunter"
+name = "Bow of the Mighty Dragonhunter"
+cost_gp = 36900.0
+weight_lb = 3.0
+damage = "1d8"
+crit_mult = "x3"
+wield = "TwoHanded"
+base_item = "Longbow (Composite)"
+proficiency = "Longbow"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Martial", "Ranged", "Projectile", "Piercing", "Bow", "Longbow", "Composite", "Dragoncraft", "Specific"]
+summary = "+2 dragonbone composite longbow (+4 Str rating, 130-ft. range increment): hits against dragons deal 1 point of Strength damage, and critical hits against dragons deal x5 damage plus 5 points of Strength damage (CL 15th)."
+page = 118
+
+[[equipment]]
+id = "Longspear of Piercing"
+name = "Longspear of Piercing"
+cost_gp = 28305.0
+weight_lb = 9.0
+damage = "1d8"
+crit_mult = "x3"
+wield = "TwoHanded"
+base_item = "Longspear"
+proficiency = "Longspear"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Reach", "Specific"]
+summary = "+3 longspear: 3/day declare as a free action before rolling an attack to ignore the target's entire natural armor bonus (including enhancement bonuses to natural armor; CL 9th)."
+page = 119
+
+# ------------------------------------------------------------------------------
+# Section 5: Draughts, Blood Elixirs & Dracolich Brew (31 Items, pp. 82–83, 116, 146)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Draught of Chromatic Dragon Breath"
+name = "Draught of Chromatic Dragon Breath"
+cost_gp = 2100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use potion granting 1 breath weapon use within 1 hour matching a chosen chromatic dragon (7d6 fire/acid/cold/electricity cone or line, Ref DC 17 half; CL 7th)."
+page = 82
+
+[[equipment]]
+id = "Draught of Gem Dragon Breath"
+name = "Draught of Gem Dragon Breath"
+cost_gp = 2100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use potion granting 1 breath weapon use within 1 hour matching a chosen gem dragon (7d6 force/light/sonic/dehydration cone or line, DC 17 half; CL 7th)."
+page = 82
+
+[[equipment]]
+id = "Draught of Metallic Dragon Breath"
+name = "Draught of Metallic Dragon Breath"
+cost_gp = 2100.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use potion granting 1 breath weapon use within 1 hour matching a chosen metallic dragon (7d6 energy or metallic sleep/repulsion/slow/paralyzing/weakening gas, DC 17; CL 7th)."
+page = 82
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Blinding Breath)"
+name = "Draught of Blinding Breath"
+cost_gp = 750.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour gains the effect of blinding breath (CL 5th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Flare)"
+name = "Draught of Breath Flare"
+cost_gp = 50.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next fire or electricity breath weapon within 1 hour gains the effect of breath flare (CL 1st)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Admixture/Acid)"
+name = "Draught of Breath Weapon Admixture (Acid)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour deals additional equal acid damage as breath weapon admixture (CL 15th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Admixture/Cold)"
+name = "Draught of Breath Weapon Admixture (Cold)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour deals additional equal cold damage as breath weapon admixture (CL 15th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Admixture/Electricity)"
+name = "Draught of Breath Weapon Admixture (Electricity)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour deals additional equal electricity damage as breath weapon admixture (CL 15th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Admixture/Fire)"
+name = "Draught of Breath Weapon Admixture (Fire)"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour deals additional equal fire damage as breath weapon admixture (CL 15th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Substitution/Acid)"
+name = "Draught of Breath Weapon Substitution (Acid)"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour substitutes its energy damage to acid as breath weapon substitution (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Substitution/Cold)"
+name = "Draught of Breath Weapon Substitution (Cold)"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour substitutes its energy damage to cold as breath weapon substitution (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Substitution/Electricity)"
+name = "Draught of Breath Weapon Substitution (Electricity)"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour substitutes its energy damage to electricity as breath weapon substitution (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Breath Weapon Substitution/Fire)"
+name = "Draught of Breath Weapon Substitution (Fire)"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour substitutes its energy damage to fire as breath weapon substitution (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Deafening Breath)"
+name = "Draught of Deafening Breath"
+cost_gp = 7650.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour gains the sonic damage and permanent deafness of deafening breath (CL 17th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Dispelling Breath)"
+name = "Draught of Dispelling Breath"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour applies targeted dispel magic to all creatures in its area as dispelling breath (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Enervating Breath)"
+name = "Draught of Enervating Breath"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour bestows 2d4 negative levels on targets failing saves as enervating breath (CL 15th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Ethereal Breath)"
+name = "Draught of Ethereal Breath"
+cost_gp = 2250.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour extends onto the Ethereal Plane as ethereal breath (CL 9th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Rebuking Breath)"
+name = "Draught of Rebuking Breath"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour rebukes/cowers undead in its area as rebuking breath (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Stunning Breath)"
+name = "Draught of Stunning Breath"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour stuns failed-save targets for 1 round as stunning breath (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Draught of Metabreath Magic (Stunning Breath/Greater)"
+name = "Draught of Greater Stunning Breath"
+cost_gp = 4550.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Consumable"]
+summary = "Single-use dragon potion: next breath weapon within 1 hour stuns failed-save targets for 2d4 rounds as greater stunning breath (CL 13th)."
+page = 83
+
+[[equipment]]
+id = "Blood Elixir (Black)"
+name = "Black Blood Elixir"
+cost_gp = 700.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour; non-dragons save Will DC 13 or shaken/dazed): grants Water Breathing and darkness 1/use."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Blue)"
+name = "Blue Blood Elixir"
+cost_gp = 900.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants Sound Imitation and ventriloquism / create/destroy water."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Brass)"
+name = "Brass Blood Elixir"
+cost_gp = 400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants speak with animals at will and endure elements."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Bronze)"
+name = "Bronze Blood Elixir"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants Water Breathing and speak with animals."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Copper)"
+name = "Copper Blood Elixir"
+cost_gp = 700.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants spider climb (stone surfaces) for 1 hour."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Gold)"
+name = "Gold Blood Elixir"
+cost_gp = 1700.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants Water Breathing, +2 Str/Con/Cha morale or bless, and polymorph self 1/use."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Green)"
+name = "Green Blood Elixir"
+cost_gp = 1200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants Water Breathing and suggestion 1/use."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Red)"
+name = "Red Blood Elixir"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants locate object 1/use and +2 enhancement to Strength."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (Silver)"
+name = "Silver Blood Elixir"
+cost_gp = 1400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants Cloudwalking and feather fall."
+page = 116
+
+[[equipment]]
+id = "Blood Elixir (White)"
+name = "White Blood Elixir"
+cost_gp = 600.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Potion", "Elixir", "Consumable"]
+summary = "Dragonblood elixir (1 hour): grants Icewalking and fog cloud 1/use."
+page = 116
+
+[[equipment]]
+id = "Poison (Dracolich Brew)"
+name = "Dracolich Brew"
+cost_gp = 5000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Poison", "Consumable"]
+summary = "Ingested ritual poison (Fort DC 25, initial 2d6 Con, secondary 2d6 Con): slays its evil true dragon drinker to transfer its spirit into a prepared Dracolich Phylactery."
+page = 146
+
+# ------------------------------------------------------------------------------
+# Section 6: Rings, Rods & Staves (6 Items, pp. 83, 119)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Claws of the Ripper"
+name = "Claws of the Ripper"
+cost_gp = 2000.0
+weight_lb = 10.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Matched claw-sheath rings for Large+ dragons: doubles the critical threat range of the wearer's claw attacks (as keen; does not stack with keen/Improved Critical; CL 10th)."
+page = 83
+
+[[equipment]]
+id = "Ring of Dragonshape"
+name = "Ring of Dragonshape"
+cost_gp = 23000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "1/day on command transforms wearer into a Small or Medium true dragon (up to 9 HD) for up to 1 hour, including extraordinary and breath weapon abilities (CL 9th)."
+page = 119
+
+[[equipment]]
+id = "Rod of Dragon Mastery (Crimson)"
+name = "Crimson Rod of Dragon Mastery"
+cost_gp = 120000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+summary = "Grants +4 deflection AC and +4 resistance on saves against evil dragons, plus 3/day command/rebuke evil dragons within 60 ft. (up to 20 HD total, Will DC 23 negates if Int >= 10; CL 17th)."
+page = 119
+
+[[equipment]]
+id = "Rod of Dragon Mastery (Golden)"
+name = "Golden Rod of Dragon Mastery"
+cost_gp = 120000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+summary = "Grants +4 deflection AC and +4 resistance on saves against good dragons, plus 3/day charm/command good dragons within 60 ft. (up to 20 HD total, Will DC 23 negates if Int >= 10; CL 17th)."
+page = 119
+
+[[equipment]]
+id = "Staff of Draconic Power"
+name = "Staff of Draconic Power"
+cost_gp = 42000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+summary = "50-charge staff (CL 9th): dragonskin (1 charge), dragon breath (1 charge), fear (1 charge), draconic might (2 charges), flight of the dragon (2 charges)."
+page = 119
+
+[[equipment]]
+id = "Staff of Dragonslaying"
+name = "Staff of Dragonslaying"
+cost_gp = 54000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+summary = "50-charge staff (CL 11th): resist energy (1 charge), antidragon aura (1 charge), lower spell resistance (1 charge), dismissal vs. extraplanar dragons / aura of evasion (2 charges), energy immunity (2 charges)."
+page = 119
+
+# ------------------------------------------------------------------------------
+# Section 7: Wondrous Items, Golem Manuals & Minor Artifacts (30 Items, pp. 83, 119–121, 146, 164–165)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bracers of Dragonhide Armor +1"
+name = "Bracers of Dragonhide Armor +1"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer"]
+summary = "Grants +1 enhancement bonus to natural armor and Resistance 5 to the donor dragon's breath energy (CL 5th)."
+page = 119
+
+[[equipment]]
+id = "Bracers of Dragonhide Armor +2"
+name = "Bracers of Dragonhide Armor +2"
+cost_gp = 11000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer"]
+summary = "Grants +2 enhancement bonus to natural armor and Resistance 5 to the donor dragon's breath energy (CL 6th)."
+page = 119
+
+[[equipment]]
+id = "Bracers of Dragonhide Armor +3"
+name = "Bracers of Dragonhide Armor +3"
+cost_gp = 21000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer"]
+summary = "Grants +3 enhancement bonus to natural armor and Resistance 5 to the donor dragon's breath energy (CL 9th)."
+page = 119
+
+[[equipment]]
+id = "Bracers of Dragonhide Armor +4"
+name = "Bracers of Dragonhide Armor +4"
+cost_gp = 35000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer"]
+summary = "Grants +4 enhancement bonus to natural armor and Resistance 5 to the donor dragon's breath energy (CL 12th)."
+page = 119
+
+[[equipment]]
+id = "Bracers of Dragonhide Armor +5"
+name = "Bracers of Dragonhide Armor +5"
+cost_gp = 53000.0
+weight_lb = 1.0
+slot = "wrist"
+type_tags = ["Magic", "Wondrous", "Bracer"]
+summary = "Grants +5 enhancement bonus to natural armor and Resistance 5 to the donor dragon's breath energy (CL 15th)."
+page = 119
+
+[[equipment]]
+id = "Dracolich Phylactery"
+name = "Dracolich Phylactery"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Enchanted inorganic gemstone (>=5,000 gp base gem, hardness 20, 40 HP, Break DC 40) housing a dracolich's soul and enabling proto-dracolich possession of nearby reptilian corpses (CL 15th)."
+page = 146
+
+[[equipment]]
+id = "Gemstone of Fortification (Light)"
+name = "Gemstone of Light Fortification"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous"]
+summary = "Embedded dragon-scale gem: grants 25% chance to negate critical hit and sneak attack bonus damage (as light fortification; CL 13th)."
+page = 83
+
+[[equipment]]
+id = "Gemstone of Fortification (Moderate)"
+name = "Gemstone of Moderate Fortification"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous"]
+summary = "Embedded dragon-scale gem: grants 75% chance to negate critical hit and sneak attack bonus damage (as moderate fortification; CL 13th)."
+page = 83
+
+[[equipment]]
+id = "Gemstone of Fortification (Heavy)"
+name = "Gemstone of Heavy Fortification"
+cost_gp = 35000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous"]
+summary = "Embedded dragon-scale gem: grants 100% immunity to critical hit and sneak attack bonus damage (as heavy fortification; CL 13th)."
+page = 83
+
+[[equipment]]
+id = "Golem Manual (Dragonbone)"
+name = "Dragonbone Golem Manual"
+cost_gp = 28000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Book", "Consumable"]
+summary = "Single-use construction tome providing Craft Construct and all required spells to animate a Dragonbone Golem."
+page = 164
+
+[[equipment]]
+id = "Golem Manual (Drakestone)"
+name = "Drakestone Golem Manual"
+cost_gp = 40000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Book", "Consumable"]
+summary = "Single-use construction tome providing Craft Construct and all required spells to animate a Drakestone Golem."
+page = 164
+
+[[equipment]]
+id = "Golem Manual (Ironwyrm)"
+name = "Ironwyrm Golem Manual"
+cost_gp = 50000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Book", "Consumable"]
+summary = "Single-use construction tome providing Craft Construct and all required spells to animate an Ironwyrm Golem."
+page = 165
+
+[[equipment]]
+id = "Gorget of Tempest Breath"
+name = "Gorget of Tempest Breath"
+cost_gp = 10000.0
+weight_lb = 10.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Throat collar for Large+ dragons: adds Tempest Breath wind force to every breath weapon without increasing breath recharge rounds (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Horn of Dragons (Black)"
+name = "Horn of Black Dragons"
+cost_gp = 75000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon horn (CE user only): 1/month blow to summon a loyal Young Adult Black Dragon steed/ally for 24 hours (CL 17th)."
+page = 120
+
+[[equipment]]
+id = "Horn of Dragons (Bronze)"
+name = "Horn of Bronze Dragons"
+cost_gp = 75000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon horn (LG/NG/LN user only): 1/month blow to summon a loyal Young Adult Bronze Dragon steed/ally for 24 hours (CL 17th)."
+page = 120
+
+[[equipment]]
+id = "Horn of Dragons (Copper)"
+name = "Horn of Copper Dragons"
+cost_gp = 75000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon horn (CG/TN/CN user only): 1/month blow to summon a loyal Young Adult Copper Dragon steed/ally for 24 hours (CL 17th)."
+page = 120
+
+[[equipment]]
+id = "Horn of Dragons (Green)"
+name = "Horn of Green Dragons"
+cost_gp = 75000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon horn (LE/NE user only): 1/month blow to summon a loyal Young Adult Green Dragon steed/ally for 24 hours (CL 17th)."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (White/Wyrmling)"
+name = "Idol of the White Wyrmling Dragon"
+cost_gp = 15000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Cold Resistance 5 while carried, and 1/week transforms bearer into a White Wyrmling Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Brass/Wyrmling)"
+name = "Idol of the Brass Wyrmling Dragon"
+cost_gp = 21000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Fire Resistance 5 while carried, and 1/week transforms bearer into a Brass Wyrmling Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Black/Very Young)"
+name = "Idol of the Black Very Young Dragon"
+cost_gp = 24000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Acid Resistance 5 while carried, and 1/week transforms bearer into a Very Young Black Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Copper/Very Young)"
+name = "Idol of the Copper Very Young Dragon"
+cost_gp = 32000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Acid Resistance 5 while carried, and 1/week transforms bearer into a Very Young Copper Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Green/Young)"
+name = "Idol of the Green Young Dragon"
+cost_gp = 42000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Acid Resistance 10 while carried, and 1/week transforms bearer into a Young Green Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Bronze/Young)"
+name = "Idol of the Bronze Young Dragon"
+cost_gp = 56000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Electricity Resistance 10 while carried, and 1/week transforms bearer into a Young Bronze Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Blue/Juvenile)"
+name = "Idol of the Blue Juvenile Dragon"
+cost_gp = 73000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Electricity Resistance 10 while carried, and 1/week transforms bearer into a Juvenile Blue Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Silver/Juvenile)"
+name = "Idol of the Silver Juvenile Dragon"
+cost_gp = 93000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Cold Resistance 10 while carried, and 1/week transforms bearer into a Juvenile Silver Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Red/Young Adult)"
+name = "Idol of the Red Young Adult Dragon"
+cost_gp = 116000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Fire Resistance 10 while carried, and 1/week transforms bearer into a Young Adult Red Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Idol of the Dragon (Gold/Young Adult)"
+name = "Idol of the Gold Young Adult Dragon"
+cost_gp = 142000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous"]
+summary = "Carved dragon figurine: grants Fire Resistance 10 while carried, and 1/week transforms bearer into a Young Adult Gold Dragon for up to 1 hour."
+page = 120
+
+[[equipment]]
+id = "Jaws of the Dragon"
+name = "Jaws of the Dragon"
+cost_gp = 40000.0
+weight_lb = 8.0
+slot = "head"
+type_tags = ["Magic", "Wondrous"]
+summary = "Muzzle-plate for creatures with a bite attack: wearer's bite deals damage as one size category larger (continuous sharptooth; CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Mantle of the Silver Wyrm"
+name = "Mantle of the Silver Wyrm"
+cost_gp = 27000.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Cape"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "draconomicon", reason = "Mantle of the Silver Wyrm" } } }, source = { source = "draconomicon", reason = "Mantle of the Silver Wyrm" } },
+]
+summary = "Shimmering silver cloak granting +4 enhancement bonus to Charisma, Cold Resistance 10, and 1/day fly for 5 minutes (CL 5th)."
+page = 120
+
+[[equipment]]
+id = "Pectoral of Maneuverability"
+name = "Pectoral of Maneuverability"
+cost_gp = 12000.0
+weight_lb = 5.0
+slot = "body"
+type_tags = ["Magic", "Wondrous"]
+summary = "Chest harness improving a winged wearer's flight maneuverability by one category (continuous wings of air; CL 3rd)."
+page = 83
+
+[[equipment]]
+id = "Pectoral of Maneuverability (Greater)"
+name = "Pectoral of Maneuverability (Greater)"
+cost_gp = 90000.0
+weight_lb = 5.0
+slot = "body"
+type_tags = ["Magic", "Wondrous"]
+summary = "Chest harness improving a winged wearer's flight maneuverability by two categories (up to perfect; continuous greater wings of air; CL 9th)."
+page = 83
+
+[[equipment]]
+id = "Amulet of Supremacy"
+name = "Amulet of Supremacy"
+cost_gp = 0.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Artifact", "Minor", "Amulet"]
+summary = "Minor Artifact for true dragons: maximizes all breath weapons (as Maximize Breath without extra recharge), spells, and spell-like abilities; any non-dragon donning it suffers 2 negative levels and must pass a DC 25 Fortitude save or be disintegrated."
+page = 83
+
+[[equipment]]
+id = "Draco Mystere"
+name = "Draco Mystere"
+cost_gp = 0.0
+weight_lb = 3.0
+slot = "none"
+type_tags = ["Magic", "Artifact", "Minor", "Book"]
+summary = "Minor Artifact dragon-bound tome: studying for 1 week grants +5 competence on Knowledge (Arcana) regarding dragons, Speak Language (Draconic), and 1 bonus dragon-themed spell known or prepared."
+page = 121

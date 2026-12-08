@@ -1,0 +1,20 @@
+format = "gladius.module"
+
+[[feats]]
+id = "Easy Metamagic"
+name = "Easy Metamagic"
+feat_types = ["Metamagic"]
+repeatable = true
+summary = "Choose one metamagic feat you already know; its spell slot level adjustment is reduced by 1 (minimum +1)."
+page = 62
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Alternative Source Spell"
+name = "Alternative Source Spell"
+feat_types = ["Metamagic"]
+summary = "Prepare any of your divine spells as an arcane spell (or vice versa) at -1 caster level."
+page = 61
+

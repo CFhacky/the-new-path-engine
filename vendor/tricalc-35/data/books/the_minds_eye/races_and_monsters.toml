@@ -1,0 +1,159 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e The Mind's Eye Web Series (2004–2007) — Psionic Races & Monsters
+#
+# Playability & RAW Integrity Rules:
+#   - Playable Psionic Race (1): `Aleithian Dwarf` (LA +0, `playable = true`,
+#     `playability = "playable"`).
+#   - Non-Playable Psionic Monsters (12): All monsters with RAW `Level
+#     Adjustment: —` strictly set `playability = "non_playable"` (`Dreamfane`,
+#     `Gruesome Lurker`, `Spryjack`, `Usunag`, `Tether Hound`, `Euralden Eye`,
+#     and the 6 `Ecto Fragment` forms: Speck, Minim, Jot, Bit, Mite, Mote).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Psionic Race (1 Race)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Aleithian Dwarf"
+name = "Aleithian Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf", "Psionic"]
+ability_adjustments = { CON = 2, INT = 2, CHA = -4 }
+favored_class = "Psion"
+vision = ["Darkvision (90 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Crystalline Sardiorian Dwarf. Medium Humanoid (Dwarf, Psionic); speed 20 ft. (never reduced by armor or load); +2 Con, +2 Int, -4 Cha; Darkvision 90 ft.; Stonecunning (+2 Search unusual stonework), Stability (+4 vs. bull rush/trip); +2 racial bonus on Will saves vs. psionics and +2 racial bonus on Fortitude saves vs. poison; +2 racial bonus on Appraise and Craft checks involving crystal, metal, or stone; Light Sensitivity (dazzled in bright sunlight or Daylight); Naturally Psionic (+2 bonus PP at 1st level); Psi-Like Abilities (ML 1st, Int-based): 3/day Energy Ray (fire) and Make Whole/Ectoplasmic Repair, 1/day Empty Mind; Automatic Languages: Common, Dwarven; Bonus Languages: Draconic, Gnome, Goblin, Terran, Undercommon; Favored Class: Psion (or Psychic Warrior); LA +0."
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "the_minds_eye", reason = "Aleithian Dwarf automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+2 PP)" }, source = { source = "the_minds_eye", reason = "Aleithian Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning & Stability" }, source = { source = "the_minds_eye", reason = "Aleithian Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+2 Racial Bonus on Will Saves vs. Psionics & Fort Saves vs. Poison" }, source = { source = "the_minds_eye", reason = "Aleithian Dwarf racial save bonuses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Abilities: 3/day Energy Ray (Fire) & Ectoplasmic Repair, 1/day Empty Mind (Ps)" }, source = { source = "the_minds_eye", reason = "Aleithian Dwarf PLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex)" }, source = { source = "the_minds_eye", reason = "Aleithian Dwarf racial trait" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Psionic Bestiary Monsters (12 Non-Playable Monsters)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Dreamfane"
+name = "Dreamfane"
+branch_axis = "base"
+size = "L"
+speed_feet = 0
+creature_type = "Fey"
+subtypes = ["Incorporeal", "Psionic"]
+ability_adjustments = { DEX = 8, CON = 4, INT = 6, WIS = 6, CHA = 10 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 6
+summary = "Large Fey (Incorporeal, Psionic); CR 9, LA —; 11d6+22 hp (60 hp); fly 60 ft. (perfect); Dream Phase (Su: invisible, inaudible, and undetectable to any creature incapable of sleeping and dreaming unless pierced by Psionic True Seeing); Sleep Touch (Su: incorporeal touch induces magical/psionic slumber, Will negates); Dream Gaze (Su: 30-ft. mind-affecting dream stupor/phantasm); Psi-Like Abilities (Telepathy/Clairsentience)."
+
+[[races]]
+id = "Gruesome Lurker"
+name = "Gruesome Lurker"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 6, DEX = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+damage_reduction = ["5/slashing"]
+summary = "Medium Construct (Psionic); CR 3, LA —; 6d10+20 hp (53 hp); speed 30 ft., climb 20 ft.; +6 natural armor; 2 claws and unsettling psychic dread aura; ambush construct animated from ectoplasm and macabre remnants."
+
+[[races]]
+id = "Spryjack"
+name = "Spryjack"
+branch_axis = "base"
+size = "T"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = -4, DEX = 10, CON = 2, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+summary = "Tiny Monstrous Humanoid (Psionic); CR 3, LA —; 5d8+5 hp (27 hp); speed 40 ft., climb 30 ft.; agile hit-and-run psionic skirmisher with Spring Attack, +1d6 sneak/skirmish precision strikes, and Psychoportation psi-like abilities (Burst, Catfall, Skate, Dimension Swap)."
+
+[[races]]
+id = "Usunag"
+name = "Usunag"
+branch_axis = "base"
+size = "H"
+speed_feet = 40
+creature_type = "Fey"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 14, DEX = 4, CON = 8, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 6
+damage_reduction = ["10/cold iron"]
+summary = "Huge Fey (Psionic); CR 8, LA —; 10d6+40 hp (75 hp); speed 40 ft., 15-ft. reach; DR 10/cold iron, PR 19; crushing natural attacks paired with Psychokinesis and Telepathy psi-like abilities."
+
+[[races]]
+id = "Tether Hound"
+name = "Tether Hound"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Psionic"]
+ability_adjustments = { STR = 12, DEX = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+damage_reduction = ["5/magic"]
+summary = "Large Construct (Extraplanar, Psionic); CR 4, LA —; 6d10+30 hp (63 hp); speed 50 ft.; +8 natural armor; bite + trip; bound via a 60-ft. black astral tether cord to a Body Leech's Stasis Cocoon or anchor point, sharing sensory alarm with its creator."
+
+[[races]]
+id = "Euralden Eye"
+name = "Euralden Eye"
+branch_axis = "base"
+size = "S"
+speed_feet = 5
+creature_type = "Undead"
+subtypes = ["Psionic"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+summary = "Small Undead (Psionic); CR 7, LA —; 5d12 hp (32 hp); speed 5 ft., fly 40 ft. (good); All-Around Vision (+4 Spot/Search, cannot be flanked); psionic gaze and Clairsentience/Psychokinesis psi-like abilities."
+
+[[tiered_species]]
+species_id = "ecto_fragment"
+species_family = "Ecto Fragment"
+chassis = "summon_tier"
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+counts_as = ["Ecto Fragment"]
+speed_feet = 20
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)"]
+tiers = [
+  { id = "Ecto Fragment (Speck)", name = "Ecto Fragment, Speck", tier_label = "Speck", size = "F", racial_hd = 1, ability_adjustments = { STR = -8, DEX = 8, INT = -6, WIS = 2, CHA = -4 }, summary = "Fine Aberration (Psionic); CR 1/3, LA —; 1d8 hp (4 hp); speed 20 ft., fly 30 ft. (good); living stray mote of Astral ectoplasm delivering minor acid/ectoplasmic touch." },
+  { id = "Ecto Fragment (Minim)", name = "Ecto Fragment, Minim", tier_label = "Minim", size = "F", racial_hd = 1, ability_adjustments = { STR = -8, DEX = 8, INT = -6, WIS = 2, CHA = -4 }, summary = "Fine Aberration (Psionic); CR 1/3, LA —; 1d8 hp (4 hp); speed 20 ft., climb 20 ft.; animated ectoplasmic shard that adheres to psionic auras and entangles Fine/Tiny targets." },
+  { id = "Ecto Fragment (Jot)", name = "Ecto Fragment, Jot", tier_label = "Jot", size = "D", racial_hd = 1, ability_adjustments = { STR = -6, DEX = 6, INT = -6, WIS = 2, CHA = -4 }, summary = "Diminutive Aberration (Psionic); CR 1/3, LA —; 1d8 hp (4 hp); speed 20 ft., fly 30 ft. (average); coalesced ectoplasmic droplet spitting entangling ectoplasm." },
+  { id = "Ecto Fragment (Bit)", name = "Ecto Fragment, Bit", tier_label = "Bit", size = "T", racial_hd = 1, speed_feet = 30, ability_adjustments = { STR = -4, DEX = 6, CON = 2, INT = -4, WIS = 2, CHA = -2 }, summary = "Tiny Aberration (Psionic); CR 1, LA —; 1d8 hp (4 hp); speed 30 ft.; pseudopod slam plus minor Energy Ray psi-like discharge." },
+  { id = "Ecto Fragment (Mite)", name = "Ecto Fragment, Mite", tier_label = "Mite", size = "T", racial_hd = 2, speed_feet = 30, damage_reduction = ["5/magic"], ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = -4, WIS = 2, CHA = -2 }, summary = "Tiny Aberration (Psionic); CR 2, LA —; 2d8 hp (9 hp); speed 30 ft.; DR 5/magic; 2 ectoplasmic slams and Entangling Ectoplasm 3/day." },
+  { id = "Ecto Fragment (Mote)", name = "Ecto Fragment, Mote", tier_label = "Mote", size = "T", racial_hd = 4, speed_feet = 30, damage_reduction = ["5/magic"], ability_adjustments = { DEX = 8, CON = 2, INT = -2, WIS = 4 }, summary = "Tiny Aberration (Psionic); CR 2, LA —; 4d8 hp (18 hp); speed 30 ft., fly 40 ft. (good); DR 5/magic; senior coalesced ecto fragment discharging psionic static and feeding on residual power points." },
+]

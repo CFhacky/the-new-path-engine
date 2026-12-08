@@ -1,0 +1,600 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Epic Level Handbook — Chapter 1: Epic Prestige Classes, Skills &
+# Epic Companion Progressions (pp. 6–44, with D&D v.3.5 Accessory Update)
+#
+# Note on Epic Base/Prestige Class .MODs & Monster Pseudo-Classes:
+#   - Standard 20-level core/DMG class epic progressions (.MOD rows) and monster
+#     racial HD pseudo-classes (Force Dragon, Prismatic Dragon) & hidden epic
+#     spell-slot carrier classes from el_classes.lst are omitted per schema rules.
+#   - Craft (Metalworking) [complete_arcane] and Craft (Stoneworking) [races_of_stone]
+#     are omitted for cross-book canonical deduplication.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Epic Prestige Classes (9, ELH pp. 27–44)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Agent Retriever"
+name = "Agent Retriever"
+zh_name = "密探追猎者"
+description = "10-level lawful planar bounty-hunter epic prestige class advancing existing spellcasting at every level while granting +10/+20 tracking bonuses, Uncanny Location, Plane Shift, Force Sphere, Ethereal Jaunt, and bonus epic feats."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Decipher Script", "Diplomacy", "Forgery", "Gather Information", "Knowledge (Arcana)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (The Planes)", "Listen", "Search", "Spot", "Survival"]
+page = 27
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { character_level = { min = 20 } },
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 24 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 15 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "agent_retriever_bonus", name = "Agent Retriever Bonus Epic Feat", levels = [5, 10], allowed_types = ["Epic"], allowed_feats = ["Armor Skin", "Epic Prowess", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Epic Toughness", "Extended Life Span", "Fast Healing", "Great Charisma", "Great Constitution", "Great Dexterity", "Great Intelligence", "Great Strength", "Great Wisdom", "Improved Combat Casting", "Improved Darkvision", "Improved Low-Light Vision", "Improved Spell Capacity", "Legendary Tracker", "Polyglot", "Spell Knowledge", "Superior Initiative"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day/Spells Known (+1 Existing Class)", summary = "If the character had a spellcasting class before entering, advances spells per day, spells known, and caster level at every Agent Retriever level (1–10)." },
+  { level = 1, name = "Tracking Bonus +10", summary = "Ex: +10 competence bonus on Survival checks made to follow tracks (+20 at 6th level)." },
+  { level = 1, name = "Uncanny Location", summary = "Sp: After 1 hour of meditation (plus a keepsake or firsthand familiarity), sense the exact direction and plane of a specific individual or object unless warded by Mind Blank or deity-level intervention." },
+  { level = 2, name = "Plane Shift 1/day", summary = "Sp: Cast Plane Shift once per day (CL 14th, Will DC 17 + Cha mod; 2/day at 7th level)." },
+  { level = 3, name = "Force Sphere 1/day", summary = "Sp: Encase a target as Otiluke's Telekinetic Sphere once per day (CL 14th, Reflex DC 20 + 1/2 class level + Dex mod; 2/day at 8th level)." },
+  { level = 4, name = "Ethereal Jaunt 1/day", summary = "Sp: Cast Ethereal Jaunt once per day (CL 14th; 2/day at 9th level)." },
+  { level = 5, name = "Bonus Feat", summary = "Select a bonus feat from the Agent Retriever epic bonus feat list." },
+  { level = 6, name = "Tracking Bonus +20", summary = "Ex: Competence bonus on Survival checks made to follow tracks increases to +20." },
+  { level = 7, name = "Plane Shift 2/day", summary = "Sp: Plane Shift usable twice per day." },
+  { level = 8, name = "Force Sphere 2/day", summary = "Sp: Force Sphere usable twice per day." },
+  { level = 9, name = "Ethereal Jaunt 2/day", summary = "Sp: Ethereal Jaunt usable twice per day." },
+  { level = 10, name = "Bonus Feat", summary = "Select a second bonus feat from the Agent Retriever epic bonus feat list." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Tracking Bonus", values = { bonus = "10*ceil(CLASSLEVEL/5)" }, classification = { kind = "extraordinary", source = "ELH p.28" } },
+  { at_level = 1, name = "Uncanny Location", values = {}, classification = { kind = "spell_like", source = "ELH p.28" } },
+  { at_level = 2, name = "Plane Shift", values = { caster_level = "14" }, daily_uses = "floor((CLASSLEVEL+3)/5)", classification = { kind = "spell_like", source = "ELH p.28" } },
+  { at_level = 3, name = "Force Sphere", values = { caster_level = "14" }, daily_uses = "floor((CLASSLEVEL+2)/5)", classification = { kind = "spell_like", source = "ELH p.28" } },
+  { at_level = 4, name = "Ethereal Jaunt", values = { caster_level = "14" }, daily_uses = "floor((CLASSLEVEL+1)/5)", classification = { kind = "spell_like", source = "ELH p.28" } },
+]
+
+[[classes]]
+id = "Cosmic Descryer"
+name = "Cosmic Descryer"
+zh_name = "寰宇窥秘师"
+description = "10-level planar conjurer epic prestige class mastering extraplanar energies, Superior Planar Summoning (+4 to +12 HD), Naturalization across planes, Enduring Gate, Cosmic Connection, and half-rate spellcasting advancement."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft", "Diplomacy", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive", "Spellcraft"]
+page = 29
+requirements = [
+  { character_level = { min = 20 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Energy Resistance" }, { kind = "name", value = "Spell Focus (Conjuration)" }], excluded = [], min_count = 2 } },
+  { known_spell = { names = ["Gate"] } },
+  { any = [
+    { known_spell = { names = ["Lesser Planar Ally"] } },
+    { known_spell = { names = ["Planar Ally"] } },
+    { known_spell = { names = ["Greater Planar Ally"] } },
+    { known_spell = { names = ["Lesser Planar Binding"] } },
+    { known_spell = { names = ["Planar Binding"] } },
+    { known_spell = { names = ["Greater Planar Binding"] } },
+  ] },
+]
+feat_pools = [
+  { id = "cosmic_descryer_bonus", name = "Cosmic Descryer Bonus Epic Feat", levels = [5, 10], allowed_types = ["Epic"], allowed_feats = ["Augmented Alchemy", "Efficient Item Creation", "Energy Resistance", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Extended Life Span", "Familiar Spell", "Ignore Material Components", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Intensify Spell", "Master Staff", "Master Wand", "Multispell", "Permanent Emanation", "Polyglot", "Spell Knowledge", "Spell Opportunity", "Spell Stowaway", "Spellcasting Harrier", "Spontaneous Spell", "Tenacious Magic"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Superior Planar Summoning +4 HD", summary = "Ex: Creatures summoned or called from one chosen outer/inner/transitive plane gain +4 bonus Hit Dice (and commensurate BAB, saves, HP) (+8 HD at 5th, +12 HD at 9th)." },
+  { level = 2, name = "Spells per Day/Spells Known (+1 Even Levels)", summary = "Advances spells per day, spells known, and caster level in an existing spellcasting class at every even level (2, 4, 6, 8, 10)." },
+  { level = 2, name = "Naturalization (1 Plane)", summary = "Ex: Attune to 1 plane per 2 class levels, gaining immunity to its natural planar environmental traits and imposing a -4 penalty on saves by extraplanar natives of that plane against your spells." },
+  { level = 3, name = "Enduring Gate (1 day)", summary = "Su: Concentrate on a Gate spell for 1 full round to sustain the portal without further concentration for up to 1 day per 3 class levels (2 days at 6th, 3 days at 9th)." },
+  { level = 4, name = "Naturalization (2 Planes)", summary = "Ex: Attune to a second plane." },
+  { level = 5, name = "Superior Planar Summoning +8 HD", summary = "Ex: Bonus Hit Dice for creatures summoned/called from the chosen plane increase to +8 HD." },
+  { level = 5, name = "Bonus Feat", summary = "Select a bonus feat from the Cosmic Descryer epic bonus feat list." },
+  { level = 6, name = "Naturalization (3 Planes) & Enduring Gate (2 days)", summary = "Ex/Su: Attune to 3 planes; Enduring Gate lasts up to 2 days." },
+  { level = 7, name = "Cosmic Connection 1/day", summary = "Su: Once per day draw planar energy to gain temporary HP (up to 5 x class level for 1 hour) or +1 luck bonus per 5 HP drawn on attacks/saves/checks for 1 round, dealing 1 damage/HD per 5 HP drawn to creatures within 30 ft." },
+  { level = 8, name = "Naturalization (4 Planes)", summary = "Ex: Attune to 4 planes." },
+  { level = 9, name = "Superior Planar Summoning +12 HD & Enduring Gate (3 days)", summary = "Ex/Su: Bonus Hit Dice increase to +12 HD; Enduring Gate lasts up to 3 days." },
+  { level = 10, name = "Naturalization (5 Planes) & Bonus Feat", summary = "Ex: Attune to 5 planes and select a second Cosmic Descryer bonus epic feat." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Superior Planar Summoning", values = { bonus_hd = "4*ceil(CLASSLEVEL/4)" }, classification = { kind = "extraordinary", source = "ELH p.30" } },
+  { at_level = 2, name = "Naturalization", values = { planes = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "ELH p.30" } },
+  { at_level = 3, name = "Enduring Gate", values = { days = "floor(CLASSLEVEL/3)" }, classification = { kind = "supernatural", source = "ELH p.30" } },
+  { at_level = 7, name = "Cosmic Connection", values = { max_temp_hp = "5*CLASSLEVEL" }, daily_uses = "floor((CLASSLEVEL-2)/5)", classification = { kind = "supernatural", source = "ELH p.30" } },
+]
+
+[[classes]]
+id = "Divine Emissary"
+name = "Divine Emissary"
+zh_name = "神圣特使"
+description = "10-level martial/divine champion serving as a patron deity's direct mortal avatar, advancing existing spellcasting at every level while gaining a Bonus Domain, Divine Inspiration, extra Smite uses, Greater Planar Ally, and Divine Hand."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft", "Diplomacy", "Disguise", "Gather Information", "Heal", "Intimidate", "Knowledge (Religion)", "Profession", "Search", "Sense Motive", "Spellcraft", "Spot", "Use Magic Device"]
+page = 31
+requirements = [
+  { character_level = { min = 20 } },
+  { total_bab = { min = 23 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Smiting" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "divine_emissary_bonus", name = "Divine Emissary Bonus Epic Feat", levels = [6], allowed_types = ["Epic", "General"], allowed_feats = ["Armor Skin", "Bonus Domain", "Damage Reduction", "Devastating Critical", "Dire Charge", "Epic Leadership", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Fast Healing", "Great Charisma", "Great Constitution", "Great Smiting", "Great Strength", "Great Wisdom", "Holy Strike", "Improved Alignment-Based Casting", "Improved Aura of Courage", "Improved Aura of Despair", "Improved Combat Reflexes", "Improved Critical", "Improved Spell Capacity", "Legendary Commander", "Overwhelming Critical", "Perfect Health", "Planar Turning", "Positive Energy Aura", "Spectral Strike", "Spontaneous Domain Access", "Superior Initiative", "Unholy Strike", "Widen Aura of Courage", "Widen Aura of Despair"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spells per Day/Spells Known (+1 Existing Class)", summary = "If the character had a spellcasting class before entering, advances spells per day, spells known, and caster level at every Divine Emissary level (1–10)." },
+  { level = 1, name = "Bonus Domain", summary = "Gain access to one additional domain from your patron deity's domain list (granted power and domain spells if able to cast domain spells)." },
+  { level = 1, name = "Divine Inspiration 1/day", summary = "Sp: Communicate telepathically with your deity or its proxy as Commune (no XP cost; 2/day at 4th, 3/day at 7th, 4/day at 10th)." },
+  { level = 2, name = "Smite +1/day", summary = "Gain one additional daily use of your existing Smite ability (+2/day at 5th, +3/day at 8th; stacks class level with Smite damage level)." },
+  { level = 3, name = "Greater Planar Ally 1/day", summary = "Sp: Call a planar servant of your deity once per day as Greater Planar Ally (CL = character level; no XP cost, though normal payment/service rules apply)." },
+  { level = 4, name = "Divine Inspiration 2/day", summary = "Sp: Divine Inspiration usable twice per day." },
+  { level = 5, name = "Smite +2/day", summary = "Total +2 extra daily Smite uses." },
+  { level = 6, name = "Bonus Feat", summary = "Select a bonus feat from the Divine Emissary bonus feat list." },
+  { level = 7, name = "Divine Inspiration 3/day", summary = "Sp: Divine Inspiration usable three times per day." },
+  { level = 8, name = "Smite +3/day", summary = "Total +3 extra daily Smite uses." },
+  { level = 9, name = "Divine Hand 1/day", summary = "Su: Petition your patron deity once per day to produce a Miracle effect (no XP cost) in alignment with the deity's portfolio." },
+  { level = 10, name = "Divine Inspiration 4/day", summary = "Sp: Divine Inspiration usable four times per day." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Divine Inspiration", values = {}, daily_uses = "ceil(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "ELH p.31" } },
+  { at_level = 2, name = "Extra Smite", values = { extra_uses = "floor((CLASSLEVEL+1)/3)" }, classification = { kind = "supernatural", source = "ELH p.32" } },
+  { at_level = 3, name = "Greater Planar Ally", values = {}, daily_uses = "floor((CLASSLEVEL+7)/10)", classification = { kind = "spell_like", source = "ELH p.32" } },
+  { at_level = 9, name = "Divine Hand", values = {}, daily_uses = "floor((CLASSLEVEL+1)/10)", classification = { kind = "supernatural", source = "ELH p.32" } },
+]
+
+[[classes]]
+id = "Epic Infiltrator"
+name = "Epic Infiltrator"
+zh_name = "传奇潜伏者"
+description = "10-level master spy epic prestige class combining Sneak Attack (+4d6), impenetrable Improved Cover Identities, stackable Specialist Training, Read Thoughts, Mind Blank, and Far Senses."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "Open Lock", "Profession", "Sense Motive", "Sleight of Hand", "Spot"]
+page = 32
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "TN", "NE"] } },
+  { character_level = { min = 20 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 24 }, { name = "Diplomacy", is_type = false, min_ranks = 10 }, { name = "Disguise", is_type = false, min_ranks = 24 }, { name = "Spot", is_type = false, min_ranks = 10 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Polyglot" }], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "epic_infiltrator_bonus", name = "Epic Infiltrator Bonus Feat", levels = [5, 10], allowed_types = ["Epic", "General"], allowed_feats = ["Dexterous Fortitude", "Dexterous Will", "Dodge", "Epic Dodge", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Improved Sneak Attack", "Legendary Climber", "Legendary Leaper", "Lingering Damage", "Polyglot", "Self-Concealment", "Sneak Attack of Opportunity", "Superior Initiative", "Trap Sense (Epic)"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Improved Cover Identity", summary = "Ex: Maintain 3 cover identities (+1 at 4th and 8th), gaining a +4 circumstance bonus on Bluff, Diplomacy, and Disguise checks while operating in a prepared identity." },
+  { level = 1, name = "Sneak Attack +1d6", summary = "Ex: +1d6 Sneak Attack damage (stacks with existing sources; +2d6 at 4th, +3d6 at 7th, +4d6 at 10th)." },
+  { level = 2, name = "Specialist Training (1st)", summary = "Ex: Gain +3 competence bonus in one chosen specialty (Concealment: Bluff/Disguise/Forgery; Espionage: Listen/Search/Spot; Interaction: Diplomacy/Gather Information/Intimidate/Sense Motive; or Subterfuge: Hide/Move Silently/Open Lock/Sleight of Hand). Select again at 5th and 8th (stacks)." },
+  { level = 3, name = "Read Thoughts 1/day & Mind Blank 1/day", summary = "Su/Sp: Read surface thoughts as Detect Thoughts (CL 15th, Will DC 10 + class level + Cha mod; 2/day at 7th) and cast Mind Blank 1/day (CL 15th)." },
+  { level = 4, name = "Far Senses 1/day", summary = "Su: Extend Clairaudience/Clairvoyance up to 20 ft. x (class level + 1) for 1 min./level once per day (2/day at 8th); also gain a 4th cover identity and Sneak Attack +2d6." },
+  { level = 5, name = "Specialist Training (2nd) & Bonus Feat", summary = "Ex: Gain a second Specialist Training selection and a bonus feat from the Epic Infiltrator list." },
+  { level = 7, name = "Sneak Attack +3d6 & Read Thoughts 2/day", summary = "Ex/Su: Sneak Attack increases to +3d6; Read Thoughts usable 2/day." },
+  { level = 8, name = "Specialist Training (3rd) & Far Senses 2/day", summary = "Ex/Su: Gain a third Specialist Training selection, a 5th cover identity, and Far Senses 2/day." },
+  { level = 10, name = "Sneak Attack +4d6 & Bonus Feat", summary = "Ex: Sneak Attack increases to +4d6; select a second Epic Infiltrator bonus feat." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Improved Cover Identity", values = { identities = "2+ceil(CLASSLEVEL/4)" }, classification = { kind = "extraordinary", source = "ELH p.33" } },
+  { at_level = 1, name = "Sneak Attack", values = { dice_d6 = "ceil(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "ELH p.33" } },
+  { at_level = 3, name = "Read Thoughts", values = { caster_level = "15" }, daily_uses = "floor((CLASSLEVEL+1)/4)", classification = { kind = "supernatural", source = "ELH p.34" } },
+  { at_level = 3, name = "Mind Blank", values = { caster_level = "15" }, daily_uses = "floor((CLASSLEVEL+5)/8)", classification = { kind = "spell_like", source = "ELH p.34" } },
+  { at_level = 4, name = "Far Senses", values = { range_feet = "20*(CLASSLEVEL+1)" }, daily_uses = "floor((CLASSLEVEL+1)/4)", classification = { kind = "supernatural", source = "ELH p.34" } },
+]
+
+[[classes]]
+id = "Guardian Paramount"
+name = "Guardian Paramount"
+zh_name = "至高护卫"
+description = "10-level peerless bodyguard epic prestige class shielding a chosen ward via Uncanny Dodge Enabler, Evasive Preceptor, Protective Aura, Adjust Probability, Call Back, and 4 bonus epic feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Diplomacy", "Intimidate", "Jump", "Listen", "Profession", "Spot"]
+page = 34
+requirements = [
+  { character_level = { min = 20 } },
+  { total_bab = { min = 15 } },
+  { skill_ranks = { specs = [{ name = "Spot", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Blinding Speed" }, { kind = "name", value = "Lightning Reflexes" }, { kind = "name", value = "Superior Initiative" }], excluded = [], min_count = 4 } },
+  { special_ability = { prefixes = ["Evasion", "Improved Evasion"], min_count = 1 } },
+  { special_ability = { prefixes = ["Uncanny Dodge", "Improved Uncanny Dodge"], min_count = 1 } },
+]
+feat_pools = [
+  { id = "guardian_paramount_bonus", name = "Guardian Paramount Bonus Feat", levels = [1, 4, 7, 10], allowed_types = ["Epic", "General"], allowed_feats = ["Armor Skin", "Blinding Speed", "Combat Reflexes", "Damage Reduction", "Deflect Arrows", "Devastating Critical", "Dexterous Fortitude", "Dexterous Will", "Dire Charge", "Dodge", "Energy Resistance", "Epic Dodge", "Epic Endurance", "Epic Fortitude", "Epic Prowess", "Epic Reflexes", "Epic Speed", "Epic Toughness", "Epic Weapon Focus", "Exceptional Deflection", "Fast Healing", "Great Constitution", "Great Dexterity", "Great Strength", "Improved Combat Reflexes", "Improved Darkvision", "Improved Low-Light Vision", "Infinite Deflection", "Mobile Defense", "Overwhelming Critical", "Perfect Health", "Reflect Arrows", "Self-Concealment", "Spellcasting Harrier", "Superior Initiative", "Uncanny Accuracy"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Uncanny Dodge Enabler 3/day", summary = "Ex: Step into an adjacent ward's space to absorb an attack aimed at the ward (and share Uncanny Dodge); +1/day every 3 levels (4/day at 4th, 5/day at 7th, 6/day at 10th)." },
+  { level = 1, name = "Bonus Feat (1st)", summary = "Select a bonus feat from the Guardian Paramount list (additional feats at 4th, 7th, and 10th)." },
+  { level = 2, name = "Evasive Preceptor 1/day", summary = "Ex: Grant an adjacent ward your Evasion (or Improved Evasion) for 1 encounter once per day (2/day at 5th, 3/day at 8th)." },
+  { level = 3, name = "Protective Aura 1/day", summary = "Sp: Ward gains Shield Other (CL = character level) once per day (2/day at 6th, 3/day at 9th)." },
+  { level = 4, name = "Bonus Feat (2nd) & Uncanny Dodge Enabler 4/day", summary = "Select a second Guardian Paramount bonus feat; Uncanny Dodge Enabler 4/day." },
+  { level = 5, name = "Adjust Probability 2/day & Evasive Preceptor 2/day", summary = "Ex: Grant yourself or your ward within 30 ft. a +4 luck bonus on one attack, save, or check after rolling (before result is revealed) 2/day (3/day at 8th)." },
+  { level = 6, name = "Call Back 1/day & Protective Aura 2/day", summary = "Sp: Instantaneously teleport a willing ward from anywhere on the same plane to an adjacent square once per day (as Word of Recall, CL = character level)." },
+  { level = 7, name = "Bonus Feat (3rd) & Uncanny Dodge Enabler 5/day", summary = "Select a third Guardian Paramount bonus feat; Uncanny Dodge Enabler 5/day." },
+  { level = 8, name = "Adjust Probability 3/day & Evasive Preceptor 3/day", summary = "Ex: Adjust Probability and Evasive Preceptor each usable 3/day." },
+  { level = 9, name = "Protective Aura 3/day", summary = "Sp: Protective Aura usable 3/day." },
+  { level = 10, name = "Bonus Feat (4th) & Uncanny Dodge Enabler 6/day", summary = "Select a fourth Guardian Paramount bonus feat; Uncanny Dodge Enabler 6/day." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Uncanny Dodge Enabler", values = {}, daily_uses = "2+ceil(CLASSLEVEL/3)", classification = { kind = "extraordinary", source = "ELH p.35" } },
+  { at_level = 2, name = "Evasive Preceptor", values = {}, daily_uses = "floor((CLASSLEVEL+1)/3)", classification = { kind = "extraordinary", source = "ELH p.35" } },
+  { at_level = 3, name = "Protective Aura", values = {}, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "ELH p.35" } },
+  { at_level = 5, name = "Adjust Probability", values = { luck_bonus = "4" }, daily_uses = "1+floor((CLASSLEVEL+1)/3)", classification = { kind = "extraordinary", source = "ELH p.35" } },
+  { at_level = 6, name = "Call Back", values = {}, daily_uses = "floor(CLASSLEVEL/6)", classification = { kind = "spell_like", source = "ELH p.36" } },
+]
+
+[[classes]]
+id = "High Proselytizer"
+name = "High Proselytizer"
+zh_name = "至高传道者"
+description = "10-level divine evangelist epic prestige class advancing divine spellcasting at even levels while wielding Proselytize, Heal, Deific Touch, Deific Word, Deific Face, and Deific Aura."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Sense Motive", "Spellcraft"]
+page = 36
+requirements = [
+  { character_level = { min = 20 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { any = [
+    { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 24 }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Epic Leadership" }, { kind = "name", value = "Leadership" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 5 }], count = 1 } },
+]
+feat_pools = [
+  { id = "high_proselytizer_bonus", name = "High Proselytizer Bonus Epic Feat", levels = [4, 8], allowed_types = ["Epic", "Divine"], allowed_feats = ["Bonus Domain", "Epic Leadership", "Epic Reputation", "Epic Skill Focus", "Epic Spell Focus", "Epic Spell Penetration", "Epic Spellcasting", "Extended Life Span", "Great Charisma", "Great Wisdom", "Ignore Material Components", "Improved Alignment-Based Casting", "Improved Combat Casting", "Improved Heighten Spell", "Improved Metamagic", "Improved Spell Capacity", "Inspire Excellence", "Legendary Commander", "Multispell", "Music of the Gods", "Permanent Emanation", "Planar Turning", "Polyglot", "Positive Energy Aura", "Spontaneous Domain Access", "Tenacious Magic", "Undead Mastery", "Zone of Animation"] },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Proselytize 1/day", summary = "Sp: Preach to enthrall and convert listeners within 100 ft. (Will DC 10 + class level + Cha mod negates; charmed/devoted toward your faith)." },
+  { level = 2, name = "Spells per Day/Spells Known (+1 Divine Even Levels)", summary = "Advances spells per day, spells known, and caster level in an existing divine spellcasting class at even levels (2, 4, 6, 8, 10)." },
+  { level = 2, name = "Heal 1/day", summary = "Sp: Cast Heal once per day (CL = character level; 2/day at 6th, 3/day at 10th)." },
+  { level = 3, name = "Deific Touch 1/day", summary = "Sp: Once per day deliver Resurrection (without material component) or Slay Living (Fort DC 10 + class level + Cha mod) by touch at CL = character level." },
+  { level = 4, name = "Bonus Feat (1st)", summary = "Select a bonus feat from the High Proselytizer epic bonus feat list." },
+  { level = 5, name = "Deific Word 1/day", summary = "Sp: Utter Holy Word, Blasphemy, Dictum, or Word of Chaos (matching alignment) once per day at CL = character level." },
+  { level = 6, name = "Heal 2/day", summary = "Sp: Heal usable twice per day." },
+  { level = 7, name = "Deific Face 1/day", summary = "Sp: Radiate divine awe/terror within 60 ft. once per day; enemies fail Will DC (10 + class level + Cha mod) or are stunned/panicked for 2d4 rounds." },
+  { level = 8, name = "Bonus Feat (2nd)", summary = "Select a second bonus feat from the High Proselytizer epic bonus feat list." },
+  { level = 9, name = "Deific Aura 1/day", summary = "Sp: Surround allies within 20 ft. with Holy Aura, Unholy Aura, Shield of Law, or Cloak of Chaos (matching alignment) once per day at CL = character level." },
+  { level = 10, name = "Heal 3/day", summary = "Sp: Heal usable three times per day." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Proselytize", values = { radius_feet = "100" }, daily_uses = "ceil(CLASSLEVEL/10)", classification = { kind = "spell_like", source = "ELH p.37" } },
+  { at_level = 2, name = "Heal", values = {}, daily_uses = "floor((CLASSLEVEL+2)/4)", classification = { kind = "spell_like", source = "ELH p.37" } },
+  { at_level = 3, name = "Deific Touch", values = {}, daily_uses = "floor((CLASSLEVEL+7)/10)", classification = { kind = "spell_like", source = "ELH p.37" } },
+  { at_level = 5, name = "Deific Word", values = {}, daily_uses = "floor((CLASSLEVEL+5)/10)", classification = { kind = "spell_like", source = "ELH p.37" } },
+  { at_level = 7, name = "Deific Face", values = { radius_feet = "60" }, daily_uses = "floor((CLASSLEVEL+3)/10)", classification = { kind = "spell_like", source = "ELH p.37" } },
+  { at_level = 9, name = "Deific Aura", values = { radius_feet = "20" }, daily_uses = "floor((CLASSLEVEL+1)/10)", classification = { kind = "spell_like", source = "ELH p.38" } },
+]
+
+[[classes]]
+id = "Legendary Dreadnought"
+name = "Legendary Dreadnought"
+zh_name = "传奇无畏战神"
+description = "10-level unstoppable juggernaut epic prestige class with d12 Hit Dice, +20 Unstoppable strikes/checks, +20 Unmovable saves/stability, Shrug Off Punishment (+12/+24 HP), and Thick-Skinned (DR 3/— to 6/—)."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Intimidate", "Jump", "Swim"]
+page = 38
+requirements = [
+  { character_level = { min = 20 } },
+  { total_bab = { min = 23 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 15 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }, { kind = "name", value = "Great Cleave" }, { kind = "name", value = "Improved Bull Rush" }, { kind = "name", value = "Improved Critical" }], excluded = [], min_count = 4 } },
+]
+feat_pools = [
+  { id = "legendary_dreadnought_bonus", name = "Legendary Dreadnought Bonus Epic Feat", levels = [5, 10], allowed_types = ["Epic"], allowed_feats = ["Armor Skin", "Bulwark of Defense", "Damage Reduction", "Devastating Critical", "Dire Charge", "Epic Endurance", "Epic Fortitude", "Epic Leadership", "Epic Prowess", "Epic Toughness", "Epic Weapon Focus", "Epic Weapon Specialization", "Fast Healing", "Great Constitution", "Great Strength", "Improved Combat Reflexes", "Legendary Climber", "Legendary Commander", "Legendary Leaper", "Legendary Rider", "Legendary Wrestler", "Mighty Rage", "Overwhelming Critical", "Penetrate Damage Reduction", "Perfect Health", "Ruinous Rage", "Superior Initiative", "Terrifying Rage", "Thundering Rage"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Unstoppable 1/day", summary = "Ex: Gain a +20 bonus on one Strength check (such as bull rush or breaking objects) or one melee attack roll once per day (declared before rolling; 2/day at 6th)." },
+  { level = 2, name = "Unmovable 1/day", summary = "Ex: Gain a +20 bonus on one Fortitude save, Will save, or opposed check to resist bull rush, grapple, or trip once per day (declared before rolling; 2/day at 7th)." },
+  { level = 3, name = "Shrug Off Punishment +12 HP", summary = "Ex: Gain +12 bonus hit points (+24 total bonus hit points at 8th level)." },
+  { level = 4, name = "Thick-Skinned (DR 3/—)", summary = "Ex: Gain damage reduction 3/— (stacks with permanent class/feat DR/—; increases to DR 6/— at 9th level)." },
+  { level = 5, name = "Bonus Feat (1st)", summary = "Select a bonus feat from the Legendary Dreadnought epic bonus feat list." },
+  { level = 6, name = "Unstoppable 2/day", summary = "Ex: Unstoppable usable twice per day." },
+  { level = 7, name = "Unmovable 2/day", summary = "Ex: Unmovable usable twice per day." },
+  { level = 8, name = "Shrug Off Punishment +24 HP", summary = "Ex: Total bonus hit points from Shrug Off Punishment increase to +24." },
+  { level = 9, name = "Thick-Skinned (DR 6/—)", summary = "Ex: Damage reduction from Thick-Skinned increases to 6/—." },
+  { level = 10, name = "Bonus Feat (2nd)", summary = "Select a second bonus feat from the Legendary Dreadnought epic bonus feat list." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Unstoppable", values = { bonus = "20" }, daily_uses = "ceil(CLASSLEVEL/5)", classification = { kind = "extraordinary", source = "ELH p.39" } },
+  { at_level = 2, name = "Unmovable", values = { bonus = "20" }, daily_uses = "floor((CLASSLEVEL+3)/5)", classification = { kind = "extraordinary", source = "ELH p.39" } },
+  { at_level = 3, name = "Shrug Off Punishment", values = { bonus_hp = "12*floor((CLASSLEVEL+2)/5)" }, classification = { kind = "extraordinary", source = "ELH p.39" } },
+  { at_level = 4, name = "Thick-Skinned", values = { dr = "3*floor((CLASSLEVEL+1)/5)" }, classification = { kind = "extraordinary", source = "ELH p.39" } },
+]
+
+[[classes]]
+id = "Perfect Wight"
+name = "Perfect Wight"
+zh_name = "完美魅影"
+description = "10-level phantom thief epic prestige class slipping between matter and shadow via Greater Invisibility, Improved Legerdemain, Incorporeal form, Shadow Form, and bonus epic stealth feats."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Craft", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Gather Information", "Hide", "Intimidate", "Jump", "Knowledge", "Listen", "Move Silently", "Open Lock", "Search", "Sleight of Hand", "Spot", "Survival", "Tumble", "Use Rope"]
+page = 40
+requirements = [
+  { character_level = { min = 20 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 24 }, { name = "Move Silently", is_type = false, min_ranks = 24 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Self-Concealment" }], excluded = [], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 10 } },
+    { special_ability = { prefixes = ["Sneak Attack +10d6"], min_count = 1 } },
+  ] },
+]
+feat_pools = [
+  { id = "perfect_wight_bonus", name = "Perfect Wight Bonus Epic Feat", levels = [5, 10], allowed_types = ["Epic"], allowed_feats = ["Blinding Speed", "Combat Archery", "Dexterous Fortitude", "Dexterous Will", "Distant Shot", "Epic Dodge", "Epic Reflexes", "Epic Skill Focus", "Epic Speed", "Exceptional Deflection", "Great Dexterity", "Improved Combat Reflexes", "Improved Darkvision", "Improved Death Attack", "Improved Low-Light Vision", "Improved Manyshot", "Improved Sneak Attack", "Infinite Deflection", "Legendary Climber", "Legendary Leaper", "Lingering Damage", "Self-Concealment", "Sneak Attack of Opportunity", "Spellcasting Harrier", "Storm of Throws", "Superior Initiative", "Swarm of Arrows", "Uncanny Accuracy"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Greater Invisibility 1/day", summary = "Sp: Cast Greater Invisibility on yourself once per day (CL 15th; 2/day at 6th)." },
+  { level = 2, name = "Improved Legerdemain 1/day", summary = "Su: Perform Disable Device, Open Lock, or Sleight of Hand from up to 30 ft. on objects up to 50 lb. with no DC penalty (2/day at 7th)." },
+  { level = 3, name = "Incorporeal 1/day", summary = "Su: Become incorporeal (including carried gear) for up to 1 round per class level once per day (2/day at 8th)." },
+  { level = 4, name = "Shadow Form 1/day", summary = "Su: Dissolve into living shadow for up to 1 min./class level (total concealment in non-daylight and travel as Shadow Walk) once per day (2/day at 9th)." },
+  { level = 5, name = "Bonus Feat (1st)", summary = "Select a bonus feat from the Perfect Wight epic bonus feat list." },
+  { level = 6, name = "Greater Invisibility 2/day", summary = "Sp: Greater Invisibility usable twice per day." },
+  { level = 7, name = "Improved Legerdemain 2/day", summary = "Su: Improved Legerdemain usable twice per day." },
+  { level = 8, name = "Incorporeal 2/day", summary = "Su: Incorporeal usable twice per day." },
+  { level = 9, name = "Shadow Form 2/day", summary = "Su: Shadow Form usable twice per day." },
+  { level = 10, name = "Bonus Feat (2nd)", summary = "Select a second bonus feat from the Perfect Wight epic bonus feat list." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Greater Invisibility", values = { caster_level = "15" }, daily_uses = "ceil(CLASSLEVEL/5)", classification = { kind = "spell_like", source = "ELH p.41" } },
+  { at_level = 2, name = "Improved Legerdemain", values = { range_feet = "30" }, daily_uses = "floor((CLASSLEVEL+3)/5)", classification = { kind = "supernatural", source = "ELH p.41" } },
+  { at_level = 3, name = "Incorporeal", values = { rounds = "CLASSLEVEL" }, daily_uses = "floor((CLASSLEVEL+2)/5)", classification = { kind = "supernatural", source = "ELH p.41" } },
+  { at_level = 4, name = "Shadow Form", values = { minutes = "CLASSLEVEL" }, daily_uses = "floor((CLASSLEVEL+1)/5)", classification = { kind = "supernatural", source = "ELH p.41" } },
+]
+
+[[classes]]
+id = "Union Sentinel"
+name = "Union Sentinel"
+zh_name = "联邦卫戍官"
+description = "10-level lawful planar peacekeeper of Union wielding Shield of Law, Sending, Knock, Freedom, Dimensional Anchor, Portal Guardian, Forcecage, and weekly Imprisonment."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Diplomacy", "Gather Information", "Intimidate", "Knowledge (Local)", "Listen", "Profession", "Search", "Sense Motive", "Spot"]
+page = 42
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { character_level = { min = 20 } },
+  { total_bab = { min = 21 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Armor Skin" }, { kind = "name", value = "Improved Disarm" }], excluded = [], min_count = 3 } },
+]
+feat_pools = [
+  { id = "union_sentinel_bonus", name = "Union Sentinel Bonus Feat", levels = [6], allowed_types = ["Epic", "General"], allowed_feats = ["Armor Skin", "Bulwark of Defense", "Damage Reduction", "Devastating Critical", "Dire Charge", "Energy Resistance", "Epic Endurance", "Epic Fortitude", "Epic Leadership", "Epic Prowess", "Epic Reputation", "Epic Skill Focus", "Epic Speed", "Epic Toughness", "Epic Weapon Focus", "Epic Weapon Specialization", "Exceptional Deflection", "Fast Healing", "Great Constitution", "Great Strength", "Improved Combat Reflexes", "Improved Disarm", "Improved Stunning Fist", "Infinite Deflection", "Legendary Climber", "Legendary Wrestler", "Mobile Defense", "Overwhelming Critical", "Penetrate Damage Reduction", "Perfect Health", "Reflect Arrows", "Righteous Strike", "Spellcasting Harrier", "Superior Initiative"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Shield of Law 1/day & Sending 1/day", summary = "Sp: Cast Shield of Law (CL 15th; 2/day at 4th, 3/day at 7th, 4/day at 10th) and Sending (CL 15th; 2/day at 8th)." },
+  { level = 2, name = "Knock 1/day & Freedom 1/day", summary = "Sp: Cast Knock (CL 15th; 2/day at 6th, 3/day at 10th) and Freedom (CL 18th; 2/day at 8th)." },
+  { level = 3, name = "Dimensional Anchor 1/day", summary = "Sp: Cast Dimensional Anchor (CL 15th; 2/day at 6th, 3/day at 9th)." },
+  { level = 4, name = "Portal Guardian 1/day & Shield of Law 2/day", summary = "Su: Seal or bar any planar portal within 30 ft. as Dimensional Lock (CL 20th) or pass freely through Union portals (2/day at 10th)." },
+  { level = 5, name = "Forcecage 1/day", summary = "Sp: Cast Forcecage without material component once per day (CL 20th; 2/day at 10th)." },
+  { level = 6, name = "Bonus Feat, Knock 2/day & Dimensional Anchor 2/day", summary = "Select a bonus feat from the Union Sentinel list; Knock and Dimensional Anchor each 2/day." },
+  { level = 7, name = "Imprisonment 1/week & Shield of Law 3/day", summary = "Sp: Cast Imprisonment once per week (CL 20th, Will DC 19 + Cha mod)." },
+  { level = 8, name = "Sending 2/day & Freedom 2/day", summary = "Sp: Sending and Freedom each usable twice per day." },
+  { level = 9, name = "Dimensional Anchor 3/day", summary = "Sp: Dimensional Anchor usable three times per day." },
+  { level = 10, name = "Portal Guardian 2/day, Forcecage 2/day, Shield of Law 4/day & Knock 3/day", summary = "Su/Sp: Additional daily uses of Portal Guardian, Forcecage, Shield of Law, and Knock." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Shield of Law", values = { caster_level = "15" }, daily_uses = "ceil(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "ELH p.43" } },
+  { at_level = 1, name = "Sending", values = { caster_level = "15" }, daily_uses = "ceil(CLASSLEVEL/7)", classification = { kind = "spell_like", source = "ELH p.43" } },
+  { at_level = 2, name = "Knock", values = { caster_level = "15" }, daily_uses = "floor((CLASSLEVEL+2)/4)", classification = { kind = "spell_like", source = "ELH p.43" } },
+  { at_level = 2, name = "Freedom", values = { caster_level = "18" }, daily_uses = "floor((CLASSLEVEL+4)/6)", classification = { kind = "spell_like", source = "ELH p.43" } },
+  { at_level = 3, name = "Dimensional Anchor", values = { caster_level = "15" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "ELH p.43" } },
+  { at_level = 4, name = "Portal Guardian", values = { caster_level = "20" }, daily_uses = "floor((CLASSLEVEL+2)/6)", classification = { kind = "supernatural", source = "ELH p.43" } },
+  { at_level = 5, name = "Forcecage", values = { caster_level = "20" }, daily_uses = "floor(CLASSLEVEL/5)", classification = { kind = "spell_like", source = "ELH p.43" } },
+  { at_level = 7, name = "Imprisonment", values = { caster_level = "20", weekly_uses = "floor((CLASSLEVEL-2)/5)" }, classification = { kind = "spell_like", source = "ELH p.44" } },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: ELH Skill Subspecialties (3, deduplicated against CArc & RoS)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Dreamweaving)"
+name = "Craft (Dreamweaving)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Craft"]
+page = 45
+
+[[skills]]
+id = "Craft (Gemcutting)"
+name = "Craft (Gemcutting)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Craft"]
+page = 45
+
+[[skills]]
+id = "Profession (Bookkeeper)"
+name = "Profession (Bookkeeper)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 45
+
+# ------------------------------------------------------------------------------
+# Section 3: Epic Familiar, Special Mount & Animal Companion Progressions
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "EpicFamiliarLVL=21"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 21
+hit_dice_bonus = 0
+abilities = ["Familiar Spell (1st; additional every 10 master levels)", "Continued +1 Natural Armor and +1 Intelligence per 2 epic master levels", "MasterSR = Master Level + 5"]
+page = 12
+
+[[companion_mods]]
+id = "EpicSpecialMountLVL=25"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 25
+hit_dice_bonus = 2
+abilities = ["Epic Special Mount Progression (+2 HD, +2 Natural Armor, +1 Str, +1 Int per 5 Paladin levels above 20th)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "EpicSpecialMountLVL=30"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 30
+hit_dice_bonus = 2
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 10
+
+[[companion_mods]]
+id = "EpicAnimalCompanionLVL=23"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 23
+hit_dice_bonus = 2
+abilities = ["Epic Animal Companion Progression (+2 HD, +2 Natural Armor, +1 Str/Dex, +1 Bonus Trick per 3 Druid levels above 20th)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 8
+
+[[companion_mods]]
+id = "EpicAnimalCompanionLVL=26"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 26
+hit_dice_bonus = 2
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 8
+
+[[companion_mods]]
+id = "EpicAnimalCompanionLVL=29"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 29
+hit_dice_bonus = 2
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor.STACK" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 8

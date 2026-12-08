@@ -1,0 +1,293 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Five: Alchemical Compounds, Contraceptives & Hired Services (32, pp. 127–130)
+# ==============================================================================
+
+[[equipment]]
+id = "Aphrodisiac (Black Out)"
+name = "Aphrodisiac (Black Out)"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Poison"]
+summary = "Ingested compound (Fortitude DC 20): initial 1d4 Wis damage; secondary susceptibility to suggestion."
+page = 127
+
+[[equipment]]
+id = "Aphrodisiac (Crystal Vapor)"
+name = "Aphrodisiac (Crystal Vapor)"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Poison"]
+summary = "Inhaled compound (Fortitude DC 18): initial 1d4 Wis damage; secondary -4 penalty on Sense Motive/Will checks against persuasion."
+page = 127
+
+[[equipment]]
+id = "Aphrodisiac (Golden Haze)"
+name = "Aphrodisiac (Golden Haze)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical"]
+summary = "Ingested compound (Fortitude DC 15): -2 penalty on Search and Spot checks, +2 alchemical bonus on Perform (Sexual Techniques) checks."
+page = 127
+
+[[equipment]]
+id = "Aphrodisiac (Osquin Root)"
+name = "Aphrodisiac (Osquin Root)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical"]
+summary = "Ingested root extract (Fortitude DC 25): initial nauseated 2d10 minutes; secondary +1d8 bonus to Constitution endurance checks."
+page = 127
+
+[[equipment]]
+id = "Aphrodisiac (Red Fire)"
+name = "Aphrodisiac (Red Fire)"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Poison"]
+summary = "Inhaled compound (Fortitude DC 13): initial 1d6 Int and 1d6 Wis damage; secondary +2 alchemical bonus to Charisma."
+page = 127
+
+[[equipment]]
+id = "Condom (Improvised)"
+name = "Condom (Improvised)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Improvised barrier contraceptive (5% conception prevention, +0 Fortitude save bonus vs. disease)."
+page = 128
+
+[[equipment]]
+id = "Condom (Common)"
+name = "Condom (Common)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Treated membrane barrier (70% conception prevention, +5 circumstance bonus on Fortitude saves vs. contacted disease)."
+page = 128
+
+[[equipment]]
+id = "Condom (Masterwork)"
+name = "Condom (Masterwork)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Masterwork alchemically treated barrier (85% conception prevention, +10 circumstance bonus on Fortitude saves vs. contacted disease)."
+page = 128
+
+[[equipment]]
+id = "Diaphragm (Improvised)"
+name = "Diaphragm (Improvised)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Improvised internal barrier contraceptive (20% conception prevention)."
+page = 128
+
+[[equipment]]
+id = "Diaphragm (Common)"
+name = "Diaphragm (Common)"
+cost_gp = 0.4
+weight_lb = 0.0
+type_tags = ["Goods", "General"]
+summary = "Fitted waxed-linen or resin barrier contraceptive (70% conception prevention)."
+page = 128
+
+[[equipment]]
+id = "Diaphragm (Masterwork)"
+name = "Diaphragm (Masterwork)"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Masterwork"]
+summary = "Custom-molded masterwork barrier contraceptive (80% conception prevention)."
+page = 128
+
+[[equipment]]
+id = "Pessary (Vial/Common)"
+name = "Pessary (Vial/Common)"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Vial"]
+summary = "Herbal contraceptive vial preparation (10% conception prevention)."
+page = 128
+
+[[equipment]]
+id = "Pessary (Vial/Superior)"
+name = "Pessary (Vial/Superior)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "General", "Vial", "Masterwork"]
+summary = "Refined alchemical contraceptive vial preparation (20% conception prevention)."
+page = 128
+
+[[equipment]]
+id = "Escort (Poor)"
+name = "Escort (Poor)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired social escort service (poor tier)."
+page = 130
+
+[[equipment]]
+id = "Escort (Common)"
+name = "Escort (Common)"
+cost_gp = 0.4
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired social escort service (common tier)."
+page = 130
+
+[[equipment]]
+id = "Escort (Excellent)"
+name = "Escort (Excellent)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired social escort service (excellent tier)."
+page = 130
+
+[[equipment]]
+id = "Escort (Superior)"
+name = "Escort (Superior)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired courtly escort service (superior tier)."
+page = 130
+
+[[equipment]]
+id = "Streetwalker (Poor)"
+name = "Streetwalker (Poor)"
+cost_gp = 0.01
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired companion service (street tier, poor)."
+page = 130
+
+[[equipment]]
+id = "Streetwalker (Common)"
+name = "Streetwalker (Common)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired companion service (street tier, common)."
+page = 130
+
+[[equipment]]
+id = "Streetwalker (Excellent)"
+name = "Streetwalker (Excellent)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired companion service (street tier, excellent)."
+page = 130
+
+[[equipment]]
+id = "Streetwalker (Superior)"
+name = "Streetwalker (Superior)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired companion service (street tier, superior)."
+page = 130
+
+[[equipment]]
+id = "Brothel Prostitute (Poor)"
+name = "Brothel Prostitute (Poor)"
+cost_gp = 0.05
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired guildhouse service (poor tier)."
+page = 130
+
+[[equipment]]
+id = "Brothel Prostitute (Common)"
+name = "Brothel Prostitute (Common)"
+cost_gp = 0.5
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired guildhouse service (common tier)."
+page = 130
+
+[[equipment]]
+id = "Brothel Prostitute (Excellent)"
+name = "Brothel Prostitute (Excellent)"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired guildhouse service (excellent tier)."
+page = 130
+
+[[equipment]]
+id = "Brothel Prostitute (Superior)"
+name = "Brothel Prostitute (Superior)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired guildhouse service (superior tier)."
+page = 130
+
+[[equipment]]
+id = "Master/Mistress (Poor)"
+name = "Master/Mistress (Poor)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Master) specialist service (poor tier)."
+page = 130
+
+[[equipment]]
+id = "Master/Mistress (Common)"
+name = "Master/Mistress (Common)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Master) specialist service (common tier)."
+page = 130
+
+[[equipment]]
+id = "Master/Mistress (Excellent)"
+name = "Master/Mistress (Excellent)"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Master) specialist service (excellent tier)."
+page = 130
+
+[[equipment]]
+id = "Master/Mistress (Superior)"
+name = "Master/Mistress (Superior)"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Master) specialist service (superior tier)."
+page = 130
+
+[[equipment]]
+id = "Masseuse (Poor)"
+name = "Masseuse (Poor)"
+cost_gp = 0.02
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Masseuse) therapeutic massage service (poor tier)."
+page = 130
+
+[[equipment]]
+id = "Masseuse (Full Body)"
+name = "Masseuse (Full Body)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Masseuse) full-body massage service."
+page = 130
+
+[[equipment]]
+id = "Masseuse (Superior)"
+name = "Masseuse (Superior)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Service"]
+summary = "Hired Profession (Masseuse) master therapeutic massage service."
+page = 130

@@ -1,0 +1,254 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — Asgardian Pantheon (21) and
+# Chapter 7 Sample Pantheons & Religions (5) (pp. 163–198, 202–212)
+#
+# Cross-Book Canonical Disambiguation:
+#   - `Thrym (Asgardian)` (disambiguated from Complete Divine's Monster-pantheon
+#     `Thrym`, preserving Asgardian `Earth`/`Strength` domains).
+#   - `Tyr (Asgardian)` (disambiguated from Faerun's Lawful Good `Tyr` in `frcs`,
+#     preserving Asgardian Lawful Neutral alignment and `Protection` domain).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: The Asgardian Pantheon (21 Entries, Ch. 6, pp. 163–198)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Asgardian Pantheon"
+name = "Asgardian Pantheon"
+alignment = "TN"
+domains = ["Air", "Animal", "Chaos", "Charm", "Community (Deities and Demigods)", "Death", "Destruction", "Earth", "Evil", "Fire", "Good", "Healing", "Knowledge", "Law", "Luck", "Magic", "Plant", "Protection", "Strength", "Sun", "Travel", "Trickery", "War", "Water", "Weather (Deities and Demigods)"]
+favored_weapon = "Warhammer"
+pantheon = "Asgardian"
+page = 163
+
+[[deities]]
+id = "Odin"
+name = "Odin"
+alignment = "NG"
+domains = ["Air", "Knowledge", "Magic", "Travel", "Trickery", "War"]
+favored_weapon = "Shortspear"
+pantheon = "Asgardian"
+page = 188
+
+[[deities]]
+id = "Aegir"
+name = "Aegir"
+alignment = "NE"
+domains = ["Death", "Destruction", "Evil", "Strength", "Water"]
+favored_weapon = "Greatclub"
+pantheon = "Asgardian"
+page = 168
+
+[[deities]]
+id = "Balder"
+name = "Balder"
+alignment = "NG"
+domains = ["Good", "Healing", "Knowledge"]
+favored_weapon = "Greatsword"
+pantheon = "Asgardian"
+page = 170
+
+[[deities]]
+id = "Forseti"
+name = "Forseti"
+alignment = "TN"
+domains = ["Knowledge", "Protection", "Strength"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 172
+
+[[deities]]
+id = "Frey"
+name = "Frey"
+alignment = "NG"
+domains = ["Air", "Good", "Plant", "Sun"]
+favored_weapon = "Greatsword"
+pantheon = "Asgardian"
+page = 174
+
+[[deities]]
+id = "Freya"
+name = "Freya"
+alignment = "NG"
+domains = ["Air", "Charm", "Good", "Magic"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 176
+
+[[deities]]
+id = "Frigga"
+name = "Frigga"
+alignment = "TN"
+domains = ["Air", "Animal", "Community (Deities and Demigods)", "Knowledge"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Asgardian"
+page = 178
+
+[[deities]]
+id = "Heimdall"
+name = "Heimdall"
+alignment = "LG"
+domains = ["Good", "Law", "War"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 180
+
+[[deities]]
+id = "Hel"
+name = "Hel"
+alignment = "NE"
+domains = ["Death", "Destruction", "Evil"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 182
+
+[[deities]]
+id = "Hermod"
+name = "Hermod"
+alignment = "CN"
+domains = ["Chaos", "Luck", "Travel"]
+favored_weapon = "Rapier"
+pantheon = "Asgardian"
+page = 184
+
+[[deities]]
+id = "Loki"
+name = "Loki"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Asgardian"
+page = 185
+
+[[deities]]
+id = "Njord"
+name = "Njord"
+alignment = "NG"
+domains = ["Air", "Good", "Water"]
+favored_weapon = "Longspear"
+pantheon = "Asgardian"
+page = 187
+
+[[deities]]
+id = "Odur"
+name = "Odur"
+alignment = "CG"
+domains = ["Chaos", "Fire", "Sun"]
+favored_weapon = "Bastard Sword"
+pantheon = "Asgardian"
+page = 190
+
+[[deities]]
+id = "Sif"
+name = "Sif"
+alignment = "CG"
+domains = ["Chaos", "Good", "War"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 191
+
+[[deities]]
+id = "Skadi"
+name = "Skadi"
+alignment = "TN"
+domains = ["Destruction", "Earth", "Strength"]
+favored_weapon = "Greataxe"
+pantheon = "Asgardian"
+page = 192
+
+[[deities]]
+id = "Surtur"
+name = "Surtur"
+alignment = "LE"
+domains = ["Evil", "Fire", "Law", "Strength", "War"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 193
+
+[[deities]]
+id = "Thor"
+name = "Thor"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "Strength", "War", "Weather (Deities and Demigods)"]
+favored_weapon = "Warhammer"
+pantheon = "Asgardian"
+page = 195
+
+[[deities]]
+id = "Thrym (Asgardian)"
+name = "Thrym"
+alignment = "CE"
+domains = ["Chaos", "Earth", "Evil", "Strength", "War"]
+favored_weapon = "Greataxe"
+pantheon = "Asgardian"
+page = 196
+
+[[deities]]
+id = "Tyr (Asgardian)"
+name = "Tyr"
+alignment = "LN"
+domains = ["Law", "Protection", "War"]
+favored_weapon = "Longsword"
+pantheon = "Asgardian"
+page = 197
+
+[[deities]]
+id = "Uller"
+name = "Uller"
+alignment = "CN"
+domains = ["Chaos", "Protection", "Travel"]
+favored_weapon = "Longbow"
+pantheon = "Asgardian"
+page = 198
+
+# ------------------------------------------------------------------------------
+# Section 2: Sample Pantheons & Religions (5 Entries, Ch. 7, pp. 202–212)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Taiia (The Creator)"
+name = "Taiia, The Creator"
+alignment = "TN"
+domains = ["Air", "Chaos", "Earth", "Good", "Healing", "Knowledge", "Law", "Luck", "Magic", "Protection", "Sun", "Travel"]
+favored_weapon = "Trident"
+pantheon = "Monotheistic"
+page = 204
+
+[[deities]]
+id = "Taiia (The Destroyer)"
+name = "Taiia, The Destroyer"
+alignment = "TN"
+domains = ["Chaos", "Death", "Destruction", "Evil", "Fire", "Law", "Strength", "Trickery", "War", "Water"]
+favored_weapon = "Battleaxe"
+pantheon = "Monotheistic"
+page = 204
+
+[[deities]]
+id = "Elishar"
+name = "Elishar"
+alignment = "NG"
+domains = ["Good", "Healing", "Knowledge", "Luck", "Protection", "Sun"]
+favored_weapon = "Scimitar"
+pantheon = "Following the Light"
+page = 207
+
+[[deities]]
+id = "Toldoth"
+name = "Toldoth"
+alignment = "NE"
+domains = ["Death", "Destruction", "Evil", "Strength", "Trickery", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Following the Light"
+page = 208
+
+[[deities]]
+id = "Dennari"
+name = "Dennari"
+alignment = "CG"
+domains = ["Chaos", "Earth", "Good", "Liberation (Deities and Demigods)", "Plant"]
+favored_weapon = "Warhammer"
+pantheon = "Animistic"
+page = 211

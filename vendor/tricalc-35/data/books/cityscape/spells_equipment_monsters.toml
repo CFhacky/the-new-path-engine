@@ -1,0 +1,884 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Cityscape — Spells, Ebonmar Infiltrator Spell List Extensions, Warlock
+# Invocations, Binder Vestiges, Equipment & Magic Items, Urban Companion
+# Progression, Urban Monsters, and Creature Templates
+#
+# Cross-Book Note:
+#   - The 9 Shadowcaster Mysteries from Cityscape Web Enhancement Part 2
+#     (Quicker than the Eye, Trail of Haze, Umbral Fist, Fearful Gloom,
+#     Sickening Shadow, Deadly Shade, Grasping Shadows, Menagerie of Darkness,
+#     Black Labyrinth) are already defined in dungeonscape/spells_equipment_monsters.toml
+#     and are omitted here to uphold zero cross-book duplicate IDs.
+#   - Urban sanitation diseases referenced in Cityscape Ch. 1 (p. 30: Filth Fever
+#     and Blinding Sickness) use core DMG disease definitions.
+# ==============================================================================
+
+# ==============================================================================
+# Section 1: Cityscape Spells (8) — Ch. 2, pp. 65–68
+# ==============================================================================
+
+[[spells]]
+id = "Detect Weaponry"
+name = "Detect Weaponry"
+school = "Divination"
+class_levels = { Bard = 1, Cleric = 1, "Ebonmar Infiltrator" = 1, Hexblade = 1, Paladin = 1, Sorcerer = 1, Spellthief = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (cone-shaped emanation); Concentration, up to 10 min/level (D); None, SR No. Scans for manufactured weapons (and improvised weapons whose bearers actively intend to wield them): 1st round reveals presence/absence, 2nd round weapon count, 3rd round exact locations and damage types (bludgeoning, piercing, or slashing)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration, up to 10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "False Peacebond"
+name = "False Peacebond"
+school = "Transmutation"
+class_levels = { Assassin = 1, Blackguard = 1, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F; 1 std; Close (one sheathed weapon); 10 min/level (D); Will negates (object), SR Yes (object). Functions and registers to inspection or divination identically to peacebond, locking the weapon against anyone else's attempts to draw it while allowing its designated wearer to draw it freely."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Impeding Stones"
+name = "Impeding Stones"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Medium (brick, stone, or earthen surface in a 40-ft.-radius spread); 1 min/level (D); Reflex partial, SR No. Cobblestones, masonry, or earth heave and shift: creatures in the area each round must pass a Reflex save or fall prone (half-speed movement on a passed save; -2 on attack rolls, AC, and Balance/Tumble checks; Concentration DC 10 + spell level to cast)."
+page = 66
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = false, affects_objects = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Leomund's Spacious Carriage"
+name = "Leomund's Spacious Carriage"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 10 min; Close; 1 hour/level (D); None, SR No. Conjures a fine cushioned carriage (seating 4 comfortably or 6 cramped; fire resistance as stone, immune to normal missiles, side windows provide cover) drawn at up to 50 ft. speed by phantom horses obeying your mental commands."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "1 hour/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Peacebond"
+name = "Peacebond"
+school = "Transmutation"
+class_levels = { Cleric = 1, Hexblade = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F; 1 std; Close (one sheathed weapon); 10 min/level (D); Will negates (object), SR Yes (object). Magically locks a sheathed or holstered manufactured weapon inside its scabbard so physical force cannot draw it; if the bearer is attacked, they receive a new Will save each round as a free action to break the bond."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Secret Weapon"
+name = "Secret Weapon"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Assassin = 1, Bard = 1, Blackguard = 1, "Ebonmar Infiltrator" = 1, Sorcerer = 1, Spellthief = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Touch (weapon touched); 10 min/level (D); Will negates (harmless, object), SR Yes (harmless, object). Conceals a weapon worn on the body (+20 bonus on Sleight of Hand checks to hide a light weapon, or +10 to hide a one-handed weapon; two-handed weapons cannot be hidden)."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Pest Swarm"
+name = "Summon Pest Swarm"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 4, Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 round; Long (one pest swarm); 1 round/level (D); None, SR No. Summons a Cityscape Pest Swarm of urban rats, feral cats, crows, and vermin that attacks creatures sharing its space and can be directed as a move action."
+page = 67
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Zone of Peace"
+name = "Zone of Peace"
+school = "Transmutation"
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F; 1 min; 0 ft. (10-ft./level emanation centered on you); 10 min/level (D); Will negates (object), SR Yes (object). Affects all sheathed manufactured weapons inside or entering the emanation as peacebond, preventing them from being drawn while within the warded zone."
+page = 68
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "fixed", fixed_range_feet = 0, duration = "10 minutes/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, widenable = true, targets_creatures = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ==============================================================================
+# Section 2: Ebonmar Infiltrator Spell List Extensions (40 PHB Spells, p. 81)
+#   - 1st (11): Comprehend Languages, Detect Chaos/Evil/Good/Law, Detect Secret
+#     Doors, Disguise Self, Expeditious Retreat, Ghost Sound, Jump, Obscuring Mist
+#     (plus Detect Weaponry and Secret Weapon defined above)
+#   - 2nd (11): Cat's Grace, Darkness, Detect Thoughts, Fox's Cunning, Illusory
+#     Script, Invisibility, Knock, Owl's Wisdom, Pass without Trace, Spider Climb,
+#     Undetectable Alignment
+#   - 3rd (9): Arcane Sight, Darkvision, Deeper Darkness, Locate Object,
+#     Misdirection, Nondetection, Secret Page, See Invisibility, Tongues
+#   - 4th (9): Arcane Eye, Clairaudience/Clairvoyance, Detect Scrying, Dimension
+#     Door, Freedom of Movement, Greater Invisibility, Locate Creature, Modify
+#     Memory, Scrying
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Good"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Secret Doors"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 1 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Illusory Script"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 2 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Arcane Sight"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Secret Page"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Arcane Eye"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Modify Memory"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { "Ebonmar Infiltrator" = 4 }
+page = 81
+
+# ==============================================================================
+# Section 3: Warlock Invocations (3) — Ch. 2, pp. 68–69
+# ==============================================================================
+
+[[invocations]]
+id = "Cocoon of Refuse"
+name = "Cocoon of Refuse"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 1
+duration = "1 round/level (D)"
+saving_throw = "Reflex negates"
+spell_resistance = true
+summary = "1 std, Close (one creature in an urban/littered area): Animates surrounding street trash and debris to entangle the target (Strength DC 20 or Escape Artist DC 20 full-round action breaks free)."
+page = 68
+
+[[invocations]]
+id = "Thieves' Bane"
+name = "Thieves' Bane"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "1 minute/level (D)"
+saving_throw = "None (Reflex half on blast)"
+spell_resistance = false
+summary = "1 std, Medium (one portal up to 20 sq. ft./level): Wards a door or window as hold portal; if anyone other than you forces, picks, or dispels/knocks it open before expiration, it violently explodes for 5d6 force/debris damage in a 20-ft. radius (Reflex half)."
+page = 68
+
+[[invocations]]
+id = "Devil's Whispers"
+name = "Devil's Whispers"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "1 hour/level or until completed"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std, Close (one living creature) [Mind-Affecting, Compulsion]: Functions as suggestion, except once the compelled course of action ends, the subject must pass a second Will save (at -5 if plausible) or genuinely believe the action was entirely their own idea."
+page = 68
+
+# ==============================================================================
+# Section 4: Binder Vestiges (2) — Cityscape Web Enhancement Part 2: Urban Magic
+# ==============================================================================
+
+[[vestiges]]
+id = "Astaroth"
+name = "Astaroth, Unjustly Fallen"
+level = 4
+binding_dc = 22
+sign = "Your skin turns sickly yellow and you exude a persistent, foul sulfurous odor."
+influence = "Never accept personal blame or responsibility for any error or consequence; always rationalize or shift fault onto others."
+granted_abilities = ["Angelic Lore", "Astaroth's Breath", "Honeyed Tongue", "Master Craftsman", "Word of Astaroth"]
+summary = "Grants Bardic Knowledge-equivalent Angelic Lore (at effective Binder level), +4 competence on Bluff/Diplomacy/Intimidate (Honeyed Tongue), +4 competence on Craft plus 1 temporary Item Creation feat you qualify for (Master Craftsman), suggestion SLA (5-round cooldown, max Cha mod active), and a 60-ft. cone stench breath (5-round cooldown; Fort save or nauseated 1 round then sickened 1d4 rounds)."
+page = 13
+
+[[vestiges]]
+id = "Desharis"
+name = "Desharis, The Sprawling Soul"
+level = 6
+binding_dc = 27
+special_requirement = "Seal must be drawn within the worked landscape of an urban settlement; Desharis refuses to answer in natural wilderness."
+sign = "Your features subtly shift every few moments to resemble passersby of the surrounding community."
+influence = "Intensely averse to solitude; argue against splitting the party and seek crowded taverns or public squares whenever safe."
+granted_abilities = ["City-Dweller", "Infinite Doors", "Language of the City", "Smite Natural Soul", "Spirits of the City"]
+summary = "Grants +10 ft. land speed in urban environments and +6 competence on Knowledge (Architecture and Engineering) and Knowledge (Local) checks, converse with any urban resident (as tongues), 1/day teleport SLA between worked urban doorways (Infinite Doors), smite animal/elemental/fey/plant (+Cha attack, +EBL damage, 5-round cooldown), and animate objects SLA (5-round cooldown after expiration)."
+page = 15
+
+# ==============================================================================
+# Section 5: Magic Weapon/Armor Special Abilities (2) — Web Enhancement Part 3
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Assassination"
+name = "Assassination"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate necromancy, CL 7th (+1 bonus; melee or thrown weapons). Deals +1d6 sneak attack damage against flat-footed or flanked foes (stacking with Sneak Attack), eliminates all risk of self-poisoning when applying poison to the weapon, and adds the weapon's enhancement bonus to the save DC of any poison applied to it."
+page = 23
+
+[[equipment_modifiers]]
+id = "Sentinel"
+name = "Sentinel"
+cost_gp = 15120.0
+type_tags = ["Magic", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Moderate divination, CL 7th (+15,120 gp flat cost; armor or shield paired with an attuned hand mirror). 3/day for up to 7 minutes per use, the bearer of the paired mirror can view and hear a 120-ft. cone extending in front of the armor or shield as clairaudience/clairvoyance."
+page = 23
+
+# ==============================================================================
+# Section 6: Urban Alchemical Gear, Hidden Weapons & Magic Items (10)
+#   - Official WotC Cityscape Web Enhancement Part 3: Urban Tools (pp. 21–25)
+# ==============================================================================
+
+# --- Alchemical Items (3) ---
+
+[[equipment]]
+id = "False Paper"
+name = "False Paper"
+cost_gp = 15.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Two-vial alchemical document kit (Craft [Alchemy] DC 20): first fluid forms an indistinguishable blank paper skin over a written page (Search DC 30 to notice extra thickness), and second solvent dissolves the false top layer cleanly to expose the hidden text beneath."
+page = 21
+
+[[equipment]]
+id = "Liquid Light"
+name = "Liquid Light"
+cost_gp = 25.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable", "LightSource"]
+slot = "none"
+summary = "Heatless luminescent alchemical flask (Craft [Alchemy] DC 20): shaking activates torch-equivalent cold illumination (20-ft. bright, 40-ft. shadowy) for 4 hours without open flame or igniting sewer gases."
+page = 22
+
+[[equipment]]
+id = "Sewer Mask"
+name = "Sewer Mask"
+cost_gp = 30.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemically treated filter mask (Craft [Alchemy] DC 20): grants a +5 circumstance bonus on saving throws against airborne diseases, inhaled toxins, and nonmagical stench/nausea/sickening effects for 2 hours per filter."
+page = 22
+
+# --- Hidden & Disguised Mundane Weapons (3) ---
+
+[[equipment]]
+id = "Weighted Cloak"
+name = "Weighted Cloak"
+cost_gp = 95.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Cape"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Flail"
+material = "Cloth"
+summary = "Heavy cloak lined along its hem with concealed lead weights (Spot/Search DC 20 to recognize as a weapon while worn); wrapped around the arm to strike as a one-handed flail (+2 bonus on disarm rolls and usable for trip attacks)."
+page = 22
+
+[[equipment]]
+id = "Lute-Bow"
+name = "Lute-Bow"
+cost_gp = 250.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "Playable masterwork-craftsmanship lute whose neck and soundboard pivot 90 degrees as a standard action into a 40-ft.-range-increment shortbow (Spot/Search DC 25 to identify as a weapon while configured as a lute; Str penalty applies to damage)."
+page = 22
+
+[[equipment]]
+id = "Swordcane"
+name = "Swordcane"
+cost_gp = 60.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "Walking cane concealing a narrow piercing blade (Spot/Search DC 20 to detect while sheathed; wielded using Rapier proficiency and compatible with Weapon Finesse)."
+page = 23
+
+# --- Specific Magic Ammunition & Wondrous Items (4) ---
+
+[[equipment]]
+id = "Bolt of Arrest"
+name = "Bolt of Arrest"
+cost_gp = 307.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+base_item = "Crossbow Bolt"
+summary = "Faint enchantment, CL 5th. +1 crossbow bolt; a humanoid struck must succeed on a DC 14 Will save or be paralyzed for 5 rounds as hold person."
+page = 24
+
+[[equipment]]
+id = "Bolt of Arrest (Greater)"
+name = "Bolt of Arrest (Greater)"
+cost_gp = 1407.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+base_item = "Crossbow Bolt"
+summary = "Moderate enchantment, CL 9th. +1 crossbow bolt; any living creature struck must succeed on a DC 17 Will save or be paralyzed for 9 rounds as hold monster."
+page = 24
+
+[[equipment]]
+id = "Duo-Dimensional Jug"
+name = "Duo-Dimensional Jug"
+cost_gp = 1000.0
+weight_lb = 8.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint conjuration, CL 5th. Ceramic 1-gallon jug containing a second hidden extradimensional 1-gallon reservoir accessed only by speaking a command word while pouring, allowing illicit potions or poisons to be smuggled beneath mundane wine or water."
+page = 24
+
+[[equipment]]
+id = "Guardian's Lantern"
+name = "Guardian's Lantern"
+cost_gp = 7750.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "LightSource"]
+slot = "none"
+summary = "Faint divination, CL 5th. Heatless hooded lantern usable up to 1 hour/day (in 10-minute increments); to the lantern's bearer alone, all manufactured weapons within 60 ft. and all invisible creatures/objects within 30 ft. of its illumination are limned in a visible glow."
+page = 25
+
+# ==============================================================================
+# Section 7: Urban Companion Progression & Species Grants (15)
+#   - Official WotC Cityscape Web Enhancement Part 1 (p. 10)
+#   - Functional level (UrbanCompanionLVL) = Druid level + floor(Ranger level / 2)
+#   - Companion HP = floor(3/4 * Master HP); no XP loss on death; Speak with
+#     Animals of Its Kind at 1st level; Master speaks with companion's kind at 7th.
+# ==============================================================================
+
+[[companion_mods]]
+id = "UrbanCompanion_1"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+abilities = ["Alertness", "Improved Evasion", "Share Spells", "Empathic Link", "Speak with Animals of Its Kind", "3/4 Master HP (No Death XP Loss)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "(1+MasterLevel)/2", bonus_type = "NaturalArmor" },
+  { target = "STAT.INT", formula = "5+(1+MasterLevel)/2" },
+]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_3"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 3
+abilities = ["Deliver Touch Spells"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_5"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 5
+abilities = ["Speak with Master"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_11"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 11
+spell_resistance = "MasterLevel+5"
+abilities = ["Spell Resistance"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_13"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 13
+abilities = ["Scry on Companion"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Bat"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Bat"]
+abilities = ["Master: +3 Listen"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Cat"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Cat"]
+abilities = ["Master: +3 Move Silently"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Hawk"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Hawk"]
+abilities = ["Master: +3 Spot (Bright Light)"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Lizard"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Lizard"]
+abilities = ["Master: +3 Climb"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Owl"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Owl"]
+abilities = ["Master: +3 Spot (Shadows)"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Rat"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Rat"]
+abilities = ["Master: +2 Fortitude"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Raven"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Raven"]
+abilities = ["Master: +3 Appraise", "Speak One Language"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Tiny_Viper_Snake"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Tiny Viper Snake", "Snake (Tiny Viper)"]
+abilities = ["Master: +3 Bluff"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Toad"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Toad"]
+abilities = ["Master: +3 HP"]
+page = 10
+
+[[companion_mods]]
+id = "UrbanCompanion_Weasel"
+companion_type = "Urban Companion"
+master_variable = "UrbanCompanionLVL"
+master_level = 1
+races = ["Weasel"]
+abilities = ["Master: +2 Reflex"]
+page = 10
+
+# ==============================================================================
+# Section 8: Cityscape Monsters (5) & Creature Template (1) — Ch. 4, pp. 126–139
+#   1. Siege Golem (Gargantuan Construct, CR 12, p. 126)
+#   2. Cesspit Ooze (Large Ooze, CR 9, p. 128)
+#   3. Ripper (Medium Aberration, CR 6, p. 131)
+#   4. Pest Swarm (Tiny Animal [Swarm], CR 5, p. 136)
+#   5. Zeitgeist (Huge Fey [Incorporeal], CR 23, p. 138)
+#   6. Sepulchral Thief (Acquired Undead Template, CR +2, LA +6, p. 133)
+# ==============================================================================
+
+[[races]]
+id = "Siege Golem"
+name = "Siege Golem"
+size = "G"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 20, DEX = 2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Cityscape p.126", reason = "Siege Golem natural armor" } } }, source = { source = "Cityscape p.126", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Integrated Heavy Catapult (6d6+10 Boulder) (Ex)" }, source = { source = "Cityscape p.126", reason = "Siege Golem special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample 4d8+15 (Reflex DC 28 Half) (Ex)" }, source = { source = "Cityscape p.126", reason = "Siege Golem special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex)" }, source = { source = "Cityscape p.126", reason = "Siege Golem special quality" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Damage Reduction 10/Adamantine" }, source = { source = "Cityscape p.126", reason = "Siege Golem DR" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Construct Traits" }, source = { source = "Cityscape p.126", reason = "Racial trait" } },
+]
+summary = "CR 12 · 16d10+60 HD (148 hp) · Gargantuan Construct (Mindless; Str 30, Dex 12, Con —, Int —, Wis 11, Cha 1) · Speed 30 ft. · AC 26 (-4 size, +1 Dex, +19 natural) · 2 Slams +18 (4d8+10) or Integrated Heavy Catapult (6d6+10) · SA: Catapult Artillery, Trample (4d8+15) · SQ: DR 10/adamantine, immunity to magic (vulnerable to warp wood, wood shape, repel wood), darkvision 60 ft., low-light vision, construct traits."
+page = 126
+
+[[races]]
+id = "Cesspit Ooze"
+name = "Cesspit Ooze"
+size = "L"
+speed_feet = 20
+creature_type = "Ooze"
+ability_adjustments = { STR = 8, DEX = -9, CON = 12, INT = -3 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Cityscape p.128", reason = "Climb speed racial bonus" } } }, source = { source = "Cityscape p.128", reason = "Racial Climb bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Cityscape p.128", reason = "Swim speed racial bonus" } } }, source = { source = "Cityscape p.128", reason = "Racial Swim bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft. & Swim 20 ft." }, source = { source = "Cityscape p.128", reason = "Movement modes" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (2d6; Dissolves Organic/Metal, Reflex DC 21) (Ex)" }, source = { source = "Cityscape p.128", reason = "Cesspit Ooze special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab & Constrict (Ex)" }, source = { source = "Cityscape p.128", reason = "Cesspit Ooze special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stench (30 ft., Fort DC 21 or Sickened 10 Rounds) (Ex)" }, source = { source = "Cityscape p.128", reason = "Cesspit Ooze special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Death Burst (30-ft. 4d6 Acid, Reflex DC 21 Half) (Ex)" }, source = { source = "Cityscape p.128", reason = "Cesspit Ooze special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Positive Energy Vulnerability & Turn Vulnerability (Ex)" }, source = { source = "Cityscape p.129", reason = "Cesspit Ooze special quality" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ooze Traits (Sentient: Int 7, Retains Mind-Affecting Immunity Lost)" }, source = { source = "Cityscape p.128", reason = "Racial trait" } },
+]
+summary = "CR 9 · 11d10+66 HD (126 hp) · Large Ooze (Sentient; Str 19, Dex 1, Con 23, Int 7, Wis 11, Cha 10) · Speed 20 ft., climb 20 ft., swim 20 ft. · AC 4 (-1 size, -5 Dex) · Slam +11 (2d6+6 plus 2d6 acid) · SA: Acid (dissolves wood/metal/organics, Ref DC 21), Constrict, Death Burst (30-ft. 4d6 acid), Improved Grab, Stench (30 ft., Fort DC 21) · SQ: Blindsight 60 ft., harmed by positive energy and turn attempts as undead, ooze traits."
+page = 128
+
+[[races]]
+id = "Ripper"
+name = "Ripper"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 6, CON = 6, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Cityscape p.131", reason = "Ripper natural armor" } } }, source = { source = "Cityscape p.131", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Cityscape p.131", reason = "Climb speed racial bonus" } } }, source = { source = "Cityscape p.131", reason = "Racial Climb bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft." }, source = { source = "Cityscape p.131", reason = "Movement mode" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Disorientation Aura (60 ft.) (Su)" }, source = { source = "Cityscape p.131", reason = "Ripper special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sedative Poison / Paralytic Claws (Ex)" }, source = { source = "Cityscape p.131", reason = "Ripper special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Damage Reduction 5/Magic & Immunity to Poison" }, source = { source = "Cityscape p.131", reason = "Ripper special qualities" } },
+]
+summary = "CR 6 · 8d8+24 HD (60 hp) · Medium Aberration (Str 14, Dex 16, Con 16, Int 8, Wis 12, Cha 10) · Speed 40 ft., climb 20 ft. · AC 20 (+3 Dex, +7 natural) · 2 Claws and Bite · SA: Disorientation Aura (60-ft. sensory distortion), debilitating/sedative natural attacks · SQ: DR 5/magic, darkvision 60 ft., immunity to poison."
+page = 131
+
+[[races]]
+id = "Pest Swarm"
+name = "Pest Swarm"
+size = "T"
+speed_feet = 15
+creature_type = "Animal"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 4, CON = 2, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Cityscape p.136", reason = "Climb speed racial bonus" } } }, source = { source = "Cityscape p.136", reason = "Racial Climb bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 15 ft. & Fly 15 ft. (Average)" }, source = { source = "Cityscape p.136", reason = "Movement modes" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Fort DC 16) (Ex)" }, source = { source = "Cityscape p.136", reason = "Swarm special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Disease (Filth Fever, Fort DC 16) (Ex)" }, source = { source = "Cityscape p.136", reason = "Pest Swarm special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wounding (1 Bleed/Round; Heal DC 10) (Ex)" }, source = { source = "Cityscape p.136", reason = "Pest Swarm special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Half Damage from Slashing and Piercing & Swarm Traits" }, source = { source = "Cityscape p.136", reason = "Swarm traits" } },
+]
+summary = "CR 5 · 10d8+10 HD (55 hp) · Tiny Animal (Swarm; Str 3, Dex 15, Con 12, Int 2, Wis 12, Cha 2) · Speed 15 ft., climb 15 ft., fly 15 ft. (average) · AC 14 (+2 size, +2 Dex) · Swarm (2d6 plus disease and wounding) · SA: Disease (Filth Fever), Distraction (Fort DC 16), Wounding (1 bleed/round) · SQ: Half damage from slashing/piercing, low-light vision, scent, swarm traits."
+page = 136
+
+[[races]]
+id = "Zeitgeist"
+name = "Zeitgeist"
+size = "H"
+speed_feet = 0
+creature_type = "Fey"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 2, CON = 20, INT = 12, WIS = 6, CHA = 14 }
+vision = ["All-Around Vision", "Low-Light"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 6
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (Perfect, Incorporeal)" }, source = { source = "Cityscape p.138", reason = "Movement mode" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "City Manifestation (Smoke, Mob, or Architectural Avatar) (Su)" }, source = { source = "Cityscape p.138", reason = "Zeitgeist manifestation" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Urban Spell-Like Abilities (Animate Objects, Call Lightning Storm, Calm Emotions, Sympathy) (Sp)" }, source = { source = "Cityscape p.138", reason = "Zeitgeist SLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 10, SR 34 & Urban Rejuvenation (24 Hours While City Stands) (Su)" }, source = { source = "Cityscape p.138", reason = "Zeitgeist special qualities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy (Citywide, up to 5 Miles) & Incorporeal Traits" }, source = { source = "Cityscape p.138", reason = "Zeitgeist special qualities" } },
+]
+summary = "CR 23 · 20d6+200 HD (270 hp) · Huge Fey (Incorporeal; Str —, Dex 13, Con 30, Int 22, Wis 16, Cha 25) · Speed fly 60 ft. (perfect) · AC 16 (-2 size, +1 Dex, +7 deflection) · SA: Manifestation Avatars (smoke, mob, or masonry), city-shaping SLAs · SQ: All-around vision, fast healing 10, incorporeal traits, low-light vision, rejuvenation (24 hr unless entire city is destroyed), SR 34, citywide telepathy."
+page = 138
+
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Sepulchral Thief"
+name = "Sepulchral Thief"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 6
+cr_adjustment = 2
+ability_adjustments = { DEX = 4, INT = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["15/magic and good or lawful"]
+natural_attacks = [
+  { name = "Touch", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning"], special_property = "Negative Energy + Wisdom Drain" },
+]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["CN", "LE", "NE", "CE"] } },
+  { stat = { stat = "DEX", min = 13 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Humanoid" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Balance", is_type = false, min_ranks = 5 },
+    { name = "Climb", is_type = false, min_ranks = 5 },
+    { name = "Disable Device", is_type = false, min_ranks = 5 },
+    { name = "Hide", is_type = false, min_ranks = 5 },
+    { name = "Jump", is_type = false, min_ranks = 5 },
+    { name = "Move Silently", is_type = false, min_ranks = 5 },
+    { name = "Open Lock", is_type = false, min_ranks = 5 },
+    { name = "Sleight of Hand", is_type = false, min_ranks = 5 },
+  ], min_count = 5 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Cityscape p.134", reason = "Sepulchral Thief natural armor" } } }, source = { source = "Cityscape p.134", reason = "Natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Corrupting / Draining Touch (Su)" }, source = { source = "Cityscape p.134", reason = "Sepulchral Thief special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Obscuring Aura (Blindness/Deafness) (Su)" }, source = { source = "Cityscape p.134", reason = "Sepulchral Thief special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Hide in Plain Sight (Urban / Shadows) (Su)" }, source = { source = "Cityscape p.135", reason = "Sepulchral Thief special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Treasure Phylactery Rejuvenation (Su)" }, source = { source = "Cityscape p.135", reason = "Sepulchral Thief rejuvenation" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4 (Ex)" }, source = { source = "Cityscape p.135", reason = "Sepulchral Thief turn resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Cityscape p.134", reason = "Undead type" } },
+]
+summary = "Acquired Undead template for CN or evil 5+ HD Humanoid master thieves (Dex 13+, 5+ ranks in >= 5 thievery skills) slain mid-heist whose soul binds to their most prized carried treasure. Gains Undead type (d12 HD, Con —), +5 natural armor, Dex +4, Int +2, Wis +2, Cha +4, DR 15/magic and good or lawful, Turn Resistance +4, draining touch, Obscuring Aura, Hide in Plain Sight, and phylactery-style treasure rejuvenation. CR +2; Level Adjustment +6."
+page = 133

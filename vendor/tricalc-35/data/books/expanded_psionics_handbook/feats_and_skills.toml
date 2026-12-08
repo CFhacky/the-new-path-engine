@@ -1,0 +1,838 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Psionic Skills (Chapter 3, pp. 36–39)
+# ==============================================================================
+
+[[skills]]
+id = "Autohypnosis"
+name = "Autohypnosis"
+key_stat = "WIS"
+trained_only = true
+page = 36
+
+[[skills]]
+id = "Knowledge (Psionics)"
+name = "Knowledge (Psionics)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 38
+
+[[skills]]
+id = "Psicraft"
+name = "Psicraft"
+key_stat = "INT"
+trained_only = true
+page = 38
+
+[[skills]]
+id = "Use Psionic Device"
+name = "Use Psionic Device"
+key_stat = "CHA"
+trained_only = true
+page = 38
+
+# ==============================================================================
+# Psionic Feats (Chapter 3, pp. 41–52 + 2006-02 Errata)
+# ==============================================================================
+
+[[feats]]
+id = "Aligned Attack"
+name = "Aligned Attack"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { not = { alignment = { allowed = ["TN"] } } },
+  { total_bab = { min = 6 } },
+]
+summary = "Choose chaos, evil, good, or law matching your alignment. Expend psionic focus before a melee or ranged attack to deal +1d6 damage and overcome matching alignment-based DR (repeatable for a second alignment component)."
+page = 41
+
+[[feats]]
+id = "Body Fuel"
+name = "Body Fuel"
+feat_types = ["Psionic"]
+summary = "Living psionic character (in own body only): take 1 point of ability burn to each physical score (Str, Dex, and Con) to recover 2 power points (scales proportionally)."
+page = 41
+
+[[feats]]
+id = "Boost Construct"
+name = "Boost Construct"
+feat_types = ["Psionic", "General"]
+summary = "Whenever you manifest Astral Construct, grant the created construct 1 additional special ability from any menu it already qualifies for."
+page = 43
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "BoostConstructExtraMenuAbilities", expression = "1" }, source = { source = "eph_w8", rule_id = "35e:eph_w8:feat:boost_construct:boostconstructextramenuabilities", reason = "Expanded Psionics Handbook p. 42" } },
+]
+
+[[feats]]
+id = "Combat Manifestation"
+name = "Combat Manifestation"
+feat_types = ["Psionic"]
+summary = "+4 bonus on Concentration checks made to manifest a power or use a psi-like ability defensively or while grappling or pinned."
+page = 44
+
+[[feats]]
+id = "Deep Impact"
+name = "Deep Impact"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Weapon" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus prior to making an attack with a melee weapon to resolve it as a melee touch attack."
+page = 45
+
+[[feats]]
+id = "Expanded Knowledge"
+name = "Expanded Knowledge"
+feat_types = ["Psionic", "General"]
+repeatable = true
+summary = "Requires ML 3rd: add one power from any class or discipline list to your powers known, of any level up to 1 level lower than the highest-level power you can manifest (2006-02 Errata; repeatable)."
+page = 46
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ExpandedKnowledgePowersCount", expression = "0" }, source = { source = "eph_minmax", rule_id = "35e:eph_minmax:feat:expanded_knowledge:expandedknowledgepowerscount", reason = "Expanded Psionics Handbook p. 46" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["ExpandedKnowledgePowersCount"], expression = "max(1,ExpandedKnowledgeSelections)", source = { source = "eph_minmax", rule_id = "35e:eph_minmax:feat:expanded_knowledge:powers", reason = "One additional power for each recorded Expanded Knowledge acquisition" } }, source = { source = "eph_minmax", rule_id = "35e:eph_minmax:feat:expanded_knowledge:powers", reason = "One additional power for each recorded Expanded Knowledge acquisition" } },
+]
+
+[[feats]]
+id = "Fell Shot"
+name = "Fell Shot"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus prior to making a ranged weapon attack to resolve it as a ranged touch attack."
+page = 46
+
+[[feats]]
+id = "Focused Sunder"
+name = "Focused Sunder"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus when sundering a weapon or attacking a hard object/construction to ignore half of its total hardness (rounded down)."
+page = 46
+
+[[feats]]
+id = "Ghost Attack"
+name = "Ghost Attack"
+feat_types = ["Psionic"]
+requirements = [
+  { total_bab = { min = 3 } },
+]
+summary = "While psionically focused, roll twice against incorporeal miss chance on melee and ranged attacks; if either roll hits, strike as a ghost touch weapon."
+page = 46
+
+[[feats]]
+id = "Greater Power Penetration"
+name = "Greater Power Penetration"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Penetration" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus to gain +4 on manifester level checks to overcome power resistance, stacking with Power Penetration (+8 total)."
+page = 47
+
+[[feats]]
+id = "Greater Power Specialization"
+name = "Greater Power Specialization"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Specialization" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Weapon Focus (ray) and ML 12th: damaging powers deal +2 damage to targets within 30 ft. (stacks with Power Specialization)."
+page = 47
+
+[[feats]]
+id = "Greater Psionic Endowment"
+name = "Greater Psionic Endowment"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Endowment" }], excluded = [], min_count = 1 } },
+]
+summary = "When expending psionic focus for Psionic Endowment, increase the manifested power's save DC by +2 instead of +1."
+page = 47
+
+[[feats]]
+id = "Greater Psionic Fist"
+name = "Greater Psionic Fist"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "When expending psionic focus for Psionic Fist, deal +4d6 damage with an unarmed strike or natural weapon instead of +2d6."
+page = 47
+
+[[feats]]
+id = "Greater Psionic Shot"
+name = "Greater Psionic Shot"
+feat_types = ["Psionic"]
+requirements = [
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "When expending psionic focus for Psionic Shot, deal +4d6 damage on a ranged attack instead of +2d6."
+page = 47
+
+[[feats]]
+id = "Greater Psionic Weapon"
+name = "Greater Psionic Weapon"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Weapon" }], excluded = [], min_count = 1 } },
+]
+summary = "When expending psionic focus for Psionic Weapon, deal +4d6 damage with a melee weapon instead of +2d6."
+page = 47
+
+[[feats]]
+id = "Improved Psicrystal"
+name = "Improved Psicrystal"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+]
+summary = "Implant an additional personality fragment into your psicrystal (gaining its benefit) and increase effective owner level by +1 for psicrystal abilities (repeatable)."
+page = 47
+effects = [
+  { phase = "feat", action = { action = "modify_variable", names = ["PsiCrystalLVL"], expression = "1", source = { source = "expanded_psionics_handbook", reason = "Improved Psicrystal +1 effective level" } }, source = { source = "expanded_psionics_handbook", reason = "Improved Psicrystal" } },
+]
+
+[[feats]]
+id = "Inquisitor"
+name = "Inquisitor"
+feat_types = ["Psionic", "General"]
+summary = "Expend psionic focus prior to rolling a Sense Motive check opposed by Bluff to gain a +10 bonus on that check."
+page = 48
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "InquisitorSenseMotiveBonus", expression = "10" }, source = { source = "eph_minmax", rule_id = "35e:eph_minmax:feat:inquisitor:inquisitorsensemotivebonus", reason = "Expanded Psionics Handbook p. 47" } },
+]
+
+[[feats]]
+id = "Mental Leap"
+name = "Mental Leap"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Expend psionic focus to gain a +10 bonus on a single Jump check."
+page = 48
+
+[[feats]]
+id = "Metamorphic Transfer"
+name = "Metamorphic Transfer"
+feat_types = ["Psionic"]
+repeatable = true
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Requires ML 5th: whenever you assume a new form (such as via Metamorphosis), gain 1 supernatural ability of that form up to 3/day (save DC = 10 + 1/2 HD + Cha mod; 2006-02 Errata; repeatable for +1 supernatural ability)."
+page = 48
+
+[[feats]]
+id = "Narrow Mind"
+name = "Narrow Mind"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "+4 bonus on Concentration checks made to become psionically focused (DC 20)."
+page = 48
+
+[[feats]]
+id = "Overchannel"
+name = "Overchannel"
+feat_types = ["Psionic", "General"]
+summary = "Increase effective manifester level by +1 for 1d8 damage, +2 for 3d8 damage (at 8th+ character level), or +3 for 5d8 damage (at 15th+ character level), raising max PP spendable and all ML-dependent effects (2006-02 Errata)."
+page = 49
+
+[[feats]]
+id = "Power Penetration"
+name = "Power Penetration"
+feat_types = ["Psionic"]
+summary = "Expend psionic focus when manifesting a power to gain a +4 bonus on manifester level checks to overcome power resistance."
+page = 49
+
+[[feats]]
+id = "Power Specialization"
+name = "Power Specialization"
+feat_types = ["Psionic"]
+summary = "Requires Weapon Focus (ray) and ML 4th: deal +2 damage on damaging ray and ranged touch powers (or expend psionic focus to add key manifesting ability bonus to damage instead of +2)."
+page = 49
+
+[[feats]]
+id = "Psicrystal Affinity"
+name = "Psicrystal Affinity"
+feat_types = ["Psionic"]
+summary = "Requires ML 1st: create a telepathically linked Diminutive construct psicrystal (hardness 8, 1/2 master hp, Sighted 40 ft., Self-Propulsion) and choose 1 of 15 psicrystal personalities granting a master bonus."
+page = 49
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+
+[[feats]]
+id = "Psicrystal Containment"
+name = "Psicrystal Containment"
+feat_types = ["Psionic", "General"]
+summary = "Requires ML 3rd: spend a full-round action to store a second psionic focus inside your psicrystal (within 5 ft.), which you may expend in place of your own."
+page = 49
+requirements = [
+  { spellcasting_level = { level = 2, scope = "psionic" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psicrystal Affinity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "PsicrystalContainmentSecondFocus", expression = "1" }, source = { source = "eph_w8", rule_id = "35e:eph_w8:feat:psicrystal_containment:psicrystalcontainmentsecondfocus", reason = "Expanded Psionics Handbook p. 49" } },
+]
+
+[[feats]]
+id = "Psionic Body"
+name = "Psionic Body"
+feat_types = ["Psionic"]
+summary = "Gain +2 hit points for every psionic feat you possess (including Psionic Body itself and any psionic feats acquired later)."
+page = 49
+
+[[feats]]
+id = "Psionic Charge"
+name = "Psionic Charge"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Speed of Thought" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus when charging to make up to one 90-degree turn during your charge movement (requires line of sight at start of turn)."
+page = 50
+
+[[feats]]
+id = "Psionic Dodge"
+name = "Psionic Dodge"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "While psionically focused, gain an additional +1 dodge bonus to AC against your designated Dodge target (+2 total)."
+page = 50
+
+[[feats]]
+id = "Psionic Endowment"
+name = "Psionic Endowment"
+feat_types = ["Psionic"]
+summary = "Expend psionic focus when manifesting a power to add +1 to its saving throw DC."
+page = 50
+
+[[feats]]
+id = "Psionic Fist"
+name = "Psionic Fist"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Expend psionic focus prior to an unarmed strike or natural weapon attack to deal +2d6 bonus damage on hit."
+page = 50
+
+[[feats]]
+id = "Psionic Meditation"
+name = "Psionic Meditation"
+feat_types = ["Psionic", "General"]
+summary = "Become psionically focused (DC 20 Concentration check) as a move action instead of a full-round action (2006-02 Errata)."
+page = 50
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Psionic Shot"
+name = "Psionic Shot"
+feat_types = ["Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus prior to a ranged weapon attack to deal +2d6 bonus damage on hit."
+page = 50
+
+[[feats]]
+id = "Psionic Talent"
+name = "Psionic Talent"
+feat_types = ["Psionic"]
+repeatable = true
+summary = "Gain +2 bonus power points on first selection; repeatable, granting +1 more PP than the previous selection each time (+3 on 2nd, +4 on 3rd, etc.)."
+page = 50
+
+[[feats]]
+id = "Psionic Weapon"
+name = "Psionic Weapon"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Expend psionic focus prior to a melee weapon attack to deal +2d6 bonus damage on hit."
+page = 50
+
+[[feats]]
+id = "Rapid Metabolism"
+name = "Rapid Metabolism"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Naturally heal hit points equal to character level + 2x Con bonus per day even without resting (or 2x level + 2x Con bonus under long-term Heal care)."
+page = 50
+
+[[feats]]
+id = "Return Shot"
+name = "Return Shot"
+feat_types = ["Psionic"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fell Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Free action 1/round while aware, not flat-footed, and with 1 free hand: expend psionic focus to deflect an incoming projectile/thrown weapon back at the attacker using its original attack bonus (+Dex mod if possessing Deflect Arrows)."
+page = 51
+
+[[feats]]
+id = "Sidestep Charge"
+name = "Sidestep Charge"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +4 dodge bonus to AC against charge attacks; if a charging foe misses you, make an immediate attack of opportunity against it."
+page = 51
+
+[[feats]]
+id = "Speed of Thought"
+name = "Speed of Thought"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "While psionically focused and not wearing heavy armor, gain a +10-ft. insight bonus to your speed."
+page = 51
+
+[[feats]]
+id = "Talented"
+name = "Talented"
+feat_types = ["Psionic", "General"]
+summary = "Expend psionic focus when overchanneling a power of 3rd level or lower to take 0 hp damage from Overchannel."
+page = 51
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Overchannel" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Unavoidable Strike"
+name = "Unavoidable Strike"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Psionic Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus prior to an unarmed strike or natural weapon attack to resolve it as a melee touch attack."
+page = 52
+
+[[feats]]
+id = "Up the Walls"
+name = "Up the Walls"
+feat_types = ["Psionic"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "While psionically focused, take part of your move actions across smooth vertical walls/surfaces as normal floor provided you begin and end your turn's movement on a horizontal surface."
+page = 52
+
+[[feats]]
+id = "Wounding Attack"
+name = "Wounding Attack"
+feat_types = ["Psionic"]
+requirements = [
+  { total_bab = { min = 8 } },
+]
+summary = "Expend psionic focus prior to an attack to deal 1 point of Constitution damage in addition to normal weapon damage on hit."
+page = 52
+
+# ==============================================================================
+# Metapsionic Feats (Chapter 3, pp. 43–52)
+# ==============================================================================
+
+[[feats]]
+id = "Burrowing Power"
+name = "Burrowing Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +2 PP: attempt Psicraft check (DC 10 + barrier hardness [20 for force/ectoplasm] + 1/ft. thickness) for your power to skip through the Astral Plane past a barrier (line of sight still required for targeted powers)."
+page = 43
+
+[[feats]]
+id = "Chain Power"
+name = "Chain Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +6 PP: single-target acid/cold/electricity/fire/sonic damaging power arcs from primary target to up to ML secondary targets within 30 ft. (max 20) for half damage each."
+page = 44
+
+[[feats]]
+id = "Delay Power"
+name = "Delay Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +2 PP: delay an area or personal power up to 5 rounds, triggering on your standard action, on creature entry (area powers), or after 5 rounds."
+page = 45
+
+[[feats]]
+id = "Empower Power"
+name = "Empower Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +2 PP: increase all variable numeric effects of the manifested power (including augmentations) by +50%."
+page = 46
+
+[[feats]]
+id = "Enlarge Power"
+name = "Enlarge Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +0 PP: double the range of a Close, Medium, or Long power."
+page = 46
+
+[[feats]]
+id = "Extend Power"
+name = "Extend Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +2 PP: double the duration of a non-instantaneous, non-concentration, non-permanent power."
+page = 46
+
+[[feats]]
+id = "Maximize Power"
+name = "Maximize Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +4 PP: maximize all variable numeric effects of the manifested power (including augmentations)."
+page = 48
+
+[[feats]]
+id = "Opportunity Power"
+name = "Opportunity Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +6 PP (with 1 hand free): manifest a known touch-range power (manifesting time <= 1 full-round action) as an immediate-action attack of opportunity."
+page = 48
+
+[[feats]]
+id = "Quicken Power"
+name = "Quicken Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +6 PP: manifest a power (manifesting time <= 1 round) as a swift/free quickened action without provoking AoOs (max 1 quickened power/round)."
+page = 50
+
+[[feats]]
+id = "Split Psionic Ray"
+name = "Split Psionic Ray"
+feat_types = ["Metapsionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metapsionic" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus and +2 PP: split a manifested ray power to strike two targets within range and within 30 ft. of each other for full effect each."
+page = 51
+
+[[feats]]
+id = "Twin Power"
+name = "Twin Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +6 PP: cause a manifested power to take effect twice simultaneously on the same target or area."
+page = 51
+
+[[feats]]
+id = "Unconditional Power"
+name = "Unconditional Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +8 PP: manifest a personal power (or power affecting your person) even while confused, dazed, nauseated, shaken, or stunned."
+page = 52
+
+[[feats]]
+id = "Widen Power"
+name = "Widen Power"
+feat_types = ["Metapsionic"]
+summary = "Expend psionic focus and +4 PP: increase all numeric area measurements of a burst-, emanation-, line-, or spread-shaped power by +100%."
+page = 52
+
+# ==============================================================================
+# Psionic Item Creation Feats (Chapter 3, pp. 44–51)
+# ==============================================================================
+
+[[feats]]
+id = "Craft Cognizance Crystal"
+name = "Craft Cognizance Crystal"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 3rd: craft cognizance crystals that store power points (base price = [max power level manifestable]^2 x 1,000 gp)."
+page = 44
+
+[[feats]]
+id = "Craft Dorje"
+name = "Craft Dorje"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 5th: craft 50-charge crystal dorjes of any psionic power you know (base price = power level x ML x 750 gp)."
+page = 44
+
+[[feats]]
+id = "Craft Psicrown"
+name = "Craft Psicrown"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 12th: craft multi-power rechargeable psicrowns whose prerequisites you meet."
+page = 44
+
+[[feats]]
+id = "Craft Psionic Arms and Armor"
+name = "Craft Psionic Arms and Armor"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 5th: enhance masterwork weapons, armor, and shields with psionic enhancement bonuses and special abilities (or mend broken ones at half cost)."
+page = 44
+
+[[feats]]
+id = "Craft Psionic Construct"
+name = "Craft Psionic Construct"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Psionic Arms and Armor" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Universal Item" }], excluded = [], min_count = 1 } },
+]
+summary = "Create psionic golems and constructs (such as the psion-killer) whose prerequisites you meet."
+page = 45
+
+[[feats]]
+id = "Craft Universal Item"
+name = "Craft Universal Item"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 3rd: craft universal psionic items (crystal masks, psychoactive skins, third eyes, psionatrices, boots, amulets, shards, etc.) whose prerequisites you meet."
+page = 45
+
+[[feats]]
+id = "Imprint Stone"
+name = "Imprint Stone"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 1st: encode single-use power stones of any psionic power you know (base price = power level x ML x 25 gp)."
+page = 47
+
+[[feats]]
+id = "Scribe Tattoo"
+name = "Scribe Tattoo"
+feat_types = ["ItemCreation", "PsionicItemCreation"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Requires ML 3rd: inscribe single-use psionic tattoos of known creature-targeting powers up to 3rd level (base price = power level x ML x 50 gp)."
+page = 51
+
+# ==============================================================================
+# General, Fighter & Anti-Psionic Feats (Chapter 3, pp. 41–52)
+# ==============================================================================
+
+[[feats]]
+id = "Antipsionic Magic"
+name = "Antipsionic Magic"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Nonpsionic characters only: +2 bonus on caster level checks to overcome power resistance (stacks with Spell Penetration), and psionic attempts to dispel your spells face DC 13 + your caster level."
+page = 41
+
+[[feats]]
+id = "Autonomous"
+name = "Autonomous"
+feat_types = ["General"]
+summary = "+2 bonus on all Autohypnosis and Knowledge (Psionics) checks."
+page = 41
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Autohypnosis", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "expanded_psionics_handbook", reason = "Autonomous" } } }, source = { source = "expanded_psionics_handbook", reason = "Autonomous" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Psionics)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "expanded_psionics_handbook", reason = "Autonomous" } } }, source = { source = "expanded_psionics_handbook", reason = "Autonomous" } },
+]
+
+[[feats]]
+id = "Chaotic Mind"
+name = "Chaotic Mind"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { stat = { stat = "CHA", min = 15 } },
+]
+summary = "Nonpsionic chaotic characters only: negate foes' psionic insight bonuses on attack rolls, AC, skill checks, and ability checks against you."
+page = 44
+
+[[feats]]
+id = "Cloak Dance"
+name = "Cloak Dance"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 10 }, { name = "Perform (Dance)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+]
+summary = "Take a move action to gain concealment until your next turn, or a full-round action to gain total concealment until your next action."
+page = 44
+
+[[feats]]
+id = "Closed Mind"
+name = "Closed Mind"
+feat_types = ["General"]
+summary = "Nonpsionic characters only: +2 bonus on all saving throws against psionic powers and psi-like abilities."
+page = 44
+
+[[feats]]
+id = "Deadly Precision"
+name = "Deadly Precision"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 5 } },
+]
+summary = "Reroll any result of 1 on sneak attack bonus damage dice (must keep the reroll)."
+page = 45
+
+[[feats]]
+id = "Force of Will"
+name = "Force of Will"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Nonpsionic characters only: once per round when targeted by a psionic power or PLA allowing a Fortitude or Reflex save, make a Will save instead."
+page = 46
+
+[[feats]]
+id = "Greater Manyshot"
+name = "Greater Manyshot"
+feat_types = ["General", "Fighter"]
+summary = "When using Manyshot, fire each arrow at the same or different targets within 30 ft. of each other, rolling separate attack rolls and applying precision and critical damage to each arrow."
+page = 47
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Manyshot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Hostile Mind"
+name = "Hostile Mind"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+]
+summary = "Nonpsionic characters only: whenever subjected to any Telepathy power or PLA, the manifester must pass a Will save (DC 10 + 1/2 character level + Cha bonus) or take 2d6 damage."
+page = 47
+
+[[feats]]
+id = "Mental Resistance"
+name = "Mental Resistance"
+feat_types = ["General"]
+requirements = [
+  { base_save = { save = "Will", min = 2 } },
+]
+summary = "Nonpsionic characters only: gain DR 3/— against non-energy psionic damage (such as Mind Thrust) and reduce psionic ability damage taken by 3 points."
+page = 48
+
+[[feats]]
+id = "Mind Over Body"
+name = "Mind Over Body"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Heal ability damage and ability burn at a rate of 1 + Constitution bonus points per day (instead of 1/day)."
+page = 48
+
+[[feats]]
+id = "Open Minded (XPH)"
+name = "Open Minded"
+feat_types = ["General"]
+repeatable = true
+summary = "Immediately gain 5 extra skill points to spend normally within standard max-rank limits (repeatable)."
+page = 48
+
+[[feats]]
+id = "Psionic Affinity"
+name = "Psionic Affinity"
+feat_types = ["General"]
+summary = "+2 bonus on all Psicraft and Use Psionic Device checks."
+page = 49
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Psicraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "expanded_psionics_handbook", reason = "Psionic Affinity" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Affinity" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Use Psionic Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "expanded_psionics_handbook", reason = "Psionic Affinity" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Affinity" } },
+]
+
+[[feats]]
+id = "Psionic Hole"
+name = "Psionic Hole"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+]
+summary = "Nonpsionic characters only: foes striking you in melee immediately lose psionic focus, and powers targeting you cost extra PP equal to your Wisdom bonus (above ML cap) or fail."
+page = 50
+
+[[feats]]
+id = "Reckless Offense"
+name = "Reckless Offense"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "On a melee attack or full-attack action, take -4 to AC to gain +2 on melee attack rolls until the start of your next turn."
+page = 51
+
+[[feats]]
+id = "Stand Still"
+name = "Stand Still"
+feat_types = ["General", "Fighter"]
+summary = "Forgo damage on a movement-provoked melee attack of opportunity: on hit, foe must pass a Reflex save (DC 10 + damage roll) or immediately halt for the rest of the round."
+page = 51
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Wild Talent"
+name = "Wild Talent"
+feat_types = ["General"]
+summary = "Awaken latent psionic potential: become a psionic character with a reserve of 2 power points, qualifying for psionic, metapsionic, and psionic item creation feats."
+page = 52
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "WildTalentPsionicReserve", expression = "2" }, source = { source = "eph_w9", rule_id = "35e:eph_w9:feat:wild_talent:wildtalentpsionicreserve", reason = "Expanded Psionics Handbook p. 52" } },
+]
+

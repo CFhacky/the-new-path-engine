@@ -1,0 +1,441 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Races of the Wild — Chapter 5: Prestige Classes (8 Classes, pp. 108–143)
+# ==============================================================================
+
+[[classes]]
+id = "Arcane Hierophant"
+name = "Arcane Hierophant"
+zh_name = "奥法大祭司"
+description = "10-level dual-progression nature theurge advancing both Arcane (10/10) and Divine (10/10) spellcasting at every level while ignoring nonmetallic light/medium armor ASF, stacking Druid Wild Shape, merging Animal Companion + Familiar into a Companion Familiar, and channeling spells through animals and plants."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Handle Animal", "Knowledge (Arcana)", "Knowledge (Nature)", "Listen", "TYPE.Profession", "Ride", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 108
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { spellcasting_level = { level = 2, scope = "arcane" } },
+  { spellcasting_level = { level = 2, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ArcaneHierophantCompanionFamiliarLevel", expression = "ClassLevel_arcane_20hierophant" }, source = { source = "rot_w8", rule_id = "35e:rot_w8:class:arcane_hierophant:arcanehierophantcompanionfamiliarlevel", reason = "Races of the Wild p. 108" } },
+  { phase = "class", action = { action = "define_variable", name = "ArcaneHierophantIgnoreArcaneSpellFailure", expression = "1" }, source = { source = "rot_w8", rule_id = "35e:rot_w8:class:arcane_hierophant:arcanehierophantignorearcanespellfailure", reason = "Races of the Wild p. 108" } },
+  { phase = "class", action = { action = "define_variable", name = "ArcaneHierophantChannelAnimalPlantUses", expression = "if(ClassLevel_arcane_20hierophant>=9,floor(ClassLevel_arcane_20hierophant/2),if(ClassLevel_arcane_20hierophant>=3,floor(ClassLevel_arcane_20hierophant/3),0))" }, source = { source = "rot_w8", rule_id = "35e:rot_w8:class:arcane_hierophant:arcanehierophantchannelanimalplantuses", reason = "Races of the Wild p. 108" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "arcane" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "arcane" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "arcane" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "arcane" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "arcane" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "arcane" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "arcane" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "arcane" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "arcane" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Arcane Hierophant 1: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 1: ArcaneHierophantCompanionFamiliarLevel = 1; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(1>=9,floor(1/2),if(1>=3,floor(1/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 2, name = "Arcane Hierophant 2: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 2: ArcaneHierophantCompanionFamiliarLevel = 2; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(2>=9,floor(2/2),if(2>=3,floor(2/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 3, name = "Arcane Hierophant 3: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 3: ArcaneHierophantCompanionFamiliarLevel = 3; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(3>=9,floor(3/2),if(3>=3,floor(3/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 4, name = "Arcane Hierophant 4: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 4: ArcaneHierophantCompanionFamiliarLevel = 4; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(4>=9,floor(4/2),if(4>=3,floor(4/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 5, name = "Arcane Hierophant 5: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 5: ArcaneHierophantCompanionFamiliarLevel = 5; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(5>=9,floor(5/2),if(5>=3,floor(5/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 6, name = "Arcane Hierophant 6: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 6: ArcaneHierophantCompanionFamiliarLevel = 6; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(6>=9,floor(6/2),if(6>=3,floor(6/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 7, name = "Arcane Hierophant 7: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 7: ArcaneHierophantCompanionFamiliarLevel = 7; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(7>=9,floor(7/2),if(7>=3,floor(7/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 8, name = "Arcane Hierophant 8: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 8: ArcaneHierophantCompanionFamiliarLevel = 8; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(8>=9,floor(8/2),if(8>=3,floor(8/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 9, name = "Arcane Hierophant 9: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 9: ArcaneHierophantCompanionFamiliarLevel = 9; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(9>=9,floor(9/2),if(9>=3,floor(9/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+  { level = 10, name = "Arcane Hierophant 10: Arcane Hierophant Companion Familiar Level, Arcane Hierophant Ignore Arcane Spell Failure, Arcane Hierophant Channel Animal Plant Uses / +1 arcane, divine", summary = "Races of the Wild p. 108, level 10: ArcaneHierophantCompanionFamiliarLevel = 10; ArcaneHierophantIgnoreArcaneSpellFailure = 1; ArcaneHierophantChannelAnimalPlantUses = if(10>=9,floor(10/2),if(10>=3,floor(10/3),0)).", qualification = "partial", execution = "partial", note = "Boundary: Companion identity, inherited companion or familiar benefits, channeled spell targets and armor eligibility require explicit selections and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "ArcaneHierophantCompanionFamiliarLevel", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "ArcaneHierophantIgnoreArcaneSpellFailure", values = { value = "1" } },
+  { at_level = 1, name = "ArcaneHierophantChannelAnimalPlantUses", values = { value = "if(CLASSLEVEL>=9,floor(CLASSLEVEL/2),if(CLASSLEVEL>=3,floor(CLASSLEVEL/3),0))" } },
+]
+
+[[classes]]
+id = "Champion of Corellon Larethian"
+name = "Champion of Corellon Larethian"
+zh_name = "科瑞隆·拉瑞斯安圣武士"
+description = "10-level full-BAB d10 elven knightly order adding Dexterity to sword damage (Elegant Strike), increasing max Dexterity and preserving full speed in medium/heavy armor, granting bonus martial feats, healing via Corellon's Blessing, and smiting with Corellon's Wrath."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 113
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "NG", "TN", "CG", "CN"] } },
+  { deity = { names = ["Corellon Larethian"], min_count = 1 } },
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { armor_prof = { categories = ["Heavy"] } },
+  { weapon_prof = { names = ["TYPE.Martial"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Dodge" }, { kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longsword)" }, { kind = "name", value = "Exotic Weapon Proficiency (Elven Thinblade)" }, { kind = "name", value = "Exotic Weapon Proficiency (Elven Courtblade)" }, { kind = "name", value = "Weapon Focus" }, { kind = "name", value = "Exotic Weapon Proficiency" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "champion_of_corellon_feat", name = "Champion of Corellon Bonus Feat", levels = [1, 4, 7, 10], allowed_types = ["Fighter"], allowed_feats = [] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon or armor proficiencies." },
+  { level = 1, name = "Corellon's Blessing", summary = "Su: Heal wounds by touch (1 std) up to class level x Cha mod HP/day (min 1; stacks with Paladin levels if Cha >=12), or expend via melee touch attack to damage undead." },
+  { level = 1, name = "Bonus Feat (1st)", summary = "Gain a Fighter bonus feat that requires Combat Expertise, Dodge, or Mounted Combat as a prerequisite (repeated at 4th, 7th, and 10th)." },
+  { level = 2, name = "Elegant Strike", summary = "Ex: Add Dexterity bonus (in addition to Strength bonus) to weapon damage rolls with longsword, rapier, scimitar, elven lightblade, elven thinblade, or elven courtblade against foes vulnerable to critical hits/sneak attacks." },
+  { level = 3, name = "Superior Defense +1", summary = "Ex: Increase the maximum Dexterity bonus of any medium or heavy armor worn (including mithral) by +1." },
+  { level = 4, name = "Bonus Feat (2nd)", summary = "Gain a second eligible Fighter bonus feat." },
+  { level = 5, name = "Unimpeded Movement", summary = "Ex: Suffer no speed reduction from wearing medium or heavy armor (and may use Spring Attack in heavy armor; medium/heavy load still reduces speed)." },
+  { level = 6, name = "Superior Defense +2", summary = "Maximum Dexterity bonus increase in medium or heavy armor improves to +2." },
+  { level = 7, name = "Bonus Feat (3rd)", summary = "Gain a third eligible Fighter bonus feat." },
+  { level = 8, name = "Corellon's Wrath", summary = "Su: (3 + Cha mod)/day (min 1) free action envelops 1 wielded melee weapon for 1 round, granting +2 sacred attack, +2d6 bonus damage, and magic + good alignment for DR." },
+  { level = 9, name = "Superior Defense +3", summary = "Maximum Dexterity bonus increase in medium or heavy armor reaches +3." },
+  { level = 10, name = "Bonus Feat (4th)", summary = "Gain a fourth eligible Fighter bonus feat." },
+]
+
+[[classes]]
+id = "Luckstealer"
+name = "Luckstealer"
+zh_name = "窃运者"
+description = "10-level halfling fate-siphoning prestige class advancing 7/10 spellcasting while cursing foes to build a personal Luck Pool, cloaking spells from divination, rerolling spell dice, recalling expended spells, and forcing attack/save rerolls via Fate's Proof."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Knowledge (Local)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spellcraft",
+]
+page = 118
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Profession (Gambler)", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dallah Thaun's Luck" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon or armor proficiencies (divine caster entrants must also hold the Luck domain)." },
+  { level = 1, name = "Curse of the Fatespurned", summary = "Sp: Move action within 60 ft. forces living foe to pass Will save (DC 10 + class level + Cha mod) or take -2 on attacks, saves, ability checks, and skill checks for 1 min (undispellable; removable as curse), granting +2 points (1 min) to your Luck Pool (max pool = Cha mod, min 1; spend 1-for-1 before rolling for luck bonus on attack/save/check)." },
+  { level = 1, name = "Subtle Magic", summary = "Su: Divinations targeting your spells require a caster level check (DC 15 + your CL) to detect or analyze them." },
+  { level = 2, name = "Spellcasting Advancement (7/10)", summary = "Advances spells per day, spells known (if applicable), and caster level in an existing spellcasting class at levels 2–6, 8, and 9." },
+  { level = 4, name = "Lucky Magic", summary = "Su: Whenever casting a spell with a variable numeric effect, reroll up to 1 die out of every 5 rolled (min 1 die; must keep new result)." },
+  { level = 4, name = "Desperate Recall 1/day", summary = "Su: 1/day move action recalls 1 just-cast prepared spell or spontaneous slot by paying 1/2/3 Luck Pool points (for 1st–3rd / 4th–6th / 7th–9th spell; if pool is insufficient, forfeit remaining pool and take stacking -1 AC/attacks/saves/checks for 1 min)." },
+  { level = 7, name = "Curse of the Black Cloud 1/day", summary = "Sp: 1/day 20-ft. spread within 60 ft. applies Curse of the Fatespurned to all living creatures in area, gaining +2 Luck Pool points per cursed creature (up to Cha mod cap)." },
+  { level = 7, name = "Desperate Recall 2/day", summary = "Desperate Recall becomes usable 2/day." },
+  { level = 10, name = "Curse of the Black Cloud 2/day & Desperate Recall 3/day", summary = "Curse of the Black Cloud becomes usable 2/day and Desperate Recall 3/day." },
+  { level = 10, name = "Fate's Proof 3/day", summary = "Su: 3/day after full consequences are revealed, force an enemy to reroll an attack roll against you or reroll your own failed save; costs 5 Luck Pool points (or forfeit remaining pool and take stacking -2 AC/attacks/saves/checks for 1 min)." },
+]
+
+[[classes]]
+id = "Ruathar"
+name = "Ruathar"
+zh_name = "精类之友"
+description = "3-level elven-friend prestige class open to any race honored by an elven community, advancing 3/3 spellcasting while granting an elven martial weapon proficiency, a magic Gift of the Elves, Low-Light Vision, +2 Search/Spot/Listen, night-sky Star Blessing, and +50% lifespan."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Hide",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+page = 122
+requirements = [
+  { any = [
+    { total_bab = { min = 6 } },
+    { skill_ranks = { specs = [{ name = "TYPE.Standard", is_type = true, min_ranks = 9 }], min_count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+    { character_level = { min = 6 } },
+  ] },
+]
+feat_pools = [
+  { id = "ruathar_mwp", name = "Ruathar Martial Weapon Proficiency", levels = [1], allowed_types = [], allowed_feats = ["Martial Weapon Proficiency (Longsword)", "Martial Weapon Proficiency (Rapier)", "Martial Weapon Proficiency (Longbow)", "Martial Weapon Proficiency (Shortbow)"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Martial Weapon Proficiency", summary = "Gain Martial Weapon Proficiency as a bonus feat in longsword, rapier, longbow (including composite), or shortbow (including composite)." },
+  { level = 1, name = "Spellcasting Advancement (3/3)", summary = "Every Ruathar level (1–3) advances spells per day, spells known (if applicable), and caster level in an existing spellcasting class." },
+  { level = 1, name = "Word of Friendship", summary = "Sp: Sonic language-dependent Elven key phrase (1st-level equivalent) identifying you as a recognized elf-friend (elves normally start friendly or helpful)." },
+  { level = 1, name = "Gift of the Elves", summary = "Receive 1 ceremonial elven magic item: boots of elvenkind, cloak of elvenkind, elven chain, +1 rapier, +1 longsword, or +1 composite longbow (up to +4 Str rating)." },
+  { level = 2, name = "Low-Light Vision", summary = "Ex: Gain Low-Light Vision (2x human range), or Improved Low-Light Vision (4x human range) if you already possess Low-Light Vision." },
+  { level = 2, name = "Elfwise", summary = "Ex: Gain +2 bonus on Listen, Search, and Spot checks (stacks with elven racial bonuses)." },
+  { level = 3, name = "Star Blessing", summary = "Su: Gain +1 sacred bonus on attack rolls and saving throws while outdoors under the night sky." },
+  { level = 3, name = "Arvandor's Grace", summary = "Ex: Racial maximum lifespan and all age-category thresholds increase by +50% (existing aging ability modifiers remain fixed until crossing a new raised threshold)." },
+]
+
+[[classes]]
+id = "Skypledged"
+name = "Skypledged"
+zh_name = "苍穹誓者"
+description = "10-level Raptoran divine prestige class advancing 10/10 divine spellcasting and tapping an elemental Air Divine Spellpool (1st–9th PHB Cleric/Druid spells), controlling winds, calling a 15 HD Air Elemental servant, wild shaping into a Huge Air Elemental, and cloaking in a 15d6 Cyclonic Doom."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+page = 126
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Raptoran" }, { kind = "subtype", value = "Raptoran" }], min_count = 1 } },
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+  { any = [
+    { known_spell = { names = ["Summon Monster IV", "Summon Nature's Ally IV"] } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon or armor proficiencies." },
+  { level = 1, name = "Skypledge", summary = "Vow loyalty to elemental Air Lords and forgo casting spells with [Earth], [Fire], or [Water] descriptors (spell-trigger/completion items remain allowed; violating incurs pledgebreaker status until atonement)." },
+  { level = 1, name = "Divine Spellcasting Advancement (10/10)", summary = "Every Skypledged level (1–10) advances spells per day, spells known (if applicable), and caster level in an existing divine spellcasting class." },
+  { level = 1, name = "Divine Spellpool I", summary = "Su: Full-round concentration fills an open prepared slot with any 1st–3rd PHB Cleric or Druid spell (excluding domain-only and [Earth]/[Fire]/[Water] spells; daily called spell-levels <= floor(CL / 2); fades after CL min if uncast; repay equal spell levels within class level days)." },
+  { level = 2, name = "Beckon Breeze 1/day", summary = "Sp: 1/day outdoors shift wind direction and alter wind force by +/-1 step within 100 ft. for 1 min/level (takes 1d4 rounds to shift)." },
+  { level = 3, name = "Instant Supplication", summary = "Sp: Immediate action casts feather fall on any visible falling creature (including yourself)." },
+  { level = 4, name = "Divine Spellpool II", summary = "Divine Spellpool access expands to 4th–6th-level PHB Cleric and Druid spells." },
+  { level = 5, name = "Beckon Winds 1/day", summary = "Sp: Replaces Beckon Breeze; shift wind force by up to +/-2 categories within 100 ft." },
+  { level = 6, name = "Servant Supplication 1/day", summary = "Su: 1/day full-round action calls a loyal 15 HD Large Air Elemental for 1 hour." },
+  { level = 7, name = "Divine Spellpool III", summary = "Divine Spellpool access expands to 7th–9th-level PHB Cleric and Druid spells." },
+  { level = 8, name = "Beckon Gale 1/day", summary = "Sp: Replaces Beckon Winds; shift wind force by up to +/-4 categories within 100 ft." },
+  { level = 9, name = "Assumptive Supplication 1/day", summary = "Su: 1/day assume the form of a Huge Air Elemental for 1 minute (as 20th-level Druid Elemental Wild Shape)." },
+  { level = 10, name = "Cyclonic Doom (10 rounds/day)", summary = "Su: Personal cyclone in adjacent squares (1 std initial request, free toggle, 10 rds/day) deals 15d6 bludgeoning on enemy turn start/entry plus Fort DC 20 + Str mod or prone (grounded) / Ref DC 20 + Str mod or flung 2d6 x 10 ft. (airborne)." },
+]
+
+[[classes]]
+id = "Stormtalon"
+name = "Stormtalon"
+zh_name = "风暴利爪"
+description = "10-level full-BAB d10 Raptoran aerial warrior wielding sharpened 1d6 -> 1d8 piercing/slashing Foot Talons on diving strikes, gaining +10/+20/+40 ft. Fast Flight, and mastering 5 bonus aerial combat feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Spot",
+  "Tumble",
+]
+page = 131
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Raptoran" }, { kind = "subtype", value = "Raptoran" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+]
+feat_pools = [
+  { id = "stormtalon_aerial_feat", name = "Stormtalon Bonus Aerial Feat", levels = [2, 4, 6, 8, 10], allowed_types = [], allowed_feats = ["Aerial Reflexes", "Aerial Superiority", "Born Flyer", "Diving Charge", "Flyby Attack", "Hover", "Improved Flight", "Multiattack", "Wingover"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional manufactured weapon or armor proficiencies (proficient with own Foot Talons)." },
+  { level = 1, name = "Foot Talons (1d6)", summary = "Ex: Daily 1-hr sharpening grants 1d6+Str piercing/slashing natural claw attack usable while airborne (-5 secondary alongside hand weapons, or -2 with Multiattack; deals 2x damage on Raptoran dive attacks)." },
+  { level = 2, name = "Bonus Aerial Feat (1st)", summary = "Select 1 qualified feat from Aerial Reflexes, Aerial Superiority, Born Flyer, Diving Charge, Flyby Attack, Hover, Improved Flight, Multiattack, or Wingover (repeated at 4th, 6th, 8th, and 10th)." },
+  { level = 3, name = "Fast Flight (+10 ft.)", summary = "Ex: Racial fly speed increases by +10 ft. (light/medium/no armor, non-heavy load, as Barbarian Fast Movement)." },
+  { level = 4, name = "Bonus Aerial Feat (2nd)", summary = "Select a second bonus aerial feat." },
+  { level = 5, name = "Fast Flight (+20 ft.)", summary = "Racial fly speed increase improves to +20 ft." },
+  { level = 6, name = "Bonus Aerial Feat (3rd)", summary = "Select a third bonus aerial feat." },
+  { level = 7, name = "Improved Foot Talons (1d8)", summary = "Ex: Foot Talons upgrade to 1d8 piercing/slashing damage and can be used on the ground as well as while airborne." },
+  { level = 8, name = "Bonus Aerial Feat (4th)", summary = "Select a fourth bonus aerial feat." },
+  { level = 9, name = "Fast Flight (+40 ft.)", summary = "Racial fly speed increase reaches +40 ft." },
+  { level = 10, name = "Bonus Aerial Feat (5th)", summary = "Select a fifth bonus aerial feat." },
+]
+
+[[classes]]
+id = "Whisperknife"
+name = "Whisperknife"
+zh_name = "低语飞刀手"
+description = "10-level full-BAB halfling knife-throwing avenger gaining Rapid Shot with light thrown blades, +3d6 Sneak Attack, AoO-free Defensive Throw, mobile/multi-attack Returning Weapon catches, Close Defense, Fast Movement, Poison Use, stunning Vengeful Strike, and 10-ft. Ranged Flank."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "Disable Device", "Handle Animal", "Hide", "Intimidate", "Jump", "Knowledge (Local)", "Listen", "Move Silently", "Open Lock", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Swim", "Tumble"]
+page = 135
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 3 }, { name = "Climb", is_type = false, min_ranks = 3 }, { name = "Hide", is_type = false, min_ranks = 6 }, { name = "Jump", is_type = false, min_ranks = 3 }, { name = "Move Silently", is_type = false, min_ranks = 6 }, { name = "Tumble", is_type = false, min_ranks = 3 }], min_count = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Quick Draw" }, { kind = "name", value = "Two-Weapon Fighting" }, { kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 4 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "WhisperknifeSneakAttackDice", expression = "if(ClassLevel_whisperknife>=2,1+floor((ClassLevel_whisperknife-2)/3),0)" }, source = { source = "rotw_minmax", rule_id = "35e:rotw_minmax:class:whisperknife:whisperknifesneakattackdice", reason = "Races of the Wild Whisperknife" } },
+  { phase = "class", action = { action = "define_variable", name = "WhisperknifeDefensiveThrow", expression = "if(ClassLevel_whisperknife>=3,1,0)" }, source = { source = "rotw_minmax", rule_id = "35e:rotw_minmax:class:whisperknife:whisperknifedefensivethrow", reason = "Races of the Wild Whisperknife" } },
+  { phase = "class", action = { action = "define_variable", name = "WhisperknifeRangedFlank", expression = "if(ClassLevel_whisperknife>=9,1,0)" }, source = { source = "rotw_minmax", rule_id = "35e:rotw_minmax:class:whisperknife:whisperkniferangedflank", reason = "Races of the Wild Whisperknife" } },
+]
+features = [
+  { level = 1, name = "Whisperknife 1", summary = "Races of the Wild p. 135, level 1: WhisperknifeSneakAttackDice = if(1>=2,1+floor((1-2)/3),0); WhisperknifeDefensiveThrow = if(1>=3,1,0); WhisperknifeRangedFlank = if(1>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 2, name = "Whisperknife 2", summary = "Races of the Wild p. 135, level 2: WhisperknifeSneakAttackDice = if(2>=2,1+floor((2-2)/3),0); WhisperknifeDefensiveThrow = if(2>=3,1,0); WhisperknifeRangedFlank = if(2>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 3, name = "Whisperknife 3", summary = "Races of the Wild p. 135, level 3: WhisperknifeSneakAttackDice = if(3>=2,1+floor((3-2)/3),0); WhisperknifeDefensiveThrow = if(3>=3,1,0); WhisperknifeRangedFlank = if(3>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 4, name = "Whisperknife 4", summary = "Races of the Wild p. 135, level 4: WhisperknifeSneakAttackDice = if(4>=2,1+floor((4-2)/3),0); WhisperknifeDefensiveThrow = if(4>=3,1,0); WhisperknifeRangedFlank = if(4>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 5, name = "Whisperknife 5", summary = "Races of the Wild p. 135, level 5: WhisperknifeSneakAttackDice = if(5>=2,1+floor((5-2)/3),0); WhisperknifeDefensiveThrow = if(5>=3,1,0); WhisperknifeRangedFlank = if(5>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 6, name = "Whisperknife 6", summary = "Races of the Wild p. 135, level 6: WhisperknifeSneakAttackDice = if(6>=2,1+floor((6-2)/3),0); WhisperknifeDefensiveThrow = if(6>=3,1,0); WhisperknifeRangedFlank = if(6>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 7, name = "Whisperknife 7", summary = "Races of the Wild p. 135, level 7: WhisperknifeSneakAttackDice = if(7>=2,1+floor((7-2)/3),0); WhisperknifeDefensiveThrow = if(7>=3,1,0); WhisperknifeRangedFlank = if(7>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 8, name = "Whisperknife 8", summary = "Races of the Wild p. 135, level 8: WhisperknifeSneakAttackDice = if(8>=2,1+floor((8-2)/3),0); WhisperknifeDefensiveThrow = if(8>=3,1,0); WhisperknifeRangedFlank = if(8>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 9, name = "Whisperknife 9", summary = "Races of the Wild p. 135, level 9: WhisperknifeSneakAttackDice = if(9>=2,1+floor((9-2)/3),0); WhisperknifeDefensiveThrow = if(9>=3,1,0); WhisperknifeRangedFlank = if(9>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+  { level = 10, name = "Whisperknife 10", summary = "Races of the Wild p. 135, level 10: WhisperknifeSneakAttackDice = if(10>=2,1+floor((10-2)/3),0); WhisperknifeDefensiveThrow = if(10>=3,1,0); WhisperknifeRangedFlank = if(10>=9,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling and sneak-attack entry plus returning thrown weapons, poison and ranged flanking require explicit character and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "WhisperknifeSneakAttackDice", values = { value = "if(CLASSLEVEL>=2,1+floor((CLASSLEVEL-2)/3),0)" } },
+  { at_level = 1, name = "WhisperknifeDefensiveThrow", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "WhisperknifeRangedFlank", values = { value = "if(CLASSLEVEL>=9,1,0)" } },
+]
+
+[[classes]]
+id = "Wildrunner"
+name = "Wildrunner"
+zh_name = "荒野奔行者"
+description = "10-level full-BAB d10 elven feral guardian gaining +10-ft. Fast Movement, Trackless Step, Scent, at-will Endure Elements, natural Hide in Plain Sight, Unfettered Stride, Feyheart (Fey type + DR 2/cold iron), and a scaling Primal Scream frenzy (+2 Str, +6 Dex, bite, fear aura, Pounce, Fast Healing 5)."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 139
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "NG", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon or armor proficiencies (Fast Movement suppressed in heavy armor)." },
+  { level = 1, name = "Fast Movement (+10 ft.)", summary = "Ex: Base land speed increases by +10 ft. in light, medium, or no armor (stacks with Barbarian Fast Movement)." },
+  { level = 1, name = "Trackless Step", summary = "Ex: Leave no trail in natural surroundings and cannot be tracked unless you choose to be." },
+  { level = 2, name = "Primal Scream", summary = "Su: (3 + Cha mod)/day (min 1) free vocal shout induces feral frenzy for (3 + Con mod) rounds (min 1): +2 Str, +6 Dex, and a 1d6 Medium bite attack (-5 secondary with manufactured weapons, -2 with Multiattack)." },
+  { level = 2, name = "Scent", summary = "Ex: Gain the Scent special quality (30 ft. base, 60 ft. upwind, 15 ft. downwind; pinpoint within 5 ft.)." },
+  { level = 3, name = "Endure Elements", summary = "Sp: Use endure elements on yourself at will (CL = Wildrunner level)." },
+  { level = 4, name = "Primal Scream (Enemies Shaken)", summary = "Activating Primal Scream forces enemies with HD <= your HD within 30 ft. to pass Will save (DC 10 + class level + Cha mod) or be shaken for class level rounds [Sonic, Mind-Affecting, Fear]." },
+  { level = 5, name = "Hide in Plain Sight", summary = "Ex: Use the Hide skill in any sort of natural terrain even while being observed." },
+  { level = 6, name = "Primal Scream (Pounce)", summary = "Make a full attack at the end of a charge in the same round you activate Primal Scream." },
+  { level = 7, name = "Unfettered Stride", summary = "Ex: Move across bogs, rubble, undergrowth, ice sheets, and natural stone floors without movement or skill check penalties." },
+  { level = 8, name = "Primal Scream (Enemies Cower)", summary = "Enemies within 30 ft. with HD < 1/2 your HD that fail their Will save against Primal Scream cower instead of becoming shaken for class level rounds." },
+  { level = 9, name = "Feyheart", summary = "Type permanently becomes Fey (Augmented Humanoid) and you gain DR 2/cold iron." },
+  { level = 10, name = "Primal Scream (Fast Healing 5)", summary = "Gain Fast Healing 5 (while >=1 HP) during Primal Scream, and you may rage and use Primal Scream simultaneously for stacked benefits." },
+]

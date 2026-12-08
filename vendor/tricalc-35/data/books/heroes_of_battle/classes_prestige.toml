@@ -1,0 +1,40 @@
+format = "gladius.module"
+
+[[classes]]
+id = "War Weaver"
+name = "War Weaver"
+zh_name = "织战者"
+description = "5-level battlefield arcane support prestige class that weaves an eldritch tapestry linking allies for shared touch and harmless spells."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Knowledge (Arcana)", "TYPE.Profession", "Spellcraft"]
+page = 112
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Weaving)", min_ranks = 6 }, { name = "Knowledge (Arcana)", min_ranks = 6 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Enlarge Spell" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Eldritch Tapestry", summary = "10 minutes, Craft (Weaving) DC 15; living willing allies up to arcane casting ability bonus; lasts 24 hours." },
+  { level = 2, name = "Quiescent Weaving 1", summary = "One stored spell; release all in casting order as a move action." },
+  { level = 3, name = "Quiescent Weaving 2", summary = "Two stored spells." },
+  { level = 4, name = "Quiescent Weaving 3", summary = "Three stored spells." },
+  { level = 5, name = "Enlarged Tapestry", summary = "Touch becomes Close, Close becomes Medium, Medium becomes Long." },
+  { level = 5, name = "Quiescent Weaving 4", summary = "Four stored spells." },
+]
+[classes.magic]
+tapestry_from_level = 1
+enlarged_tapestry_level = 5
+

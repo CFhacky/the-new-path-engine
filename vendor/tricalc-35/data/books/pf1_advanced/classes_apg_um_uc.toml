@@ -1,0 +1,525 @@
+format = "gladius.module"
+
+# Pathfinder 1e APG / Ultimate Magic Base Classes (7):
+# Alchemist, Cavalier, Inquisitor, Magus, Oracle, Summoner, Witch
+
+[[classes]]
+id = "Alchemist"
+name = "Alchemist"
+zh_name = "炼金术士"
+description = "PF1 6-level arcane extract-brewer wielding Bombs, Mutagen, Alchemical Discoveries, Swift Alchemy, and Poison Immunity."
+kind = "base"
+class_family = "alchemist"
+hit_die = 8
+max_level = 20
+requires_spellbook = true
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Appraise", "Craft (Alchemy)", "Disable Device", "Fly", "Heal", "Knowledge (Arcana)", "Knowledge (Nature)", "Perception", "Profession", "Sleight of Hand", "Spellcraft", "Survival", "Use Magic Device"]
+page = 26
+features = [
+  { level = 1, anchor = "alchemy", name = "Alchemy, Brew Potion, Mutagen & Throw Anything", summary = "Brews arcane Extracts (formula book), concocts a +4 physical/-2 mental Mutagen, and gains Brew Potion and Throw Anything." },
+  { level = 1, anchor = "bomb", name = "Bomb 1d6", summary = "Creates unstable splash bombs (Int mod + level/day) dealing 1d6 + Int mod fire damage (+1d6 every odd level up to 10d6 at L19)." },
+  { level = 2, anchor = "discovery", name = "Discovery, Poison Resistance +2 & Poison Use", summary = "Selects an Alchemist Discovery every even level; +2 saves vs. poison and never risks self-poisoning." },
+  { level = 3, anchor = "swift_alchemy", name = "Swift Alchemy & Bomb 2d6", summary = "Crafts alchemical items in half time and applies poison as a move action." },
+  { level = 4, anchor = "discovery_4", name = "Discovery (4th)", summary = "Selects a second Alchemist Discovery." },
+  { level = 5, anchor = "poison_resistance_4", name = "Bomb 3d6 & Poison Resistance +4", summary = "Bomb damage reaches 3d6; poison save bonus increases to +4." },
+  { level = 6, anchor = "swift_poisoning", name = "Discovery & Swift Poisoning", summary = "Applies poison to a weapon as a swift action." },
+  { level = 7, anchor = "bomb_4", name = "Bomb 4d6", summary = "Bomb damage reaches 4d6." },
+  { level = 8, anchor = "poison_resistance_6", name = "Discovery & Poison Resistance +6", summary = "Poison save bonus increases to +6." },
+  { level = 9, anchor = "bomb_5", name = "Bomb 5d6", summary = "Bomb damage reaches 5d6." },
+  { level = 10, anchor = "poison_immunity", name = "Discovery & Poison Immunity", summary = "Becomes completely immune to all poisons." },
+  { level = 11, anchor = "bomb_6", name = "Bomb 6d6", summary = "Bomb damage reaches 6d6." },
+  { level = 12, anchor = "discovery_12", name = "Discovery (12th)", summary = "Selects a sixth Alchemist Discovery." },
+  { level = 13, anchor = "bomb_7", name = "Bomb 7d6", summary = "Bomb damage reaches 7d6." },
+  { level = 14, anchor = "persistent_mutagen", name = "Discovery & Persistent Mutagen", summary = "Mutagen duration expands to 1 hour per Alchemist level." },
+  { level = 15, anchor = "bomb_8", name = "Bomb 8d6", summary = "Bomb damage reaches 8d6." },
+  { level = 16, anchor = "discovery_16", name = "Discovery (16th)", summary = "Selects an eighth Alchemist Discovery." },
+  { level = 17, anchor = "bomb_9", name = "Bomb 9d6", summary = "Bomb damage reaches 9d6." },
+  { level = 18, anchor = "instant_alchemy", name = "Discovery & Instant Alchemy", summary = "Creates alchemical items as a full-round action and applies poison as an immediate action." },
+  { level = 19, anchor = "bomb_10", name = "Bomb 10d6", summary = "Bomb damage reaches 10d6." },
+  { level = 20, anchor = "grand_discovery", name = "Grand Discovery", summary = "Unlocks a capstone Grand Discovery (True Mutagen, Eternal Youth, Awakened Intellect, etc.)." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 3] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 4, 2] },
+  { level = 6, slots = [0, 4, 3] },
+  { level = 7, slots = [0, 4, 3, 1] },
+  { level = 8, slots = [0, 4, 4, 2] },
+  { level = 9, slots = [0, 5, 4, 3] },
+  { level = 10, slots = [0, 5, 4, 3, 1] },
+  { level = 11, slots = [0, 5, 4, 4, 2] },
+  { level = 12, slots = [0, 5, 5, 4, 3] },
+  { level = 13, slots = [0, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [0, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [0, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [0, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [0, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [0, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [0, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [0, 5, 5, 5, 5, 5, 5] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Cavalier"
+name = "Cavalier"
+zh_name = "骑兵"
+description = "PF1 full-BAB mounted commander combining Challenge, full-progression Mount, Knightly Order, Banner, and ally-projected Tactician teamwork feats."
+kind = "base"
+class_family = "cavalier"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft (Weaponsmithing)", "Diplomacy", "Handle Animal", "Intimidate", "Profession", "Ride", "Sense Motive", "Swim"]
+page = 32
+feat_pools = [
+  { id = "pf1_cavalier_combat_feat", name = "Cavalier Bonus Combat Feat", levels = [6, 12, 18], allowed_types = ["Combat", "Fighter"] },
+]
+features = [
+  { level = 1, anchor = "challenge", name = "Challenge 1/day, Mount & Order", summary = "Swift-action Challenge (+level melee damage, scales every 3 levels), full-scaling Mount, and Cavalier Order." },
+  { level = 1, anchor = "tactician", name = "Tactician", summary = "Projects a teamwork feat to all allies within 30 ft. who can see and hear the Cavalier for 3 + 1/2 level rounds." },
+  { level = 2, anchor = "order_ability_2", name = "Order Ability (2nd)", summary = "Gains the 2nd-level ability of the chosen Cavalier Order." },
+  { level = 3, anchor = "cavaliers_charge", name = "Cavalier's Charge", summary = "+4 melee attack on mounted charge with no AC penalty." },
+  { level = 4, anchor = "expert_trainer", name = "Challenge 2/day & Expert Trainer", summary = "+1/2 level Handle Animal with mounts; trains mounts faster." },
+  { level = 5, anchor = "banner", name = "Banner", summary = "Allies within 60 ft. gain +2 morale saves vs. fear and +1 morale attack on charges." },
+  { level = 6, anchor = "bonus_feat_6", name = "Bonus Combat Feat (6th)", summary = "Gains a bonus Combat feat." },
+  { level = 7, anchor = "challenge_3", name = "Challenge 3/day", summary = "Uses Challenge 3 times per day." },
+  { level = 8, anchor = "order_ability_8", name = "Order Ability (8th)", summary = "Gains the 8th-level ability of the chosen Cavalier Order." },
+  { level = 9, anchor = "greater_tactician", name = "Greater Tactician", summary = "Gains a second teamwork feat and activates Tactician as a swift action." },
+  { level = 10, anchor = "banner_10", name = "Challenge 4/day & Banner +2", summary = "Banner bonuses increase to +3 fear saves and +2 charge attack." },
+  { level = 11, anchor = "mighty_charge", name = "Mighty Charge", summary = "Doubles critical threat range on a mounted charge and adds a free combat maneuver." },
+  { level = 12, anchor = "demanding_challenge", name = "Bonus Feat & Demanding Challenge", summary = "Challenged foe takes -2 AC against attacks from anyone other than the Cavalier." },
+  { level = 13, anchor = "challenge_5", name = "Challenge 5/day", summary = "Uses Challenge 5 times per day." },
+  { level = 14, anchor = "greater_banner", name = "Greater Banner", summary = "Banner grants +2 morale saves vs. charm/compulsion and standard-action ally save reroll." },
+  { level = 15, anchor = "order_ability_15", name = "Order Ability (15th)", summary = "Gains the 15th-level ability of the chosen Cavalier Order." },
+  { level = 16, anchor = "challenge_6", name = "Challenge 6/day", summary = "Uses Challenge 6 times per day." },
+  { level = 17, anchor = "master_tactician", name = "Master Tactician", summary = "Gains a third teamwork feat and projects two teamwork feats simultaneously." },
+  { level = 18, anchor = "bonus_feat_18", name = "Bonus Combat Feat (18th)", summary = "Gains a third bonus Combat feat." },
+  { level = 19, anchor = "challenge_7", name = "Challenge 7/day", summary = "Uses Challenge 7 times per day." },
+  { level = 20, anchor = "supreme_charge", name = "Supreme Charge", summary = "Mounted charge deals double damage (triple with lance) and stuns target on hit." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Inquisitor"
+name = "Inquisitor"
+zh_name = "审判者"
+description = "PF1 spontaneous 6-level divine investigator wielding Judgments, Domain/Inquisition, Monster Lore, unilateral Solo Tactics teamwork feats, Bane, and Stalwart."
+kind = "base"
+class_family = "inquisitor"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = ["Bluff", "Climb", "Craft (Alchemy)", "Diplomacy", "Disguise", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Nature)", "Knowledge (Planes)", "Knowledge (Religion)", "Perception", "Profession", "Ride", "Sense Motive", "Spellcraft", "Stealth", "Survival", "Swim"]
+page = 38
+feat_pools = [
+  { id = "pf1_inquisitor_teamwork_feat", name = "Inquisitor Teamwork Feat", levels = [3, 6, 9, 12, 15, 18], allowed_types = ["Teamwork"] },
+]
+features = [
+  { level = 1, anchor = "domain", name = "Domain", summary = "Selects one deity domain or inquisition." },
+  { level = 1, anchor = "judgment", name = "Judgment", summary = "Swift-action combat judgment (Destruction, Justice, Protection, Purity, etc.) scaling every 3 levels." },
+  { level = 1, anchor = "monster_lore", name = "Monster Lore, Orisons & Stern Gaze", summary = "Adds Wis mod to Knowledge checks identifying monsters and +1/2 level morale to Intimidate and Sense Motive." },
+  { level = 2, anchor = "cunning_initiative", name = "Cunning Initiative, Detect Alignment & Track", summary = "Adds Wisdom modifier to initiative checks and +1/2 level Survival to track." },
+  { level = 3, anchor = "solo_tactics", name = "Solo Tactics & Bonus Teamwork Feat", summary = "Treats allies as possessing all of the Inquisitor's teamwork feats unilaterally." },
+  { level = 4, anchor = "judgment_2_day", name = "Judgment 2/day", summary = "Uses Judgment twice per day." },
+  { level = 5, anchor = "bane", name = "Bane & Discern Lies", summary = "Swift action imbues weapon with Bane (+2 enhancement and +2d6 vs. chosen type) for level rounds/day." },
+  { level = 6, anchor = "teamwork_feat_6", name = "Bonus Teamwork Feat (6th)", summary = "Selects a second bonus Teamwork feat." },
+  { level = 7, anchor = "judgment_3_day", name = "Judgment 3/day", summary = "Uses Judgment three times per day." },
+  { level = 8, anchor = "second_judgment", name = "Second Judgment", summary = "Activates two concurrent Judgments simultaneously." },
+  { level = 9, anchor = "teamwork_feat_9", name = "Bonus Teamwork Feat (9th)", summary = "Selects a third bonus Teamwork feat." },
+  { level = 10, anchor = "judgment_4_day", name = "Judgment 4/day", summary = "Uses Judgment four times per day." },
+  { level = 11, anchor = "stalwart", name = "Stalwart", summary = "Suffers no effect on a successful Fortitude or Will save against partial/half effects." },
+  { level = 12, anchor = "greater_bane", name = "Greater Bane & Teamwork Feat (12th)", summary = "Bane bonus damage increases from +2d6 to +4d6." },
+  { level = 13, anchor = "judgment_5_day", name = "Judgment 5/day", summary = "Uses Judgment five times per day." },
+  { level = 14, anchor = "exploit_weakness", name = "Exploit Weakness", summary = "Critical hits bypass DR (except DR/—) and disable regeneration for 1 round." },
+  { level = 15, anchor = "teamwork_feat_15", name = "Bonus Teamwork Feat (15th)", summary = "Selects a fifth bonus Teamwork feat." },
+  { level = 16, anchor = "third_judgment", name = "Third Judgment", summary = "Activates three concurrent Judgments simultaneously (6/day)." },
+  { level = 17, anchor = "slayer", name = "Slayer", summary = "Treats Inquisitor level as +5 for one active Judgment." },
+  { level = 18, anchor = "teamwork_feat_18", name = "Bonus Teamwork Feat (18th)", summary = "Selects a sixth bonus Teamwork feat." },
+  { level = 19, anchor = "judgment_7_day", name = "Judgment 7/day", summary = "Uses Judgment seven times per day." },
+  { level = 20, anchor = "true_judgment", name = "True Judgment", summary = "Swift action forces a Fortitude save (DC 10 + 1/2 level + Wis) or immediate death on a hit." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 1] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 3, 1] },
+  { level = 8, slots = [6, 4, 4, 2] },
+  { level = 9, slots = [6, 5, 4, 3] },
+  { level = 10, slots = [6, 5, 4, 3, 1] },
+  { level = 11, slots = [6, 5, 4, 4, 2] },
+  { level = 12, slots = [6, 5, 5, 4, 3] },
+  { level = 13, slots = [6, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [6, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 5] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [6, 4] },
+  { level = 4, slots = [6, 4, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 4] },
+  { level = 7, slots = [6, 5, 4, 2] },
+  { level = 8, slots = [6, 5, 4, 3] },
+  { level = 9, slots = [6, 5, 4, 4] },
+  { level = 10, slots = [6, 5, 5, 4, 2] },
+  { level = 11, slots = [6, 6, 5, 4, 3] },
+  { level = 12, slots = [6, 6, 5, 4, 4] },
+  { level = 13, slots = [6, 6, 5, 5, 4, 2] },
+  { level = 14, slots = [6, 6, 6, 5, 4, 3] },
+  { level = 15, slots = [6, 6, 6, 5, 4, 4] },
+  { level = 16, slots = [6, 6, 6, 5, 5, 4, 2] },
+  { level = 17, slots = [6, 6, 6, 6, 5, 4, 3] },
+  { level = 18, slots = [6, 6, 6, 6, 5, 4, 4] },
+  { level = 19, slots = [6, 6, 6, 6, 5, 5, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 5, 5] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longbow", "Shortbow"], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Magus"
+name = "Magus"
+zh_name = "魔战士"
+description = "PF1 arcane gish blending Spell Combat, Spellstrike, Arcane Pool enhancement, Magus Arcana, Fighter Training, and 6-level prepared arcane casting."
+kind = "base"
+class_family = "magus"
+hit_die = 8
+max_level = 20
+requires_spellbook = true
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Craft (Weaponsmithing)", "Fly", "Intimidate", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Planes)", "Profession", "Ride", "Spellcraft", "Swim", "Use Magic Device"]
+page = 9
+feat_pools = [
+  { id = "pf1_magus_bonus_feat", name = "Magus Bonus Feat", levels = [5, 11, 17], allowed_types = ["Combat", "ItemCreation", "Metamagic"] },
+]
+features = [
+  { level = 1, anchor = "arcane_pool", name = "Arcane Pool, Cantrips & Spell Combat", summary = "Arcane Pool (1/2 level + Int mod) enhances held weapon; Spell Combat casts and full-attacks together at -2." },
+  { level = 2, anchor = "spellstrike", name = "Spellstrike", summary = "Delivers touch spells through a melee weapon attack using the weapon's threat range." },
+  { level = 3, anchor = "magus_arcana", name = "Magus Arcana (3rd)", summary = "Selects a Magus Arcana every 3 levels (3, 6, 9, 12, 15, 18)." },
+  { level = 4, anchor = "spell_recall", name = "Spell Recall", summary = "Swift action spends Arcane Pool points equal to spell level to recall a cast prepared spell." },
+  { level = 5, anchor = "bonus_feat_5", name = "Bonus Feat (5th)", summary = "Selects a Combat, Item Creation, or Metamagic bonus feat." },
+  { level = 6, anchor = "magus_arcana_6", name = "Magus Arcana (6th)", summary = "Selects a second Magus Arcana." },
+  { level = 7, anchor = "knowledge_pool", name = "Knowledge Pool & Medium Armor", summary = "Spends Arcane Pool to prepare unmemorized Magus spells; casts Magus spells in medium armor without ASF." },
+  { level = 8, anchor = "improved_spell_combat", name = "Improved Spell Combat", summary = "Gains +2 circumstance bonus on defensive concentration checks during Spell Combat." },
+  { level = 9, anchor = "magus_arcana_9", name = "Magus Arcana (9th)", summary = "Selects a third Magus Arcana." },
+  { level = 10, anchor = "fighter_training", name = "Fighter Training", summary = "Counts half Magus level as Fighter levels for combat feat prerequisites." },
+  { level = 11, anchor = "improved_spell_recall", name = "Bonus Feat & Improved Spell Recall", summary = "Recalls spells at half Arcane Pool cost or prepares spellbook spells directly." },
+  { level = 12, anchor = "magus_arcana_12", name = "Magus Arcana (12th)", summary = "Selects a fourth Magus Arcana." },
+  { level = 13, anchor = "heavy_armor", name = "Heavy Armor", summary = "Gains Heavy Armor Proficiency and casts Magus spells in heavy armor without ASF." },
+  { level = 14, anchor = "greater_spell_combat", name = "Greater Spell Combat", summary = "Double circumstance bonus on defensive concentration checks when trading attack bonus in Spell Combat." },
+  { level = 15, anchor = "magus_arcana_15", name = "Magus Arcana (15th)", summary = "Selects a fifth Magus Arcana." },
+  { level = 16, anchor = "counterstrike", name = "Counterstrike", summary = "Threatened foes casting defensively provoke an attack of opportunity." },
+  { level = 17, anchor = "bonus_feat_17", name = "Bonus Feat (17th)", summary = "Selects a third bonus feat." },
+  { level = 18, anchor = "magus_arcana_18", name = "Magus Arcana (18th)", summary = "Selects a sixth Magus Arcana." },
+  { level = 19, anchor = "greater_spell_access", name = "Greater Spell Access", summary = "Adds 14 Wizard spells (two each of levels 0-6) to the Magus spellbook." },
+  { level = 20, anchor = "true_magus", name = "True Magus", summary = "Removes -2 Spell Combat penalty and adds +2 DC or CL check when casting via Spell Combat." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 3] },
+  { level = 4, slots = [4, 3, 1] },
+  { level = 5, slots = [4, 4, 2] },
+  { level = 6, slots = [5, 4, 3] },
+  { level = 7, slots = [5, 4, 3, 1] },
+  { level = 8, slots = [5, 4, 4, 2] },
+  { level = 9, slots = [5, 5, 4, 3] },
+  { level = 10, slots = [5, 5, 4, 3, 1] },
+  { level = 11, slots = [5, 5, 4, 4, 2] },
+  { level = 12, slots = [5, 5, 5, 4, 3] },
+  { level = 13, slots = [5, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [5, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [5, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [5, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [5, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [5, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [5, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [5, 5, 5, 5, 5, 5, 5] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 7, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Oracle"
+name = "Oracle"
+zh_name = "先知"
+description = "PF1 spontaneous 9-level Charisma divine caster shaped by an Oracle Mystery, Revelations, Mystery Spells, and a scaling Oracle's Curse."
+kind = "base"
+class_family = "oracle"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Craft (Alchemy)", "Diplomacy", "Heal", "Knowledge (History)", "Knowledge (Planes)", "Knowledge (Religion)", "Profession", "Sense Motive", "Spellcraft"]
+page = 42
+features = [
+  { level = 1, anchor = "mystery", name = "Mystery, Oracle's Curse, Orisons & Revelation (1st)", summary = "Selects an Oracle Mystery, scaling Oracle's Curse, automatic Cure/Inflict spells, and 1st Revelation." },
+  { level = 2, anchor = "mystery_spell_2", name = "Mystery Spell (1st)", summary = "Adds 1st-level Mystery spell to spells known." },
+  { level = 3, anchor = "revelation_3", name = "Revelation (3rd)", summary = "Selects a second Mystery Revelation." },
+  { level = 4, anchor = "mystery_spell_4", name = "Mystery Spell (2nd)", summary = "Adds 2nd-level Mystery spell to spells known." },
+  { level = 5, anchor = "curse_5", name = "Oracle's Curse Upgrade (5th)", summary = "Unlocks 5th-level Oracle's Curse benefit." },
+  { level = 6, anchor = "mystery_spell_6", name = "Mystery Spell (3rd)", summary = "Adds 3rd-level Mystery spell to spells known." },
+  { level = 7, anchor = "revelation_7", name = "Revelation (7th)", summary = "Selects a third Mystery Revelation." },
+  { level = 8, anchor = "mystery_spell_8", name = "Mystery Spell (4th)", summary = "Adds 4th-level Mystery spell to spells known." },
+  { level = 10, anchor = "mystery_spell_10", name = "Mystery Spell (5th) & Curse Upgrade (10th)", summary = "Adds 5th-level Mystery spell and 10th-level Curse benefit." },
+  { level = 11, anchor = "revelation_11", name = "Revelation (11th)", summary = "Selects a fourth Mystery Revelation." },
+  { level = 12, anchor = "mystery_spell_12", name = "Mystery Spell (6th)", summary = "Adds 6th-level Mystery spell to spells known." },
+  { level = 14, anchor = "mystery_spell_14", name = "Mystery Spell (7th)", summary = "Adds 7th-level Mystery spell to spells known." },
+  { level = 15, anchor = "revelation_15", name = "Revelation (15th) & Curse Upgrade (15th)", summary = "Selects a fifth Revelation and unlocks 15th-level Curse benefit." },
+  { level = 16, anchor = "mystery_spell_16", name = "Mystery Spell (8th)", summary = "Adds 8th-level Mystery spell to spells known." },
+  { level = 18, anchor = "mystery_spell_18", name = "Mystery Spell (9th)", summary = "Adds 9th-level Mystery spell to spells known." },
+  { level = 19, anchor = "revelation_19", name = "Revelation (19th)", summary = "Selects a sixth Mystery Revelation." },
+  { level = 20, anchor = "final_revelation", name = "Final Revelation", summary = "Ascends with the capstone Final Revelation of the chosen Mystery." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [4, 3] },
+  { level = 2, slots = [5, 4] },
+  { level = 3, slots = [5, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [7, 6, 5, 3] },
+  { level = 7, slots = [7, 6, 6, 4] },
+  { level = 8, slots = [8, 6, 6, 5, 3] },
+  { level = 9, slots = [8, 6, 6, 6, 4] },
+  { level = 10, slots = [9, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [9, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [9, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [9, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [9, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [9, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [9, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [9, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [9, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [9, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [9, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Summoner"
+name = "Summoner"
+zh_name = "召唤师"
+description = "PF1 spontaneous 6-level arcane caller bonded to a customizable Outsider RacialHd Eidolon with Evolution Pool and standard-action Summon Monster SLAs."
+kind = "base"
+class_family = "summoner"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Craft (Alchemy)", "Fly", "Handle Animal", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Engineering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility)", "Knowledge (Planes)", "Knowledge (Religion)", "Linguistics", "Profession", "Ride", "Spellcraft", "Use Magic Device"]
+page = 54
+features = [
+  { level = 1, anchor = "eidolon", name = "Cantrips, Eidolon & Life Link", summary = "Calls a customizable Outsider Eidolon scaling on RacialHd with an Evolution Pool; transfers HP to keep Eidolon materialized." },
+  { level = 1, anchor = "summon_monster", name = "Summon Monster I (SLA)", summary = "3 + Cha mod/day standard-action Summon Monster (1 min/level, upgrades every odd level to IX at L17)." },
+  { level = 2, anchor = "bond_senses", name = "Bond Senses", summary = "Shares the Eidolon's senses as a standard action." },
+  { level = 4, anchor = "shield_ally", name = "Shield Ally", summary = "Gains +2 shield AC and +2 circumstance saves while within Eidolon's reach." },
+  { level = 6, anchor = "makers_call", name = "Maker's Call", summary = "Dimension-doors Eidolon adjacent to the Summoner as a standard action." },
+  { level = 8, anchor = "transposition", name = "Transposition", summary = "Swaps physical locations with the Eidolon via Maker's Call." },
+  { level = 10, anchor = "aspect", name = "Aspect", summary = "Diverts up to 2 Eidolon evolution points onto the Summoner." },
+  { level = 12, anchor = "greater_shield_ally", name = "Greater Shield Ally", summary = "Extends Shield Ally bonuses to adjacent allies (+2/+4)." },
+  { level = 14, anchor = "life_bond", name = "Life Bond", summary = "Transfers lethal damage suffered by the Summoner onto the Eidolon." },
+  { level = 16, anchor = "merge_forms", name = "Merge Forms", summary = "Fuses bodily with the Eidolon while retaining spellcasting." },
+  { level = 18, anchor = "greater_aspect", name = "Greater Aspect", summary = "Diverts up to 6 evolution points onto the Summoner." },
+  { level = 19, anchor = "gate_sla", name = "Gate (SLA)", summary = "Upgrades Summon Monster IX SLA to include planar Gate." },
+  { level = 20, anchor = "twin_eidolon", name = "Twin Eidolon", summary = "Assumes the exact form, stats, and evolutions of the Eidolon for 1 min/level." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [4, 1] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [6, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [6, 4, 3] },
+  { level = 7, slots = [6, 4, 3, 1] },
+  { level = 8, slots = [6, 4, 4, 2] },
+  { level = 9, slots = [6, 5, 4, 3] },
+  { level = 10, slots = [6, 5, 4, 3, 1] },
+  { level = 11, slots = [6, 5, 4, 4, 2] },
+  { level = 12, slots = [6, 5, 5, 4, 3] },
+  { level = 13, slots = [6, 5, 5, 4, 3, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 3] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 3, 1] },
+  { level = 17, slots = [6, 5, 5, 5, 4, 4, 2] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 5] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [6, 4] },
+  { level = 4, slots = [6, 4, 2] },
+  { level = 5, slots = [6, 4, 3] },
+  { level = 6, slots = [6, 4, 4] },
+  { level = 7, slots = [6, 5, 4, 2] },
+  { level = 8, slots = [6, 5, 4, 3] },
+  { level = 9, slots = [6, 5, 4, 4] },
+  { level = 10, slots = [6, 5, 5, 4, 2] },
+  { level = 11, slots = [6, 6, 5, 4, 3] },
+  { level = 12, slots = [6, 6, 5, 4, 4] },
+  { level = 13, slots = [6, 6, 5, 5, 4, 2] },
+  { level = 14, slots = [6, 6, 6, 5, 4, 3] },
+  { level = 15, slots = [6, 6, 6, 5, 4, 4] },
+  { level = 16, slots = [6, 6, 6, 5, 5, 4, 2] },
+  { level = 17, slots = [6, 6, 6, 6, 5, 4, 3] },
+  { level = 18, slots = [6, 6, 6, 6, 5, 4, 4] },
+  { level = 19, slots = [6, 6, 6, 6, 5, 5, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 5, 5] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 99, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Witch"
+name = "Witch"
+zh_name = "女巫"
+description = "PF1 prepared 9-level Intelligence arcane caster commanding Patron Spells, a Witch's Familiar spell repository, and scaling Hexes (Evil Eye, Misfortune, Cackle, Slumber)."
+kind = "base"
+class_family = "witch"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Craft (Alchemy)", "Fly", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Nature)", "Knowledge (Planes)", "Profession", "Spellcraft", "Use Magic Device"]
+page = 65
+features = [
+  { level = 1, anchor = "witch_familiar", name = "Cantrips, Hex (1st), Patron Spells & Witch's Familiar", summary = "Stores known spells in a Familiar, binds a Patron, and selects a 1st-level Witch Hex (DC 10 + 1/2 level + Int mod)." },
+  { level = 2, anchor = "hex_2", name = "Hex (2nd) & Patron Spell (1st)", summary = "Selects a second Hex and learns 1st-level Patron spell." },
+  { level = 4, anchor = "hex_4", name = "Hex (4th) & Patron Spell (2nd)", summary = "Selects a third Hex and learns 2nd-level Patron spell." },
+  { level = 6, anchor = "hex_6", name = "Hex (6th) & Patron Spell (3rd)", summary = "Selects a fourth Hex and learns 3rd-level Patron spell." },
+  { level = 8, anchor = "hex_8", name = "Hex (8th) & Patron Spell (4th)", summary = "Selects a fifth Hex (Evil Eye penalty rises to -4) and learns 4th-level Patron spell." },
+  { level = 10, anchor = "major_hex", name = "Major Hex (10th) & Patron Spell (5th)", summary = "Unlocks Major Hexes and learns 5th-level Patron spell." },
+  { level = 12, anchor = "hex_12", name = "Hex (12th) & Patron Spell (6th)", summary = "Selects a seventh Hex/Major Hex and learns 6th-level Patron spell." },
+  { level = 14, anchor = "hex_14", name = "Hex (14th) & Patron Spell (7th)", summary = "Selects an eighth Hex/Major Hex and learns 7th-level Patron spell." },
+  { level = 16, anchor = "hex_16", name = "Hex (16th) & Patron Spell (8th)", summary = "Selects a ninth Hex/Major Hex and learns 8th-level Patron spell." },
+  { level = 18, anchor = "grand_hex", name = "Grand Hex (18th) & Patron Spell (9th)", summary = "Unlocks Grand Hexes and learns 9th-level Patron spell." },
+  { level = 20, anchor = "hex_20", name = "Hex (20th)", summary = "Selects final Hex, Major Hex, or Grand Hex." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]

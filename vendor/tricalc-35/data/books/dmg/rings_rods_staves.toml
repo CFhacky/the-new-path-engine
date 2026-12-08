@@ -1,0 +1,1338 @@
+format = "gladius.module"
+
+# Dungeon Master's Guide v.3.5 (with 2004-03 Official Errata)
+# Rings (Table 7-18, pp. 230-233), Rods (Table 7-19, pp. 234-237), and Staffs (Table 7-24, pp. 243-245)
+#
+# Note on Ring slots: Rings use `slot = "special"` matching `EquipSlot::from_type_tags`
+# (`crates/pcgen-core/src/equipment.rs`). Current `equipment_conflicts` treats every non-`none`
+# slot as single-occupancy; multi-ring slot capacity is tracked separately in engine work.
+# Note on Equipment AC & Weapon Enhancement effects: `COMBAT.AC` modifiers are declared on
+# protective rings and `Staff of Power` (`pcgen-engine/src/effects.rs` currently skips equipment
+# AC modifiers at runtime). Global `WEAPON.TOHIT` / `WEAPON.DAMAGE` are intentionally omitted on
+# weapon-form rods and staffs so unrelated equipped weapons are not buffed.
+
+# ==============================================================================
+# RINGS (58 concrete entries — DMG pp. 230-233)
+# ==============================================================================
+
+[[equipment]]
+id = "Ring of Protection +1"
+name = "Ring of Protection +1"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "DMG p.232", reason = "Ring of Protection +1" } } }, source = { source = "DMG p.232", reason = "Ring of Protection +1" } },
+]
+summary = "Continually grants a +1 deflection bonus to Armor Class. Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Ring of Protection +2"
+name = "Ring of Protection +2"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "DMG p.232", reason = "Ring of Protection +2" } } }, source = { source = "DMG p.232", reason = "Ring of Protection +2" } },
+]
+summary = "Continually grants a +2 deflection bonus to Armor Class. Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Ring of Protection +3"
+name = "Ring of Protection +3"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "DMG p.232", reason = "Ring of Protection +3" } } }, source = { source = "DMG p.232", reason = "Ring of Protection +3" } },
+]
+summary = "Continually grants a +3 deflection bonus to Armor Class. Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Ring of Protection +4"
+name = "Ring of Protection +4"
+cost_gp = 32000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "DMG p.232", reason = "Ring of Protection +4" } } }, source = { source = "DMG p.232", reason = "Ring of Protection +4" } },
+]
+summary = "Continually grants a +4 deflection bonus to Armor Class. Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Ring of Protection +5"
+name = "Ring of Protection +5"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Deflection", source = { source = "DMG p.232", reason = "Ring of Protection +5" } } }, source = { source = "DMG p.232", reason = "Ring of Protection +5" } },
+]
+summary = "Continually grants a +5 deflection bonus to Armor Class. Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Ring of Feather Falling"
+name = "Ring of Feather Falling"
+cost_gp = 2200.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "Automatically activates feather fall whenever the wearer falls more than 5 feet. Faint transmutation; CL 1st."
+
+[[equipment]]
+id = "Ring of Sustenance"
+name = "Ring of Sustenance"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "Continually provides life-sustaining nourishment and reduces sleep needed to 2 hours per day after 1 full week of continuous wear. Faint conjuration; CL 5th."
+
+[[equipment]]
+id = "Ring of Climbing"
+name = "Ring of Climbing"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.230", reason = "Ring of Climbing" } } }, source = { source = "DMG p.230", reason = "Ring of Climbing" } },
+]
+summary = "Magic leather cord that continually grants a +5 competence bonus on Climb checks. Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Ring of Climbing, Improved"
+name = "Ring of Climbing, Improved"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.230", reason = "Ring of Climbing, Improved" } } }, source = { source = "DMG p.230", reason = "Ring of Climbing, Improved" } },
+]
+summary = "Continually grants a +10 competence bonus on Climb checks. Faint transmutation; CL 5th."
+
+[[equipment]]
+id = "Ring of Jumping"
+name = "Ring of Jumping"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.232", reason = "Ring of Jumping" } } }, source = { source = "DMG p.232", reason = "Ring of Jumping" } },
+]
+summary = "Continually grants a +5 competence bonus on Jump checks. Faint transmutation; CL 2nd."
+
+[[equipment]]
+id = "Ring of Jumping, Improved"
+name = "Ring of Jumping, Improved"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.232", reason = "Ring of Jumping, Improved" } } }, source = { source = "DMG p.232", reason = "Ring of Jumping, Improved" } },
+]
+summary = "Continually grants a +10 competence bonus on Jump checks. Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Ring of Swimming"
+name = "Ring of Swimming"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.233", reason = "Ring of Swimming" } } }, source = { source = "DMG p.233", reason = "Ring of Swimming" } },
+]
+summary = "Continually grants a +5 competence bonus on Swim checks. Faint transmutation; CL 2nd."
+
+[[equipment]]
+id = "Ring of Swimming, Improved"
+name = "Ring of Swimming, Improved"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.233", reason = "Ring of Swimming, Improved" } } }, source = { source = "DMG p.233", reason = "Ring of Swimming, Improved" } },
+]
+summary = "Continually grants a +10 competence bonus on Swim checks. Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Ring of Counterspells"
+name = "Ring of Counterspells"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+summary = "Holds one cast spell of 1st through 6th level and automatically counters that same spell without action if cast upon the wearer, expending the stored spell. Moderate evocation; CL 11th."
+
+[[equipment]]
+id = "Ring of Mind Shielding"
+name = "Ring of Mind Shielding"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "Wearer is continually immune to detect thoughts, discern lies, and any magical attempt to discern alignment. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Ring of Force Shield"
+name = "Ring of Force Shield"
+cost_gp = 8500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Shield", source = { source = "DMG p.232", reason = "Ring of Force Shield" } } }, source = { source = "DMG p.232", reason = "Ring of Force Shield" } },
+]
+summary = "Errata 2004-03: Generates or dismisses at will as a free action a weightless, shield-sized wall of force wielded as a heavy shield (+2 shield bonus to AC, 0 ACP, 0% ASF). Moderate evocation; CL 9th."
+
+[[equipment]]
+id = "Ring of the Ram"
+name = "Ring of the Ram"
+cost_gp = 8600.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring", "Charged"]
+page = 232
+summary = "Errata 2004-03: 50 charges; on command makes a ranged spell attack within 50 ft (no distance penalty) dealing 1d6/2d6/3d6 force damage (1–3 charges), bull rushing within 30 ft (Large, Str 25/27/29, +0/+1/+2 bonus), or breaking doors. Moderate transmutation; CL 9th."
+
+[[equipment]]
+id = "Ring of Animal Friendship"
+name = "Ring of Animal Friendship"
+cost_gp = 10800.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+summary = "On command at will, affects an animal as charm animal (Will DC 11 negates). Faint enchantment; CL 3rd."
+
+[[equipment]]
+id = "Minor Ring of Energy Resistance (Acid)"
+name = "Minor Ring of Energy Resistance (Acid)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "DMG p.232", reason = "Minor Ring of Energy Resistance (Acid)" } },
+]
+summary = "Continually protects the wearer with acid resistance 10. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Minor Ring of Energy Resistance (Cold)"
+name = "Minor Ring of Energy Resistance (Cold)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "DMG p.232", reason = "Minor Ring of Energy Resistance (Cold)" } },
+]
+summary = "Continually protects the wearer with cold resistance 10. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Minor Ring of Energy Resistance (Electricity)"
+name = "Minor Ring of Energy Resistance (Electricity)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "DMG p.232", reason = "Minor Ring of Energy Resistance (Electricity)" } },
+]
+summary = "Continually protects the wearer with electricity resistance 10. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Minor Ring of Energy Resistance (Fire)"
+name = "Minor Ring of Energy Resistance (Fire)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "DMG p.232", reason = "Minor Ring of Energy Resistance (Fire)" } },
+]
+summary = "Continually protects the wearer with fire resistance 10. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Minor Ring of Energy Resistance (Sonic)"
+name = "Minor Ring of Energy Resistance (Sonic)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Sonic 10" }, source = { source = "DMG p.232", reason = "Minor Ring of Energy Resistance (Sonic)" } },
+]
+summary = "Continually protects the wearer with sonic resistance 10. Faint abjuration; CL 3rd."
+
+[[equipment]]
+id = "Ring of Chameleon Power"
+name = "Ring of Chameleon Power"
+cost_gp = 12700.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG p.230", reason = "Ring of Chameleon Power" } } }, source = { source = "DMG p.230", reason = "Ring of Chameleon Power" } },
+]
+summary = "Free action blends into surroundings for a +10 competence bonus on Hide checks; standard action commands disguise self at will. Faint illusion; CL 3rd."
+
+[[equipment]]
+id = "Ring of Water Walking"
+name = "Ring of Water Walking"
+cost_gp = 15000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "Continually grants the wearer the effects of a water walk spell. Moderate transmutation; CL 9th."
+
+[[equipment]]
+id = "Ring of Spell Storing, Minor"
+name = "Ring of Spell Storing, Minor"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "Stores up to 3 levels of spells cast into it; wearer casts stored spells at minimum caster level with no material/focus/XP cost or arcane spell failure. Faint evocation; CL 5th."
+
+[[equipment]]
+id = "Ring of Invisibility"
+name = "Ring of Invisibility"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "On command (standard action), wearer benefits from invisibility as the spell. Faint illusion; CL 3rd."
+
+[[equipment]]
+id = "Ring of Wizardry I"
+name = "Ring of Wizardry I"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Ring of Wizardry I (Double 1st-level arcane slots)" }, source = { source = "DMG p.233", reason = "Ring of Wizardry I" } },
+]
+summary = "Doubles the wearer's base 1st-level arcane spell slots per day (excluding bonus slots from high ability scores or school specialization). Moderate (no school); CL 11th."
+
+[[equipment]]
+id = "Ring of Evasion"
+name = "Ring of Evasion"
+cost_gp = 25000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Evasion" }, source = { source = "DMG p.232", reason = "Ring of Evasion" } },
+]
+summary = "Continually grants the evasion ability (no damage on a successful Reflex save for half damage). Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Ring of X-Ray Vision"
+name = "Ring of X-Ray Vision"
+cost_gp = 25000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "On command, grants X-ray vision out to 20 ft (penetrates 1 ft stone, 1 in metal, or 3 ft wood/dirt; blocked by lead); use beyond 10 minutes/day deals 1 Con damage/minute. Moderate divination; CL 6th."
+
+[[equipment]]
+id = "Ring of Blinking"
+name = "Ring of Blinking"
+cost_gp = 27000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+summary = "On command, causes the wearer to blink as the blink spell. Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Major Ring of Energy Resistance (Acid)"
+name = "Major Ring of Energy Resistance (Acid)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Acid 20" }, source = { source = "DMG p.232", reason = "Major Ring of Energy Resistance (Acid)" } },
+]
+summary = "Continually protects the wearer with acid resistance 20. Faint abjuration; CL 7th."
+
+[[equipment]]
+id = "Major Ring of Energy Resistance (Cold)"
+name = "Major Ring of Energy Resistance (Cold)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Cold 20" }, source = { source = "DMG p.232", reason = "Major Ring of Energy Resistance (Cold)" } },
+]
+summary = "Continually protects the wearer with cold resistance 20. Faint abjuration; CL 7th."
+
+[[equipment]]
+id = "Major Ring of Energy Resistance (Electricity)"
+name = "Major Ring of Energy Resistance (Electricity)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Electricity 20" }, source = { source = "DMG p.232", reason = "Major Ring of Energy Resistance (Electricity)" } },
+]
+summary = "Continually protects the wearer with electricity resistance 20. Faint abjuration; CL 7th."
+
+[[equipment]]
+id = "Major Ring of Energy Resistance (Fire)"
+name = "Major Ring of Energy Resistance (Fire)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 20" }, source = { source = "DMG p.232", reason = "Major Ring of Energy Resistance (Fire)" } },
+]
+summary = "Continually protects the wearer with fire resistance 20. Faint abjuration; CL 7th."
+
+[[equipment]]
+id = "Major Ring of Energy Resistance (Sonic)"
+name = "Major Ring of Energy Resistance (Sonic)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Sonic 20" }, source = { source = "DMG p.232", reason = "Major Ring of Energy Resistance (Sonic)" } },
+]
+summary = "Continually protects the wearer with sonic resistance 20. Faint abjuration; CL 7th."
+
+[[equipment]]
+id = "Ring of Freedom of Movement"
+name = "Ring of Freedom of Movement"
+cost_gp = 40000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "Wearer acts as if continually under the effect of a freedom of movement spell. Moderate abjuration; CL 7th."
+
+[[equipment]]
+id = "Ring of Wizardry II"
+name = "Ring of Wizardry II"
+cost_gp = 40000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Ring of Wizardry II (Double 2nd-level arcane slots)" }, source = { source = "DMG p.233", reason = "Ring of Wizardry II" } },
+]
+summary = "Doubles the wearer's base 2nd-level arcane spell slots per day (excluding bonus slots from high ability scores or school specialization). Strong (no school); CL 14th."
+
+[[equipment]]
+id = "Greater Ring of Energy Resistance (Acid)"
+name = "Greater Ring of Energy Resistance (Acid)"
+cost_gp = 44000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Acid 30" }, source = { source = "DMG p.232", reason = "Greater Ring of Energy Resistance (Acid)" } },
+]
+summary = "Continually protects the wearer with acid resistance 30. Moderate abjuration; CL 11th."
+
+[[equipment]]
+id = "Greater Ring of Energy Resistance (Cold)"
+name = "Greater Ring of Energy Resistance (Cold)"
+cost_gp = 44000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Cold 30" }, source = { source = "DMG p.232", reason = "Greater Ring of Energy Resistance (Cold)" } },
+]
+summary = "Continually protects the wearer with cold resistance 30. Moderate abjuration; CL 11th."
+
+[[equipment]]
+id = "Greater Ring of Energy Resistance (Electricity)"
+name = "Greater Ring of Energy Resistance (Electricity)"
+cost_gp = 44000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Electricity 30" }, source = { source = "DMG p.232", reason = "Greater Ring of Energy Resistance (Electricity)" } },
+]
+summary = "Continually protects the wearer with electricity resistance 30. Moderate abjuration; CL 11th."
+
+[[equipment]]
+id = "Greater Ring of Energy Resistance (Fire)"
+name = "Greater Ring of Energy Resistance (Fire)"
+cost_gp = 44000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 30" }, source = { source = "DMG p.232", reason = "Greater Ring of Energy Resistance (Fire)" } },
+]
+summary = "Continually protects the wearer with fire resistance 30. Moderate abjuration; CL 11th."
+
+[[equipment]]
+id = "Greater Ring of Energy Resistance (Sonic)"
+name = "Greater Ring of Energy Resistance (Sonic)"
+cost_gp = 44000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Sonic 30" }, source = { source = "DMG p.232", reason = "Greater Ring of Energy Resistance (Sonic)" } },
+]
+summary = "Continually protects the wearer with sonic resistance 30. Moderate abjuration; CL 11th."
+
+[[equipment]]
+id = "Ring of Friend Shield"
+name = "Ring of Friend Shield"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "Matched pair of rings (50,000 gp for the pair; useless singly). Either wearer can command the ring to cast shield other on the mate at unlimited range. Moderate abjuration; CL 10th."
+
+[[equipment]]
+id = "Ring of Shooting Stars"
+name = "Ring of Shooting Stars"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "Outdoors at night or in shadow/darkness: dancing lights (1/hr), light (2/night), ball lightning (1/night; 1–4 globes 120 ft, 4 rounds), shooting stars (3/week; 70 ft, 12 impact + 24 fire spread, Ref DC 13). Indoors/underground: faerie fire (2/day), spark shower (1/day; 20-ft arc, 2d8 or 4d8 vs metal). Strong evocation; CL 12th."
+
+[[equipment]]
+id = "Ring of Spell Storing"
+name = "Ring of Spell Storing"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "Stores up to 5 levels of spells cast into it; wearer casts stored spells at minimum caster level with no material/focus/XP cost or arcane spell failure. Moderate evocation; CL 9th."
+
+[[equipment]]
+id = "Ring of Wizardry III"
+name = "Ring of Wizardry III"
+cost_gp = 70000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Ring of Wizardry III (Double 3rd-level arcane slots)" }, source = { source = "DMG p.233", reason = "Ring of Wizardry III" } },
+]
+summary = "Doubles the wearer's base 3rd-level arcane spell slots per day (excluding bonus slots from high ability scores or school specialization). Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Ring of Telekinesis"
+name = "Ring of Telekinesis"
+cost_gp = 75000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "On command, allows the wearer to use telekinesis at will. Moderate transmutation; CL 9th."
+
+[[equipment]]
+id = "Ring of Regeneration"
+name = "Ring of Regeneration"
+cost_gp = 90000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 232
+summary = "Living wearer heals 1 hit point per level per hour and 1 nonlethal damage per level every 5 minutes, and regenerates lost limbs or organs (applies only to damage taken while wearing the ring). Strong conjuration; CL 15th."
+
+[[equipment]]
+id = "Ring of Three Wishes"
+name = "Ring of Three Wishes"
+cost_gp = 97950.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring", "Charged"]
+page = 233
+summary = "Errata 2004-03 (Table 7-18 d% 88–89): Set with 3 rubies, each storing one wish spell (becomes nonmagical once all 3 wishes are expended). Strong evocation; CL 20th."
+
+[[equipment]]
+id = "Ring of Spell Turning"
+name = "Ring of Spell Turning"
+cost_gp = 98280.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "Up to 3/day on command, reflects the next 9 levels of spells cast at the wearer as spell turning. Strong abjuration; CL 13th."
+
+[[equipment]]
+id = "Ring of Wizardry IV"
+name = "Ring of Wizardry IV"
+cost_gp = 100000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Ring of Wizardry IV (Double 4th-level arcane slots)" }, source = { source = "DMG p.233", reason = "Ring of Wizardry IV" } },
+]
+summary = "Doubles the wearer's base 4th-level arcane spell slots per day (excluding bonus slots from high ability scores or school specialization). Strong (no school); CL 20th."
+
+[[equipment]]
+id = "Ring of Djinni Calling"
+name = "Ring of Djinni Calling"
+cost_gp = 125000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 230
+summary = "Rubbing the ring (standard action) calls a specific loyal djinni from the Elemental Plane of Air for up to 1 hour per day; becomes nonmagical if the djinni is slain. Strong conjuration; CL 17th."
+
+[[equipment]]
+id = "Ring of Spell Storing, Major"
+name = "Ring of Spell Storing, Major"
+cost_gp = 200000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 233
+summary = "Stores up to 10 levels of spells cast into it; wearer casts stored spells at minimum caster level with no material/focus/XP cost or arcane spell failure. Strong evocation; CL 17th."
+
+[[equipment]]
+id = "Ring of Elemental Command (Air)"
+name = "Ring of Elemental Command (Air)"
+cost_gp = 200000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 231
+summary = "Appears as a ring of feather falling until attuned. Grants air elemental ward/charm (DC 17 Will), -1 elemental attack, +2 resistance saves, +4 morale attacks, and DR bypass vs. air creatures (-2 saves vs. earth); feather fall, resist energy (electricity), wind wall at will; gust of wind 2/day; air walk 1/day; chain lightning 1/week. Strong conjuration; CL 15th."
+
+[[equipment]]
+id = "Ring of Elemental Command (Earth)"
+name = "Ring of Elemental Command (Earth)"
+cost_gp = 200000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 231
+summary = "Appears as a ring of meld into stone until attuned. Grants earth elemental ward/charm (DC 17 Will), -1 elemental attack, +2 resistance saves, +4 morale attacks, and DR bypass vs. earth creatures (-2 saves vs. air/electricity); meld into stone and soften earth and stone at will; stone shape 2/day; wall of stone 1/day; passwall and stoneskin 2/week or 1/week. Strong conjuration; CL 15th."
+
+[[equipment]]
+id = "Ring of Elemental Command (Fire)"
+name = "Ring of Elemental Command (Fire)"
+cost_gp = 200000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 231
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Resistance to Fire 20" }, source = { source = "DMG p.231", reason = "Ring of Elemental Command (Fire)" } },
+]
+summary = "Appears as a major ring of energy resistance (fire) until attuned. Grants fire resistance 20 and fire elemental ward/charm (DC 17 Will), -1 elemental attack, +2 resistance saves, +4 morale attacks, and DR bypass vs. fire creatures (-2 saves vs. water/cold); burning hands at will; flaming sphere 2/day; pyrotechnics 2/day; wall of fire 1/day; flame strike 2/week. Strong conjuration; CL 15th."
+
+[[equipment]]
+id = "Ring of Elemental Command (Water)"
+name = "Ring of Elemental Command (Water)"
+cost_gp = 200000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 231
+summary = "Appears as a ring of water walking until attuned. Grants water elemental ward/charm (DC 17 Will), -1 elemental attack, +2 resistance saves, +4 morale attacks, and DR bypass vs. water creatures (-2 saves vs. fire); water walk, create water, water breathing at will; wall of ice 1/day; ice storm 2/week; control water 2/week. Strong conjuration; CL 15th."
+
+# ==============================================================================
+# RODS (36 entries: 18 Metamagic Rods + 18 Specific Rods — DMG pp. 234-237)
+# ==============================================================================
+
+# --- Metamagic Rods (18 entries, p. 236) ---
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Enlarge"
+name = "Lesser Metamagic Rod of Enlarge"
+cost_gp = 3000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 3rd level) enlarged as though using the Enlarge Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Extend"
+name = "Lesser Metamagic Rod of Extend"
+cost_gp = 3000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 3rd level) extended as though using the Extend Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Silent"
+name = "Lesser Metamagic Rod of Silent"
+cost_gp = 3000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 3rd level) without verbal components as though using the Silent Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Empower"
+name = "Lesser Metamagic Rod of Empower"
+cost_gp = 9000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 3rd level) empowered as though using the Empower Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Enlarge"
+name = "Metamagic Rod of Enlarge"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 6th level) enlarged as though using the Enlarge Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Extend"
+name = "Metamagic Rod of Extend"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 6th level) extended as though using the Extend Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Silent"
+name = "Metamagic Rod of Silent"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 6th level) without verbal components as though using the Silent Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Maximize"
+name = "Lesser Metamagic Rod of Maximize"
+cost_gp = 14000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 3rd level) maximized as though using the Maximize Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Enlarge"
+name = "Greater Metamagic Rod of Enlarge"
+cost_gp = 24500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 9th level) enlarged as though using the Enlarge Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Extend"
+name = "Greater Metamagic Rod of Extend"
+cost_gp = 24500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 9th level) extended as though using the Extend Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Silent"
+name = "Greater Metamagic Rod of Silent"
+cost_gp = 24500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 9th level) without verbal components as though using the Silent Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Empower"
+name = "Metamagic Rod of Empower"
+cost_gp = 32500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 6th level) empowered as though using the Empower Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Lesser Metamagic Rod of Quicken"
+name = "Lesser Metamagic Rod of Quicken"
+cost_gp = 35000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 3rd level) quickened as though using the Quicken Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Maximize"
+name = "Metamagic Rod of Maximize"
+cost_gp = 54000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 6th level) maximized as though using the Maximize Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Empower"
+name = "Greater Metamagic Rod of Empower"
+cost_gp = 73000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 9th level) empowered as though using the Empower Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Metamagic Rod of Quicken"
+name = "Metamagic Rod of Quicken"
+cost_gp = 75500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 6th level) quickened as though using the Quicken Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Maximize"
+name = "Greater Metamagic Rod of Maximize"
+cost_gp = 121500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 9th level) maximized as though using the Maximize Spell feat. Strong (no school); CL 17th."
+
+[[equipment]]
+id = "Greater Metamagic Rod of Quicken"
+name = "Greater Metamagic Rod of Quicken"
+cost_gp = 170000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Metamagic"]
+page = 236
+summary = "Wielder can cast up to 3 spells per day (up to 9th level) quickened as though using the Quicken Spell feat. Strong (no school); CL 17th."
+
+# --- Specific Rods (18 entries, pp. 234-237) ---
+
+[[equipment]]
+id = "Immovable Rod"
+name = "Immovable Rod"
+cost_gp = 5000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 235
+summary = "Pushing the button (move action) locks the iron bar fixed in space, supporting up to 8,000 lb; requires a DC 30 Strength check to move it up to 10 ft in 1 round. Moderate transmutation; CL 10th."
+
+[[equipment]]
+id = "Rod of Metal and Mineral Detection"
+name = "Rod of Metal and Mineral Detection"
+cost_gp = 10500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 236
+summary = "Full-round action points to the largest mass of metal within 30 ft or locates deposits of a specified metal/mineral and estimates quantity. Moderate divination; CL 9th."
+
+[[equipment]]
+id = "Rod of Cancellation"
+name = "Rod of Cancellation"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Consumable"]
+page = 234
+summary = "Melee touch drains a touched magic item of all magical properties (Will DC 23 negates; held items may use holder's Will save), then the rod becomes brittle and useless. Strong abjuration; CL 17th."
+
+[[equipment]]
+id = "Rod of Wonder"
+name = "Rod of Wonder"
+cost_gp = 12000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 237
+summary = "Standard action triggers a random unpredictable effect rolled on Table 7-20. Moderate enchantment; CL 10th."
+
+[[equipment]]
+id = "Rod of Python"
+name = "Rod of Python"
+cost_gp = 13000.0
+weight_lb = 10.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Double", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "WEAPON|Quarterstaff"
+page = 236
+summary = "4-ft rod acting as a +1/+1 quarterstaff; thrown (standard action) becomes a giant constrictor snake retaining +1 enhancement (3-day cooldown if slain). Functions only for a good possessor. Moderate transmutation; CL 10th."
+
+[[equipment]]
+id = "Rod of Flame Extinguishing"
+name = "Rod of Flame Extinguishing"
+cost_gp = 15000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 235
+summary = "10 charges/day (renewed daily). Touch extinguishes Medium nonmagical fires (0 charges), Large nonmagical or Medium magic fires (1 charge; continual flames suppressed 6 rounds), or Large magic fires (2 charges); melee touch deals 6d6 damage to a fire creature (3 charges). Strong transmutation; CL 12th."
+
+[[equipment]]
+id = "Rod of Viper"
+name = "Rod of Viper"
+cost_gp = 19000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Mace"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+proficiency = "WEAPON|Mace (Heavy)"
+page = 237
+summary = "Strikes as a +2 heavy mace; 1/day on command for 10 minutes its head becomes a serpent delivering poison on hit (1d10 Con primary / 1d10 Con secondary, Fort DC 14 negates). Functions only for an evil possessor. Moderate necromancy; CL 10th."
+
+[[equipment]]
+id = "Rod of Enemy Detection"
+name = "Rod of Enemy Detection"
+cost_gp = 23500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 235
+summary = "3/day for up to 10 minutes (standard action), pulses and points toward hostile creatures within 60 ft (even invisible or ethereal); concentrating for a full round pinpoints and counts enemies. Moderate divination; CL 10th."
+
+[[equipment]]
+id = "Rod of Splendor"
+name = "Rod of Splendor"
+cost_gp = 25000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 236
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "DMG p.236", reason = "Rod of Splendor" } } }, source = { source = "DMG p.236", reason = "Rod of Splendor" } },
+]
+summary = "Grants a +4 enhancement bonus to Charisma while held or carried. Also creates noble garb worth 7,000–10,000 gp for 12 hours (1/day) and a 60-ft palatial silk pavilion for 100 guests lasting 1 day (1/week). Strong conjuration and transmutation; CL 12th."
+
+[[equipment]]
+id = "Rod of Withering"
+name = "Rod of Withering"
+cost_gp = 25000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Mace"]
+damage = "0"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "WEAPON|Mace (Light)"
+page = 237
+summary = "Acts as a +1 light mace that deals no hit point damage; melee touch deals 1d4 Strength damage and 1d4 Constitution damage (permanent ability drain on a critical hit; Fort DC 17 negates). Strong necromancy; CL 13th."
+
+[[equipment]]
+id = "Rod of Thunder and Lightning"
+name = "Rod of Thunder and Lightning"
+cost_gp = 33000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Mace"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "WEAPON|Mace (Light)"
+page = 237
+summary = "Functions as a +2 light mace. 1/day each: Thunder (+3 enhancement, stuns target Fort DC 16), Lightning (+2d6 electricity on touch), Thunderclap (2d6 sonic + 2d6 rounds deafened, Fort DC 16 partial), Lightning Stroke (9d6 electricity 200-ft bolt, Ref DC 16 half); 1/week combined Thunder and Lightning (27–54 electricity + 2d6 sonic, Ref DC 16). Moderate evocation; CL 9th."
+
+[[equipment]]
+id = "Rod of Negation"
+name = "Rod of Negation"
+cost_gp = 37000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 236
+summary = "3/day emits a ray (ranged touch attack) that functions as greater dispel magic (CL 15th) against magic items (cannot affect artifacts). Strong varied; CL 15th."
+
+[[equipment]]
+id = "Rod of Absorption"
+name = "Rod of Absorption"
+cost_gp = 50000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Charged"]
+page = 234
+summary = "Absorbs up to 50 total spell levels of single-target spells or rays directed at the wielder or gear while held, storing them to cast prepared/known spells without expending slots; cannot be recharged. Strong abjuration; CL 15th."
+
+[[equipment]]
+id = "Rod of Flailing"
+name = "Rod of Flailing"
+cost_gp = 50000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Exotic", "Melee", "Bludgeoning", "Double", "Flail"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "WEAPON|Flail (Dire)"
+page = 235
+effects = [
+  { phase = "equipment", action = { action = "grant_special_ability", name = "Two-Weapon Fighting (with Rod of Flailing dire flail form)" }, source = { source = "DMG p.235", reason = "Rod of Flailing" } },
+]
+summary = "Transforms (move action) into a +3/+3 dire flail (wielder may make an extra off-head attack at -2 to all attacks as if having Two-Weapon Fighting). 1/day as a free action grants +4 deflection bonus to AC and +4 resistance bonus on saves for 10 minutes. Moderate enchantment; CL 9th."
+
+[[equipment]]
+id = "Rod of Rulership"
+name = "Rod of Rulership"
+cost_gp = 60000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 236
+summary = "Commands obedience from up to 300 HD of creatures within 120 ft (Intelligence 12+ gets Will DC 16 negates); lasts up to 500 total minutes before crumbling to dust. Strong enchantment; CL 20th."
+
+[[equipment]]
+id = "Rod of Security"
+name = "Rod of Security"
+cost_gp = 61000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 236
+summary = "1/week transports wielder and up to 199 touching creatures (unwilling get Will DC 17) into a nondimensional pocket paradise for up to 200 divided by creature count days (no aging, double natural healing). Strong conjuration; CL 20th."
+
+[[equipment]]
+id = "Rod of Lordly Might"
+name = "Rod of Lordly Might"
+cost_gp = 70000.0
+weight_lb = 10.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Mace"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "WEAPON|Mace (Light)"
+page = 235
+summary = "Errata 2004-03: Strikes as a +2 light mace; 6 buttons transform it into (1) +1 flaming sword (wearer chooses sword type), (2) +4 battleaxe, (3) +3 shortspear or +3 longspear (6–15 ft), (4) 5–50 ft climbing pole/door ram (+12 Str), (5) retract, (6) north/depth sense. 1/day each: hold person on touch (Will DC 14), fear 10 ft (Will DC 16), 2d4 drain/heal on touch (Will DC 17 half). Strong varied; CL 19th."
+
+[[equipment]]
+id = "Rod of Alertness"
+name = "Rod of Alertness"
+cost_gp = 85000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Bludgeoning", "Mace"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "WEAPON|Mace (Light)"
+page = 234
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "DMG p.234", reason = "Rod of Alertness" } } }, source = { source = "DMG p.234", reason = "Rod of Alertness" } },
+]
+summary = "Indistinguishable from a +1 light mace; grants a +1 insight bonus on initiative checks. Held: detect evil/good/chaos/law/magic, discern lies, light, and see invisibility at will (standard action). Planted: 1/day 120-ft hostile sense + prayer (20-ft radius, 10 min) and 1/day animate objects (up to 11 Small objects, 11 rounds). Moderate varied; CL 11th."
+
+# ==============================================================================
+# STAFFS (21 entries — Table 7-24, DMG pp. 243-245)
+# ==============================================================================
+
+[[equipment]]
+id = "Staff of Charming"
+name = "Staff of Charming"
+cost_gp = 16500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: charm person (1 charge), charm monster (2 charges). Moderate enchantment; CL 8th."
+
+[[equipment]]
+id = "Staff of Fire"
+name = "Staff of Fire"
+cost_gp = 17750.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: burning hands (1 charge), fireball (1 charge), wall of fire (2 charges). Moderate evocation; CL 8th."
+
+[[equipment]]
+id = "Staff of Swarming Insects"
+name = "Staff of Swarming Insects"
+cost_gp = 24750.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 245
+summary = "50 charges: summon swarm (1 charge), insect plague (3 charges). Moderate conjuration; CL 9th."
+
+[[equipment]]
+id = "Staff of Healing"
+name = "Staff of Healing"
+cost_gp = 27750.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: lesser restoration (1 charge), cure serious wounds (1 charge), remove blindness/deafness (2 charges), remove disease (3 charges). Moderate conjuration; CL 8th."
+
+[[equipment]]
+id = "Staff of Size Alteration"
+name = "Staff of Size Alteration"
+cost_gp = 29000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 245
+summary = "50 charges: enlarge person (1 charge), reduce person (1 charge), shrink item (1 charge), mass enlarge person (1 charge), mass reduce person (1 charge). Faint conjuration; CL 8th."
+
+[[equipment]]
+id = "Staff of Illumination"
+name = "Staff of Illumination"
+cost_gp = 48250.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: dancing lights (1 charge), flare (1 charge), daylight (2 charges), sunburst (3 charges). Strong evocation; CL 15th."
+
+[[equipment]]
+id = "Staff of Frost"
+name = "Staff of Frost"
+cost_gp = 56250.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: ice storm (1 charge), wall of ice (1 charge), cone of cold (2 charges). Moderate evocation; CL 10th."
+
+[[equipment]]
+id = "Staff of Defense"
+name = "Staff of Defense"
+cost_gp = 58250.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: shield (1 charge), shield of faith (1 charge), shield other (1 charge), shield of law (3 charges). Strong abjuration; CL 15th."
+
+[[equipment]]
+id = "Staff of Abjuration"
+name = "Staff of Abjuration"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 243
+summary = "50 charges: shield (1 charge), resist energy (1 charge), dispel magic (1 charge), lesser globe of invulnerability (2 charges), dismissal (2 charges), repulsion (3 charges). Strong abjuration; CL 13th."
+
+[[equipment]]
+id = "Staff of Conjuration"
+name = "Staff of Conjuration"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: unseen servant (1 charge), summon swarm (1 charge), stinking cloud (1 charge), minor creation (2 charges), cloudkill (2 charges), summon monster VI (3 charges). Strong conjuration; CL 13th."
+
+[[equipment]]
+id = "Staff of Enchantment"
+name = "Staff of Enchantment"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: sleep (1 charge), Tasha's hideous laughter (1 charge), suggestion (1 charge), crushing despair (2 charges), mind fog (2 charges), mass suggestion (3 charges). Strong enchantment; CL 13th."
+
+[[equipment]]
+id = "Staff of Evocation"
+name = "Staff of Evocation"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: magic missile (1 charge), shatter (1 charge), fireball (1 charge), ice storm (2 charges), wall of force (2 charges), chain lightning (3 charges). Strong evocation; CL 13th."
+
+[[equipment]]
+id = "Staff of Illusion"
+name = "Staff of Illusion"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: disguise self (1 charge), mirror image (1 charge), major image (1 charge), rainbow pattern (2 charges), persistent image (2 charges), mislead (3 charges). Strong illusion; CL 13th."
+
+[[equipment]]
+id = "Staff of Necromancy"
+name = "Staff of Necromancy"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: cause fear (1 charge), ghoul touch (1 charge), halt undead (1 charge), enervation (2 charges), waves of fatigue (2 charges), circle of death (3 charges). Strong necromancy; CL 13th."
+
+[[equipment]]
+id = "Staff of Transmutation"
+name = "Staff of Transmutation"
+cost_gp = 65000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 245
+summary = "50 charges: expeditious retreat (1 charge), alter self (1 charge), blink (1 charge), polymorph (2 charges), baleful polymorph (2 charges), disintegrate (3 charges). Strong transmutation; CL 13th."
+
+[[equipment]]
+id = "Staff of Divination"
+name = "Staff of Divination"
+cost_gp = 73500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: detect secret doors (1 charge), locate object (1 charge), tongues (1 charge), locate creature (2 charges), prying eyes (2 charges), true seeing (3 charges). Strong divination; CL 13th."
+
+[[equipment]]
+id = "Staff of Earth and Stone"
+name = "Staff of Earth and Stone"
+cost_gp = 80500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: passwall (1 charge), move earth (1 charge). Moderate transmutation; CL 11th."
+
+[[equipment]]
+id = "Staff of the Woodlands"
+name = "Staff of the Woodlands"
+cost_gp = 101250.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Staff", "Charged", "Weapon", "Simple", "Melee", "Bludgeoning", "Double", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "WEAPON|Quarterstaff"
+page = 245
+summary = "50 charges: charm animal (1 charge), speak with animals (1 charge), barkskin (2 charges), wall of thorns (3 charges), summon nature's ally VI (3 charges), animate plants (4 charges). Functions as a +2 quarterstaff and grants pass without trace at will (retained even at 0 charges). Moderate varied; CL 13th."
+
+[[equipment]]
+id = "Staff of Life"
+name = "Staff of Life"
+cost_gp = 155750.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 244
+summary = "50 charges: heal (1 charge), raise dead (5 charges). Moderate conjuration; CL 11th."
+
+[[equipment]]
+id = "Staff of Passage"
+name = "Staff of Passage"
+cost_gp = 170500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Charged"]
+page = 245
+summary = "50 charges: dimension door (1 charge), passwall (1 charge), phase door (2 charges), greater teleport (2 charges), astral projection (2 charges). Strong varied; CL 17th."
+
+[[equipment]]
+id = "Staff of Power"
+name = "Staff of Power"
+cost_gp = 211000.0
+weight_lb = 4.0
+slot = "weapon"
+type_tags = ["Magic", "Staff", "Charged", "Weapon", "Simple", "Melee", "Bludgeoning", "Double", "Quarterstaff"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+proficiency = "WEAPON|Quarterstaff"
+page = 245
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG p.245", reason = "Staff of Power" } } }, source = { source = "DMG p.245", reason = "Staff of Power" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG p.245", reason = "Staff of Power" } } }, source = { source = "DMG p.245", reason = "Staff of Power" } },
+]
+summary = "50 charges: magic missile (1), heightened ray of enfeeblement 5th (1), continual flame (1), levitate (1), heightened lightning bolt 5th (1), heightened fireball 5th (1), cone of cold (2), hold monster (2), wall of force 10-ft hemisphere (2), globe of invulnerability (2). Grants +2 luck bonus to AC and saves; +2 quarterstaff (retained at 0 charges); smite (1 charge, free action, double damage / x3 crit for 1 round); retributive strike (DC 17 Ref half). Strong varied; CL 15th."

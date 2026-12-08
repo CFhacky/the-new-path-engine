@@ -1,0 +1,223 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Wizards of the Coast — Manual of the Planes (3.0e, Sept 2001)
+# Chapter 3: Characters and Magic — Prestige Classes (4, pp. 24–33)
+# Appendix: Variant Planes & Cosmologies — Lucid Dreaming Skill (1, p. 203)
+#
+# Preserves authentic 3.0e RAW rules:
+#   - 3.0e skills (`Pick Pocket`, `Read Lips`, `Wilderness Lore`, `Intuit Direction`)
+#   - 3.0e numerical Damage Reduction (`5/+1` on Gatecrasher 7th, `20/+1` on
+#     Divine Agent 9th Mystic Union & Planar Champion 9th)
+# ==============================================================================
+
+[[skills]]
+id = "Lucid Dreaming"
+name = "Lucid Dreaming"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom"]
+page = 203
+
+# ==============================================================================
+# Chapter 3: Planar Prestige Classes (pp. 24–33)
+# ==============================================================================
+
+[[classes]]
+id = "Divine Agent"
+name = "Divine Agent"
+zh_name = "神圣特使"
+description = "10-level chosen planar emissary of a patron deity (MoP p. 24) advancing divine spellcasting at even levels while gaining a bonus deity domain, direct planar Contact/Commune/Audience, Menacing Aura, three Godly Gifts, Plane Shift, Mystic Union (Outsider apotheosis + DR 20/+1), and Gate."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft", "Diplomacy", "Disguise", "Gather Information", "Heal", "Intimidate", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Search", "Sense Motive", "Spellcraft"]
+page = 24
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 7 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, patron deity's favored weapon, light and medium armor, and shields." },
+  { level = 1, name = "Granted Domain", summary = "Gain access to one bonus domain offered by your patron deity (both its granted power and the ability to prepare/cast its domain spells in existing domain slots or 1/day)." },
+  { level = 2, name = "Contact & Spells per Day (+1 Divine)", summary = "Use Contact Other Plane 1/week as a spell-like ability to contact your deity's servitors (no Int/Cha decrease risk); +1 level of existing divine spellcasting class." },
+  { level = 3, name = "Menacing Aura (Su) & Godly Gift (1st)", summary = "Hostile creatures within 20 ft. suffer a -2 morale penalty on attacks, AC, and saves for 24 hours unless they pass Will (DC 10 + Divine Agent level + Cha mod) or strike you; select 1st Godly Gift from patron's domains." },
+  { level = 4, name = "Altered Appearance & Spells per Day (+2 Divine)", summary = "Physical traits subtly manifest your patron deity's planar nature (+2 circumstance bonus on Intimidate and Diplomacy with cobelievers); +1 level of existing divine spellcasting class." },
+  { level = 5, name = "Commune & Plane Shift to Deity's Plane 1/day", summary = "Use Commune 1/week (no XP cost) with your patron's proxy and Plane Shift 1/day to or from your patron deity's home Outer Plane." },
+  { level = 6, name = "Godly Gift (2nd), Plane Shift 1/day & Spells per Day (+3 Divine)", summary = "Select a 2nd Godly Gift tied to your patron's domains; Plane Shift 1/day now reaches any plane; +1 level of existing divine spellcasting class." },
+  { level = 7, name = "Plane Shift 2/day", summary = "Use Plane Shift to any plane up to twice per day (CL = character level)." },
+  { level = 8, name = "Audience & Spells per Day (+4 Divine)", summary = "Once per year enter your patron deity's divine realm directly for counsel or sanctuary; +1 level of existing divine spellcasting class." },
+  { level = 9, name = "Mystic Union & Godly Gift (3rd)", summary = "Become a native Outsider aligned with your deity's home plane, gaining Darkvision 60 ft. and 3.0e Damage Reduction 20/+1; select a 3rd Godly Gift." },
+  { level = 10, name = "Gate 1/day & Spells per Day (+5 Divine)", summary = "Open a planar Gate (travel or calling a servitor from your deity's plane, paying normal XP for calling) 1/day; +1 level of existing divine spellcasting class." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 3, name = "Menacing Aura", values = { radius_feet = "20", save_dc = "10+CLASSLEVEL+CHA" }, classification = { kind = "supernatural", source = "Manual of the Planes p.25" } },
+  { at_level = 5, name = "Plane Shift", values = { uses = "if(CLASSLEVEL>=7,2,1)" }, daily_uses = "if(CLASSLEVEL>=7,2,1)", classification = { kind = "spell_like", source = "Manual of the Planes p.25" } },
+  { at_level = 10, name = "Gate", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "Manual of the Planes p.25" } },
+]
+
+[[classes]]
+id = "Gatecrasher"
+name = "Gatecrasher"
+zh_name = "破门客"
+description = "10-level nonlawful portal-breaker and cosmic rogue (MoP p. 26) mastering Analyze Portal, Intelligence-based Open Portal lockpicking without keys, Summon Spell Dampening, Planar Survival, 3.0e DR 5/+1, Scramble Portal, Plane Shift, and Planar Dampening."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = ["Balance", "Bluff", "Climb", "Concentration", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Gather Information", "Hide", "Intimidate", "Jump", "Knowledge", "Listen", "Move Silently", "Open Lock", "Perform", "Pick Pocket", "Profession", "Read Lips", "Search", "Sense Motive", "Speak Language", "Spot", "Tumble", "Use Magic Device", "Use Rope"]
+page = 26
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 },
+    { name = "Use Magic Device", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; not proficient with shields." },
+  { level = 1, name = "Analyze Portal & Bonus Language (1st)", summary = "Use Analyze Portal 1/day per Gatecrasher level (CL = character level); learn 1 planar bonus language (Abyssal, Aquan, Auran, Celestial, Ignan, Infernal, or Terran; +1 at 4th, 7th, and 10th)." },
+  { level = 2, name = "Comprehension (Ex)", summary = "+2 insight bonus on Decipher Script and Use Magic Device checks, and +2 insight bonus on Search and Disable Device checks against magic traps." },
+  { level = 3, name = "Open Portal (Su)", summary = "Force portals open without portal keys by making an Intelligence-based Open Lock check (DC 20 standard portal, DC 25 sealed portal, DC 30+ variable/random portal, DC 50 deity-created portal)." },
+  { level = 4, name = "Summon Spell Dampening 3/day & Bonus Language (2nd)", summary = "3/day emit a 100-ft.-radius field for 10 rounds forcing casters of summoning/calling spells or SLAs to pass a caster level check (DC 15 + Gatecrasher level) or fizzle; learn 2nd planar language." },
+  { level = 5, name = "Silver Tongue (Ex)", summary = "+2 insight bonus on Bluff, Diplomacy, Gather Information, Intimidate, and Sense Motive checks." },
+  { level = 6, name = "Planar Survival (Ex)", summary = "Continuous innate adaptation to hostile planar environments (extreme heat/cold, lack of air, poisonous fumes, positive/negative energy traits, and morphic pressure) as Attune Form." },
+  { level = 7, name = "Damage Reduction 5/+1 & Bonus Language (3rd)", summary = "Gain 3.0e Damage Reduction 5/+1 (updated to DR 5/magic in the 3.5e Accessory Update); learn 3rd planar language." },
+  { level = 8, name = "Scramble Portal (Sp)", summary = "Use Scramble Portal 1/day per 2 Gatecrasher levels (CL = character level), or spend a use to choose a specific known plane for a variable portal." },
+  { level = 9, name = "Plane Shift 1/day (Sp)", summary = "Use Plane Shift once per day without needing a forked metal focus rod (CL = character level)." },
+  { level = 10, name = "Planar Dampening (Su) & Bonus Language (4th)", summary = "3/day extend your 100-ft. dampening aura to block all interplanar travel, teleportation, astral/ethereal transit, and portal activation (CL check DC 15 + Gatecrasher level); learn 4th planar language." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Analyze Portal", values = { uses = "CLASSLEVEL" }, daily_uses = "CLASSLEVEL", classification = { kind = "spell_like", source = "Manual of the Planes p.27" } },
+  { at_level = 4, name = "Summon Spell Dampening", values = { radius_feet = "100", dc = "15+CLASSLEVEL" }, daily_uses = "3", classification = { kind = "supernatural", source = "Manual of the Planes p.27" } },
+  { at_level = 8, name = "Scramble Portal", values = { uses = "floor(CLASSLEVEL/2)" }, daily_uses = "floor(CLASSLEVEL/2)", classification = { kind = "spell_like", source = "Manual of the Planes p.28" } },
+  { at_level = 9, name = "Plane Shift", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "Manual of the Planes p.28" } },
+]
+
+[[classes]]
+id = "Planar Champion"
+name = "Planar Champion"
+zh_name = "位面勇士"
+description = "10-level extraplanar warrior (MoP p. 28) requiring Weapon Specialization, gaining Favored Plane bonuses (+1 to +3 across up to three planes), continuous See Invisibility, Attack Ethereal, Planar Survival, Ethereal Jaunt, Rip Portal, Planar Touch, and 3.0e DR 20/+1."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Handle Animal", "Intimidate", "Intuit Direction", "Jump", "Knowledge (The Planes)", "Listen", "Profession", "Ride", "Sense Motive", "Spot", "Swim", "Wilderness Lore"]
+page = 28
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light, medium, and heavy armor, and shields." },
+  { level = 1, name = "Favored Plane (+1)", summary = "Choose one visited Inner, Outer, or Transitive Plane: gain +1 bonus on Bluff, Listen, Sense Motive, Spot, and Wilderness Lore checks and +1 weapon damage against natives of that plane." },
+  { level = 2, name = "See Invisibility (Su)", summary = "Continuously perceive invisible and ethereal creatures and objects within 60 ft. as the See Invisibility spell." },
+  { level = 3, name = "Attack Ethereal (Su)", summary = "Your melee and ranged weapon attacks strike ethereal and incorporeal creatures normally (as Ghost Touch) whenever you can perceive them." },
+  { level = 4, name = "Planar Survival (Ex)", summary = "Naturally attuned to survive hostile planar environments (temperature extremes, lack of breathable air, toxic vapors, and positive/negative energy dominance) as Attune Form." },
+  { level = 5, name = "Favored Plane (+2 / 2nd Plane +1)", summary = "Select a second Favored Plane at +1, and increase your first Favored Plane bonus to +2." },
+  { level = 6, name = "Ethereal Jaunt 1/day (Sp)", summary = "Shift onto the Ethereal Plane once per day as Ethereal Jaunt (CL = Planar Champion level)." },
+  { level = 7, name = "Rip Portal 1/day (Su)", summary = "Once per day slice open a temporary 1-round dimensional rift with a weapon in which you have Weapon Specialization, transporting yourself and followers to one of your Favored Planes." },
+  { level = 8, name = "Planar Touch (Su)", summary = "Melee weapons you wield gain an alignment or elemental energy aura matching one of your Favored Planes (+1d6 energy or aligned damage against opposed targets; bypasses matching DR)." },
+  { level = 9, name = "Damage Reduction 20/+1 (Su)", summary = "Gain 3.0e Damage Reduction 20/+1 while on any Favored Plane or against attacks by extraplanar creatures (updated to DR 10/magic in the 3.5e Accessory Update)." },
+  { level = 10, name = "Favored Plane (+3 / +2 / 3rd Plane +1)", summary = "Select a third Favored Plane at +1, and increase existing Favored Plane bonuses to +3 and +2." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Favored Plane", values = { primary_bonus = "if(CLASSLEVEL>=10,3,if(CLASSLEVEL>=5,2,1))" }, classification = { kind = "extraordinary", source = "Manual of the Planes p.29" } },
+  { at_level = 6, name = "Ethereal Jaunt", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "Manual of the Planes p.29" } },
+  { at_level = 7, name = "Rip Portal", values = { uses = "1" }, daily_uses = "1", classification = { kind = "supernatural", source = "Manual of the Planes p.29" } },
+]
+
+[[classes]]
+id = "Planeshifter"
+name = "Planeshifter"
+zh_name = "移界师"
+description = "10-level master of dimensional reality and demiplane genesis (MoP p. 30, Table 3–6) advancing spellcasting at levels 2–10 while gaining Plane Shift, Analyze Portal, Planar Survival, Morphic Stability, Control Planar Flux, Telepathy 100 ft., Planar Area Swap, and Create Demiplane."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Alchemy", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Knowledge", "Profession", "Scry", "Search", "Sense Motive", "Speak Language", "Spellcraft", "Spot"]
+page = 30
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 },
+    { name = "Spellcraft", is_type = false, min_ranks = 10 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 5 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 5 }], count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Planeshifters gain no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Plane Shift 1/day (Sp)", summary = "Use Plane Shift 1/day without requiring a forked metal rod, arriving within 5d10 miles (instead of 5–500 miles) of your intended destination." },
+  { level = 2, name = "Analyze Portal & Spells per Day (+1)", summary = "Use Analyze Portal at will as a supernatural/spell-like ability (+1 bonus per 2 levels on portal study checks); +1 level of existing spellcasting class (levels 2–10)." },
+  { level = 3, name = "Planar Survival (Ex)", summary = "Permanent personal immunity to natural hazardous planar traits (lack of air, extreme temperatures, poison fumes, positive/negative energy traits) as Attune Form." },
+  { level = 4, name = "Morphic Stability (Su)", summary = "Automatically stabilize morphic or shifting terrain (such as Limbo's chaos-matter) within a 10-ft.-radius/level emanation centered on yourself." },
+  { level = 5, name = "Grant Planar Survival (Su)", summary = "Extend your Planar Survival protection to up to 1 touched companion per Planeshifter level for 24 hours." },
+  { level = 6, name = "Control Planar Flux (Su)", summary = "Alter localized elemental, gravity, or morphic planar traits within a 20-ft.-radius/level area as a standard action." },
+  { level = 7, name = "Telepathy (Su)", summary = "Communicate telepathically with any creature within 100 ft. that has a language." },
+  { level = 8, name = "Plane Shift at Will / Planar Gate", summary = "Use Plane Shift at will with pinpoint accuracy (1d10x100 ft.) and open a 1-minute planar gateway once per week." },
+  { level = 9, name = "Planar Area Swap (Sp)", summary = "Once per day transpose a 10-ft.-radius/level sphere of terrain and structures with an equal volume from another plane for 1 hour/level." },
+  { level = 10, name = "Create Demiplane (Sp)", summary = "Forge a personal self-contained demiplane (100-ft. radius initially, expandable by 500 XP per 10-ft. increment) with chosen gravity, elemental, and morphic traits." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Plane Shift", values = { uses = "if(CLASSLEVEL>=8,99,1)" }, daily_uses = "if(CLASSLEVEL>=8,99,1)", classification = { kind = "spell_like", source = "Manual of the Planes p.31" } },
+  { at_level = 7, name = "Telepathy", values = { range_feet = "100" }, classification = { kind = "supernatural", source = "Manual of the Planes p.32" } },
+  { at_level = 9, name = "Planar Area Swap", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "Manual of the Planes p.32" } },
+]

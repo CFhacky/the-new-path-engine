@@ -1,0 +1,337 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Heroes of Horror — Feats (Ch. 6, pp. 119–125)
+#   - General & Bardic Feats (17)
+#   - Tainted & Monstrous Feats (9)
+#   - Vile & Deformity Feats (5)
+# ==============================================================================
+
+# --- General Feats (17) ---
+
+[[feats]]
+id = "Archivist of Nature"
+name = "Archivist of Nature"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Dark Knowledge"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Archivist", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Apply Dark Knowledge to fey and giants using Knowledge (Nature) checks."
+page = 119
+
+[[feats]]
+id = "Bane Magic"
+name = "Bane Magic"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one creature type (or specific humanoid subtype): damaging spells you cast deal +2d6 bonus damage of the spell's normal damage type against creatures of that type (repeatable for distinct creature types)."
+page = 119
+
+[[feats]]
+id = "Blood Calls to Blood"
+name = "Blood Calls to Blood"
+feat_types = ["General"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Prerequisite: Spontaneous arcane spellcaster of fiendish descent. Gain +2 bonus on saving throws against attacks, spells, and spell-like abilities of fiends (evil outsiders) and half-fiends."
+page = 120
+
+[[feats]]
+id = "Corrupt Spell Focus"
+name = "Corrupt Spell Focus"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+]
+summary = "Add +1 to saving throw DCs for all spells you cast that have a Corrupt component."
+page = 120
+
+[[feats]]
+id = "Disease Immunity"
+name = "Disease Immunity"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Become completely immune to one chosen disease, gain +2 circumstance bonus on saves vs. all other diseases, heal disease ability damage at 2 pts/day, and your blood grants automatic recovery (chosen disease) or +4 Heal check (other diseases)."
+page = 121
+
+[[feats]]
+id = "Draconic Archivist"
+name = "Draconic Archivist"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Dark Knowledge"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Archivist", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Apply Dark Knowledge to constructs and dragons using Knowledge (Arcana) checks."
+page = 122
+
+[[feats]]
+id = "Dreamtelling"
+name = "Dreamtelling"
+feat_types = ["General"]
+summary = "Spend (30 - Int mod) minutes (+10+1d10 min for another's dream) rolling Knowledge (The Planes) (DC 10–25, +10–20 for omens) to glean Augury/Divination/Commune insights, assess dreamscape injuries/native objects (DC 15/20), and substitute Knowledge (The Planes) for Survival in dreamscapes."
+page = 122
+
+[[feats]]
+id = "Font of Life"
+name = "Font of Life"
+feat_types = ["General"]
+summary = "Living creature only: whenever struck by an energy-drain or negative-level attack/spell, attempt an immediate preliminary save at the attack's normal DC to negate all negative levels before normal resolution."
+page = 122
+
+[[feats]]
+id = "Greater Corrupt Spell Focus"
+name = "Greater Corrupt Spell Focus"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupt Spell Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Add an additional +1 to saving throw DCs for all spells you cast with a Corrupt component (+2 total with Corrupt Spell Focus)."
+page = 123
+
+[[feats]]
+id = "Haunting Melody"
+name = "Haunting Melody"
+feat_types = ["General", "BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 9 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Expend 1 daily Bardic Music use while performing to force enemies within 30 ft. to pass Will save (DC 10 + 1/2 Bard level + Cha mod) or be shaken for Perform-ranks rounds (mind-affecting fear)."
+page = 123
+
+[[feats]]
+id = "Improved Oneiromancy"
+name = "Improved Oneiromancy"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dreamtelling" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Oneiromancy" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Spellcaster with Dreamtelling and Oneiromancy. Expand your class spell list to include Restful Slumber (1st), Dream Walk (4th), Manifest Desire (4th), Manifest Nightmare (4th), Dreaming Puppet (5th), and Dream Sight (7th)."
+page = 123
+
+[[feats]]
+id = "Master of Knowledge"
+name = "Master of Knowledge"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.TYPE=Knowledge", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "heroes_of_horror", reason = "Master of Knowledge" } } }, source = { source = "heroes_of_horror", reason = "Master of Knowledge" } },
+]
+summary = "Gain a +1 bonus on all Knowledge skill checks."
+page = 123
+
+[[feats]]
+id = "Oneiromancy"
+name = "Oneiromancy"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dreamtelling" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Dreamtelling, spellcaster. Cast without mishap in nightmare realms, gain +1 DC (stacking with Spell Focus) on Enchantment/Illusion in dreamscapes, and convert targeted spell damage to nonlethal vs. sleeping/dreaming creatures; take -1 save vs. Enchantment/Illusion while awake and die physically if slain in dreamscape."
+page = 123
+
+[[feats]]
+id = "Pure Soul"
+name = "Pure Soul"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+]
+summary = "Prerequisite: Non-evil alignment and 0 Taint. You are immune to acquiring Taint (Corruption and Depravity)."
+page = 124
+
+[[feats]]
+id = "Spirit Sense"
+name = "Spirit Sense"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 12 } },
+]
+summary = "Prerequisite: Wis 12+, survived dropping below 0 HP. See and converse (in shared languages) with souls of creatures dead within (Wis bonus) minutes, and gain +4 circumstance bonus on Listen and Spot checks to detect incorporeal creatures."
+page = 124
+
+[[feats]]
+id = "Unnatural Will"
+name = "Unnatural Will"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 12 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Add your Charisma modifier (stacking with Wisdom modifier) to all Will saving throws against fear effects."
+page = 124
+
+# --- Tainted & Monstrous Feats (10) ---
+
+[[feats]]
+id = "Corrupt Arcana"
+name = "Corrupt Arcana"
+feat_types = ["Tainted"]
+summary = "Prerequisite: Spontaneous arcane or divine caster, mild Depravity. Study written Corrupt spells (scroll/spellbook) to prepare them in normal daily spell slots without counting against spells known (normal Corruption costs apply)."
+page = 120
+
+[[feats]]
+id = "Debilitating Spell"
+name = "Debilitating Spell"
+feat_types = ["Tainted"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Surge of Malevolence" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Surge of Malevolence, moderate Taint. 2/day (4/day at severe Taint) add [Evil] to a cast spell and inflict 2 Con damage (if Corruption > Depravity) or 4 Wis damage (if Depravity > Corruption; choose if tied) on 1 physically damaged target."
+page = 120
+
+[[feats]]
+id = "Debilitating Strike"
+name = "Debilitating Strike"
+feat_types = ["Tainted"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Surge of Malevolence" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Surge of Malevolence, moderate Taint. Melee/unarmed attacks count as evil-aligned against DR; 2/day (4/day at severe Taint) declare before attacking to inflict 2 Con damage (Corruption > Depravity) or 4 Wis damage (Depravity > Corruption) on hit."
+page = 120
+
+[[feats]]
+id = "Eldritch Corruption"
+name = "Eldritch Corruption"
+feat_types = ["Tainted"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Any Metamagic feat, moderate Depravity. 3/day (+3/day per extra selection) apply Enlarge, Extend, Heighten (up to +2 levels), or Widen at +0 slot/casting-time cost by dealing 2 Con damage per metamagic level to a willing, living, non-summoned/non-charmed ally."
+page = 122
+
+[[feats]]
+id = "Forbidden Lore"
+name = "Forbidden Lore"
+feat_types = ["Tainted"]
+summary = "Prerequisite: Bardic Knowledge or Lore, mild Depravity. Add +2 (mild Taint), +4 (moderate Taint), or +6 (severe Taint) on Bardic Knowledge or Lore checks concerning supernatural, horrific, tainted, or forbidden topics."
+page = 123
+
+[[feats]]
+id = "Lunatic Insight"
+name = "Lunatic Insight"
+feat_types = ["Tainted"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Morale", source = { source = "heroes_of_horror", reason = "Lunatic Insight" } } }, source = { source = "heroes_of_horror", reason = "Lunatic Insight" } },
+]
+summary = "Prerequisite: Mild Depravity. Treat all Knowledge skills as trained even with 0 ranks, and gain +2 morale bonus on initiative checks and saving throws against mind-affecting spells and abilities."
+page = 123
+
+[[feats]]
+id = "Mad Faith"
+name = "Mad Faith"
+feat_types = ["Tainted"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Prerequisite: 1st-level divine spells, mild Depravity. Gain +1 bonus 1st-level divine spell/day (+1 2nd-level at moderate Depravity; +1 3rd-level at severe Depravity), but daily spell prayer takes twice as long (2 hours)."
+page = 123
+
+[[feats]]
+id = "Surge of Malevolence"
+name = "Surge of Malevolence"
+feat_types = ["Tainted"]
+summary = "Prerequisite: Mild Taint. 1/day declare before rolling to add +3 (mild Corruption), +6 (moderate Corruption), or +9 (severe Corruption) to a single attack roll, saving throw, or check."
+page = 124
+
+[[feats]]
+id = "Tainted Fury"
+name = "Tainted Fury"
+feat_types = ["Tainted"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Prerequisite: Con 13, moderate Corruption. Enter Tainted Fury for Corruption rounds: gain Corruption bonus HP (subtracted at end) and 1 tainted smite (+1/2 Corruption melee damage vs. taint-susceptible foe); afterward pass Fortitude DC (10 + Corruption) or take 1d6 Con damage and be sickened 1 min."
+page = 124
+
+[[feats]]
+id = "Touch of Taint"
+name = "Touch of Taint"
+feat_types = ["Monster"]
+summary = "Prerequisite: Natural attack dealing ability damage/drain or energy drain. Chosen natural attack also inflicts +1 Corruption (if physical ability), +1 Depravity (if mental ability), +1 chosen Taint (1 negative level), or +2 total Taint (2+ negative levels)."
+page = 124
+
+# --- Vile & Deformity Feats (5) ---
+
+[[feats]]
+id = "Willing Deformity"
+name = "Willing Deformity"
+feat_types = ["Vile", "Deformity"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 3, denominator = 1 }, source = { source = "heroes_of_horror", reason = "Willing Deformity" } } }, source = { source = "heroes_of_horror", reason = "Willing Deformity" } },
+]
+summary = "Deliberate self-mutilation grants a +3 bonus on Intimidate checks and qualifies you for Deformity feats."
+page = 125
+
+[[feats]]
+id = "Deformity (Skin)"
+name = "Deformity (Skin)"
+feat_types = ["Vile", "Deformity"]
+repeatable = true
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "DeformitySkin", source = { source = "heroes_of_horror", reason = "Deformity (Skin)" } } }, source = { source = "heroes_of_horror", reason = "Deformity (Skin)" } },
+]
+summary = "Coarsened hide grants a +1 natural armor bonus to AC (repeatable; stacks with itself)."
+page = 121
+
+[[feats]]
+id = "Deformity (Tall)"
+name = "Deformity (Tall)"
+feat_types = ["Vile", "Deformity"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = -1, denominator = 1 }, source = { source = "heroes_of_horror", reason = "Deformity (Tall) AC penalty" } } }, source = { source = "heroes_of_horror", reason = "Deformity (Tall)" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "heroes_of_horror", reason = "Deformity (Tall) Hide penalty" } } }, source = { source = "heroes_of_horror", reason = "Deformity (Tall)" } },
+]
+summary = "Prerequisite: Medium size, Evil, Willing Deformity. Stretched frame grants +5 ft. natural reach while remaining Medium, at the cost of -1 penalty to AC and -2 penalty on Hide checks."
+page = 121
+
+[[feats]]
+id = "Deformity (Teeth)"
+name = "Deformity (Teeth)"
+feat_types = ["Vile", "Deformity"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "heroes_of_horror", reason = "Deformity (Teeth)" } } }, source = { source = "heroes_of_horror", reason = "Deformity (Teeth)" } },
+]
+summary = "Filed fangs grant a natural bite attack (1d4 + Str mod primary, or -5 attack and 1d4 + 1/2 Str mod secondary) and +1 bonus on Intimidate checks."
+page = 121
+
+[[feats]]
+id = "Deformity (Tongue)"
+name = "Deformity (Tongue)"
+feat_types = ["Vile", "Deformity"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Willing Deformity" }], excluded = [], min_count = 1 } },
+]
+summary = "Acid-scarred serpentlike tongue senses air currents and scents, granting blindsense out to 30 ft."
+page = 121

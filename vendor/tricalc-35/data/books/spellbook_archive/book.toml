@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "spellbook_archive"
+title = "Spellbook Archive"
+zh_title = "法术书档案馆"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/web/spellbook_archive/_spellbook_archive.pcc"
+includes = [
+  "spells.toml",
+  "monsters.toml",
+]

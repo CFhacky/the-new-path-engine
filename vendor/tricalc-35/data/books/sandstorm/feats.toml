@@ -1,0 +1,291 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Sandstorm — Chapter 3: Feats & Touchstone Sites (24 Feats, pp. 49–53)
+# ==============================================================================
+
+[[feats]]
+id = "Blazing Berserker"
+name = "Blazing Berserker"
+feat_types = ["General"]
+summary = "While raging, gain the [Fire] subtype (immunity to fire damage, +50% damage from cold effects)."
+page = 49
+requirements = [
+  { any = [{ special_ability = { prefixes = ["Rage"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Barbarian", min_level = 1 } }], min_count = 1 } }] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heat Endurance" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "BlazingBerserkerFireSubtypeActive", expression = "1" }, source = { source = "ss_w10", rule_id = "35e:ss_w10:feat:blazing_berserker:blazingberserkerfiresubtypeactive", reason = "Sandstorm p. 49" } },
+]
+
+[[feats]]
+id = "Blessed by Tem-Et-Nu"
+name = "Blessed by Tem-Et-Nu"
+feat_types = ["General"]
+summary = "Prerequisite: Worshipper of Tem-Et-Nu. Rebuke or command hippopotamuses (3 + Cha modifier)/day as an evil Cleric rebukes undead, and gain +2 competence bonus on Diplomacy/Wild Empathy checks with river animals; breaking faith inflicts phantom hippopotamus bite (2d8 damage)."
+page = 49
+
+[[feats]]
+id = "Drift Magic"
+name = "Drift Magic"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "When casting spells within desert sand drifts (or using a 1-lb. pouch of drift sand as an additional focus), cast [Air] and [Earth] spells and Sand/Summer/Thirst domain spells at +1 caster level."
+page = 49
+
+[[feats]]
+id = "Eagle's Fury"
+name = "Eagle's Fury"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Prerequisite: Exotic Weapon Proficiency (Eagle's Claw) or Asherati Weapon Familiarity. Full-attacking with an eagle's claw grants one extra attack at highest attack bonus, with all attacks that round taking a -2 penalty (as Flurry/Rapid Shot)."
+page = 49
+
+[[feats]]
+id = "Fiery Spell"
+name = "Fiery Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Fire-descriptor spells only (+1 spell slot level): adds +1 point of fire damage per die rolled by the spell."
+page = 49
+
+[[feats]]
+id = "Heat Endurance"
+name = "Heat Endurance"
+feat_types = ["General"]
+summary = "Exist comfortably in natural temperatures up to 120°F without Fortitude saves (counts as Heat Protection Level 1), and gain +2 bonus on all saving throws against fire effects."
+page = 50
+requirements = [
+  { base_save = { save = "Fortitude", min = 2 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Heat Protection Level 1 (up to 120°F) & +2 Saves vs. Fire" }, source = { source = "sandstorm", reason = "Heat Endurance" } },
+  { phase = "feat", action = { action = "define_variable", name = "HeatEnduranceSaveBonus", expression = "2" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:feat:heat_endurance:heatendurancesavebonus", reason = "Sandstorm p. 50" } },
+]
+
+[[feats]]
+id = "Improved Heat Endurance"
+name = "Improved Heat Endurance"
+feat_types = ["General"]
+requirements = [
+  { base_save = { save = "Fortitude", min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heat Endurance" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Heat Protection Level 2 (up to 140°F) & Fire Resistance 5" }, source = { source = "sandstorm", reason = "Improved Heat Endurance" } },
+]
+summary = "Exist comfortably in natural temperatures up to 140°F without Fortitude saves (Heat Protection Level 2), and gain resistance to fire 5 (increases innate fire resistance by +5 if already present)."
+page = 50
+
+[[feats]]
+id = "Judged by Aurifar"
+name = "Judged by Aurifar"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heat Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Worshipper of Aurifar who survived solar exposure trial. Gain +3 bonus on saves against fire and heat effects, never become dazzled by bright sunlight, and take +1 point of damage per die from cold effects."
+page = 50
+
+[[feats]]
+id = "Light of Aurifar"
+name = "Light of Aurifar"
+feat_types = ["General", "Divine"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Judged by Aurifar" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Undead successfully turned or destroyed by your Turn Undead burst into solar flames, taking an extra 2d6 fire damage (+1 per Cleric level)."
+page = 51
+
+[[feats]]
+id = "Pharaoh's Fist"
+name = "Pharaoh's Fist"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend 1 Stunning Fist attempt on an unarmed melee hit: target struck and all creatures adjacent to that target (except you) must pass Fortitude save (DC 10 + 1/2 character level + Wis mod) or be stunned for 1 round."
+page = 51
+
+[[feats]]
+id = "Priest of the Waste"
+name = "Priest of the Waste"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heat Endurance" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Prerequisite: Access to Sand, Summer, or Thirst domain (or desert druid). Spontaneously convert any prepared non-domain divine spell into a Sand domain spell (or Endure Elements / Create Water at 1st) of equal or lower level."
+page = 51
+
+[[feats]]
+id = "Rattlesnake Strike"
+name = "Rattlesnake Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Unarmed strikes can deal piercing damage; expend 1 Stunning Fist attempt on a piercing unarmed strike to deal ki-venom poison (Fort DC 10 + 1/2 character level + Wis mod; primary 1d3 Con, secondary 1d3 Con)."
+page = 51
+
+[[feats]]
+id = "Sand Camouflage"
+name = "Sand Camouflage"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 2 } },
+]
+summary = "Bury yourself in shallow sand, ash, or loose dust as a full-round action (+8 circumstance bonus on Hide checks; emerging as a free action before attacking renders unaware foes within melee reach flat-footed)."
+page = 51
+
+[[feats]]
+id = "Sand Dancer"
+name = "Sand Dancer"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+]
+summary = "When moving at least 10 ft. across sand, ash, or loose dust and hitting with a melee attack, kick abrasive grit into target's face: target must pass Fortitude save (DC 10 + 1/2 character level + Dex mod) or be blinded for 1 round."
+page = 52
+
+[[feats]]
+id = "Sand Snare"
+name = "Sand Snare"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }], excluded = [], min_count = 1 } },
+]
+summary = "When you trip an opponent standing in sand, ash, dust, or loose soil, standing up from prone requires a full-round action (provoking AoOs) rather than a move action."
+page = 52
+
+[[feats]]
+id = "Sand Spinner"
+name = "Sand Spinner"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sand Dancer" }], excluded = [], min_count = 1 } },
+]
+summary = "Full-round spin in sand, ash, or loose dust sprays a 5-ft. burst around you: all adjacent creatures must pass Fortitude save (DC 10 + 1/2 character level + Dex mod) or be blinded for 1 round."
+page = 52
+
+[[feats]]
+id = "Sandskimmer"
+name = "Sandskimmer"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Treat shallow sand/ash as normal terrain (full speed, no Balance/Move Silently/Tumble terrain penalties) and deep sand as shallow sand (half speed instead of quarter speed)."
+page = 52
+
+[[feats]]
+id = "Scorpion's Grasp"
+name = "Scorpion's Grasp"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Grapple" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Hitting with an unarmed strike or light/one-handed melee weapon lets you initiate a grapple as a free action without provoking AoOs; light weapons take no -4 grapple attack penalty (one-handed weapons must be released or require a free hand)."
+page = 52
+
+[[feats]]
+id = "Scorpion's Instincts"
+name = "Scorpion's Instincts"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scorpion's Resolve" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "sandstorm", reason = "Scorpion's Instincts" } } }, source = { source = "sandstorm", reason = "Scorpion's Instincts" } },
+]
+summary = "Gain +2 competence bonus on initiative checks, and gain +4 circumstance bonus on Hide and Move Silently checks in sandy or rocky waste terrain."
+page = 52
+
+[[feats]]
+id = "Scorpion's Resolve"
+name = "Scorpion's Resolve"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "+4 Saves vs. Mind-Affecting Spells and Abilities" }, source = { source = "sandstorm", reason = "Scorpion's Resolve" } },
+]
+summary = "Gain +4 bonus on saving throws against all mind-affecting spells and abilities."
+page = 53
+
+[[feats]]
+id = "Scorpion's Sense"
+name = "Scorpion's Sense"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scorpion's Resolve" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Tremorsense 10 ft. (20 ft. on sand/ash/loose earth)" }, source = { source = "sandstorm", reason = "Scorpion's Sense" } },
+]
+summary = "Gain tremorsense 10 ft. (increases to 20 ft. when standing on sand, ash, or loose soil)."
+page = 53
+
+[[feats]]
+id = "Searing Spell"
+name = "Searing Spell"
+feat_types = ["Metamagic", "Wizard", "General"]
+summary = "Fire-descriptor spells only (+1 spell slot level): completely ignores fire resistance, deals half damage to fire-immune creatures, and deals double damage (+100%) to creatures with the [Cold] subtype."
+page = 53
+metamagic_cost = { slot_increase = 1, casting_only = false }
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "SearingSpellIgnoreFireResistance", expression = "1" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:feat:searing_spell:searingspellignorefireresistance", reason = "Sandstorm p. 53" } },
+]
+
+[[feats]]
+id = "Serpent Fang"
+name = "Serpent Fang"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { total_bab = { min = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend 1 Stunning Fist attempt as a swift action: until end of turn, project ki to make unarmed melee attacks at 10-ft. reach (does not threaten at 10 ft. for AoOs)."
+page = 53
+
+[[feats]]
+id = "Touchstone"
+name = "Touchstone"
+feat_types = ["General"]
+repeatable = true
+summary = "Prerequisite: Knowledge (Local) 8 ranks OR a 250 gp touchstone key from a specific Touchstone Site (e.g., Shrine at Kahar, Sunken City of Pazar, Healing Waters of Abu-Ima, City of the Dead, Dustsea). Gain that site's persistent base ability, plus limited-use higher-order ability upon visiting and fulfilling its recharge condition (repeatable for additional touchstone sites)."
+page = 53
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Local)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "TouchstoneSiteAttuned", expression = "1" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:feat:touchstone:touchstonesiteattuned", reason = "Sandstorm p. 53" } },
+]
+

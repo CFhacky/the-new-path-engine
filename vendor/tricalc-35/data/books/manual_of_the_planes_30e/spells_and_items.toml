@@ -1,0 +1,193 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Wizards of the Coast — Manual of the Planes (3.0e, Sept 2001)
+# Chapter 2, Chapter 3, Chapter 6, Chapter 9 & Appendix:
+# Planar Spells (12) and Planar Magic & Utility Equipment (5)
+#
+# Cross-Book Canonical Deduplication Notes (28 MoP Spells):
+#   - 16 identical reprints omitted here (canonically defined in `spell_compendium`):
+#     Analyze Portal, Attune Form, Elemental Body, Ethereal Mount, Interplanar
+#     Message, Make Manifest, Portal Alarm, Portal Beacon, Revive Outsider,
+#     Safety, Scramble Portal, Seal Portal, Shadow Cache, Shadowblast,
+#     Shadowfade, Xorn Movement.
+#   - 8 3.0e-exclusive / renamed planar spells preserved under original 3.0e IDs:
+#     Chamber, Dream Travel, Ether Blast, Improved Alarm, Improved Portal Alarm,
+#     Mass Manifest, Mirror Walking, Positive Energy Protection.
+#   - 4 materially distinct 3.0e spell printings preserved with `(3.0e)`:
+#     Avoid Planar Effects (3.0e), Reality Maelstrom (3.0e),
+#     Zone of Respite (3.0e), Zone of Revelation (3.0e).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: 3.0e-Exclusive & Renamed Planar Spells (8)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Chamber"
+name = "Chamber"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "3.0e Original Printing (MoP p. 34; reworked as Sor/Wiz 2 Ethereal Chamber in SpC): V, S, M (hollow glass cube); 1 action; Close; 1 round/level; Reflex negates, SR Yes. Traps one ethereal or incorporeal creature in an immobile force chamber extending across the Ethereal and Material Planes, blocking movement and dimensional transit."
+page = 34
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", targets_creatures = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dream Travel"
+name = "Dream Travel"
+school = "Transmutation"
+class_levels = { Cleric = 7, Sorcerer = 8, Wizard = 8 }
+summary = "3.0e Region of Dreams Spell (MoP p. 203; never reprinted in SpC): V, S; 1 action; Touch (you plus 1 willing creature/level); 1 hour/level (D); Will negates, SR Yes. Transports travelers physically into the Region of Dreams to traverse dreamscapes via Lucid Dreaming checks and emerge into waking reality near a chosen dreamer's physical body on any plane."
+page = 203
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ether Blast"
+name = "Ether Blast"
+school = "Abjuration"
+class_levels = { Cleric = 4 }
+summary = "3.0e Ethereal Spell (MoP p. 35; never reprinted in SpC): V, S, DF; 1 action; Personal (30-ft.-radius burst on Ethereal Plane); Instantaneous; Reflex partial, SR Yes. Detonates a miniature ether cyclone centered on you across the Ethereal Plane, dealing 1d6 force damage per 2 caster levels (max 10d6) to ethereal/incorporeal foes and blowing failed savers 1d10x10 ft. into the Deep Ethereal."
+page = 35
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Improved Alarm"
+name = "Improved Alarm"
+school = "Abjuration"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "3.0e Original Printing (MoP p. 36; reworked as 2nd-level 2 hr/lvl Alarm (Greater) in SpC): V, S, AF (silver bell on fine silver wire); 1 action; Close (20-ft.-radius emanation); 8 hours/level (D); Save None, SR No. Wards an area for 8 hours/level like Alarm, and also detects creatures entering via coterminous or coexistent planes (Astral, Ethereal, Shadow)."
+page = 36
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "8 hours/level (D)", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Improved Portal Alarm"
+name = "Improved Portal Alarm"
+school = "Abjuration"
+class_levels = { Bard = 4, Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Original Printing (MoP p. 36; renamed Portal Alarm (Improved) in SpC): V, S, M (leather strip & tiny bell); 1 action; Close (one interplanar portal); 8 hours/level (D); Save None, SR No. Wards a portal for 8 hours/level with mental, audible, or combined alarms, transmitting a clear mental image of every creature passing through and its travel direction."
+page = 36
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "8 hours/level (D)", affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mass Manifest"
+name = "Mass Manifest"
+school = "Transmutation"
+class_levels = { Cleric = 6, Sorcerer = 8, Wizard = 8 }
+summary = "3.0e Original Printing (MoP p. 37; renamed Make Manifest (Mass) in SpC): V, S, M (copper dust); 1 action; Close (20-ft.-radius spread); 1 round/level; Will negates, SR Yes. Pulls all creatures and unattended objects on coexistent planes (Ethereal or Shadow) within the area onto your current plane and suppresses their plane-shifting abilities for 1 round/level."
+page = 37
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", affects_objects = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mirror Walking"
+name = "Mirror Walking"
+school = "Transmutation"
+class_levels = { Cleric = 5, Sorcerer = 7, Wizard = 7 }
+summary = "3.0e Plane of Mirrors Spell (MoP p. 205; never reprinted in SpC): V, S, AF (mirror large enough to step through); 1 action; Touch; 10 minutes/level (D); Save None, SR No. Turns a mirror into a portal to the corridor-like Plane of Mirrors for rapid inter-mirror transit or observation, spawning an opposite-aligned mirror-self duplicate for each entrant."
+page = 205
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Positive Energy Protection"
+name = "Positive Energy Protection"
+school = "Abjuration"
+class_levels = { Cleric = 3 }
+summary = "3.0e Original Printing (MoP p. 38; replaced by flat-DR Clr 2 Protection from Positive Energy in SpC): V, S; 1 action; Touch; 1 round/level; Will negates (harmless), SR Yes (harmless). Negative energy buffer rolls a caster level check (1d20 + CL vs. DC 11 + source HD; DC 16 vs. Positive Energy Plane) to negate positive energy effects—exploding in a thunderclap that deals 2d6 damage back to a touching source—and grants undead +2 turn resistance."
+page = 38
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", harmless_or_willing = true, targets_creatures = true, variable_numeric_effect = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Materially Distinct 3.0e Planar Spell Printings (4)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Avoid Planar Effects (3.0e)"
+name = "Avoid Planar Effects (3.0e)"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 3, Wizard = 3 }
+summary = "3.0e Original Printing (MoP p. 34; 1 standard action vs. 1 immediate action in SpC): V; 1 action; 20-ft.-radius burst (1 creature/level); 1 minute/level; Save None, SR Yes (harmless). Shields targets against natural environmental hazards of a plane (elemental heat/cold, lack of breathable air, toxic fumes, positive/negative energy traits, and crush/deafness traits)."
+page = 34
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 minute/level", harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Reality Maelstrom (3.0e)"
+name = "Reality Maelstrom (3.0e)"
+school = "Evocation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "3.0e Original Printing (MoP p. 38; Sor/Wiz 7 lasting 1 round/level vs. Sor/Wiz 9 lasting 1 round in SpC): V, S, M (wire hoop); 1 action; Medium; 1 round/level; Reflex & Will negates, SR Yes. Tears open a 1-ft./level-radius planar vortex (plus secondary windstorm ring) sucking loose objects and creatures failing Reflex/Will saves into a random plane of existence."
+page = 38
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Zone of Respite (3.0e)"
+name = "Zone of Respite (3.0e)"
+school = "Abjuration"
+class_levels = { Cleric = 3, Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Original Printing (MoP p. 40; Clr 3 / Sor/Wiz 4, Medium range, 30-ft. cube/level, 10 min/level vs. Clr 5 / Sor/Wiz 5, 20-ft. radius, 1 min/level in SpC): V, S, M (gorgon blood); 2 rounds; Medium (one 30-ft. cube/level); 10 minutes/level; Save None, SR Yes. Seals the warded volume against all teleportation, plane shifting, summoning, calling, gates, and astral/ethereal/shadow transit."
+page = 40
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "medium", duration = "10 minutes/level", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Zone of Revelation (3.0e)"
+name = "Zone of Revelation (3.0e)"
+school = "Divination"
+class_levels = { Cleric = 3, Sorcerer = 4, Wizard = 4 }
+summary = "3.0e Original Printing (MoP p. 40; Clr 3 / Sor/Wiz 4 vs. Clr 5-only in SpC): V, S, M (eyelash in gum arabic); 1 action; Close (5-ft./level-radius emanation); 1 minute/level; Save None, SR Yes. Renders all invisible creatures and objects visible inside the zone and outlines creatures/objects lurking in coexistent Ethereal or Shadow space."
+page = 40
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Planar Magic & Utility Equipment (5, pp. 12, 20, 22, 81, 176)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Dimensional Sextant"
+name = "Dimensional Sextant"
+cost_gp = 21600.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+summary = "8-inch arrow-studded sphere (CL 15th; Craft Wondrous Item, discern location). Held in both hands with a Knowledge (the planes) check, points to the nearest planar portal (DC 15), identifies a portal's destination plane (DC 17), or points to the nearest portal leading to a specific named plane (DC 20); reveals temporary gates and ignores bags of holding/rope tricks."
+page = 22
+
+[[equipment]]
+id = "Githyanki Silver Sword (3.0e)"
+name = "Githyanki Silver Sword (3.0e)"
+cost_gp = 98350.0
+weight_lb = 15.0
+type_tags = ["Magic", "Psionic", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+summary = "3.0e Githyanki Relic Blade (MoP p. 176): +1/+3 liquid-mercury psionic greatsword (15 lb. 3.0e weight) whose strike disrupts psionic/spellcasting concentration and, on the Astral Plane, can attack and sever an astral traveler's AC 23 / 10-hp silver cord to slay both astral and physical bodies instantly."
+page = 176
+
+[[equipment]]
+id = "Portal Key (Physical)"
+name = "Portal Key (Physical)"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Goods", "Planar"]
+summary = "Physical token, sigil-scribed object, or resonant curiosity attuned to unlock or trigger a keyed interplanar portal (MoP p. 20; typical Sigil/planar bazaar value 5–100 gp for common portals)."
+page = 20
+
+[[equipment]]
+id = "Tuning Fork (Planar)"
+name = "Tuning Fork (Planar)"
+cost_gp = 100.0
+weight_lb = 0.5
+type_tags = ["Goods", "SpellComponent", "Focus", "Planar"]
+summary = "Small forked metal rod forged of a specific alloy and pitched to the resonant harmonic frequency of a single plane of existence, required as the focus component for Plane Shift (MoP p. 12)."
+page = 12
+
+[[equipment]]
+id = "Voidstone"
+name = "Voidstone"
+cost_gp = 3100.0
+weight_lb = 5.0
+type_tags = ["Goods", "Hazard", "Planar"]
+summary = "Pitch-black solidified negative energy chunk from the Negative Energy Plane (MoP p. 81; slides slowly toward nearby living beings): any creature or object touching raw voidstone must pass a DC 25 Fortitude save or be utterly annihilated as by a Sphere of Annihilation."
+page = 81

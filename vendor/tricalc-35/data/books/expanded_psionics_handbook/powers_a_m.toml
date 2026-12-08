@@ -1,0 +1,3218 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Expanded Psionics Handbook Powers (Chapter 5, pp. 75–141 + 2006-02 Errata) — A–M
+# ==============================================================================
+
+[[powers]]
+id = "Adapt Body"
+name = "Adapt Body"
+discipline = "Psychometabolism"
+classes = { "Psion" = 5, "Psychic Warrior" = 5, "Wilder" = 5 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level (D)"
+power_resistance = false
+power_points = 9
+summary = "Adapt automatically to hostile environments (underwater, extreme heat/cold, airless vacuum), breathing and surviving natively while taking no damage from nonmagical environmental hazards."
+page = 75
+
+[[powers]]
+id = "Affinity Field"
+name = "Affinity Field"
+discipline = "Psychometabolism"
+classes = { "Psion" = 9, "Wilder" = 9 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "20 ft."
+target_or_area = "20-ft.-radius emanation, centered on you"
+duration = "1 round/level (D)"
+saving_throw = "Fortitude negates (Potentially Harmless)"
+power_resistance = false
+power_points = 17
+summary = "Project a 20-ft. feedback loop: all creatures in the emanation share any hp damage, ability damage, healing, and level- <= 3rd power/spell effects that affect you."
+page = 75
+
+[[powers]]
+id = "Anchored Navigation"
+name = "Anchored Navigation"
+discipline = "Clairsentience"
+classes = { "Seer" = 4 }
+display = "Material and olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level"
+power_resistance = false
+power_points = 7
+augment = "Spend +6 PP to maintain the navigation link across planar boundaries."
+summary = "Maintain exact knowledge of distance and physical/planar route back to the spot where manifested, eliminating mishaps when teleporting back to that anchor."
+page = 75
+
+[[powers]]
+id = "Animal Affinity"
+name = "Animal Affinity"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 2, "Psychic Warrior" = 2 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level"
+power_resistance = false
+power_points = 3
+augment = "+4 enhancement bonus to one additional ability score per +5 PP."
+summary = "Gain a +4 enhancement bonus to one chosen ability score (Str, Dex, Con, Int, Wis, or Cha)."
+page = 76
+
+[[powers]]
+id = "Apopsi"
+name = "Apopsi"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 9, "Wilder" = 9 }
+display = "Auditory, material, and visual"
+manifesting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One living, psionic creature"
+duration = "Instantaneous"
+saving_throw = "Fortitude negates"
+power_resistance = true
+power_points = 17
+augment = "+1 deleted power (+XP cost) per +4 PP (+1 save DC per +2 PP)."
+summary = "Permanently delete 1d4 powers of specified levels from a living psionic target's mind; costs 50 XP per power level deleted (restorable only via Psychic Chirurgery or Reality Revision)."
+page = 76
+
+[[powers]]
+id = "Assimilate"
+name = "Assimilate"
+discipline = "Psychometabolism"
+classes = { "Psion" = 9, "Wilder" = 9 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "One living creature touched"
+duration = "Instantaneous and 1 hour"
+saving_throw = "Fortitude half"
+power_resistance = true
+power_points = 17
+augment = "+2d6 damage and +1 save DC per +2 PP."
+summary = "Melee touch deals 20d6 damage; a creature slain is reduced to dust, granting you +4 enhancement to all 6 abilities, temporary hp = victim's HD, and superficial resemblance for 1 hour."
+page = 76
+
+[[powers]]
+id = "Astral Caravan"
+name = "Astral Caravan"
+discipline = "Psychoportation"
+classes = { "Nomad" = 3 }
+display = "None"
+manifesting_time = "1 hour"
+range = "Personal"
+target_or_area = "You and touched willing creatures"
+duration = "See Text"
+power_resistance = false
+power_points = 5
+augment = "Spend +2 PP to weave an ectoplasmic membrane removing the hand-holding requirement (+1 mile/hr speed per +1 PP)."
+summary = "Lead a hand-linked group of Astral Traveler participants onto the Astral Plane to journey toward a chosen planar color pool (Knowledge [The Planes] check each day)."
+page = 76
+
+[[powers]]
+id = "Astral Construct (XPH)"
+name = "Astral Construct"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 1 }
+display = "Visual"
+manifesting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One created astral construct"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 1
+augment = "+1 construct level (up to 9th) per +2 PP."
+summary = "Shape one 1st-level ectoplasmic astral construct with 1 Menu A ability to fight at your mental command (XPH allows multiple active constructs from separate manifestations)."
+page = 77
+
+[[powers]]
+id = "Astral Seed"
+name = "Astral Seed"
+discipline = "Metacreativity"
+classes = { "Shaper" = 8 }
+display = "Material; see text"
+manifesting_time = "10 minutes"
+range = "0 ft."
+target_or_area = "One storage crystal"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 15
+summary = "Imprint your psyche into a storage crystal (hardness 1, 1 hp); if slain, your mind enters the crystal and can grow a new physical body from surrounding matter over 10 days (-1 level)."
+page = 78
+
+[[powers]]
+id = "Astral Traveler"
+name = "Astral Traveler"
+discipline = "Psychoportation"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "None"
+manifesting_time = "1 hour"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "See Text"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 1
+augment = "+1 additional touched creature per +1 PP."
+summary = "Enable touched creature to join an Astral Caravan journey across the Astral Plane."
+page = 78
+
+[[powers]]
+id = "Attraction"
+name = "Attraction"
+discipline = "Telepathy"
+subdiscipline = "Charm"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "1 hour/level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "+1 save DC and +1 interaction bonus per +2 PP; +1 hour/level duration at +2 PP (1 day/level at +4 PP)."
+summary = "Implant a compelling attraction toward a specified person or object, granting you +4 interaction bonus with the subject regarding that focus."
+page = 78
+
+[[powers]]
+id = "Aura Alteration"
+name = "Aura Alteration"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One willing creature"
+duration = "10 min./level or Instantaneous, see text"
+power_resistance = false
+power_points = 11
+augment = "+10 min. disguise duration per +1 PP; spend +2 PP to boost dispel check cap to +20."
+summary = "Either disguise a willing subject's alignment aura and apparent power/HD for 10 min./level, or make a Psicraft check (1d20 + ML, max +10 vs. DC 11 + foe ML) to instantaneously break a charm or compulsion."
+page = 78
+
+[[powers]]
+id = "Aura Sight"
+name = "Aura Sight"
+discipline = "Clairsentience"
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "60 ft."
+target_or_area = "Cone-shaped emanation, centered on you"
+duration = "Concentration, up to 10 min./level"
+power_resistance = true
+power_points = 7
+augment = "+5 ft. cone range per +2 PP."
+summary = "Perceive alignment auras and relative power strength around creatures and objects within a 60-ft. cone (1 round concentration for alignment, 3 rounds for exact location/strength)."
+page = 79
+
+[[powers]]
+id = "Aversion"
+name = "Aversion"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 2 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "1 hour/level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 3
+augment = "+1 save DC and +1 hour duration per +2 PP."
+summary = "Implant a revulsion forcing target to stay at least 30 ft. away from a specified creature, object, action, or event."
+page = 79
+
+[[powers]]
+id = "Baleful Teleport"
+name = "Baleful Teleport"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Nomad" = 5 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One corporeal creature"
+duration = "Instantaneous"
+saving_throw = "Fortitude half"
+power_resistance = true
+power_points = 9
+augment = "+1d6 damage per +1 PP (+1 save DC and +1 ML vs. PR per +2d6)."
+summary = "Psychoportively disperse fragments of a corporeal foe, dealing 9d6 damage (blocked by Dimensional Anchor)."
+page = 79
+
+[[powers]]
+id = "Banishment, Psionic"
+name = "Banishment, Psionic"
+discipline = "Psychoportation"
+classes = { "Nomad" = 6 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One or more extraplanar creatures, no two of which can be more than 30 ft. apart"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 11
+augment = "+1 save DC and +1 ML vs. PR per +2 PP."
+summary = "Force up to 2 HD/level of extraplanar creatures back to their native plane as Banishment (without material focus bonuses)."
+page = 79
+
+[[powers]]
+id = "Bend Reality"
+name = "Bend Reality"
+discipline = "Clairsentience"
+classes = { "Psion" = 8, "Wilder" = 8 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "See text"
+target_or_area = "See text"
+duration = "See Text"
+saving_throw = "None, see text"
+power_resistance = true
+power_points = 15
+summary = "Reshape reality (minimum 300 XP): duplicate any Psion/Wilder power <= 6th level, any other power <= 5th, any arcane/divine spell <= 5th (or <= 4th), undo recent misfortune, or produce comparable effects."
+page = 80
+
+[[powers]]
+id = "Bestow Power"
+name = "Bestow Power"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "20 ft."
+target_or_area = "One psionic creature"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 3
+augment = "+2 PP bestowed to target per +3 PP spent."
+summary = "Transfer 2 power points from your reserve to another psionic creature within 20 ft. (costs you 3 PP)."
+page = 80
+
+[[powers]]
+id = "Biofeedback"
+name = "Biofeedback"
+discipline = "Psychometabolism"
+classes = { "Psion" = 2, "Psychic Warrior" = 1, "Wilder" = 2 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 3
+augment = "+1 DR/— per +3 PP."
+summary = "Psion/Wilder 3 PP, Psychic Warrior 1 PP: toughen your body to gain damage reduction 2/—."
+page = 80
+
+[[powers]]
+id = "Bite of the Wolf"
+name = "Bite of the Wolf"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 1 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level"
+power_resistance = false
+power_points = 1
+augment = "+1 size step of bite damage dice per +4 PP."
+summary = "Grow a lupine muzzle granting a natural bite attack (Medium 1d8 + Str, or +1/2 Str as secondary attack alongside weapons)."
+page = 80
+
+[[powers]]
+id = "Body Adjustment"
+name = "Body Adjustment"
+discipline = "Psychometabolism"
+subdiscipline = "Healing"
+classes = { "Psion" = 3, "Psychic Warrior" = 2, "Wilder" = 3 }
+display = "Auditory and material"
+manifesting_time = "1 round"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 5
+augment = "+1d12 hp healed per +2 PP."
+summary = "Psion/Wilder 5 PP, Psychic Warrior 3 PP: accelerate cellular recovery to heal yourself of 1d12 points of hp damage."
+page = 80
+
+[[powers]]
+id = "Body Equilibrium"
+name = "Body Equilibrium"
+discipline = "Psychometabolism"
+classes = { "Psion" = 2, "Psychic Warrior" = 2, "Wilder" = 2 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level (D)"
+power_resistance = false
+power_points = 3
+augment = "Spend +4 PP to manifest as an immediate action."
+summary = "Adjust body weight distribution to walk across water, quicksand, ice, or fragile surfaces at normal speed without sinking, taking falling damage as if 20 ft. shorter."
+page = 81
+
+[[powers]]
+id = "Body Purification"
+name = "Body Purification"
+discipline = "Psychometabolism"
+subdiscipline = "Healing"
+classes = { "Psion" = 3, "Psychic Warrior" = 2, "Wilder" = 3 }
+display = "Auditory and material"
+manifesting_time = "1 round"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 5
+augment = "+1 point of ability damage healed per +1 PP."
+summary = "Psion/Wilder 5 PP, Psychic Warrior 3 PP: heal 2 points of ability damage to a single chosen ability score (does not cure ability drain)."
+page = 81
+
+[[powers]]
+id = "Bolt"
+name = "Bolt"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "0 ft."
+target_or_area = "Created bolts, arrows or sling bullets"
+duration = "1 min./level"
+power_resistance = false
+power_points = 1
+augment = "+1 enhancement bonus on created ammunition per +3 PP."
+summary = "Create 2d4 ectoplasmic arrows, crossbow bolts, or sling bullets with a +1 enhancement bonus on attack and damage rolls."
+page = 81
+
+[[powers]]
+id = "Brain Lock"
+name = "Brain Lock"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 2 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One humanoid"
+duration = "Concentration, plus 1 round"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 3
+augment = "Spend +2 PP to affect animal/fey/giant/magical beast/monstrous humanoid, or +4 PP for aberration/dragon/elemental/outsider; +1 save DC per +2 PP."
+summary = "Lock a humanoid's higher mind: target stands dazed and cannot take mental or psionic actions (neither flat-footed nor helpless; airborne flyers descend safely)."
+page = 81
+
+[[powers]]
+id = "Breath of the Black Dragon"
+name = "Breath of the Black Dragon"
+discipline = "Psychometabolism"
+descriptors = ["Acid"]
+classes = { "Psion" = 6, "Psychic Warrior" = 6, "Wilder" = 6 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Cone-shaped burst, centered on you"
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+power_resistance = true
+power_points = 11
+augment = "+1d6 acid damage per +1 PP (+1 save DC per +2d6)."
+summary = "Exhale a 30-ft. cone of vitriolic acid dealing 11d6 acid damage."
+page = 81
+
+[[powers]]
+id = "Burst"
+name = "Burst"
+discipline = "Psychoportation"
+classes = { "Nomad" = 1, "Psychic Warrior" = 1 }
+display = "Auditory"
+manifesting_time = "1 swift action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round"
+power_resistance = false
+power_points = 1
+summary = "Swift action: gain a +10-ft. enhancement bonus to land speed until the end of your turn."
+page = 81
+
+[[powers]]
+id = "Call Weaponry"
+name = "Call Weaponry"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Psychic Warrior" = 1 }
+display = "Material"
+manifesting_time = "1 round"
+range = "0 ft."
+target_or_area = "One weapon, see text"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 1
+augment = "+1 weapon enhancement bonus on attack and damage per +4 PP."
+summary = "Teleport a standard nonmagical weapon of your choice from elsewhere in space-time into your hand (vanishes if relinquished for >2 rounds)."
+page = 82
+
+[[powers]]
+id = "Call to Mind"
+name = "Call to Mind"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 minute"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 1
+augment = "+1 additional competence bonus per +2 PP."
+summary = "Meditate 1 minute after a failed Knowledge check to reroll that check immediately with a +4 competence bonus."
+page = 82
+
+[[powers]]
+id = "Catapsi"
+name = "Catapsi"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 5, "Psychic Warrior" = 5, "Wilder" = 5 }
+display = "Mental and visual"
+manifesting_time = "1 standard action"
+range = "30 ft."
+target_or_area = "30-ft.-radius emanation centered on you"
+duration = "1 round/level"
+saving_throw = "Will negates, see text"
+power_resistance = true
+power_points = 9
+augment = "+5 ft. emanation radius per +4 PP."
+summary = "Project 30-ft. psychic static: other creatures within range must pass a Will save or pay +4 PP for every power manifested (capped by ML) and take -4 on psi-like save DCs."
+page = 82
+
+[[powers]]
+id = "Catfall"
+name = "Catfall"
+discipline = "Psychoportation"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "Until landing, or 1 round/level"
+power_resistance = false
+power_points = 1
+augment = "-10 ft. additional falling distance per +1 PP."
+summary = "Immediate action: land upright on your feet from any fall and reduce effective falling distance by 10 ft."
+page = 82
+
+[[powers]]
+id = "Chameleon"
+name = "Chameleon"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 2, "Psychic Warrior" = 1 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level (D)"
+power_resistance = false
+power_points = 1
+summary = "Egoist 3 PP, Psychic Warrior 1 PP: blend skin and gear into surroundings for a +10 enhancement bonus on Hide checks."
+page = 82
+
+[[powers]]
+id = "Charm, Psionic"
+name = "Charm, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Charm"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One humanoid"
+duration = "1 hour/level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "Spend +2 PP to affect animal/fey/giant/magical beast/monstrous humanoid, or +4 PP for aberration/dragon/elemental/outsider; spend +2 PP for 1 day/level duration; +1 save DC per +2 PP."
+summary = "Cause one humanoid to regard you as a trusted friend and ally (Friendly attitude; +5 save bonus if threatened)."
+page = 82
+
+[[powers]]
+id = "Clairtangent Hand"
+name = "Clairtangent Hand"
+discipline = "Clairsentience"
+subdiscipline = "Scrying"
+classes = { "Seer" = 5 }
+display = "Auditory, mental, and visual"
+manifesting_time = "1 standard action"
+range = "See text"
+target_or_area = "See text"
+duration = "Up to 1 min./level, see text (D)"
+power_resistance = false
+power_points = 9
+augment = "Spend +8 PP to pair Clairvoyant Sense with Telekinetic Force, Telekinetic Maneuver, or Telekinetic Thrust instead."
+summary = "Project an invisible sensor as Clairvoyant Sense at any distance while simultaneously operating Far Hand through the sensor."
+page = 83
+
+[[powers]]
+id = "Clairvoyant Sense"
+name = "Clairvoyant Sense"
+discipline = "Clairsentience"
+subdiscipline = "Scrying"
+classes = { "Seer" = 2 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "See text"
+target_or_area = "Psionic Sensor"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 3
+augment = "Spend +4 PP to extend perception to another plane of existence."
+summary = "Project an invisible psionic sensor to see and hear a known or obvious distant locale on the same plane."
+page = 83
+
+[[powers]]
+id = "Claw of Energy"
+name = "Claw of Energy"
+discipline = "Psychokinesis"
+classes = { "Psychic Warrior" = 4 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level"
+power_resistance = false
+power_points = 7
+summary = "Infuse your natural or psionic claw attacks with chosen cold, electricity, or fire energy, dealing +1d6 energy damage on hits (+1d8/+2d8/+3d8 on x2/x3/x4 crits)."
+page = 83
+
+[[powers]]
+id = "Claws of the Beast"
+name = "Claws of the Beast"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 1 }
+display = "Visual"
+manifesting_time = "1 swift action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level"
+power_resistance = false
+power_points = 1
+augment = "Increase claw base damage along progression (Medium 1d6 at +2 PP, 1d8 at +4 PP, 2d6 at +6 PP, 3d6 at +10 PP, 4d6 at +14 PP, 5d6 at +18 PP)."
+summary = "Swift action: transform hands into two natural claw weapons dealing 1d4 slashing damage each (Medium; Small 1d3, Large 1d6)."
+page = 83
+
+[[powers]]
+id = "Claws of the Vampire"
+name = "Claws of the Vampire"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 3 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level"
+power_resistance = false
+power_points = 5
+summary = "Empower your claw attacks so each living creature struck heals you for half the base claw damage rolled (up to target's remaining hp)."
+page = 84
+
+[[powers]]
+id = "Cloud Mind"
+name = "Cloud Mind"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "None"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "1 min./level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 3
+augment = "+1 save DC per +2 PP."
+summary = "Erase awareness of yourself from one creature's mind, rendering you completely invisible, inaudible, and unsmellable to it (breaks if you attack)."
+page = 84
+
+[[powers]]
+id = "Cloud Mind, Mass"
+name = "Cloud Mind, Mass"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "None"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "1/level Creatures"
+duration = "1 min./level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 11
+summary = "Erase awareness of yourself from up to 1 creature/level within Close range as Cloud Mind (resolved individually per subject)."
+page = 84
+
+[[powers]]
+id = "Co-Opt Concentration"
+name = "Co-Opt Concentration"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One creature"
+duration = "Concentration, up to 1 round/level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 11
+augment = "+1 round duration and +1 save DC per +2 PP."
+summary = "Seize control of an active concentration-duration power maintained by a target within Medium range, redirecting or sustaining it as your own."
+page = 88
+
+[[powers]]
+id = "Compression"
+name = "Compression"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 1 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 1
+augment = "Spend +6 PP to shrink by two size categories (+4 Dex, -4 Str); spend +2 PP for 10 min./level duration; spend +2 PP to manifest as a swift action."
+summary = "Shrink by one size category (halving dimensions, +2 size Dex, -2 size Str, +1 size AC/attack, +4 size Hide; gear resizes)."
+page = 84
+
+[[powers]]
+id = "Conceal Thoughts"
+name = "Conceal Thoughts"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One willing creature"
+duration = "1 hour/level"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 1
+summary = "Grant +10 circumstance bonus on Bluff vs. Sense Motive and +4 bonus on saves against thought-reading powers/spells."
+page = 85
+
+[[powers]]
+id = "Concealing Amorpha"
+name = "Concealing Amorpha"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 2, "Psychic Warrior" = 2, "Wilder" = 2 }
+display = "Material; see text"
+manifesting_time = "1 standard action"
+range = "0 ft."
+target_or_area = "Quasi-real amorphous film centered on you"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 3
+summary = "Weave a translucent ectoplasmic membrane around yourself granting 20% concealment miss chance."
+page = 85
+
+[[powers]]
+id = "Concealing Amorpha, Greater"
+name = "Concealing Amorpha, Greater"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psychic Warrior" = 3, "Shaper" = 3 }
+display = "Material; see text"
+manifesting_time = "1 standard action"
+range = "0 ft."
+target_or_area = "Quasi-real amorphous film centered on you"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 5
+summary = "Weave a dense distorting ectoplasmic membrane around yourself granting 50% total concealment miss chance (foes cannot use sight to locate your exact square)."
+page = 85
+
+[[powers]]
+id = "Concussion Blast"
+name = "Concussion Blast"
+discipline = "Psychokinesis"
+descriptors = ["Force"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One creature or object"
+duration = "Instantaneous"
+power_resistance = true
+power_points = 3
+augment = "+1d6 force damage per +2 PP; +1 additional target (within 15 ft. of another) per +2 PP."
+summary = "Pummel one creature or object within line of sight with telekinetic force for 1d6 force damage (or nonlethal damage at your option)."
+page = 85
+
+[[powers]]
+id = "Contingency, Psionic"
+name = "Contingency, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Olfactory"
+manifesting_time = "10 minutes or longer"
+range = "Personal"
+target_or_area = "You"
+duration = "1 day/level (D) or until discharged"
+power_resistance = false
+power_points = 11
+summary = "Store a companion personal power (level <= floor(ML/3), max 6th; 15 XP) on yourself to trigger automatically when a specified condition occurs."
+page = 86
+
+[[powers]]
+id = "Control Air"
+name = "Control Air"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Long (400 ft. + 40 ft./level)"
+target_or_area = "50-ft.-radius spread"
+duration = "Concentration, up to 1 min./level"
+power_resistance = false
+power_points = 3
+augment = "+10 mph wind speed change per +1 PP (up to +5 PP / +/-60 mph)."
+summary = "Alter wind speed by up to +/-10 mph and wind direction within a 50-ft.-radius spread."
+page = 86
+
+[[powers]]
+id = "Control Body"
+name = "Control Body"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 4 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One medium or smaller humanoid creature"
+duration = "Concentration, up to 1 min./level"
+saving_throw = "Fortitude negates"
+power_resistance = true
+power_points = 7
+augment = "+1 max target size category per +2 PP; +1 save DC per +2 PP."
+summary = "Telekinetically puppet a Medium or smaller humanoid's limbs using your Int mod in place of its Str/Dex (move action to direct; 2006-02 Errata)."
+page = 86
+
+[[powers]]
+id = "Control Flames"
+name = "Control Flames"
+discipline = "Psychokinesis"
+descriptors = ["Fire"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One nonmagical fire source, see text"
+duration = "Concentration, up to 1 min./level"
+saving_throw = "See text"
+power_resistance = false
+power_points = 1
+augment = "+1 fire size step (increasing damage die up to Gargantuan) per +2 PP."
+summary = "Animate, expand, or shrink one nonmagical Fine-to-Small fire source within Medium range (up to 1d6 fire damage on contact)."
+page = 86
+
+[[powers]]
+id = "Control Light"
+name = "Control Light"
+discipline = "Psychokinesis"
+descriptors = ["Light"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "9 + 3/level 10-ft. cubes"
+duration = "Concentration, up to 1 min./level, or 1 round"
+power_resistance = false
+power_points = 1
+summary = "Raise or lower ambient illumination from darkness (0% visibility) up to 200% brightness (granting +1 circumstance Spot) across 10-ft. cubes."
+page = 87
+
+[[powers]]
+id = "Control Object"
+name = "Control Object"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 1 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One unattended object weighing up to 100 lbs"
+duration = "Concentration, up to 1 round/level"
+power_resistance = false
+power_points = 1
+augment = "+25 lb. max weight per +1 PP."
+summary = "Telekinetically animate one unattended object up to 100 lb. (move 20 ft., hardness retained, slam 1d6 + Int mod)."
+page = 88
+
+[[powers]]
+id = "Control Sound"
+name = "Control Sound"
+discipline = "Psychokinesis"
+descriptors = ["Sonic"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory; see text"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One sound or mixture of related sounds"
+duration = "Concentration, up to 1 min./level"
+power_resistance = false
+power_points = 3
+summary = "Reshape, mute, amplify, or replace existing sounds (up to silence or shattering glass in a 10-ft. radius)."
+page = 88
+
+[[powers]]
+id = "Correspond"
+name = "Correspond"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Mental"
+manifesting_time = "10 minutes"
+range = "See text"
+target_or_area = "One creature with an Intelligence of 3 or higher"
+duration = "1 round/level"
+power_resistance = false
+power_points = 7
+summary = "Exchange short mental messages (up to 25 words/round) across any distance or planar boundary with a previously contacted creature (Int 3+)."
+page = 88
+
+[[powers]]
+id = "Create Sound"
+name = "Create Sound"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+descriptors = ["Sonic"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory; see text"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Sounds -see text"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 1
+summary = "Generate chosen sounds at a fixed or moving point in Close range, up to the volume of 4 shouting humans per manifester level."
+page = 89
+
+[[powers]]
+id = "Crisis of Breath"
+name = "Crisis of Breath"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 3 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One breathing humanoid creature"
+duration = "1 round/level"
+saving_throw = "Will negates, Fortitude partial, see text"
+power_resistance = true
+power_points = 5
+augment = "Spend +2/+4 PP to expand valid creature types; +1 save DC per +2 PP."
+summary = "Expel a humanoid's air and halt automatic breathing: target must spend standard actions and pass escalating Fortitude saves each round or begin suffocating (0 hp, dying next round)."
+page = 89
+
+[[powers]]
+id = "Crisis of Life"
+name = "Crisis of Life"
+discipline = "Telepathy"
+descriptors = ["Death", "Mind-Affecting"]
+classes = { "Telepath" = 7 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One creature"
+duration = "Instantaneous"
+saving_throw = "Fortitude partial, see text"
+power_resistance = true
+power_points = 13
+augment = "+1 max HD instant-kill cap per +1 PP (+1 save DC and +1d6 partial damage per +2 PP)."
+summary = "Stop a creature's heart: target of <= 11 HD dies instantly on a failed Fortitude save, or takes 7d6 damage if >11 HD or on a successful save."
+page = 89
+
+[[powers]]
+id = "Crystal Shard"
+name = "Crystal Shard"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory and mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Ray"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 1
+augment = "+1d6 piercing damage per +1 PP."
+summary = "Launch a razor-sharp ectoplasmic crystal ray dealing 1d6 piercing damage on a ranged touch hit (ignores power resistance)."
+page = 89
+
+[[powers]]
+id = "Crystallize"
+name = "Crystallize"
+discipline = "Metacreativity"
+classes = { "Shaper" = 6 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One living creature"
+duration = "Permanent"
+saving_throw = "Fortitude negates"
+power_resistance = true
+power_points = 11
+augment = "+1 save DC per +2 PP."
+summary = "Permanently petrify a living creature's flesh and fluids into solid crystal (hardness 8)."
+page = 90
+
+[[powers]]
+id = "Danger Sense"
+name = "Danger Sense"
+discipline = "Clairsentience"
+classes = { "Psion" = 3, "Psychic Warrior" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level (D)"
+power_resistance = false
+power_points = 5
+augment = "Spend +3 PP to gain Uncanny Dodge, or +6 PP to gain both Uncanny Dodge and Improved Uncanny Dodge."
+summary = "Gain +4 insight bonus on Reflex saves to avoid traps and +4 insight bonus to AC against attacks by traps."
+page = 90
+
+[[powers]]
+id = "Darkvision, Psionic"
+name = "Darkvision, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 3, "Psychic Warrior" = 2, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level"
+power_resistance = false
+power_points = 5
+summary = "Psion/Wilder 5 PP, Psychic Warrior 3 PP: see 60 ft. in total darkness (black and white)."
+page = 90
+
+[[powers]]
+id = "Daze, Psionic"
+name = "Daze, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Material and mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One humanoid creature with 4HD or less"
+duration = "1 round"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "+1 max target HD per +1 PP."
+summary = "Cloud the mind of one humanoid of 4 HD or less so it takes no actions for 1 round."
+page = 90
+
+[[powers]]
+id = "Death Urge"
+name = "Death Urge"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One living creature"
+duration = "1 round"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 7
+augment = "+1 round duration and +2 save DC per +4 PP."
+summary = "Compel a living target on its next turn to attack itself automatically with a confirmed critical hit (or plunge into the deadliest adjacent hazard)."
+page = 90
+
+[[powers]]
+id = "Deceleration"
+name = "Deceleration"
+discipline = "Psychoportation"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One Medium or smaller creature"
+duration = "1 min./level"
+saving_throw = "Reflex negates"
+power_resistance = true
+power_points = 1
+augment = "+1 max target size category per +2 PP."
+summary = "Warp space around a Medium or smaller foe, halving all of its movement speeds."
+page = 90
+
+[[powers]]
+id = "Decerebrate"
+name = "Decerebrate"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One living creature"
+duration = "Instantaneous"
+saving_throw = "Fortitude negates"
+power_resistance = true
+power_points = 13
+summary = "Teleport away a portion of a living target's brainstem: victim becomes blind, deaf, comatose, and helpless, dying of dehydration in 1d4 days unless restored."
+page = 90
+
+[[powers]]
+id = "Deja Vu"
+name = "Deja Vu"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One creature"
+duration = "1 round"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "+1 save DC per +2 PP."
+summary = "Force target to repeat the exact actions it took on its previous turn (or lose its turn dazed if impossible)."
+page = 91
+
+[[powers]]
+id = "Demoralize"
+name = "Demoralize"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental and olfactory"
+manifesting_time = "1 standard action"
+range = "30 ft."
+target_or_area = "30-ft.-radius spread centered on you"
+duration = "1 min./level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "+5 ft. radius and +1 save DC per +2 PP."
+summary = "Fill enemies within a 30-ft.-radius spread with self-doubt, rendering failed savers shaken (-2 attacks, saves, skill/ability checks)."
+page = 91
+
+[[powers]]
+id = "Destiny Dissonance"
+name = "Destiny Dissonance"
+discipline = "Clairsentience"
+classes = { "Seer" = 1 }
+display = "Material and mental"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "1 round/level"
+power_resistance = true
+power_points = 1
+summary = "Melee touch overwhelms foe with fractured timelines, rendering it sickened (-2 attack, damage, saves, skills, abilities) for 1 round/level with no save."
+page = 91
+
+[[powers]]
+id = "Detect Hostile Intent"
+name = "Detect Hostile Intent"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Psychic Warrior" = 2, "Wilder" = 2 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "30 ft."
+target_or_area = "30-ft.-radius emanation centered on you"
+duration = "10 min./level (D)"
+power_resistance = false
+power_points = 3
+summary = "Sense the presence and direction of any creatures harboring active hostile intent within 30 ft., and cannot be surprised or caught flat-footed by them."
+page = 91
+
+[[powers]]
+id = "Detect Psionics"
+name = "Detect Psionics"
+discipline = "Clairsentience"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "60 ft."
+target_or_area = "Cone-shaped emanation centered on you"
+duration = "Concentration, up to 1 min./level (D)"
+power_resistance = false
+power_points = 1
+summary = "Sense psionic (and magical under transparency) auras, aura count, and discipline strength in a 60-ft. cone over 1–3 rounds of concentration."
+page = 91
+
+[[powers]]
+id = "Detect Remote Viewing"
+name = "Detect Remote Viewing"
+discipline = "Clairsentience"
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Mental and visual"
+manifesting_time = "1 standard action"
+range = "40 ft."
+target_or_area = "40-ft.-radius emanation centered on you"
+duration = "24 hours"
+power_resistance = false
+power_points = 7
+summary = "Become immediately aware of any scrying or remote-viewing sensors within 40 ft.; win an opposed ML check to glimpse the viewer's identity and distance."
+page = 92
+
+[[powers]]
+id = "Detect Teleportation"
+name = "Detect Teleportation"
+discipline = "Clairsentience"
+classes = { "Nomad" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "40 ft."
+target_or_area = "40-ft.-radius emanation centered on you"
+duration = "Concentration, up to 1 minute (D)"
+power_resistance = false
+power_points = 1
+augment = "Spend +2 PP to expand detection radius to Medium range (100 ft. + 10 ft./level)."
+summary = "Sense the occurrence and origin/arrival point of any teleportation effect within 40 ft."
+page = 92
+
+[[powers]]
+id = "Dimension Door, Psionic (XPH)"
+name = "Dimension Door, Psionic"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Psion" = 4, "Psychic Warrior" = 4, "Wilder" = 4 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Long (400 ft. + 40 ft./level)"
+target_or_area = "You and touched objects or other touched willing creatures (see text)"
+duration = "Instantaneous"
+saving_throw = "None and Will negates (object)"
+power_resistance = true
+power_points = 7
+augment = "Spend +6 PP to manifest as a move action."
+summary = "Instantly transfer yourself and up to a heavy load (plus 1 Medium willing creature per 3 levels) to any spot within Long range; ends your turn's actions."
+page = 92
+
+[[powers]]
+id = "Dimension Slide"
+name = "Dimension Slide"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Psychic Warrior" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "You (see text)"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 5
+augment = "Spend +4 PP to manifest as a move action."
+summary = "Teleport yourself and up to a medium load to any spot within Close range to which you have line of sight (does not end your remaining actions)."
+page = 92
+
+[[powers]]
+id = "Dimension Swap"
+name = "Dimension Swap"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Nomad" = 2, "Psychic Warrior" = 2 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "You and one ally in range, or any two allies in range, see text."
+duration = "Instantaneous"
+saving_throw = "Will negates (harmless, object)"
+power_resistance = true
+power_points = 3
+augment = "+1 max target size category per +2 PP."
+summary = "Instantly swap positions between yourself and a willing Large-or-smaller ally (or between two willing allies) within Close range."
+page = 93
+
+[[powers]]
+id = "Dimensional Anchor, Psionic"
+name = "Dimensional Anchor, Psionic"
+discipline = "Psychoportation"
+classes = { "Nomad" = 4 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "Ray"
+duration = "1 min./level"
+power_resistance = true
+power_points = 7
+summary = "Green ray (ranged touch) bars target from all astral, ethereal, and teleportation travel for 1 min./level."
+page = 93
+
+[[powers]]
+id = "Disable"
+name = "Disable"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "20 ft."
+target_or_area = "Cone-shaped emanation centered on you"
+duration = "1 min./level (D)"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "+1 max HD affected per +1 PP (+5 ft. range and +1 save DC per +2 PP)."
+summary = "Compel up to 4 HD of creatures in a 20-ft. cone (lowest HD first) to believe they are disabled at 0 hp, avoiding strenuous actions."
+page = 93
+
+[[powers]]
+id = "Disintegrate, Psionic"
+name = "Disintegrate, Psionic"
+discipline = "Psychoportation"
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Auditory, material, and visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "Ray"
+duration = "Instantaneous"
+saving_throw = "Fortitude partial (object)"
+power_resistance = true
+power_points = 11
+augment = "+2d6 failed-save damage per +1 PP (+1 save DC per +2d6)."
+summary = "Ranged touch ray deals 22d6 damage (5d6 on a successful Fortitude save), reducing targets dropped to <= 0 hp (or a 10-ft. cube of matter) to fine dust."
+page = 93
+
+[[powers]]
+id = "Dismiss Ectoplasm"
+name = "Dismiss Ectoplasm"
+discipline = "Metacreativity"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "30-ft.-radius burst"
+duration = "Instantaneous"
+saving_throw = "Will negates (see text)"
+power_resistance = false
+power_points = 5
+summary = "Dispel or dismiss ectoplasmic creations, astral constructs, and cocoons in a 30-ft.-radius burst (1d20 + ML vs. DC 11 + creator ML)."
+page = 94
+
+[[powers]]
+id = "Dismissal, Psionic"
+name = "Dismissal, Psionic"
+discipline = "Psychoportation"
+classes = { "Nomad" = 4 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One extraplanar creature"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 7
+augment = "+1 save DC per +2 PP."
+summary = "Force one extraplanar creature back to its native plane (Will save DC = power DC - target HD + your ML)."
+page = 94
+
+[[powers]]
+id = "Dispel Psionics"
+name = "Dispel Psionics"
+discipline = "Psychokinesis"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One manifester, creature, or object; or 20-ft.-radius burst"
+duration = "Instantaneous or 1d4 rounds; see text"
+power_resistance = false
+power_points = 5
+augment = "+2 to dispel check cap and bonus per +1 PP (up to +20 max at +5 PP)."
+summary = "End ongoing powers on a target, in a 20-ft. burst, or suppress a psionic item for 1d4 rounds (dispel check 1d20 + min(ML, +10) vs. DC 11 + effect ML)."
+page = 94
+
+[[powers]]
+id = "Dispelling Buffer"
+name = "Dispelling Buffer"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 6, "Psychic Warrior" = 6 }
+display = "Material and olfactory"
+manifesting_time = "1 standard action"
+range = "Personal or Close"
+target_or_area = "You or one willing creature or one object-total weight up to 100/level lbs"
+duration = "1 hour/level (D)"
+power_resistance = true
+power_points = 11
+summary = "Shield subject so all ongoing powers on it add +5 to their dispel DCs against Dispel Psionics or Dispel Magic."
+page = 95
+
+[[powers]]
+id = "Dissipating Touch"
+name = "Dissipating Touch"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature or object touched"
+duration = "Instantaneous"
+power_resistance = true
+power_points = 1
+augment = "+1d6 damage per +1 PP."
+summary = "Melee touch disperses surface matter to deal 1d6 damage."
+page = 95
+
+[[powers]]
+id = "Dissolving Touch"
+name = "Dissolving Touch"
+discipline = "Psychometabolism"
+descriptors = ["Acid"]
+classes = { "Psychic Warrior" = 2 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature or object touched"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 3
+augment = "+1d6 acid damage per +2 PP."
+summary = "Melee touch, claw, or bite oozes acid dealing 4d6 acid damage (ignores power resistance)."
+page = 95
+
+[[powers]]
+id = "Dissolving Weapon"
+name = "Dissolving Weapon"
+discipline = "Psychometabolism"
+descriptors = ["Acid"]
+classes = { "Psychic Warrior" = 2 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "One held weapon"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 3
+augment = "+1d6 acid damage per +2 PP."
+summary = "Charge one held weapon with corrosive acid so its next successful hit deals +4d6 acid damage (discharges on hit)."
+page = 95
+
+[[powers]]
+id = "Distract"
+name = "Distract"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Concentration, up to 1 min./level (D)"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+summary = "Impose a -4 penalty on Concentration, Listen, Search, and Spot checks on one target while you concentrate."
+page = 96
+
+[[powers]]
+id = "Divert Teleport"
+name = "Divert Teleport"
+discipline = "Psychoportation"
+subdiscipline = "Teleportation"
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Visual"
+manifesting_time = "1 immediate action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "A circle, centered on you, with a radius of (10/level+50) ft."
+duration = "10 min./level (D)"
+saving_throw = "Will negates (foils diversion)"
+power_resistance = true
+power_points = 13
+summary = "Immediate action: sense an incoming or outgoing teleportation within (50 + 10/level) ft. and redirect its destination anywhere you choose within that radius (Will or opposed ML check negates)."
+page = 96
+
+[[powers]]
+id = "Divination, Psionic"
+name = "Divination, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Mental and visual"
+manifesting_time = "10 minutes"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 7
+summary = "Receive a useful piece of advice regarding a specific goal, event, or activity occurring within 1 week (base chance 70% + 1%/ML, max 90%)."
+page = 96
+
+[[powers]]
+id = "Dominate, Psionic"
+name = "Dominate, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 4 }
+display = "Mental"
+manifesting_time = "1 round"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One humanoid creature"
+duration = "Concentration"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 7
+augment = "Spend +2/+4 PP to affect broader creature types; spend +1 PP for 1 hour/level, +2 PP for 1 day/level, or +4 PP for 1 day/level without concentration; +1 save DC per +2 PP; +1 extra target per +2 PP."
+summary = "Telepathically control the actions of one humanoid while concentrating (Will save at +2 if forced against its nature; 100 XP if augmented to >=1 day)."
+page = 96
+
+[[powers]]
+id = "Dream Travel"
+name = "Dream Travel"
+discipline = "Psychoportation"
+classes = { "Nomad" = 7 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "You and up to 1/level touched creatures"
+duration = "1 hour/level (D)"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 13
+augment = "+1 bonus on Will saves in dreamscape per +1 PP."
+summary = "Carry yourself and up to 1 touched creature/level through the region of dreams to emerge physically near a creature or locale after 1d4 hours (Will DC 25 if dreaming monster attacks)."
+page = 96
+
+[[powers]]
+id = "Duodimensional Claw"
+name = "Duodimensional Claw"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 3 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 5
+summary = "Flatten one claw into a razor-sharp two-dimensional edge, increasing its critical threat range to 18–20 (does not stack with Keen or Improved Critical)."
+page = 97
+
+[[powers]]
+id = "Ecto Protection"
+name = "Ecto Protection"
+discipline = "Metacreativity"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One astral construct you manifest"
+duration = "1 min./level"
+power_resistance = false
+power_points = 1
+augment = "+1 save bonus and +1 dispel resistance per +2 PP."
+summary = "Reinforce one manifested astral construct with +1 bonus on saves and +1 bonus to your ML against Dispel Psionics or Dismiss Ectoplasm."
+page = 97
+
+[[powers]]
+id = "Ectoplasmic Cocoon"
+name = "Ectoplasmic Cocoon"
+discipline = "Metacreativity"
+classes = { "Shaper" = 3 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One medium or smaller creature"
+duration = "1 round/level (D)"
+saving_throw = "Reflex negates"
+power_resistance = false
+power_points = 5
+augment = "+1 save DC per +2 PP; +1 max target size category per +2 PP."
+summary = "Encase a Medium or smaller foe in writhing ectoplasm (hardness 8, hp = 20 + 2/ML), rendering it helpless and unable to see out or manifest with displays."
+page = 97
+
+[[powers]]
+id = "Ectoplasmic Cocoon, Mass"
+name = "Ectoplasmic Cocoon, Mass"
+discipline = "Metacreativity"
+classes = { "Shaper" = 7 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "20-ft.-radius burst"
+duration = "1 hour/level (D)"
+saving_throw = "Reflex negates"
+power_resistance = false
+power_points = 13
+augment = "+5 ft. burst radius per +2 PP."
+summary = "Encase all creatures entirely inside a 20-ft.-radius burst in ectoplasmic cocoons for 1 hour/level."
+page = 97
+
+[[powers]]
+id = "Ectoplasmic Form"
+name = "Ectoplasmic Form"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 3, "Psychic Warrior" = 3 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 5
+summary = "Convert yourself and gear into translucent ectoplasm: gain DR 10/psionics, immunity to poison and critical hits, AC armor lost, fly 20 ft. (perfect), pass through tiny cracks,manifest only with Concentration DC 20 + power level."
+page = 97
+
+[[powers]]
+id = "Ectoplasmic Shambler"
+name = "Ectoplasmic Shambler"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 5, "Wilder" = 5 }
+display = "Auditory, material, and olfactory"
+manifesting_time = "1 round"
+range = "Long (400 ft. + 40 ft./level)"
+target_or_area = "One ectoplasmic manifestation of a size equal to ten 10-ft. cubes (S)"
+duration = "1 min./level"
+power_resistance = false
+power_points = 9
+summary = "Conjure an ephemeral 10-cube ectoplasmic mass (move 10 ft.): creatures inside suffer -4 Listen/Spot, 1 hp/2 ML damage per round, and Concentration DC 15 + power level to cast/manifest."
+page = 98
+
+[[powers]]
+id = "Ego Whip"
+name = "Ego Whip"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One creature"
+duration = "Instantaneous"
+saving_throw = "Will half, see text"
+power_resistance = true
+power_points = 3
+augment = "+1d4 Cha damage and +2 save DC per +4 PP."
+summary = "Mental lashing deals 1d4 Charisma damage (Will half, min 1) and dazes a failed saver for 1 round."
+page = 98
+
+[[powers]]
+id = "Elfsight"
+name = "Elfsight"
+discipline = "Psychometabolism"
+classes = { "Psion" = 2, "Psychic Warrior" = 1, "Wilder" = 2 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level"
+power_resistance = false
+power_points = 3
+summary = "Psion/Wilder 3 PP, Psychic Warrior 1 PP: gain low-light vision, +2 bonus on Search and Spot checks, and automatic Search check within 5 ft. of secret doors."
+page = 98
+
+[[powers]]
+id = "Empathic Feedback"
+name = "Empathic Feedback"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 4, "Psychic Warrior" = 3, "Wilder" = 4 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 7
+augment = "+1 max empathic feedback damage per hit per +1 PP."
+summary = "Psion/Wilder 7 PP, Psychic Warrior 5 PP: melee attackers striking you take untyped empathic damage equal to damage dealt up to 5 points per hit (mind-affecting)."
+page = 98
+
+[[powers]]
+id = "Empathic Transfer"
+name = "Empathic Transfer"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 2, "Psychic Warrior" = 2 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Willing creature touched"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 3
+augment = "+2d10 max hp healed per +1 PP (up to 10d10)."
+summary = "Heal a willing touched creature up to 2d10 hp while taking half that healed amount yourself as nonlethal damage (or transfer 1 poison/disease for +6 PP)."
+page = 98
+
+[[powers]]
+id = "Empathic Transfer, Hostile (XPH)"
+name = "Empathic Transfer, Hostile"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psychic Warrior" = 3, "Telepath" = 3 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "Instantaneous"
+saving_throw = "Will half"
+power_resistance = true
+power_points = 5
+augment = "+10 max damage transferred per +1 PP (up to 90); spend +6 PP to discharge in a 20-ft. spread around you."
+summary = "Melee touch transfers up to 50 points of your own hp damage to the struck foe (Will half) while healing you the exact amount taken by the foe."
+page = 99
+
+[[powers]]
+id = "Empathy"
+name = "Empathy"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "30 ft."
+target_or_area = "30-ft.-radius spread centered on you"
+duration = "Concentration, up to 1 min./level (D)"
+power_resistance = false
+power_points = 1
+augment = "+5 ft. radius per +1 PP; spend +2 PP to increase duration to 1 hour/level (no concentration)."
+summary = "Sense basic surface emotions, drives, and needs of visible creatures in a 30-ft. spread, granting +2 insight on Bluff, Diplomacy, Intimidate, and Sense Motive."
+page = 99
+
+[[powers]]
+id = "Empty Mind"
+name = "Empty Mind"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round"
+power_resistance = false
+power_points = 1
+augment = "+1 Will save bonus per +2 PP."
+summary = "Immediate action: gain a +2 bonus on all Will saving throws until your next turn."
+page = 99
+
+[[powers]]
+id = "Energy Adaptation"
+name = "Energy Adaptation"
+discipline = "Psychometabolism"
+classes = { "Psion" = 4, "Psychic Warrior" = 4, "Wilder" = 4 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 7
+augment = "Spend +4 PP to manifest as an immediate action."
+summary = "Gain resistance 10 against acid, cold, electricity, fire, and sonic damage ( rises to 20 at ML 9th, 30 at ML 13th)."
+page = 99
+
+[[powers]]
+id = "Energy Adaptation, Specified"
+name = "Energy Adaptation, Specified"
+discipline = "Psychometabolism"
+classes = { "Psion" = 2, "Psychic Warrior" = 2, "Wilder" = 2 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 3
+augment = "Spend +4 PP to manifest as an immediate action."
+summary = "Gain resistance 10 against one chosen energy type (acid, cold, electricity, fire, or sonic; rises to 20 at ML 9th, 30 at ML 13th)."
+page = 100
+
+[[powers]]
+id = "Energy Ball"
+name = "Energy Ball"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 4 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Long (400 ft. + 40 ft./level)"
+target_or_area = "20-ft.-radius spread"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 7
+augment = "+1d6 damage per +1 PP (+1 save DC per +2d6)."
+summary = "Detonate a 20-ft.-radius spread of cold (+1/die, Fort half), electricity (+2 DC & ML vs. PR, Reflex half), fire (+1/die, Reflex half), or sonic (-1/die ignores hardness, Reflex half) for 7d6 damage."
+page = 100
+
+[[powers]]
+id = "Energy Bolt"
+name = "Energy Bolt"
+discipline = "Psychokinesis"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "120 ft."
+target_or_area = "120-ft. line"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 5
+augment = "+1d6 damage per +1 PP (+1 save DC per +2d6)."
+summary = "Project a 120-ft. line of chosen cold, electricity, fire, or sonic energy dealing 5d6 damage."
+page = 100
+
+[[powers]]
+id = "Energy Burst"
+name = "Energy Burst"
+discipline = "Psychokinesis"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "40 ft."
+target_or_area = "40-ft.-radius burst centered on you"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 5
+augment = "+1d6 damage per +1 PP (+1 save DC per +2d6)."
+summary = "Radiate a 40-ft.-radius burst centered on yourself (excluding you) dealing 5d6 chosen cold, electricity, fire, or sonic damage."
+page = 101
+
+[[powers]]
+id = "Energy Cone"
+name = "Energy Cone"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 3 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "60 ft."
+target_or_area = "Cone-shaped spread"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 5
+augment = "+1d6 damage per +1 PP (+1 save DC per +2d6)."
+summary = "Project a 60-ft. cone of chosen cold, electricity, fire, or sonic energy dealing 5d6 damage."
+page = 101
+
+[[powers]]
+id = "Energy Conversion"
+name = "Energy Conversion"
+discipline = "Psychometabolism"
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Personal and Close, see text"
+target_or_area = "Ray, see text"
+duration = "10 min./level"
+power_resistance = true
+power_points = 13
+summary = "Absorb acid, cold, electricity, fire, and sonic damage via Energy Adaptation (up to 3 x ML points stored) and fire stored energy back as ranged touch rays."
+page = 101
+
+[[powers]]
+id = "Energy Current"
+name = "Energy Current"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 5 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Any two creatures who are no more than 15 ft. apart"
+duration = "Concentration, up to 1 round/level"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 9
+augment = "+1d6 primary damage per +1 PP (+1 save DC per +2d6); +1 secondary target within 15 ft. per +4 PP."
+summary = "Arc chosen cold, electricity, fire, or sonic energy each round for 9d6 damage to a primary target and half damage to a secondary target within 15 ft. while concentrating."
+page = 101
+
+[[powers]]
+id = "Energy Missile (XPH)"
+name = "Energy Missile"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 2 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "Up to five creatures or objects, no two targets can be more than 15 ft. apart"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 3
+augment = "+1d6 damage and +1 save DC per +1 PP."
+summary = "Strike up to 5 targets within 15 ft. of each other for 3d6 chosen cold, electricity, fire, or sonic damage (XPH original: +1 DC per +1 PP)."
+page = 102
+
+[[powers]]
+id = "Energy Push"
+name = "Energy Push"
+discipline = "Psychokinesis"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "Ray"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 3
+augment = "+1d6 damage (both blast and wall impact) and +1 save DC per +2 PP."
+summary = "Blast one target with chosen cold, electricity, fire, or sonic energy for 2d6 damage; failed save triggers Str check (DC = damage dealt) or pushes target back 5 ft. (+5 ft./5 points over, +2d6 wall impact)."
+page = 102
+
+[[powers]]
+id = "Energy Ray"
+name = "Energy Ray"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Ray"
+duration = "Instantaneous"
+power_resistance = true
+power_points = 1
+augment = "+1d6 energy damage per +1 PP."
+summary = "Ranged touch ray of chosen cold (+1/die), electricity (+3 attack vs. metal), fire (+1/die), or sonic (-1/die ignores hardness) deals 1d6 energy damage."
+page = 103
+
+[[powers]]
+id = "Energy Retort"
+name = "Energy Retort"
+discipline = "Psychokinesis"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal and Close, see text"
+target_or_area = "You and creature or object attacking you, see text"
+duration = "1 min./level"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 5
+augment = "+1 minute duration per +1 PP."
+summary = "Wreathe yourself in potential energy: each round, an ectoplasmic tendril lashes the first attacker within Close range who hits you for 4d6 chosen cold, electricity, fire, or sonic damage."
+page = 103
+
+[[powers]]
+id = "Energy Stun (XPH)"
+name = "Energy Stun"
+discipline = "Psychokinesis"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "5-ft.-radius burst"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 3
+augment = "+1d6 damage and +1 save DC per +1 PP."
+summary = "5-ft.-radius burst of chosen cold, electricity, fire, or sonic energy deals 1d6 damage; creatures failing their initial save must pass a Will save or be stunned 1 round (XPH original: +1 DC per +1 PP)."
+page = 104
+
+[[powers]]
+id = "Energy Wall"
+name = "Energy Wall"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "Opaque sheet of energy up to 20/level ft. long or a ring of energy with a radius of up to 5 ft./2 levels ft"
+duration = "Concentration, plus 1 round/level"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = false
+power_points = 5
+summary = "Create an opaque sheet or ring of chosen cold, electricity, fire, or sonic energy dealing 2d6 within 10 ft., 1d6 at 10–20 ft., and 2d6 + ML to creatures passing through."
+page = 104
+
+[[powers]]
+id = "Energy Wave"
+name = "Energy Wave"
+discipline = "Psychokinesis"
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "120 ft."
+target_or_area = "Cone-shaped spread"
+duration = "Instantaneous"
+saving_throw = "Reflex half or Fortitude half, see text"
+power_resistance = true
+power_points = 13
+augment = "+1d6 damage per +1 PP (+1 save DC per +2d6)."
+summary = "Unleash a 120-ft. cone of chosen cold, electricity, fire, or sonic energy dealing 13d6 damage."
+page = 104
+
+[[powers]]
+id = "Entangling Ectoplasm"
+name = "Entangling Ectoplasm"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One medium or smaller creature"
+duration = "5 rounds"
+power_resistance = false
+power_points = 1
+augment = "+1 max target size category per +2 PP."
+summary = "Ranged touch hurls ectoplasmic goo entangling a Medium or smaller target for 5 rounds (-2 attack, -4 Dex, half speed; no save)."
+page = 104
+
+[[powers]]
+id = "Eradicate Invisibility"
+name = "Eradicate Invisibility"
+discipline = "Psychokinesis"
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "50 ft."
+target_or_area = "You and all invisible creatures and objects in a 50-ft.-radius burst centered on you"
+duration = "Instantaneous"
+saving_throw = "Reflex negates"
+power_resistance = false
+power_points = 5
+augment = "+5 ft. burst radius per +1 PP."
+summary = "50-ft.-radius burst negates all invisibility effects on failed Reflex saves (does not affect Cloud Mind)."
+page = 105
+
+[[powers]]
+id = "Escape Detection"
+name = "Escape Detection"
+discipline = "Clairsentience"
+classes = { "Psychic Warrior" = 3, "Seer" = 3 }
+display = "None"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level"
+power_resistance = false
+power_points = 5
+summary = "Ward yourself and gear so Clairsentience/Divination scrying and detection powers fail unless the caster passes a level check (1d20 + ML vs. DC 13 + your ML, max DC 23)."
+page = 105
+
+[[powers]]
+id = "Ethereal Jaunt, Psionic"
+name = "Ethereal Jaunt, Psionic"
+discipline = "Psychoportation"
+classes = { "Nomad" = 7 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 13
+summary = "Shift yourself and gear onto the Ethereal Plane for 1 round/level (coexistent with Material Plane)."
+page = 105
+
+[[powers]]
+id = "Etherealness, Psionic"
+name = "Etherealness, Psionic"
+discipline = "Psychoportation"
+classes = { "Psion" = 9, "Wilder" = 9 }
+display = "None"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "You and 1/3 levelsother willing creatures, all target must be linked by joining hands."
+duration = "1 min./level (D)"
+power_resistance = true
+power_points = 17
+summary = "Shift yourself and up to 1 hand-linked willing creature per 3 levels onto the Ethereal Plane for 1 min./level."
+page = 105
+
+[[powers]]
+id = "Evade Burst"
+name = "Evade Burst"
+discipline = "Psychometabolism"
+classes = { "Psion" = 7, "Psychic Warrior" = 3, "Wilder" = 7 }
+display = "Material"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 13
+augment = "Spend +4 PP to also take only half damage on a failed Reflex save."
+summary = "Psion/Wilder 13 PP, Psychic Warrior 5 PP (immediate action): take 0 damage instead of half when succeeding on a Reflex save against an area effect."
+page = 105
+
+[[powers]]
+id = "Exhalation of the Black Dragon"
+name = "Exhalation of the Black Dragon"
+discipline = "Psychometabolism"
+descriptors = ["Acid"]
+classes = { "Psychic Warrior" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Ray"
+duration = "Instantaneous"
+power_resistance = true
+power_points = 5
+augment = "+1d6 acid damage per +2 PP."
+summary = "Spit vitriolic acid as a Close-range touch ray dealing 3d6 acid damage."
+page = 105
+
+[[powers]]
+id = "Expansion"
+name = "Expansion"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 1 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 1
+augment = "Spend +6 PP to grow by two size categories (+4 Str, -4 Dex); spend +2 PP for 10 min./level duration; spend +2 PP to manifest as a swift action."
+summary = "Grow by one size category (doubling dimensions, +2 size Str, -2 size Dex, -1 size AC/attack, expanded reach and weapon dice; gear resizes)."
+page = 105
+
+[[powers]]
+id = "Fabricate, Greater Psionic"
+name = "Fabricate, Greater Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 6 }
+display = "Material"
+manifesting_time = "see text"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Up to 100/level cu. ft; see text"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 11
+summary = "Convert up to 100 cu. ft./level of raw materials (10 cu. ft./level for mineral) into finished items of the same material (Craft check required for complex goods)."
+page = 106
+
+[[powers]]
+id = "Fabricate, Psionic"
+name = "Fabricate, Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 4 }
+display = "Material"
+manifesting_time = "see text"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Up to 10/level cu. ft; see text"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 7
+summary = "Convert up to 10 cu. ft./level of raw materials (1 cu. ft./level for mineral) into finished items of the same material (Craft check required for complex goods)."
+page = 106
+
+[[powers]]
+id = "False Sensory Input"
+name = "False Sensory Input"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 3 }
+display = "Mental"
+manifesting_time = "1 round"
+range = "Long (400 ft. + 40 ft./level)"
+target_or_area = "One creature"
+duration = "Concentration, up to 1 min./level (D)"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 5
+augment = "+1 additional target within 15 ft. per +2 PP (+1 save DC per +2 PP)."
+summary = "Falsify one chosen sensory stream (sight, sound, smell, taste, or touch) perceived by the target while concentrating."
+page = 106
+
+[[powers]]
+id = "Far Hand"
+name = "Far Hand"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "A nonmagical, unattended object weighing up to 5 pounds"
+duration = "Concentration, up to 1 minute"
+power_resistance = false
+power_points = 1
+augment = "+5 ft. range per +2 PP; +2 lb. max weight per +1 PP."
+summary = "Telekinetically lift and move an unattended nonmagical object weighing up to 5 lb. up to 15 ft. per move action."
+page = 106
+
+[[powers]]
+id = "Fate Link"
+name = "Fate Link"
+discipline = "Clairsentience"
+classes = { "Seer" = 3 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Any two living creatures that are initially no more than 30 ft. apart."
+duration = "10 min./level"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 5
+augment = "+1 save DC per +2 PP."
+summary = "Bind two living creatures within 30 ft. (both must fail Will saves): whenever either loses hp or dies, the other suffers identical hp loss or negative levels."
+page = 107
+
+[[powers]]
+id = "Fate of One"
+name = "Fate of One"
+discipline = "Clairsentience"
+classes = { "Seer" = 7 }
+display = "Mental and visual"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 13
+summary = "Immediate action: reroll one saving throw, attack roll, or skill check you just rolled before the result takes effect (must keep the reroll)."
+page = 107
+
+[[powers]]
+id = "Feat Leech"
+name = "Feat Leech"
+discipline = "Clairsentience"
+classes = { "Psion" = 2, "Psychic Warrior" = 2, "Wilder" = 2 }
+display = "Mental and visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "1 min./level"
+saving_throw = "Will negates, see text"
+power_resistance = true
+power_points = 3
+augment = "+1 save DC per +2 PP."
+summary = "Melee touch temporarily steals access to a creature's psionic and metapsionic feats (you meet prerequisites if <= your own; target loses them until duration ends or >Close apart; Will negates on unwilling)."
+page = 107
+
+[[powers]]
+id = "Fiery Discorporation"
+name = "Fiery Discorporation"
+discipline = "Psychokinesis"
+descriptors = ["Fire"]
+classes = { "Kineticist" = 5 }
+display = "Visual"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous and up to 1 day, see text"
+power_resistance = false
+power_points = 9
+augment = "+1 bonus on your discorporation Will check per +3 PP."
+summary = "Immediate action within 30 ft. of open flame when lethal damage drops you to <= 0 hp: pass Will DC 25 to discorporate into the flame and reform whole at full hp beside a flame within 24 hours."
+page = 107
+
+[[powers]]
+id = "Fission"
+name = "Fission"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 7 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "Duplicate of yourself"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 13
+summary = "Split into two identical physical bodies: duplicate acts independently at your ML - 2 (sharing your current PP pool and nonpsionic gear; no negative level on rejoin unless duplicate dies — 2006-02 Errata)."
+page = 107
+
+[[powers]]
+id = "Float"
+name = "Float"
+discipline = "Psychoportation"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 1
+summary = "Buoyantly support yourself in water or liquid, granting a 10-ft. swim speed (or +10 ft. to existing swim speed)."
+page = 108
+
+[[powers]]
+id = "Fly, Psionic"
+name = "Fly, Psionic"
+discipline = "Psychoportation"
+classes = { "Nomad" = 4 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 7
+summary = "Fly at a speed of 60 ft. (40 ft. in medium/heavy armor or medium/heavy load) with good maneuverability, descending slowly if dispelled."
+page = 108
+
+[[powers]]
+id = "Force Screen"
+name = "Force Screen"
+discipline = "Psychokinesis"
+descriptors = ["Force"]
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level"
+power_resistance = false
+power_points = 1
+augment = "+1 shield bonus to AC per +4 PP."
+summary = "Create an invisible hovering mobile disk of force granting a +4 shield bonus to AC (applies against incorporeal touch attacks; zero ACP)."
+page = 108
+
+[[powers]]
+id = "Form of Doom"
+name = "Form of Doom"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 6 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Personal, see text"
+target_or_area = "You"
+duration = "1 round/level (D)"
+power_resistance = false
+power_points = 11
+augment = "+2 rounds duration per +1 PP."
+summary = "Transform into a nightmarish form: gain +5 natural armor, DR 5/—, +4 unnamed Str, +10 ft. land speed, +10 bonus on Climb/Jump, 4 tentacle attacks (1d8 + 1/2 Str), and 30-ft. Frightful Presence (Will shaken)."
+page = 108
+
+[[powers]]
+id = "Freedom of Movement, Psionic"
+name = "Freedom of Movement, Psionic"
+discipline = "Psychoportation"
+classes = { "Psion" = 4, "Psychic Warrior" = 4, "Wilder" = 4 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 7
+summary = "Move and attack normally for 10 min./level despite grapples, paralysis, solid fog, slow, web, or underwater penalties."
+page = 109
+
+[[powers]]
+id = "Fuse Flesh"
+name = "Fuse Flesh"
+discipline = "Psychometabolism"
+classes = { "Psion" = 6, "Wilder" = 6 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Creature touched"
+duration = "1 round/level"
+saving_throw = "Fortitude negates and Fortitude partial, see text"
+power_resistance = true
+power_points = 11
+augment = "+1 save DC per +2 PP."
+summary = "Melee touch fuses foe's skin into a seamless mass (Fort negates, else staggered/immobilized, -6 Dex, unable to attack/cast; second failed Fort save blinds/deafens/suffocates)."
+page = 109
+
+[[powers]]
+id = "Fusion"
+name = "Fusion"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 8 }
+display = "Auditory, material, and visual"
+manifesting_time = "1 round"
+range = "Touch"
+target_or_area = "You and one willing creature of your type and your size or smaller"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 15
+summary = "Merge yourself and one willing corporeal creature of same or smaller size into one composite being combining best stats, both hp and PP pools, and all powers/abilities (50 XP; 2006-02 Errata)."
+page = 109
+
+[[powers]]
+id = "Genesis"
+name = "Genesis"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 9 }
+display = "Material"
+manifesting_time = "1 week (8hrs/day)"
+range = "180 ft., see text"
+target_or_area = "A demiplane coterminous with the Astral Plane, centered on your location"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 17
+summary = "Create a finite, stationary demiplane coterminous with the Astral Plane (initial 180-ft. radius, expanding 1 ft./day to 180 ft.; you set atmosphere, temperature, water, flora, and landscape, but no creatures or magic/psionics traits; costs 5,000 XP)."
+page = 109
+
+[[powers]]
+id = "Graft Weapon"
+name = "Graft Weapon"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 3 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "24 hours (D)"
+power_resistance = false
+power_points = 5
+summary = "Seamlessly fuse one held one-handed melee weapon onto the end of your arm: cannot be disarmed, grants +1 competence bonus on attack and damage rolls, and counts as both a manufactured and natural weapon."
+page = 110
+
+[[powers]]
+id = "Grease, Psionic"
+name = "Grease, Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One object or a 10-ft. square"
+duration = "1 round/level (D)"
+saving_throw = "See text"
+power_resistance = false
+power_points = 1
+summary = "Coat a 10-ft. square or one object in slippery ectoplasmic sheen (Reflex save or fall prone; DC 10 Balance to move at half speed; +10 Escape Artist/grapple escape)."
+page = 111
+
+[[powers]]
+id = "Grip of Iron"
+name = "Grip of Iron"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 1 }
+display = "Material"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level"
+power_resistance = false
+power_points = 1
+augment = "+2 enhancement bonus on grapple checks per +4 PP."
+summary = "Immediate action: gain a +4 enhancement bonus on grapple checks."
+page = 111
+
+[[powers]]
+id = "Hail of Crystals"
+name = "Hail of Crystals"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 5 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "20-ft.-radius burst"
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+power_resistance = false
+power_points = 9
+augment = "+1d4 slashing damage per +1 PP."
+summary = "Hurl an expanding crystal sphere that shatters in a 20-ft.-radius burst dealing 9d4 slashing damage to all creatures in the area (ignores power resistance)."
+page = 111
+
+[[powers]]
+id = "Hammer"
+name = "Hammer"
+discipline = "Psychometabolism"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round"
+power_resistance = false
+power_points = 1
+augment = "+1 round duration per +1 PP."
+summary = "Charge your touch with sledgehammer force so melee touch attacks deal 1d8 bludgeoning damage (unaffected by Str modifier)."
+page = 111
+
+[[powers]]
+id = "Hustle"
+name = "Hustle"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 3, "Psychic Warrior" = 2 }
+display = "Auditory"
+manifesting_time = "1 swift action"
+range = "Personal"
+target_or_area = "One extra move action"
+duration = "see text"
+power_resistance = false
+power_points = 3
+summary = "Egoist 5 PP, Psychic Warrior 3 PP (swift action): gain 1 extra move action in the current round."
+page = 111
+
+[[powers]]
+id = "Hypercognition"
+name = "Hypercognition"
+discipline = "Clairsentience"
+classes = { "Seer" = 8 }
+display = "Mental"
+manifesting_time = "1 standard action or immediate action, see text"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 15
+summary = "Perform lightning-fast subconscious deduction from minimal clues to uncover factual answers about a person, place, or object (or manifest as an immediate action for a +20 insight bonus on one Knowledge, Search, or Sense Motive check)."
+page = 111
+
+[[powers]]
+id = "Id Insinuation"
+name = "Id Insinuation"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Concentration, plus 1 round"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 3
+augment = "+1 save DC and +1 additional target (within 15 ft. of another) per +2 PP."
+summary = "Disrupt unconscious thought tendrils to render one target confused while concentrating (+1 round after concentration ends)."
+page = 112
+
+[[powers]]
+id = "Identify, Psionic"
+name = "Identify, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Material and mental"
+manifesting_time = "1 day"
+range = "Touch"
+target_or_area = "One touched object"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 3
+summary = "Meditate 24 hours over a touched magic or psionic item to discern all of its properties, activation methods, and remaining charges without material components."
+page = 112
+
+[[powers]]
+id = "Immovability"
+name = "Immovability"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 4 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "Concentration"
+power_resistance = false
+power_points = 7
+augment = "Spend +8 PP to manifest as an immediate action."
+summary = "Anchor yourself to the planar fabric (even in midair): gain DR 15/— and +20 bonus against bull rush, trip, and telekinetic movement while forfeiting movement and Dex bonus to AC."
+page = 112
+
+[[powers]]
+id = "Incarnate"
+name = "Incarnate"
+discipline = "Metacreativity"
+classes = { "Psion" = 5, "Wilder" = 5 }
+display = "Material"
+manifesting_time = "2 rounds"
+range = "See text"
+target_or_area = "See text"
+duration = "Permanent, see text"
+power_resistance = false
+power_points = 9
+summary = "Render specified ongoing powers permanent (such as Aura Sight, Conceal Thoughts, Danger Sense, Detect Psionics, Detect Remote Viewing, Detect Teleportation, Elfsight, Know Direction and Location, My Light, Psionic Darkvision, Psionic Tongues, Ubiquitous Vision) by paying their listed XP cost."
+page = 112
+
+[[powers]]
+id = "Inertial Armor"
+name = "Inertial Armor"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Visual; see text"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level (D)"
+power_resistance = false
+power_points = 1
+augment = "+1 armor bonus to AC per +2 PP."
+summary = "Generate a tangible force field granting a +4 armor bonus to AC (applies against incorporeal touch attacks; zero ACP, zero ASF, zero speed reduction)."
+page = 113
+
+[[powers]]
+id = "Inertial Barrier"
+name = "Inertial Barrier"
+discipline = "Psychokinesis"
+classes = { "Kineticist" = 4, "Psychic Warrior" = 4 }
+display = "Auditory and mental"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "10 min./level"
+power_resistance = false
+power_points = 7
+summary = "Surround yourself in a skin-tight psychokinetic barrier granting damage reduction 5/— and halving all falling damage."
+page = 113
+
+[[powers]]
+id = "Inflict Pain"
+name = "Inflict Pain"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "1 round/level"
+saving_throw = "Will partial, see text"
+power_resistance = true
+power_points = 3
+augment = "+1 save DC and +1 additional target (within 15 ft. of another) per +2 PP."
+summary = "Wrack a foe's mind with agony imposing a -4 penalty on attack rolls, skill checks, and ability checks (1 round on a successful Will save)."
+page = 113
+
+[[powers]]
+id = "Insanity, Psionic"
+name = "Insanity, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One creature"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 13
+augment = "+1 save DC and +1 additional target (within 15 ft.) per +2 PP."
+summary = "Permanently afflict one creature with continuous confusion as Insanity."
+page = 113
+
+[[powers]]
+id = "Intellect Fortress"
+name = "Intellect Fortress"
+discipline = "Psychokinesis"
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Auditory"
+manifesting_time = "1 immediate action"
+range = "20 ft."
+target_or_area = "20-ft.-radius spread centered on you"
+duration = "1 round"
+power_resistance = true
+power_points = 7
+augment = "+1 round duration per +1 PP."
+summary = "Immediate action: encase a 20-ft.-radius spread in shimmering telekinetic force, halving all hp and ability damage dealt by powers and psi-like abilities inside."
+page = 113
+
+[[powers]]
+id = "Iron Body, Psionic"
+name = "Iron Body, Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 8, "Wilder" = 8 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 15
+summary = "Transform your body into living iron: gain DR 15/adamantine, +6 enhancement Str, -6 Dex (min 1), immunity to blindness/critical hits/ability score damage/deafness/disease/drowning/electricity/poison/stunning, half fire/acid damage, unarmed 1d6, -8 ACP, half speed."
+page = 113
+
+[[powers]]
+id = "Keen Edge, Psionic"
+name = "Keen Edge, Psionic"
+discipline = "Metacreativity"
+classes = { "Psion" = 3, "Psychic Warrior" = 3, "Wilder" = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One weapon or fifty projectiles in contact"
+duration = "10 min./level"
+saving_throw = "Will negates (harmless, object)"
+power_resistance = true
+power_points = 5
+summary = "Double the threat range of one piercing or slashing weapon (or 50 projectiles in contact); does not stack with Improved Critical or other keen effects."
+page = 113
+
+[[powers]]
+id = "Knock, Psionic"
+name = "Knock, Psionic"
+discipline = "Psychoportation"
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+target_or_area = "One door, box, or chest with an area of up to 10/level sq. ft."
+duration = "Instantaneous; see spell text"
+power_resistance = false
+power_points = 3
+summary = "Open stuck, barred, locked, or Psionic Lock-sealed doors, boxes, chests, shackles, or chains (up to two closures per manifestation)."
+page = 114
+
+[[powers]]
+id = "Know Direction and Location"
+name = "Know Direction and Location"
+discipline = "Clairsentience"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 1
+summary = "Instantly discern true north and your general geographic/planar location."
+page = 114
+
+[[powers]]
+id = "Leech Field"
+name = "Leech Field"
+discipline = "Psychometabolism"
+classes = { "Psion" = 5, "Wilder" = 5 }
+display = "Vi;; see text"
+manifesting_time = "1 standard action"
+range = "Personal; see text"
+target_or_area = "You"
+duration = "1 min."
+power_resistance = false
+power_points = 9
+augment = "+1 minute duration per +2 PP."
+summary = "Whenever you succeed on a saving throw that completely negates a foe's power against you, absorb 1 PP per 2 PP the foe spent on that power (up to your normal daily maximum)."
+page = 114
+
+[[powers]]
+id = "Levitate, Psionic"
+name = "Levitate, Psionic"
+discipline = "Psychoportation"
+classes = { "Nomad" = 2, "Psychic Warrior" = 2, "Wilder" = 2 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Personal or Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "You or one willing creature or one object (total weight up to 100/level lb.)"
+duration = "10 min./level (D)"
+power_resistance = true
+power_points = 3
+summary = "Mentally move yourself vertically up or down up to 20 ft. per move action (unstable melee attacks take cumulative -1 to -5 penalty; cannot target unwilling creatures)."
+page = 114
+
+[[powers]]
+id = "Major Creation, Psionic"
+name = "Major Creation, Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Psion" = 5, "Wilder" = 5 }
+display = "Material"
+manifesting_time = "10 minutes"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "Unattended, nonpsionic, nonmagical object of nonliving plant matter, up to 1/level cu. ft."
+duration = "See spell text"
+power_resistance = false
+power_points = 9
+summary = "Create an unattended nonmagical object of vegetable matter, stone, crystal, base metal, or precious metal up to 1 cu. ft./level (duration varies by material hardness)."
+page = 114
+
+[[powers]]
+id = "Matter Agitation"
+name = "Matter Agitation"
+discipline = "Psychokinesis"
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory and material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "2 sq. ft. of surface area of an object or creature"
+duration = "Concentration, up to 1 min./level"
+power_resistance = true
+power_points = 1
+summary = "Excite surface molecules of an object or creature over 3+ rounds of concentration: warms on round 1, deals 1 hp fire (and dazzles) on round 2, and deals 1d4 fire/round from round 3 onward."
+page = 114
+
+[[powers]]
+id = "Matter Manipulation"
+name = "Matter Manipulation"
+discipline = "Metacreativity"
+classes = { "Psion" = 8, "Wilder" = 8 }
+display = "Auditory and mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "1/level cu. ft. of inanimate material"
+duration = "Instantaneous"
+power_resistance = true
+power_points = 15
+summary = "Permanently increase or decrease an inanimate mundane or psionic/magical object's base hardness by up to 5 (adjusting hp/inch by +/-3 per point of hardness; costs 250 XP per point of hardness changed)."
+page = 115
+
+[[powers]]
+id = "Mental Barrier"
+name = "Mental Barrier"
+discipline = "Clairsentience"
+classes = { "Psion" = 3, "Psychic Warrior" = 3, "Wilder" = 3 }
+display = "Auditory"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round"
+power_resistance = false
+power_points = 5
+augment = "+1 deflection bonus to AC per +4 PP; +1 round duration per +1 PP."
+summary = "Immediate action: project an improbability shell granting a +4 deflection bonus to AC until your next turn."
+page = 115
+
+[[powers]]
+id = "Mental Disruption"
+name = "Mental Disruption"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "10 ft."
+target_or_area = "10-ft.-radius spread centered on you"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 3
+augment = "+1 save DC per +2 PP; +5 ft. spread radius per +2 PP."
+summary = "Mental wave dazes designated creatures within a 10-ft.-radius spread around you for 1 round on a failed Will save."
+page = 115
+
+[[powers]]
+id = "Metaconcert"
+name = "Metaconcert"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psychic Warrior" = 5, "Telepath" = 5 }
+display = "Vi;; see text"
+manifesting_time = "1 minute"
+range = "20 ft."
+target_or_area = "You and up to nine other willing psionic creatures in range"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 9
+augment = "+1 minute duration per +1 PP."
+summary = "Link with up to 9 willing psionic participants within 20 ft. to form a psychic conductor entity pooling contributed PP, sharing powers known, and gaining +1 ML/save bonus per participant."
+page = 115
+
+[[powers]]
+id = "Metafaculty"
+name = "Metafaculty"
+discipline = "Clairsentience"
+classes = { "Seer" = 9 }
+display = "Mental, olfactory, and visual"
+manifesting_time = "1 hour"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous and 1 min./level (D); see text"
+power_resistance = false
+power_points = 17
+summary = "Elevate consciousness (costs 1,000 XP) to gain complete vision and historical/current overview of any previously seen creature, piercing Personal/Psionic Mind Blank and Sequester (CL check DC +10 vs. Wish/Reality Revision)."
+page = 116
+
+[[powers]]
+id = "Metamorphosis"
+name = "Metamorphosis"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 4 }
+display = "Material and olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D) for a creature; 1 hour/level (D) for an object"
+power_resistance = false
+power_points = 7
+summary = "Assume the form of a nonunique creature (HD <= ML, max 15 HD; excludes construct, elemental, outsider, undead, incorporeal, and gaseous forms) or nonmagical object within 1 size step, healing hp equal to your HD (2006-02 Errata)."
+page = 116
+
+[[powers]]
+id = "Metamorphosis, Greater"
+name = "Metamorphosis, Greater"
+discipline = "Psychometabolism"
+classes = { "Egoist" = 9 }
+display = "Material and visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D) for a creature; 1 hour/level (D) for an object"
+power_resistance = false
+power_points = 17
+summary = "Assume the form of any nonunique creature or object (Fine to Colossal, any type, HD <= ML, max 25 HD), gaining its extraordinary and supernatural abilities and changing form as a free action 1/round (costs 200 XP)."
+page = 117
+
+[[powers]]
+id = "Metaphysical Claw"
+name = "Metaphysical Claw"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level"
+power_resistance = false
+power_points = 1
+augment = "Spend +4 PP for 1 hour/level duration; +1 enhancement bonus per +4 PP."
+summary = "Grant one natural claw or bite attack a +1 enhancement bonus on attack and damage rolls."
+page = 118
+
+[[powers]]
+id = "Metaphysical Weapon"
+name = "Metaphysical Weapon"
+discipline = "Metacreativity"
+classes = { "Psychic Warrior" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "Weapon touched"
+duration = "1 min./level"
+saving_throw = "Will negates (harmless, object)"
+power_resistance = true
+power_points = 1
+augment = "Spend +4 PP for 1 hour/level duration; +1 weapon enhancement bonus per +4 PP."
+summary = "Grant a touched weapon (or 50 projectiles in contact) a +1 enhancement bonus on attack and damage rolls."
+page = 118
+
+[[powers]]
+id = "Microcosm"
+name = "Microcosm"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 9, "Wilder" = 9 }
+display = "Material"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature; or one or more creatures within a 15-ft.-radius sphere"
+duration = "Instantaneous"
+power_resistance = true
+power_points = 17
+augment = "+10 hp single-target and group threshold per +1 PP."
+summary = "Plunge a single creature of <= 100 current hp (or multiple creatures totaling <= 30 hp in a 15-ft. sphere) permanently into a catatonic dreamworld with no saving throw (restorable only via Psychic Chirurgery or Reality Revision)."
+page = 118
+
+[[powers]]
+id = "Mind Blank, Personal"
+name = "Mind Blank, Personal"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 7, "Psychic Warrior" = 6, "Wilder" = 7 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "One day"
+power_resistance = false
+power_points = 13
+summary = "Psion/Wilder 13 PP, Psychic Warrior 11 PP: shield yourself for 24 hours against all mind-affecting powers/spells and all scrying/remote-viewing/thought-detection effects."
+page = 118
+
+[[powers]]
+id = "Mind Blank, Psionic"
+name = "Mind Blank, Psionic"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 8, "Wilder" = 8 }
+display = "Olfactory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "One day"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 15
+summary = "Shield one creature for 24 hours against all mind-affecting powers/spells and all devices, powers, and spells that detect, read, or scry emotions, thoughts, or location (even Bend Reality/Wish)."
+page = 119
+
+[[powers]]
+id = "Mind Probe"
+name = "Mind Probe"
+discipline = "Telepathy"
+subdiscipline = "Charm"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 5 }
+display = "Auditory, material, and visual"
+manifesting_time = "1 minute"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "1 round/level (D)"
+saving_throw = "Will partial; see text"
+power_resistance = true
+power_points = 9
+summary = "Plumb a creature's deep subconscious memories, learning the truthful answer to 1 question per round (Will save each round resists)."
+page = 119
+
+[[powers]]
+id = "Mind Seed"
+name = "Mind Seed"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Evil", "Mind-Affecting"]
+classes = { "Telepath" = 8 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Touch"
+target_or_area = "One touched Medium or smaller humanoid"
+duration = "Instantaneous; see text"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 15
+summary = "Implant your psyche into a Medium or smaller humanoid (costs 3,000 XP): over 7 days, victim permanently transforms mentally into a duplicate of you as you were 8 levels lower (2006-02 Errata)."
+page = 119
+
+[[powers]]
+id = "Mind Switch"
+name = "Mind Switch"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 6 }
+display = "Visual"
+manifesting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature of same race"
+duration = "10 min./level (D)"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 11
+augment = "Spend +2 PP to affect any non-construct/undead creature type; +1 save DC per +2 PP."
+summary = "Swap minds and souls with a living creature of the same race (HD <= ML) for 10 min./level, keeping mental stats/powers while using new body's physical stats (costs 100 XP; 1 negative level if body dies; 2006-02 Errata)."
+page = 119
+
+[[powers]]
+id = "Mind Switch, True"
+name = "Mind Switch, True"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 9 }
+display = "Visual"
+manifesting_time = "1 minute"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One living creature"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 17
+summary = "Permanently exchange minds and bodies with one living creature (HD <= ML; costs 10,000 XP; instantaneous and non-dispellable)."
+page = 120
+
+[[powers]]
+id = "Mind Thrust"
+name = "Mind Thrust"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Auditory"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 1
+augment = "+1d10 damage per +1 PP (+1 save DC per +2d10)."
+summary = "Deliver a direct psychic assault on one creature's thought pathways, dealing 1d10 damage (Will negates)."
+page = 120
+
+[[powers]]
+id = "Mind Trap"
+name = "Mind Trap"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 3, "Wilder" = 3 }
+display = "Auditory"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round"
+power_resistance = true
+power_points = 5
+augment = "+1 round duration per +1 PP."
+summary = "Immediate action: set a psychic ward that drains 1d6 power points from anyone attacking you with a Telepathy power."
+page = 120
+
+[[powers]]
+id = "Mindlink"
+name = "Mindlink"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels); see text"
+target_or_area = "You and one other willing creature within range that has an Intelligence score of 3 or higher"
+duration = "10 min./level"
+power_resistance = true
+power_points = 1
+augment = "Spend +4 PP to target an unwilling creature (Will negates); +1 additional linked creature per +1 PP."
+summary = "Forge a two-way language-independent telepathic bond with one willing creature (Int 3+), functioning across any distance on the same plane."
+page = 120
+
+[[powers]]
+id = "Mindlink, Thieving"
+name = "Mindlink, Thieving"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 4 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels); see text"
+target_or_area = "You and one other willing creature within range that has an Intelligence score of 3 or higher"
+duration = "10 min./level (D)"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 7
+augment = "+1 save DC per +2 PP."
+summary = "Establish a Mindlink with a psionic creature and spend a standard action to temporarily borrow one of its known powers (up to your max power level; target forgets it until duration ends)."
+page = 121
+
+[[powers]]
+id = "Mindwipe"
+name = "Mindwipe"
+discipline = "Telepathy"
+descriptors = ["Mind-Affecting"]
+classes = { "Psion" = 4, "Wilder" = 4 }
+display = "Auditory, mental, and visual"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Instantaneous"
+saving_throw = "Fortitude negates"
+power_resistance = true
+power_points = 7
+augment = "+1 save DC per +2 PP; +1 additional negative level bestowed per +3 PP."
+summary = "Erase recent mental experiences to bestow 2 negative levels on one living target (each negative level also suppresses 1 highest-level power known)."
+page = 121
+
+[[powers]]
+id = "Minor Creation, Psionic"
+name = "Minor Creation, Psionic"
+discipline = "Metacreativity"
+subdiscipline = "Creation"
+classes = { "Shaper" = 1 }
+display = "Material"
+manifesting_time = "1 minute"
+range = "0 ft."
+target_or_area = "Unattended, nonpsionic, nonmagical object of nonliving plant matter, up to 1/level cu. ft."
+duration = "1 hour/level (D)"
+power_resistance = false
+power_points = 1
+summary = "Create one unattended nonmagical object of nonliving plant/vegetable matter (linen, rope, wood) up to 1 cu. ft./level for 1 hour/level."
+page = 121
+
+[[powers]]
+id = "Missive"
+name = "Missive"
+discipline = "Telepathy"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+classes = { "Psion" = 1, "Wilder" = 1 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Mental message delivered to subject"
+power_resistance = true
+power_points = 1
+augment = "+1 additional target per +2 PP."
+summary = "Send a one-way telepathic message of up to 10 words to one creature within Close range."
+page = 121
+
+[[powers]]
+id = "Missive, Mass"
+name = "Missive, Mass"
+discipline = "Telepathy"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+classes = { "Psion" = 2, "Wilder" = 2 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Long (400 ft. + 40 ft./level)"
+target_or_area = "Selected creatures in a Long-radius spread centered on you"
+duration = "Instantaneous"
+saving_throw = "Will negates (harmless)"
+power_resistance = true
+power_points = 3
+summary = "Broadcast a one-way telepathic message of up to 25 words to selected creatures within Long range."
+page = 121
+
+[[powers]]
+id = "Modify Memory, Psionic"
+name = "Modify Memory, Psionic"
+discipline = "Telepathy"
+subdiscipline = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = { "Telepath" = 4 }
+display = "Mental"
+manifesting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+target_or_area = "One creature"
+duration = "Permanent"
+saving_throw = "Will negates"
+power_resistance = true
+power_points = 7
+summary = "Eliminate, allow perfect recall of, alter details of, or implant up to 5 minutes of memories in one living creature as Modify Memory."
+page = 122
+
+[[powers]]
+id = "Moment of Prescience, Psionic"
+name = "Moment of Prescience, Psionic"
+discipline = "Clairsentience"
+classes = { "Psion" = 7, "Wilder" = 7 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 round/level or until discharged"
+power_resistance = false
+power_points = 13
+summary = "Gain an insight bonus equal to your manifester level (max +25) on any single attack roll, opposed ability/skill check, or saving throw (or to AC against one attack) before duration expires."
+page = 122
+
+[[powers]]
+id = "My Light"
+name = "My Light"
+discipline = "Psychokinesis"
+descriptors = ["Light"]
+classes = { "Psion" = 1, "Psychic Warrior" = 1, "Wilder" = 1 }
+display = "Auditory and visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "20-ft. cone of light emanating from you"
+duration = "10 min./level (D)"
+power_resistance = false
+power_points = 1
+augment = "Spend +4 PP to manifest as a swift action."
+summary = "Beam a 20-ft. cone of bright illumination from your eyes (40 ft. if combined with Elfsight)."
+page = 122

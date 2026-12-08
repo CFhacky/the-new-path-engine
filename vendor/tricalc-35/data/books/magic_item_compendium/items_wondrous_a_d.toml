@@ -1,0 +1,1972 @@
+format = "gladius.module"
+
+# Magic Item Compendium (3.5e, March 2007, with April 2007 Official Errata)
+# Wondrous Items A-D (187 canonical RAW entries: A = 35, B = 59, C = 61, D = 32)
+
+[[equipment]]
+id = "Acrobat Boots"
+name = "Acrobat Boots"
+cost_gp = 900.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Tumble", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.67", reason = "Acrobat Boots" } } }, source = { source = "Magic Item Compendium, p.67", reason = "Acrobat Boots" } },
+]
+summary = "Continuous +2 competence bonus on Tumble checks. 3 charges/day (swift action, 1 round): gain +10 ft (1 charge), +15 ft (2 charges), or +20 ft (3 charges) enhancement bonus to land speed (CL 3rd)."
+page = 67
+
+[[equipment]]
+id = "Adamant Mind Blade Gauntlets"
+name = "Adamant Mind Blade Gauntlets"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Hands", "Glove"]
+slot = "hands"
+summary = "3/day (swift mental): your mind blade gains the adamantine property (ignores hardness less than 20 and overcomes DR/adamantine) until the end of your turn (CL 5th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Giant Bee)"
+name = "Amber Amulet of Vermin (Giant Bee)"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a giant bee (as summon monster) under your control for 1 minute (CL 7th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Giant Queen Ant)"
+name = "Amber Amulet of Vermin (Giant Queen Ant)"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a giant queen ant under your control for 1 minute (CL 10th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Giant Praying Mantis)"
+name = "Amber Amulet of Vermin (Giant Praying Mantis)"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a giant praying mantis under your control for 1 minute (CL 10th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Huge Monstrous Centipede)"
+name = "Amber Amulet of Vermin (Huge Monstrous Centipede)"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a Huge monstrous centipede under your control for 1 minute (CL 10th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Large Monstrous Scorpion)"
+name = "Amber Amulet of Vermin (Large Monstrous Scorpion)"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a Large monstrous scorpion under your control for 1 minute (Official Errata p. 68; CL 10th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Large Monstrous Spider)"
+name = "Amber Amulet of Vermin (Large Monstrous Spider)"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a Large monstrous spider under your control for 1 minute (CL 10th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Giant Wasp)"
+name = "Amber Amulet of Vermin (Giant Wasp)"
+cost_gp = 800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a giant wasp under your control for 1 minute (CL 15th)."
+page = 68
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Giant Stag Beetle)"
+name = "Amber Amulet of Vermin (Giant Stag Beetle)"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): summons a giant stag beetle under your control for 1 minute (CL 19th)."
+page = 68
+
+[[equipment]]
+id = "Amulet of Aquatic Salvation"
+name = "Amulet of Aquatic Salvation"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (swift command): allows the wearer to breathe water for 5 rounds (CL 5th)."
+page = 68
+
+[[equipment]]
+id = "Amulet of Catapsi"
+name = "Amulet of Catapsi"
+cost_gp = 16000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (standard command): emits a 30-ft-radius catapsi telepathic noise aura centered on you for 9 rounds; creatures manifesting psionic powers inside (including you) must succeed on a DC 17 Will save or pay +4 power points (CL 9th)."
+page = 68
+
+[[equipment]]
+id = "Amulet of Emergency Healing"
+name = "Amulet of Emergency Healing"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "3/day (immediate command): heals you or an ally within 30 feet for 1d4+5 hit points (CL 5th)."
+page = 68
+
+[[equipment]]
+id = "Amulet of Fortune Prevailing"
+name = "Amulet of Fortune Prevailing"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (immediate command): reroll a single saving throw just made before the result is revealed (must keep second roll) (CL 9th)."
+page = 69
+
+[[equipment]]
+id = "Amulet of Incarnum Shielding"
+name = "Amulet of Incarnum Shielding"
+cost_gp = 2100.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "7 charges (non-renewing; crumbles to dust at 0): automatically negates any effect that would drain essentia/incarnum or unshape a soulmeld, expending 1 charge per effect (CL 7th)."
+page = 69
+
+[[equipment]]
+id = "Amulet of Inviolate Form"
+name = "Amulet of Inviolate Form"
+cost_gp = 11000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "7 charges (non-renewing): immediate command expends 1 charge to negate an effect that would transform your body (such as polymorph, petrification, aboleth slime, or chaos beast attack) (CL 11th)."
+page = 69
+
+[[equipment]]
+id = "Amulet of Retributive Healing"
+name = "Amulet of Retributive Healing"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "3/day (swift mental): when you cast a healing spell on another creature in the same round, you also regain an equal amount of hit points (CL 5th)."
+page = 69
+
+[[equipment]]
+id = "Amulet of Second Chances"
+name = "Amulet of Second Chances"
+cost_gp = 40000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (immediate command): at the end of your turn, reset events to the state at the start of that turn and replay your turn (CL 17th)."
+page = 70
+
+[[equipment]]
+id = "Amulet of Teamwork"
+name = "Amulet of Teamwork"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "Continuous: Aid Another and flanking bonuses you grant allies increase from +2 to +3. 1/day (swift command): grant yourself and an adjacent ally a +5 competence bonus to AC for 1 round (CL 5th)."
+page = 70
+
+[[equipment]]
+id = "Amulet of Tears"
+name = "Amulet of Tears"
+cost_gp = 2300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "3 charges/day (swift command): gain temporary hit points for 10 minutes \u2014 12 hp (1 charge), 18 hp (2 charges), or 24 hp (3 charges) (CL 5th)."
+page = 70
+
+[[equipment]]
+id = "Amulet of Toxin Delay"
+name = "Amulet of Toxin Delay"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (immediate command): activates a delay poison effect on you for 2 rounds before rolling a poison save (CL 3rd)."
+page = 70
+
+[[equipment]]
+id = "Amulet of Wordtwisting"
+name = "Amulet of Wordtwisting"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting" } },
+  { phase = "equipment", condition = { race_matches = { specs = [{ kind = "pattern", value = "Orc%" }, { kind = "pattern", value = "Half-Orc%" }, { kind = "subtype", value = "Orc" }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } },
+  { phase = "equipment", condition = { race_matches = { specs = [{ kind = "pattern", value = "Orc%" }, { kind = "pattern", value = "Half-Orc%" }, { kind = "subtype", value = "Orc" }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } },
+  { phase = "equipment", condition = { race_matches = { specs = [{ kind = "pattern", value = "Orc%" }, { kind = "pattern", value = "Half-Orc%" }, { kind = "subtype", value = "Orc" }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } },
+  { phase = "equipment", condition = { race_matches = { specs = [{ kind = "pattern", value = "Orc%" }, { kind = "pattern", value = "Half-Orc%" }, { kind = "subtype", value = "Orc" }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } } }, source = { source = "Magic Item Compendium, p.71", reason = "Amulet of Wordtwisting (Orc bonus)" } },
+]
+summary = "Continuous +2 insight bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks (+4 insight for orcs or creatures with the orc subtype); 1/day (standard command) gain tongues on self (CL 5th)."
+page = 71
+
+[[equipment]]
+id = "Angelhelm"
+name = "Angelhelm"
+cost_gp = 10000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "For good-aligned wearers, melee attacks count as good-aligned for overcoming DR. 1/day each (standard command): cure critical wounds, dispel evil (DC 17), and resist energy (acid or cold only) (CL 9th)."
+page = 71
+
+[[equipment]]
+id = "Ankh of Ascension"
+name = "Ankh of Ascension"
+cost_gp = 9000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "3/day (swift mental): sacrifice a divine spell slot to gain a +4 bonus to caster level on the next divine spell you cast of that level or lower before the end of your turn (CL 9th)."
+page = 71
+
+[[equipment]]
+id = "Anklet of Translocation"
+name = "Anklet of Translocation"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "2/day (swift mental): teleport up to 10 feet to an unoccupied square within line of sight and line of effect (CL 7th)."
+page = 71
+
+[[equipment]]
+id = "Arcanist's Gloves"
+name = "Arcanist's Gloves"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Hands", "Glove"]
+slot = "hands"
+summary = "2/day (swift command): +2 bonus to caster level on the next 1st-level arcane spell you cast before the end of your turn (CL 3rd)."
+page = 72
+
+[[equipment]]
+id = "Armband of Elusive Action"
+name = "Armband of Elusive Action"
+cost_gp = 800.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "1/day (immediate mental): avoid provoking one attack of opportunity you would otherwise provoke (CL 5th)."
+page = 72
+
+[[equipment]]
+id = "Armband of Maximized Healing"
+name = "Armband of Maximized Healing"
+cost_gp = 7200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "3/day (swift mental): maximize the next conjuration (healing) spell of 6th level or lower you cast this round without altering spell slot or casting time (CL 9th)."
+page = 72
+
+[[equipment]]
+id = "Armbands of Might"
+name = "Armbands of Might"
+cost_gp = 4100.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Swim", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Magic Item Compendium, p.72", reason = "Armbands of Might" } } }, source = { source = "Magic Item Compendium, p.72", reason = "Armbands of Might" } },
+]
+summary = "Continuous +2 untyped bonus on Strength checks and Strength-based skill checks (Climb, Jump, Swim); when using Power Attack for at least a -2 penalty, gain a +2 bonus on melee and thrown damage rolls (CL 5th)."
+page = 72
+
+[[equipment]]
+id = "Artificer's Monocle"
+name = "Artificer's Monocle"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "Standard action to don. Whenever you detect a magic aura with artificer knowledge or detect magic (with 5+ ranks in Knowledge [arcana]), spend 1 minute studying the item to identify it as identify (CL 3rd)."
+page = 72
+
+[[equipment]]
+id = "Aberrant Sphere"
+name = "Aberrant Sphere"
+cost_gp = 2800.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "3 charges/day (standard thrown/command): shatter sphere to summon an aberration for 7 rounds (1 charge: choker, -1 Will; 2 charges: grick, -2 Will; 3 charges: carrion crawler, -3 Will); user suffers the listed Will penalty until the aberration vanishes and the sphere reforms (CL 7th)."
+page = 149
+
+[[equipment]]
+id = "Anstruth Harp"
+name = "Anstruth Harp"
+cost_gp = 32100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Instrument"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (String Instruments)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium, p.150", reason = "Anstruth Harp" } } }, source = { source = "Magic Item Compendium, p.150", reason = "Anstruth Harp" } },
+]
+summary = "Masterwork instrument (+2 circumstance on Perform [string instruments]). With 12+ ranks in Perform (string instruments), 1/day each (standard): control water, mass cure light wounds, and mind fog. Anyone holding it with fewer than 12 ranks suffers 1 negative level while held (CL 14th)."
+page = 150
+
+[[equipment]]
+id = "Arcane Thieves' Tools"
+name = "Arcane Thieves' Tools"
+cost_gp = 1400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium, p.150", reason = "Arcane Thieves' Tools" } } }, source = { source = "Magic Item Compendium, p.150", reason = "Arcane Thieves' Tools" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Open Lock", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium, p.150", reason = "Arcane Thieves' Tools" } } }, source = { source = "Magic Item Compendium, p.150", reason = "Arcane Thieves' Tools" } },
+]
+summary = "Masterwork thieves' tools (+2 circumstance on Disable Device and Open Lock). If you have trapfinding, a swift mental action expending a 1st-level or higher arcane spell or slot grants a +5 competence bonus on one Disable Device or Open Lock check this turn (CL 5th)."
+page = 150
+
+[[equipment]]
+id = "Aroma of Curdled Death"
+name = "Aroma of Curdled Death"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use elixir (standard manipulation): creates a 10-ft-radius moving cloud for 1 minute (applied) or 5-ft immobile cloud (opened); user is immune. Inhaled poison: 3 HD or less die (no save); 4-5 HD die (Fort DC 17 or 1d4 Con); 6+ HD take 1d4 Con (Fort DC 17 half) (CL 9th)."
+page = 150
+
+[[equipment]]
+id = "Aroma of Dreams"
+name = "Aroma of Dreams"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use elixir (standard manipulation): creates a 10-ft-radius moving cloud for 5 rounds (applied) or 5-ft immobile cloud for 1 minute (opened); user is immune. Creatures of 10 HD or less inside must save vs Fort DC 14 or sleep 1 minute (second round: sleep 1 hour) (CL 5th)."
+page = 150
+
+[[equipment]]
+id = "Badge of the Svirfneblin"
+name = "Badge of the Svirfneblin"
+cost_gp = 15000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.72", reason = "Badge of the Svirfneblin" } } }, source = { source = "Magic Item Compendium, p.72", reason = "Badge of the Svirfneblin" } },
+]
+summary = "Continuous darkvision 30 ft and +5 competence bonus on Hide checks; 1/day (standard command) gain blur on self (CL 3rd)."
+page = 72
+
+[[equipment]]
+id = "Bear Helm"
+name = "Bear Helm"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "1/day (immediate mental): while raging or in a frenzy, halve the damage from a critical hit or sneak attack after damage is rolled (CL 5th)."
+page = 72
+
+[[equipment]]
+id = "Beholder Crown"
+name = "Beholder Crown"
+cost_gp = 20000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "10 single-use eye-ray gems (swift mental, 30-ft ray, save DC 17): charm monster, charm person, deep slumber, disintegrate, fear, finger of death, flesh to stone, inflict moderate wounds, slow, and telekinesis (325 lb thrust) (CL 13th)."
+page = 73
+
+[[equipment]]
+id = "Belt of Battle"
+name = "Belt of Battle"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.73", reason = "Belt of Battle" } } }, source = { source = "Magic Item Compendium, p.73", reason = "Belt of Battle" } },
+]
+summary = "Continuous +2 competence bonus on initiative checks. 3 charges/day (swift command): gain an extra move action (1 charge), standard action (2 charges), or full-round action (3 charges) taken immediately (CL 9th)."
+page = 73
+
+[[equipment]]
+id = "Belt of the Champion"
+name = "Belt of the Champion"
+cost_gp = 4500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt", "Relic"]
+slot = "waist"
+effects = [
+  { phase = "equipment", condition = { alignment = { allowed = ["CG", "NG", "CN"] } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.73", reason = "Belt of the Champion" } } }, source = { source = "Magic Item Compendium, p.73", reason = "Belt of the Champion" } },
+]
+summary = "Relic of Kord: functions as a belt of giant strength +2 if wearer is CG, NG, or CN. Relic power (worship Kord + True Believer with 9+ HD or sacrifice 5th-level divine spell slot): +5 competence bonus on Strength checks and +4 morale bonus on saves vs fear (negated 1 hour if you fail a fear save) (CL 20th)."
+page = 73
+
+[[equipment]]
+id = "Belt of Growth"
+name = "Belt of Growth"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "1/day (standard command): gain enlarge person on self for 10 minutes (CL 10th)."
+page = 73
+
+[[equipment]]
+id = "Belt of Hidden Pouches"
+name = "Belt of Hidden Pouches"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "Ten extradimensional pockets (each holds 0.5 cu ft or 5 lb, weightless), with two hidden command-word pockets behind each (30 total pockets) (CL 9th)."
+page = 74
+
+[[equipment]]
+id = "Belt of One Mighty Blow"
+name = "Belt of One Mighty Blow"
+cost_gp = 1500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "1/day (swift command): deal extra damage on your next melee attack this turn (+1d8 light weapon, +2d6 one-handed weapon, or +3d6 two-handed weapon) (CL 5th)."
+page = 74
+
+[[equipment]]
+id = "Belt of Priestly Might"
+name = "Belt of Priestly Might"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.74", reason = "Belt of Priestly Might" } } }, source = { source = "Magic Item Compendium, p.74", reason = "Belt of Priestly Might" } },
+]
+summary = "Threadbare cloth sash bearing a specific deity's holy symbol. Followers of that deity or anyone of that deity's alignment gain a +1 enhancement bonus to natural armor (base +0 if none) and a +2 enhancement bonus to Strength; any other wearer suffers 1 negative level while worn (CL 8th)."
+page = 74
+
+[[equipment]]
+id = "Belt of Theft-Healing"
+name = "Belt of Theft-Healing"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "3/day (immediate mental): when you steal a spell via spellthief class ability, heal yourself up to the stolen spell's level in hit points (CL 5th)."
+page = 74
+
+[[equipment]]
+id = "Belt of Ultimate Athleticism"
+name = "Belt of Ultimate Athleticism"
+cost_gp = 3600.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "Continuous: take 10 on Balance, Climb, Jump, Swim, and Tumble checks even while distracted or threatened. 1/day (swift command): treat your next such check this turn as a natural 20 (CL 5th)."
+page = 75
+
+[[equipment]]
+id = "Blighter's Hex-Eye"
+name = "Blighter's Hex-Eye"
+cost_gp = 1400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Face", "Eyegear"]
+slot = "special"
+summary = "3/day (swift command): deal +2d6 damage on melee attacks against elves and plant creatures until the end of your turn (CL 5th)."
+page = 75
+
+[[equipment]]
+id = "Blindfold of True Darkness"
+name = "Blindfold of True Darkness"
+cost_gp = 9000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Face", "Eyegear"]
+slot = "special"
+summary = "Continuous: renders wearer blind (immune to gaze attacks and visual effects) while granting blindsight out to 30 feet (CL 6th)."
+page = 75
+
+[[equipment]]
+id = "Blindhelm"
+name = "Blindhelm"
+cost_gp = 15000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "Continuous: does not impair sight, grants blindsense 5 feet and a +5 competence bonus on saving throws against gaze attacks (CL 7th)."
+page = 75
+
+[[equipment]]
+id = "Bolt Shirt"
+name = "Bolt Shirt"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt"]
+slot = "special"
+summary = "1/day (swift mental): teleport up to 60 feet to an unoccupied square within line of sight with gear up to your maximum load (no other creatures) (CL 9th)."
+page = 75
+
+[[equipment]]
+id = "Boots of Agile Leaping"
+name = "Boots of Agile Leaping"
+cost_gp = 600.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Continuous: you may use your Dexterity modifier instead of your Strength modifier on Jump checks; if you have 5+ ranks in Balance, you can stand from prone as a swift action without provoking attacks of opportunity (CL 3rd)."
+page = 76
+
+[[equipment]]
+id = "Boots of the Battle Charger"
+name = "Boots of the Battle Charger"
+cost_gp = 2000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "2/day (swift mental): make a charge as a standard action; if you have any enhancement bonus to Dexterity, charge over difficult terrain and through allied squares normally (CL 5th)."
+page = 76
+
+[[equipment]]
+id = "Boots of Big Stepping"
+name = "Boots of Big Stepping"
+cost_gp = 6000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Continuous: +2 caster level on teleportation spells. 3/day (standard command): teleport up to 60 feet without error (CL 9th)."
+page = 76
+
+[[equipment]]
+id = "Boots of Desperation"
+name = "Boots of Desperation"
+cost_gp = 2800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "3/day (swift mental): while at half your maximum hit points or fewer, gain a +30 ft enhancement bonus to land speed and +5 dodge bonus to AC against attacks of opportunity for 1 round (CL 5th)."
+page = 77
+
+[[equipment]]
+id = "Boots of Dragonstriding"
+name = "Boots of Dragonstriding"
+cost_gp = 1500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.77", reason = "Boots of Dragonstriding" } } }, source = { source = "Magic Item Compendium, p.77", reason = "Boots of Dragonstriding" } },
+]
+summary = "Continuous +2 competence bonus on Climb and Jump checks; 1/day (swift command) gain a climb speed equal to your land speed for 10 rounds (CL 5th)."
+page = 77
+
+[[equipment]]
+id = "Boots of Jumping"
+name = "Boots of Jumping"
+cost_gp = 2500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Continuous: require only a 10-ft running start for Jump checks. 3 charges/day (swift command): gain +10 (1 charge), +15 (2 charges), or +20 (3 charges) competence bonus on your next Jump check (CL 5th)."
+page = 77
+
+[[equipment]]
+id = "Boots of Landing"
+name = "Boots of Landing"
+cost_gp = 500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Continuous: always land on your feet from any fall and take 2 fewer dice of falling damage (falls of 20 feet or less deal 0 damage) (CL 3rd)."
+page = 77
+
+[[equipment]]
+id = "Boots of the Mountain King"
+name = "Boots of the Mountain King"
+cost_gp = 1500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Continuous: ignore movement costs and Balance/Move Silently penalties from light or dense rubble, move up stairs and slopes at full speed, and charge downhill without Balance checks (CL 3rd)."
+page = 78
+
+[[equipment]]
+id = "Boots of the Mountain King (Greater)"
+name = "Boots of the Mountain King (Greater)"
+cost_gp = 21500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Functions as boots of the mountain king, plus 1/day (standard command) gain stoneskin on self (CL 15th)."
+page = 78
+
+[[equipment]]
+id = "Boots of Sidestepping"
+name = "Boots of Sidestepping"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "3/day (swift mental): take an extra 5-foot step even if you have already moved this round (CL 5th)."
+page = 78
+
+[[equipment]]
+id = "Boots of Skating"
+name = "Boots of Skating"
+cost_gp = 7000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "MOVEADD.walk", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.78", reason = "Boots of Skating" } } }, source = { source = "Magic Item Compendium, p.78", reason = "Boots of Skating" } },
+]
+summary = "Continuous +10 ft enhancement bonus to land speed (0 uphill, +20 ft downhill) by sliding smoothly as if on ice (CL 5th)."
+page = 78
+
+[[equipment]]
+id = "Boots of Stomping"
+name = "Boots of Stomping"
+cost_gp = 600.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "3/day (standard manipulation): 15-ft-long cone shock wave along the ground knocks standing creatures prone and deals 1d4 nonlethal damage (Reflex DC 13 negates) (CL 3rd)."
+page = 78
+
+[[equipment]]
+id = "Boots of Swift Passage"
+name = "Boots of Swift Passage"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "5/day (move command): teleport up to 20 feet to a spot within line of sight with objects up to max load (no other creatures) (CL 7th)."
+page = 78
+
+[[equipment]]
+id = "Boots of Temporal Acceleration"
+name = "Boots of Temporal Acceleration"
+cost_gp = 43000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "1/day (swift command): act for 2 rounds of apparent time as temporal acceleration (cannot affect other creatures during duration; shaken for 1 round afterward) (CL 11th)."
+page = 79
+
+[[equipment]]
+id = "Boots of Tracklessness"
+name = "Boots of Tracklessness"
+cost_gp = 11000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "Continuous pass without trace; 1/day (standard command) gain greater invisibility for 7 rounds (CL 7th)."
+page = 79
+
+[[equipment]]
+id = "Boots of Tremorsense"
+name = "Boots of Tremorsense"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot"]
+slot = "feet"
+summary = "3/day (swift command): gain tremorsense out to 30 feet for 5 rounds (CL 5th)."
+page = 79
+
+[[equipment]]
+id = "Boots of the Unending Journey"
+name = "Boots of the Unending Journey"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot", "Relic"]
+slot = "feet"
+effects = [
+  { phase = "equipment", condition = { alignment = { allowed = ["NG", "LN", "TN", "N", "CN", "NE"] } }, action = { action = "modify", modifier = { target = "MOVEADD.walk", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.79", reason = "Boots of the Unending Journey" } } }, source = { source = "Magic Item Compendium, p.79", reason = "Boots of the Unending Journey" } },
+]
+summary = "Relic of Fharlanghn: continuous +10 ft enhancement bonus to land speed if wearer is NG, LN, N, CN, or NE. Relic power (worship Fharlanghn + True Believer with 7+ HD or sacrifice 4th-level divine spell slot): continuous pass without trace and immunity to fatigue and exhaustion (CL 20th)."
+page = 79
+
+[[equipment]]
+id = "Bracers of Accuracy"
+name = "Bracers of Accuracy"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "3 charges/day (swift command, 1 round): ignore AC bonuses from cover (1 charge), miss chances from concealment including blur and displacement (2 charges), or both (3 charges) (CL 5th)."
+page = 79
+
+[[equipment]]
+id = "Bracers of Arcane Freedom"
+name = "Bracers of Arcane Freedom"
+cost_gp = 2300.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "2/day (swift mental): cast a spell without somatic components (as Still Spell without increasing spell slot or casting time) (CL 5th)."
+page = 80
+
+[[equipment]]
+id = "Bracers of the Blast Barrier"
+name = "Bracers of the Blast Barrier"
+cost_gp = 3200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "3/day (swift command): convert an energy spell into a 10-ft-long, 10-ft-high opaque wall lasting 1 round per spell level (creatures passing through take spell damage; Reflex half) (CL 7th)."
+page = 80
+
+[[equipment]]
+id = "Bracers of Dawn"
+name = "Bracers of Dawn"
+cost_gp = 26000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "Right bracer dial acts as a bullseye lantern at will; 4/day (standard manipulation) emit searing light (CL 6th)."
+page = 80
+
+[[equipment]]
+id = "Bracers of the Entangling Blast"
+name = "Bracers of the Entangling Blast"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "3/day (swift command): halve damage of a spell to entangle damaged targets for 1d3 rounds, dealing +1 damage per spell level on subsequent rounds (CL 5th)."
+page = 80
+
+[[equipment]]
+id = "Bracers of Great Collision"
+name = "Bracers of Great Collision"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "2/day (swift command): add +2d6 damage (+3d6 with a two-handed bludgeoning weapon) to your next bludgeoning melee attack this turn (CL 5th)."
+page = 80
+
+[[equipment]]
+id = "Bracers of Opportunity"
+name = "Bracers of Opportunity"
+cost_gp = 2300.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "Continuous +2 competence bonus on attack rolls for attacks of opportunity; 2/day (immediate mental) make an extra attack of opportunity even if none remain this round (CL 3rd)."
+page = 81
+
+[[equipment]]
+id = "Bracers of Quick Strike"
+name = "Bracers of Quick Strike"
+cost_gp = 1400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "1/day (swift command): gain 1 extra attack at your full base attack bonus during a full attack action (CL 5th)."
+page = 81
+
+[[equipment]]
+id = "Bracers of Repulsion"
+name = "Bracers of Repulsion"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "3/day (swift command): push all enemies within 10 feet away by 5 feet (Fortitude DC 19 negates; Huge or larger creatures immune) (CL 9th)."
+page = 81
+
+[[equipment]]
+id = "Bracers of Retaliation"
+name = "Bracers of Retaliation"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "Continuous +1 armor bonus to AC; 3/day (immediate command) when struck in melee, sacrifice a spell slot to daze the attacker for 1 round (Will DC 10 + spell level negates) (CL 3rd)."
+page = 82
+
+[[equipment]]
+id = "Bracers of Wind"
+name = "Bracers of Wind"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Bracer"]
+slot = "arms"
+summary = "Standard (command) to activate or deactivate: swirling winds impose a -2 penalty on ranged attacks against you and grant a +1 competence bonus on your ranged weapon attack rolls (CL 11th)."
+page = 82
+
+[[equipment]]
+id = "Brawler's Gauntlets"
+name = "Brawler's Gauntlets"
+cost_gp = 1000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Hands", "Glove"]
+slot = "hands"
+summary = "3/day (swift command): gain a +2 untyped bonus on grapple checks and unarmed damage rolls until the end of your turn (CL 3rd)."
+page = 82
+
+[[equipment]]
+id = "Brooch of Avoidance"
+name = "Brooch of Avoidance"
+cost_gp = 3100.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "3/day (swift command): gain a +4 dodge bonus to AC against attacks of opportunity until the end of your turn (CL 5th)."
+page = 82
+
+[[equipment]]
+id = "Brooch of Stability"
+name = "Brooch of Stability"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Amulet"]
+slot = "neck"
+summary = "1/day (automatic / immediate mental): automatically stabilize if reduced to -1 to -9 hit points (CL 3rd)."
+page = 83
+
+[[equipment]]
+id = "Brute Gauntlets"
+name = "Brute Gauntlets"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Hands", "Glove"]
+slot = "hands"
+summary = "3 charges/day (swift command, until end of turn): gain a +2 (1 charge), +3 (2 charges), or +4 (3 charges) morale bonus on melee weapon damage rolls, Strength checks, and Strength-based skill checks (CL 3rd)."
+page = 83
+
+[[equipment]]
+id = "Burnoose of 1,001 Thorns"
+name = "Burnoose of 1,001 Thorns"
+cost_gp = 3000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt"]
+slot = "special"
+summary = "Continuous +1 enhancement bonus to natural armor and +4 bonus on saves vs heat/exposure dehydration; 1/day (swift command) sprout thorns for 5 rounds dealing 1d6 piercing damage to attackers using unarmed strikes, natural weapons, or grappling you (CL 7th)."
+page = 83
+
+[[equipment]]
+id = "Bag of Boulders"
+name = "Bag of Boulders"
+cost_gp = 1400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "3 charges/day (standard thrown, 50-ft range increment): hurl a pebble that expands into a boulder dealing 2d6 (1 charge), 3d6 (2 charges), or 4d6 (3 charges) bludgeoning damage (CL 5th)."
+page = 150
+
+[[equipment]]
+id = "Bag of Endless Caltrops"
+name = "Bag of Endless Caltrops"
+cost_gp = 800.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "5/day (move manipulation): produce a handful of nonmagical caltrops covering one 5-foot square (CL 3rd)."
+page = 151
+
+[[equipment]]
+id = "Bag of Flames"
+name = "Bag of Flames"
+cost_gp = 3500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "3 charges/day (standard manipulation): produce flame for 1 minute (1 charge), summon a Small fire elemental for 5 rounds within 30 feet (2 charges), or grant fire immunity up to 60 damage for 1 hour (transferable by touch) (3 charges) (CL 5th)."
+page = 151
+
+[[equipment]]
+id = "Banner of the Storm's Eye"
+name = "Banner of the Storm's Eye"
+cost_gp = 15000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "Continuous while held aloft: suppresses fear effects and prevents confusion and stunning within a 20-foot radius (CL 7th)."
+page = 151
+
+[[equipment]]
+id = "Banner of the Storm's Eye (Backpack)"
+name = "Banner of the Storm's Eye (Backpack)"
+cost_gp = 15005.0
+weight_lb = 12.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Tool"]
+slot = "special"
+summary = "Mounted on a 5 gp, 10 lb backpack frame (Shoulders slot): continuous while worn, suppresses fear effects and prevents confusion and stunning within a 20-foot radius (CL 7th)."
+page = 151
+
+[[equipment]]
+id = "Battle Bridle"
+name = "Battle Bridle"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Face", "Facewear", "Tool"]
+slot = "special"
+summary = "Worn in a mount's Face slot: grants the rider a continuous +5 competence bonus on Ride checks and the Mounted Combat feat (or Ride-By Attack if the rider already has Mounted Combat) (CL 7th)."
+page = 151
+
+[[equipment]]
+id = "Beetle Elixir"
+name = "Beetle Elixir"
+cost_gp = 1350.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use elixir (standard manipulation): grants darkvision 60 feet and a +2 enhancement bonus to natural armor for 12 hours (CL 6th)."
+page = 151
+
+[[equipment]]
+id = "Blast Disk"
+name = "Blast Disk"
+cost_gp = 900.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "Single-use explosive disk (standard manipulation): set with a proximity or timed (up to 10 rounds) trigger; explodes in a 10-ft radius for 5d6 fire damage (Reflex DC 14 half) (CL 3rd)."
+page = 152
+
+[[equipment]]
+id = "Blast Globes"
+name = "Blast Globes"
+cost_gp = 8000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "1/day (standard command): orbiting glass spheres strike any point within 400 feet 1 round later (free action), exploding in a 20-ft-radius spread for 10d6 fire (Reflex DC 15 half), 2d6 sonic, deafened 2d6 rounds (Fortitude DC 15 negates), and pushed 1d6 squares (Reflex DC 15 negates) (CL 10th)."
+page = 152
+
+[[equipment]]
+id = "Blessed Bandage"
+name = "Blessed Bandage"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "Single-use (standard manipulation): immediately stabilizes a dying creature without requiring a Heal check (CL 3rd)."
+page = 152
+
+[[equipment]]
+id = "Blight Stone"
+name = "Blight Stone"
+cost_gp = 300.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "Single-use thrown or slung splash weapon (10-ft range increment, ranged touch): erupts in a 10-ft-radius burst dealing 5d6 damage to plants and plant creatures (no save) (CL 3rd)."
+page = 153
+
+[[equipment]]
+id = "Caduceus Bracers"
+name = "Caduceus Bracers"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Armwear"]
+slot = "arms"
+summary = "Continuous (effect-triggered): sacrifice 5 points from lay on hands, wholeness of body, or a similar daily healing pool to remove 1 point of ability damage or cure the dazed, fatigued, or sickened condition on a touched creature (CL 5th)."
+page = 84
+
+[[equipment]]
+id = "Cannith Goggles"
+name = "Cannith Goggles"
+cost_gp = 13000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.84", reason = "Cannith Goggles" } } }, source = { source = "Magic Item Compendium, p.84", reason = "Cannith Goggles" } },
+]
+summary = "Continuous +5 competence bonus on Search and Spot checks; an artificer can expend an infusion (10 minutes) to gain low-light vision or darkvision for 24 hours (CL 9th)."
+page = 84
+
+[[equipment]]
+id = "Cape of the Viper"
+name = "Cape of the Viper"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "1/day (standard command): transforms wearer into a Small viper (as polymorph) for up to 7 rounds, gaining viper physical statistics, bite, and poison while retaining mental scores (CL 7th)."
+page = 84
+
+[[equipment]]
+id = "Casting Glove"
+name = "Casting Glove"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Hands", "Handwear"]
+slot = "hands"
+summary = "Free (command) to store or retrieve one hand-held item up to 20 lb like a glove of storing; 1/round (standard) activate or use a stored potion, wand, scroll, rod, or staff directly without retrieving it (CL 9th)."
+page = 84
+
+[[equipment]]
+id = "Cat's-Eye Brooch"
+name = "Cat's-Eye Brooch"
+cost_gp = 9000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "Magic Item Compendium, p.84", reason = "Cat's-Eye Brooch" } } }, source = { source = "Magic Item Compendium, p.84", reason = "Cat's-Eye Brooch" } },
+]
+summary = "Continuous +1 luck bonus on all saving throws and +4 untyped bonus on saving throws against disease (CL 9th)."
+page = 84
+
+[[equipment]]
+id = "Charm of Countersong"
+name = "Charm of Countersong"
+cost_gp = 400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (immediate mental): allows a bard with 6+ ranks in Perform to activate countersong as an immediate action to interrupt a sonic attack (CL 5th)."
+page = 85
+
+[[equipment]]
+id = "Chasuble of Fell Power"
+name = "Chasuble of Fell Power"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "Continuous: adds +1d6 damage to a warlock's eldritch blast or any damaging spell with the chaotic descriptor (CL 6th)."
+page = 85
+
+[[equipment]]
+id = "Chasuble of Fell Power (Greater)"
+name = "Chasuble of Fell Power (Greater)"
+cost_gp = 18000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "Continuous: adds +2d6 damage to a warlock's eldritch blast or any damaging spell with the chaotic descriptor (CL 9th)."
+page = 85
+
+[[equipment]]
+id = "Chronocharm of the Celestial Wanderer"
+name = "Chronocharm of the Celestial Wanderer"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (immediate mental, after 24 hr continuous wear): reroll a Listen or Spot check just attempted (must take second result). Up to 6 different chronocharms may share the Throat slot (CL 5th)."
+page = 85
+
+[[equipment]]
+id = "Chronocharm of the Fateweaver"
+name = "Chronocharm of the Fateweaver"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (immediate mental, after 24 hr continuous wear): reroll a Balance, Climb, or Tumble check just attempted (must take second result). Multiple different chronocharms may share the Throat slot (CL 5th)."
+page = 85
+
+[[equipment]]
+id = "Chronocharm of the Grand Master"
+name = "Chronocharm of the Grand Master"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (immediate mental, after 24 hr continuous wear): gain a +5 dodge bonus to AC against a single ranged attack. Multiple different chronocharms may share the Throat slot (CL 5th)."
+page = 86
+
+[[equipment]]
+id = "Chronocharm of the Horizon Walker"
+name = "Chronocharm of the Horizon Walker"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (swift command, after 24 hr continuous wear): move up to half your speed (rounded down to 5-ft increment) as part of the swift action without provoking attacks of opportunity. Multiple different chronocharms may share the Throat slot (CL 5th)."
+page = 86
+
+[[equipment]]
+id = "Chronocharm of the Laughing Rogue"
+name = "Chronocharm of the Laughing Rogue"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (immediate mental, after 24 hr continuous wear): reroll a Disable Device check just attempted after learning success or failure but before consequences apply. Multiple different chronocharms may share the Throat slot (CL 5th)."
+page = 86
+
+[[equipment]]
+id = "Chronocharm of the Uncaring Archmage"
+name = "Chronocharm of the Uncaring Archmage"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "1/day (swift command, after 24 hr continuous wear): reduce the casting time of the next spell of 3rd level or lower with a 1-round casting time cast this turn to 1 standard action. Multiple different chronocharms may share the Throat slot (CL 5th)."
+page = 86
+
+[[equipment]]
+id = "Circlet of Mages"
+name = "Circlet of Mages"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.86", reason = "Circlet of Mages" } } }, source = { source = "Magic Item Compendium, p.86", reason = "Circlet of Mages" } },
+]
+summary = "Continuous +2 competence bonus on Concentration checks. 3 charges/day (free command): spend 1 charge (up to 1st-level spell), 2 charges (up to 2nd-level), or 3 charges (up to 3rd-level) when casting so the spell or slot is not expended (CL 7th)."
+page = 86
+
+[[equipment]]
+id = "Circlet of Rapid Casting"
+name = "Circlet of Rapid Casting"
+cost_gp = 15000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "3 charges/day (swift command): cast a single spell with a normal casting time of 1 standard action or less as part of the same swift action \u2014 1 charge (up to 2nd level), 2 charges (up to 3rd level), or 3 charges (up to 4th level) (CL 9th)."
+page = 86
+
+[[equipment]]
+id = "Circlet of Solace"
+name = "Circlet of Solace"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "3/day (swift command): the next healing spell you cast on a living ally before the end of your turn grants that creature a +5 morale bonus on saving throws against disease, fear, and poison for 1 minute (CL 5th)."
+page = 87
+
+[[equipment]]
+id = "Circlet of Wild Surging"
+name = "Circlet of Wild Surging"
+cost_gp = 4200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Head", "Headgear"]
+slot = "head"
+summary = "3/day (free command, not consecutive rounds): increases a wilder's Wild Surge manifester-level bonus by +1 (still pays extra power points), increases psychic enervation chance by 5%, and extends surging euphoria by 1 round (CL 7th)."
+page = 87
+
+[[equipment]]
+id = "Cloak of Battle"
+name = "Cloak of Battle"
+cost_gp = 22000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "Continuous +4 armor bonus to AC; at will (standard command) transform into an iron +1/+1 quarterstaff and back; 3/day (standard command) disarm an adjacent foe at a +4 bonus without risk of counter-disarm, flinging the weapon 10 feet away (CL 9th)."
+page = 87
+
+[[equipment]]
+id = "Cloak of Elemental Protection"
+name = "Cloak of Elemental Protection"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "1/day (immediate command, after 24 hr continuous wear): gain energy resistance 10 against one chosen energy type (acid, cold, electricity, fire, or sonic) for 1 round (CL 5th)."
+page = 87
+
+[[equipment]]
+id = "Cloak of Predatory Vigor"
+name = "Cloak of Predatory Vigor"
+cost_gp = 1400.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "2/day (swift mental): while in a rage or frenzy, heal yourself of hit point damage equal to your Hit Dice (CL 5th)."
+page = 87
+
+[[equipment]]
+id = "Cloak of Quills"
+name = "Cloak of Quills"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "5/day (free command): whenever you succeed on a grapple check (excluding the check to initiate a grapple), deal 1d6 piercing damage to your grappling opponent (CL 5th)."
+page = 87
+
+[[equipment]]
+id = "Cloak of the Salamander"
+name = "Cloak of the Salamander"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "3/day (standard command): covers wearer in flames until the start of your next turn; creatures striking you in melee with natural or nonreach weapons take 1d6+7 fire damage (CL 7th)."
+page = 88
+
+[[equipment]]
+id = "Cloak of the Salamander (Greater)"
+name = "Cloak of the Salamander (Greater)"
+cost_gp = 36000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "Continuous: permanently surrounds wearer with flames; any creature striking you in melee with natural or nonreach weapons takes 1d6+7 fire damage (CL 7th)."
+page = 88
+
+[[equipment]]
+id = "Cloak of Soulbound Resistance"
+name = "Cloak of Soulbound Resistance"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.88", reason = "Cloak of Soulbound Resistance" } } }, source = { source = "Magic Item Compendium, p.88", reason = "Cloak of Soulbound Resistance" } },
+]
+summary = "Continuous +1 resistance bonus on all saving throws; acts as an incarnum receptacle holding up to 2 points of essentia, increasing the resistance bonus by +1 per point invested (up to +3) (CL 5th)."
+page = 88
+
+[[equipment]]
+id = "Cloak of Soulbound Resistance (Greater)"
+name = "Cloak of Soulbound Resistance (Greater)"
+cost_gp = 13000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "Magic Item Compendium, p.88", reason = "Cloak of Soulbound Resistance (Greater)" } } }, source = { source = "Magic Item Compendium, p.88", reason = "Cloak of Soulbound Resistance (Greater)" } },
+]
+summary = "Continuous +1 resistance bonus on all saving throws; acts as an incarnum receptacle holding up to 4 points of essentia, increasing the resistance bonus by +1 per point invested (up to +5) (CL 9th)."
+page = 88
+
+[[equipment]]
+id = "Cloak of Stone"
+name = "Cloak of Stone"
+cost_gp = 8000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.88", reason = "Cloak of Stone" } } }, source = { source = "Magic Item Compendium, p.88", reason = "Cloak of Stone" } },
+]
+summary = "Continuous +5 competence bonus on Hide and Move Silently checks; 1/day (standard command) merge with stone as meld into stone (CL 5th)."
+page = 88
+
+[[equipment]]
+id = "Cloak of Thorns"
+name = "Cloak of Thorns"
+cost_gp = 26000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "Continuous +2 enhancement bonus to existing natural armor (base +0 if none) and deals 1d4+3 piercing damage to any creature striking you with a natural or melee weapon (CL 7th)."
+page = 88
+
+[[equipment]]
+id = "Cloak of Turn Resistance"
+name = "Cloak of Turn Resistance"
+cost_gp = 11000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "Continuous: increases turn resistance by +4 for undead wearers or creatures with turn resistance (CL 9th)."
+page = 89
+
+[[equipment]]
+id = "Cloak of Weaponry"
+name = "Cloak of Weaponry"
+cost_gp = 2300.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape"]
+slot = "special"
+summary = "At will (swift command): stores 1 weapon (25 lb or less, Medium or smaller) in an extradimensional space and draws or stows it on command (CL 7th)."
+page = 89
+
+[[equipment]]
+id = "Collar of Healing"
+name = "Collar of Healing"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "Worn by an animal companion, familiar, or special mount: master continuously senses wearer's exact hit points; 1/day (immediate command) master can heal the wearer of 50 hit points (CL 9th)."
+page = 89
+
+[[equipment]]
+id = "Contact Medallion"
+name = "Contact Medallion"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "3/day (standard mental): establishes a telepathic bond (as Rary's telepathic bond) with one known person within 1 mile (CL 9th)."
+page = 90
+
+[[equipment]]
+id = "Corsair's Eyepatch"
+name = "Corsair's Eyepatch"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "3/day (swift command; move action without AoO to switch eye): over left eye grants see invisibility for 1 round; over right eye grants the Blind-Fight feat for 1 minute (CL 5th)."
+page = 90
+
+[[equipment]]
+id = "Counterstrike Bracers"
+name = "Counterstrike Bracers"
+cost_gp = 2500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Arms", "Armwear"]
+slot = "arms"
+summary = "2/day (immediate command): immediately after an enemy misses you with a melee attack (before it acts again), make a free attack of opportunity against that enemy even if out of attacks of opportunity (CL 5th)."
+page = 90
+
+[[equipment]]
+id = "Crest of Bravery"
+name = "Crest of Bravery"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "3 charges/day (immediate command, lasts 5 rounds; requires aura of courage): spend 1 charge (+4 to aura of courage morale bonus), 2 charges (aura extends to 60 ft), or 3 charges (both effects) (CL 5th)."
+page = 90
+
+[[equipment]]
+id = "Crimson Dragonhide Bracers"
+name = "Crimson Dragonhide Bracers"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Arms", "Armwear"]
+slot = "arms"
+summary = "Continuous: grants fire resistance 5 and a +1 enhancement bonus to natural armor (base +0 if none) (CL 5th)."
+page = 90
+
+[[equipment]]
+id = "Crystal Mask of Detection"
+name = "Crystal Mask of Detection"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.90", reason = "Crystal Mask of Detection" } } }, source = { source = "Magic Item Compendium, p.90", reason = "Crystal Mask of Detection" } },
+]
+summary = "Continuous +10 competence bonus on Search checks (CL 7th)."
+page = 90
+
+[[equipment]]
+id = "Crystal Mask of Discernment"
+name = "Crystal Mask of Discernment"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.90", reason = "Crystal Mask of Discernment" } } }, source = { source = "Magic Item Compendium, p.90", reason = "Crystal Mask of Discernment" } },
+]
+summary = "Continuous +10 insight bonus on Sense Motive checks (CL 7th)."
+page = 90
+
+[[equipment]]
+id = "Crystal Mask of Dread"
+name = "Crystal Mask of Dread"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.91", reason = "Crystal Mask of Dread" } } }, source = { source = "Magic Item Compendium, p.91", reason = "Crystal Mask of Dread" } },
+]
+summary = "Continuous +10 competence bonus on Intimidate checks (CL 7th)."
+page = 91
+
+[[equipment]]
+id = "Crystal Mask of Insight"
+name = "Crystal Mask of Insight"
+cost_gp = 20000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.91", reason = "Crystal Mask of Insight" } } }, source = { source = "Magic Item Compendium, p.91", reason = "Crystal Mask of Insight" } },
+]
+summary = "Continuous +9 insight bonus on Search and Spot checks (CL 7th)."
+page = 91
+
+[[equipment]]
+id = "Crystal Mask of Knowledge"
+name = "Crystal Mask of Knowledge"
+cost_gp = 2500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "Continuous: grants a +5 competence bonus on one predetermined Knowledge skill check chosen at creation (CL 5th)."
+page = 91
+
+[[equipment]]
+id = "Crystal Mask of Languages"
+name = "Crystal Mask of Languages"
+cost_gp = 2500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "Continuous: grants the ability to speak and write five specific languages determined at creation (CL 3rd)."
+page = 91
+
+[[equipment]]
+id = "Crystal Mask of Mindarmor"
+name = "Crystal Mask of Mindarmor"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Insight", source = { source = "Magic Item Compendium, p.92", reason = "Crystal Mask of Mindarmor" } } }, source = { source = "Magic Item Compendium, p.92", reason = "Crystal Mask of Mindarmor" } },
+]
+summary = "Continuous +4 insight bonus on Will saving throws (CL 7th)."
+page = 92
+
+[[equipment]]
+id = "Crystal Mask of Psionic Craft"
+name = "Crystal Mask of Psionic Craft"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Psicraft", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.92", reason = "Crystal Mask of Psionic Craft" } } }, source = { source = "Magic Item Compendium, p.92", reason = "Crystal Mask of Psionic Craft" } },
+]
+summary = "Continuous +10 competence bonus on Psicraft checks (CL 7th)."
+page = 92
+
+[[equipment]]
+id = "Crystal Mask of Visual Insight"
+name = "Crystal Mask of Visual Insight"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "At will (swift command): ignore concealment (not invisibility) on any creature within 30 feet for 1 round (CL 5th)."
+page = 92
+
+[[equipment]]
+id = "Camouflage Paint"
+name = "Camouflage Paint"
+cost_gp = 1500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Standard manipulation (5 applications/jar): applying paint grants a +5 circumstance bonus on Hide checks while stationary for 2 hours (CL 3rd)."
+page = 153
+
+[[equipment]]
+id = "Canaith Mandolin"
+name = "Canaith Mandolin"
+cost_gp = 8100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Instrument"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (String Instruments)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium, p.153", reason = "Canaith Mandolin" } } }, source = { source = "Magic Item Compendium, p.153", reason = "Canaith Mandolin" } },
+]
+summary = "Masterwork instrument (+2 circumstance on Perform [string instruments]). With 8+ ranks in Perform (string instruments), 1/day each (swift command): cure serious wounds, dispel magic, and summon monster III. Holders with fewer than 8 ranks suffer 1 negative level while held (CL 7th)."
+page = 153
+
+[[equipment]]
+id = "Censer of the Last Breath"
+name = "Censer of the Last Breath"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Relic"]
+slot = "none"
+summary = "Relic of Nerull (standard manipulation, consumes gem dust): 10 gp quartz dust creates 20-ft obscuring mist for 10 rounds (NE, N, LE, or CE to see through). Nerull relic power (5th-8th divine slot or True Believer 9-15 HD) creates solid fog (250 gp diamond), cloudkill (500 gp emerald), acid fog (1,000 gp sapphire), or incendiary cloud (2,000 gp jacinth, 15 rd); bearer is immune (CL 20th)."
+page = 153
+
+[[equipment]]
+id = "Chime of Harmonic Agony"
+name = "Chime of Harmonic Agony"
+cost_gp = 3100.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "3/day (standard command, expends 1 bardic music use): deals 3d6 + Cha modifier (+ Con item enhancement bonus, if any) sonic damage to 1 creature within 30 feet (Fortitude DC 16 half) (CL 5th)."
+page = 154
+
+[[equipment]]
+id = "Cli Lyre"
+name = "Cli Lyre"
+cost_gp = 18100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Instrument"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (String Instruments)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium, p.154", reason = "Cli Lyre" } } }, source = { source = "Magic Item Compendium, p.154", reason = "Cli Lyre" } },
+]
+summary = "Masterwork instrument (+2 circumstance on Perform [string instruments]). With 10+ ranks in Perform (string instruments), 1/day each (standard command): break enchantment, dimension door, and shout. Holders with fewer than 10 ranks suffer 1 negative level while held (CL 9th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (1)"
+name = "Cognizance Crystal (1)"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 1 power point for manifesting psionic powers (CL 1st)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (3)"
+name = "Cognizance Crystal (3)"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 3 power points for manifesting psionic powers (CL 3rd)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (5)"
+name = "Cognizance Crystal (5)"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 5 power points for manifesting psionic powers (CL 5th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (7)"
+name = "Cognizance Crystal (7)"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 7 power points for manifesting psionic powers (CL 7th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (9)"
+name = "Cognizance Crystal (9)"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 9 power points for manifesting psionic powers (CL 9th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (11)"
+name = "Cognizance Crystal (11)"
+cost_gp = 36000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 11 power points for manifesting psionic powers (CL 11th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (13)"
+name = "Cognizance Crystal (13)"
+cost_gp = 49000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 13 power points for manifesting psionic powers (CL 13th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (15)"
+name = "Cognizance Crystal (15)"
+cost_gp = 64000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 15 power points for manifesting psionic powers (CL 15th)."
+page = 154
+
+[[equipment]]
+id = "Cognizance Crystal (17)"
+name = "Cognizance Crystal (17)"
+cost_gp = 81000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Psionic crystal (10-min attunement; free mental to draw, standard mental to recharge): stores up to 17 power points for manifesting psionic powers (CL 17th)."
+page = 154
+
+[[equipment]]
+id = "Cornucopia of the Needful"
+name = "Cornucopia of the Needful"
+cost_gp = 6000.0
+weight_lb = 8.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Relic"]
+slot = "none"
+summary = "Relic of Yondalla (LG, NG, or LN bearer): produces 1 random magic fruit each morning at dawn (lasts 24 hr; e.g., heal, break enchantment, heroes' feast, SR 25). Yondalla relic power (6th-level divine spell slot or True Believer with 11+ HD): produces 1d4+1 fruits each morning (CL 20th)."
+page = 155
+
+[[equipment]]
+id = "Crystal Anchor of Alertness"
+name = "Crystal Anchor of Alertness"
+cost_gp = 2500.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "3/day (standard manipulation): planted crystal sheds light as a lantern and grants allies within 30 feet a +5 competence bonus on Listen and Spot checks for 1 hour (CL 5th)."
+page = 155
+
+[[equipment]]
+id = "Deathguardian Bracers"
+name = "Deathguardian Bracers"
+cost_gp = 6000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Arms", "Armwear"]
+slot = "arms"
+summary = "At will (immediate command): sacrifice a prepared arcane spell or spell slot to gain DR (2 x spell level)/- until the start of your next turn (CL 7th)."
+page = 93
+
+[[equipment]]
+id = "Deathstrike Bracers"
+name = "Deathstrike Bracers"
+cost_gp = 5000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Arms", "Armwear"]
+slot = "arms"
+summary = "3/day (swift mental): for 1 round, apply sneak attack and critical hit extra damage against constructs, elementals, oozes, plants, and undead (still stopped by fortification) (CL 5th)."
+page = 93
+
+[[equipment]]
+id = "Desperation Chain"
+name = "Desperation Chain"
+cost_gp = 15000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "1/day (immediate command, after 24 hr continuous wear): when rendered helpless (pinned, paralyzed, or at -1 hp or lower), cast a single prepared arcane spell (3rd level or lower, casting time 1 full round or less) without verbal/somatic components or provoking AoOs (CL 9th)."
+page = 93
+
+[[equipment]]
+id = "Devastation Gauntlets"
+name = "Devastation Gauntlets"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Hands", "Handwear"]
+slot = "hands"
+summary = "3 charges/day (swift command): after confirming a melee critical hit (before rolling damage), spend charges for bonus damage: +2d6 (1 charge), +3d6 (2 charges), or +4d6 (3 charges) (CL 5th)."
+page = 93
+
+[[equipment]]
+id = "Dimension Stride Boots"
+name = "Dimension Stride Boots"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Footwear"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.94", reason = "Dimension Stride Boots" } } }, source = { source = "Magic Item Compendium, p.94", reason = "Dimension Stride Boots" } },
+]
+summary = "Continuous +2 competence bonus on Jump checks. 5 charges/day (standard command): teleport within line of sight and line of effect up to 20 ft (1 charge), 40 ft (3 charges), or 60 ft (5 charges) (CL 9th)."
+page = 94
+
+[[equipment]]
+id = "Dispelling Cord"
+name = "Dispelling Cord"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Torso", "Shirt"]
+slot = "special"
+summary = "5/day (swift command): gain a +2 competence bonus on dispel checks made until the end of your turn (CL 5th)."
+page = 94
+
+[[equipment]]
+id = "Dragon Mask"
+name = "Dragon Mask"
+cost_gp = 4000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "2/day (swift command): gain see invisibility for 5 minutes (CL 3rd)."
+page = 94
+
+[[equipment]]
+id = "Dragon Spirit Amulet"
+name = "Dragon Spirit Amulet"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+summary = "3/day (swift command): expands the range of your draconic aura to 60 feet for 1 round (CL 5th)."
+page = 95
+
+[[equipment]]
+id = "Dragon Spirit Cincture"
+name = "Dragon Spirit Cincture"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt"]
+slot = "waist"
+summary = "Continuous: increases breath weapon damage by 1 die (+1 damage if not expressed in dice) and grants +1 to breath weapon save DC while holding a magic weapon dealing the same energy type (CL 5th)."
+page = 95
+
+[[equipment]]
+id = "Dragonfang Gauntlets"
+name = "Dragonfang Gauntlets"
+cost_gp = 8610.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Hands", "Handwear"]
+slot = "hands"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Magic Item Compendium, p.95", reason = "Dragonfang Gauntlets" } } }, source = { source = "Magic Item Compendium, p.95", reason = "Dragonfang Gauntlets" } },
+]
+summary = "Continuous: function as masterwork spiked gauntlets, grant +2 enhancement bonus to Strength, and allow Improved Unarmed Strike to overcome DR/magic. 3/day (free mental): treat next melee attack against a weapon or shield as having Improved Sunder (CL 7th)."
+page = 95
+
+[[equipment]]
+id = "Dragon's-Eye Amulet"
+name = "Dragon's-Eye Amulet"
+cost_gp = 55000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Throat", "Neckwear"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Magic Item Compendium, p.95", reason = "Dragon's-Eye Amulet" } } }, source = { source = "Magic Item Compendium, p.95", reason = "Dragon's-Eye Amulet" } },
+]
+summary = "Continuous +10 competence bonus on Search and Spot checks and blindsense out to 30 feet (CL 11th)."
+page = 95
+
+[[equipment]]
+id = "Dragonscale Cloak"
+name = "Dragonscale Cloak"
+cost_gp = 5000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape", "Relic"]
+slot = "special"
+summary = "Relic of Tiamat: CE, NE, or CN wearers gain energy resistance 5 to one chosen type (acid, cold, electricity, or fire); non-CE/NE/CN wearers take -2 on saves. Tiamat relic power (6th-level divine slot or True Believer with 11+ HD; swift command): sprout wings for 60 ft fly (average) up to 2 hr/day and raise chosen energy resistance to 20 (CL 20th)."
+page = 95
+
+[[equipment]]
+id = "Dreaming Blindfold"
+name = "Dreaming Blindfold"
+cost_gp = 7500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Face", "Facewear"]
+slot = "special"
+summary = "Blinds wearer while worn; 1/day (1 minute command) cast dream or nightmare on a known creature within 100 miles (CL 9th)."
+page = 96
+
+[[equipment]]
+id = "Daern's Instant Tent"
+name = "Daern's Instant Tent"
+cost_gp = 9000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "At will (standard command): expands a folded cloth triangle into a 20-foot-square tent and collapses it back on command (CL 9th)."
+page = 155
+
+[[equipment]]
+id = "Daylight Pellet"
+name = "Daylight Pellet"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Single-use consumable (standard thrown, up to 50 ft): shatters on impact to create daylight illumination for 10 rounds (CL 5th)."
+page = 156
+
+[[equipment]]
+id = "Diamondskin Decanter"
+name = "Diamondskin Decanter"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "Up to 3 draughts/day (standard manipulation): poured oil grants DR/adamantine for 1 hour or until damage absorbed: 1 draught (DR 2/adamantine, 20 hp), 2 draughts (DR 3/adamantine, 30 hp), or 3 draughts (DR 4/adamantine, 40 hp) (CL 7th)."
+page = 156
+
+[[equipment]]
+id = "Domain Draught"
+name = "Domain Draught"
+cost_gp = 3300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation): grants access to one predetermined cleric domain (granted power plus domain spells for spell-preparers) for 24 hours (CL 9th)."
+page = 156
+
+[[equipment]]
+id = "Doss Lute"
+name = "Doss Lute"
+cost_gp = 4100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Instrument"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Perform (String Instruments)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Magic Item Compendium, p.156", reason = "Doss Lute" } } }, source = { source = "Magic Item Compendium, p.156", reason = "Doss Lute" } },
+]
+summary = "Masterwork instrument (+2 circumstance on Perform [string instruments]). With 6+ ranks in Perform (string instruments), 1/day each (standard command): delay poison, hold person, and mirror image. Holders with fewer than 6 ranks suffer 1 negative level while held (CL 5th)."
+page = 156
+
+[[equipment]]
+id = "Dove's Harp"
+name = "Dove's Harp"
+cost_gp = 12100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Instrument"]
+slot = "none"
+summary = "Triggered while using bardic music: grants all allies within 60 feet fast healing 3 for 1 minute (CL 7th)."
+page = 156
+
+[[equipment]]
+id = "Dragon's Draught (Brass)"
+name = "Dragon's Draught (Brass)"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 60-ft line, 6d6 fire damage (Reflex DC 23 half) (CL 7th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (White)"
+name = "Dragon's Draught (White)"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 30-ft cone, 6d6 cold damage (Reflex DC 23 half) (CL 7th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Black)"
+name = "Dragon's Draught (Black)"
+cost_gp = 2400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 80-ft line, 12d4 acid damage (Reflex DC 24 half) (CL 9th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Copper)"
+name = "Dragon's Draught (Copper)"
+cost_gp = 2400.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 80-ft line, 12d4 acid damage (Reflex DC 24 half) (CL 9th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Bronze)"
+name = "Dragon's Draught (Bronze)"
+cost_gp = 3500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 100-ft line, 12d6 electricity damage (Reflex DC 25 half) (CL 11th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Green)"
+name = "Dragon's Draught (Green)"
+cost_gp = 3500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 50-ft cone, 12d6 acid damage (Reflex DC 25 half) (CL 11th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Blue)"
+name = "Dragon's Draught (Blue)"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 100-ft line, 12d8 electricity damage (Reflex DC 25 half) (CL 13th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Silver)"
+name = "Dragon's Draught (Silver)"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 50-ft cone, 12d8 cold damage (Reflex DC 25 half) (CL 13th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Gold)"
+name = "Dragon's Draught (Gold)"
+cost_gp = 5500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 50-ft cone, 12d10 fire damage (Reflex DC 26 half) (CL 15th)."
+page = 157
+
+[[equipment]]
+id = "Dragon's Draught (Red)"
+name = "Dragon's Draught (Red)"
+cost_gp = 5500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool", "Elixir"]
+slot = "none"
+summary = "Single-use consumable (standard manipulation; dragon or dragonblood subtype): grants 1 breath weapon use within 1 hour (standard action): 50-ft cone, 12d10 fire damage (Reflex DC 26 half) (CL 15th)."
+page = 157
+
+[[equipment]]
+id = "Dragondoom Scepter"
+name = "Dragondoom Scepter"
+cost_gp = 18000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool"]
+slot = "none"
+summary = "Continuous +2 competence bonus on caster level checks to overcome a dragon's spell resistance; 3/day (swift command, not consecutive rounds) next damaging spell (6th level or lower) cast before end of turn deals +50% damage to dragons (CL 11th)."
+page = 157
+
+[[equipment]]
+id = "Drums of Marching"
+name = "Drums of Marching"
+cost_gp = 1100.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Instrument"]
+slot = "none"
+summary = "Played during overland travel (Perform [percussion] DC 15): grants allies within 120 feet a +4 bonus on Constitution checks against nonlethal damage from forced marches without slowing the performer (CL 5th)."
+page = 158
+
+[[equipment]]
+id = "Dust of Dispersion"
+name = "Dust of Dispersion"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Slotless", "Tool"]
+slot = "none"
+summary = "Single-use consumable (standard thrown, up to 10 ft): creates a 10-ft-cube cloud for 3 minutes; ranged attacks into or through the cloud suffer a 50% miss chance (dispersed by moderate wind or fire) (CL 5th)."
+page = 158

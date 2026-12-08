@@ -1,0 +1,602 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Least Invocations (17)
+# ==============================================================================
+
+[[invocations]]
+id = "Baleful Utterance"
+name = "Baleful Utterance"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "Instantaneous"
+saving_throw = "Will negates (object) or Fortitude half"
+spell_resistance = true
+summary = "1 std (V, S); Close. Functions as shatter; if destroying a single attended or magic object, creature holding/wearing it takes 1d6 sonic damage and is dazed 1 round + deafened 1 min (Fort negates)."
+page = 132
+
+[[invocations]]
+id = "Beguiling Influence"
+name = "Beguiling Influence"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Grants +6 bonus on Bluff, Diplomacy, and Intimidate checks."
+page = 132
+
+[[invocations]]
+id = "Breath of the Night"
+name = "Breath of the Night"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 1
+duration = "1 minute"
+spell_resistance = false
+summary = "1 std (S); 20-ft. radius, 20 ft. high centered on you. Exhale stationary obscuring mist (20% concealment at 5 ft., 50% total concealment beyond 5 ft.; dispersed by moderate+ wind or fire)."
+page = 132
+
+[[invocations]]
+id = "Dark One's Own Luck"
+name = "Dark One's Own Luck"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Add Charisma bonus (if positive, capped at Warlock class level) as a luck bonus to one chosen saving throw type (Fortitude, Reflex, or Will); max 1 active at a time."
+page = 133
+
+[[invocations]]
+id = "Darkness"
+name = "Darkness"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "10 minutes/level (D)"
+spell_resistance = false
+summary = "1 std (S); Touch (object). Functions as the darkness spell (20-ft.-radius shadowy illumination, 20% concealment)."
+page = 133
+
+[[invocations]]
+id = "Devil's Sight"
+name = "Devil's Sight"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. See normally in both natural darkness and magical darkness out to 30 ft."
+page = 133
+
+[[invocations]]
+id = "Earthen Grasp"
+name = "Earthen Grasp"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "2 rounds/level"
+spell_resistance = true
+summary = "1 std (S); Close. Functions as the earthen grasp spell: Medium earthen arm (Str 14 + 2 per 3 CL, AC 15, 4 hp/CL) makes melee touch + grapple checks against adjacent targets."
+page = 133
+
+[[invocations]]
+id = "Eldritch Spear"
+name = "Eldritch Spear"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+blast_shape = "eldritch_spear"
+duration = "Instantaneous"
+spell_resistance = true
+summary = "Blast Shape (2nd). Increases Eldritch Blast range to 250 ft. with no range increment."
+page = 133
+
+[[invocations]]
+id = "Entropic Warding"
+name = "Entropic Warding"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Combines entropic shield (20% miss chance against ranged attacks, including rays) and pass without trace (leave no trail or trackable scent)."
+page = 134
+
+[[invocations]]
+id = "Frightful Blast"
+name = "Frightful Blast"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+blast_essence = "frightful_blast"
+duration = "1 minute"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Eldritch Essence (2nd, Fear, Mind-Affecting). Target struck by Eldritch Blast becomes shaken for 1 minute on a failed Will save (does not stack to frightened)."
+page = 134
+
+[[invocations]]
+id = "Hideous Blow"
+name = "Hideous Blow"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 1
+duration = "Instantaneous"
+spell_resistance = true
+summary = "Blast Shape (1st). As a standard action, make one melee weapon attack; on hit, target takes normal weapon damage plus Eldritch Blast damage (subject to SR; provokes AoO unless cast defensively)."
+page = 134
+
+[[invocations]]
+id = "Leaps and Bounds"
+name = "Leaps and Bounds"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Grants +6 bonus on Balance, Jump, and Tumble checks."
+page = 134
+
+[[invocations]]
+id = "Miasmic Cloud"
+name = "Miasmic Cloud"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 1
+duration = "1 minute"
+saving_throw = "Fortitude negates"
+spell_resistance = false
+summary = "1 std (S); 10-ft.-radius spread centered on you. Stationary mist grants concealment (20% miss chance) and fatigues other creatures entering it while inside (Fortitude negates)."
+page = 134
+
+[[invocations]]
+id = "See the Unseen"
+name = "See the Unseen"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Grants darkvision out to 60 ft. and see invisibility (as the spell)."
+page = 135
+
+[[invocations]]
+id = "Sickening Blast"
+name = "Sickening Blast"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+blast_essence = "sickening_blast"
+duration = "1 minute"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "Eldritch Essence (2nd). Living creature struck by Eldritch Blast becomes sickened (-2 attacks, weapon damage, saves, skills, ability checks) for 1 minute on a failed Fortitude save."
+page = 135
+
+[[invocations]]
+id = "Spiderwalk"
+name = "Spiderwalk"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Grants spider climb (20-ft. climb speed, keep AC Dex bonus, need not use hands to climb) and immunity to natural or magical webs."
+page = 135
+
+[[invocations]]
+id = "Summon Swarm"
+name = "Summon Swarm"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "Concentration"
+spell_resistance = false
+summary = "1 std (S); Close. Summons one bat, rat, or spider swarm (caster's choice) that persists only while concentrating (max 1 active swarm)."
+page = 135
+
+# ==============================================================================
+# Lesser Invocations (15)
+# ==============================================================================
+
+[[invocations]]
+id = "Beshadowed Blast"
+name = "Beshadowed Blast"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+blast_essence = "beshadowed_blast"
+duration = "1 round"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "Eldritch Essence (4th). Living creature struck by Eldritch Blast is blinded for 1 round on a failed Fortitude save."
+page = 132
+
+[[invocations]]
+id = "Brimstone Blast"
+name = "Brimstone Blast"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+blast_essence = "brimstone_blast"
+duration = "1 round per 5 levels"
+saving_throw = "Reflex partial"
+spell_resistance = true
+summary = "Eldritch Essence (3rd, Fire). Changes Eldritch Blast damage to fire; struck target must make a Reflex save or catch fire, taking 2d6 fire damage per round for 1 round per 5 Warlock levels (extinguish as full-round action)."
+page = 132
+
+[[invocations]]
+id = "Charm"
+name = "Charm"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "1 day/level"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std (S); 60 ft. Functions as charm monster (Mind-Affecting, Language-Dependent) on one living creature within 60 ft.; max 1 charmed target active at a time (charming a new target frees the previous)."
+page = 132
+
+[[invocations]]
+id = "Curse of Despair"
+name = "Curse of Despair"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Permanent"
+saving_throw = "Will partial"
+spell_resistance = true
+summary = "1 std (S); Touch. Functions as bestow curse (-6 to one ability, -4 on attacks/saves/checks, or 50% action loss); even on a successful Will save, target takes -1 penalty on attack rolls for 1 minute."
+page = 132
+
+[[invocations]]
+id = "The Dead Walk"
+name = "The Dead Walk"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "1 minute/level or Instantaneous"
+spell_resistance = false
+summary = "1 std (S, M optional); Touch. Animates skeletons/zombies as animate dead (Evil): free-cost undead crumble after 1 min/level, or supply 25 gp black onyx per HD for permanent undead (normal 4 HD/CL control pool)."
+page = 133
+
+[[invocations]]
+id = "Eldritch Chain"
+name = "Eldritch Chain"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Instantaneous"
+spell_resistance = true
+summary = "Blast Shape (4th). If Eldritch Blast hits primary target (60-ft. range), jump to 1 secondary target per 5 CL within 30 ft. of prior target (separate ranged touch for each; secondary targets take half blast damage)."
+page = 133
+
+[[invocations]]
+id = "Fell Flight"
+name = "Fell Flight"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Fly at a speed equal to your land speed with good maneuverability."
+page = 134
+
+[[invocations]]
+id = "Flee the Scene"
+name = "Flee the Scene"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Instantaneous (figment 1 round)"
+saving_throw = "Will disbelief (figment)"
+spell_resistance = false
+summary = "1 std (S); Short (25 ft. + 5 ft./2 levels). Dimension door teleportation (you + touched willing allies) that leaves behind a major image figment of yourself for 1 round."
+page = 134
+
+[[invocations]]
+id = "Hellrime Blast"
+name = "Hellrime Blast"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+blast_essence = "hellrime_blast"
+duration = "10 minutes"
+saving_throw = "Fortitude partial"
+spell_resistance = true
+summary = "Eldritch Essence (4th, Cold). Changes Eldritch Blast damage to cold; struck target takes a -4 penalty to Dexterity for 10 minutes on a failed Fortitude save (min Dex 1; non-stacking)."
+page = 134
+
+[[invocations]]
+id = "Hungry Darkness"
+name = "Hungry Darkness"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "Concentration + 2 rounds"
+spell_resistance = false
+summary = "1 std (S); 20-ft.-radius centered on you. Creates darkness filled with a bat swarm (deals 1d6 swarm damage + wounding + nausea DC 11 inside the area; Warlock is immune to own swarm)."
+page = 134
+
+[[invocations]]
+id = "Stony Grasp"
+name = "Stony Grasp"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 3
+duration = "1 round/level"
+spell_resistance = true
+summary = "1 std (S); Close. Functions as the stony grasp spell: animates a stone/earth arm (Str 14 + 2 per 3 CL, AC 18, hardness 8, 4 hp/CL) that grapples and pins adjacent creatures."
+page = 135
+
+[[invocations]]
+id = "Voidsense"
+name = "Voidsense"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S); Personal. Grants blindsense out to 30 ft."
+page = 136
+
+[[invocations]]
+id = "Voracious Dispelling"
+name = "Voracious Dispelling"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Instantaneous"
+spell_resistance = false
+summary = "1 std (S); Medium. Functions as dispel magic (max +10 dispel check); creatures having spells dispelled take 1 point of damage per spell level of the highest-level dispelled effect (no save)."
+page = 136
+
+[[invocations]]
+id = "Walk Unseen"
+name = "Walk Unseen"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 2
+duration = "24 hours (D)"
+spell_resistance = false
+summary = "1 std (S); Personal. Become invisible as the invisibility spell for up to 24 hours (ends if you attack)."
+page = 136
+
+[[invocations]]
+id = "Wall of Gloom"
+name = "Wall of Gloom"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 2
+duration = "Concentration + 1 round/level"
+saving_throw = "Will partial"
+spell_resistance = true
+summary = "1 std (S); Medium. Functions as the wall of gloom spell (40-ft. sheet or 15-ft.-radius ring, 20 ft. high; blocks sight beyond 5 ft. and bars passage to creatures of 6 HD or fewer on failed Will save)."
+page = 136
+
+# ==============================================================================
+# Greater Invocations (11)
+# ==============================================================================
+
+[[invocations]]
+id = "Bewitching Blast"
+name = "Bewitching Blast"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 4
+blast_essence = "bewitching_blast"
+duration = "1 round"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Eldritch Essence (4th, Mind-Affecting). Creature struck by Eldritch Blast is confused (as confusion) for 1 round on a failed Will save."
+page = 132
+
+[[invocations]]
+id = "Chilling Tentacles"
+name = "Chilling Tentacles"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "1 round/level (D)"
+spell_resistance = false
+summary = "1 std (S); Medium (20-ft.-radius spread). Functions as Evard's black tentacles, plus every creature within the area takes 2d6 cold damage per round regardless of grapple result (no save)."
+page = 132
+
+[[invocations]]
+id = "Devour Magic"
+name = "Devour Magic"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+duration = "Instantaneous (temp hp 1 minute)"
+spell_resistance = false
+summary = "1 std (S); Touch. Targeted greater dispel magic (max +20 dispel check); gain 5 temporary hit points per spell level of the highest-level effect dispelled for 1 minute (non-stacking)."
+page = 133
+
+[[invocations]]
+id = "Eldritch Cone"
+name = "Eldritch Cone"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = true
+summary = "Blast Shape (5th). Shapes Eldritch Blast into a 30-ft. cone-shaped burst (no attack roll; Reflex save halves damage, and secondary essence effects apply only to targets failing the Reflex save)."
+page = 133
+
+[[invocations]]
+id = "Enervating Shadow"
+name = "Enervating Shadow"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "5 rounds"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "1 std (S); Personal. Cloaks you in dark shadows granting total concealment (50% miss chance) in non-bright light; adjacent living creatures take a -4 Strength penalty for 5 rounds (Fortitude negates, 24-hr immunity on save)."
+page = 133
+
+[[invocations]]
+id = "Noxious Blast"
+name = "Noxious Blast"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+blast_essence = "noxious_blast"
+duration = "1 minute"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "Eldritch Essence (6th). Living creature struck by Eldritch Blast is nauseated (can take only a single move action per turn) for 1 minute on a failed Fortitude save."
+page = 135
+
+[[invocations]]
+id = "Repelling Blast"
+name = "Repelling Blast"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+blast_essence = "repelling_blast"
+duration = "Instantaneous"
+saving_throw = "Reflex negates"
+spell_resistance = true
+summary = "Eldritch Essence (6th). Medium or smaller creature struck by Eldritch Blast is hurled 1d6 x 5 ft. directly away and knocked prone on a failed Reflex save (+1d6 bludgeoning damage per 10 ft. if blocked by solid obstacle)."
+page = 135
+
+[[invocations]]
+id = "Tenacious Plague"
+name = "Tenacious Plague"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+duration = "1 minute/level"
+spell_resistance = false
+summary = "1 std (S); Close. Summons 1 contiguous locust swarm per 3 CL (as insect plague); swarms treat attacks as magic for overcoming DR, and distraction save DC equals this invocation's save DC."
+page = 135
+
+[[invocations]]
+id = "Vitriolic Blast"
+name = "Vitriolic Blast"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+blast_essence = "vitriolic_blast"
+duration = "1 round per 5 levels"
+spell_resistance = false
+summary = "Eldritch Essence (6th, Acid). Conjured acid Eldritch Blast ignores spell resistance and deals an extra 2d6 acid damage per round on subsequent rounds for 1 round per 5 Warlock levels."
+page = 136
+
+[[invocations]]
+id = "Wall of Perilous Flame"
+name = "Wall of Perilous Flame"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "Concentration + 1 round/level"
+saving_throw = "Reflex partial"
+spell_resistance = true
+summary = "1 std (S); Medium. Functions as wall of fire (20 ft./CL sheet or 5 ft./2 CL radius ring, 20 ft. high), except half of all damage dealt by the wall is untyped eldritch power not reduced by fire resistance or immunity."
+page = 136
+
+[[invocations]]
+id = "Warlock's Call"
+name = "Warlock's Call"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "1 round"
+saving_throw = "Will negates (backlash)"
+spell_resistance = false
+summary = "10 min casting (S); Unlimited. Functions as sending (25 words, 5% extraplanar failure); hostile recipient can deal 1d10 damage to caster as an immediate mental backlash (Will negates)."
+page = 136
+
+# ==============================================================================
+# Dark Invocations (7)
+# ==============================================================================
+
+[[invocations]]
+id = "Dark Discorporation"
+name = "Dark Discorporation"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 8
+duration = "24 hours (D)"
+spell_resistance = false
+summary = "1 std (S); Personal. Become a Diminutive swarm of batlike shadows (fly 40 ft. perfect, +4 Dex, +8 size AC/attack, weapon immunity, swarm traits, 4d6 swarm damage + distraction, cannot use other invocations while discorporated)."
+page = 132
+
+[[invocations]]
+id = "Dark Foresight"
+name = "Dark Foresight"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 9
+duration = "10 minutes/level"
+saving_throw = "None or Will negates (harmless)"
+spell_resistance = true
+summary = "1 std (S); Personal or Touch. Functions as foresight (+2 insight to AC and Reflex saves when cast on self, never surprised or flat-footed); if cast on another creature, maintain telepathic warnings while within 100 ft. and line of sight."
+page = 133
+
+[[invocations]]
+id = "Eldritch Doom"
+name = "Eldritch Doom"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 8
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = true
+summary = "Blast Shape (8th). Unleashes Eldritch Blast as a 20-ft.-radius burst centered on you affecting chosen hostile targets within the area (Reflex half; secondary essence effects apply on failed Reflex save)."
+page = 133
+
+[[invocations]]
+id = "Path of Shadow"
+name = "Path of Shadow"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 6
+duration = "1 hour/level (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std (S); Touch (you + up to 1 creature/level). Functions as shadow walk (50 mph planar shadow travel) and accelerates natural healing while on the Plane of Shadow (regain hp per hour as if resting a full day)."
+page = 135
+
+[[invocations]]
+id = "Retributive Invisibility"
+name = "Retributive Invisibility"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 6
+duration = "1 round/level (D)"
+saving_throw = "Fortitude half"
+spell_resistance = true
+summary = "1 std (S); Personal. Functions as greater invisibility (does not end when you attack); if dispelled, releases a 20-ft.-radius shockwave dealing 4d6 sonic damage + stun 1 round (Fortitude halves damage and negates stun)."
+page = 135
+
+[[invocations]]
+id = "Utterdark Blast"
+name = "Utterdark Blast"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 8
+blast_essence = "utterdark_blast"
+duration = "1 hour"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "Eldritch Essence (8th, Evil). Negative-energy Eldritch Blast heals undead instead of damaging them; living creature struck gains 2 negative levels for 1 hour on a failed Fortitude save."
+page = 135
+
+[[invocations]]
+id = "Word of Changing"
+name = "Word of Changing"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 5
+duration = "Permanent"
+saving_throw = "Fortitude negates, Will partial"
+spell_resistance = true
+summary = "1 std (V, S); Close. Functions as baleful polymorph, transforming one corporeal creature into a Small or smaller non-dangerous animal (Fortitude negates; second Will save prevents losing mental scores)."
+page = 136

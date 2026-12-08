@@ -1,0 +1,530 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Sandstorm — Chapter 2 & Chapter 3:
+#   - 6 Playable Waste Races (pp. 37–45)
+#   - Wasteland Druid Alternative Class Feature (p. 47)
+#   - 6 Sandstorm Prestige Classes (pp. 66–90)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Waste Races (6, pp. 37–45)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Asherati"
+name = "Asherati"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Asherati"]
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Asherati natural armor" } } }, source = { source = "sandstorm", reason = "Asherati natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "sandstorm", reason = "Asherati waste stealth" } } }, source = { source = "sandstorm", reason = "Asherati waste stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sandswim (Ex: burrow at land speed through sand, ash, or loose dust in light/no armor)" }, source = { source = "sandstorm", reason = "Asherati racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Body Lamp (Su: free action skin luminescence, 60-ft. illumination & 60-ft. clear sight in sand)" }, source = { source = "sandstorm", reason = "Asherati racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Dryness (needs 1/4 normal water; Heat Protection Level 1)" }, source = { source = "sandstorm", reason = "Asherati racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (Eagle's Claw treated as martial weapon)" }, source = { source = "sandstorm", reason = "Asherati racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity & Water Vulnerability (dazzled in bright light; -10 Swim & water-immersion penalties)" }, source = { source = "sandstorm", reason = "Asherati racial trait" } },
+]
+summary = "Medium Humanoid (Asherati); speed 30 ft.; +1 natural armor; Heat Protection Level 1 & 1/4 water need; Sandswim (Ex: burrow 30 ft. through sand/ash/dust in light/no armor and light load); Body Lamp (Su: 60-ft. glow & sand-sight); Weapon Familiarity (eagle's claw); +2 Hide/Move Silently in waste; Light Sensitivity; Water Vulnerability; Favored Class: Rogue; LA +0."
+page = 37
+
+[[races]]
+id = "Bhuka"
+name = "Bhuka"
+branch_axis = "base"
+counts_as = ["Goblinoid"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Druid"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "sandstorm", entity_type = "feat", key = "heat endurance" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Bhuka bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Glare Resistance (Ex: immune to sun-glare dazzle; +2 racial saves vs. [Light] effects)" }, source = { source = "sandstorm", reason = "Bhuka racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sure-Footed (Ex: normal movement across shallow sand, scree, and rubble)" }, source = { source = "sandstorm", reason = "Bhuka racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Sense (Ex: +4 Survival to find water; auto-sense 100+ gal. water source within 100 ft.)" }, source = { source = "sandstorm", reason = "Bhuka racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Parched Tolerance (1/2 water requirement; +4 Con checks vs. dehydration)" }, source = { source = "sandstorm", reason = "Bhuka racial trait" } },
+]
+summary = "Medium Humanoid (Goblinoid); -2 Str, +2 Dex; speed 30 ft.; bonus Heat Endurance feat; Glare Resistance (immune to bright-light dazzle, +2 saves vs. [Light]); Sure-Footed on sand/scree; Water Sense (+4 Survival for water, sense oasis within 100 ft.); 1/2 water need & +4 Con vs. dehydration; Favored Class: Druid; LA +0."
+page = 39
+
+[[races]]
+id = "Crucian"
+name = "Crucian"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 4, DEX = -2, CON = 6, CHA = -2 }
+favored_class = "Druid"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "sandstorm", reason = "Crucian tortoise shell" } } }, source = { source = "sandstorm", reason = "Crucian tortoise shell" } },
+]
+summary = "Medium Humanoid (Reptilian); +4 Str, -2 Dex, +6 Con, -2 Cha; speed 20 ft.; Low-light vision; +8 natural armor bonus from heavy desert-tortoise carapace; Favored Class: Druid; LA +2."
+page = 42
+
+[[races]]
+id = "Badlands Dwarf"
+name = "Badlands Dwarf"
+species_family = "Dwarf"
+branch_axis = "environmental"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "sandstorm", entity_type = "feat", key = "heat endurance" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Badlands Dwarf bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Watersense (Ex: +2 Search/Survival to find water; sense underground water within 100 ft.; replaces Stonecunning)" }, source = { source = "sandstorm", reason = "Badlands Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Stability, +2 Saves vs. Spells/SLAs, +4 Dodge AC vs. Giants, +1 Attack vs. Orcs/Goblinoids" }, source = { source = "sandstorm", reason = "Badlands Dwarf racial trait" } },
+]
+summary = "Medium Humanoid (Dwarf); +2 Con, -2 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 60 ft.; bonus Heat Endurance feat (replaces +2 save vs. poison); Watersense (replaces Stonecunning); retains Stability, +2 saves vs. spells/SLAs, Weapon Familiarity (dwarven waraxe/urgosh), +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants; Favored Class: Fighter; LA +0."
+page = 42
+
+[[races]]
+id = "Painted Elf"
+name = "Painted Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, INT = -2 }
+favored_class = "Druid"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "sandstorm", reason = "Painted Elf keen senses" } } }, source = { source = "sandstorm", reason = "Painted Elf keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "sandstorm", reason = "Painted Elf desert affinity" } } }, source = { source = "sandstorm", reason = "Painted Elf desert affinity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 saves vs. Enchantment)" }, source = { source = "sandstorm", reason = "Painted Elf racial trait" } },
+]
+summary = "Medium Humanoid (Elf); +2 Dex, -2 Int; speed 30 ft.; Low-light vision; immune to magic sleep and +2 saves vs. Enchantment; +2 Listen, Search, Spot, Handle Animal, and Survival; proficient with longbow, shortbow, composite bows, and short sword; Favored Class: Druid; LA +0."
+page = 43
+
+[[races]]
+id = "Scablands Half-Orc"
+name = "Scablands Half-Orc"
+species_family = "Half-Orc"
+branch_axis = "environmental"
+counts_as = ["Half-Orc", "Human", "Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "sandstorm", entity_type = "feat", key = "heat endurance" }, ignore_prerequisites = true }, source = { source = "sandstorm", reason = "Scablands Half-Orc bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Blood & Foul Water Tolerance (1/2 water need; +4 Fort vs. stagnant/alkaline water)" }, source = { source = "sandstorm", reason = "Scablands Half-Orc racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (dazzled in bright sunlight or Daylight spell)" }, source = { source = "sandstorm", reason = "Scablands Half-Orc racial trait" } },
+]
+summary = "Medium Humanoid (Orc); +2 Str, -2 Int (min 3), -2 Cha; speed 30 ft.; Darkvision 60 ft.; Orc Blood; bonus Heat Endurance feat; 1/2 water requirement & +4 Fortitude vs. foul/alkaline water; Light Sensitivity; Favored Class: Barbarian; LA +0."
+page = 45
+
+# ------------------------------------------------------------------------------
+# Section 2: Waste Class Variant (p. 47)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "Wasteland Druid"
+name = "Wasteland Druid"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Trackless Step", "Resist Nature's Lure"]
+grants = [
+  { level = 1, name = "Wasteland Animal Companion", summary = "Select waste-adapted animal companions (camel, horned lizard, jackal, serval, vulture; higher tiers unlock ashworm, dire hawk/jackal/puma/tortoise/vulture, giant banded lizard, protoceratops, diprotodon)." },
+  { level = 3, name = "Sandskimmer", summary = "Gain Sandskimmer as a bonus feat (replaces Trackless Step)." },
+  { level = 4, name = "Heat Endurance", summary = "Gain Heat Endurance as a bonus feat (replaces Resist Nature's Lure)." },
+  { level = 10, name = "Waste Wild Shape (Vermin)", summary = "Wild Shape options expand to include waste vermin (monstrous scorpions, monstrous spiders, monstrous centipedes) within allowed size limits." },
+]
+summary = "Desert-adapted Druid ACF replacing Trackless Step and Resist Nature's Lure with Sandskimmer (L3), Heat Endurance (L4), waste animal companion tiers, and desert vermin Wild Shape options."
+page = 47
+
+# ------------------------------------------------------------------------------
+# Section 3: Prestige Classes (6, pp. 66–90)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Ashworm Dragoon"
+name = "Ashworm Dragoon"
+zh_name = "灰虫龙骑兵"
+description = "10-level full-BAB mounted desert lancer bonded to a relentless venomous ashworm mount, fighting atop and beneath shifting sand dunes."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Ride",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Trample" }], excluded = [], min_count = 1 } },
+]
+page = 66
+features = [
+  { level = 1, anchor = "relentless_ashworm_1", name = "Relentless Ashworm (+2 HD, +4 NA, +1 Str) & Worm Saddle (+2)", summary = "Ex: Bond with a fearless venomous ashworm mount (+2 bonus HD, +4 natural armor, +1 Str, empathic link, unclipped stinger) and gain +2 competence bonus on Ride checks in an exotic worm saddle." },
+  { level = 2, anchor = "poison_sting_1", name = "Poison Sting 1/day", summary = "Ex: Direct ashworm mount as a free action 1/day to make a venomous sting attack alongside its bite (2/day at L4, 3/day at L6, 4/day at L8, 5/day at L10)." },
+  { level = 3, anchor = "stampede", name = "Relentless Ashworm (+4 HD, +6 NA, +2 Str) & Stampede", summary = "Ex: Ashworm mount advances (+4 HD, +6 NA, +2 Str); mounted overrun/trample attempts gain +4 bonus and deal both bite/hoof-equivalent slam damage." },
+  { level = 4, name = "Worm Saddle (+4) & Poison Sting 2/day", summary = "Worm Saddle Ride bonus increases to +4; Poison Sting usable 2/day." },
+  { level = 5, name = "Relentless Ashworm (+6 HD, +8 NA, +3 Str)", summary = "Ashworm mount advances to +6 bonus HD, +8 natural armor, and +3 Str." },
+  { level = 6, anchor = "sand_rider", name = "Sand Rider & Poison Sting 3/day", summary = "Ex: Remain securely mounted and protected from abrasion/suffocation (holding breath normally) while your ashworm burrows beneath sand or loose dust; Poison Sting usable 3/day." },
+  { level = 7, anchor = "full_mounted_attack", name = "Relentless Ashworm (+8 HD, +10 NA, +4 Str) & Full Mounted Attack", summary = "Ex: Make a full melee attack even when your ashworm moves more than 5 ft. (up to its single move speed); ashworm advances (+8 HD, +10 NA, +4 Str)." },
+  { level = 8, name = "Worm Saddle (+6) & Poison Sting 4/day", summary = "Worm Saddle Ride bonus reaches +6; Poison Sting usable 4/day." },
+  { level = 9, name = "Relentless Ashworm (+10 HD, +12 NA, +5 Str)", summary = "Ashworm mount reaches +10 bonus HD, +12 natural armor, and +5 Str." },
+  { level = 10, anchor = "ashworm_tremorsense", name = "Shared Tremorsense (30 ft.) & Poison Sting 5/day", summary = "Ex: Share your ashworm's 60-ft. tremorsense out to 30 ft. while mounted; Poison Sting usable 5/day." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Lord of Tides"
+name = "Lord of Tides"
+zh_name = "潮汐领主"
+description = "10-level divine prestige class (9/10 spellcasting) sensing and commanding subterranean water, shifting sand, and volcanic magma across parched wastes and elemental planes."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scorpion's Resolve" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 70
+features = [
+  { level = 1, anchor = "sense_tides", name = "Locate Water/Magma & Talisman of Tides", summary = "Sp: Use Locate Water at will (also senses underground magma/lava flows) while carrying your consecrated Talisman of Tides." },
+  { level = 2, name = "Heat Endurance & Spells per Day (+1)", summary = "Gain Heat Endurance as a bonus feat (or Improved Heat Endurance if already possessed); +1 level of existing divine spellcasting class." },
+  { level = 3, anchor = "channel_tides", name = "Channel Water/Magma 1/day & Spells per Day (+1)", summary = "Su: Standard action 1/day calls forth a 30-ft. line of scalding water/magma dealing 1d6/class level bludgeoning or fire damage (Reflex DC 10 + class level + Wis mod halves) or creates 10 gal./level pure water (2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Elemental Command & Spells per Day (+1)", summary = "Su: Summoned [Air], [Earth], [Fire], and [Water] creatures gain +4 enhancement to Str and Con; +2 save DC on spells affecting elementals." },
+  { level = 5, name = "Tide Stride & Spells per Day (+1)", summary = "Su: Move across water, mud, slipsand, quicksand, and crusted magma at normal speed as continuous Water Walk (taking half magma contact damage)." },
+  { level = 6, name = "Channel Water/Magma 2/day & Spells per Day (+1)", summary = "Channel Water/Magma usable twice per day." },
+  { level = 7, name = "Control Tides & Spells per Day (+1)", summary = "Sp: Use Control Water or Control Sand 1/day (CL = divine caster level)." },
+  { level = 8, name = "Elemental Resistance & Spells per Day (+1)", summary = "Ex: Gain Fire Resistance 10 and +4 bonus on saving throws against [Earth], [Fire], and [Water] spells and effects." },
+  { level = 9, name = "Channel Water/Magma 3/day & Spells per Day (+1)", summary = "Channel Water/Magma usable three times per day." },
+  { level = 10, name = "Planar Portal & Spells per Day (+1)", summary = "Su: 1/day open a 1-round/level rift to the Elemental Plane of Earth, Fire, or Water, allowing planar transit (as Plane Shift) for up to 8 willing creatures." },
+]
+[classes.magic]
+entry_states = ["Completed solo desert pilgrimage and forged a sacred Talisman of Tides"]
+
+[[classes]]
+id = "Sand Shaper"
+name = "Sand Shaper"
+zh_name = "塑沙师"
+description = "10-level arcane prestige class (8/10 spellcasting) unlocking the 43-spell Desert Insight repertoire, waste caster-level amplification, free dust metamagic, sand sculpting, and desert rebirth."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Knowledge (Arcana)", "Knowledge (Local)", "Knowledge (Nature)", "TYPE.Profession", "Spellcraft", "Survival"]
+page = 76
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Touchstone" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SandShaperDesertInsightSpellsKnown", expression = "if(ClassLevel_sand_20shaper>=1,25,0)" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:sand_shaper:sandshaperdesertinsightspellsknown", reason = "Sandstorm p. 76: SandShaperDesertInsightSpellsKnown" } },
+  { phase = "class", action = { action = "define_variable", name = "SandShaperDustMagicCLBonus", expression = "if(ClassLevel_sand_20shaper>=9,3,if(ClassLevel_sand_20shaper>=6,2,if(ClassLevel_sand_20shaper>=2,1,0)))" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:sand_shaper:sandshaperdustmagicclbonus", reason = "Sandstorm p. 76: SandShaperDustMagicCLBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "SandShaperSandskinArmorBonus", expression = "if(ClassLevel_sand_20shaper>=7,3,if(ClassLevel_sand_20shaper>=5,2,if(ClassLevel_sand_20shaper>=3,1,0)))" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:sand_shaper:sandshapersandskinarmorbonus", reason = "Sandstorm p. 76: SandShaperSandskinArmorBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "SandShaperDesertSlumber", expression = "if(ClassLevel_sand_20shaper>=10,1,0)" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:sand_shaper:sandshaperdesertslumber", reason = "Sandstorm p. 76: SandShaperDesertSlumber" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Desert Insight", summary = "Sandstorm p. 76, level 1: SandShaperDesertInsightSpellsKnown = if(1>=1,25,0); SandShaperDustMagicCLBonus = if(1>=9,3,if(1>=6,2,if(1>=2,1,0))); SandShaperSandskinArmorBonus = if(1>=7,3,if(1>=5,2,if(1>=3,1,0))); SandShaperDesertSlumber = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context.", anchor = "desert_insight" },
+  { level = 2, name = "Dust magic +1 / +1 selected arcane", summary = "Sandstorm p. 76, level 2: SandShaperDesertInsightSpellsKnown = if(2>=1,25,0); SandShaperDustMagicCLBonus = if(2>=9,3,if(2>=6,2,if(2>=2,1,0))); SandShaperSandskinArmorBonus = if(2>=7,3,if(2>=5,2,if(2>=3,1,0))); SandShaperDesertSlumber = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context.", anchor = "sand_shape" },
+  { level = 3, name = "Sandskin +1 / +1 selected arcane", summary = "Sandstorm p. 76, level 3: SandShaperDesertInsightSpellsKnown = if(3>=1,25,0); SandShaperDustMagicCLBonus = if(3>=9,3,if(3>=6,2,if(3>=2,1,0))); SandShaperSandskinArmorBonus = if(3>=7,3,if(3>=5,2,if(3>=3,1,0))); SandShaperDesertSlumber = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context." },
+  { level = 4, name = "Sand Shaper feature progression / +1 selected arcane", summary = "Sandstorm p. 76, level 4: SandShaperDesertInsightSpellsKnown = if(4>=1,25,0); SandShaperDustMagicCLBonus = if(4>=9,3,if(4>=6,2,if(4>=2,1,0))); SandShaperSandskinArmorBonus = if(4>=7,3,if(4>=5,2,if(4>=3,1,0))); SandShaperDesertSlumber = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context.", anchor = "improved_dust_magic" },
+  { level = 5, name = "Sandskin +2 / +1 selected arcane", summary = "Sandstorm p. 76, level 5: SandShaperDesertInsightSpellsKnown = if(5>=1,25,0); SandShaperDustMagicCLBonus = if(5>=9,3,if(5>=6,2,if(5>=2,1,0))); SandShaperSandskinArmorBonus = if(5>=7,3,if(5>=5,2,if(5>=3,1,0))); SandShaperDesertSlumber = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context.", anchor = "desert_slumber" },
+  { level = 6, name = "Dust magic +2 / +1 selected arcane", summary = "Sandstorm p. 76, level 6: SandShaperDesertInsightSpellsKnown = if(6>=1,25,0); SandShaperDustMagicCLBonus = if(6>=9,3,if(6>=6,2,if(6>=2,1,0))); SandShaperSandskinArmorBonus = if(6>=7,3,if(6>=5,2,if(6>=3,1,0))); SandShaperDesertSlumber = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context." },
+  { level = 7, name = "Sandskin +3 / +1 selected arcane", summary = "Sandstorm p. 76, level 7: SandShaperDesertInsightSpellsKnown = if(7>=1,25,0); SandShaperDustMagicCLBonus = if(7>=9,3,if(7>=6,2,if(7>=2,1,0))); SandShaperSandskinArmorBonus = if(7>=7,3,if(7>=5,2,if(7>=3,1,0))); SandShaperDesertSlumber = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context." },
+  { level = 8, name = "Sand Shaper feature progression / +1 selected arcane", summary = "Sandstorm p. 76, level 8: SandShaperDesertInsightSpellsKnown = if(8>=1,25,0); SandShaperDustMagicCLBonus = if(8>=9,3,if(8>=6,2,if(8>=2,1,0))); SandShaperSandskinArmorBonus = if(8>=7,3,if(8>=5,2,if(8>=3,1,0))); SandShaperDesertSlumber = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context." },
+  { level = 9, name = "Dust magic +3", summary = "Sandstorm p. 76, level 9: SandShaperDesertInsightSpellsKnown = if(9>=1,25,0); SandShaperDustMagicCLBonus = if(9>=9,3,if(9>=6,2,if(9>=2,1,0))); SandShaperSandskinArmorBonus = if(9>=7,3,if(9>=5,2,if(9>=3,1,0))); SandShaperDesertSlumber = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context.", anchor = "greater_dust_magic" },
+  { level = 10, name = "Desert slumber / +1 selected arcane", summary = "Sandstorm p. 76, level 10: SandShaperDesertInsightSpellsKnown = if(10>=1,25,0); SandShaperDustMagicCLBonus = if(10>=9,3,if(10>=6,2,if(10>=2,1,0))); SandShaperSandskinArmorBonus = if(10>=7,3,if(10>=5,2,if(10>=3,1,0))); SandShaperDesertSlumber = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Desert Insight spell selections, dust-magic conditions, shaping, terrain and slumber require explicitly adjudicated spell and environmental context.", anchor = "desert_rebirth" },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Heat Endurance" },
+  { level = 7, feat = "Improved Heat Endurance" },
+]
+list_access = [
+  { at_level = 1, list = "Sand Shaper", power = "arcane", divine_unless_on = [] },
+]
+entry_states = [
+  "Arcane caster level 5th+; Touchstone feat attuned to the Dustsea or a desert touchstone site",
+]
+feature_values = [
+  { at_level = 1, name = "SandShaperDesertInsightSpellsKnown", values = { value = "if(CLASSLEVEL>=1,25,0)" } },
+  { at_level = 1, name = "SandShaperDustMagicCLBonus", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=2,1,0)))" } },
+  { at_level = 1, name = "SandShaperSandskinArmorBonus", values = { value = "if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=3,1,0)))" } },
+  { at_level = 1, name = "SandShaperDesertSlumber", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Scion of Tem-Et-Nu"
+name = "Scion of Tem-Et-Nu"
+zh_name = "テム·艾特·努圣裔"
+description = "10-level full-BAB river-paladin prestige class of Tem-Et-Nu (5/10 divine spellcasting), wielding khopesh smites, river fast healing, water walking, river diversion, and elemental water transformation."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Spellcraft",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Swim", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blessed by Tem-Et-Nu" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 82
+features = [
+  { level = 1, anchor = "buoyancy_rivers_vigor", name = "Buoyancy & River's Vigor", summary = "Ex/Su: Float effortlessly in water ignoring armor check penalties on Swim checks (+4 racial/competence Swim); touching river water grants temporary HP = class level + Cha mod (1 hr, 1/day)." },
+  { level = 2, name = "Divine Smite 1/day & Spells per Day (+1)", summary = "Su: Add Cha bonus to attack and +class level damage against an evil or [Fire]/desiccation foe 1/day (2/day at L4, 3/day at L6, 4/day at L8, 5/day at L10); +1 divine spellcasting level." },
+  { level = 3, name = "Water Walking", summary = "Su: Continuous Water Walk at will across any liquid surface." },
+  { level = 4, name = "Divine Smite 2/day & Spells per Day (+1)", summary = "Divine Smite usable 2/day; +1 level of existing divine spellcasting class." },
+  { level = 5, name = "River's Blessing (Fast Healing 5)", summary = "Ex: Gain fast healing 5 whenever standing in or within 5 ft. of a natural river or oasis." },
+  { level = 6, name = "Control Water 1/day, Divine Smite 3/day & Spells per Day (+1)", summary = "Sp: Cast Control Water 1/day (CL = character level); Divine Smite 3/day; +1 divine spellcasting level." },
+  { level = 7, name = "River Sight (Blindsight 30 ft.)", summary = "Ex: Gain blindsight 30 ft. against all creatures touching the same body of water as you." },
+  { level = 8, name = "Divine Smite 4/day & Spells per Day (+1)", summary = "Divine Smite usable 4/day; +1 level of existing divine spellcasting class." },
+  { level = 9, name = "Divert River 1/day", summary = "Sp: 1/day redirect a river channel up to 100 ft./level for 1 hour/level, flooding enemies as Flashflood." },
+  { level = 10, name = "Body of Water, Divine Smite 5/day & Spells per Day (+1)", summary = "Su: Gain DR 10/magic, immunity to poison, critical hits, sneak attacks, and dehydration; Divine Smite 5/day; +1 divine spellcasting level." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = ["Khopesh"], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+entry_states = ["Patron deity Tem-Et-Nu; Weapon Focus (Khopesh)"]
+
+[[classes]]
+id = "Scorpion Heritor"
+name = "Scorpion Heritor"
+zh_name = "毒蝎传人"
+description = "10-level stealth-and-venom skirmisher mutating chitinous carapace, venomous scorpion stinger, +5d6 sneak attack, tremorsense, claws/constrict, and monstrous scorpion transformation."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scorpion's Resolve" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "scorpion_heritor_bonus_feat", name = "Scorpion Heritor Bonus Feat", levels = [2, 4, 6, 8], allowed_types = [], allowed_feats = ["Combat Reflexes", "Improved Initiative", "Sand Camouflage", "Sandskimmer", "Scorpion's Grasp", "Scorpion's Instincts", "Scorpion's Sense"] },
+]
+page = 86
+features = [
+  { level = 1, anchor = "scorpion_carapace_poison", name = "Carapace (+1), Tail Stinger, Poison Use & Sneak Attack +1d6", summary = "Ex: Grow chitinous armor (+1 natural armor; +2 at L5, +3 at L9), a secondary tail stinger (1d4 + poison: Fort DC 10 + class level + Con mod, 1d4 Con/1d4 Con), Poison Use, and +1d6 Sneak Attack." },
+  { level = 2, name = "Bonus Feat & Sandwalk", summary = "Select a Scorpion Heritor bonus feat; move across sand and loose soil at full speed leaving no tracks (as Trackless Step on sand)." },
+  { level = 3, name = "Tremorsense (20 ft.) & Sneak Attack +2d6", summary = "Ex: Gain tremorsense 20 ft. (stacks +10 ft. with Scorpion's Sense); Sneak Attack increases to +2d6." },
+  { level = 4, name = "Bonus Feat & Waste Healing", summary = "Select a bonus feat; heal double normal HP from rest while in warm waste terrain." },
+  { level = 5, name = "Carapace (+2), Envenom Blade & Sneak Attack +3d6", summary = "Su/Ex: Coat held melee weapons in your own stinger venom 3/day as a swift action; Carapace +2 NA; Sneak Attack +3d6." },
+  { level = 6, name = "Bonus Feat & Constrict (1d6)", summary = "Select a bonus feat; deal +1d6 + Str bonus bludgeoning damage on successful grapple checks." },
+  { level = 7, name = "Improved Grab & Sneak Attack +4d6", summary = "Ex: Gain Scorpion's Grasp / Improved Grab with unarmed and light melee attacks; Sneak Attack +4d6." },
+  { level = 8, name = "Bonus Feat & Keen Senses", summary = "Select a bonus feat; gain Darkvision 60 ft. (or +30 ft. to existing darkvision) and +4 racial Spot/Listen." },
+  { level = 9, name = "Carapace (+3), Blindsight (30 ft.) & Sneak Attack +5d6", summary = "Ex: Gain blindsight 30 ft., Carapace +3 natural armor, and +5d6 total Sneak Attack." },
+  { level = 10, name = "Scorpion Form 3/day", summary = "Su: Transform up to 3/day (10 min/level) into a Medium or Large Monstrous Scorpion while retaining Intelligence, class abilities, and Sneak Attack." },
+]
+[classes.magic]
+entry_states = ["Sneak Attack +1d6 class feature"]
+
+[[classes]]
+id = "Walker in the Waste"
+name = "Walker in the Waste"
+zh_name = "荒原行者"
+description = "10-level nongood divine prestige class (8/10 spellcasting) radiating lethal desert drought, animating sand golems and salt mummies, and ascending into an undying Dry Lich with five canopic jars."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Nature)", "Knowledge (Religion)", "TYPE.Profession", "Spellcraft", "Survival", "Hide", "Knowledge (Geography)", "Move Silently"]
+page = 89
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Heal", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heat Endurance" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "WalkerDesiccatingTouchDice", expression = "if(ClassLevel_walker_20in_20the_20waste>=9,5,if(ClassLevel_walker_20in_20the_20waste>=7,4,if(ClassLevel_walker_20in_20the_20waste>=5,3,if(ClassLevel_walker_20in_20the_20waste>=3,2,if(ClassLevel_walker_20in_20the_20waste>=1,1,0)))))" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:walker_in_the_waste:walkerdesiccatingtouchdice", reason = "Sandstorm p. 89: WalkerDesiccatingTouchDice" } },
+  { phase = "class", action = { action = "define_variable", name = "WalkerLocalDroughtRadiusFeet", expression = "if(ClassLevel_walker_20in_20the_20waste>=8,100,if(ClassLevel_walker_20in_20the_20waste>=2,20,0))" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:walker_in_the_waste:walkerlocaldroughtradiusfeet", reason = "Sandstorm p. 89: WalkerLocalDroughtRadiusFeet" } },
+  { phase = "class", action = { action = "define_variable", name = "WalkerCreateSandGolem", expression = "if(ClassLevel_walker_20in_20the_20waste>=6,1,0)" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:walker_in_the_waste:walkercreatesandgolem", reason = "Sandstorm p. 89: WalkerCreateSandGolem" } },
+  { phase = "class", action = { action = "define_variable", name = "WalkerDryLichApotheosis", expression = "if(ClassLevel_walker_20in_20the_20waste>=10,1,0)" }, source = { source = "sand_minmax", rule_id = "35e:sand_minmax:class:walker_in_the_waste:walkerdrylichapotheosis", reason = "Sandstorm p. 89: WalkerDryLichApotheosis" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Desiccating touch 1d6 / +1 selected divine", summary = "Sandstorm p. 89, level 1: WalkerDesiccatingTouchDice = if(1>=9,5,if(1>=7,4,if(1>=5,3,if(1>=3,2,if(1>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(1>=8,100,if(1>=2,20,0)); WalkerCreateSandGolem = if(1>=6,1,0); WalkerDryLichApotheosis = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication.", anchor = "desiccating_touch" },
+  { level = 2, name = "Local drought 20 ft / +1 selected divine", summary = "Sandstorm p. 89, level 2: WalkerDesiccatingTouchDice = if(2>=9,5,if(2>=7,4,if(2>=5,3,if(2>=3,2,if(2>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(2>=8,100,if(2>=2,20,0)); WalkerCreateSandGolem = if(2>=6,1,0); WalkerDryLichApotheosis = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 3, name = "Desiccating touch 2d6 / +1 selected divine", summary = "Sandstorm p. 89, level 3: WalkerDesiccatingTouchDice = if(3>=9,5,if(3>=7,4,if(3>=5,3,if(3>=3,2,if(3>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(3>=8,100,if(3>=2,20,0)); WalkerCreateSandGolem = if(3>=6,1,0); WalkerDryLichApotheosis = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication.", anchor = "local_drought" },
+  { level = 4, name = "Walker in the Waste feature progression / +1 selected divine", summary = "Sandstorm p. 89, level 4: WalkerDesiccatingTouchDice = if(4>=9,5,if(4>=7,4,if(4>=5,3,if(4>=3,2,if(4>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(4>=8,100,if(4>=2,20,0)); WalkerCreateSandGolem = if(4>=6,1,0); WalkerDryLichApotheosis = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 5, name = "Desiccating touch 3d6", summary = "Sandstorm p. 89, level 5: WalkerDesiccatingTouchDice = if(5>=9,5,if(5>=7,4,if(5>=5,3,if(5>=3,2,if(5>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(5>=8,100,if(5>=2,20,0)); WalkerCreateSandGolem = if(5>=6,1,0); WalkerDryLichApotheosis = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 6, name = "Create sand golem / +1 selected divine", summary = "Sandstorm p. 89, level 6: WalkerDesiccatingTouchDice = if(6>=9,5,if(6>=7,4,if(6>=5,3,if(6>=3,2,if(6>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(6>=8,100,if(6>=2,20,0)); WalkerCreateSandGolem = if(6>=6,1,0); WalkerDryLichApotheosis = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 7, name = "Desiccating touch 4d6 / +1 selected divine", summary = "Sandstorm p. 89, level 7: WalkerDesiccatingTouchDice = if(7>=9,5,if(7>=7,4,if(7>=5,3,if(7>=3,2,if(7>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(7>=8,100,if(7>=2,20,0)); WalkerCreateSandGolem = if(7>=6,1,0); WalkerDryLichApotheosis = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 8, name = "Local drought 100 ft / +1 selected divine", summary = "Sandstorm p. 89, level 8: WalkerDesiccatingTouchDice = if(8>=9,5,if(8>=7,4,if(8>=5,3,if(8>=3,2,if(8>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(8>=8,100,if(8>=2,20,0)); WalkerCreateSandGolem = if(8>=6,1,0); WalkerDryLichApotheosis = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 9, name = "Desiccating touch 5d6 / +1 selected divine", summary = "Sandstorm p. 89, level 9: WalkerDesiccatingTouchDice = if(9>=9,5,if(9>=7,4,if(9>=5,3,if(9>=3,2,if(9>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(9>=8,100,if(9>=2,20,0)); WalkerCreateSandGolem = if(9>=6,1,0); WalkerDryLichApotheosis = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication." },
+  { level = 10, name = "Dry lich apotheosis", summary = "Sandstorm p. 89, level 10: WalkerDesiccatingTouchDice = if(10>=9,5,if(10>=7,4,if(10>=5,3,if(10>=3,2,if(10>=1,1,0))))); WalkerLocalDroughtRadiusFeet = if(10>=8,100,if(10>=2,20,0)); WalkerCreateSandGolem = if(10>=6,1,0); WalkerDryLichApotheosis = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Heat, desiccation targets, construct creation and dry-lich transformation costs and templates require explicit campaign adjudication.", anchor = "dry_lich_ascension" },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Improved Heat Endurance" },
+]
+entry_states = [
+  "Able to cast at least three divine spells from the Sand or Thirst domains",
+]
+feature_values = [
+  { at_level = 1, name = "WalkerDesiccatingTouchDice", values = { value = "if(CLASSLEVEL>=9,5,if(CLASSLEVEL>=7,4,if(CLASSLEVEL>=5,3,if(CLASSLEVEL>=3,2,if(CLASSLEVEL>=1,1,0)))))" } },
+  { at_level = 1, name = "WalkerLocalDroughtRadiusFeet", values = { value = "if(CLASSLEVEL>=8,100,if(CLASSLEVEL>=2,20,0))" } },
+  { at_level = 1, name = "WalkerCreateSandGolem", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+  { at_level = 1, name = "WalkerDryLichApotheosis", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+

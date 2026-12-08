@@ -1,0 +1,423 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Four: Spells A–L (42, pp. 99–110)
+# ==============================================================================
+
+[[spells]]
+id = "Ale Goggles"
+name = "Ale Goggles"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 1 }
+summary = "V, S, M; 1 std; Close (1 living creature); 1 hour/level; Will negates, SR Yes. Subject perceives other creatures as having a +4 bonus to Charisma/appearance."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mass Ale Goggles"
+name = "Mass Ale Goggles"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 3 }
+summary = "V, S, M; 1 std; Close (1 creature/level, <=30 ft. apart); 1 hour/level; Will negates, SR Yes. Functions as ale goggles on up to 1 living creature per caster level."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Analyze Ancestry"
+name = "Analyze Ancestry"
+school = "Divination"
+class_levels = { Cleric = 3, Druid = 3, Imagist = 3, Paladin = 2, Ranger = 2 }
+summary = "V, S, DF; 24 hours; Touch (creature touched); Instantaneous; Will negates (harmless), SR No. Reveals up to ten genealogical generations and inherited templates/bloodlines of the subject."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Analyze Fertility"
+name = "Analyze Fertility"
+school = "Divination"
+descriptors = ["Sexual"]
+class_levels = { Cleric = 0, Druid = 0, Imagist = 0, Paladin = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch (creature touched); Instantaneous; Will negates (harmless), SR No. Determines biological fertility status and detects active conception-modifying magic on the subject."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Image"
+name = "Animate Image"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 1, Sorcerer = 1, Tantrist = 1, Wizard = 1 }
+summary = "V, S, F; 1 std; Touch (1 text or illustration); Concentration + 1 round/level; Will negates (harmless), SR Yes (harmless). Animates a touched illustration or written passage into moving illusory scenes."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Concentration + 1 round/level", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Beauty's Caress"
+name = "Beauty's Caress"
+school = "Transmutation"
+class_levels = { Bard = 3, Cleric = 4, Imagist = 3 }
+summary = "V, S; 1 std; Touch (creature touched); 1 hour/level; Will negates (harmless), SR Yes (harmless). Grants 1d4 per 2 caster levels enhancement bonus to Charisma (and optional Appearance)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Blandness"
+name = "Blandness"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Tantrist = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (20-ft.-radius spread); 1 hour/level; None, SR Yes. Normalizes physical distinctiveness and appearance of creatures in the area to the racial average."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Blandness"
+name = "Greater Blandness"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Tantrist = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Close (20-ft.-radius spread); Permanent; None, SR Yes. Functions as blandness, except the normalization effect is permanent."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Permanent", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blessed Seed"
+name = "Blessed Seed"
+school = "Transmutation"
+descriptors = ["Good", "Sexual"]
+class_levels = { Cleric = 4, Paladin = 4 }
+summary = "V, S, DF, XP; 1 std; Personal; 1 hour/level; Fortitude negates, SR Yes. Imbues reproductive blessing ensuring conception confers the Half-Celestial template upon offspring."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 250, casting_time = "standard", range = "personal", duration = "1 hour/level", defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Block the Seed"
+name = "Block the Seed"
+school = "Abjuration"
+descriptors = ["Sexual"]
+class_levels = { Bard = 1, Cleric = 1, Sorcerer = 1, Tantrist = 1, Wizard = 1 }
+domains = ["Body"]
+summary = "V, S, M; 1 std; Personal; 1 day/level; None, SR No. Prevents biological conception for the duration."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 day/level", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Body to Body"
+name = "Body to Body"
+school = "Abjuration"
+class_levels = { Cleric = 6 }
+domains = ["Body", "Joining"]
+summary = "V, S, M; 1 std; Close (1 touched creature/3 levels); 1 hour/level; Will negates (harmless), SR Yes (harmless). Links subjects as shield other and permits sharing personal-range spells across linked targets."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Calm Weather"
+name = "Calm Weather"
+school = "Transmutation"
+class_levels = { Druid = 5, Imagist = 5 }
+summary = "V, S, DF; 1 std; Fixed (2-mile radius centered on caster); Instantaneous; None, SR No. Dispels magical weather-altering spells and calms natural storms within 2 miles."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Come to Me"
+name = "Come to Me"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Imagist = 7, Sorcerer = 7, Tantrist = 7, Wizard = 7 }
+summary = "V, F; 1 std; Unlimited (same plane); Instantaneous; None, SR No. Teleports one attuned willing creature on the same plane directly to your location."
+page = 101
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "unknown", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Cursed Orgasm"
+name = "Cursed Orgasm"
+school = "Transmutation"
+descriptors = ["Sexual"]
+class_levels = { Cleric = 3, Sorcerer = 3, Tantrist = 3, Wizard = 3 }
+domains = ["Perversion"]
+summary = "V, S, M; 1 std; Touch (1 creature); Triggered (up to 1 discharge/level); Fortitude negates, SR No. Places a latent somatic curse dealing 1d6 damage per caster level (max 10d6) when triggered."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Until discharged", discharged = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Depilatory"
+name = "Depilatory"
+school = "Transmutation"
+class_levels = { Bard = 0, Imagist = 0, Sorcerer = 0, Tantrist = 0, Wizard = 0 }
+summary = "V, S; 1 std; Touch (1 living creature); Instantaneous; Will negates (harmless), SR Yes (harmless). Painlessly removes hair or fur from selected areas of a creature for 24 hours before normal regrowth resumes."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Desperation"
+name = "Desperation"
+school = "Necromancy"
+descriptors = ["Sexual"]
+class_levels = { Cleric = 4, Sorcerer = 4, Tantrist = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Touch (creature touched); 24 hours; Will negates, SR Yes. Inflicts distracting physiological agitation imposing -2 penalties on Concentration, Will saves, and skill checks until relieved or expired."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "24 hours", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Disease (BoEF)"
+name = "Detect Disease (BoEF)"
+school = "Divination"
+class_levels = { Cleric = 2, Druid = 2, Imagist = 2, Paladin = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Fixed (60-ft. cone); Concentration, up to 10 min/level; Will negates (harmless), SR No. Detects the presence, type, and severity of natural or magical diseases within a 60-ft. cone."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "Concentration, up to 10 min/level", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Detect Pregnancy"
+name = "Detect Pregnancy"
+school = "Divination"
+class_levels = { Cleric = 0, Druid = 0, Paladin = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch (creature touched); Instantaneous; Will negates (harmless), SR No. Determines whether a touched creature carries natural gestation or implanted parasitic young."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Disrobe"
+name = "Disrobe"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Tantrist = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Reflex negates, SR No. Unfastens clasps and straps, causing target's nonmagical clothing and nonmagical armor to fall loose."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Divine Mark"
+name = "Divine Mark"
+school = "Transmutation"
+class_levels = { Imagist = 0 }
+summary = "V, S; 1 std; Touch (living creature touched); 1 day/level (D); Will negates, SR Yes. Inscribes a visible or invisible personal rune upon a living creature's skin."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 day/level (D)", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Eminently Talented"
+name = "Eminently Talented"
+school = "Transmutation"
+descriptors = ["Sexual"]
+class_levels = { Bard = 2, Imagist = 2 }
+summary = "V, S; 1 std; Personal; 1 hour/level; None, SR No. Grants a +5 competence bonus on Perform (Sexual Techniques) checks."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Engorged Gait"
+name = "Engorged Gait"
+school = "Transmutation"
+class_levels = { Druid = 1 }
+summary = "V, S, DF; 1 std; Close (1 living creature); 1 round/level; Fortitude negates, SR Yes. Swelling tissue discomfort halves the target's movement speed for 1 round/level."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Engorged Strike"
+name = "Engorged Strike"
+school = "Transmutation"
+class_levels = { Druid = 2 }
+domains = ["Body"]
+summary = "V, S, DF; 1 std; Touch (living creature touched); 1 hour/level; Will negates (harmless), SR Yes (harmless). Subject's unarmed strikes deal damage as if one size category larger."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "False Confidence"
+name = "False Confidence"
+school = "Necromancy"
+class_levels = { Cleric = 3, Sorcerer = 3, Tantrist = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Touch (creature touched); Permanent; Will half, SR Yes. Inflicts a permanent -2 curse penalty on Charisma-based skill checks while deluding the target into perceiving a bonus."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Permanent", defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fecund Growth"
+name = "Fecund Growth"
+school = "Transmutation"
+class_levels = { Druid = 9 }
+summary = "V, S, DF, XP; 1 round; Fixed (100 ft./level emanation); Instantaneous/Permanent; Fortitude negates, SR Yes. Accelerates vitality, plant growth, and healing of living organisms across a wide radius."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 1000, casting_time = "full_round", range = "fixed", duration = "See text", defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fiendish Seed"
+name = "Fiendish Seed"
+school = "Transmutation"
+descriptors = ["Evil", "Sexual"]
+class_levels = { Cleric = 5 }
+domains = ["Perversion"]
+summary = "V, S, M, XP; 1 std; Personal; 1 hour/level; Fortitude negates, SR Yes. Overrides mundane contraception and imbues conception with the Half-Fiend/Half-Demon/Half-Devil template."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 250, casting_time = "standard", range = "personal", duration = "1 hour/level", defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Find a Soulmate"
+name = "Find a Soulmate"
+school = "Divination"
+domains = ["Joining"]
+summary = "V, S, M, DF; 1 std; Touch (creature touched); Instantaneous; Will negates (harmless), SR Yes (harmless). Divines the general direction and identity traits of a compatible partner for the subject."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ghost Touch (BoEF)"
+name = "Ghost Touch (BoEF)"
+school = "Transmutation"
+class_levels = { Cleric = 4 }
+summary = "V, S, DF; 1 std; Touch (object touched); 1 min/level; Will negates (harmless, object), SR Yes (harmless, object). Allows a touched object or garment to interact normally with incorporeal creatures."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min/level", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Grope"
+name = "Grope"
+school = "Transmutation"
+descriptors = ["Sexual"]
+class_levels = { Bard = 0, Imagist = 0, Sorcerer = 0, Tantrist = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close (1 creature); Concentration; Fortitude negates (harmless), SR Yes. Exerts a minor telekinetic tactile pressure equivalent to a light physical touch at close range."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Concentration", defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Healing Sphere"
+name = "Healing Sphere"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 3, Druid = 4 }
+summary = "V, S, DF; 1 std; Close; 1 minute; Will negates (harmless), SR Yes (harmless). Conjures a mobile positive-energy sphere healing living creatures (or damaging undead) for 2d8 + CL (max +10) on contact."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute", spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Hedonist's Delight"
+name = "Hedonist's Delight"
+school = "Transmutation"
+class_levels = { Bard = 5, Imagist = 5 }
+domains = ["Body", "Voyeur"]
+summary = "V, S; 1 std; Touch (creature touched); 1 hour/level; Will negates (harmless), SR Yes (harmless). Heightens sensory acuity, granting a +2 competence bonus on Craft and Spot/Taste/Scent perception checks."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Impotency"
+name = "Impotency"
+school = "Transmutation"
+descriptors = ["Sexual"]
+class_levels = { Cleric = 4, Sorcerer = 5, Tantrist = 5, Wizard = 5 }
+domains = ["Perversion"]
+summary = "V, S, M; 1 hour; Touch (creature touched); Permanent; Will negates, SR No. Renders subject sterile/nonfunctional and imposes a -2 penalty on Bluff, Diplomacy, and Intimidate checks."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Infestation"
+name = "Infestation"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Druid = 6 }
+summary = "V, S, DF; 1 round; Long (1 insect swarm/3 levels); 1 min/level; Fortitude negates, SR No. Summons biting vermin swarms that infest struck targets with debilitating parasites."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "long", duration = "1 min/level", hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Innocence of the Virgin"
+name = "Innocence of the Virgin"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sexual"]
+class_levels = { Cleric = 3, Paladin = 3 }
+summary = "V, S, DF; 1 std; Touch (living humanoid touched); Permanent; Will negates, SR Yes. Suppresses subject's worldly/ritual recall, imposing -10 on related Bluff, Diplomacy, and Perform checks."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Permanent", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Invigorate"
+name = "Invigorate"
+school = "Transmutation"
+descriptors = ["Sexual"]
+class_levels = { Druid = 8 }
+summary = "V, S, DF; 1 std; Touch (1 living creature); 1 hour/level; Fortitude negates (harmless), SR Yes (harmless). Grants a +4 enhancement bonus to Constitution and maximizes biological fertility."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Irrational Attraction"
+name = "Irrational Attraction"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 4, Ranger = 4 }
+summary = "V, S; 1 std; Touch (creature touched); 1 round/level; Will negates, SR Yes. Compels target to become fascinated/charmed toward a designated creature regardless of creature type."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Jealousy"
+name = "Jealousy"
+school = "Necromancy"
+class_levels = { Cleric = 3, Imagist = 3, Sorcerer = 4, Tantrist = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Touch (creature touched); Permanent; Will half, SR Yes. Places a contingent curse dealing 1d6 damage per caster level (max 10d6) if the subject breaks fidelity to the caster."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Permanent", hit_point_damage = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Kiss of Life"
+name = "Kiss of Life"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 5, Sorcerer = 6, Tantrist = 6, Wizard = 6 }
+summary = "V, S, M; 1 round; Touch (dead creature touched); Instantaneous; None, SR Yes (harmless). Restores life to a creature slain within 1 round per caster level without level loss (costs 500 gp diamond dust)."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Liar's Curse"
+name = "Liar's Curse"
+school = "Transmutation"
+class_levels = { Cleric = 3, Druid = 3, Sorcerer = 4, Tantrist = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 creature); Permanent; Will negates, SR Yes. Causes a visible anatomical distortion whenever the cursed subject deliberately speaks a falsehood."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Permanent", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Lifebond (BoEF)"
+name = "Lifebond (BoEF)"
+school = "Divination"
+class_levels = { Cleric = 3 }
+domains = ["Joining"]
+summary = "V, S; 1 std; Touch (creature touched); Permanent; Will negates (harmless), SR Yes (harmless). Establishes a permanent empathic status link allowing caster and willing partner to monitor each other's condition and direction."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Permanent", defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Life Shell"
+name = "Life Shell"
+school = "Abjuration"
+class_levels = { Cleric = 5, Imagist = 5 }
+summary = "V, S; 1 round; Fixed (10-ft.-radius emanation); 10 min/level (D); None, SR No. Creates an abjuration barrier hedging out inanimate nonliving projectiles, weapons, constructs, and undead."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "fixed", duration = "10 min/level (D)", spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Limited Telepathy"
+name = "Limited Telepathy"
+school = "Divination"
+class_levels = { Bard = 2, Cleric = 4, Sorcerer = 3, Tantrist = 3, Wizard = 3 }
+domains = ["Voyeur"]
+summary = "V, S; 1 std; Close (1 intelligent creature); 10 min/level (D); Will negates, SR No. Establishes two-way mental communication with one creature within close range sharing a language."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 min/level (D)", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Love Nest"
+name = "Love Nest"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Bard = 4, Sorcerer = 4, Tantrist = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Fixed (20-ft.-radius sphere); 2 hours/level (D); None, SR No. Conjures a climate-controlled force pavilion granting occupants a +5 resistance bonus against scrying."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", duration = "2 hours/level (D)", defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }

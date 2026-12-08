@@ -1,0 +1,645 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 5 Spells & Gnome Artificer
+# Device List Extensions
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - All 197+ spells updated/reprinted verbatim in PHB, Complete Adventurer,
+#     Complete Arcane, Complete Divine, Book of Exalted Deeds, Ghostwalk,
+#     City of Splendors: Waterdeep, Player's Guide to Faerun, and Spell
+#     Compendium (including comma-inverted/typo entries `Energy Tranformation
+#     Field` -> `Energy Transformation Field`, `Mage Hand, Greater` -> `Mage
+#     Hand (Greater)`, `Camouflage, Mass` -> `Camouflage (Mass)`, and
+#     `Ironguard, Greater` -> `Ironguard`) are omitted here.
+#   - `Dominate Monster.COPY=Dominate Monster (Reptilian Only)` item-SLA .lst
+#     artifact is stripped per D&D RAW integrity rules.
+#   - All 34 MoF-exclusive & Forgotten Realms mage-possessive spells (following
+#     the FRCS `Aganazzar's Scorcher` / `Snilloc's Snowball Swarm` convention)
+#     and all 45 Gnome Artificer device list extensions are authored below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: MoF-Exclusive & Forgotten Realms Named Spells (34, pp. 76–135)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Alamanther's Return"
+name = "Alamanther's Return"
+school = "Transmutation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (50 gp silver mirror), XP (1,000+ XP); 1 full round (+original excess); See text; See text; See text. Duplicates any 8th-level or lower arcane/divine spell or spell-like ability you have witnessed regardless of school or class list (paying any extra XP or costly component)."
+page = 76
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 1000, casting_time = "full_round", range = "close", duration = "See text", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Antimagic Aura"
+name = "Antimagic Aura"
+school = "Abjuration"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (iron filings); 1 std; Touch (1 creature and its gear); 1 round/level; Will negates, SR Yes. Surrounds a single creature in a personal antimagic barrier that suppresses spells, SLAs, supernatural abilities, and magic items on or used by the subject."
+page = 77
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Azuth's Exalted Triad"
+name = "Azuth's Exalted Triad"
+school = "Transmutation"
+class_levels = { Cleric = 6 }
+summary = "V, S (Patron Azuth); 1 std; Personal; Instantaneous; None, SR No. Alters one prepared spell of 3rd level or lower so it can be cast three times before its slot is expended (providing components/XP separately for each casting)."
+page = 78
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Azuth's Spell Shield"
+name = "Azuth's Spell Shield"
+school = "Abjuration"
+class_levels = { Cleric = 7 }
+summary = "V, S, DF (Patron Azuth); 1 std; Close (up to 1 creature/CL within 30 ft.); 1 round/level (split evenly among targets); Will negates (harmless), SR Yes (harmless). Grants each warded creature Spell Resistance equal to 12 + caster level."
+page = 79
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Balagarn's Iron Horn"
+name = "Balagarn's Iron Horn"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 1, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (cone); Instantaneous; None, SR Yes. Resonant bass horn vibration makes a trip attempt as Str 20 (+5 check) against every grounded creature in the cone regardless of size, with no counter-trip on failure."
+page = 79
+profile = { verbal = true, somatic = true, material_or_focus = false, energy = "sonic", casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, widenable = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Create Crossroad and Backroad"
+name = "Create Crossroad and Backroad"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 7 }
+summary = "V, S, DF, XP (3,500 XP); 1 day; Touch (two <=50-sq.-ft. natural sites, end site previously visited); Instantaneous; None, SR No. Establishes two fey crossroads linked by an overland-shortening backroad and summons a helpful Crossroads Guardian at each end."
+page = 86
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 3500, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Darsson's Potion"
+name = "Darsson's Potion"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 full round; Touch (1 flask of water); 1 hour/level; Will negates (object), SR Yes (object). Primes a flask of water so any eligible <=3rd-level potion spell cast into it on the next round becomes a temporary potion lasting up to 1 hour/CL (paying normal Brew Potion XP)."
+page = 87
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "1 hour/level", instantaneous = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Crossroads"
+name = "Detect Crossroads"
+school = "Divination"
+class_levels = { Bard = 0, Druid = 0 }
+summary = "V, S; 1 std; 60 ft. (or sense direction within 1 mile); Concentration, up to 10 min/level (D); None, SR No. Reveals true fey crossroads within 60 ft. as blue X-shaped shadows (piercing illusions) or senses the direction of the nearest crossroads within 1 mile."
+page = 88
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", duration = "Concentration, up to 10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dhulark's Glasstrike"
+name = "Dhulark's Glasstrike"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, F (mirror shard); 1 std; Close (1 creature or up to 4 cu. ft. of nonmagical matter); 1 hour/level; Fortitude negates, SR Yes. Turns a creature (as flesh to stone) or up to 4 cu. ft. of material into brittle glass for 1 hour/CL."
+page = 89
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, targets_creatures = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ghorus Toth's Metal Melt"
+name = "Ghorus Toth's Metal Melt"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (drop of mercury); 1 std; Close (1 metal object up to 5 lb./CL); 1 round; Will negates (object), SR Yes (object). Liquefies a cold metal object into a puddle for 1 round before it resolidifies broken/ruined (genericized as Metal Melt in Spell Compendium)."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "fire", casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hand of Torm"
+name = "Hand of Torm"
+school = "Abjuration"
+class_levels = { Cleric = 4, Paladin = 4 }
+summary = "V, S, DF; 1 min; 10-ft.-radius immobile emanation; 1 hour/level; Fortitude negates, SR Yes. Shimmering patron-gauntlet ward freely admits worshipers/holy-symbol bearers of your patron while stunning other entrants for 1 round on a failed Fortitude save (genericized as Hand of the Faithful in Spell Compendium)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "fixed", duration = "1 hour/level", instantaneous = false, widenable = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Horizikaul's Boom"
+name = "Horizikaul's Boom"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Gnome Artificer" = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Will partial, SR Yes. Unerring high-pitched blast deals 1d4 sonic damage per 2 CL (min 1d4, max 5d4) and deafens the target for 1d4 rounds unless it passes a Will save (blocked by silence)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, energy = "sonic", casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Horizikaul's Cough"
+name = "Horizikaul's Cough"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { "Gnome Artificer" = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close (1 creature or object); Instantaneous; Will partial, SR Yes. Unerring sharp crack deals 1 sonic damage and deafens the target for 1 round unless it passes a Will save (blocked by silence)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, energy = "sonic", casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Horizikaul's Versatile Vibration"
+name = "Horizikaul's Versatile Vibration"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (50 gp brass-and-gold cone); 1 std; Close (cone); Concentration, up to 1 round/level; Reflex half or Will negates, SR Yes. Roaring sonic cone either deals 1 sonic damage per 2 CL/round (Ref half) or pushes creatures/objects away as sustained-force telekinesis."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "sonic", casting_time = "standard", range = "close", duration = "Concentration, up to 1 round/level", instantaneous = false, hit_point_damage = true, widenable = true, targets_creatures = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Igedrazaar's Miasma"
+name = "Igedrazaar's Miasma"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F (three gray stones); 1 std; Close (15-ft.-radius burst); 1 round; Fortitude negates, SR Yes. Foul gray fog deals 1d4 nonlethal damage per caster level (max 5d4; holding breath gives no protection)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Kaupaer's Skittish Nerves"
+name = "Kaupaer's Skittish Nerves"
+school = "Transmutation"
+class_levels = { "Gnome Artificer" = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch (1 creature); 1 min/level; None (harmless), SR Yes (harmless). Sharpens combat reflexes, granting a +5 bonus on Initiative checks."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Khelben's Suspended Silence"
+name = "Khelben's Suspended Silence"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (feather + 50 gp gem dust); 1 std; Touch (1 object); 24 hours or until triggered (6 rounds active); None (object), SR No. Stores a dormant silence effect in an object that emanates 20-ft. silence for 6 rounds upon touch and command word (genericized as Suspended Silence in Spell Compendium)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "standard", range = "touch", duration = "24 hours or until discharged (then 6 rounds)", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Know Protections"
+name = "Know Protections"
+school = "Divination"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Will negates, SR Yes. Reveals the target's exact Damage Reduction, Spell Resistance, and energy resistances/immunities."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Laeral's Cutting Hand"
+name = "Laeral's Cutting Hand"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Hardens one hand into a blade-sharp armed weapon with a +2 enhancement bonus on unarmed attack and lethal slashing damage rolls (hand cannot perform somatic casting; genericized as Cutting Hand in Spell Compendium)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Lutzaen's Frequent Jaunt"
+name = "Lutzaen's Frequent Jaunt"
+school = "Transmutation"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V; 1 std; Close (25 ft. + 5 ft./2 CL); 1 round/2 levels (D); None, SR No. Once per round as a move action that does not provoke AoOs, teleport yourself and carried gear up to Close range (as dimension door without losing remaining actions)."
+page = 106
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/2 levels (D)", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mestil's Acid Sheath"
+name = "Mestil's Acid Sheath"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (fire ants), F (glass humanoid); 1 std; Personal; 1 round/level; None, SR No. Encloses you in harmless acid dealing 1d6 + 2/CL acid damage to non-reach/natural melee attackers and letting you deliver corrosive grasp touch attacks (genericized as Acid Sheath in Spell Compendium)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "acid", casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Monstrous Regeneration"
+name = "Monstrous Regeneration"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 5 }
+summary = "V, S; 1 std; Touch (1 living creature); 1 round/2 levels; Will negates (harmless), SR Yes (harmless). Grants Regeneration 4 (non-fire, non-acid damage becomes nonlethal and reattaches severed limbs; remaining nonlethal damage converts back to lethal when spell ends)."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/2 levels", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nybor's Wrathful Castigation"
+name = "Nybor's Wrathful Castigation"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (whip; Red Wizard); 1 std; Close (1 living creature); 1 round/level; Fortitude or die, then Will negates daze, SR Yes. Convulsive agony slays the target on a failed Fortitude save; survivors who fail a Will save are dazed and take -4 on saves for 1 round/CL (genericized as Wrathful Castigation in Spell Compendium)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Remedy Moderate Wounds"
+name = "Remedy Moderate Wounds"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 3, Druid = 2 }
+summary = "V, S; 1 std; Touch (1 living creature); 10 rounds + 1 round/2 levels (max 25 rounds); Will negates (harmless), SR Yes (harmless). Grants Fast Healing 2 and immediate stabilization for the duration."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "10 rounds + 1 round/2 levels", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Seeking Eternal Rest"
+name = "Seeking Eternal Rest"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Paladin = 4 }
+summary = "V, DF (Patron Jergal/Kelemvor); 1 std; Personal; 10 min/level; None, SR No. Treats your effective Paladin level as +2 higher (equal to Cleric of Paladin level - 1) for turning or destroying undead (genericized as Seek Eternal Rest in Spell Compendium)."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Shelgarn's Persistent Blade"
+name = "Shelgarn's Persistent Blade"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F (silvered dagger); 1 std; Close (1 force dagger, fly 40 ft.); 1 round/2 levels; None, SR Yes. Flying force dagger attacks 1/round at +1/2 Int/Cha mod (1d4/19–20 force) and flanks with allies (genericized as Persistent Blade in Spell Compendium)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/2 levels", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Simbul's Skeletal Deliquescence"
+name = "Simbul's Skeletal Deliquescence"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S; 1 std; Touch (1 corporeal creature); 1 day/level; Fortitude negates, SR Yes. Dissolves the victim's bones into boneless ooze-like pulp (Dex 1, speed 10 ft., cannot attack, speak, hold items, or perform somatic components, but immune to flanking and critical hits)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 day/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Simbul's Synostodweomer"
+name = "Simbul's Synostodweomer"
+school = "Transmutation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 full round; Personal; 1 round; None, SR No. Converts the next spell you cast on your following turn into positive energy healing by touch, restoring 1d6 hp per spell slot level expended (genericized as Synostodweomer in Spell Compendium)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "personal", duration = "1 round", instantaneous = false, variable_numeric_effect = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Speed Swim"
+name = "Speed Swim"
+school = "Transmutation"
+class_levels = { Druid = 1, "Gnome Artificer" = 2, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F (miniature wooden paddle); 1 std; Close (1 creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants a 30-ft. Swim speed ignoring armor/encumbrance, +8 racial bonus on Swim checks, and ability to take 10 and run straight underwater."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Teleport (Mass)"
+name = "Mass Teleport"
+school = "Transmutation"
+subschool = "Teleportation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 full round; Personal and touch (you plus touched willing creatures/objects totaling up to 100 lb./CL); Instantaneous; Will negates (object), SR Yes (object). Transports a heavy party or cargo up to 100 miles per caster level using standard teleport familiarity accuracy."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Tirumael's Energy Spheres"
+name = "Tirumael's Energy Spheres"
+school = "Evocation"
+descriptors = ["Acid", "Cold", "Electricity", "Fire", "Sonic"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (five glass marbles); 1 std; Close (five orbiting spheres: acid, cold, electricity, fire, sonic); 1 round/level; Reflex half, SR Yes. Direct spheres to deal 1d4/4 CL (max 4d4) of matching energy damage or sacrifice a sphere to absorb equal incoming energy damage (genericized as Energy Spheres in Spell Compendium)."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Zajimarn's Avalanche"
+name = "Zajimarn's Avalanche"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Long (one 10-ft. square/CL); Instantaneous; Reflex partial, SR Yes. Crushing wave of ice and snow deals 1d4 cold damage/CL (max 25d4) and sweeps grounded targets 5 ft./CL, leaving them prone on a failed Reflex save."
+page = 134
+profile = { verbal = true, somatic = true, material_or_focus = false, energy = "cold", casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Zajimarn's Field of Icy Razors"
+name = "Zajimarn's Field of Icy Razors"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (50 gp silver snowflake shuriken); 1 std; Medium (one 10-ft. square/CL); 1 min/level; Reflex partial, SR Yes. Razor ice deals 2d4 slashing + 1d6+1/CL cold on entry and per 5 ft. moved, slowing speed by 1/3 for 24 hours on failed Reflex (genericized as Field of Icy Razors in Spell Compendium)."
+page = 135
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "cold", casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Zajimarn's Ice Claw Prison"
+name = "Zajimarn's Ice Claw Prison"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F (white glove + rock crystal); 1 std; Medium (Medium ice claw, AC 20, Str 24, hp = caster's); 1 round/level; None, SR Yes. Conjures a grappling reptilian ice claw (+7 Str + CL + Int/Cha mod grapple) dealing 1d3+7 bludgeoning + 1d8 cold per round grappled (genericized as Ice Claw in Spell Compendium)."
+page = 135
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "cold", casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Gnome Artificer Device List Extensions (45, pp. 26–27)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Acid Splash"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Electric Jolt"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Flare"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Launch Bolt"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Mage Hand"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Ray of Frost"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 0 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Corrosive Grasp"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Grease"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Launch Item"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Low-Light Vision"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Shocking Grasp"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 1 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Battering Ram"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Daylight"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Flame Dagger"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Glitterdust"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Melf's Acid Arrow"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Shatter"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 2 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Flame Arrow"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Fly"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Gust of Wind"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Lightning Bolt"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Shatterfloor"
+source_book = "spell_compendium"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Sleet Storm"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Stinking Cloud"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 3 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Ice Storm"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Quench"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Rusting Grasp"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Shout"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Solid Fog"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Wall of Fire"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Wall of Ice"
+source_book = "phb"
+class_levels = { "Gnome Artificer" = 4 }
+page = 27

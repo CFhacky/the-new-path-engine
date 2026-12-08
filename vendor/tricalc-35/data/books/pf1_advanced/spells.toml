@@ -1,0 +1,334 @@
+format = "gladius.module"
+
+# Pathfinder 1e Advanced Iconic Spells & Cross-Class Spell List Extensions (Pure Vancian)
+
+[[spells]]
+id = "Paragon Surge"
+name = "Paragon Surge"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Alchemist = 3, Arcanist = 3, Bard = 3, Cleric = 3, Magus = 3, Oracle = 3, Skald = 3, Sorcerer = 3, Warpriest = 3, Witch = 3, Wizard = 3 }
+summary = "Half-elf caster gains +2 enhancement Dex/Int and one qualified feat for 1 min/level (locked via daily_choice_lock for all castings that day)."
+page = 46
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Lead Blades"
+name = "Lead Blades"
+school = "Transmutation"
+class_levels = { Hunter = 1, Ranger = 1 }
+summary = "Melee weapons wielded by caster deal damage as if one virtual size category larger (+1 virtual size step)."
+page = 230
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blessing of Fervor"
+name = "Blessing of Fervor"
+school = "Transmutation"
+class_levels = { Cleric = 4, Oracle = 4, Warpriest = 4 }
+summary = "Each round allies choose one blessing: +30 ft. speed, stand free, extra full-attack strike, +2 attack/dodge AC/Reflex, or free Extend/Enlarge/Silent/Still metamagic."
+page = 205
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bladed Dash"
+name = "Bladed Dash"
+school = "Transmutation"
+class_levels = { Bard = 2, Magus = 2, Skald = 2 }
+summary = "Moves up to 30 feet in a straight line without provoking AoOs and makes a single melee attack adding Int or Cha bonus as a circumstance bonus."
+page = 15
+profile = { verbal = true, somatic = false, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Frostbite"
+name = "Frostbite"
+school = "Transmutation"
+descriptors = ["Cold"]
+class_levels = { Bloodrager = 1, Druid = 1, Hunter = 1, Magus = 1, Shaman = 1, Witch = 1 }
+summary = "Melee touch deals 1d6 + 1/level nonlethal cold damage and fatigues target; holds 1 touch charge per caster level."
+page = 220
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, touch_uses = "CASTERLEVEL", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "cold", damage_kind = { kind = "energy", energy = "cold" }, damage = { dice = "1", die_sides = 6, flat = "CASTERLEVEL", packets = "1", area = false }, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Snowball"
+name = "Snowball"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold", "Water"]
+class_levels = { Arcanist = 1, Bloodrager = 1, Druid = 1, Hunter = 1, Magus = 1, Sorcerer = 1, Summoner = 1, Witch = 1, Wizard = 1 }
+summary = "Ranged touch attack deals 1d6 cold damage per caster level (max 5d6) and staggers target for 1 round (Fortitude negates stagger); no SR."
+page = 27
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, ranged_touch = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "cold", damage_kind = { kind = "energy", energy = "cold" }, damage = { dice = "min(5,CASTERLEVEL)", die_sides = 6, flat = "0", packets = "1", area = false }, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ill Omen"
+name = "Ill Omen"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Witch = 1 }
+summary = "Target must roll twice and take the worse result on its next d20 roll (no save; 2 rolls at CL 5, 3 rolls at CL 10)."
+page = 228
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ear-Piercing Scream"
+name = "Ear-Piercing Scream"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Arcanist = 1, Bard = 1, Inquisitor = 1, Skald = 1, Sorcerer = 1, Witch = 1, Wizard = 1 }
+summary = "Focused sonic shriek deals 1d6/2 levels (max 5d6) sonic damage and dazes target for 1 round (Fortitude half and negates daze)."
+page = 218
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "sonic", damage_kind = { kind = "energy", energy = "sonic" }, damage = { dice = "max(1,min(5,floor(CASTERLEVEL/2)))", die_sides = 6, flat = "0", packets = "1", area = false }, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ironskin"
+name = "Ironskin"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Alchemist = 2, Cleric = 2, Druid = 2, Hunter = 2, Oracle = 2, Paladin = 2, Ranger = 2, Warpriest = 2, Witch = 2 }
+summary = "Grants +4 enhancement bonus to natural armor (+5 at CL 8, +6 at CL 12, +7 at CL 15) for 1 min/level; dismiss as immediate action to negate a critical hit."
+page = 28
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# --- Second-Pass Spell List Extensions for PF1 Advanced Casting Classes ---
+
+[[spell_list_extensions]]
+spell = "Acid Splash"
+class_levels = { Arcanist = 0, Magus = 0, Summoner = 0 }
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+class_levels = { Arcanist = 0, Hunter = 0, Inquisitor = 0, Magus = 0, Oracle = 0, Shaman = 0, Skald = 0, Summoner = 0, Warpriest = 0, Witch = 0 }
+
+[[spell_list_extensions]]
+spell = "Guidance"
+class_levels = { Hunter = 0, Inquisitor = 0, Oracle = 0, Shaman = 0, Summoner = 0, Warpriest = 0, Witch = 0 }
+
+[[spell_list_extensions]]
+spell = "Bless"
+class_levels = { Inquisitor = 1, Oracle = 1, Shaman = 1, Warpriest = 1 }
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+class_levels = { Alchemist = 1, Hunter = 1, Inquisitor = 1, Oracle = 1, Shaman = 1, Skald = 1, Warpriest = 1, Witch = 1 }
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+class_levels = { Inquisitor = 1, Oracle = 1, Warpriest = 1 }
+
+[[spell_list_extensions]]
+spell = "Enlarge Person"
+class_levels = { Alchemist = 1, Arcanist = 1, Bloodrager = 1, Magus = 1, Summoner = 1, Witch = 1 }
+
+[[spell_list_extensions]]
+spell = "Grease"
+class_levels = { Arcanist = 1, Magus = 1, Skald = 1, Summoner = 1 }
+
+[[spell_list_extensions]]
+spell = "Mage Armor"
+class_levels = { Arcanist = 1, Bloodrager = 1, Summoner = 1, Witch = 1 }
+
+[[spell_list_extensions]]
+spell = "Magic Missile"
+class_levels = { Arcanist = 1, Bloodrager = 1, Magus = 1 }
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+class_levels = { Arcanist = 1, Bloodrager = 1, Inquisitor = 1, Oracle = 1, Shaman = 1, Summoner = 1, Warpriest = 1 }
+
+[[spell_list_extensions]]
+spell = "Shield"
+class_levels = { Alchemist = 1, Arcanist = 1, Bloodrager = 1, Magus = 1, Summoner = 1 }
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+class_levels = { Inquisitor = 1, Oracle = 1, Warpriest = 1 }
+
+[[spell_list_extensions]]
+spell = "Shocking Grasp"
+class_levels = { Arcanist = 1, Bloodrager = 1, Magus = 1 }
+
+[[spell_list_extensions]]
+spell = "Barkskin"
+class_levels = { Alchemist = 2, Hunter = 2, Shaman = 2, Summoner = 2 }
+
+[[spell_list_extensions]]
+spell = "Glitterdust"
+class_levels = { Arcanist = 2, Bloodrager = 2, Magus = 2, Skald = 2, Summoner = 2, Witch = 2 }
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+class_levels = { Alchemist = 2, Arcanist = 2, Magus = 2, Skald = 2, Summoner = 2 }
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+class_levels = { Alchemist = 2, Hunter = 2, Inquisitor = 2, Oracle = 2, Shaman = 2, Warpriest = 2 }
+
+[[spell_list_extensions]]
+spell = "Mirror Image"
+class_levels = { Arcanist = 2, Bloodrager = 2, Magus = 2, Skald = 2 }
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+class_levels = { Alchemist = 2, Arcanist = 2, Bloodrager = 2, Hunter = 2, Inquisitor = 2, Oracle = 2, Shaman = 2, Summoner = 2, Warpriest = 2 }
+
+[[spell_list_extensions]]
+spell = "Scorching Ray"
+class_levels = { Arcanist = 2, Bloodrager = 2, Magus = 2 }
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+class_levels = { Alchemist = 2, Arcanist = 2, Inquisitor = 2, Magus = 2, Skald = 3, Summoner = 2, Witch = 2 }
+
+[[spell_list_extensions]]
+spell = "Web"
+class_levels = { Arcanist = 2, Magus = 2, Witch = 2 }
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+class_levels = { Alchemist = 3, Arcanist = 3, Inquisitor = 3, Magus = 3, Oracle = 3, Shaman = 3, Skald = 3, Summoner = 3, Warpriest = 3, Witch = 3 }
+
+[[spell_list_extensions]]
+spell = "Fireball"
+class_levels = { Arcanist = 3, Bloodrager = 3, Magus = 3 }
+
+[[spell_list_extensions]]
+spell = "Fly"
+class_levels = { Alchemist = 3, Arcanist = 3, Bloodrager = 3, Magus = 3, Shaman = 3, Summoner = 3, Witch = 3 }
+
+[[spell_list_extensions]]
+spell = "Haste"
+class_levels = { Alchemist = 3, Arcanist = 3, Bloodrager = 3, Magus = 3, Skald = 3, Summoner = 2 }
+
+[[spell_list_extensions]]
+spell = "Heroism"
+class_levels = { Alchemist = 3, Arcanist = 3, Bloodrager = 3, Inquisitor = 3, Skald = 2, Summoner = 3, Witch = 3 }
+
+[[spell_list_extensions]]
+spell = "Lightning Bolt"
+class_levels = { Arcanist = 3, Bloodrager = 3, Magus = 3, Witch = 3 }
+
+[[spell_list_extensions]]
+spell = "Prayer"
+class_levels = { Inquisitor = 3, Oracle = 3, Warpriest = 3 }
+
+[[spell_list_extensions]]
+spell = "Slow"
+class_levels = { Arcanist = 3, Bloodrager = 3, Magus = 3, Skald = 3, Summoner = 2 }
+
+[[spell_list_extensions]]
+spell = "Black Tentacles"
+class_levels = { Arcanist = 4, Bloodrager = 4, Magus = 4, Summoner = 3, Witch = 4 }
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+class_levels = { Alchemist = 4, Inquisitor = 4, Oracle = 4, Shaman = 4, Warpriest = 4, Witch = 4 }
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+class_levels = { Arcanist = 4, Bloodrager = 4, Magus = 4, Skald = 4, Summoner = 3, Witch = 4 }
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+class_levels = { Inquisitor = 4, Oracle = 4, Warpriest = 4 }
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+class_levels = { Alchemist = 4, Hunter = 4, Inquisitor = 4, Oracle = 4, Shaman = 4, Skald = 4, Warpriest = 4 }
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+class_levels = { Alchemist = 4, Arcanist = 4, Magus = 4, Skald = 4, Summoner = 3 }
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+class_levels = { Alchemist = 4, Arcanist = 4, Bloodrager = 4, Inquisitor = 4, Magus = 4, Shaman = 5, Summoner = 3 }
+
+[[spell_list_extensions]]
+spell = "Breath of Life"
+class_levels = { Oracle = 5, Shaman = 5, Warpriest = 5 }
+
+[[spell_list_extensions]]
+spell = "Cone of Cold"
+class_levels = { Arcanist = 5, Magus = 5, Witch = 6 }
+
+[[spell_list_extensions]]
+spell = "Flame Strike"
+class_levels = { Hunter = 4, Inquisitor = 5, Oracle = 5, Shaman = 5, Warpriest = 5 }
+
+[[spell_list_extensions]]
+spell = "Overland Flight"
+class_levels = { Alchemist = 5, Arcanist = 5, Magus = 5, Summoner = 4, Witch = 5 }
+
+[[spell_list_extensions]]
+spell = "Teleport"
+class_levels = { Arcanist = 5, Magus = 5, Summoner = 4, Witch = 5 }
+
+[[spell_list_extensions]]
+spell = "Wall of Force"
+class_levels = { Arcanist = 5, Magus = 5 }
+
+[[spell_list_extensions]]
+spell = "Chain Lightning"
+class_levels = { Arcanist = 6, Magus = 6, Witch = 7 }
+
+[[spell_list_extensions]]
+spell = "Disintegrate"
+class_levels = { Arcanist = 6, Magus = 6 }
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+class_levels = { Arcanist = 6, Inquisitor = 6, Magus = 6, Oracle = 6, Shaman = 6, Skald = 5, Summoner = 5, Warpriest = 6, Witch = 6 }
+
+[[spell_list_extensions]]
+spell = "Heal"
+class_levels = { Alchemist = 6, Inquisitor = 6, Oracle = 6, Shaman = 6, Warpriest = 6, Witch = 7 }
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+class_levels = { Alchemist = 6, Arcanist = 6, Inquisitor = 5, Magus = 6, Oracle = 5, Shaman = 5, Summoner = 5, Warpriest = 5, Witch = 6 }
+
+[[spell_list_extensions]]
+spell = "Greater Teleport"
+class_levels = { Arcanist = 7, Summoner = 5, Witch = 7 }
+
+[[spell_list_extensions]]
+spell = "Plane Shift"
+class_levels = { Arcanist = 7, Oracle = 5, Shaman = 5, Summoner = 5, Warpriest = 5, Witch = 7 }
+
+[[spell_list_extensions]]
+spell = "Resurrection"
+class_levels = { Oracle = 7, Shaman = 7 }
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+class_levels = { Oracle = 8 }
+
+[[spell_list_extensions]]
+spell = "Maze"
+class_levels = { Arcanist = 8, Summoner = 6, Witch = 8 }
+
+[[spell_list_extensions]]
+spell = "Mind Blank"
+class_levels = { Arcanist = 8, Witch = 8 }
+
+[[spell_list_extensions]]
+spell = "Gate"
+class_levels = { Arcanist = 9, Oracle = 9, Shaman = 9 }
+
+[[spell_list_extensions]]
+spell = "Mass Heal"
+class_levels = { Oracle = 9, Shaman = 9 }
+
+[[spell_list_extensions]]
+spell = "Miracle"
+class_levels = { Oracle = 9 }
+
+[[spell_list_extensions]]
+spell = "Time Stop"
+class_levels = { Arcanist = 9 }
+
+[[spell_list_extensions]]
+spell = "Wish"
+class_levels = { Arcanist = 9 }

@@ -1,0 +1,635 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Drow of the Underdark — Skills, Chapter 2 Alternative Class Features (pp. 57–59),
+# and Chapter 3 Prestige Classes (7 PrCs, pp. 65–90)
+#   - Note: Craft (Poisonmaking) (p. 46) is canonically defined in
+#     complete_adventurer/equipment.toml.
+# ==============================================================================
+
+[[skills]]
+id = "Knowledge (Underdark Local)"
+name = "Knowledge (Underdark Local)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 68
+
+# ==============================================================================
+# Section 1: Drow Alternative Class Features (9 ACFs) — Ch. 2, pp. 57–59
+# ==============================================================================
+
+[[variants]]
+id = "dru:variant:deadly_knowledge"
+name = "Deadly Knowledge"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Bardic Knowledge"]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Poison Use" }, source = { source = "Drow of the Underdark p.57", reason = "Bard Deadly Knowledge ACF" } },
+]
+grants = [
+  { level = 1, name = "Deadly Knowledge (Poison Use)", summary = "Ex: Never risk accidentally poisoning yourself when applying poison to a weapon; daily Bardic Music uses decrease by 1 (minimum 1/day)." },
+]
+summary = "Trades Bardic Knowledge and 1 daily Bardic Music use (min 1) for Poison Use at 1st level."
+page = 57
+
+[[variants]]
+id = "dru:variant:master_of_spiders"
+name = "Master of Spiders"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Turn or Rebuke Undead"]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Rebuke Vermin" }, source = { source = "Drow of the Underdark p.57", reason = "Cleric Master of Spiders ACF" } },
+]
+grants = [
+  { level = 1, name = "Master of Spiders", summary = "Su: Rebuke or command vermin as an evil cleric rebukes or commands undead (+4 bonus to effective turning level when commanding spiders); counts as turn or rebuke undead for qualifying for and fueling divine feats." },
+]
+summary = "Trades Cleric Turn/Rebuke Undead for Rebuke/Command Vermin (+4 effective turning level to command spiders; qualifies for divine feats)."
+page = 57
+
+[[variants]]
+id = "dru:variant:spider_shape"
+name = "Spider Shape"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Shape (Animal Forms)"]
+grants = [
+  { level = 5, name = "Spider Shape (Small or Medium)", summary = "Su: Wild shape into any Small or Medium monstrous spider (retaining your own mind rather than gaining mindless immunity; Eberron drow use monstrous scorpions instead). Plant (12th) and elemental (16th) wild shape remain unchanged." },
+  { level = 8, name = "Spider Shape (Large)", summary = "Su: Assume Large monstrous spider form via Spider Shape." },
+  { level = 11, name = "Spider Shape (Tiny)", summary = "Su: Assume Tiny monstrous spider form via Spider Shape." },
+  { level = 15, name = "Spider Shape (Huge)", summary = "Su: Assume Huge monstrous spider form via Spider Shape." },
+]
+summary = "Replaces Druid animal Wild Shape forms (retaining plant/elemental Wild Shape) with Monstrous Spider forms: Small/Medium (5th), Large (8th), Tiny (11th), Huge (15th)."
+page = 58
+
+[[variants]]
+id = "dru:variant:sense_prey"
+name = "Sense Prey"
+target_class = "Favored Soul"
+kind = "acf"
+replaces = ["Energy Resistance (1st)", "Energy Resistance (2nd)", "Energy Resistance (3rd)"]
+grants = [
+  { level = 5, name = "Sense Prey (5 ft.)", summary = "Su: 3/day as a standard action, gain tremorsense out to 5 ft. for 1 round per Favored Soul level." },
+  { level = 10, name = "Sense Prey (20 ft.)", summary = "Su: Sense Prey tremorsense range increases to 20 ft." },
+  { level = 15, name = "Sense Prey (30 ft.)", summary = "Su: Sense Prey tremorsense range increases to 30 ft." },
+]
+summary = "Trades Favored Soul Energy Resistance (5th/10th/15th) for 3/day standard-action tremorsense (5 ft. at 5th, 20 ft. at 10th, 30 ft. at 15th) lasting 1 round/level."
+page = 58
+
+[[variants]]
+id = "dru:variant:hit_and_run_tactics"
+name = "Hit-and-Run Tactics"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Heavy Armor Proficiency", "Tower Shield Proficiency"]
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Drow of the Underdark p.58", reason = "Fighter Hit-and-Run Tactics ACF" } } }, source = { source = "Drow of the Underdark p.58", reason = "Hit-and-Run Tactics" } },
+]
+grants = [
+  { level = 1, name = "Hit-and-Run Tactics", summary = "Ex: Gain +2 bonus on initiative checks, and add your Dexterity bonus (if any) as a competence bonus on weapon damage rolls against flat-footed opponents within 30 ft." },
+]
+summary = "Trades Fighter heavy armor and tower shield proficiencies for +2 Initiative and +Dex competence bonus on weapon damage against flat-footed foes within 30 ft."
+page = 58
+
+[[variants]]
+id = "dru:variant:rogue_poison_use"
+name = "Poison Use"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Trapfinding"]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Poison Use" }, source = { source = "Drow of the Underdark p.58", reason = "Rogue Poison Use ACF" } },
+]
+grants = [
+  { level = 1, name = "Poison Use", summary = "Ex: Never risk accidentally poisoning yourself when applying poison to a weapon." },
+]
+summary = "Trades Rogue Trapfinding at 1st level for Poison Use."
+page = 58
+
+[[variants]]
+id = "dru:variant:swift_and_deadly"
+name = "Swift and Deadly"
+target_class = "Swashbuckler"
+kind = "acf"
+replaces = ["Acrobatic Charge"]
+grants = [
+  { level = 7, name = "Swift and Deadly", summary = "Ex: When wielding two weapons and hitting at least once with each weapon in the same round, take a 5-ft. step as a swift action (even if you have already moved or taken a 5-ft. step that round)." },
+]
+summary = "Trades Swashbuckler Acrobatic Charge (7th) for a swift-action extra 5-ft. step whenever hitting at least once with each of two wielded weapons in a round."
+page = 59
+
+[[variants]]
+id = "dru:variant:venomous_blood"
+name = "Venomous Blood"
+target_class = "Warlock"
+kind = "acf"
+replaces = ["Fiendish Resilience 1", "Fiendish Resilience 2", "Fiendish Resilience 5"]
+grants = [
+  { level = 8, name = "Venomous Blood (+5 Poison Saves)", summary = "Ex: Gain a +5 bonus on saving throws against poison." },
+  { level = 13, name = "Venomous Blood (Toxic Blood)", summary = "Ex: Any creature damaging you with a bite attack or swallowing you whole is exposed to your blood poison (contact; Fort DC 10 + 1/2 Warlock level + Cha mod; 1d3 Str/1d3 Str; immune to own blood)." },
+  { level = 18, name = "Venomous Blood (Concentrated Venom 3/day)", summary = "Ex: 3/day as a move action, coat a held weapon or your next eldritch blast (compatible with essence/shape invocations) until you attack or start of next turn (Fort DC 10 + 1/2 Warlock level + Cha mod; 1d6 Str/1d6 Str)." },
+]
+summary = "Trades Warlock Fiendish Resilience (8th/13th/18th) for +5 saves vs. poison (8th), contact blood poison vs. biters (13th), and 3/day 1d6 Str weapon/eldritch blast venom (18th)."
+page = 59
+
+[[variants]]
+id = "dru:variant:abyssal_specialist"
+name = "Abyssal Specialist"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Arcane School Specialization"]
+grants = [
+  { level = 1, name = "Abyssal Specialist", summary = "Ex: Specialize in the virtual school of all chaotic, compulsion, darkness, evil, and fear spells (+1 bonus spell slot/level from that group, +2 Spellcraft to learn them; prohibit two standard schools excluding Divination as normal)." },
+]
+summary = "Replaces standard Wizard school specialization with specialization across chaotic, compulsion, darkness, evil, and fear spells (prohibiting two schools as normal)."
+page = 59
+
+# ==============================================================================
+# Section 2: Prestige Classes (7 PrCs) — Ch. 3, pp. 65–90
+# ==============================================================================
+
+# --- 1. Arachnomancer (8 Levels, pp. 65–68) ---
+
+[[classes]]
+id = "Arachnomancer"
+name = "Arachnomancer"
+zh_name = "蛛群巫师"
+description = "8-level evil arcane spider-magic prestige class advancing 5/8 arcane spellcasting while granting the Spider domain, scaling poison save bonus, Spider Shape (up to Gargantuan), swift Tremorsense, Webwalking, and a natural Climb speed."
+kind = "prestige"
+hit_die = 6
+max_level = 8
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Move Silently",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Climb", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Verminfriend" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { any = [
+    { known_spell = { names = ["Spider Climb"] } },
+    { known_spell = { names = ["Summon Swarm"] } },
+    { known_spell = { names = ["Web"] } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+]
+page = 65
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new proficiency with any weapon or armor." },
+  { level = 1, anchor = "spellcasting", name = "Spellcasting (5/8 Arcane)", summary = "Advances spells per day, caster level, and spells known (if applicable) in an existing arcane spellcasting class at 1st, 3rd, 4th, 6th, and 7th level." },
+  { level = 1, anchor = "handle_spiders", name = "Handle Spiders", summary = "Ex: Gain a +5 bonus on Handle Animal checks made regarding spiders." },
+  { level = 1, anchor = "poison_save_bonus", name = "Poison Save Bonus", summary = "Ex: Gain a bonus on saving throws against poison equal to your Arachnomancer class level (+1 to +8)." },
+  { level = 1, anchor = "spider_domain", name = "Spider Domain", summary = "Gain the Spider domain and its granted power (rebuke or command spiders 3 + Cha mod/day as an evil cleric rebukes undead); prepare 1 Spider domain spell per spell level (1st+) daily (or select from Spider domain in existing domain slots)." },
+  { level = 2, anchor = "spider_shape", name = "Spider Shape (Small, Medium, or Large)", summary = "Su: 3/day transform into a Small, Medium, or Large hunting or web-spinning monstrous spider for up to 1 hour/Arachnomancer level (functions as Wild Shape and qualifies for Natural Spell)." },
+  { level = 3, anchor = "tremorsense", name = "Tremorsense (20 ft.)", summary = "Ex: 5/day as a swift action, gain tremorsense out to 20 ft. for a number of rounds equal to your Arachnomancer level." },
+  { level = 4, anchor = "webwalking", name = "Webwalking", summary = "Su: Ignore magical and nonmagical webs as if under freedom of movement; climb and walk across webs at normal land speed without Climb or Balance checks." },
+  { level = 5, name = "Spider Shape (Tiny or Huge)", summary = "Su: Spider Shape adds Tiny and Huge monstrous spider forms." },
+  { level = 6, name = "Tremorsense (60 ft.)", summary = "Ex: Tremorsense range increases to 60 ft." },
+  { level = 7, anchor = "climb_speed", name = "Climb Speed", summary = "Ex: Gain a climb speed equal to your land speed, +8 racial bonus on Climb checks, and the ability to take 10 on Climb checks even when rushed or threatened." },
+  { level = 8, name = "Spider Shape (Gargantuan)", summary = "Su: Spider Shape adds Gargantuan monstrous spider form." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Poison Save Bonus", values = { save_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.65" } },
+  { at_level = 1, name = "Handle Spiders", values = { handle_animal_bonus = "5" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.65" } },
+  { at_level = 2, name = "Spider Shape", values = { duration_hours = "CLASSLEVEL" }, daily_uses = "3", classification = { kind = "supernatural", source = "Drow of the Underdark p.65" } },
+  { at_level = 3, name = "Tremorsense", values = { range_feet = "if(CLASSLEVEL>=6,60,20)", duration_rounds = "CLASSLEVEL" }, daily_uses = "5", classification = { kind = "extraordinary", source = "Drow of the Underdark p.66" } },
+]
+
+# --- 2. Cavestalker (10 Levels, pp. 68–71) ---
+
+[[classes]]
+id = "Cavestalker"
+name = "Cavestalker"
+zh_name = "岩穴猎手"
+description = "10-level full-BAB d8 Underdark ranger/scout prestige class adapting nature abilities underground, granting Hide of Stone natural armor, Exotic Combat Style (spiked chain or hand crossbow), Cavesense darkvision & tremorsense, Void in Space sensory stealth, and Master Spelunker stone melding."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (Underdark Local)",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { total_bab = { min = 2 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { vision = { specs = [{ kind = "Darkvision", distance = { min = 1 } }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cavestalker", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "COMBAT.AC", expression = "1+if(ClassLevel_cavestalker>=6,1,0)+if(ClassLevel_cavestalker>=10,1,0)", source = { source = "Drow of the Underdark p.69", reason = "Cavestalker Hide of Stone natural armor" } }, source = { source = "Drow of the Underdark p.69", reason = "Hide of Stone" } },
+]
+page = 68
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies at 1st level (Exotic Combat Style grants spiked chain or hand crossbow proficiency at 4th level)." },
+  { level = 1, anchor = "advanced_spelunker", name = "Advanced Spelunker", summary = "Ex: Gain +2 circumstance bonus on Balance, Climb, Escape Artist, and Jump checks in natural subterranean surroundings." },
+  { level = 2, anchor = "underdark_affinity", name = "Underdark Affinity", summary = "Ex: Existing Camouflage, Hide in Plain Sight, Trackless Step, and Woodland Stride abilities function in natural subterranean terrain; existing Wild Empathy and Wild Shape also affect/include vermin." },
+  { level = 2, anchor = "hide_of_stone", name = "Hide of Stone (+1 Natural Armor, +2 Hide)", summary = "Ex: Gain +1 natural armor bonus and +2 circumstance bonus on Hide checks in natural subterranean surroundings (+2 NA/+4 Hide at 6th, +3 NA/+6 Hide at 10th)." },
+  { level = 3, anchor = "lesser_cavesense", name = "Lesser Cavesense", summary = "Ex: Gain darkvision 120 ft. (or +60 ft. if you already have darkvision 120 ft.) and +4 competence bonus on Listen checks in subterranean surroundings." },
+  { level = 4, anchor = "exotic_combat_style", name = "Exotic Combat Style", summary = "Ex (light or no armor only): Gain Exotic Weapon Proficiency (spiked chain or hand crossbow). With Ranger Two-Weapon style, gain EWP (spiked chain) and wield spiked chain one-handed; with Ranger Archery style, gain EWP (hand crossbow) and Rapid Reload." },
+  { level = 5, anchor = "expert_spelunker", name = "Expert Spelunker", summary = "Ex: Retain Dexterity bonus to AC while climbing or squeezing in cramped spaces, and reduce cramped-space Escape Artist DCs, movement penalties, and attack penalties by 1 step." },
+  { level = 6, anchor = "gaseous_form", name = "Gaseous Form 1/day & Hide of Stone (+2/+4)", summary = "Sp: Use gaseous form 1/day (CL 12th). Hide of Stone improves to +2 natural armor and +4 subterranean Hide." },
+  { level = 7, anchor = "improved_exotic_combat_style", name = "Improved Exotic Combat Style", summary = "Ex (light or no armor only): Gain Two-Weapon Fighting (spiked chain style) or Rapid Shot (hand crossbow style); if already holding matching Ranger style, treat spiked chain as 1 size smaller in cramped spaces or gain Manyshot usable with hand crossbows." },
+  { level = 8, anchor = "greater_cavesense", name = "Greater Cavesense", summary = "Ex: Gain tremorsense out to 30 ft." },
+  { level = 9, anchor = "void_in_space", name = "Void in Space", summary = "Su: Warp emitted sounds, scents, and vibrations to become undetectable to blindsense, blindsight, and tremorsense (nonseeing foes perceive you 30 ft. in a random direction) and negate Blind-Fight against you." },
+  { level = 10, anchor = "master_spelunker", name = "Master Spelunker & Hide of Stone (+3/+6)", summary = "Su: Use spider climb at will on natural stone and meld into stone 3/day on unworked stone. Hide of Stone reaches +3 natural armor and +6 subterranean Hide." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Hide of Stone", values = { natural_armor = "1+if(CLASSLEVEL>=6,1,0)+if(CLASSLEVEL>=10,1,0)", subterranean_hide_bonus = "2+if(CLASSLEVEL>=6,2,0)+if(CLASSLEVEL>=10,2,0)" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.69" } },
+  { at_level = 6, name = "Gaseous Form", values = { caster_level = "12" }, daily_uses = "1", classification = { kind = "spell_like", source = "Drow of the Underdark p.70" } },
+  { at_level = 8, name = "Greater Cavesense", values = { tremorsense_feet = "30" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.70" } },
+]
+
+# --- 3. Demonbinder (10 Levels, pp. 72–75) ---
+
+[[classes]]
+id = "Demonbinder"
+name = "Demonbinder"
+zh_name = "缚魔术士"
+description = "10-level chaotic evil drow Warlock prestige class advancing 9/10 invocations while fueling full-round Demonbinds (Dretch through Balor) via refreshing Damnation Points and granting DR/good, electricity immunity, and poison immunity."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Disguise",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Sense Motive",
+  "Spellcraft",
+  "Use Magic Device",
+]
+requirements = [
+  { alignment = { allowed = ["CE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { language = { names = ["Abyssal"] } },
+  { any = [
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warlock", min_level = 4 } }], min_count = 1 } },
+    { special_ability = { prefixes = ["Invocations"], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "DamnationPoints", initial = { numerator = 0, denominator = 1 } }, source = { source = "Drow of the Underdark p.72", reason = "Demonbinder Damnation Points" } },
+  { phase = "class", action = { action = "modify_variable", names = ["DamnationPoints"], expression = "ClassLevel_demonbinder+CHA", source = { source = "Drow of the Underdark p.72", reason = "Demonbinder Damnation pool" } }, source = { source = "Drow of the Underdark p.72", reason = "Damnation Points" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Demonbinder", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "DR.good", expression = "2+if(ClassLevel_demonbinder>=6,2,0)+if(ClassLevel_demonbinder>=10,2,0)", source = { source = "Drow of the Underdark p.74", reason = "Demonbinder DR/good" } }, source = { source = "Drow of the Underdark p.74", reason = "Damage Reduction" } },
+]
+page = 72
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies. Entry requires knowing Baleful Utterance plus at least 2 other invocations." },
+  { level = 1, anchor = "damnation_points", name = "Damnation Points", summary = "Ex: Pool of Damnation Points equal to Demonbinder level + Cha modifier; refreshes after 5 minutes of rest (cannot spend inside consecrate, hallow, or magic circle against evil)." },
+  { level = 1, anchor = "demonbind", name = "Demonbind (1/day per Class Level)", summary = "Sp: Full-round action spends Damnation Points to bind a demon for 10 rounds (telepathy 100 ft., [Evil] subtype, save DC 10 + class level + Cha mod; ended by banishment/dismissal, suppressed in consecrate/hallow): Dretch (1 pt: 5 temp HP, acid/cold/fire resist 5), Babau (2 pts: 10 temp HP, +1d6 sneak attack; 1 pt swift +5 acid blast), Succubus (3 pts: 15 temp HP, tongues; 1 pt swift +5 Bluff/Diplomacy), Yochlol (4 pts: 20 temp HP, 25% fortification; 1 pt swift gaseous form), Bebilith (4 pts: 20 temp HP, scent; 1 pt swift climb speed), Vrock (5 pts: 25 temp HP; 1 pt swift +10 sonic blast + deafen 5 rds), Glabrezu (6 pts: 30 temp HP, +5 Bluff; 1 pt swift true seeing), Nalfeshnee (7 pts: 35 temp HP, acid/cold/fire resist 5; 1 pt swift blast dazes nonevil <HD 1 rd), Marilith (8 pts: 40 temp HP, 4 extra off-hand arms; 1 pt swift -5 unmodified extra blast), Balor (9 pts: 45 temp HP, fly = land [good]; 1 pt swift melee touch = blast fire dmg)." },
+  { level = 2, anchor = "invocations_known", name = "Invocations Known (9/10 Warlock)", summary = "Advances new invocations known and caster level as if gaining a level in Warlock at every level from 2nd through 10th." },
+  { level = 2, anchor = "dr_good", name = "Damage Reduction 2/good", summary = "Su: Gain DR 2/good (improves to DR 4/good at 6th and DR 6/good at 10th)." },
+  { level = 3, anchor = "resist_electricity", name = "Resistance to Electricity 5", summary = "Su: Gain electricity resistance 5 (stacks with Warlock Fiendish Resistance)." },
+  { level = 5, name = "Resistance to Electricity 10", summary = "Su: Electricity resistance increases to 10 (stacks with Warlock Fiendish Resistance)." },
+  { level = 6, name = "Damage Reduction 4/good", summary = "Su: Damage reduction improves to DR 4/good." },
+  { level = 7, anchor = "immunity_poison", name = "Immunity to Poison", summary = "Su: Gain immunity to all mundane and magical poisons." },
+  { level = 9, anchor = "immunity_electricity", name = "Immunity to Electricity", summary = "Su: Gain complete immunity to electricity." },
+  { level = 10, name = "Damage Reduction 6/good", summary = "Su: Damage reduction reaches DR 6/good." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Damnation Points", values = { pool = "CLASSLEVEL+CHA" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.72" } },
+  { at_level = 1, name = "Demonbind", values = { duration_rounds = "10", save_dc = "10+CLASSLEVEL+CHA" }, daily_uses = "CLASSLEVEL", classification = { kind = "spell_like", source = "Drow of the Underdark p.72" } },
+  { at_level = 2, name = "Damage Reduction", values = { dr_good = "2+if(CLASSLEVEL>=6,2,0)+if(CLASSLEVEL>=10,2,0)" }, classification = { kind = "supernatural", source = "Drow of the Underdark p.74" } },
+]
+
+# --- 4. Dread Fang of Lolth (10 Levels, pp. 76–79) ---
+
+[[classes]]
+id = "Dread Fang of Lolth"
+name = "Dread Fang of Lolth"
+zh_name = "罗丝怖牙"
+description = "10-level full-BAB d8 lawful evil drow temple strike-leader prestige class combining +5d6 Sudden Strike, Poison Use, +2 poison DC Spider Bite, Improved Evasion, Opportunist, squad-buffing Team Defense/Maneuverability, and full surprise-round Ambush."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Escape Artist",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Spot",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 4 },
+    { name = "Listen", is_type = false, min_ranks = 2 },
+    { name = "Move Silently", is_type = false, min_ranks = 4 },
+    { name = "Spot", is_type = false, min_ranks = 2 },
+  ], min_count = 4 } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SuddenStrikeDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "Drow of the Underdark p.77", reason = "Dread Fang Sudden Strike" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SuddenStrikeDice"], expression = "floor((ClassLevel_dread_20fang_20of_20lolth+1)/2)", source = { source = "Drow of the Underdark p.77", reason = "Sudden Strike +1d6 at odd levels" } }, source = { source = "Drow of the Underdark p.77", reason = "Sudden Strike" } },
+]
+page = 76
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies (entry requires Sneak Attack +2d6 and Evasion)." },
+  { level = 1, anchor = "lolths_will", name = "Lolth's Will", summary = "Su: Your drow racial bonus on Will saves against spells and spell-like abilities increases to +4." },
+  { level = 1, anchor = "lolths_whispers", name = "Lolth's Whispers", summary = "Su: Gain +2 insight bonus on weapon damage rolls; as a swift action, transfer this +2 bonus to one visible ally within 30 ft. for 1 round." },
+  { level = 1, anchor = "sudden_strike", name = "Sudden Strike +1d6", summary = "Ex: Deal +1d6 lethal damage when target is denied Dex to AC (within 30 ft. for ranged; stacks with Sneak Attack; +2d6 at 3rd, +3d6 at 5th, +4d6 at 7th, +5d6 at 9th)." },
+  { level = 2, anchor = "poison_use", name = "Poison Use", summary = "Ex: Never risk accidentally poisoning yourself when applying poison to a weapon." },
+  { level = 2, anchor = "team_maneuverability", name = "Team Maneuverability", summary = "Ex: Gain +1/2 class level insight bonus on Climb and Jump checks; allies within 30 ft. who can see you gain +2 competence on Climb and Jump checks." },
+  { level = 3, anchor = "uncanny_dodge", name = "Sudden Strike +2d6 & Uncanny Dodge", summary = "Ex: Sudden Strike +2d6; retain Dex bonus to AC when flat-footed (grants Improved Uncanny Dodge if already held)." },
+  { level = 4, anchor = "improved_evasion", name = "Improved Evasion & Team Defense (+1)", summary = "Ex: Take zero damage on passed Reflex saves and half on failed saves. Gain +1 dodge bonus to AC (+2 at 8th), transferable as a swift action to a visible ally within 30 ft. for 1 round." },
+  { level = 5, name = "Sudden Strike +3d6", summary = "Ex: Sudden Strike damage increases to +3d6." },
+  { level = 6, anchor = "spider_bite", name = "Spider Bite", summary = "Ex: Initial saving throw DC of any poisoned weapon you attack with increases by +2." },
+  { level = 7, anchor = "opportunist", name = "Sudden Strike +4d6 & Opportunist", summary = "Ex: Sudden Strike +4d6; 1/round make an AoO against a foe just damaged in melee by another character." },
+  { level = 8, name = "Team Defense (+2)", summary = "Ex: Team Defense dodge bonus increases to +2." },
+  { level = 9, anchor = "improved_uncanny_dodge", name = "Sudden Strike +5d6 & Improved Uncanny Dodge", summary = "Ex: Sudden Strike reaches +5d6; cannot be flanked except by a Rogue >= 4 levels higher." },
+  { level = 10, anchor = "ambush", name = "Ambush", summary = "Ex: Take a full round's worth of actions during a surprise round if aware of foes, or take a standard action during a surprise round even when surprised." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Sudden Strike", values = { bonus_d6 = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.77" } },
+  { at_level = 4, name = "Team Defense", values = { dodge_ac = "if(CLASSLEVEL>=8,2,1)" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.77" } },
+]
+
+# --- 5. Eye of Lolth (10 Levels, pp. 80–83) ---
+
+[[classes]]
+id = "Eye of Lolth"
+name = "Eye of Lolth"
+zh_name = "罗丝之眼"
+description = "10-level drow divine inquisitor-spy prestige class advancing 5/10 divine spellcasting alongside +3d6 Sneak Attack, 20-ft. Aura of Truth, 40-ft. Blindsense, shadow Hide in Plain Sight, squad-wide Teamwork Observation/Sense, and swift Vanish."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Disguise",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+    { name = "Listen", is_type = false, min_ranks = 8 },
+    { name = "Spot", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cautious Attack" }], excluded = [], min_count = 1 } },
+  { domain = { names = ["Trickery"] } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+  { special_ability = { prefixes = ["Sneak Attack", "Skirmish"], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 80
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies (entry requires Sneak Attack +2d6 or Skirmish +2d6, Evasion, and Trickery domain)." },
+  { level = 1, anchor = "aura_of_truth", name = "Aura of Truth", summary = "Su: Emit a continuous 20-ft.-radius zone of truth aura (Will DC 10 + Eye of Lolth level + Cha mod negates)." },
+  { level = 1, anchor = "blindsense", name = "Blindsense (10 ft.)", summary = "Su: Gain blindsense out to 10 ft. (increases to 20 ft. at 4th, 30 ft. at 7th, and 40 ft. at 9th)." },
+  { level = 1, anchor = "lolths_vision", name = "Lolth's Vision", summary = "Ex: Add your Eye of Lolth level to Spot checks; as a swift action, grant this bonus to an ally within 30 ft. for 1 round." },
+  { level = 2, anchor = "spellcasting", name = "Spellcasting (5/10 Divine) & Sneak Attack +1d6", summary = "Advances divine spellcasting at 2nd, 4th, 6th, 8th, and 10th level; gain +1d6 Sneak Attack (+2d6 at 5th, +3d6 at 8th)." },
+  { level = 3, anchor = "teamwork_observation", name = "Teamwork Observation (+2)", summary = "Ex: Spend 1 minute solely observing 1 target to grant yourself and all allies within 30 ft. +2 on attack and weapon damage rolls against that target for 5 rounds (+4 at 7th)." },
+  { level = 4, name = "Blindsense (20 ft.) & Spellcasting", summary = "Blindsense extends to 20 ft.; +1 divine spellcasting level." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Sneak Attack bonus increases to +2d6." },
+  { level = 6, anchor = "hide_in_plain_sight", name = "Hide in Plain Sight, Team Sense & Spellcasting", summary = "Ex: Hide while observed within 10 ft. of shadow; grant self and allies within 30 ft. +2 insight on Initiative, Listen, Search, and Spot checks; +1 divine spellcasting level." },
+  { level = 7, name = "Blindsense (30 ft.) & Teamwork Observation (+4)", summary = "Blindsense extends to 30 ft.; Teamwork Observation attack/damage bonus rises to +4." },
+  { level = 8, name = "Sneak Attack +3d6 & Spellcasting", summary = "Sneak Attack reaches +3d6; +1 divine spellcasting level." },
+  { level = 9, anchor = "team_stealth", name = "Blindsense (40 ft.) & Team Stealth", summary = "Ex: Blindsense reaches 40 ft.; take 0 penalty on Hide/Move Silently at >1/2 to <full speed and -10 at full speed (swift-grantable to an ally within 30 ft. for 1 round)." },
+  { level = 10, anchor = "vanish", name = "Vanish & Spellcasting", summary = "Su: At will as a swift action (1-minute cooldown between uses), become invisible for 5 rounds; +1 divine spellcasting level." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Blindsense", values = { range_feet = "10+if(CLASSLEVEL>=4,10,0)+if(CLASSLEVEL>=7,10,0)+if(CLASSLEVEL>=9,10,0)" }, classification = { kind = "supernatural", source = "Drow of the Underdark p.80" } },
+  { at_level = 1, name = "Lolth's Vision", values = { spot_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.80" } },
+  { at_level = 2, name = "Sneak Attack", values = { bonus_d6 = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=8,1,0)" }, classification = { kind = "extraordinary", source = "Drow of the Underdark p.80" } },
+]
+
+# --- 6. Insidious Corruptor (10 Levels, pp. 83–87) ---
+
+[[classes]]
+id = "Insidious Corruptor"
+name = "Insidious Corruptor"
+zh_name = "阴险腐化者"
+description = "10-level evil drow mastermind enchanter prestige class advancing 5/10 spellcasting while ensnaring up to four minds via Claws of Influence to probe thoughts, dictate telepathic actions, dominate minions, and quicken or boost enchantment save DCs."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Diplomacy",
+  "Disguise",
+  "Forgery",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Local)",
+  "Listen",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 9 },
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Persuasive" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Dominate Person"] } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 83
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies." },
+  { level = 1, anchor = "claws_of_influence", name = "Claws of Influence (1 Target)", summary = "Su: At-will standard action targets 1 visible living creature (Int >= 3) within 30 ft. (Will DC 10 + class level + Cha mod negates; lasts while within 30 ft. until swift-released): gain +class level insight on Bluff, Diplomacy, Intimidate, and Sense Motive vs. victim. Max targets: 1 at 1st, 2 at 3rd, 3 at 6th, 4 at 9th." },
+  { level = 1, anchor = "manipulate_senses", name = "Manipulate Senses", summary = "Su: Swift action imposes an insight bonus or penalty (up to +/- class level) on Listen, Search, and Spot checks of a Claws of Influence victim for 1 minute." },
+  { level = 2, anchor = "probe_thoughts", name = "Spellcasting (5/10) & Probe Thoughts", summary = "Advances any existing spellcasting class at 2nd, 4th, 6th, 8th, and 10th level. Sp Probe Thoughts: standard action reads a Claws victim's mind as 3rd-round detect thoughts (no save) and confuses them for 1 round." },
+  { level = 3, anchor = "manipulation", name = "Claws of Influence (2 Targets) & Manipulation", summary = "Su: Immediate action telepathically urges a Claws victim to Attack, Cast (<=1 std), or Move on its next turn; disobeying inflicts -4 insight on attacks, weapon damage, saves, and checks for 1 round." },
+  { level = 4, anchor = "minion", name = "Minion & Spellcasting", summary = "Su: Standard action subjects 1 Claws victim to dominate monster for 1 round (against-nature orders grant a new Claws save at +2); +1 spellcasting level." },
+  { level = 5, anchor = "swift_enchantment", name = "Swift Enchantment", summary = "Ex: Immediate action releases 1 Claws victim to cast an enchantment spell as a swift action." },
+  { level = 6, anchor = "irresistible_charm", name = "Claws (3 Targets), Irresistible Charm & Spellcasting", summary = "Ex: Swift action releases 1 Claws victim to add +Cha mod (min +1) to the save DC of your next enchantment (charm) spell; +1 spellcasting level." },
+  { level = 7, anchor = "greater_manipulation", name = "Greater Manipulation", summary = "Su: Specify exact target/destination for Manipulation: obeying grants +4 attack/damage (Attack), +2 spell DC (Cast), or +10 ft. enhancement speed for 1 round (Move); disobeying still incurs -4 penalty." },
+  { level = 8, anchor = "greater_minions", name = "Greater Minions & Spellcasting", summary = "Su: Standard action applies Minion (1-round dominate monster) simultaneously to all current Claws of Influence victims; +1 spellcasting level." },
+  { level = 9, anchor = "irresistible_compulsion", name = "Claws (4 Targets) & Irresistible Compulsion", summary = "Ex: Swift action releases 1 Claws victim to add +Cha mod (min +1) to the save DC of your next enchantment (compulsion) spell." },
+  { level = 10, anchor = "master_manipulator", name = "Master Manipulator & Spellcasting", summary = "Su: Activate Claws of Influence as a swift action, or increase its save DC by +4 when used as a standard action; +1 spellcasting level." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Claws of Influence", values = { max_targets = "1+floor(CLASSLEVEL/3)", save_dc = "10+CLASSLEVEL+CHA", social_bonus = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "Drow of the Underdark p.84" } },
+]
+
+# --- 7. Kinslayer (10 Levels, pp. 87–90) ---
+
+[[classes]]
+id = "Kinslayer"
+name = "Kinslayer"
+zh_name = "弑亲狂徒"
+description = "10-level full-BAB d8 drow surface-elf hunter prestige class fueled by Unspeakable Vow of Vengeance, combining Mettle, stacking Rage, Inured to Sunlight, Smite Elves, Elf & Fey Bane, Deny Elf Magic, and Lolth's Curse."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Disguise",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "%Drow%" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Diehard" },
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Unspeakable Vow" },
+    { kind = "name", value = "Vow of Vengeance" },
+  ], excluded = [], min_count = 4 } },
+]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Mettle" }, source = { source = "Drow of the Underdark p.88", reason = "Kinslayer Mettle" } },
+]
+page = 87
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon or armor proficiencies." },
+  { level = 1, anchor = "mettle", name = "Mettle", summary = "Ex: Successful Fortitude or Will saves against partial-effect spells or magical abilities completely negate the effect." },
+  { level = 1, anchor = "rage", name = "Rage (1/day)", summary = "Ex: Rage 1/day as a Barbarian (2/day at 5th, 3/day at 9th; daily uses stack with existing Rage or Frenzy)." },
+  { level = 1, anchor = "surge_of_hate", name = "Surge of Hate", summary = "Ex: Add your Kinslayer level as a morale bonus on Initiative checks whenever you see elves among your enemies at the start of combat." },
+  { level = 2, anchor = "inured_to_sunlight", name = "Inured to Sunlight", summary = "Ex: Immune to light blindness and all detrimental effects of bright light, sunlight, or daylight." },
+  { level = 2, anchor = "smite_elves", name = "Smite Elves (1/day)", summary = "Su: 1/day (+Cha bonus to melee attack, +Kinslayer level damage) against elves or half-elves (2/day at 5th, 3/day at 8th)." },
+  { level = 3, anchor = "elf_bane", name = "Elf Bane", summary = "Su: Gain +1 insight bonus on weapon attack rolls and +1d6 damage against elves." },
+  { level = 4, anchor = "shameful_strike", name = "Shameful Strike", summary = "Su: Full-round melee attack at -4 penalty; on hit, target is sickened for 1 round per Kinslayer level." },
+  { level = 5, name = "Rage (2/day) & Smite Elves (2/day)", summary = "Rage and Smite Elves each increase to 2/day." },
+  { level = 6, anchor = "deny_elf_magic", name = "Deny Elf Magic", summary = "Su: When targeted by a spell or SLA from another elf, roll an immediate-action character level check (1d20 + character level) and use the result in place of your SR if higher." },
+  { level = 7, anchor = "disguise_heritage", name = "Disguise Heritage", summary = "Su: Physically alter your bodily appearance into that of a surface elf (non-illusory, limits as disguise self; gear unaffected)." },
+  { level = 8, anchor = "fey_bane", name = "Fey Bane & Smite Elves (3/day)", summary = "Su: Gain +1 insight on weapon attack rolls and +1d6 damage against fey; Smite Elves reaches 3/day." },
+  { level = 9, name = "Rage (3/day)", summary = "Rage reaches 3/day." },
+  { level = 10, anchor = "vengeful_strike", name = "Vengeful Strike & Lolth's Curse", summary = "Su Vengeful Strike: when an elf damages you, gain +4 morale on attack and weapon damage on your first melee attack against that elf next round. Su Lolth's Curse: full-round action sacrificing 2 daily Rage/Smite uses forces 1 visible elf within 30 ft. to pass Will DC 20 + Cha mod or permanently gain Light Blindness and drow appearance (until remove curse+)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Rage", values = {}, daily_uses = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=9,1,0)", classification = { kind = "extraordinary", source = "Drow of the Underdark p.88" } },
+  { at_level = 2, name = "Smite Elves", values = { damage_bonus = "CLASSLEVEL" }, daily_uses = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=8,1,0)", classification = { kind = "supernatural", source = "Drow of the Underdark p.88" } },
+]

@@ -1,0 +1,514 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Unearthed Arcana — Generic Classes, Prestigious Character Classes,
+# Legendary Weapon Scion Prestige Classes, and Taint Prestige Classes
+#   - Chapter 2: Generic Classes (pp. 76–78): Generic Warrior, Generic Expert, Generic Spellcaster
+#   - Chapter 2: Prestigious Character Classes (pp. 69–73): Prestige Bard, Prestige Paladin, Prestige Ranger
+#   - Chapter 5: Legendary Weapon Scions (pp. 163–169): Battle Scion, Faith Scion, Spell Scion, Swift Scion
+#   - Chapter 6: Taint Prestige Classes (pp. 191–193): Tainted Sorcerer, Tainted Warrior
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Generic Classes (Chapter 2, pp. 76–78)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Generic Warrior"
+name = "Generic Warrior"
+zh_name = "通用战士"
+description = "20-level classless-campaign martial archetype with d10 HD, full BAB, 1 chosen good save, 6 chosen class skills + Craft, full weapon/armor/tower-shield proficiency, and 11 customizable bonus feats or class-feature equivalents."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Handle Animal", "Heal", "Intimidate", "Jump", "Listen", "Profession", "Ride", "Spot", "Survival", "Swim", "Tumble", "Use Rope"]
+page = 76
+feat_pools = [
+  { id = "generic_warrior_bonus", name = "Generic Warrior Bonus Feat", levels = [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], allowed_types = ["General", "Fighter"] },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency, Chosen Good Save & Class Skills", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and all shields (including tower shields); choose 1 good save (default Fortitude) and any 6 skills + Craft as class skills." },
+  { level = 1, name = "Bonus Feat / Generic Class Feature (1st & Even Levels)", summary = "At 1st, 2nd, and every even level through 20th, gain any qualifying feat or a Generic Class Feature (Evasion, Improved Evasion, Favored Enemy, Smite Evil, Sneak Attack +2d6, Improved/Greater Sneak Attack, Trap Sense + Trapfinding, Uncanny Dodge, or Wild Empathy)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Generic Expert"
+name = "Generic Expert"
+zh_name = "通用专家"
+description = "20-level classless-campaign skill specialist with d6 HD, 3/4 BAB, 2 chosen good saves, 6 skill points/level across 12 chosen skills + Craft/Profession, and 7 customizable bonus feats or class-feature equivalents."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Handle Animal", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Ride", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot", "Survival", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 77
+feat_pools = [
+  { id = "generic_expert_bonus", name = "Generic Expert Bonus Feat", levels = [1, 2, 4, 8, 12, 16, 20], allowed_types = ["General", "Fighter"] },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency, Two Chosen Good Saves & Class Skills", summary = "Proficient with all simple weapons, any 1 martial weapon, and light armor (no shields); choose any 2 good saves (default Reflex and Will) and any 12 skills + Craft and Profession as class skills." },
+  { level = 1, name = "Bonus Feat / Generic Class Feature (1st, 2nd, 4th, 8th, 12th, 16th, 20th)", summary = "Gain any qualifying feat or a Generic Class Feature (Evasion, Improved Evasion, Favored Enemy, Smite Evil, Sneak Attack +2d6, Improved/Greater Sneak Attack, Trap Sense + Trapfinding, Uncanny Dodge, or Wild Empathy) at levels 1, 2, 4, 8, 12, 16, and 20." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Generic Spellcaster"
+name = "Generic Spellcaster"
+zh_name = "通用施法者"
+description = "20-level spontaneous 9-level caster choosing Arcane (Int or Cha; simple weapons, unarmored) or Divine (Wis or Cha; simple + 1 martial weapon, light armor) at 1st level, drawing spells known from Cleric, Druid, and Sorcerer/Wizard lists with 5 bonus feats."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Decipher Script", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft", "Use Magic Device"]
+page = 77
+feat_pools = [
+  { id = "generic_spellcaster_bonus", name = "Generic Spellcaster Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["General", "Metamagic", "ItemCreation"] },
+]
+features = [
+  { level = 1, name = "Arcane or Divine Tradition, Chosen Good Save & Class Skills", summary = "At 1st level choose Arcane (Int- or Cha-based; proficient with simple weapons only; arcane spell failure in armor) or Divine (Wis- or Cha-based; proficient with simple weapons, 1 martial weapon, and light armor); choose 1 good save (default Will) and any 4 skills + Craft, Knowledge (all), and Profession as class skills." },
+  { level = 1, name = "Cross-List Spontaneous Spellcasting & Spell Swap", summary = "Select spells known from the Cleric, Druid, and Sorcerer/Wizard lists (alignment-restricted spells obey Cleric rules); swap 1 known spell at 4th and every even level thereafter." },
+  { level = 1, name = "Bonus Feat / Generic Class Feature (1st, 5th, 10th, 15th, 20th)", summary = "Gain any qualifying feat or Generic Class Feature (including Summon Familiar if arcane, or Turn/Rebuke Undead if divine) at 1st, 5th, 10th, 15th, and 20th levels." },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 3] },
+  { level = 3, slots = [5, 4] },
+  { level = 4, slots = [6, 5, 2] },
+  { level = 5, slots = [6, 5, 3] },
+  { level = 6, slots = [6, 6, 4, 2] },
+  { level = 7, slots = [6, 6, 5, 3] },
+  { level = 8, slots = [6, 6, 5, 4, 2] },
+  { level = 9, slots = [6, 6, 6, 5, 3] },
+  { level = 10, slots = [6, 6, 6, 5, 4, 2] },
+  { level = 11, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 12, slots = [6, 6, 6, 6, 5, 4, 2] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 5, 4, 2] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 5, 4, 2] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 5, 4, 2] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+# ------------------------------------------------------------------------------
+# Prestigious Character Classes (Chapter 2, pp. 69–73)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Prestige Bard"
+name = "Prestige Bard"
+zh_name = "进阶吟游诗人"
+description = "15-level prestigious Bard replacement for campaigns without base Bard: grants Bardic Knowledge, full Bardic Music progression, light-armored arcane casting, Bard-unique spells, and 11/15 arcane spellcasting advancement."
+kind = "prestige"
+hit_die = 6
+max_level = 15
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Gather Information", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Perform", "Profession", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Swim", "Tumble", "Use Magic Device"]
+page = 69
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 8 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+  { level = 11, scope = "arcane" },
+  { level = 12, scope = "arcane" },
+  { level = 14, scope = "arcane" },
+  { level = 15, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency and Light-Armor Arcane Casting", summary = "Proficient with simple weapons, longsword, rapier, sap, short sword, shortbow, whip, light armor, and shields (except tower shields); cast arcane spells in light armor without arcane spell failure." },
+  { level = 1, name = "Unique Spells & School Caster Level Adjustment", summary = "Add Bard-exclusive spells to existing arcane spell list (entry requires 1st-level arcane Divination, Enchantment, and Illusion spells); +2 caster level on Divination/Enchantment/Illusion spells, -2 caster level on Evocation/Necromancy spells." },
+  { level = 1, name = "Bardic Knowledge & Bardic Music (Countersong, Fascinate, Inspire Courage +1)", summary = "Bardic Knowledge check (1d20 + Prestige Bard level + Int); Bardic Music 1/day per class level." },
+  { level = 2, name = "+1 Arcane Spellcasting", summary = "Advances spells per day, spells known, and caster level in an existing arcane spellcasting class (11/15 at levels 2, 4–6, 8–12, 14–15)." },
+  { level = 3, name = "Inspire Competence", summary = "Grant an ally +2 competence bonus on skill checks (requires Perform 11 ranks)." },
+  { level = 5, name = "Inspire Courage +2", summary = "Inspire Courage morale/competence bonus increases to +2." },
+  { level = 7, name = "Inspire Greatness", summary = "Grant +2 bonus HD (d10s), +2 competence attack, and +1 competence Fortitude (requires Perform 17 ranks)." },
+  { level = 9, name = "Song of Freedom", summary = "Produce Break Enchantment after 1 minute of uninterrupted music (requires Perform 20 ranks)." },
+  { level = 11, name = "Inspire Courage +3 & Inspire Heroics", summary = "Inspire Courage rises to +3; Inspire Heroics grants +4 morale saves and +4 dodge AC (requires Perform 23 ranks)." },
+  { level = 13, name = "Mass Suggestion", summary = "Make a Suggestion simultaneously to any number of fascinated creatures (requires Perform 26 ranks)." },
+  { level = 15, name = "Inspire Courage +4", summary = "Inspire Courage bonus reaches +4." },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 99, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longsword", "Rapier", "Sap", "Short Sword", "Shortbow", "Whip"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Prestige Paladin"
+name = "Prestige Paladin"
+zh_name = "进阶圣武士"
+description = "15-level prestigious Paladin replacement for campaigns without base Paladin: grants d8 HD, full BAB, Smite Evil, Divine Grace, Lay on Hands, Special Mount, Paladin-unique spells, and 8/15 divine spellcasting advancement."
+kind = "prestige"
+hit_die = 8
+max_level = 15
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Profession", "Ride", "Sense Motive"]
+page = 71
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 11, scope = "divine" },
+  { level = 13, scope = "divine" },
+  { level = 15, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency and Paladin Code", summary = "Proficient with all simple and martial weapons, all armor (light, medium, heavy), and shields (except tower shields); requires Turn Undead and ability to cast protection from evil as a divine spell." },
+  { level = 1, name = "Detect Evil, Smite Evil 1/day, Turn Undead Stacking & Unique Spells", summary = "Detect Evil at will; Smite Evil 1/day (+Cha attack, +Prestige Paladin level damage); Prestige Paladin levels stack for Turn Undead; add Paladin-unique spells to divine spell list; +1 divine spellcasting at odd levels (1, 3, 5, 7, 9, 11, 13, 15)." },
+  { level = 2, name = "Divine Grace, Lay on Hands & Special Mount", summary = "Add Cha bonus to all saves; Lay on Hands and Special Mount treat effective Paladin level as Prestige Paladin level + 3." },
+  { level = 3, name = "Aura of Courage & Divine Health", summary = "Immunity to fear (+4 morale save to allies within 10 ft.) and immunity to all diseases." },
+  { level = 4, name = "Remove Disease 1/week", summary = "Use remove disease 1/week (2/week at 8th, 3/week at 12th)." },
+  { level = 5, name = "Smite Evil 2/day", summary = "Second daily use of Smite Evil." },
+  { level = 8, name = "Remove Disease 2/week", summary = "Second weekly use of Remove Disease." },
+  { level = 10, name = "Smite Evil 3/day", summary = "Third daily use of Smite Evil." },
+  { level = 12, name = "Remove Disease 3/week", summary = "Third weekly use of Remove Disease." },
+  { level = 15, name = "Smite Evil 4/day", summary = "Fourth daily use of Smite Evil." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Prestige Ranger"
+name = "Prestige Ranger"
+zh_name = "进阶巡林客"
+description = "15-level prestigious Ranger replacement for campaigns without base Ranger: grants Favored Enemies, Animal Companion, Combat Style mastery feats, terrain stealth, Ranger-unique spells, and 7/15 divine spellcasting advancement."
+kind = "prestige"
+hit_die = 8
+max_level = 15
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Climb", "Concentration", "Craft", "Handle Animal", "Heal", "Hide", "Jump", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (Nature)", "Listen", "Move Silently", "Profession", "Ride", "Search", "Spot", "Survival", "Swim", "Use Rope"]
+page = 72
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Survival", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Shot" }, { kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+  { level = 12, scope = "divine" },
+  { level = 14, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency and Unique Spells", summary = "Proficient with all simple and martial weapons, light armor, and shields (except tower shields); requires ability to cast calm animals as a divine spell; adds Ranger-unique spells to divine spell list." },
+  { level = 1, name = "1st Favored Enemy, Wild Empathy & Animal Companion", summary = "Select 1st Favored Enemy (+2); Wild Empathy and Animal Companion stack with existing Druid/Animal Companion levels." },
+  { level = 2, name = "Combat Style Bonus Feat, Woodland Stride & +1 Divine Spellcasting", summary = "Gain Manyshot (if Rapid Shot) or Improved Two-Weapon Fighting (if Two-Weapon Fighting) in light/no armor; Woodland Stride; +1 divine spellcasting at even levels (2, 4, 6, 8, 10, 12, 14)." },
+  { level = 3, name = "Swift Tracker", summary = "Follow tracks at normal speed without penalty (-10 at double speed)." },
+  { level = 4, name = "Evasion", summary = "Take no damage on passed Reflex saves in light or no armor." },
+  { level = 5, name = "2nd Favored Enemy", summary = "Select a 2nd Favored Enemy (+2) and boost one Favored Enemy by +2." },
+  { level = 7, name = "Combat Style Mastery Bonus Feat", summary = "Gain Improved Precise Shot (Archery) or Greater Two-Weapon Fighting (Two-Weapon) in light or no armor." },
+  { level = 9, name = "Camouflage", summary = "Use Hide in any natural terrain without cover or concealment." },
+  { level = 10, name = "3rd Favored Enemy", summary = "Select a 3rd Favored Enemy (+2) and boost one Favored Enemy by +2." },
+  { level = 13, name = "Hide in Plain Sight", summary = "Use Hide in natural terrain even while observed." },
+  { level = 15, name = "4th Favored Enemy", summary = "Select a 4th Favored Enemy (+2) and boost one Favored Enemy by +2." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# Legendary Weapon Scion Prestige Classes (Chapter 5, pp. 163–169)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Battle Scion"
+name = "Battle Scion"
+zh_name = "战魂传人"
+description = "10-level martial Legendary Weapon scion prestige class with d10 HD, full BAB, 4 Fighter bonus feats, and progressive awakening of a bonded martial legendary weapon."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Handle Animal", "Intimidate", "Jump", "Ride", "Swim"]
+page = 164
+requirements = [
+  { total_bab = { min = 6 } },
+  { base_save = { save = "Fortitude", min = 5 } },
+]
+feat_pools = [
+  { id = "battle_scion_bonus", name = "Battle Scion Fighter Bonus Feat", levels = [1, 4, 7, 10], allowed_types = ["Fighter"] },
+]
+features = [
+  { level = 1, name = "Legendary Weapon Bond & Bonus Feat", summary = "Requires ownership of and ritual attunement to a Battle Scion Legendary Weapon; unlocks the weapon's scion-level powers from 1st through 10th level and grants a Fighter bonus feat at 1st, 4th, 7th, and 10th levels (no added weapon/armor proficiencies)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Faith Scion"
+name = "Faith Scion"
+zh_name = "信仰传人"
+description = "10-level divine Legendary Weapon scion prestige class with d8 HD, 3/4 BAB, 10/10 divine spellcasting advancement, and progressive awakening of a bonded sacred legendary weapon."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Nature)", "Knowledge (Religion)", "Profession", "Ride", "Spellcraft", "Survival"]
+page = 166
+requirements = [
+  { total_bab = { min = 4 } },
+  { base_save = { save = "Fortitude", min = 4 } },
+  { base_save = { save = "Will", min = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Sacred Legendary Weapon Bond & +1 Divine Spellcasting", summary = "Requires ownership of a Faith Scion Legendary Weapon; unlocks the weapon's scion-level powers from 1st through 10th level and advances an existing divine spellcasting class at every level (1–10)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Spell Scion"
+name = "Spell Scion"
+zh_name = "奥法传人"
+description = "10-level arcane Legendary Weapon scion prestige class with d6 HD, 10/10 arcane spellcasting advancement, and progressive awakening of a bonded arcane legendary staff or weapon."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Spellcraft"]
+page = 167
+requirements = [
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Arcane Legendary Weapon Bond & +1 Arcane Spellcasting", summary = "Requires ownership of a Spell Scion Legendary Weapon; unlocks the weapon's scion-level powers from 1st through 10th level and advances an existing arcane spellcasting class at every level (1–10)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Swift Scion"
+name = "Swift Scion"
+zh_name = "迅捷传人"
+description = "10-level agile Legendary Weapon scion prestige class with d6 HD, 3/4 BAB, good Reflex, 6 skill points/level, expandable class skills, and 3 customizable Special Abilities."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Diplomacy", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Search", "Sense Motive", "Spot", "Swim", "Tumble", "Use Rope"]
+page = 169
+requirements = [
+  { total_bab = { min = 4 } },
+  { base_save = { save = "Reflex", min = 5 } },
+]
+features = [
+  { level = 1, name = "Swift Legendary Weapon Bond & Additional Class Skill", summary = "Requires ownership of a Swift Scion Legendary Weapon; unlocks weapon scion-level powers (1–10) and adds 1 extra class skill at 1st and 5th levels (from Appraise, Concentration, Decipher Script, Disable Device, Disguise, Gather Information, Knowledge, Sleight of Hand, Speak Language, Spellcraft, Survival, Use Magic Device)." },
+  { level = 2, name = "Swift Scion Special Ability (2nd, 6th, 10th)", summary = "At 2nd, 6th, and 10th levels, choose +1 arcane spellcasting, +2/day Bardic Music, +10 ft. Fast Movement, +4 Bardic Knowledge, Improved Evasion, +2 Favored Enemy, +4 levels Monk Unarmed Damage, Improved Uncanny Dodge, +2d6 Sneak Attack, Swift Tracker, or +1 Trap Sense." },
+]
+[classes.magic]
+
+# ------------------------------------------------------------------------------
+# Taint Prestige Classes (Chapter 6, pp. 191–193)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Tainted Sorcerer"
+name = "Tainted Sorcerer"
+zh_name = "秽法术士"
+description = "10-level nongood Taint caster prestige class with d8 HD, 3/4 BAB, 10/10 spellcasting advancement, Blood Component casting, Tainted Metamagic, and Taint-driven save DCs and bonus slots."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Disguise", "Hide", "Knowledge (Arcana)", "Knowledge (The Planes)", "Spellcraft"]
+page = 191
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }, { spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency and +1 Existing Spellcasting", summary = "Proficient with simple weapons only (requires Taint score 4+); advances spells per day and spells known in an existing spellcasting class at every level (1–10)." },
+  { level = 1, name = "Blood Component, Taint Suppression, Tainted Metamagic & Tainted Spellcasting", summary = "Replace material components by dealing blood-drain HP damage to self or helpless victim (Ex); mask visible physical taint (Ex); pay metamagic slot adjustments via Con damage + Fort save vs. +1 Taint (Su); use 10 + Taint score as casting key ability for spell eligibility, bonus slots, and save DCs." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Tainted Warrior"
+name = "Tainted Warrior"
+zh_name = "秽血武士"
+description = "10-level nongood Taint martial prestige class with d12 HD, full BAB, Taint Suppression, scaling DR 1/good to 5/good, and Tainted Strike."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Intimidate", "Jump", "Ride", "Sense Motive", "Swim"]
+page = 192
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+]
+features = [
+  { level = 1, name = "Taint Suppression", summary = "Requires Taint score 10+ and evil temple initiation; gains no new proficiencies; conceals outward physical corruption unless inspected closely or inside a tainted area (Ex)." },
+  { level = 2, name = "Damage Reduction 1/good", summary = "Gain DR 1/good (+1 at every even level: 2/good at 4th, 3/good at 6th, 4/good at 8th, 5/good at 10th) (Su)." },
+  { level = 3, name = "Tainted Strike 1/day", summary = "1/day (2/day at 6th, 3/day at 9th) add Taint score to melee attack damage; struck foe must pass Will save (DC 10 + Tainted Warrior level) or gain +1 Taint while warrior takes 1d6 backlash damage (Su)." },
+  { level = 4, name = "Damage Reduction 2/good", summary = "DR rises to 2/good (Su)." },
+  { level = 6, name = "Damage Reduction 3/good & Tainted Strike 2/day", summary = "DR rises to 3/good; Tainted Strike usable 2/day (Su)." },
+  { level = 8, name = "Damage Reduction 4/good", summary = "DR rises to 4/good (Su)." },
+  { level = 9, name = "Tainted Strike 3/day", summary = "Tainted Strike usable 3/day (Su)." },
+  { level = 10, name = "Damage Reduction 5/good", summary = "DR reaches 5/good (Su)." },
+]
+[classes.magic]

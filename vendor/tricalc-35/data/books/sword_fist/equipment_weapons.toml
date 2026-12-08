@@ -1,0 +1,765 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Sword & Fist (3.0e) — Chapter 5: Exotic Weapons, Mighty Whips, Equivalents & Chariots
+# (pp. 70–75, 78–79 + Official WotC Errata)
+# Skips identical reprints in Oriental Adventures (`Triple Dagger`, `Three-Section
+# Staff`, `Fukimi-Bari`, `Whip-Dagger`, `Ninja-To`, `Jitte`, `Daikyu`, `Hankyu`, `Yari`)
+# and other books (`Katana`, `Saber`, `Cutlass`, `Sai`, `Jambiya`, `Sickle`).
+# ==============================================================================
+
+# --- Exotic Melee Weapons (12, p. 70 + Errata) ---
+
+[[equipment]]
+id = "Ward Cestus"
+name = "Ward Cestus"
+cost_gp = 10.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Unarmed", "Gauntlet", "Bludgeoning"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Ward Cestus"
+material = "Leather"
+summary = "Metal-weighted leather gauntlet (strikes count as unarmed attacks; grants +1 deflection bonus to AC during All-Out Defense; cannot be disarmed; price and weight for 1)."
+page = 70
+
+[[equipment]]
+id = "Stump Knife"
+name = "Stump Knife"
+cost_gp = 8.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Piercing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Stump Knife"
+material = "Steel"
+summary = "Forelimb-stump blade (1d4 piercing, 19–20/x2; critical threat range doubles to 17–20 against foes you have already damaged during the current continuous melee; cannot be disarmed)."
+page = 70
+
+[[equipment]]
+id = "Gnome Battlepick"
+name = "Gnome Battlepick"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Piercing", "Pick", "Gnome"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Gnome Battlepick"
+material = "Steel"
+summary = "Small-creature weighted battlepick (1d6 piercing, x4); usable by Small characters two-handed as a martial weapon or one-handed with Exotic Weapon Proficiency."
+page = 70
+
+[[equipment]]
+id = "Bladed Gauntlet"
+name = "Bladed Gauntlet"
+cost_gp = 30.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Slashing", "Gauntlet", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Bladed Gauntlet"
+material = "Steel"
+summary = "Errata: Forearm-aligned twin wrist blades (1d6 slashing, 19–20/x2 per WotC Errata; not an unarmed attack; price and weight for 1 gauntlet)."
+page = 70
+
+[[equipment]]
+id = "War Fan (3.0e)"
+name = "War Fan (3.0e)"
+cost_gp = 30.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Slashing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|War Fan"
+material = "Steel"
+summary = "3.0e SF Printing: Disguised steel-vaned court fan (1d6 slashing, x3); when first brought into melee, winning an opposed Bluff vs. Sense Motive check grants +4 on your first round's attack rolls."
+page = 70
+
+[[equipment]]
+id = "Chain-and-Dagger"
+name = "Chain-and-Dagger"
+cost_gp = 4.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Chain", "Dagger", "Disarm", "Trip"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Chain-and-Dagger"
+material = "Steel"
+summary = "Weighted chain and blade (1d4 piercing, 19–20/x2); grants +2 bonus on opposed disarm rolls and +2 bonus on trip attempts (can drop weapon to avoid counter-trip)."
+page = 70
+
+[[equipment]]
+id = "Mercurial Longsword"
+name = "Mercurial Longsword"
+cost_gp = 400.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Mercurial Longsword"
+material = "Steel"
+summary = "Errata: Quicksilver-channeled longsword (1d8 slashing, x4 crit per WotC Errata); shifting mercury imposes an extra -2 attack penalty on nonproficient wielders (-6 total)."
+page = 70
+
+[[equipment]]
+id = "Duom (3.0e)"
+name = "Duom (3.0e)"
+cost_gp = 20.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Spear"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Duom"
+material = "Wood"
+summary = "3.0e SF Printing: Exotic 10-ft. reach spear with twin reverse blades; proficient wielders can also strike adjacent foes, gaining a +2 attack bonus on the first reverse-thrust attack against an adjacent foe."
+page = 70
+
+[[equipment]]
+id = "Gyrspike"
+name = "Gyrspike"
+cost_gp = 90.0
+weight_lb = 20.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Slashing", "Bludgeoning", "Sword", "Flail", "Disarm", "Trip"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Gyrspike"
+material = "Steel"
+summary = "Double weapon combining a longsword (1d8 slashing, 19–20/x2) and flail (1d8 bludgeoning, x2); off-hand end counts as light; grants +2 opposed disarm bonus and allows trip attacks (drop to avoid counter-trip)."
+page = 70
+
+[[equipment]]
+id = "Manti"
+name = "Manti"
+cost_gp = 15.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Spear"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Manti"
+material = "Wood"
+summary = "Five-headed star spear (1d8 piercing, x3); grants a proficient wielder 1 additional attack of opportunity per round."
+page = 70
+
+[[equipment]]
+id = "Mercurial Greatsword"
+name = "Mercurial Greatsword"
+cost_gp = 600.0
+weight_lb = 17.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Sword"]
+damage = "2d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Mercurial Greatsword"
+material = "Steel"
+summary = "Errata: Quicksilver-channeled greatsword (2d6 slashing, x4 crit per WotC Errata); shifting mercury imposes an extra -3 attack penalty on nonproficient wielders (-7 total)."
+page = 70
+
+[[equipment]]
+id = "Fullblade"
+name = "Fullblade"
+cost_gp = 100.0
+weight_lb = 23.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Sword"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Fullblade"
+material = "Steel"
+summary = "Huge 'ogre's greatsword' 18 in. longer than a greatsword (2d8 slashing, 19–20/x2); too large for Medium creatures without Monkey Grip, martial two-handed or exotic one-handed for Large creatures."
+page = 70
+
+# --- Exotic Ranged Weapons, Mighty Whips & Special Ammunition (18, pp. 70–74) ---
+
+[[equipment]]
+id = "Alchemist's Arrow"
+name = "Alchemist's Arrow"
+cost_gp = 75.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Arrow", "Alchemical"]
+slot = "none"
+material = "Wood"
+summary = "Hollow arrow filled with alchemist's fire; shatters on hit and ignites 1 round later for 1d4 fire damage unless target spends a full-round action to pass a DC 15 Reflex save (+2 rolling on ground) or submerges."
+page = 70
+
+[[equipment]]
+id = "Tumbling Bolt"
+name = "Tumbling Bolt"
+cost_gp = 50.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Bolt"]
+slot = "none"
+material = "Wood"
+summary = "Air-vented crossbow bolt that tumbles unpredictably in flight; targets apply only half their Dexterity modifier (rounded down) to AC."
+page = 74
+
+[[equipment]]
+id = "Halfling Skiprock (3.0e)"
+name = "Halfling Skiprock (3.0e)"
+cost_gp = 3.0
+weight_lb = 0.25
+type_tags = ["Weapon", "Ranged", "Thrown", "Ammunition", "Exotic", "Bludgeoning", "Halfling"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Halfling Skiprock"
+material = "Stone"
+summary = "3.0e Printing: Polished ricochet stone (1d3 bludgeoning, 10-ft. range increment); on a hit, ricochets to an adjacent target within 5 ft. for an immediate second attack roll at -2."
+page = 71
+
+[[equipment]]
+id = "Halfling Skiprock Sling"
+name = "Halfling Skiprock Sling"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Exotic", "Bludgeoning", "Sling", "Halfling"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Halfling Skiprock Sling"
+material = "Leather"
+summary = "Exotic sling technique firing halfling skiprocks (1d4 bludgeoning, 50-ft. range increment) while preserving the skiprock's -2 adjacent-target ricochet."
+page = 74
+
+[[equipment]]
+id = "2-Ball Bolas"
+name = "2-Ball Bolas"
+cost_gp = 5.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Bludgeoning", "Trip"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|2-Ball Bolas"
+material = "Wood"
+summary = "Twin corded spheres (1d4 bludgeoning, 10-ft. range increment); ranged touch hit trips target (no counter-trip) and grapples Medium or smaller targets on a failed grapple check vs. attack roll (full-round action to extricate)."
+page = 71
+
+[[equipment]]
+id = "Spinning Javelin"
+name = "Spinning Javelin"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Piercing", "Javelin"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Spinning Javelin"
+material = "Wood"
+summary = "Spiral-grooved javelin cast with a finger-looped throwing string (1d8 piercing, 19–20/x2, 50-ft. range increment; move action to loop string, provokes AoO; functions as standard javelin if unspun or in melee)."
+page = 71
+
+[[equipment]]
+id = "Spring-Loaded Gauntlet"
+name = "Spring-Loaded Gauntlet"
+cost_gp = 200.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Exotic", "Piercing", "Crossbow"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Spring-Loaded Gauntlet"
+material = "Steel"
+summary = "Wrist-mounted bolt launcher (1d4 piercing, x2, 20-ft. range increment); move-equivalent action to reload 1 crossbow bolt (provokes AoO; price and weight for 1 gauntlet)."
+page = 71
+
+[[equipment]]
+id = "Great Crossbow (3.0e)"
+name = "Great Crossbow (3.0e)"
+cost_gp = 100.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Exotic", "Piercing", "Crossbow"]
+damage = "1d12"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Great Crossbow"
+material = "Wood"
+summary = "3.0e Printing: Winch-drawn heavy arbalest (1d12 piercing, 19–20/x2, 150-ft. range increment); requires two hands and a full-round action to reload (provokes AoO; Large creatures can fire one-handed at -4)."
+page = 71
+
+[[equipment]]
+id = "Harpoon (3.0e)"
+name = "Harpoon (3.0e)"
+cost_gp = 15.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Piercing", "Spear"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Harpoon"
+material = "Steel"
+summary = "3.0e Printing: Barbed spear with 30-ft. trailing rope (1d10 piercing, 30-ft. range; -2 attack if smaller than Medium); lodges on failed Reflex DC (10 + damage), halving speed, forcing Concentration DC 15 to cast, and dealing equal damage if pulled free (full-round, 2 hands)."
+page = 71
+
+[[equipment]]
+id = "Orc Shotput"
+name = "Orc Shotput"
+cost_gp = 10.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Bludgeoning", "Orc"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Orc Shotput"
+material = "Iron"
+summary = "Crude grapefruit-sized iron sphere (2d6 bludgeoning, 19–20/x3, 10-ft. range increment; creatures smaller than Medium take an extra -3 attack penalty)."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip (+1 Str)"
+name = "Mighty Whip (+1 Str)"
+cost_gp = 200.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Nonlethal", "Whip", "Disarm", "Trip"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy braided whip (15-ft. range, shares Whip proficiency) allowing up to +1 Strength bonus on subdual damage (or lethal damage for a Lasher)."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip (+2 Str)"
+name = "Mighty Whip (+2 Str)"
+cost_gp = 300.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Nonlethal", "Whip", "Disarm", "Trip"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy braided whip (15-ft. range, shares Whip proficiency) allowing up to +2 Strength bonus on subdual damage (or lethal damage for a Lasher)."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip (+3 Str)"
+name = "Mighty Whip (+3 Str)"
+cost_gp = 400.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Nonlethal", "Whip", "Disarm", "Trip"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy braided whip (15-ft. range, shares Whip proficiency) allowing up to +3 Strength bonus on subdual damage (or lethal damage for a Lasher)."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip (+4 Str)"
+name = "Mighty Whip (+4 Str)"
+cost_gp = 500.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Nonlethal", "Whip", "Disarm", "Trip"]
+damage = "1d2"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy braided whip (15-ft. range, shares Whip proficiency) allowing up to +4 Strength bonus on subdual damage (or lethal damage for a Lasher)."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip Dagger (+1 Str)"
+name = "Mighty Whip Dagger (+1 Str)"
+cost_gp = 225.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Whip", "Disarm", "Trip"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy barbed whip dagger (1d6 lethal slashing regardless of armor, 19–20/x2, 15-ft. range, shares Whip proficiency) allowing up to +1 Strength bonus on damage."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip Dagger (+2 Str)"
+name = "Mighty Whip Dagger (+2 Str)"
+cost_gp = 325.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Whip", "Disarm", "Trip"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy barbed whip dagger (1d6 lethal slashing regardless of armor, 19–20/x2, 15-ft. range, shares Whip proficiency) allowing up to +2 Strength bonus on damage."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip Dagger (+3 Str)"
+name = "Mighty Whip Dagger (+3 Str)"
+cost_gp = 425.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Whip", "Disarm", "Trip"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy barbed whip dagger (1d6 lethal slashing regardless of armor, 19–20/x2, 15-ft. range, shares Whip proficiency) allowing up to +3 Strength bonus on damage."
+page = 71
+
+[[equipment]]
+id = "Mighty Whip Dagger (+4 Str)"
+name = "Mighty Whip Dagger (+4 Str)"
+cost_gp = 525.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Whip", "Disarm", "Trip"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Heavy barbed whip dagger (1d6 lethal slashing regardless of armor, 19–20/x2, 15-ft. range, shares Whip proficiency) allowing up to +4 Strength bonus on damage."
+page = 71
+
+# --- Table 5–2: Weapon Equivalents (14 unique historical/cultural variants, p. 75) ---
+
+[[equipment]]
+id = "Claymore"
+name = "Claymore"
+cost_gp = 50.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Sword"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatsword"
+material = "Steel"
+summary = "Highland two-handed sword; uses Greatsword statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Flamberge"
+name = "Flamberge"
+cost_gp = 50.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Sword"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatsword"
+material = "Steel"
+summary = "Wave-bladed two-handed sword; uses Greatsword statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Broadsword"
+name = "Broadsword"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Double-edged basket- or cross-hilted military sword; uses Longsword statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Gladius"
+name = "Gladius"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Sword", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "Legionary thrusting short blade; uses Short Sword statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Scramasax"
+name = "Scramasax"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Sword", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "Single-edged migration-era sax blade; uses Short Sword statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Nagamaki"
+name = "Nagamaki"
+cost_gp = 10.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Piercing", "Polearm"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Ranseur"
+material = "Steel"
+summary = "Long-hilted pole-sword; uses Ranseur statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Bokken"
+name = "Bokken"
+cost_gp = 5.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Club"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greatclub"
+material = "Wood"
+summary = "Hardwood practice sword; uses Greatclub statistics and proficiency."
+page = 75
+
+[[equipment]]
+id = "Jo Stick"
+name = "Jo Stick"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Bludgeoning", "Club"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Club"
+material = "Wood"
+summary = "Short 4-ft. hardwood fighting staff; uses Club statistics and proficiency (10-ft. thrown range increment)."
+page = 75
+
+[[equipment]]
+id = "Tanto"
+name = "Tanto"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Short single-edged fighting knife; uses Dagger statistics and proficiency (10-ft. range increment)."
+page = 75
+
+[[equipment]]
+id = "Main-Gauche"
+name = "Main-Gauche"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Left-hand fencing dagger; uses Dagger statistics and proficiency (10-ft. range increment)."
+page = 75
+
+[[equipment]]
+id = "Dirk"
+name = "Dirk"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Long thrusting Highland knife; uses Dagger statistics and proficiency (10-ft. range increment)."
+page = 75
+
+[[equipment]]
+id = "Bodkin"
+name = "Bodkin"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Needle-pointed mail-piercing dagger; uses Dagger statistics and proficiency (10-ft. range increment)."
+page = 75
+
+[[equipment]]
+id = "Stiletto"
+name = "Stiletto"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Dagger", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Slender cross-section thrusting dagger; uses Dagger statistics and proficiency (10-ft. range increment)."
+page = 75
+
+[[equipment]]
+id = "Cat-o'-Nine-Tails"
+name = "Cat-o'-Nine-Tails"
+cost_gp = 25.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Whip", "Disarm", "Trip"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "Knotted nine-thonged scourge; uses Whip-Dagger statistics and Whip proficiency (1d6 lethal slashing regardless of armor, 19–20/x2, 15-ft. range)."
+page = 75
+
+# --- Chariots & Combat Vehicles (4, pp. 78–79) ---
+
+[[equipment]]
+id = "Single Chariot"
+name = "Single Chariot"
+cost_gp = 100.0
+weight_lb = 300.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "One-horse open war chariot (AC 5, Hardness 5, 50 hp; 2-in. wood front grants driver one-half cover with 20 hp; 60-ft. drawn speed with light horse; 3d6 ram damage)."
+page = 78
+
+[[equipment]]
+id = "Double Chariot"
+name = "Double Chariot"
+cost_gp = 400.0
+weight_lb = 600.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Two-horse Large war chariot carrying driver + 1 passenger (AC 4, Hardness 5, 80 hp; one-half cover; Handle Animal DC +2; 4d6 ram damage)."
+page = 78
+
+[[equipment]]
+id = "Chariot Scythes"
+name = "Chariot Scythes"
+cost_gp = 36.0
+weight_lb = 20.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Steel"
+summary = "Pair of axle-mounted scythe blades for a chariot; Handle Animal DC 20 free-action sideswipe deals Scythe melee attack (2d4, x4) with +1 attack and damage per 10 ft. moved first."
+page = 78
+
+[[equipment]]
+id = "Halfling War-Wagon"
+name = "Halfling War-Wagon"
+cost_gp = 500.0
+weight_lb = 600.0
+type_tags = ["Goods", "Transport", "Vehicle"]
+slot = "none"
+material = "Wood"
+summary = "Enclosed oak-walled armored battle wagon scaled for Small combatants (Hardness 5, 60 hp) providing firing ports and interior protection while drawn by warhorses or warponies."
+page = 79

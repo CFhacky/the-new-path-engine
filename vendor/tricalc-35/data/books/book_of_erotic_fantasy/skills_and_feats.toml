@@ -1,0 +1,318 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Two: Craft, Perform & Profession Subskills (14, pp. 42–44)
+# ==============================================================================
+
+[[skills]]
+id = "Craft (Bondage Gear)"
+name = "Craft (Bondage Gear)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 42
+
+[[skills]]
+id = "Craft (Scarification Artist)"
+name = "Craft (Scarification Artist)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 42
+
+[[skills]]
+id = "Craft (Sexual Items)"
+name = "Craft (Sexual Items)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 42
+
+[[skills]]
+id = "Craft (Tattoo Artist)"
+name = "Craft (Tattoo Artist)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 42
+
+[[skills]]
+id = "Perform (Sexual Techniques)"
+name = "Perform (Sexual Techniques)"
+key_stat = "CHA"
+type_tags = ["Perform"]
+page = 43
+
+[[skills]]
+id = "Profession (Courtesan)"
+name = "Profession (Courtesan)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Masseuse)"
+name = "Profession (Masseuse)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Master)"
+name = "Profession (Master)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Midwife)"
+name = "Profession (Midwife)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Piercer)"
+name = "Profession (Piercer)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Prostitute)"
+name = "Profession (Prostitute)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Purveyor)"
+name = "Profession (Purveyor)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Scarification Artist)"
+name = "Profession (Scarification Artist)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+[[skills]]
+id = "Profession (Tattoo Artist)"
+name = "Profession (Tattoo Artist)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 44
+
+# ==============================================================================
+# Chapter Two: General, Background & Ritual Feats (23, pp. 51–54)
+# ==============================================================================
+
+[[feats]]
+id = "Animal Magnetism"
+name = "Animal Magnetism"
+feat_types = ["General", "Sexual"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff,Diplomacy,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "book_of_erotic_fantasy", reason = "Animal Magnetism" } } }, source = { source = "book_of_erotic_fantasy", reason = "Animal Magnetism" } },
+]
+summary = "+2 bonus on Bluff, Diplomacy, and Intimidate checks; -4 penalty on Bluff or Diplomacy checks requiring subtlety or finesse."
+page = 51
+
+[[feats]]
+id = "Beauty Smiles"
+name = "Beauty Smiles"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Use your Charisma (or optional Appearance) modifier as the governing ability modifier for your Enchantment spells."
+page = 51
+
+[[feats]]
+id = "Chaste Life"
+name = "Chaste Life"
+feat_types = ["General"]
+summary = "Select one ability score upon taking this feat; gain a +2 bonus to that ability score for as long as you maintain an unbroken vow of celibacy."
+page = 51
+
+[[feats]]
+id = "Disarming Looks"
+name = "Disarming Looks"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+]
+summary = "1/day reroll one Bluff, Diplomacy, Gather Information, or Intimidate check where physical appearance applies; you must accept the second result."
+page = 51
+
+[[feats]]
+id = "Dominating Demeanor"
+name = "Dominating Demeanor"
+feat_types = ["General", "Sexual"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "book_of_erotic_fantasy", reason = "Dominating Demeanor" } } }, source = { source = "book_of_erotic_fantasy", reason = "Dominating Demeanor" } },
+]
+summary = "+2 bonus on Intimidate checks (+4 when directly imposing your authority and will over a subject)."
+page = 51
+
+[[feats]]
+id = "Instant Recovery"
+name = "Instant Recovery"
+feat_types = ["General", "Sexual"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Recovery (BoEF)" }], excluded = [], min_count = 1 } },
+]
+summary = "Eliminates the mandatory recovery rest interval after sustained ritual endurance checks."
+page = 51
+
+[[feats]]
+id = "Kundalini"
+name = "Kundalini"
+feat_types = ["General", "Sexual"]
+summary = "+2 enhancement bonus to Wisdom for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 51
+
+[[feats]]
+id = "Limber"
+name = "Limber"
+feat_types = ["General", "Sexual"]
+summary = "+2 enhancement bonus to Dexterity for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 51
+
+[[feats]]
+id = "Mentor"
+name = "Mentor"
+feat_types = ["General"]
+summary = "On your turn, designate one ally within 30 ft. to receive a +1 morale bonus on all saving throws."
+page = 52
+
+[[feats]]
+id = "Physical Perfection"
+name = "Physical Perfection"
+feat_types = ["General", "Sexual"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }, { kind = "name", value = "Quick Recovery (BoEF)" }], excluded = [], min_count = 2 } },
+]
+summary = "+2 enhancement bonus to Constitution for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 52
+
+[[feats]]
+id = "Pleasing Physique"
+name = "Pleasing Physique"
+feat_types = ["General", "Sexual"]
+summary = "Use Constitution modifier in place of Charisma modifier for Perform (Sexual Techniques) checks, and treat Perform (Sexual Techniques) as a permanent class skill."
+page = 52
+
+[[feats]]
+id = "Quick Recovery (BoEF)"
+name = "Quick Recovery (BoEF)"
+feat_types = ["General", "Sexual"]
+summary = "Reduces the required recovery rest interval after sustained ritual endurance checks to 15 minutes."
+page = 52
+
+[[feats]]
+id = "Satisfied Glow"
+name = "Satisfied Glow"
+feat_types = ["General", "Sexual"]
+summary = "+2 enhancement bonus to Charisma-based appearance checks (or optional Appearance score) for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 52
+
+[[feats]]
+id = "Seductive"
+name = "Seductive"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+]
+summary = "Choose one gender; gain a +2 bonus on Charisma-based skill and ability checks against living creatures (Int 3+) of that gender (repeatable for a second gender)."
+page = 52
+
+[[feats]]
+id = "Self-Aware"
+name = "Self-Aware"
+feat_types = ["General", "Sexual"]
+summary = "+2 enhancement bonus to Charisma for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 53
+
+[[feats]]
+id = "Sexual Training"
+name = "Sexual Training"
+feat_types = ["General", "Sexual"]
+summary = "+2 bonus on Constitution checks for sustained endurance; Perform (Sexual Techniques) is always a class skill for you."
+page = 53
+
+[[feats]]
+id = "Sexually Open Society"
+name = "Sexually Open Society"
+feat_types = ["General", "Background"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Perform (Sexual Techniques)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "book_of_erotic_fantasy", reason = "Sexually Open Society" } } }, source = { source = "book_of_erotic_fantasy", reason = "Sexually Open Society" } },
+]
+summary = "1st-level only. +2 bonus on Perform (Sexual Techniques) checks and related Knowledge checks."
+page = 53
+
+[[feats]]
+id = "Sexually Private Society"
+name = "Sexually Private Society"
+feat_types = ["General", "Background"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "1st-level only. +4 bonus on saving throws against spells and effects with the [Sexual] descriptor."
+page = 53
+
+[[feats]]
+id = "Sterile"
+name = "Sterile"
+feat_types = ["General", "Sexual"]
+summary = "Immune to natural or mundane conception effects and biological reproductive cycles."
+page = 53
+
+[[feats]]
+id = "Submissive Demeanor"
+name = "Submissive Demeanor"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "When targeted by a single-target spell or effect while another valid target is available, succeed on an opposed Will save against the caster to redirect targeting to another valid target."
+page = 53
+
+[[feats]]
+id = "Tantric"
+name = "Tantric"
+feat_types = ["General", "Sexual"]
+summary = "+2 enhancement bonus to Intelligence for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 54
+
+[[feats]]
+id = "True Submissive"
+name = "True Submissive"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Submissive Demeanor" }], excluded = [], min_count = 1 } },
+]
+summary = "Any creature with Int 4+ attempting to directly attack you (including targeted spells or SLAs) must succeed on an opposed Will save or lose the attack/spell; success grants that attacker 24-hour immunity to this effect."
+page = 54
+
+[[feats]]
+id = "Virility"
+name = "Virility"
+feat_types = ["General", "Sexual"]
+summary = "+2 enhancement bonus to Strength for 24 hours after completing a 20-minute sustained ritual endurance check."
+page = 54

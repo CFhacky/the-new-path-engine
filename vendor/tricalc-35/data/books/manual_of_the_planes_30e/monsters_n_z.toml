@@ -1,0 +1,585 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Wizards of the Coast — Manual of the Planes (3.0e, Sept 2001)
+# Chapter 9: Planar Monsters N–Z — Paraelementals (24) & 3.0e Yugoloths (4)
+# (28 Entries Total, pp. 182–189)
+#
+# Preserves authentic 3.0e RAW rules:
+#   - 3.0e Paraelemental Damage Reduction (`10/+1` Large, `10/+2` Huge/Greater,
+#     `15/+3` Elder, matching `mm_30e` Elementals)
+#   - 3.0e Yugoloth Hit Dice & numerical Damage Reduction (`10/+1`, `15/+2`,
+#     `20/+3`, distinct from 3.5e Monster Manual III Yugoloth overhauls)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Ice Paraelementals (Air + Water, 6 Sizes, pp. 182–183)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Paraelemental (Ice, Small)"
+name = "Paraelemental, Ice, Small"
+size = "S"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Water"]
+ability_adjustments = { DEX = 6, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Small Ice Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Small Ice Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Metal (Ex: +1d3 Cold), Icewalking (Ex), Cold Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Ice Paraelemental traits" } },
+]
+summary = "3.0e Small Elemental (Air, Cold, Water) (MoP p. 183; CR 1, LA —). 2d8 HD (9 hp); Swim/Burrow (ice) 20 ft. Slam 1d4 plus 1d3 cold and Chill Metal on metal armor/weapons (Fort DC 11), Cold Immunity, Fire double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Ice, Medium)"
+name = "Paraelemental, Ice, Medium"
+size = "M"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Water"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Medium Ice Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Medium Ice Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Metal (Ex: +1d4 Cold), Icewalking (Ex), Cold Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Ice Paraelemental traits" } },
+]
+summary = "3.0e Medium-Size Elemental (Air, Cold, Water) (MoP p. 183; CR 3, LA —). 4d8+4 HD (22 hp). Slam 1d6+1 plus 1d4 cold and Chill Metal (Fort DC 13), Icewalking, Cold Immunity, Fire double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Ice, Large)"
+name = "Paraelemental, Ice, Large"
+size = "L"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Water"]
+ability_adjustments = { STR = 4, DEX = 12, CON = 6, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Large Ice Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Large Ice Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Metal (Ex: +1d6 Cold), Icewalking (Ex), Cold Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Ice Paraelemental traits" } },
+]
+summary = "3.0e Large Elemental (Air, Cold, Water) (MoP p. 183; CR 5, LA —). 8d8+24 HD (60 hp); DR 10/+1. Slam 2d6+3 plus 1d6 cold and Chill Metal (Fort DC 17), Icewalking, Cold Immunity, Fire double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Ice, Huge)"
+name = "Paraelemental, Ice, Huge"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Water"]
+ability_adjustments = { STR = 8, DEX = 16, CON = 8, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Huge Ice Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Huge Ice Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Metal (Ex: +2d6 Cold), Icewalking (Ex), Cold Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Ice Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Air, Cold, Water) (MoP p. 183; CR 7, LA —). 16d8+64 HD (136 hp); DR 10/+2. Slam 2d8+6 plus 2d6 cold and Chill Metal (Fort DC 22), Icewalking, Cold Immunity, Fire double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Ice, Greater)"
+name = "Paraelemental, Ice, Greater"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Water"]
+ability_adjustments = { STR = 10, DEX = 18, CON = 8, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Greater Ice Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Greater Ice Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Metal (Ex: +2d6 Cold), Icewalking (Ex), Cold Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Ice Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Air, Cold, Water) (MoP p. 183; CR 9, LA —). 21d8+84 HD (178 hp); DR 10/+2. Slam 2d8+7 plus 2d6 cold and Chill Metal (Fort DC 24), Icewalking, Cold Immunity, Fire double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Ice, Elder)"
+name = "Paraelemental, Ice, Elder"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Cold", "Water"]
+ability_adjustments = { STR = 12, DEX = 20, CON = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Elder Ice Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Elder Ice Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Metal (Ex: +2d8 Cold), Icewalking (Ex), Cold Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Ice Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Air, Cold, Water) (MoP p. 183; CR 11, LA —). 24d8+96 HD (204 hp); DR 15/+3. Slam 2d8+9 plus 2d8 cold and Chill Metal (Fort DC 26), Icewalking, Cold Immunity, Fire double damage, and Elemental immunities."
+page = 183
+
+# ------------------------------------------------------------------------------
+# Section 2: Magma Paraelementals (Earth + Fire, 6 Sizes, pp. 183–184)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Paraelemental (Magma, Small)"
+name = "Paraelemental, Magma, Small"
+size = "S"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 4, DEX = -2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Small Magma Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Small Magma Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +1d4 Fire + Melt Weapons), Burrow 20 ft., Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Magma Paraelemental traits" } },
+]
+summary = "3.0e Small Elemental (Earth, Fire) (MoP p. 183; CR 1, LA —). 2d8 HD (9 hp); Burrow 20 ft. Slam 1d4+3 plus 1d4 fire and Burn (nonmagical metal/wood weapons striking it take heat damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Magma, Medium)"
+name = "Paraelemental, Magma, Medium"
+size = "M"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 8, DEX = -2, CON = 4, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Medium Magma Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Medium Magma Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +1d6 Fire + Melt Weapons), Burrow 20 ft., Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Magma Paraelemental traits" } },
+]
+summary = "3.0e Medium-Size Elemental (Earth, Fire) (MoP p. 183; CR 3, LA —). 4d8+8 HD (26 hp); Burrow 20 ft. Slam 1d6+6 plus 1d6 fire and Burn, Fire Immunity, Cold double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Magma, Large)"
+name = "Paraelemental, Magma, Large"
+size = "L"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 12, DEX = -2, CON = 8, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Large Magma Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Large Magma Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +2d6 Fire + Melt Weapons), Burrow 20 ft., Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Magma Paraelemental traits" } },
+]
+summary = "3.0e Large Elemental (Earth, Fire) (MoP p. 183; CR 5, LA —). 8d8+32 HD (68 hp); Burrow 20 ft.; DR 10/+1. Slam 2d6+9 plus 2d6 fire and Burn, Fire Immunity, Cold double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Magma, Huge)"
+name = "Paraelemental, Magma, Huge"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 16, DEX = -2, CON = 10, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Huge Magma Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Huge Magma Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +2d8 Fire + Melt Weapons), Burrow 20 ft., Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Magma Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth, Fire) (MoP p. 183; CR 7, LA —). 16d8+80 HD (152 hp); Burrow 20 ft.; DR 10/+2. Slam 2d8+12 plus 2d8 fire and Burn, Fire Immunity, Cold double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Magma, Greater)"
+name = "Paraelemental, Magma, Greater"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 18, DEX = -2, CON = 10, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Greater Magma Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Greater Magma Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +2d8 Fire + Melt Weapons), Burrow 20 ft., Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Magma Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth, Fire) (MoP p. 183; CR 9, LA —). 21d8+105 HD (199 hp); Burrow 20 ft.; DR 10/+2. Slam 2d8+13 plus 2d8 fire and Burn, Fire Immunity, Cold double damage, and Elemental immunities."
+page = 183
+
+[[races]]
+id = "Paraelemental (Magma, Elder)"
+name = "Paraelemental, Magma, Elder"
+size = "H"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Fire"]
+ability_adjustments = { STR = 20, DEX = -2, CON = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.183", reason = "Elder Magma Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.183", reason = "Elder Magma Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex: +2d10 Fire + Melt Weapons), Burrow 20 ft., Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.183", reason = "Magma Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth, Fire) (MoP p. 183; CR 11, LA —). 24d8+120 HD (228 hp); Burrow 20 ft.; DR 15/+3. Slam 2d8+15 plus 2d10 fire and Burn, Fire Immunity, Cold double damage, and Elemental immunities."
+page = 183
+
+# ------------------------------------------------------------------------------
+# Section 3: Ooze Paraelementals (Earth + Water, 6 Sizes, pp. 184–185)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Paraelemental (Ooze, Small)"
+name = "Paraelemental, Ooze, Small"
+size = "S"
+speed_feet = 10
+creature_type = "Elemental"
+subtypes = ["Earth", "Water"]
+ability_adjustments = { STR = 2, DEX = -2, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.184", reason = "Small Ooze Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.184", reason = "Small Ooze Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (+1d4 Acid + Dissolve Armor/Wood), Swim 30 ft., Acid Immunity & Elemental Traits" }, source = { source = "Manual of the Planes p.184", reason = "Ooze Paraelemental traits" } },
+]
+summary = "3.0e Small Elemental (Earth, Water) (MoP p. 184; CR 1, LA —). 2d8+2 HD (11 hp); Swim 30 ft. Slam 1d4+1 plus 1d4 acid (corrodes organic/metal gear on failed Reflex save), Acid Immunity, and Elemental immunities."
+page = 184
+
+[[races]]
+id = "Paraelemental (Ooze, Medium)"
+name = "Paraelemental, Ooze, Medium"
+size = "M"
+speed_feet = 10
+creature_type = "Elemental"
+subtypes = ["Earth", "Water"]
+ability_adjustments = { STR = 4, DEX = -2, CON = 6, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.184", reason = "Medium Ooze Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.184", reason = "Medium Ooze Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (+1d6 Acid + Dissolve Armor/Wood), Swim 30 ft., Acid Immunity & Elemental Traits" }, source = { source = "Manual of the Planes p.184", reason = "Ooze Paraelemental traits" } },
+]
+summary = "3.0e Medium-Size Elemental (Earth, Water) (MoP p. 184; CR 3, LA —). 4d8+12 HD (30 hp); Swim 30 ft. Slam 1d6+3 plus 1d6 acid, Acid Immunity, and Elemental immunities."
+page = 184
+
+[[races]]
+id = "Paraelemental (Ooze, Large)"
+name = "Paraelemental, Ooze, Large"
+size = "L"
+speed_feet = 10
+creature_type = "Elemental"
+subtypes = ["Earth", "Water"]
+ability_adjustments = { STR = 8, DEX = -2, CON = 10, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.184", reason = "Large Ooze Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.184", reason = "Large Ooze Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (+2d6 Acid + Dissolve Armor/Wood), Swim 30 ft., Acid Immunity & Elemental Traits" }, source = { source = "Manual of the Planes p.184", reason = "Ooze Paraelemental traits" } },
+]
+summary = "3.0e Large Elemental (Earth, Water) (MoP p. 184; CR 5, LA —). 8d8+40 HD (76 hp); Swim 30 ft.; DR 10/+1. Slam 2d6+6 plus 2d6 acid, Acid Immunity, and Elemental immunities."
+page = 184
+
+[[races]]
+id = "Paraelemental (Ooze, Huge)"
+name = "Paraelemental, Ooze, Huge"
+size = "H"
+speed_feet = 10
+creature_type = "Elemental"
+subtypes = ["Earth", "Water"]
+ability_adjustments = { STR = 12, DEX = -2, CON = 12, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.184", reason = "Huge Ooze Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.184", reason = "Huge Ooze Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (+2d8 Acid + Dissolve Armor/Wood), Swim 30 ft., Acid Immunity & Elemental Traits" }, source = { source = "Manual of the Planes p.184", reason = "Ooze Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth, Water) (MoP p. 184; CR 7, LA —). 16d8+96 HD (168 hp); Swim 30 ft.; DR 10/+2. Slam 2d8+9 plus 2d8 acid, Acid Immunity, and Elemental immunities."
+page = 184
+
+[[races]]
+id = "Paraelemental (Ooze, Greater)"
+name = "Paraelemental, Ooze, Greater"
+size = "H"
+speed_feet = 10
+creature_type = "Elemental"
+subtypes = ["Earth", "Water"]
+ability_adjustments = { STR = 14, DEX = -2, CON = 12, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.184", reason = "Greater Ooze Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.184", reason = "Greater Ooze Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (+2d8 Acid + Dissolve Armor/Wood), Swim 30 ft., Acid Immunity & Elemental Traits" }, source = { source = "Manual of the Planes p.184", reason = "Ooze Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth, Water) (MoP p. 184; CR 9, LA —). 21d8+126 HD (220 hp); Swim 30 ft.; DR 10/+2. Slam 2d8+10 plus 2d8 acid, Acid Immunity, and Elemental immunities."
+page = 184
+
+[[races]]
+id = "Paraelemental (Ooze, Elder)"
+name = "Paraelemental, Ooze, Elder"
+size = "H"
+speed_feet = 10
+creature_type = "Elemental"
+subtypes = ["Earth", "Water"]
+ability_adjustments = { STR = 16, DEX = -2, CON = 12 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.184", reason = "Elder Ooze Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.184", reason = "Elder Ooze Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid (+2d10 Acid + Dissolve Armor/Wood), Swim 30 ft., Acid Immunity & Elemental Traits" }, source = { source = "Manual of the Planes p.184", reason = "Ooze Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Earth, Water) (MoP p. 184; CR 11, LA —). 24d8+144 HD (252 hp); Swim 30 ft.; DR 15/+3. Slam 2d8+12 plus 2d10 acid, Acid Immunity, and Elemental immunities."
+page = 184
+
+# ------------------------------------------------------------------------------
+# Section 4: Smoke Paraelementals (Air + Fire, 6 Sizes, p. 185)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Paraelemental (Smoke, Small)"
+name = "Paraelemental, Smoke, Small"
+size = "S"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Fire"]
+ability_adjustments = { DEX = 8, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.185", reason = "Small Smoke Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.185", reason = "Small Smoke Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke Claws (Ex: Engulf/Inhale 1d4 Choking Damage), Fly 80 ft. (Perfect), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.185", reason = "Smoke Paraelemental traits" } },
+]
+summary = "3.0e Small Elemental (Air, Fire) (MoP p. 185; CR 1, LA —). 2d8 HD (9 hp); Fly 80 ft. (perfect). Swirling soot-cloud elemental that engulfs breathing victims with Smoke Claws (Fort DC 11 or choke + internal 1d4 damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 185
+
+[[races]]
+id = "Paraelemental (Smoke, Medium)"
+name = "Paraelemental, Smoke, Medium"
+size = "M"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Fire"]
+ability_adjustments = { STR = 2, DEX = 12, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.185", reason = "Medium Smoke Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.185", reason = "Medium Smoke Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke Claws (Ex: Engulf/Inhale 1d6 Choking Damage), Fly 80 ft. (Perfect), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.185", reason = "Smoke Paraelemental traits" } },
+]
+summary = "3.0e Medium-Size Elemental (Air, Fire) (MoP p. 185; CR 3, LA —). 4d8+4 HD (22 hp); Fly 80 ft. (perfect). Claw 1d6+1 plus Smoke Claws (Fort DC 13 or 1d6 internal soot damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 185
+
+[[races]]
+id = "Paraelemental (Smoke, Large)"
+name = "Paraelemental, Smoke, Large"
+size = "L"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Fire"]
+ability_adjustments = { STR = 4, DEX = 16, CON = 6, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.185", reason = "Large Smoke Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.185", reason = "Large Smoke Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke Claws (Ex: Engulf/Inhale 2d6 Choking Damage), Fly 80 ft. (Perfect), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.185", reason = "Smoke Paraelemental traits" } },
+]
+summary = "3.0e Large Elemental (Air, Fire) (MoP p. 185; CR 5, LA —). 8d8+24 HD (60 hp); Fly 80 ft. (perfect); DR 10/+1. Claw 2d6+3 plus Smoke Claws (Fort DC 17 or 2d6 choking damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 185
+
+[[races]]
+id = "Paraelemental (Smoke, Huge)"
+name = "Paraelemental, Smoke, Huge"
+size = "H"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Fire"]
+ability_adjustments = { STR = 8, DEX = 20, CON = 8, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.185", reason = "Huge Smoke Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.185", reason = "Huge Smoke Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke Claws (Ex: Engulf/Inhale 2d8 Choking Damage), Fly 80 ft. (Perfect), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.185", reason = "Smoke Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Air, Fire) (MoP p. 185; CR 7, LA —). 16d8+64 HD (136 hp); Fly 80 ft. (perfect); DR 10/+2. Claw 2d8+6 plus Smoke Claws (Fort DC 22 or 2d8 choking damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 185
+
+[[races]]
+id = "Paraelemental (Smoke, Greater)"
+name = "Paraelemental, Smoke, Greater"
+size = "H"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Fire"]
+ability_adjustments = { STR = 10, DEX = 22, CON = 8, INT = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.185", reason = "Greater Smoke Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.185", reason = "Greater Smoke Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke Claws (Ex: Engulf/Inhale 2d8 Choking Damage), Fly 80 ft. (Perfect), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.185", reason = "Smoke Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Air, Fire) (MoP p. 185; CR 9, LA —). 21d8+84 HD (178 hp); Fly 80 ft. (perfect); DR 10/+2. Claw 2d8+7 plus Smoke Claws (Fort DC 24 or 2d8 choking damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 185
+
+[[races]]
+id = "Paraelemental (Smoke, Elder)"
+name = "Paraelemental, Smoke, Elder"
+size = "H"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Fire"]
+ability_adjustments = { STR = 12, DEX = 24, CON = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.185", reason = "Elder Smoke Paraelemental natural armor" } } }, source = { source = "Manual of the Planes p.185", reason = "Elder Smoke Paraelemental natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke Claws (Ex: Engulf/Inhale 2d10 Choking Damage), Fly 80 ft. (Perfect), Fire Subtype & Elemental Traits" }, source = { source = "Manual of the Planes p.185", reason = "Smoke Paraelemental traits" } },
+]
+summary = "3.0e Huge Elemental (Air, Fire) (MoP p. 185; CR 11, LA —). 24d8+96 HD (204 hp); Fly 80 ft. (perfect); DR 15/+3. Claw 2d8+9 plus Smoke Claws (Fort DC 26 or 2d10 choking damage), Fire Immunity, Cold double damage, and Elemental immunities."
+page = 185
+
+# ------------------------------------------------------------------------------
+# Section 5: 3.0e Yugoloths (4 Entries, pp. 185–189)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Yugoloth (Canoloth) (3.0e)"
+name = "Yugoloth, Canoloth (3.0e)"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 8, CON = 6, INT = -4, WIS = 6, CHA = 2 }
+vision = ["Blindsight (40 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.186", reason = "Canoloth natural armor" } } }, source = { source = "Manual of the Planes p.186", reason = "Canoloth natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Paralyzing Tongue (Ex: 20-ft. Improved Grab + 2d6 Minute Paralysis) & Yugoloth Immunities (Acid/Poison)" }, source = { source = "Manual of the Planes p.186", reason = "3.0e Canoloth traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil) (MoP p. 186; CR 5, LA —; 5d8+15 HD [37 hp] & DR 10/+1 vs. 6d8 DR 5/good in MM3). Eyeless armored Gehennan hound-fiend with Blindsight 40 ft., SR 17, 20-ft. barbed tongue (Improved Grab + Fort DC 15 paralysis + automatic bite), Acid/Poison Immunity, Cold/Electricity/Fire Resistance 20, and Telepathy 100 ft."
+page = 186
+
+[[races]]
+id = "Yugoloth (Mezzoloth) (3.0e)"
+name = "Yugoloth, Mezzoloth (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = -4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.187", reason = "Mezzoloth natural armor" } } }, source = { source = "Manual of the Planes p.187", reason = "Mezzoloth natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cloudkill 2/day, Teleport Without Error at Will, Acid/Poison Immunity & Cold/Electricity/Fire Resistance 20" }, source = { source = "Manual of the Planes p.187", reason = "3.0e Mezzoloth traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil) (MoP p. 187; CR 6, LA —; 10d8+20 HD [65 hp] & DR 10/+1 vs. playable LA +5 / DR 10/good in MM3). Four-armed insectoid yugoloth infantry wielding trident and shield with SR 20, Cause Fear/Darkness/Dispel Magic/Produce Flame/See Invisibility/Teleport Without Error at will, Cloudkill 2/day, Acid/Poison Immunity, and Cold/Electricity/Fire Resistance 20."
+page = 187
+
+[[races]]
+id = "Yugoloth (Nycaloth) (3.0e)"
+name = "Yugoloth, Nycaloth (3.0e)"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 10, DEX = 8, CON = 6, INT = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["15/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.188", reason = "Nycaloth natural armor" } } }, source = { source = "Manual of the Planes p.188", reason = "Nycaloth natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bleeding Wounds (Ex: 1 HP/Round Cumulative), Improved Grab Aerial Drop, Fly 90 ft. & Yugoloth Traits" }, source = { source = "Manual of the Planes p.188", reason = "3.0e Nycaloth traits" } },
+]
+summary = "3.0e Large Outsider (Evil) (MoP p. 188; CR 9, LA —; 13d8+39 HD [97 hp] & DR 15/+2 vs. 14d8 DR 10/good in MM3).Four-armed bat-winged elite yugoloth shock-commander with Fly 90 ft. (good), SR 19, 4 claws inflicting cumulative arterial bleeding + aerial snatch-and-drop, Deeper Darkness/Fear/Invisibility/Mirror Image/Teleport Without Error at will, Acid/Poison Immunity, and Cold/Electricity/Fire Resistance 20."
+page = 188
+
+[[races]]
+id = "Yugoloth (Ultroloth) (3.0e)"
+name = "Yugoloth, Ultroloth (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { STR = 4, DEX = 10, CON = 6, INT = 8, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["20/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.189", reason = "Ultroloth natural armor" } } }, source = { source = "Manual of the Planes p.189", reason = "Ultroloth natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hypnotic Gaze (Su: 30-ft. Fascinate), Energy Drain/Firestorm/Mass Suggestion SLAs & Yugoloth Traits" }, source = { source = "Manual of the Planes p.189", reason = "3.0e Ultroloth traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil) (MoP p. 189; CR 13, LA —; 16d8+48 HD [120 hp] & DR 20/+3 vs. 18d8 DR 15/good in MM3). Faceless opal-eyed supreme general of the yugoloth mercenary hosts with SR 24, 30-ft. Hypnotic Gaze (Will DC 22), Alter Self/Call Lightning/Color Spray/Deeper Darkness/Detect Thoughts/Fear/Gaseous Form/Passwall/Ray of Enfeeblement/See Invisibility/Teleport Without Error/Wall of Fire at will, Fire Storm/Mass Suggestion/Symbol 1/day, Acid/Poison Immunity, and Cold/Electricity/Fire Resistance 20."
+page = 189

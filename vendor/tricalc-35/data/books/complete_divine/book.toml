@@ -1,0 +1,18 @@
+format = "gladius.book"
+id = "complete_divine"
+title = "Complete Divine"
+zh_title = "完全神力"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2004-09"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/complete_divine/_complete_divine.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "domains_and_deities.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment.toml",
+]

@@ -1,0 +1,279 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 5: Chapter 6 Character Attributes N–W (34 Attributes, pp. 55–71)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Completes all 78 Character Attributes from `besm_abilities.lst` and
+#     BESM d20 Revised Table 6-1.
+#   - Homonym IDs/names (`Rejuvenation`, `Speed`, `Telekinesis`, `Telepathy`,
+#     `Teleport`, `Wealth`) carry ` (BESM d20)` for zero-collision compilation.
+# ==============================================================================
+
+[[feats]]
+id = "Natural Weapons"
+name = "Natural Weapons"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Possess retractable claws, fangs, horns, spines, or tail blades dealing lethal natural weapon damage scaling from 1d4 (Rank 1) upward with Strength modifier."
+page = 55
+
+[[feats]]
+id = "Organisational Ties"
+name = "Organisational Ties"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 to 3 CP/rank): Hold rank, clearance, backing, and requisition privileges within a government agency, military force, knighthood, megacorp, or secret syndicate."
+page = 55
+
+[[feats]]
+id = "Own a Big Mecha"
+name = "Own a Big Mecha"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (8 CP/rank; Int): Own and pilot a personal Powered Suit, Giant Robot, or Super Robot constructed using the Mecha Creation Rules (granting scaling Mecha Points per rank)."
+page = 56
+
+[[feats]]
+id = "Personal Gear"
+name = "Personal Gear"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank): Maintain signature mundane/high-tech weapons, body armour, gadgets, or custom vehicles that are automatically repaired, restocked, or replaced between adventures."
+page = 57
+
+[[feats]]
+id = "Pet Monster"
+name = "Pet Monster"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (6 CP/rank; Wis): Bond with a devoted supernatural battle monster, dragonet, or digital beast built on a scaling Character Point pool per rank."
+page = 57
+
+[[feats]]
+id = "Place of Power"
+name = "Place of Power"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Control a sanctum, shrine, secret base, orbital station, or dimensional headquarters that enhances recovery and defenses within its perimeter."
+page = 58
+
+[[feats]]
+id = "Pocket Dimension"
+name = "Pocket Dimension"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 to 4 CP/rank; Wis): Access a personal hammerspace storage void or extradimensional sanctuary whose volume and environmental amenities scale with rank."
+page = 58
+
+[[feats]]
+id = "Power Defence"
+name = "Power Defence"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Innate spiritual or anti-magic resistance granting +2 bonus per rank on saving throws and opposed checks against supernatural Attributes, psionics, and spells."
+page = 59
+
+[[feats]]
+id = "Projection"
+name = "Projection"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 to 4 CP/rank; Int): Project realistic visual/auditory holograms, illusions, or an astral spirit form detached from your physical body."
+page = 59
+
+[[feats]]
+id = "Regeneration"
+name = "Regeneration"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 CP/rank): Rapid cellular or nanotech self-repair that automatically heals Hit Points every combat round (5 HP/round per rank) and regrows severed tissues at higher ranks."
+page = 59
+
+[[feats]]
+id = "Reincarnation"
+name = "Reincarnation"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 or 4 CP/rank): Upon death, your soul either reincarnates into a new body with past-life memories or recalls skills/knowledge from ancient past incarnations."
+page = 60
+
+[[feats]]
+id = "Rejuvenation (BESM d20)"
+name = "Rejuvenation (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Con): Accelerated out-of-combat recovery multiplying natural Hit Point, Energy Point, and ability-damage healing rates during rest."
+page = 60
+
+[[feats]]
+id = "Sensory Block"
+name = "Sensory Block"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Int): Cloak yourself, a vehicle, or an area against one specific technological or supernatural sensor per rank (radar, sonar, infrared, scrying, telepathic scan, or aura sight)."
+page = 60
+
+[[feats]]
+id = "Servant"
+name = "Servant"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (5 CP/rank; Wis): Accompanied by a loyal sentient companion, butler, android, or talking magical mascot built on a scaling Character Point budget per rank."
+page = 61
+
+[[feats]]
+id = "Sixth Sense"
+name = "Sixth Sense"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Wis): Possess one intuitive supernatural sense per rank (Danger Sense, Sense Ki/Magic, Sense Spirits/Demons, Psychometry, Precognitive Flashes, or Sense Teammate Peril)."
+page = 61
+
+[[feats]]
+id = "Size Change"
+name = "Size Change"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 CP/rank; Con): Grow to giant kaiju/super-robot proportions or shrink to miniature/insect scale by rank, adjusting size category, reach, Strength/hide modifiers, and mass."
+page = 62
+
+[[feats]]
+id = "Special Attack"
+name = "Special Attack"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 or 4 CP/rank): Signature customizable anime attack (energy beam, elemental blast, rocket punch, or mystical technique) dealing 1d8 base damage per rank customizable with Special Attack Abilities (Area, Aura, Drain, Penetrating, Spreading, etc.) and Disabilities."
+page = 62
+
+[[feats]]
+id = "Special Defence"
+name = "Special Defence"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Reduced vulnerability against one chosen condition or attack form per rank (aging, hunger/thirst, lack of sleep, poison, radiation, or specific elemental hazards)."
+page = 66
+
+[[feats]]
+id = "Special Movement"
+name = "Special Movement"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Dex): Gain one kinematic anime movement mode per rank: Balance, Cat-Like (always land on feet), Dimension Walk, Light-Footed (walk on water/leaves/snow), Slithering, Swinging, Untrackable, Wall-Crawling, or Zen Direction."
+page = 66
+
+[[feats]]
+id = "Speed (BESM d20)"
+name = "Speed (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SPEED", operation = "add", value = { numerator = 10, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Speed (BESM d20) rank" } } }, source = { source = "big_eyes_small_mouth", reason = "Speed (BESM d20)" } },
+]
+summary = "BESM Attribute (1 CP/rank; Con): Superhuman sprinting velocity increasing base land speed (+10 ft. tactical speed per rank; exponential overland sprint speed at high ranks) and +1 Initiative per 2 ranks."
+page = 67
+
+[[feats]]
+id = "Spirit Ward"
+name = "Spirit Ward"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Wis): Protective ofuda/spiritual barrier that hedges out ghosts, demons, undead, and incorporeal entities (Will save DC 10 + 2 x rank to approach or touch)."
+page = 67
+
+[[feats]]
+id = "Superstrength"
+name = "Superstrength"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 CP/rank): Exponentially multiply lifting, carrying, throwing, and object-smashing Strength capacity (allowing characters to hurl cars, girders, tanks, or giant monsters per Table 11-1)."
+page = 67
+
+[[feats]]
+id = "Swarm"
+name = "Swarm"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 CP/rank; Con): Dissolve your body into a cohesive swarm of bats, insects, petals, crows, or nanobots, flowing through cracks and resisting single-target weapon strikes."
+page = 68
+
+[[feats]]
+id = "Telekinesis (BESM d20)"
+name = "Telekinesis (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Int): Move, hurl, grapple, or shield against physical objects and creatures at range using pure psychokinetic force (effective telekinetic Strength and weight limit scale with rank)."
+page = 68
+
+[[feats]]
+id = "Telepathy (BESM d20)"
+name = "Telepathy (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 to 3 CP/rank; Wis): Establish mind-to-mind communication (1 CP/rank bonded allies/pets; 2–3 CP/rank general telepathy and surface/deep thought reading; Will save resists)."
+page = 69
+
+[[feats]]
+id = "Teleport (BESM d20)"
+name = "Teleport (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 to 5 CP/rank; Wis): Instantaneously blink or warp across space without traversing intervening terrain, scaling maximum distance and passenger mass with rank."
+page = 69
+
+[[feats]]
+id = "Train a Cute Monster"
+name = "Train a Cute Monster"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Capture, store in portable capsules/talismans, train, and summon a roster of pocket battle monsters (increasing roster size and command coordination per rank)."
+page = 70
+
+[[feats]]
+id = "Transmutation"
+name = "Transmutation"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 to 4 CP/rank; Int): Alchemically reshape or convert non-living matter from one material/structure into another by touch, scaling affected mass and permanence per rank."
+page = 70
+
+[[feats]]
+id = "Tunnelling"
+name = "Tunnelling"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank): Burrow rapidly through soil, sand, rock, concrete, or metal via drills, claws, or earth-meld powers, choosing whether to leave a usable tunnel behind."
+page = 70
+
+[[feats]]
+id = "Unique Attribute"
+name = "Unique Attribute"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 to 10 CP/rank): Open-ended GM-adjudicated custom anime power or narrative capability priced by minor (1 CP), moderate (2–4 CP), or major (5+ CP) campaign impact."
+page = 71
+
+[[feats]]
+id = "Unknown Superhuman Power"
+name = "Unknown Superhuman Power"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (Variable CP): Invest Character Points into a latent, mysterious anime power designed secretly by the GM that awakens during moments of dramatic crisis."
+page = 71
+
+[[feats]]
+id = "Water Speed"
+name = "Water Speed"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Con): Propelled aquatic movement granting high-speed surface and underwater swimming (+15 ft. base swim speed per rank, scaling to hydrofoil/submarine speeds)."
+page = 71
+
+[[feats]]
+id = "Wealth (BESM d20)"
+name = "Wealth (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 CP/rank): Personal fortune, trust fund, or zaibatsu empire scaling from comfortable affluence (Rank 1) to multimillionaire/billionaire industrialist resources (Rank 4+)."
+page = 71

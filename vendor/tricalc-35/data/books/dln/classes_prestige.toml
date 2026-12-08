@@ -1,0 +1,74 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragonlance Nexus (dlnexus.com/fan/rules/11860.aspx)
+# Prestige Class: Initiate of the Platinum Dragon (10 Levels)
+#
+# Semantic RAW Corrections over Legacy .lst:
+#   - Legacy .lst used `ADD:SPELLCASTER|ANY`; explicit Spells per Day rules text
+#     specifies 10/10 *divine* spellcasting advancement (`scope = "divine"`).
+#   - 3.0e skill `Scry` is omitted for 3.5e rules compliance.
+# ==============================================================================
+
+[[classes]]
+id = "Initiate of the Platinum Dragon"
+name = "Initiate of the Platinum Dragon"
+zh_name = "白金龙秘仪使"
+description = "10-level d8 Lawful Good Dragonlance divine champion of Paladine (3/4 BAB, Good Fort/Will) advancing 10/10 divine spellcasting while wielding holy-infused arms, blessed armor wards, Protection from Evil, inspiring faith, and Turn/Banish Evil."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Decipher Script",
+  "Diplomacy",
+  "Gather Information",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+page = 1
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, the longsword (Paladine's favored weapon), all types of armor, and shields." },
+  { level = 1, name = "Detect Evil (At Will)", summary = "Sp: Use detect evil at will as a spell-like ability." },
+  { level = 2, name = "Protection from Evil (1/day) & Strength of Faith (+2)", summary = "Sp/Su: Use protection from evil 1/day on self or a ward (2/day at 4th, 3/day at 6th, 4/day at 8th); gain +2 sacred/competence bonus on Diplomacy and morale checks with non-evil humanoids (+4 at 5th, +6 at 7th, +8 at 10th)." },
+  { level = 3, name = "Holy Weapon (+1d6)", summary = "Su: Any weapon wielded by the Initiate counts as good-aligned and deals +1d6 holy damage against evil creatures (non-stacking with the holy weapon property; increases to +2d6 at 6th and +3d6 at 9th)." },
+  { level = 4, name = "Protection from Evil (2/day)", summary = "Sp: Daily uses of protection from evil increase to 2/day." },
+  { level = 5, name = "Paladine's Blessing (+1 AC vs. Evil) & Strength of Faith (+4)", summary = "Su: Permanently consecrate one personal suit of armor and shield to gain +1 total AC bonus against evil creatures while worn; Strength of Faith bonus increases to +4." },
+  { level = 6, name = "Holy Weapon (+2d6) & Protection from Evil (3/day)", summary = "Su/Sp: Holy Weapon bonus damage vs. evil increases to +2d6; protection from evil increases to 3/day." },
+  { level = 7, name = "Strength of Faith (+6)", summary = "Su: Bonus on Diplomacy and morale checks with non-evil humanoids increases to +6." },
+  { level = 8, name = "Paladine's Blessing (Warded Grapple) & Protection from Evil (4/day)", summary = "Su/Sp: Evil creatures suffer a -2 penalty on grapple checks and unarmed attacks against the Initiate in blessed armor; protection from evil increases to 4/day." },
+  { level = 9, name = "Holy Weapon (+3d6)", summary = "Su: Holy Weapon bonus damage vs. evil increases to +3d6." },
+  { level = 10, name = "Turn Evil, Paladine's Blessing (Touch Ward) & Strength of Faith (+8)", summary = "Su: Turn any evil creature as Turn Undead (+1 divine bonus on turning check, +1d6 turning damage; doubling an extraplanar evil foe's HD banishes it to its native plane instead of destroying it); melee touch attacks vs. blessed armor require a Concentration check; Strength of Faith reaches +8." },
+]
+[classes.magic]
+entry_states = ["Must be a Lawful Good member in good standing with the Church of Paladine"]

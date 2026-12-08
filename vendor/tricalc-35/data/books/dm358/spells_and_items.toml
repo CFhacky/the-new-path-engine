@@ -1,0 +1,190 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragon Magazine #358 (August 2007) — Spells, Kaorti Gear & Psionic Alchemy
+# Semantic authority: Dragon Magazine #358 (Paizo Publishing, August 2007) RAW.
+#
+# Coverage:
+#   - Section 1: 4 Clerical Spells from "Core Beliefs: Saint Cuthbert"
+#     (Sean K Reynolds, pp. 32–33).
+#   - Section 2: 2 Kaorti Items from "The Ecology of the Kaorti"
+#     (James Jacobs, p. 62) — Wristlancet & Green Rapture.
+#   - Section 3: 10 Psionic Alchemical Items from "Class Acts: Psionic —
+#     Psionic Alchemy" (Mark A. Hart, pp. 90–91; require Craft [Alchemy] and a
+#     creator with >= 1 power point).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Core Beliefs: Saint Cuthbert Spells (4 Spells, pp. 32–33)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Banner of the Saint"
+name = "Banner of the Saint"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 3 }
+summary = "V, S, DF, F (banner + 100 gp blessed cloth); 1 round; Touch (banner bearing St. Cuthbert's symbol); 60-ft.-radius emanation; 1 minute; None, SR Yes: allies within the banner's aura gain +2 morale bonus on attack rolls and saving throws against fear (ends if banner cloth is destroyed or touches the ground)."
+page = 32
+
+[[spells]]
+id = "Persuasive Oration"
+name = "Persuasive Oration"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 1 }
+summary = "St. Cuthbert (Order of the Billets) Cleric 1 — V, S, DF; 1 round; Close; one humanoid creature; 10 min/level; Will negates, SR Yes: functions as charm person with a 1-round oratorical casting time and 10 min/level duration."
+page = 33
+
+[[spells]]
+id = "Saint Cuthbert's Cudgel"
+name = "Saint Cuthbert's Cudgel"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 1 }
+summary = "St. Cuthbert (Order of the Chapeaux) Cleric 1 — V, S, DF; 1 std; Touch; one nonmagical oak or bronzewood club or quarterstaff; 1 min/level (D); Will negates (harmless, object), SR Yes (harmless, object): functions as shillelagh (+1 enhancement bonus, deals damage as two size categories larger while wielded by you)."
+page = 33
+
+[[spells]]
+id = "Unearth Heresy"
+name = "Unearth Heresy"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 2 }
+summary = "St. Cuthbert (Order of the Stars) Cleric 2 — V, S, DF; 1 std; 60-ft. cone-shaped emanation; Concentration, up to 1 min/level (D); Will negates, SR No: functions as detect thoughts for probing surface thoughts and ideological heresy."
+page = 33
+
+# ------------------------------------------------------------------------------
+# Section 2: Ecology of the Kaorti Gear & Poison (2 Items, p. 62)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Wristlancet"
+name = "Wristlancet"
+cost_gp = 100.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Exotic", "Light", "Piercing"]
+damage = "1d2"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Wristlancet"
+summary = "Exotic wrist-strapped kaorti resin spine injector: leaves the wielder's hand free to hold other items or weapons, grants +4 bonus on opposed rolls to resist disarm attempts, and injects 1 stored dose of injury poison or filth on a hit."
+page = 62
+
+[[equipment]]
+id = "Green Rapture"
+name = "Green Rapture"
+cost_gp = 300.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Poison", "Consumable"]
+slot = "none"
+summary = "Kaorti resin injury/ingested poison (Fortitude DC 14; initial 1d2 Con damage, secondary paralysis for 2d6 minutes) used by kaortis to immobilize captives for cyst transformation."
+page = 62
+
+# ------------------------------------------------------------------------------
+# Section 3: Class Acts: Psionic Alchemy Substances (10 Items, pp. 90–91)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aura Gel"
+name = "Aura Gel (Flask)"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical detector (Craft [Alchemy] DC 20): glows in a discipline-specific color (yellow clairsentience, gray metacreativity, red psychokinesis, blue psychometabolism, black psychoportation, white telepathy) when within 60 ft. of active psionic powers or psi-like abilities; crumbles to dust after 1 minute of exposure."
+page = 90
+
+[[equipment]]
+id = "Cerebral Serum"
+name = "Cerebral Serum (Vial)"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical draught (Craft [Alchemy] DC 30): grants the imbiber a +2 alchemical bonus on Will saving throws against mind-affecting psionic powers and psi-like abilities for 1 hour."
+page = 90
+
+[[equipment]]
+id = "Ectoplasmic Skin"
+name = "Ectoplasmic Skin (Flask)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical coating (Craft [Alchemy] DC 25): forms a translucent ectoplasmic second skin granting DR 2/magic for up to 1 minute (cannot be combined with a psychoactive skin)."
+page = 90
+
+[[equipment]]
+id = "Intuition Vapor"
+name = "Intuition Vapor (Vial)"
+cost_gp = 75.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical incense/vial (Craft [Alchemy] DC 30): fills four 5-ft. squares for 10 minutes; psionic creatures inside gain +4 alchemical bonus on Concentration, Listen, and Search checks but take -2 penalty on Spot and initiative checks (Fortitude DC 12 negates both)."
+page = 90
+
+[[equipment]]
+id = "Liquid Stone"
+name = "Liquid Stone (Flask)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical compound (Craft [Alchemy] DC 15): expend psionic focus while holding to sculpt and harden over 1 minute into permanent solid rock covering 1 sq. ft. at 1-in. thickness (Hardness 8, 15 hp, Break DC 30)."
+page = 91
+
+[[equipment]]
+id = "Mimic Clay"
+name = "Mimic Clay (Lump)"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical clay (Craft [Alchemy] DC 25): touch and expend psionic focus to reshape an equal weight of clay within 1 round into an exact mundane Tiny or smaller non-moving object you visualize."
+page = 91
+
+[[equipment]]
+id = "Psi Block"
+name = "Psi Block (Lump)"
+cost_gp = 25.0
+weight_lb = 1.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical paste (Craft [Alchemy] DC 20): coats one Medium or smaller creature or object for 1 hour, blocking detection by psionic powers and psi-like abilities (such as detect psionics or detect hostile intent) like a thin sheet of lead."
+page = 91
+
+[[equipment]]
+id = "Psionic Ichor"
+name = "Psionic Ichor (Flask)"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Splash", "Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical grenade-like weapon (10-ft. range increment, Craft [Alchemy] DC 30): on a direct ranged touch hit, coats target for 1 hour (full-round action to wipe off), bubbling in psionic auras and increasing the power point cost of powers manifested by the coated creature."
+page = 91
+
+[[equipment]]
+id = "Rejuvenation Essence"
+name = "Rejuvenation Essence (Vial)"
+cost_gp = 30.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical powder (Craft [Alchemy] DC 20): when consumed before resting, allows full daily power point recovery after 4 hours of rest instead of 8 hours and ignores one rest interruption."
+page = 91
+
+[[equipment]]
+id = "Xeph's Blood"
+name = "Xeph's Blood (Vial)"
+cost_gp = 40.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Psionic", "Consumable"]
+slot = "none"
+summary = "Psionic alchemical elixir (Craft [Alchemy] DC 30): when drunk while psionically focused, grants +10-ft. alchemical bonus to base land speed for 3 rounds (drinking a 2nd dose in 24 hours causes fatigue; a 3rd causes exhaustion with no speed benefit)."
+page = 91

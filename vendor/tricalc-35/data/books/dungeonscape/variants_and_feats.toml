@@ -1,0 +1,344 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dungeonscape — Skills, Alternative Class Features (Ch. 1, pp. 8–14) & Feats
+#   - 1 Skill: Craft (Trapmaking) (p. 53)
+#   - 13 Alternative Class Features (pp. 8–14)
+#   - 9 Feats (pp. 44–47 + Official WotC Dungeonscape Web Enhancement)
+#     Note: Quick Reconnoiter (Dungeonscape p. 46) is an exact reprint of
+#     Complete Adventurer p. 112 and is canonically defined in complete_adventurer.
+# ==============================================================================
+
+[[skills]]
+id = "Craft (Trapmaking)"
+name = "Craft (Trapmaking)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 53
+
+# ==============================================================================
+# Section 1: Alternative Class Features (13) — Dungeonscape pp. 8–14
+# ==============================================================================
+
+# --- Barbarian (p. 8) ---
+
+[[variants]]
+id = "du:variant:trapkiller"
+name = "Trapkiller"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Trap Sense +1", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 3, name = "Trapkiller", summary = "Ex: Make Survival checks at a -5 penalty to locate traps (including DC > 20), and substitute a melee attack roll for a Disable Device check against mechanical traps with moving mechanisms or gears (not pitfalls or magic traps); failing the attack check automatically springs the trap." },
+]
+summary = "Trades Barbarian Trap Sense (3rd–18th) to locate traps via Survival (-5) and smash mechanical moving-gear traps via melee attack rolls."
+page = 8
+
+# --- Bard (p. 8) ---
+
+[[variants]]
+id = "du:variant:lore_song"
+name = "Lore Song"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Bardic Knowledge"]
+grants = [
+  { level = 1, name = "Lore Song", summary = "Ex: 1 + floor(Bard level / 2) times/day as an immediate action, gain a +4 insight bonus on any one attack roll, check, or saving throw." },
+]
+summary = "Trades Bardic Knowledge for 1 + floor(Bard level / 2) immediate-action uses/day granting +4 insight on one attack roll, check, or save."
+page = 8
+
+[[variants]]
+id = "du:variant:mimicking_song"
+name = "Mimicking Song"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Countersong"]
+grants = [
+  { level = 1, name = "Mimicking Song", summary = "Su: Requires Perform 3+ ranks; expend 1 daily Bardic Music use to mask party sounds, granting self and allies within 30 ft. a +2 bonus (+2 per 5 Bard levels: +4 at 5th, +6 at 10th, +8 at 15th, +10 at 20th) on Move Silently checks for as long as you maintain performance." },
+]
+summary = "Trades Countersong for a Bardic Music performance granting +2 to +10 on Move Silently checks within 30 ft."
+page = 8
+
+# --- Cleric (p. 9) ---
+
+[[variants]]
+id = "du:variant:divine_restoration"
+name = "Divine Restoration"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Domain Granted Power (One Domain)"]
+grants = [
+  { level = 3, name = "Divine Restoration", summary = "Su: Give up 1 of your 2 domain granted powers (retaining access to both domains' spells) to spontaneously sacrifice any prepared 2nd-, 4th-, or 7th-level+ spell (including domain slots) to cast lesser restoration, restoration, or greater restoration respectively (material/XP components still required)." },
+]
+summary = "Trades one Cleric domain granted power at 3rd level for spontaneous casting of lesser restoration, restoration, and greater restoration."
+page = 9
+
+# --- Druid (p. 9) ---
+
+[[variants]]
+id = "du:variant:root_walker"
+name = "Root Walker"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Empathy", "Woodland Stride", "Resist Nature's Lure"]
+grants = [
+  { level = 1, name = "Vermin Empathy", summary = "Ex: Functions as Wild Empathy, except it improves the attitude of vermin (even mindless vermin) rather than animals." },
+  { level = 2, name = "Move over Stone", summary = "Ex: Move through nonmagical stone, rock, scree, and earthen rubble at normal speed without taking damage or suffering movement impairment." },
+  { level = 4, name = "Resist Aberration's Lure", summary = "Ex: Gain a +4 bonus on saving throws against the spells, spell-like abilities, and supernatural abilities of aberrations." },
+]
+summary = "Trades Wild Empathy, Woodland Stride, and Resist Nature's Lure for Vermin Empathy (1st), Move over Stone (2nd), and +4 saves vs. aberration spells/abilities (4th)."
+page = 9
+
+# --- Fighter (p. 10) ---
+
+[[variants]]
+id = "du:variant:dungeoncrasher"
+name = "Dungeoncrasher"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat (2nd)", "Bonus Feat (6th)"]
+grants = [
+  { level = 2, name = "Dungeoncrasher (4d6 + 2x Str)", summary = "Ex: +2 competence bonus on Reflex saves and +2 dodge bonus to AC against traps, +5 bonus on Strength checks to break doors/walls/dungeon obstacles, and bull rushing an opponent into a wall or solid obstacle deals 4d6 + 2 x Str bonus bludgeoning damage." },
+  { level = 6, name = "Dungeoncrasher (8d6 + 3x Str)", summary = "Ex: Trap Reflex save and dodge AC bonuses rise to +4, Strength break bonus rises to +10, and bull rushing an opponent into a wall or solid obstacle deals 8d6 + 3 x Str bonus bludgeoning damage." },
+]
+summary = "Trades 2nd- and 6th-level Fighter Bonus Feats for +2/+4 trap defense, +5/+10 obstacle breaking, and 4d6+2xStr / 8d6+3xStr bull rush wall-slam damage."
+page = 10
+
+# --- Monk (pp. 10–11) ---
+
+[[variants]]
+id = "du:variant:standing_jump"
+name = "Standing Jump"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Fast Movement (+10 ft.)", "Fast Movement (+20 ft.)", "Fast Movement (+30 ft.)", "Fast Movement (+50 ft.)"]
+grants = [
+  { level = 3, name = "Standing Long Jump", summary = "Ex: Make standing long jumps without a 20-ft. running start and without doubling the Jump DC (requires no armor and light load; Monk still gains +10 ft. speed at 12th and +20 ft. total at 18th)." },
+  { level = 6, name = "Standing High Jump", summary = "Ex: Make standing high jumps without a running start and without doubling the Jump DC (requires no armor and light load)." },
+]
+summary = "Trades 3rd/6th/9th/15th Monk Fast Movement steps (retaining +10 ft. at 12th and +20 ft. at 18th) for full-DC standing long jumps (3rd) and standing high jumps (6th)."
+page = 10
+
+[[variants]]
+id = "du:variant:wall_walker"
+name = "Wall Walker"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Slow Fall (20 ft.)", "Slow Fall (30 ft.)", "Slow Fall (40 ft.)", "Slow Fall (50 ft.)", "Slow Fall (60 ft.)", "Slow Fall (70 ft.)", "Slow Fall (80 ft.)", "Slow Fall (90 ft.)", "Slow Fall (Any Distance)"]
+grants = [
+  { level = 4, name = "Wall Walker", summary = "Ex: 1/round as a move action, run straight up or down a vertical surface up to 20 ft. (+10 ft. per 2 Monk levels after 4th, up to 100 ft. at 20th, capped by your speed) without a Climb check; if ending your move on the wall without a handhold/ledge, pass an appropriate Climb check to hold place or fall." },
+]
+summary = "Trades Monk Slow Fall progression for 1/round move-action vertical wall running (20 ft. at 4th, +10 ft. per 2 levels thereafter up to speed)."
+page = 11
+
+# --- Paladin (pp. 11–12) ---
+
+[[variants]]
+id = "du:variant:divine_spirit"
+name = "Divine Spirit"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Special Mount"]
+grants = [
+  { level = 5, name = "Divine Spirit (Spirit of Healing)", summary = "Su: Standard action (no AoO) calls an insubstantial celestial spirit within 30 ft. (30-ft. move on your turn, 1/day per spirit for up to Paladin level rounds, requires line of sight). Spirit of Healing stores 2 x Lay on Hands HP; allies starting/ending turn in its square spend a standard action to draw healing until depleted." },
+  { level = 11, name = "Divine Spirit (Spirit of Combat)", summary = "Su: 1/day summon Spirit of Combat; adjacent allies (including self) gain a sacred bonus equal to floor(Paladin level / 4) on attack and damage rolls, and their weapons count as good-aligned (holy) for overcoming DR." },
+  { level = 16, name = "Divine Spirit (Spirit of Heroism)", summary = "Su: 1/day summon Spirit of Heroism in your space, granting you DR 10/—, the Diehard feat, and 1/round free-action Lay on Hands." },
+  { level = 20, name = "Divine Spirit (Spirit of the Fallen)", summary = "Su: 1/day summon Spirit of the Fallen; adjacent allies gain fast healing 10, and any ally within 30 ft. reduced to 0 to -9 HP revives at the start of their next turn healed." },
+]
+summary = "Trades Paladin Special Mount for 1/day celestial spirits: Healing (5th), Combat (11th), Heroism (16th), and the Fallen (20th)."
+page = 11
+
+# --- Ranger (p. 12) ---
+
+[[variants]]
+id = "du:variant:trap_expert"
+name = "Trap Expert"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Track", "Swift Tracker"]
+add_class_skills = ["Disable Device"]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Trapfinding" }, source = { source = "Dungeonscape p.12", reason = "Ranger Trap Expert ACF" } },
+]
+grants = [
+  { level = 1, name = "Trapfinding", summary = "Ex: Add Disable Device to Ranger class skills, use Search to find traps with DC > 20, and use Disable Device to bypass traps or disarm magic traps." },
+]
+summary = "Trades Ranger Track (1st) and Swift Tracker (8th) for Trapfinding and Disable Device as a Ranger class skill."
+page = 12
+
+# --- Rogue (p. 13) ---
+
+[[variants]]
+id = "du:variant:penetrating_strike"
+name = "Penetrating Strike"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Trap Sense +1", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 3, name = "Penetrating Strike", summary = "Ex: Whenever you flank a creature normally immune to sneak attack damage (such as undead, constructs, oozes, plants, or elementals; foes that cannot be flanked remain immune), deal bonus weapon damage equal to half your normal Sneak Attack dice." },
+]
+summary = "Trades Rogue Trap Sense (3rd–18th) to deal half normal Sneak Attack dice when flanking creatures normally immune to sneak attacks."
+page = 13
+
+[[variants]]
+id = "du:variant:quick_fingers"
+name = "Quick Fingers"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Trap Sense +1", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 3, name = "Quick Fingers", summary = "Ex: Disarm traps faster: Simple trap = 1 move action, Tricky = 1 standard action, Difficult = 1 full-round action, Wicked = 1d4 rounds." },
+  { level = 6, name = "Delayed Trap Sense (+1 per 4 Levels)", summary = "Ex: Gain Trap Sense +1 at 6th level and +1 every 4 Rogue levels thereafter (+2 at 10th, +3 at 14th, +4 at 18th)." },
+]
+summary = "Delays Rogue Trap Sense (+1 at 6th/10th/14th/18th) to disarm Simple/Tricky/Difficult/Wicked traps in 1 move / 1 std / 1 full-round / 1d4 rounds."
+page = 13
+
+# --- Sorcerer (p. 13) ---
+
+[[variants]]
+id = "du:variant:spell_shield"
+name = "Spell Shield"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 1, name = "Spell Shield", summary = "Su: 1/round as an immediate action when taking damage from a single source, expend an unused spell slot (1st+) and attempt a Concentration check (DC 15 + spell level); on success, ignore 5 x sacrificed spell level damage from that source (slot is expended even on failure)." },
+]
+summary = "Trades Sorcerer Familiar for 1/round immediate-action damage absorption (Concentration DC 15 + spell level negates 5 HP per sacrificed spell level)."
+page = 13
+
+# --- Wizard (p. 14) ---
+
+[[variants]]
+id = "du:variant:wizard_of_the_sun_and_moon"
+name = "Wizard of the Sun and Moon"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar"]
+grants = [
+  { level = 1, name = "Spell of the Sun and Moon", summary = "Ex: Designate 1 spell slot of each spell level (1st–9th) to hold two prepared spells: a Sun spell (castable only aboveground in daylight) and a Moon spell (castable only underground or at night). Casting either paired spell expends that slot." },
+]
+summary = "Trades Wizard Familiar to pair one Sun spell (daylight/aboveground) and one Moon spell (underground/night) in 1 slot per spell level (1st–9th)."
+page = 14
+
+# ==============================================================================
+# Section 2: Feats (9) — Dungeonscape Ch. 3 (pp. 44–47) & Official Web Enhancement
+# ==============================================================================
+
+[[feats]]
+id = "Combat Tinkering"
+name = "Combat Tinkering"
+feat_types = ["General"]
+summary = "+4 bonus on Concentration checks to avoid distraction in combat while making Disable Device or Open Lock checks, and +4 bonus on quickened Disable Device and Open Lock checks."
+page = 44
+
+[[feats]]
+id = "Gnome Tunnel Acrobatics"
+name = "Gnome Tunnel Acrobatics"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Gnome" }, { kind = "pattern", value = "Gnome%" }], min_count = 1 } },
+    { all = [
+      { total_bab = { min = 4 } },
+      { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 2 }, { name = "Tumble", is_type = false, min_ranks = 9 }], min_count = 2 } },
+    ] },
+  ] },
+]
+summary = "Unlocks 3 tactical maneuvers (Fighter bonus feat): Combat Puppeteer (round after tumbling past a foe's AoO, double move + Tumble at -5 redirects that foe's AoO onto another creature within its reach, 1 foe/round); Tunnel Scrambler (round after hitting a foe adjacent to >= 2 walls, full-round Tumble into foe's space + melee hit pushes foe 5 ft. and claims its space); Wall Leaper (drop from climbing a wall adjacent to a foe to make a standard-action charge attack dealing +falling damage taken)."
+page = 44
+
+[[feats]]
+id = "Hammer and Piton"
+name = "Hammer and Piton"
+feat_types = ["General", "Style", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Climb", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "Wielding a one-handed bludgeoning melee weapon and an off-hand piton/spike (Fighter bonus feat): standard-action touch attack drives piton into a Large+ foe for 1d4 + Str mod damage; if foe is >= 1 size larger, move-action Climb check (DC = foe's AC) on the same turn enters and rides in foe's space without AoO (lose Dex to AC; taking >= 10 damage requires Climb DC = damage to stay attached)."
+page = 45
+
+[[feats]]
+id = "Trap Engineer"
+name = "Trap Engineer"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 1 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+]
+summary = "After finding or triggering one trap in a dungeon, gain +2 on subsequent Search and Disable Device checks against traps in that dungeon, plus +4 on Reflex saves and +4 dodge bonus to AC against traps in that dungeon."
+page = 46
+
+[[feats]]
+id = "Trap Sensitivity"
+name = "Trap Sensitivity"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "pattern", value = "Elf%" }], min_count = 1 } },
+    { all = [
+      { special_ability = { prefixes = ["Trapfinding"], min_count = 1 } },
+      { variable = { name = "TrapSenseBonus", min = 2 } },
+    ] },
+  ] },
+]
+summary = "Passing within 5 ft. of a mechanical trap entitles you to an automatic Search check to notice it as if actively searching (does not apply to magic or spell traps)."
+page = 46
+
+[[feats]]
+id = "Tunnel Fighting"
+name = "Tunnel Fighting"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Take no squeezing penalty on attack rolls or AC (normally -4/-4) when fighting in or moving through tight spaces (Fighter bonus feat)."
+page = 46
+
+[[feats]]
+id = "Undermountain Tactics"
+name = "Undermountain Tactics"
+feat_types = ["Tactical", "Fighter"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [
+      { kind = "name", value = "Dwarf" },
+      { kind = "pattern", value = "Dwarf%" },
+      { kind = "name", value = "Gnome" },
+      { kind = "pattern", value = "Gnome%" },
+    ], min_count = 1 } },
+    { all = [
+      { total_bab = { min = 6 } },
+      { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+    ] },
+  ] },
+]
+summary = "Unlocks 3 tactical maneuvers (Fighter bonus feat): Stair King (hitting a foe from higher ground >= 2 times in a turn forces Balance DC 10 + Str mod or prone, or foe forfeits next move action to auto-pass); Tunnel Fighter (when melee-attacked with walls on >= 2 sides, gain +2 cover AC and block enemy line of sight while allies shoot through your space normally); Door Sentinel (fighting defensively across a doorway grants +4 vs. bull rush/trip and imposes -5/-10 on enemy Tumble checks past/through you for 1 round)."
+page = 46
+
+[[feats]]
+id = "Weapon and Torch"
+name = "Weapon and Torch"
+feat_types = ["General", "Style"]
+summary = "Full-round action while wielding a one-handed melee weapon and a lit torch (or lantern/sunrod/everburning torch): make 1 melee weapon attack; on hit, sweep the light across the foe's eyes for 1d6 fire damage (if heat-producing) and dazzle the foe for 1d4 rounds."
+page = 47
+
+[[feats]]
+id = "Font of Inspiration"
+name = "Font of Inspiration"
+feat_types = ["General"]
+repeatable = true
+summary = "Official WotC Dungeonscape Web Enhancement: gain +1 inspiration point on first selection, +2 on second (+3 total), +3 on third (+6 total), and +N on Nth selection; repeatable up to your Intelligence modifier times."
+page = 16
+requirements = [
+  { stat = { stat = "INT", min = 15 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "FontOfInspirationCount", expression = "max(1,FontOfInspirationSelections)" }, source = { source = "Dungeonscape Web Enhancement", reason = "Font of Inspiration count" } },
+  { phase = "feat", action = { action = "modify_variable", names = ["FactotumInspirationPoints"], expression = "FontOfInspirationCount*(FontOfInspirationCount+1)/2", source = { source = "Dungeonscape Web Enhancement", reason = "Font of Inspiration triangular progression (+1, +2, +3...)" } }, source = { source = "Dungeonscape Web Enhancement", reason = "Font of Inspiration" } },
+]
+

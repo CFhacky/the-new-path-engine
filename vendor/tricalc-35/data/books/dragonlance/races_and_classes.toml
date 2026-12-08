@@ -1,0 +1,1478 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragonlance Campaign Setting — Ch. 1 & Ch. 2: Krynnish Playable
+# Races, Base Classes, Class Variants & Prestige Classes (pp. 12–85)
+#
+# Cross-Book Canonical Disambiguation Notes:
+#   - Krynnish Minotaur, Centaur, Ogre, and Half-Ogre use setting-disambiguated
+#     IDs (`Minotaur (Krynn)`, `Centaur (Krynn)`, `Ogre (Krynn)`,
+#     `Half-Ogre (Krynn)`) to avoid colliding with `mm` and `races_of_destiny`.
+#   - Krynn's Dragon Rider prestige class uses `id = "Dragonrider (Krynn)"` to
+#     avoid colliding with `draconomicon`'s `Dragonrider`.
+#   - All monster HD pseudo-classes, `.MOD` entries, and internal Moon Magic /
+#     Order Secret ability tracker pools from `.lst` are stripped.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Krynnish Playable Races & Subraces (22, pp. 14–43, 217–220, 232)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Kender"
+name = "Kender"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Kender"]
+ability_adjustments = { STR = -2, DEX = 2, WIS = -2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kender luck" } } }, source = { source = "dragonlance", reason = "Kender luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Open Lock,Sleight of Hand,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kender nimble curiosity" } } }, source = { source = "dragonlance", reason = "Kender nimble curiosity" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kender Taunt" } } }, source = { source = "dragonlance", reason = "Kender Taunt" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Concentration", operation = "add", value = { numerator = -4, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Kender Lack of Focus" } } }, source = { source = "dragonlance", reason = "Kender Lack of Focus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fearlessness (Ex: immune to all magical and mundane fear effects)" }, source = { source = "dragonlance", reason = "Kender racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Taunt (Ex: +4 racial Bluff; opposed Bluff vs. Sense Motive provokes reckless attack at -1 attack and -1 AC for 1d4 rounds)" }, source = { source = "dragonlance", reason = "Kender racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (treat hoopak as a simple weapon; use Open Lock and Sleight of Hand untrained)" }, source = { source = "dragonlance", reason = "Kender racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Kenderspeak" }, source = { source = "dragonlance", reason = "Kender automatic languages" } },
+]
+summary = "Small Humanoid (Kender); +2 Dex, -2 Str, -2 Wis; speed 20 ft.; +1 racial bonus on all saves; Fearlessness (immune to magical and mundane fear); Taunt (+4 racial Bluff; provoke foe via Bluff vs. Sense Motive into -1 attack/-1 AC reckless assault); +2 racial Open Lock, Sleight of Hand (both usable untrained), and Spot; Lack of Focus (-4 Concentration); Weapon Familiarity (hoopak treated as simple); Automatic Languages: Common, Kenderspeak; Favored Class: Rogue; LA +0."
+page = 28
+
+[[races]]
+id = "Afflicted Kender"
+name = "Afflicted Kender"
+species_family = "Kender"
+branch_axis = "subrace"
+counts_as = ["Kender"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Kender"]
+ability_adjustments = { STR = -2, DEX = 2, WIS = -2 }
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kender luck" } } }, source = { source = "dragonlance", reason = "Kender luck" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Jump,Move Silently,Open Lock,Sleight of Hand,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Afflicted Kender stealth and survival" } } }, source = { source = "dragonlance", reason = "Afflicted Kender stealth and survival" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (treat hoopak as a simple weapon; use Open Lock and Sleight of Hand untrained)" }, source = { source = "dragonlance", reason = "Afflicted Kender racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Kenderspeak" }, source = { source = "dragonlance", reason = "Afflicted Kender automatic languages" } },
+]
+summary = "Small Humanoid (Kender) scarred by Dragon Overlord dragonfear; +2 Dex, -2 Str, -2 Wis; speed 20 ft.; +1 racial bonus on all saves; +2 racial Climb, Hide, Jump, Move Silently, Open Lock, Sleight of Hand (usable untrained), and Spot; Weapon Familiarity (hoopak); loses Fearlessness, Taunt, and Lack of Focus; Automatic Languages: Common, Kenderspeak; Favored Class: Rogue; LA +0."
+page = 30
+
+[[races]]
+id = "Tinker Gnome"
+name = "Tinker Gnome"
+species_family = "Gnome"
+branch_axis = "subrace"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, DEX = 2, INT = 2, WIS = -2 }
+favored_class = "Rogue"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy),Disable Device,Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Tinker Gnome guilds and keen ears" } } }, source = { source = "dragonlance", reason = "Tinker Gnome guilds and keen ears" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Guild Affiliation & Life Quest (+2 racial bonus on two guild-associated Craft, Knowledge, or Profession skills)" }, source = { source = "dragonlance", reason = "Tinker Gnome racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Attack vs. Kobolds and Goblinoids & +4 Dodge AC vs. Giants" }, source = { source = "dragonlance", reason = "Tinker Gnome combat training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "dragonlance", reason = "Tinker Gnome automatic languages" } },
+]
+summary = "Small Humanoid (Gnome, Minoi); +2 Dex, +2 Int, -2 Str, -2 Wis; speed 20 ft.; Low-light vision; +2 racial Craft (Alchemy), Disable Device, Listen, and two guild Craft/Knowledge/Profession skills; Life Quest; +1 racial attack vs. kobolds/goblinoids; +4 dodge AC vs. giants; Weapon Familiarity (gnome hooked hammer and gnomish inventions); no innate illusion SLAs; Automatic Languages: Common, Gnome; Favored Class: Rogue; LA +0."
+page = 22
+
+[[races]]
+id = "Mad Gnome"
+name = "Mad Gnome"
+species_family = "Gnome"
+branch_axis = "subrace"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Rogue"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disable Device,Listen,Open Lock", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Mad Gnome practical focus" } } }, source = { source = "dragonlance", reason = "Mad Gnome practical focus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Practical Tinker (+2 racial bonus on all Craft checks; builds compact, reliable mechanisms without complexity bloat)" }, source = { source = "dragonlance", reason = "Mad Gnome racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Attack vs. Kobolds and Goblinoids & +4 Dodge AC vs. Giants" }, source = { source = "dragonlance", reason = "Mad Gnome combat training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "dragonlance", reason = "Mad Gnome automatic languages" } },
+]
+summary = "Small Humanoid (Gnome, 'Thinker'); +2 Dex, -2 Str (no Wisdom penalty); speed 20 ft.; Low-light vision; Practical Tinker (+2 racial on all Craft, Disable Device, Listen, and Open Lock checks; devices function reliably without overengineered failure cascades); +1 attack vs. kobolds/goblinoids; +4 dodge AC vs. giants; Automatic Languages: Common, Gnome; Favored Class: Rogue; LA +0."
+page = 24
+
+[[races]]
+id = "Qualinesti Elf"
+name = "Qualinesti Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+favored_class = "Wizard"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Elven keen senses" } } }, source = { source = "dragonlance", reason = "Elven keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Qualinesti cosmopolitan diplomacy" } } }, source = { source = "dragonlance", reason = "Qualinesti cosmopolitan diplomacy" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment; automatic Search within 5 ft. of secret doors)" }, source = { source = "dragonlance", reason = "Qualinesti Elf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (longsword, rapier, longbow, composite longbow, shortbow, composite shortbow)" }, source = { source = "dragonlance", reason = "Qualinesti Elf weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven" }, source = { source = "dragonlance", reason = "Qualinesti Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf); +2 Dex, -2 Con; speed 30 ft.; Low-light vision; immune to magic sleep and +2 racial save vs. Enchantment; +1 racial Diplomacy with non-Silvanesti cultures; +2 racial Listen, Search, and Spot (automatic Search within 5 ft. of secret/concealed doors); proficient with longsword, rapier, longbow, and shortbow; Automatic Languages: Common, Elven; Favored Class: Wizard; LA +0."
+page = 20
+
+[[races]]
+id = "Silvanesti Elf"
+name = "Silvanesti Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2, INT = 2, CHA = -2 }
+favored_class = "Wizard"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana),Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Silvanesti arcane heritage and keen senses" } } }, source = { source = "dragonlance", reason = "Silvanesti arcane heritage and keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment; automatic Search within 5 ft. of secret doors)" }, source = { source = "dragonlance", reason = "Silvanesti Elf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (longsword, rapier, longbow, composite longbow, shortbow, composite shortbow)" }, source = { source = "dragonlance", reason = "Silvanesti Elf weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Elven" }, source = { source = "dragonlance", reason = "Silvanesti Elf automatic language" } },
+]
+summary = "Medium Humanoid (Elf); +2 Dex, +2 Int, -2 Con, -2 Cha; speed 30 ft.; Low-light vision; immune to magic sleep and +2 racial save vs. Enchantment; +2 racial Knowledge (Arcana), Listen, Search, and Spot (automatic Search within 5 ft.); proficient with longsword, rapier, longbow, and shortbow; Automatic Language: Elven (Bonus: Common, Draconic,Ergot, Sylvan); Favored Class: Wizard; LA +0."
+page = 18
+
+[[races]]
+id = "Kagonesti Elf"
+name = "Kagonesti Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, INT = -2 }
+favored_class = "Ranger"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Listen,Search,Spot,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kagonesti wilderness kinship" } } }, source = { source = "dragonlance", reason = "Kagonesti wilderness kinship" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elven Immunities (immune to magic sleep; +2 racial save vs. Enchantment; automatic Search within 5 ft. of secret doors)" }, source = { source = "dragonlance", reason = "Kagonesti Elf racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (shortspear, dagger, shortbow, composite shortbow, longbow, composite longbow)" }, source = { source = "dragonlance", reason = "Kagonesti Elf weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Elven" }, source = { source = "dragonlance", reason = "Kagonesti Elf automatic language" } },
+]
+summary = "Medium Humanoid (Elf, Wild Elf of Krynn); +2 Dex, -2 Int; speed 30 ft.; Low-light vision; immune to magic sleep and +2 racial save vs. Enchantment; +2 racial Handle Animal, Listen, Search, Spot, and Survival; proficient with shortspear, dagger, longbow, and shortbow; Automatic Language: Elven (Bonus: Common,Ergot, Goblin, Sylvan); Favored Class: Ranger; LA +0."
+page = 21
+
+[[races]]
+id = "Dargonesti Elf"
+name = "Dargonesti Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Aquatic", "Elf"]
+ability_adjustments = { STR = 2, DEX = 2, CHA = -2 }
+favored_class = "Ranger"
+vision = ["Superior Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 40, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Dargonesti swim speed" } } }, source = { source = "dragonlance", reason = "Dargonesti swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Dargonesti swim speed racial bonus" } } }, source = { source = "dragonlance", reason = "Dargonesti swim speed racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Dargonesti keen senses" } } }, source = { source = "dragonlance", reason = "Dargonesti keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Amphibious & Deep-Sea Vision (breathe water and air equally; see 4x human range in starlight/underwater)" }, source = { source = "dragonlance", reason = "Dargonesti racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su: assume porpoise form as polymorph up to 1 hour/level per day)" }, source = { source = "dragonlance", reason = "Dargonesti racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (trident, net, rapier, shortspear) & Elven Immunities" }, source = { source = "dragonlance", reason = "Dargonesti weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Dargonesti|Elven" }, source = { source = "dragonlance", reason = "Dargonesti automatic languages" } },
+]
+summary = "Medium Humanoid (Aquatic, Elf; Deep Sea Elf); +2 Str, +2 Dex, -2 Cha; speed 30 ft., swim 40 ft. (+8 racial Swim, always take 10, run straight); Amphibious; Superior Low-light vision (4x human); Alternate Form (Su: transform into porpoise); immune to magic sleep, +2 save vs. Enchantment; +2 Listen, Search, Spot; proficient with trident, net, rapier, and shortspear; Favored Class: Ranger; LA +1."
+page = 21
+
+[[races]]
+id = "Dimernesti Elf"
+name = "Dimernesti Elf"
+species_family = "Elf"
+branch_axis = "environmental"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Aquatic", "Elf"]
+ability_adjustments = { DEX = 2, INT = 2, WIS = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Superior Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Untyped", source = { source = "dragonlance", reason = "Dimernesti swim speed" } } }, source = { source = "dragonlance", reason = "Dimernesti swim speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Dimernesti swim speed racial bonus" } } }, source = { source = "dragonlance", reason = "Dimernesti swim speed racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Dimernesti keen senses" } } }, source = { source = "dragonlance", reason = "Dimernesti keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Amphibious & Shoal Vision (breathe water and air equally; see 4x human range in dim/underwater light)" }, source = { source = "dragonlance", reason = "Dimernesti racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su: assume sea otter form as polymorph up to 1 hour/level per day)" }, source = { source = "dragonlance", reason = "Dimernesti racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (trident, net, shortspear) & Elven Immunities" }, source = { source = "dragonlance", reason = "Dimernesti weapon training" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dimernesti|Elven" }, source = { source = "dragonlance", reason = "Dimernesti automatic languages" } },
+]
+summary = "Medium Humanoid (Aquatic, Elf; Shoal Sea Elf); +2 Dex, +2 Int, -2 Wis, -2 Cha; speed 30 ft., swim 30 ft. (+8 racial Swim, always take 10, run straight); Amphibious; Superior Low-light vision (4x human); Alternate Form (Su: transform into sea otter); immune to magic sleep, +2 save vs. Enchantment; +2 Listen, Search, Spot; proficient with trident, net, and shortspear; Favored Class: Fighter; LA +1."
+page = 22
+
+[[races]]
+id = "Hill Dwarf (Neidar)"
+name = "Hill Dwarf (Neidar)"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Appraise,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Neidar surface craft and hillcraft" } } }, source = { source = "dragonlance", reason = "Neidar surface craft and hillcraft" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Traits (Stonecunning +2, Stability +4, +2 saves vs. poison and spells/SLAs, +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants, +2 Craft [stone/metal], Weapon Familiarity [dwarven waraxe/urgrosh], speed unreduced by armor/load)" }, source = { source = "dragonlance", reason = "Hill Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "dragonlance", reason = "Hill Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf; Neidar clan); +2 Con, -2 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 60 ft.; Stonecunning (+2), Stability (+4), +2 saves vs. poison and spells/SLAs, +1 attack vs. goblinoids/orcs, +4 dodge AC vs. giants, +2 racial Survival and Appraise/Craft (stone/metal), Weapon Familiarity (dwarven waraxe, dwarven urgrosh); Automatic Languages: Common, Dwarven; Favored Class: Fighter; LA +0."
+page = 15
+
+[[races]]
+id = "Mountain Dwarf (Hylar/Daewar)"
+name = "Mountain Dwarf (Hylar/Daewar)"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Armorsmithing),Craft (Weaponsmithing),Knowledge (Architecture and Engineering)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Thorbardin mountain clan mastery" } } }, source = { source = "dragonlance", reason = "Thorbardin mountain clan mastery" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Traits (Stonecunning +2, Stability +4, +2 saves vs. poison and spells/SLAs, +1 attack vs. goblinoids/derro/dark dwarves, +4 dodge AC vs. giants, Weapon Familiarity [dwarven waraxe/urgrosh], speed unreduced by armor/load)" }, source = { source = "dragonlance", reason = "Mountain Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "dragonlance", reason = "Mountain Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf; Thorbardin Hylar, Daewar, and Klar clans); +2 Con, -2 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 60 ft.; Stonecunning (+2), Stability (+4), +2 saves vs. poison and spells/SLAs, +2 racial Craft (stone/metal) and Knowledge (Architecture and Engineering), +1 attack vs. goblinoids/orcs, +4 dodge AC vs. giants, Weapon Familiarity (dwarven waraxe, urgrosh); Favored Class: Fighter; LA +0."
+page = 14
+
+[[races]]
+id = "Dark Dwarf (Zhakar)"
+name = "Dark Dwarf (Zhakar)"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -4 }
+favored_class = "Fighter"
+vision = ["Darkvision (120 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Dark Dwarf subterranean stealth" } } }, source = { source = "dragonlance", reason = "Dark Dwarf subterranean stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: dazzled -1 attack in bright sunlight or daylight spell)" }, source = { source = "dragonlance", reason = "Dark Dwarf light sensitivity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dark Dwarven Resilience (+2 saves vs. poison, disease, and spells/SLAs; immunity to paralysis and phantasms; Stonecunning +2; Stability +4; speed unreduced by armor/load)" }, source = { source = "dragonlance", reason = "Dark Dwarf racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "dragonlance", reason = "Dark Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf; Zhakar, Theiwar, and Daergar deep clans); +2 Con, -4 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 120 ft.; Light Sensitivity (dazzled in bright sunlight); +2 racial Hide and Move Silently (+4 underground); immunity to paralysis and phantasms; +2 saves vs. poison, disease, and spells/SLAs; Stonecunning (+2) and Stability (+4); Favored Class: Fighter; LA +0."
+page = 16
+
+[[races]]
+id = "Gully Dwarf (Aghar)"
+name = "Gully Dwarf (Aghar)"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf", "Gully"]
+ability_adjustments = { DEX = 2, CON = 2, INT = -4, CHA = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist,Hide,Move Silently,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Gully Dwarf scavenging survival" } } }, source = { source = "dragonlance", reason = "Gully Dwarf scavenging survival" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Filth Hardened (+4 racial bonus on Fortitude saves against disease and poison)" }, source = { source = "dragonlance", reason = "Gully Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pitiable Groveling (+4 circumstance bonus on Bluff/Diplomacy checks made solely to appear harmless and avoid violence)" }, source = { source = "dragonlance", reason = "Gully Dwarf racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gullytalk" }, source = { source = "dragonlance", reason = "Gully Dwarf automatic languages" } },
+]
+summary = "Small Humanoid (Dwarf, Gully; Aghar); +2 Dex, +2 Con, -4 Int (min 3), -2 Cha; speed 20 ft.; Darkvision 60 ft.; +2 racial Escape Artist, Hide (+4 size), Move Silently, and Survival; +4 racial Fortitude save vs. disease and poison; Pitiable Groveling (+4 Bluff/Diplomacy to appear beneath notice); Automatic Languages: Common, Gullytalk; Favored Class: Rogue; LA +0."
+page = 16
+
+[[races]]
+id = "Minotaur (Krynn)"
+name = "Minotaur (Krynn)"
+species_family = "Minotaur"
+branch_axis = "subrace"
+counts_as = ["Minotaur"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Minotaur"]
+ability_adjustments = { STR = 4, DEX = -2, INT = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Krynnish Minotaur natural armor" } } }, source = { source = "dragonlance", reason = "Krynnish Minotaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Swim,Use Rope", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Krynnish Minotaur seafaring heritage" } } }, source = { source = "dragonlance", reason = "Krynnish Minotaur seafaring heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Gore Attack (1d6 piercing + Str primary, or -5 secondary; deals 2d6 + 1.5x Str on a charge)" }, source = { source = "dragonlance", reason = "Krynnish Minotaur horns" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Cunning & Keen Nose (+2 Search/Spot/Survival to follow tracks; immune to maze spells and never becomes lost)" }, source = { source = "dragonlance", reason = "Krynnish Minotaur racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Kothian" }, source = { source = "dragonlance", reason = "Krynnish Minotaur automatic languages" } },
+]
+summary = "Medium Humanoid (Minotaur of Mithas and Kothas); +4 Str, -2 Dex, -2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +2 natural armor; Gore 1d6 (2d6 + 1.5x Str on charge); +2 racial Intimidate, Swim, and Use Rope; Natural Cunning (immune to maze, never lost, +2 Search/Spot); Automatic Languages: Common, Kothian; Favored Class: Fighter; LA +0."
+page = 42
+
+[[races]]
+id = "Irda"
+name = "Irda"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { CON = -2, INT = 2, CHA = 2 }
+favored_class = "Wizard"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disguise,Knowledge (Arcana),Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Irda ancient sorcery and shapeshifting" } } }, source = { source = "dragonlance", reason = "Irda ancient sorcery and shapeshifting" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Change Shape (Su: assume any Small to Large humanoid form 3/day as alter self, +10 Disguise)" }, source = { source = "dragonlance", reason = "Irda racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Irda Spell-Like Abilities (Sp, CL = character level: 1/day darkness, detect thoughts, flare, silent image; +2 racial save vs. spells)" }, source = { source = "dragonlance", reason = "Irda racial SLAs" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|High Ogre" }, source = { source = "dragonlance", reason = "Irda automatic languages" } },
+]
+summary = "Medium Humanoid (Shapechanger; High Ogre of Krynn); +2 Int, +2 Cha, -2 Con; speed 30 ft.; Low-light vision; Change Shape (Su: Small–Large humanoid 3/day as alter self); SLAs (1/day darkness, detect thoughts, flare, silent image; CL = level); +2 racial save vs. spells; +2 Disguise, Knowledge (Arcana), and Spellcraft; Automatic Languages: Common, High Ogre; Favored Class: Wizard; LA +2."
+page = 38
+
+[[races]]
+id = "Half-Ogre (Krynn)"
+name = "Half-Ogre (Krynn)"
+species_family = "Half-Ogre"
+branch_axis = "subrace"
+counts_as = ["Half-Ogre", "Ogre", "Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Half-Ogre"]
+ability_adjustments = { STR = 4, CON = 2, INT = -2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Krynnish Half-Ogre tough hide" } } }, source = { source = "dragonlance", reason = "Krynnish Half-Ogre tough hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ogre & Human Blood (counts as both Ogre/Giant and Human for race-specific effects and prerequisites)" }, source = { source = "dragonlance", reason = "Half-Ogre racial trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Ogre" }, source = { source = "dragonlance", reason = "Half-Ogre automatic languages" } },
+]
+summary = "Medium Giant (Half-Ogre of Ansalon); +4 Str, +2 Con, -2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +1 natural armor; Giant & Human Blood; qualifies for Hulking Brute; Automatic Languages: Common, Ogre (Bonus: Goblin, High Ogre, Kothian); Favored Class: Fighter; LA +1."
+page = 41
+
+[[races]]
+id = "Ogre (Krynn)"
+name = "Ogre (Krynn)"
+species_family = "Ogre"
+branch_axis = "subrace"
+counts_as = ["Ogre"]
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Ogre"]
+ability_adjustments = { STR = 10, DEX = -2, CON = 4, INT = -4, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Krynnish Ogre natural armor" } } }, source = { source = "dragonlance", reason = "Krynnish Ogre natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Ogre" }, source = { source = "dragonlance", reason = "Krynnish Ogre automatic languages" } },
+]
+summary = "Large Giant (Ogre of Blode and Kern; 10-ft. space/reach); 4d8 RHD + LA +2; +10 Str, -2 Dex, +4 Con, -4 Int, -4 Cha; speed 40 ft.; Darkvision 60 ft., Low-light vision; +5 natural armor; proficient with simple weapons, greatclub, light/medium armor; Automatic Languages: Common, Ogre; Favored Class: Barbarian."
+page = 40
+
+[[races]]
+id = "Centaur (Krynn)"
+name = "Centaur (Krynn)"
+species_family = "Centaur"
+branch_axis = "subrace"
+counts_as = ["Centaur"]
+size = "L"
+speed_feet = 50
+creature_type = "Monstrous Humanoid"
+subtypes = ["Centaur"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 4, INT = -2, WIS = 2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Krynnish Centaur natural armor" } } }, source = { source = "dragonlance", reason = "Krynnish Centaur natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Hoof Attacks (1d6 + Str/2) & Woodland Stride (Abanasinian/Wendle forest stride through natural undergrowth)" }, source = { source = "dragonlance", reason = "Krynnish Centaur racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Sylvan" }, source = { source = "dragonlance", reason = "Krynnish Centaur automatic languages" } },
+]
+summary = "Large Monstrous Humanoid (Abanasinian/Wendle Centaur; 10-ft. space, 5-ft. reach); 4d8 RHD + LA +2; +8 Str, +4 Dex, +4 Con, -2 Int, +2 Wis; speed 50 ft.; Darkvision 60 ft.; +3 natural armor; 2 hooves 1d6; Woodland Stride; Automatic Languages: Common, Elven, Sylvan; Favored Class: Ranger."
+page = 32
+
+[[races]]
+id = "Baaz Draconian"
+name = "Baaz Draconian"
+species_family = "Draconian"
+branch_axis = "subrace"
+counts_as = ["Draconian"]
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Draconian"]
+ability_adjustments = { CON = 2, INT = -2, WIS = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 12
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Baaz Draconian natural armor" } } }, source = { source = "dragonlance", reason = "Baaz Draconian natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Draconian Traits (Glide 20 ft./5 ft. fall negating fall damage, Run x4 on all fours, SR 6 + class level, immune to disease/sleep/paralysis, Low Metabolism, Inspired by Dragons +1)" }, source = { source = "dragonlance", reason = "Baaz Draconian traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Weapons (2 claws 1d4, bite 1d4) & Petrifying Death Throes (Su: turns to stone on death, trapping slashing/piercing melee weapon on failed Reflex DC 10 + 1/2 HD + Con mod for 1d4 min)" }, source = { source = "dragonlance", reason = "Baaz Draconian death throes" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "dragonlance", reason = "Baaz Draconian automatic languages" } },
+]
+summary = "Medium Dragon (Draconian; brass-egg infantry); 2d12 RHD + LA +1; +2 Con, -2 Int, -2 Wis; speed 30 ft. (run x4 on all fours, Glide); Darkvision 60 ft., Low-light vision; +2 natural armor; 2 claws 1d4 + bite 1d4; SR 6 + class level; immune to sleep, paralysis, and disease; Petrifying Death Throes (traps slashing/piercing melee weapon on failed Reflex save); Favored Class: Rogue."
+page = 34
+
+[[races]]
+id = "Kapak Draconian"
+name = "Kapak Draconian"
+species_family = "Draconian"
+branch_axis = "subrace"
+counts_as = ["Draconian"]
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Draconian"]
+ability_adjustments = { DEX = 2, CON = 2, INT = -2, WIS = -2 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 12
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Kapak Draconian natural armor" } } }, source = { source = "dragonlance", reason = "Kapak Draconian natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "dragonlance", reason = "Kapak Draconian stealth" } } }, source = { source = "dragonlance", reason = "Kapak Draconian stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Venomous/Acidic Saliva (Ex: standard action lick coats bladed weapon for 3 rounds: male paralysis poison [Fort DC 11 + Con mod, 1d6/2d6 Dex] or female healing/acid saliva) & Acid Immunity" }, source = { source = "dragonlance", reason = "Kapak Draconian saliva" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Draconian Traits (Glide, Run x4, SR 7 + class level, immune to acid/disease/sleep/paralysis) & Acid Pool Death Throes (10-ft. pool deals 1d6 acid/rd for 1d6 rds)" }, source = { source = "dragonlance", reason = "Kapak Draconian death throes" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "dragonlance", reason = "Kapak Draconian automatic languages" } },
+]
+summary = "Medium Dragon (Draconian; copper-egg assassin); 2d12 RHD + LA +1; +2 Dex, +2 Con, -2 Int, -2 Wis; speed 30 ft. (run x4, Glide); Darkvision 60 ft., Low-light vision; +3 natural armor; bite 1d4; Envenomed Saliva (coat weapon as standard action); Acid Immunity; SR 7 + class level; +2 Hide/Move Silently; Acid Pool Death Throes (1d6 acid/rd in 10-ft. radius for 1d6 rds); Favored Class: Rogue."
+page = 36
+
+[[races]]
+id = "Bozak Draconian"
+name = "Bozak Draconian"
+species_family = "Draconian"
+branch_axis = "subrace"
+counts_as = ["Draconian"]
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Draconian"]
+ability_adjustments = { STR = 2, INT = 2, CHA = 2 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 12
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "dragonlance", reason = "Bozak Draconian natural armor" } } }, source = { source = "dragonlance", reason = "Bozak Draconian natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Innate Sorcery (casts spells as a 4th-level Sorcerer; stacks with Sorcerer class levels)" }, source = { source = "dragonlance", reason = "Bozak Draconian spellcasting" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Draconian Traits (Glide, Run x4, SR 13 + class level, immune to disease/sleep/paralysis, +2 save vs. mind-affecting) & Bone-Blast Death Throes (10-ft. burst 2d6 force, Reflex halves)" }, source = { source = "dragonlance", reason = "Bozak Draconian death throes" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "dragonlance", reason = "Bozak Draconian automatic languages" } },
+]
+summary = "Medium Dragon (Draconian; bronze-egg war-mage); 4d12 RHD + LA +3 (CR 5); +2 Str, +2 Int, +2 Cha; speed 30 ft. (run x4, Glide); Darkvision 60 ft., Low-light vision; +6 natural armor; 2 claws 1d4 + bite 1d6; casts spells as 4th-level Sorcerer; SR 13 + class level; immune to sleep, paralysis, and disease; Explosive Bone Death Throes (2d6 force in 10-ft. radius, Reflex halves); Favored Class: Sorcerer."
+page = 218
+
+[[races]]
+id = "Tarmak"
+name = "Tarmak"
+species_family = "Human"
+branch_axis = "subrace"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+favored_class = "Barbarian"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+bonus_first_level_feat = true
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Ithin'carthian Brute-Man Culture (craft and wear blue Tarmak War Paint granting +5 natural armor and fast healing)" }, source = { source = "dragonlance", reason = "Tarmak cultural trait" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Tarmak" }, source = { source = "dragonlance", reason = "Tarmak automatic language" } },
+]
+summary = "Medium Humanoid (Human; Brute-Men of Ithin'carthia); speed 30 ft.; 1 bonus feat at 1st level and +1 skill point/level (x4 at 1st); trained in alchemical blue Tarmak War Paint; Automatic Language: Tarmak (Bonus: Common, Ergot); Favored Class: Barbarian; LA +0."
+page = 232
+
+# ------------------------------------------------------------------------------
+# Section 2: Krynnish Base Classes (3: Mariner, Mystic, Noble)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Mariner"
+name = "Mariner"
+zh_name = "水手"
+description = "Full-BAB d8 Krynnish seafaring swashbuckler and shipboard brawler combining Sailor Lore, scaling Seamanship (+1 to +5), five Mariner bonus feats, full-round Dirty Strike (+1d4 to +5d4), and adjacent-ally Back-to-Back dodge AC (+1 to +5)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Escape Artist",
+  "Gather Information",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Listen",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+feat_pools = [
+  { id = "mariner_bonus", name = "Mariner Bonus Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["General", "Fighter"], allowed_feats = ["Acrobatic", "Agile", "Athletic", "Combat Expertise", "Combat Reflexes", "Dodge", "Endurance", "Great Captain", "Improved Disarm", "Improved Feint", "Improved Initiative", "Improved Trip", "Improved Unarmed Strike", "Mobility", "Old Salt", "Point Blank Shot", "Quick Draw", "Rapid Reload", "Spring Attack", "Two-Weapon Defense", "Two-Weapon Fighting", "Weapon Finesse", "Whirlwind Attack"] },
+]
+page = 13
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, anchor = "sailor_lore", name = "Sailor Lore & Seamanship +1", summary = "Ex: Make Sailor Lore checks (1d20 + Mariner level + Int mod) to recall port rumors, sea legends, ships, and coastal notables; +1 competence bonus on Balance, Climb, Profession (Sailor), Swim, and Use Rope checks (+2 at L5, +3 at L9, +4 at L12, +5 at L16)." },
+  { level = 1, anchor = "mariner_bonus_1", name = "Bonus Feat", summary = "Select a bonus feat from the Mariner bonus feat list (must meet prerequisites); gain additional bonus feats at L5, L10, L15, and L20." },
+  { level = 2, anchor = "dirty_strike", name = "Dirty Strike +1d4", summary = "Ex: Make a single melee attack as a full-round action to deal +1d4 bonus damage against foes discernible to precision strikes (+2d4 at L6, +3d4 at L10, +4d4 at L14, +5d4 at L18)." },
+  { level = 4, anchor = "back_to_back", name = "Back-to-Back +1", summary = "Ex: Gain +1 dodge bonus to AC when adjacent to an ally while fighting defensively, using Combat Expertise, or taking total defense (+2 at L8, +3 at L12, +4 at L16, +5 at L20)." },
+  { level = 5, name = "Bonus Feat & Seamanship +2", summary = "Gain 2nd Mariner bonus feat; Seamanship rises to +2." },
+  { level = 6, name = "Dirty Strike +2d4", summary = "Dirty Strike bonus damage rises to +2d4." },
+  { level = 8, name = "Back-to-Back +2", summary = "Back-to-Back dodge bonus to AC rises to +2." },
+  { level = 9, name = "Seamanship +3", summary = "Seamanship competence bonus rises to +3." },
+  { level = 10, name = "Bonus Feat & Dirty Strike +3d4", summary = "Gain 3rd Mariner bonus feat; Dirty Strike rises to +3d4." },
+  { level = 12, name = "Back-to-Back +3 & Seamanship +4", summary = "Back-to-Back rises to +3; Seamanship rises to +4." },
+  { level = 14, name = "Dirty Strike +4d4", summary = "Dirty Strike bonus damage rises to +4d4." },
+  { level = 15, name = "Bonus Feat", summary = "Gain 4th Mariner bonus feat." },
+  { level = 16, name = "Back-to-Back +4 & Seamanship +5", summary = "Back-to-Back rises to +4; Seamanship reaches +5." },
+  { level = 18, name = "Dirty Strike +5d4", summary = "Dirty Strike bonus damage reaches +5d4." },
+  { level = 20, name = "Bonus Feat & Back-to-Back +5", summary = "Gain 5th Mariner bonus feat; Back-to-Back reaches +5." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Mystic"
+name = "Mystic"
+zh_name = "神秘学者"
+description = "Spontaneous 9-level Krynnish divine spellcaster channeling inner spiritual 'Power of the Heart' from the Cleric spell list plus 1 chosen Domain (granted power and 1 bonus known domain spell at each spell level 1–9; Wis-based slots/DCs, or Cha/Int via Dynamic/Academic Priest)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 47
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, anchor = "spells", name = "Spontaneous Divine Spellcasting", summary = "Spontaneously casts known divine spells from the Cleric spell list (Wis-based bonus slots, minimum score 10 + spell level, and save DCs; compatible with Dynamic Priest [Cha] or Academic Priest [Int]); swap 1 known spell at L4 and every even level." },
+  { level = 1, anchor = "domain", name = "Mystic Domain (1 Domain)", summary = "Select one Cleric or Mystic domain (any except Magic): gain its granted power and add its 1st–9th domain spells as bonus spells known (Sun domain grants 1/day undead-destroying Sunburst instead of Turn Undead; Necromancy domain grants Rebuke Undead 3 + Cha mod/day)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+save_dc_ability = "WIS"
+list_access = [
+  { at_level = 1, list = "Cleric", divine_unless_on = [], target_class = "Mystic", power = "divine" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Noble"
+name = "Noble"
+zh_name = "贵族"
+description = "Krynnish aristocratic PC base class (d8, 3/4 BAB, Good Reflex and Will) wielding noble Favor (+1 to +5), Inspire Confidence (+2 morale on skills/attacks/saves 1/day to 5/day), tactical Coordinate (+1 to +5 Aid Another), and Inspire Greatness (1 to 4 allies)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Handle Animal",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "TYPE.Perform",
+  "Ride",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+]
+page = 50
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and shields (except tower shields)." },
+  { level = 1, anchor = "bonus_class_skill", name = "Bonus Class Skill & Noble Birth", summary = "Designate any one cross-class skill as a permanent Noble class skill at 1st level; begins play with aristocratic signet/pedigree." },
+  { level = 1, anchor = "favor", name = "Favor +1", summary = "Ex: 1/week make a Favor check (1d20 + Favor bonus; DC 10–25) to call upon contacts, family, or institutions for resources, safe passage, or information (+2 at L3, +3 at L7, +4 at L12, +5 at L16)." },
+  { level = 2, anchor = "inspire_confidence", name = "Inspire Confidence 1/day", summary = "Ex: Full-round action inspires allies within 30 ft. for 5 rounds (+ Cha mod rounds) with +2 morale bonus on skill checks, ability checks, attack rolls, and saving throws (or imposes -2 morale penalty on enemies failing Will DC 10 + 1/2 Noble level + Cha mod); rises to 2/day at L5, 3/day at L9, 4/day at L13, 5/day at L17." },
+  { level = 3, name = "Favor +2", summary = "Favor check bonus rises to +2." },
+  { level = 4, anchor = "coordinate", name = "Coordinate +1", summary = "Ex: Full-round action directs allies within 30 ft. performing a shared task or Aid Another, adding +1 competence bonus (+2 at L8, +3 at L13, +4 at L18, +5 at L20) for Cha mod rounds." },
+  { level = 5, name = "Inspire Confidence 2/day", summary = "Inspire Confidence usable 2/day." },
+  { level = 7, name = "Favor +3", summary = "Favor check bonus rises to +3." },
+  { level = 8, name = "Coordinate +2", summary = "Coordinate competence bonus rises to +2." },
+  { level = 9, name = "Inspire Confidence 3/day", summary = "Inspire Confidence usable 3/day." },
+  { level = 11, anchor = "inspire_greatness", name = "Inspire Greatness (1 Ally)", summary = "Ex: 1/day inspire 1 ally within 30 ft. (plus +1 ally at L14, L17, and L20) with +2 bonus Hit Dice (d10s + Con), +2 competence bonus on attacks, and +1 morale bonus on Fortitude saves for 5 + Cha mod rounds." },
+  { level = 12, name = "Favor +4", summary = "Favor check bonus rises to +4." },
+  { level = 13, name = "Coordinate +3 & Inspire Confidence 4/day", summary = "Coordinate rises to +3; Inspire Confidence usable 4/day." },
+  { level = 14, name = "Inspire Greatness (2 Allies)", summary = "Inspire Greatness affects up to 2 allies." },
+  { level = 16, name = "Favor +5", summary = "Favor check bonus reaches +5." },
+  { level = 17, name = "Inspire Confidence 5/day & Inspire Greatness (3 Allies)", summary = "Inspire Confidence usable 5/day; Inspire Greatness affects up to 3 allies." },
+  { level = 18, name = "Coordinate +4", summary = "Coordinate competence bonus rises to +4." },
+  { level = 20, name = "Coordinate +5 & Inspire Greatness (4 Allies)", summary = "Coordinate reaches +5; Inspire Greatness affects up to 4 allies." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: DLCS Prestige Classes (13, pp. 56–85)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Wizard of High Sorcery"
+name = "Wizard of High Sorcery"
+zh_name = "高阶巫师"
+description = "10-level full-progression (10/10) Krynnish arcane prestige class sworn to the White (Solinari), Red (Lunitari), or Black (Nuitari) Robes after surviving the Test of High Sorcery, mastering Moon Magic, Enhanced Specialization, Arcane Research (+1 to +5), and four Order Secrets."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Speak Language",
+  "Spellcraft",
+]
+requirements = [
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 71
+features = [
+  { level = 1, name = "Order of High Sorcery & Moon Magic", summary = "Join White Robes (Good; Solinari, Abjuration/Divination focus), Red Robes (Neutral; Lunitari, Illusion/Transmutation focus), or Black Robes (Evil; Nuitari, Enchantment/Necromancy focus); patron moon phase modifies arcane CL and save DCs (+1/+1 at High Sanction, +2/+2 at Night of the Eye, -1/-1 at Low Sanction); +1 level of existing arcane spellcasting class at every level (1–10)." },
+  { level = 1, name = "Enhanced Specialization, Item of Power & Tower Resources", summary = "Gain +1 bonus to spell save DCs and +1 bonus on saves vs. your Order's favored arcane school (plus 1 prohibited opposing school if not already specialized); receive a bonded Item of Power from the Test of High Sorcery and access to Tower of Wayreth libraries." },
+  { level = 2, name = "Arcane Research +1", summary = "Ex: +1 competence bonus (+2 at L4, +3 at L6, +4 at L8, +5 at L10) on Spellcraft checks to research new spells, decipher arcane scripts, and craft magic items." },
+  { level = 3, name = "Order Secret (1st)", summary = "Master 1st arcane Order Secret from your Robe's five secrets: White (Magic of Defense, Radiance, Resistance, Sustenance, or Truth), Red (Magic of Change, Deception, Independence, Mystery, or Purity), or Black (Magic of Betrayal, Darkness, Fear, Hunger, or Pain)." },
+  { level = 4, name = "Arcane Research +2", summary = "Arcane Research competence bonus rises to +2." },
+  { level = 5, name = "Order Secret (2nd)", summary = "Master a 2nd Order Secret from your Robe." },
+  { level = 6, name = "Arcane Research +3", summary = "Arcane Research competence bonus rises to +3." },
+  { level = 7, name = "Order Secret (3rd)", summary = "Master a 3rd Order Secret from your Robe." },
+  { level = 8, name = "Arcane Research +4", summary = "Arcane Research competence bonus rises to +4." },
+  { level = 9, name = "Order Secret (4th)", summary = "Master a 4th Order Secret from your Robe." },
+  { level = 10, name = "Arcane Research +5 & Conclave Mastery", summary = "Arcane Research reaches +5; eligible for seat on the Conclave of Wizards." },
+]
+[classes.magic]
+entry_states = ["Survived the Test of High Sorcery at a Tower of High Sorcery"]
+
+[[classes]]
+id = "Knight of the Crown"
+name = "Knight of the Crown"
+zh_name = "王冠骑士"
+description = "10-level full-BAB d10 Solamnic Order of Loyalty prestige class upholding the Oath and the Measure through Strength of Honor (+4 Str), Knightly Courage, Heroic Initiative, Fight to the Death, Armored Mobility, and Crown of Knighthood."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+]
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 3 } },
+  { base_save = { save = "Fortitude", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 2 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }, { name = "Ride", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Honor-Bound" }], excluded = [], min_count = 1 } },
+  { armor_prof = { categories = ["heavy"] } },
+]
+page = 56
+features = [
+  { level = 1, name = "Strength of Honor 1/day & Knightly Courage +1", summary = "Su: Free action grants +4 enhancement bonus to Strength for 3 + Cha mod rounds 1/day (2/day at L5, 3/day at L8); +1 morale bonus on saves vs. fear (+2 at L3, +3 at L6, +4 at L9)." },
+  { level = 2, name = "Heroic Initiative +1", summary = "Ex: +1 competence bonus on Initiative checks (+2 at L5, +3 at L8)." },
+  { level = 3, name = "Fight to the Death & Knightly Courage +2", summary = "Gain Diehard as a bonus feat; Knightly Courage rises to +2." },
+  { level = 4, name = "Honorable Will", summary = "Su: +2 morale bonus on Will saves against enchantment spells and effects." },
+  { level = 5, name = "Strength of Honor 2/day & Heroic Initiative +2", summary = "Strength of Honor 2/day; Heroic Initiative +2." },
+  { level = 6, name = "Might of Honor 1/day & Knightly Courage +3", summary = "Su: 1/day add Cha bonus (min +1) to melee attack and damage rolls for 1 round; Knightly Courage +3." },
+  { level = 7, name = "Armored Mobility", summary = "Ex: Reduce armor check penalty of medium/heavy armor by 2 and treat heavy armor as medium for movement speed." },
+  { level = 8, name = "Strength of Honor 3/day & Heroic Initiative +3", summary = "Strength of Honor 3/day; Heroic Initiative +3." },
+  { level = 9, name = "Aura of Courage & Knightly Courage +4", summary = "Su: Immune to fear; allies within 10 ft. gain +4 morale bonus on saves vs. fear." },
+  { level = 10, name = "Crown of Knighthood", summary = "Su: Gain DR 5/evil and automatic confirmation of critical threats against evil dragons and evil outsiders." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Diehard" },
+]
+entry_states = ["Sworn into the Knights of Solamnia as Squire of the Crown"]
+
+[[classes]]
+id = "Knight of the Sword"
+name = "Knight of the Sword"
+zh_name = "圣剑骑士"
+description = "10-level 3/4-BAB d8 Solamnic Order of Kiri-Jolith prestige class advancing full divine spellcasting (10/10) alongside Smite Evil, Turn Undead, Aura of Courage, and Soul of Knighthood."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+]
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 6 } },
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 2 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Diehard" }, { kind = "name", value = "Endurance" }, { kind = "name", value = "Honor-Bound" }], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 57
+features = [
+  { level = 1, name = "Aura of Good, Smite Evil 1/day & Spells per Day (+1 Divine)", summary = "Ex/Su: Radiate Paladin Aura of Good; Smite Evil 1/day (+Cha to attack, +Knight of the Sword level to damage; 2/day at L5, 3/day at L9; stacks with Paladin); +1 level of existing divine spellcasting class at every level (1–10)." },
+  { level = 2, name = "Turn Undead", summary = "Su: Channel Kiri-Jolith's light to Turn Undead as a Cleric of (class level - 1), or stack levels with existing Turn Undead classes." },
+  { level = 3, name = "Aura of Courage", summary = "Su: Immune to fear; allies within 10 ft. gain +4 morale bonus on saves vs. fear." },
+  { level = 5, name = "Smite Evil 2/day", summary = "Smite Evil usable 2/day." },
+  { level = 9, name = "Smite Evil 3/day", summary = "Smite Evil usable 3/day." },
+  { level = 10, name = "Soul of Knighthood", summary = "Su/Sp: Any melee weapon you wield counts as good-aligned/holy for overcoming damage reduction; invoke Holy Aura 1/day (CL = character level)." },
+]
+[classes.magic]
+entry_states = ["Member of the Order of the Crown passing the Trial of the Sword"]
+
+[[classes]]
+id = "Knight of the Rose"
+name = "Knight of the Rose"
+zh_name = "玫瑰骑士"
+description = "10-level full-BAB d10 highest Solamnic Order of Paladine prestige class advancing full divine spellcasting (10/10) while commanding armies with Rallying Cry, Inspire Courage, Divine Grace, Wisdom of the Measure, Final Stand, and Knighthood's Flower."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+]
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 8 } },
+  { base_save = { save = "Will", min = 7 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 8 }, { name = "Ride", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }, { kind = "name", value = "Honor-Bound" }, { kind = "name", value = "Leadership" }, { kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 59
+features = [
+  { level = 1, name = "Aura of Good, Detect Evil, Rallying Cry & Spells per Day (+1 Divine)", summary = "Su/Sp: Detect Evil at will; Rallying Cry 3/day grants allies within 60 ft. +1 morale on attacks and +5 ft. speed for 5 rounds; +1 level of existing divine spellcasting class at every level (1–10)." },
+  { level = 2, name = "Inspire Courage +1", summary = "Su: 1/day (+1/day per 3 levels above 2nd) grant allies within 60 ft. +1 morale on saves vs. charm/fear and +1 morale on weapon attack/damage (+2 at L8)." },
+  { level = 3, name = "Divine Grace & Leadership Bonus +1", summary = "Su/Ex: Add Charisma bonus (min +0) to all saving throws (does not stack with Paladin Divine Grace); +1 bonus to Leadership score (+2 at L7)." },
+  { level = 4, name = "Inspire Greatness & Turn Undead", summary = "Su: 1/day grant allies within 30 ft. +2 bonus d10 HD, +2 attack, and +1 Fortitude; stack Knight of the Rose levels with Turn Undead." },
+  { level = 6, name = "Wisdom of the Measure", summary = "Ex: Add Wisdom modifier in addition to Intelligence/Charisma on Diplomacy, Knowledge (Nobility and Royalty), and Sense Motive checks." },
+  { level = 7, name = "Leadership Bonus +2", summary = "Leadership score bonus rises to +2." },
+  { level = 8, name = "Inspire Courage +2", summary = "Inspire Courage morale bonus rises to +2." },
+  { level = 9, name = "Final Stand 1/day", summary = "Su: 1/day grant up to (class level) allies within 30 ft. 2d10 + class level temporary HP and Diehard for Cha mod minutes." },
+  { level = 10, name = "Knighthood's Flower", summary = "Su/Sp: Permanent immunity to enchantment (compulsion) effects and 1/day Foresight (CL = character level)." },
+]
+[classes.magic]
+entry_states = ["Member of the Order of the Sword vetted by the Solamnic Grand Council"]
+
+[[classes]]
+id = "Knight of the Lily"
+name = "Knight of the Lily"
+zh_name = "黑百合骑士"
+description = "10-level full-BAB d10 Lawful Evil martial vanguard of the Knights of Neraka combining heavy armor mastery with scaling Sneak Attack (+1d6 to +3d6), Demoralize, Fight to the Death, Unbreakable Will, and Takhisis's One Thought."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Honor-Bound" }], excluded = [], min_count = 1 } },
+]
+page = 63
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency & Sneak Attack +1d6", summary = "Proficient with all simple and martial weapons, all armor, and shields; gain +1d6 Sneak Attack (+2d6 at L5, +3d6 at L9; stacks with other sources)." },
+  { level = 2, name = "Demoralize", summary = "Ex: Demoralize an opponent in melee via Intimidate as a move action (instead of a standard action) with +2 competence bonus." },
+  { level = 3, name = "Fight to the Death", summary = "Gain Diehard as a bonus feat without needing Endurance." },
+  { level = 4, name = "Unbreakable Will", summary = "Su: +2 profane bonus on Will saves against mind-affecting spells and effects (+4 at L8)." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Sneak Attack rises to +2d6." },
+  { level = 6, name = "Armored Mobility", summary = "Ex: Reduce medium/heavy armor check penalty by 2 and move at full speed in heavy armor." },
+  { level = 8, name = "Unbreakable Will +4", summary = "Profane bonus on Will saves vs. mind-affecting rises to +4." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Sneak Attack reaches +3d6." },
+  { level = 10, name = "One Thought", summary = "Su: Telepathic battle-link within 60 ft. with fellow Knights of Neraka (+2 profane bonus on attacks, saves, and flanking cannot be used against linked knights)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Diehard" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+entry_states = ["Sworn Squire of the Lily passing the Test of Takhisis"]
+
+[[classes]]
+id = "Knight of the Skull"
+name = "Knight of the Skull"
+zh_name = "黑骷髅骑士"
+description = "10-level 3/4-BAB d8 Lawful Evil divine inquisitor-knight of Neraka advancing 9/10 divine spellcasting (levels 2–10) while wielding Smite Good, Dark Blessing, Discern Lies, Rebuke Undead, and unholy Favor of Darkness."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Ride",
+]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 65
+features = [
+  { level = 1, name = "Aura of Evil, Detect Good & Smite Good 1/day", summary = "Ex/Sp/Su: Radiate Aura of Evil; Detect Good at will; Smite Good 1/day (+Cha bonus to attack, +class level to damage; 2/day at L5, 3/day at L9)." },
+  { level = 2, name = "Dark Blessing & Spells per Day (+1 Divine L2–L10)", summary = "Su: Add Charisma bonus (min +0) to all saving throws; advance existing divine spellcasting class at every level from 2nd through 10th (9/10 total)." },
+  { level = 3, name = "Discern Lies & Rebuke Undead", summary = "Sp/Su: Use Discern Lies 1/day per 3 class levels; Rebuke/Command Undead as an evil Cleric (stacks with existing Rebuke Undead levels)." },
+  { level = 5, name = "Smite Good 2/day", summary = "Smite Good usable 2/day." },
+  { level = 9, name = "Smite Good 3/day", summary = "Smite Good usable 3/day." },
+  { level = 10, name = "Favor of Darkness", summary = "Su: Any melee weapon you wield is treated as evil-aligned and unholy (+2d6 unholy damage against good creatures) and you gain SR 15 + class level vs. good spells." },
+]
+[classes.magic]
+entry_states = ["Sworn Squire of the Lily passing the Test of Takhisis"]
+
+[[classes]]
+id = "Knight of the Thorn"
+name = "Knight of the Thorn"
+zh_name = "黑荆棘骑士"
+description = "10-level 3/4-BAB d6 Lawful Evil Gray-Robed arcane battle-diviner of Neraka advancing full arcane spellcasting (10/10) while casting in heavy armor, channeling touch spells through weapons, projecting Aura of Terror, and reading cosmic portents."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Ride",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { total_bab = { min = 3 } },
+  { base_save = { save = "Fortitude", min = 4 } },
+  { base_save = { save = "Will", min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { armor_prof = { categories = ["heavy"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 66
+features = [
+  { level = 1, name = "Diviner Focus, Read Omens & Spells per Day (+1 Arcane)", summary = "Ex/Sp: +1 caster level on Divination spells; cast Augury 1/day as a spell-like ability; +1 level of existing arcane spellcasting class at every level (1–10)." },
+  { level = 2, name = "Armored Spellcasting (Light/Medium/Heavy)", summary = "Ex: Reduce arcane spell failure in armor by 10% at L2, 20% at L5, and 35% at L8 (enabling unobstructed casting in ceremonial Nerakan plate)." },
+  { level = 3, name = "Aura of Terror", summary = "Su: Enemies within 20 ft. with fewer HD than you must pass Will save (DC 10 + class level + Cha mod) or be shaken for 3d6 rounds." },
+  { level = 4, name = "Weapon Touch 1/day", summary = "Su: Channel an arcane touch spell through a melee weapon attack as a standard action 1/day (2/day at L7, 3/day at L9)." },
+  { level = 5, name = "Armored Spellcasting (-20% ASF)", summary = "Arcane spell failure reduction rises to 20%." },
+  { level = 6, name = "Read Portents", summary = "Sp: Cast Divination 1/day (CL = arcane caster level)." },
+  { level = 7, name = "Weapon Touch 2/day", summary = "Weapon Touch usable 2/day." },
+  { level = 8, name = "Armored Spellcasting (-35% ASF)", summary = "Arcane spell failure reduction rises to 35%." },
+  { level = 9, name = "Weapon Touch 3/day", summary = "Weapon Touch usable 3/day." },
+  { level = 10, name = "Cosmic Understanding", summary = "Sp: Cast Commune or Contact Other Plane 1/week without Intelligence/XP backlash and gain +2 insight bonus on Initiative and Reflex saves." },
+]
+[classes.magic]
+entry_states = ["Sworn Squire of the Lily passing the Test of Takhisis and metamagic training"]
+
+[[classes]]
+id = "Steel Legionnaire"
+name = "Steel Legionnaire"
+zh_name = "钢铁军团骑士"
+description = "3-level full-BAB d8 non-evil prestige class for cell operatives of Sara Dunstan and Steel Brightblade's Legion of Steel, granting Legion Knowledge, two Tyrant/Faction Favored Enemies, Reputation, and a dedicated Legion Apprentice."
+kind = "prestige"
+hit_die = 8
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 4 } },
+  { base_save = { save = "Fortitude", min = 2 } },
+  { base_save = { save = "Reflex", min = 2 } },
+  { base_save = { save = "Will", min = 2 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 3 }, { name = "Diplomacy", is_type = false, min_ranks = 4 }], min_count = 2 } },
+]
+page = 68
+features = [
+  { level = 1, name = "Legion Knowledge & 1st Favored Enemy", summary = "Ex: Make Legion Knowledge cell-intelligence checks (1d20 + character level + Int mod); select 1st Favored Enemy (+2 Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage) from Chromatic Dragons, Draconians, Dragonspawn, Goblins, Minotaurs, Knights of Neraka, or Knights of Solamnia." },
+  { level = 2, name = "Reputation +2", summary = "Ex: +2 circumstance bonus on Diplomacy and Gather Information checks with common folk of Ansalon who recognize the steel lily emblem." },
+  { level = 3, name = "Apprentice & 2nd Favored Enemy", summary = "Ex: Gain a loyal 1st–3rd level Legion apprentice cohort (as Leadership bonus cohort) and a 2nd Favored Enemy (+2, plus +2 increase to an existing Favored Enemy)." },
+]
+[classes.magic]
+entry_states = ["Sponsored and inducted into a cell of the Legion of Steel"]
+
+[[classes]]
+id = "Citadel Mystic"
+name = "Citadel Mystic"
+zh_name = "光明堡垒神秘学者"
+description = "10-level 3/4-BAB d8 Good-aligned prestige class for graduates of Goldmoon's Citadel of Light advancing full spontaneous divine spellcasting (10/10), unlocking a 2nd Mystic Domain, four free Empower/Extend Mystic Secrets, and spiritual saving throw grace."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 4 }, { name = "Heal", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 74
+features = [
+  { level = 1, name = "New Domain, Citadel Reputation +1 & Spells per Day (+1 Divine)", summary = "Gain a 2nd Mystic Domain (granted power and 1st–9th domain spells added to spells known); +1 Reputation bonus with Ansalon's commoners/refugees (+2 at L2, +3 at L4, +4 at L6, +5 at L10); +1 level of existing spontaneous divine spellcasting class at every level (1–10)." },
+  { level = 2, name = "Reputation +2", summary = "Citadel of Light Reputation bonus rises to +2." },
+  { level = 3, name = "Mystic Secret (1st)", summary = "Ex: Permanently modify one known divine spell with Empower Spell or Extend Spell without increasing its spell slot level or casting time." },
+  { level = 4, name = "Inner Serenity & Reputation +3", summary = "Su: Add Charisma bonus (min +1) on Will saving throws against fear and despair; Reputation +3." },
+  { level = 5, name = "Mystic Secret (2nd)", summary = "Permanently modify a 2nd known divine spell with free Empower Spell or Extend Spell." },
+  { level = 6, name = "Reputation +4", summary = "Citadel of Light Reputation bonus rises to +4." },
+  { level = 7, name = "Mystic Secret (3rd)", summary = "Permanently modify a 3rd known divine spell with free Empower Spell or Extend Spell." },
+  { level = 8, name = "Radiant Heart", summary = "Su: Conjuration (Healing) spells cast on living targets heal +1 extra hit point per die rolled." },
+  { level = 9, name = "Mystic Secret (4th)", summary = "Permanently modify a 4th known divine spell with free Empower Spell or Extend Spell." },
+  { level = 10, name = "Transcendent Heart & Reputation +5", summary = "Su: Immune to negative energy level drain and death effects; Reputation reaches +5." },
+]
+[classes.magic]
+entry_states = ["Graduate of the Citadel of Light able to spontaneously cast two Conjuration (Healing) spells"]
+
+[[classes]]
+id = "Dragonrider (Krynn)"
+name = "Dragon Rider (Krynn)"
+zh_name = "克莱恩龙骑士"
+description = "10-level 3/4-BAB d8 Krynnish aerial cavalry prestige class bonding with a true Dragon Cohort (-3 effective cohort ECL, up to +8 bonus HD/+8 natural armor/+4 Str, 3 bonus Dragon Feats), Empathic Communication, Directed Attacks (+4), and un-flankable Defensive Teamwork."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Jump",
+  "TYPE.Profession",
+  "Ride",
+]
+requirements = [
+  { total_bab = { min = 10 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 8 }, { name = "Ride", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }, { kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Resist Dragonfear" }], excluded = [], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "DragonRiderCohortLVL", expression = "0" }, source = { source = "dragonlance", reason = "Dragon Rider Cohort progression level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["DragonRiderCohortLVL"], expression = "ClassLevel_dragonrider_20_28krynn_29", source = { source = "dragonlance", reason = "Dragon Rider Cohort progression" } }, source = { source = "dragonlance", reason = "Dragon Rider Cohort progression" } },
+]
+page = 78
+features = [
+  { level = 1, name = "Dragon Cohort & Mounted Attack", summary = "Ex: Bond a previously ridden true dragon as your Leadership cohort treating its cohort ECL as 3 lower (+2 bonus HD, +2 natural armor, +1 Str at L1, L4, L8, and L10); always attack on the same round as your dragon cohort without Ride checks." },
+  { level = 2, name = "Dragon Feat (1st)", summary = "Ex: Train 1 week to grant your dragon cohort a bonus feat from Cleave, Flyby Attack, Hover, Improved Initiative, Improved Sunder, Power Attack, Quicken Spell-Like Ability, Snatch, Strafing Breath, Weapon Focus, or Wingover (2nd at L5, 3rd at L9)." },
+  { level = 3, name = "Empathic Communication", summary = "Ex: Silent nonverbal communication and tactical command with your dragon cohort whenever within line of sight." },
+  { level = 4, name = "Dragon Cohort Advancement (+4 HD)", summary = "Dragon cohort cumulative advancement rises to +4 HD, +4 natural armor, +2 Str." },
+  { level = 5, name = "Dragon Feat (2nd)", summary = "Grant your dragon cohort a 2nd bonus feat from the Dragon Feat list." },
+  { level = 6, name = "Inspire Fear", summary = "Ex: Add Dragon Rider class level to your dragon cohort's HD for Frightful Presence save DC and calculate Frightful Presence radius as 1 age category older." },
+  { level = 7, name = "Directed Attacks", summary = "Ex: Full-round action (no AoO) directs your dragon cohort's assault, granting it +4 circumstance bonus on all attack rolls that round." },
+  { level = 8, name = "Defensive Tactics & Dragon Cohort (+6 HD)", summary = "Ex: Neither you nor your dragon cohort can be flanked while you are mounted; cohort cumulative bonus rises to +6 HD, +6 natural armor, +3 Str." },
+  { level = 9, name = "Dragon Feat (3rd)", summary = "Grant your dragon cohort a 3rd bonus feat from the Dragon Feat list." },
+  { level = 10, name = "Defensive Teamwork & Dragon Cohort (+8 HD)", summary = "Ex: While mounted, both you and your dragon cohort gain +2 circumstance bonus to AC and +1 circumstance bonus on Reflex saves; cohort reaches +8 HD, +8 natural armor, +4 Str." },
+]
+[classes.magic]
+entry_states = ["Must have previously ridden a true dragon in combat or flight"]
+
+[[classes]]
+id = "Inquisitor"
+name = "Inquisitor"
+zh_name = "审讯官"
+description = "10-level 3/4-BAB d6 non-chaotic Krynnish master investigator and truth-seeker combining 6+Int skill mastery with Extreme Focus, scaling Trap Sense (+1 to +3), Erudite Synergy, Uncanny Dodge, Improved Uncanny Dodge, and Intuitive Logic."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "TN", "NE"] } },
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+]
+page = 80
+features = [
+  { level = 1, name = "Extreme Focus +2 & Trap Sense +1", summary = "Ex: +2 competence bonus on Concentration, Gather Information, Search, Sense Motive, and Spot checks when investigating a single case/quarry (+4 at L5, +6 at L9); +1 Trap Sense on Reflex saves and AC vs. traps (+2 at L4, +3 at L8; Find Traps as Rogue)." },
+  { level = 2, name = "Erudite Synergy", summary = "Ex: Gain +3 synergy bonus (instead of +2) from any skill in which you have 5+ ranks whenever applicable to Knowledge, Diplomacy, Gather Information, Search, or Sense Motive." },
+  { level = 3, name = "Uncanny Dodge", summary = "Ex: Retain Dexterity bonus to AC even if caught flat-footed or struck by an invisible attacker." },
+  { level = 4, name = "Trap Sense +2", summary = "Trap Sense rises to +2." },
+  { level = 5, name = "Extreme Focus +4", summary = "Extreme Focus competence bonus rises to +4." },
+  { level = 6, name = "Improved Uncanny Dodge", summary = "Ex: Cannot be flanked except by a Rogue at least 4 levels higher (stacks with Barbarian/Rogue Uncanny Dodge levels)." },
+  { level = 8, name = "Trap Sense +3", summary = "Trap Sense reaches +3." },
+  { level = 9, name = "Extreme Focus +6", summary = "Extreme Focus competence bonus reaches +6." },
+  { level = 10, name = "Intuitive Logic", summary = "Ex: Add Intelligence modifier in addition to Wisdom on Sense Motive, Spot, and Will saves against illusions and enchantments; automatically pierce mundane disguises/lies on natural 15+." },
+]
+
+[[classes]]
+id = "Legendary Tactician"
+name = "Legendary Tactician"
+zh_name = "传奇战术家"
+description = "10-level full-BAB d8 battlefield commander prestige class scaling Leadership (+1 to +5), Inspire Courage, Direct Troops flanking/aid bonuses, Rally Troops fear recovery, Hard March, Rout Enemies, Battle Standard, Strategic Retreat, and The Forlorn Hope."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (History)",
+  "Knowledge (Nobility and Royalty)",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 4 }, { name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+page = 81
+features = [
+  { level = 1, name = "Leadership Bonus +1", summary = "Ex: Add +1 to your Leadership score (+2 at L3, +3 at L5, +4 at L7, +5 at L9)." },
+  { level = 2, name = "Inspire Courage +1", summary = "Ex: 1/day (+1/day per 3 levels above 2nd) grant allies within 60 ft. +1 morale bonus on weapon attack/damage and saves vs. fear (+2 at L8)." },
+  { level = 3, name = "Direct Troops & Leadership +2", summary = "Ex: Move action grants allies within 30 ft. +4 flanking bonus (instead of +2) and +4 Aid Another bonus for 1 round; Leadership +2." },
+  { level = 4, name = "Rally Troops", summary = "Ex: Standard action grants shaken, frightened, or panicked allies within 60 ft. an immediate new Will save with +4 morale bonus." },
+  { level = 5, name = "Hard March & Leadership +3", summary = "Ex: Force-march a commanded unit up to 12 hours/day with +4 bonus on Constitution checks against nonlethal fatigue damage; Leadership +3." },
+  { level = 6, name = "Rout Enemies 1/day", summary = "Ex: When your allies drop an enemy leader or reduce enemy numbers below half, force foes within 60 ft. to pass Will save (DC 10 + class level + Cha mod) or become frightened 1d6 rounds." },
+  { level = 7, name = "Battle Standard & Leadership +4", summary = "Ex: Designate a unit banner granting allies within 60 ft. +1 morale on saves and +1 AC while the standard stands; Leadership +4." },
+  { level = 8, name = "Strategic Retreat & Inspire Courage +2", summary = "Ex: Commanded allies within 30 ft. may Withdraw as a standard action (or move 5 ft. more without provoking AoOs); Inspire Courage rises to +2." },
+  { level = 9, name = "Leadership Bonus +5", summary = "Leadership score bonus reaches +5." },
+  { level = 10, name = "The Forlorn Hope 1/day", summary = "Ex: 1/day rally allies within 60 ft. for 1 minute with +4 morale on attack/damage rolls, immunity to fear, and Diehard while fighting superior odds." },
+]
+[classes.magic]
+entry_states = ["Must have commanded troops in at least three major skirmishes or battles"]
+
+[[classes]]
+id = "Righteous Zealot"
+name = "Righteous Zealot"
+zh_name = "正义狂热者"
+description = "10-level d6 charismatic demagogue and firebrand preacher swaying crowds and battlefields through five escalating Orations (Enthralling Discourse to Inflammatory Oratory), Righteous Indignation, Resist Enchantment, Gather Followers, and Martyr's Luck."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 3 }, { name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Diplomacy", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 4 } },
+]
+page = 83
+features = [
+  { level = 1, name = "Oration (Enthralling Discourse) & Righteous Indignation", summary = "Ex/Su: Use Oration 1/day per class level (fascinates listeners within 90 ft. as Enthralling Discourse); Righteous Indignation grants +2 morale bonus on attacks and saves for Cha mod rounds when witnessing your cause/followers attacked." },
+  { level = 2, name = "Resist Enchantment +2", summary = "Ex: +2 morale bonus on saving throws against enchantment spells and effects (+4 at L6)." },
+  { level = 3, name = "Gather Followers", summary = "Ex: Attract devoted zealot followers as Leadership (or double 1st-level followers if possessing Leadership)." },
+  { level = 5, name = "Oration (Compelling Argument & Condemning Tirade)", summary = "Ex/Sp: Expend Oration uses to implant Suggestion (Compelling Argument) or inflict -2 morale penalty on enemies within 60 ft. (Condemning Tirade, Will DC 10 + class level + Cha mod)." },
+  { level = 6, name = "Resist Enchantment +4", summary = "Morale bonus vs. enchantment rises to +4." },
+  { level = 8, name = "Oration (Verbal Obfuscation)", summary = "Ex: Confound listeners within 30 ft. as Confusion for Concentration + 1 round (Will negates)." },
+  { level = 10, name = "Oration (Inflammatory Oratory) & Martyr's Luck", summary = "Su: Whip allies/crowds within 90 ft. into Rage (+2 Str/Con, +1 Will, -2 AC, immune to fear); Martyr's Luck forces any attack that would reduce you below 0 HP to reroll once per encounter (+Cha deflection AC when unarmored)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 4: Krynnish Class Variant / Alternative Class Feature (1)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "Krynnish Favored Organization Ranger"
+name = "Favored Organization (Krynnish Ranger)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Favored Enemy"]
+grants = [
+  { level = 1, name = "Favored Organization", summary = "Select a major Krynnish faction (Knights of Solamnia, Knights of Neraka, Order of the White/Red/Black Robes, or Legion of Steel) in place of a creature type for Favored Enemy (+2 Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage against inducted members)." },
+]
+summary = "Krynnish Ranger option allowing selection of a sworn Ansalonian knightly or wizardly order in place of a creature type whenever gaining Favored Enemy."
+page = 45

@@ -1,0 +1,1542 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Battle — Chapter 4: Maneuvers & Stances (A–M, 128 entries) + 2007-03 Errata
+# Strictly authored in [[maneuvers]] (zero maneuvers in [[spells]]).
+# ==============================================================================
+
+[[maneuvers]]
+id = "Absolute Steel"
+name = "Absolute Steel"
+discipline = "Iron Heart"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Gain +10-ft. enhancement bonus to land speed; moving >=10 ft. during your turn grants +2 dodge bonus to AC until start of your next turn."
+page = 66
+
+[[maneuvers]]
+id = "Action Before Thought"
+name = "Action Before Thought"
+discipline = "Diamond Mind"
+level = 2
+stance = false
+action = "1 immediate action"
+prerequisite_count = 0
+teleportation = false
+summary = "Counter: Roll a Concentration check in place of a Reflex saving throw before rolling the save (natural 1 is not an automatic failure)."
+page = 62
+
+[[maneuvers]]
+id = "Adamantine Bones"
+name = "Adamantine Bones"
+discipline = "Stone Dragon"
+level = 8
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Make 1 melee attack (must stand on ground); on hit, gain DR 20/adamantine for 1 round."
+page = 81
+
+[[maneuvers]]
+id = "Adamantine Hurricane"
+name = "Adamantine Hurricane"
+discipline = "Iron Heart"
+level = 8
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Make 2 melee attacks at highest BAB with a +4 bonus on each attack against every adjacent opponent you threaten."
+page = 66
+
+[[maneuvers]]
+id = "Ancient Mountain Hammer"
+name = "Ancient Mountain Hammer"
+discipline = "Stone Dragon"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +12d6 damage and automatically bypasses all damage reduction and object hardness."
+page = 81
+
+[[maneuvers]]
+id = "Assassin's Stance"
+name = "Assassin's Stance"
+discipline = "Shadow Hand"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Gain +2d6 Sneak Attack (stacks with existing Sneak Attack)."
+page = 75
+
+[[maneuvers]]
+id = "Aura of Chaos"
+name = "Aura of Chaos"
+discipline = "Devoted Spirit"
+level = 6
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance [Chaos] (Req: chaotic alignment): Whenever a melee damage die rolls its maximum value, reroll that die and add the result (exploding recursively on repeated max rolls)."
+page = 57
+
+[[maneuvers]]
+id = "Aura of Perfect Order"
+name = "Aura of Perfect Order"
+discipline = "Devoted Spirit"
+level = 6
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance [Law] (Req: lawful alignment): 1/round before rolling any d20 (attack, save, or check; no action), treat the die roll as a natural 11."
+page = 57
+
+[[maneuvers]]
+id = "Aura of Triumph"
+name = "Aura of Triumph"
+discipline = "Devoted Spirit"
+level = 6
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance [Good] (Req: good alignment): Designate 1 ally within 10 ft.; you and that ally each heal 4 HP whenever either hits an evil target in melee."
+page = 57
+
+[[maneuvers]]
+id = "Aura of Tyranny"
+name = "Aura of Tyranny"
+discipline = "Devoted Spirit"
+level = 6
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance [Evil] (Req: evil alignment): At end of your turn, deal 2 damage to each chosen willing ally within 10 ft. and heal 1 HP per ally damaged."
+page = 57
+
+[[maneuvers]]
+id = "Avalanche of Blades"
+name = "Avalanche of Blades"
+discipline = "Diamond Mind"
+level = 7
+stance = false
+action = "1 full-round action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Make 1 melee attack against a single foe; on each hit, immediately make another melee attack against that same foe at a cumulative -4 penalty (-4, -8, -12, ...) until an attack misses or the foe drops to <= -1 HP."
+page = 62
+
+[[maneuvers]]
+id = "Baffling Defense"
+name = "Baffling Defense"
+discipline = "Setting Sun"
+level = 2
+stance = false
+action = "1 immediate action"
+prerequisite_count = 1
+teleportation = false
+summary = "Counter: Use a Sense Motive check result as your AC against 1 declared attack (must be aware of attack and not flat-footed; declare before outcome is known)."
+page = 70
+
+[[maneuvers]]
+id = "Balance on the Sky"
+name = "Balance on the Sky"
+discipline = "Shadow Hand"
+level = 8
+stance = true
+action = "1 swift action"
+prerequisite_count = 3
+teleportation = false
+summary = "Stance (Su): Gain personal air walk while keeping >=1 hand empty (ascending costs 10 ft. move per 5 ft. elevation; fall if stance ends midair)."
+page = 75
+
+[[maneuvers]]
+id = "Ballista Throw"
+name = "Ballista Throw"
+discipline = "Setting Sun"
+level = 6
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Melee touch + trip check (Str or Dex, +4 bonus, no AoO or counter-trip); on success, hurl foe along a 60-ft. line dealing 6d6 damage to the thrown foe (landing prone at end) and all creatures in the line."
+page = 70
+
+[[maneuvers]]
+id = "Battle Leader's Charge"
+name = "Battle Leader's Charge"
+discipline = "White Raven"
+level = 2
+stance = false
+action = "1 full-round action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Charge an opponent without provoking AoOs from movement; on hit, deal +10 damage."
+page = 90
+
+[[maneuvers]]
+id = "Blistering Flourish"
+name = "Blistering Flourish"
+discipline = "Desert Wind"
+level = 1
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike (Su): 30-ft.-radius flash centered on you dazzles all other creatures for 1 minute (Fort DC 11 + Wis mod negates)."
+page = 52
+
+[[maneuvers]]
+id = "Blood in the Water"
+name = "Blood in the Water"
+discipline = "Tiger Claw"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Each critical hit you score grants a cumulative untyped +1 bonus on attack and damage rolls (resets if >1 minute elapses without scoring a critical hit)."
+page = 86
+
+[[maneuvers]]
+id = "Bloodletting Strike"
+name = "Bloodletting Strike"
+discipline = "Shadow Hand"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack deals normal damage plus 4 Con damage (Fort DC 15 + Wis mod reduces Con damage to 2)."
+page = 75
+
+[[maneuvers]]
+id = "Bolstering Voice"
+name = "Bolstering Voice"
+discipline = "White Raven"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance (60-ft. emanation): Allies within 60 ft. who can hear you gain +2 morale bonus on Will saves (+4 morale on Will saves vs. fear)."
+page = 90
+
+[[maneuvers]]
+id = "Bonecrusher"
+name = "Bonecrusher"
+discipline = "Stone Dragon"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +4d6 damage, and crit-vulnerable foe must pass Fort DC 13 + Str mod or suffer +10 on all critical confirmation rolls against it until healed to full HP."
+page = 81
+
+[[maneuvers]]
+id = "Bonesplitting Strike"
+name = "Bonesplitting Strike"
+discipline = "Stone Dragon"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals normal damage plus 2 Con damage (no save)."
+page = 81
+
+[[maneuvers]]
+id = "Boulder Roll"
+name = "Boulder Roll"
+discipline = "Stone Dragon"
+level = 4
+stance = false
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Boost: Gain +4 on Overrun Strength checks this turn, provoke no AoOs for overrun movement/attempts, and cannot be knocked prone on a failed overrun."
+page = 81
+
+[[maneuvers]]
+id = "Bounding Assault"
+name = "Bounding Assault"
+discipline = "Diamond Mind"
+level = 4
+stance = false
+action = "1 full-round action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Make a double move and then 1 melee attack at +2 attack bonus (counts as a charge attack for feats and abilities)."
+page = 62
+
+[[maneuvers]]
+id = "Burning Blade"
+name = "Burning Blade"
+discipline = "Desert Wind"
+level = 1
+stance = false
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Boost (Su) [Fire]: Until end of turn, your melee attacks deal +1d6 + IL fire damage."
+page = 52
+
+[[maneuvers]]
+id = "Burning Brand"
+name = "Burning Brand"
+discipline = "Desert Wind"
+level = 2
+stance = false
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Boost (Su) [Fire]: Until end of turn, your melee weapon gains +5 ft. reach and deals fire damage in place of its normal physical weapon damage (including Str/feat bonuses)."
+page = 52
+
+[[maneuvers]]
+id = "Castigating Strike"
+name = "Castigating Strike"
+discipline = "Devoted Spirit"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack vs. foe with >=1 alignment difference deals +8d6 damage and -2 attack for 1 min (Fort DC 17 + Cha mod negates penalty), plus 30-ft. burst dealing 5d6 damage and -2 attack for 1 min to enemies (Fort half and negates penalty)."
+page = 57
+
+[[maneuvers]]
+id = "Charging Minotaur"
+name = "Charging Minotaur"
+discipline = "Stone Dragon"
+level = 1
+stance = false
+action = "1 full-round action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Bull rush as part of a charge without provoking AoOs; winning the opposed Str check deals 2d6 + Str mod bludgeoning damage and pushes target back (including >5 ft. without needing to follow)."
+page = 81
+
+[[maneuvers]]
+id = "Child of Shadow"
+name = "Child of Shadow"
+discipline = "Shadow Hand"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance (Su): Moving >=10 ft. during your turn grants 20% concealment against melee and ranged attacks until start of your next turn (does not grant Hide in Plain Sight)."
+page = 76
+
+[[maneuvers]]
+id = "Clarion Call"
+name = "Clarion Call"
+discipline = "White Raven"
+level = 7
+stance = false
+action = "1 swift action"
+prerequisite_count = 3
+teleportation = false
+summary = "Boost: After your melee attack drops a foe below 0 HP on your turn, all allies within 60 ft. who see/hear you may immediately make 1 melee attack at highest BAB or take 1 move action."
+page = 91
+
+[[maneuvers]]
+id = "Claw at the Moon"
+name = "Claw at the Moon"
+discipline = "Tiger Claw"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Roll Jump (DC = target AC) and make 1 melee attack; if Jump succeeds, deal +2d6 damage and gain +4 on critical confirmation (failed Jump still attacks normally)."
+page = 86
+
+[[maneuvers]]
+id = "Clever Positioning"
+name = "Clever Positioning"
+discipline = "Setting Sun"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack; on hit, target takes normal damage and must pass Ref DC 12 + Dex mod or swap spaces with you."
+page = 70
+
+[[maneuvers]]
+id = "Clinging Shadow Strike"
+name = "Clinging Shadow Strike"
+discipline = "Shadow Hand"
+level = 1
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike (Su): Single melee attack deals +1d6 damage, and target suffers 20% miss chance on all melee/ranged attacks for 1 round (Fort DC 11 + Wis mod negates miss chance)."
+page = 76
+
+[[maneuvers]]
+id = "Cloak of Deception"
+name = "Cloak of Deception"
+discipline = "Shadow Hand"
+level = 2
+stance = false
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Boost (Su): Gain greater invisibility until the end of your current turn."
+page = 76
+
+[[maneuvers]]
+id = "Colossus Strike"
+name = "Colossus Strike"
+discipline = "Stone Dragon"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +6d6 damage and hurls foe 1d4 squares away prone without provoking AoOs (Fort DC 17 + Str mod negates throw; -2 save if smaller, +2 if larger)."
+page = 82
+
+[[maneuvers]]
+id = "Comet Throw"
+name = "Comet Throw"
+discipline = "Setting Sun"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Melee touch + trip check (Str or Dex, +4 bonus, no AoO/counter-trip); throw foe 10 ft. (+5 ft. per 5 over check) prone for 4d6 damage, optionally into a second foe's square (second foe takes 4d6 and prone, Ref DC 14 + Str mod half and stays standing)."
+page = 71
+
+[[maneuvers]]
+id = "Counter Charge"
+name = "Counter Charge"
+discipline = "Setting Sun"
+level = 1
+stance = false
+action = "1 immediate action"
+prerequisite_count = 0
+teleportation = false
+summary = "Counter: Before a charging foe attacks you, roll opposed Str (+4 if larger) or Dex (+4 if smaller); win negates charge attack and redirects foe up to 10 ft. away (loss gives foe +2 extra attack)."
+page = 71
+
+[[maneuvers]]
+id = "Covering Strike"
+name = "Covering Strike"
+discipline = "White Raven"
+level = 4
+stance = false
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Boost: Foes you hit in melee this turn cannot make attacks of opportunity for 3 rounds (still threaten squares; max 1/encounter per target)."
+page = 91
+
+[[maneuvers]]
+id = "Crusader's Strike"
+name = "Crusader's Strike"
+discipline = "Devoted Spirit"
+level = 1
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack against a threatening foe with >=1 alignment difference; on hit, you or 1 ally within 10 ft. heals 1d6 + IL HP (max +5)."
+page = 58
+
+[[maneuvers]]
+id = "Crushing Vise"
+name = "Crushing Vise"
+discipline = "Stone Dragon"
+level = 6
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +4d6 damage and reduces grounded target's speed to 0 ft. for 1 round (no save)."
+page = 82
+
+[[maneuvers]]
+id = "Crushing Weight of the Mountain"
+name = "Crushing Weight of the Mountain"
+discipline = "Stone Dragon"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Gain Constrict for 2d6 + 1.5x Str bonus damage on successful grapple checks (ends if you move >5 ft. in a round)."
+page = 82
+
+[[maneuvers]]
+id = "Dance of the Spider"
+name = "Dance of the Spider"
+discipline = "Shadow Hand"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance (Su): Gain spider climb (20-ft. climb speed on walls/ceilings, retain Dex to AC; requires >=1 free hand, cannot run)."
+page = 76
+
+[[maneuvers]]
+id = "Dancing Blade Form"
+name = "Dancing Blade Form"
+discipline = "Iron Heart"
+level = 5
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance: Increase melee reach by +5 ft. during your own turn (does not extend off-turn AoO reach or stack beyond +5 ft. with other reach maneuvers)."
+page = 67
+
+[[maneuvers]]
+id = "Dancing Mongoose"
+name = "Dancing Mongoose"
+discipline = "Tiger Claw"
+level = 5
+stance = false
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Boost: Make 1 extra melee attack with each weapon wielded (max 2 extra attacks) at highest attack bonus, all against the same target."
+page = 86
+
+[[maneuvers]]
+id = "Daunting Strike"
+name = "Daunting Strike"
+discipline = "Devoted Spirit"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Single melee attack; on hit, foe must pass Will save (DC = damage dealt) or be shaken for 1 minute."
+page = 58
+
+[[maneuvers]]
+id = "Dazing Strike"
+name = "Dazing Strike"
+discipline = "Iron Heart"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack; on hit, foe takes normal damage and is dazed for 1 round (Fort DC 15 + Str mod negates daze)."
+page = 67
+
+[[maneuvers]]
+id = "Death from Above"
+name = "Death from Above"
+discipline = "Tiger Claw"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Against an adjacent foe, pass DC 20 Jump check to leap overhead, attack foe as flat-footed for +4d6 damage, and land in any square adjacent to foe within 20 ft. of start."
+page = 86
+
+[[maneuvers]]
+id = "Death in the Dark"
+name = "Death in the Dark"
+discipline = "Shadow Hand"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack against a flat-footed, crit-vulnerable foe deals +15d6 damage on failed Fort DC 17 + Wis mod, or +5d6 damage on a passed save."
+page = 76
+
+[[maneuvers]]
+id = "Death Mark"
+name = "Death Mark"
+discipline = "Desert Wind"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike (Su) [Fire]: Single melee attack triggers a fire spread centered on struck foe (radius by target size: <=S 5 ft., M 10 ft., L 20 ft., H 30 ft., G 40 ft., C 50 ft.) dealing 6d6 fire damage to target and others in area (Ref DC 13 + Wis mod half; you are immune)."
+page = 52
+
+[[maneuvers]]
+id = "Defensive Rebuke"
+name = "Defensive Rebuke"
+discipline = "Devoted Spirit"
+level = 3
+stance = false
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Boost: For 1 round, any foe you hit in melee this turn provokes an AoO from you on each melee attack it makes against anyone other than you."
+page = 58
+
+[[maneuvers]]
+id = "Desert Tempest"
+name = "Desert Tempest"
+discipline = "Desert Wind"
+level = 6
+stance = false
+action = "1 full-round action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Move up to your speed, making 1 melee attack against each adjacent enemy whose square you move past (max 1 attack per foe; movement provokes AoOs normally)."
+page = 52
+
+[[maneuvers]]
+id = "Devastating Throw"
+name = "Devastating Throw"
+discipline = "Setting Sun"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Move >=15 ft., then melee touch + trip check (Str or Dex, +4 bonus, no AoO/counter-trip); throw foe 10 ft. (+5 ft. per 5 over check) prone for 2d6 damage."
+page = 71
+
+[[maneuvers]]
+id = "Diamond Defense"
+name = "Diamond Defense"
+discipline = "Diamond Mind"
+level = 8
+stance = false
+action = "1 immediate action"
+prerequisite_count = 0
+teleportation = false
+summary = "Counter: Before rolling a saving throw, gain a bonus equal to your Initiator Level on that save."
+page = 62
+
+[[maneuvers]]
+id = "Diamond Nightmare Blade"
+name = "Diamond Nightmare Blade"
+discipline = "Diamond Mind"
+level = 8
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Roll Concentration (DC = target AC) and make 1 melee attack; success deals 4x melee damage (failure incurs -2 attack and normal damage)."
+page = 62
+
+[[maneuvers]]
+id = "Disarming Strike"
+name = "Disarming Strike"
+discipline = "Iron Heart"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Make 1 melee attack; if it deals damage, make a free disarm attempt without provoking AoOs or risking counter-disarm."
+page = 67
+
+[[maneuvers]]
+id = "Disrupting Blow"
+name = "Disrupting Blow"
+discipline = "Diamond Mind"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack; on hit, foe must pass Will DC 15 + Str mod or be unable to take actions (including immediate actions, though AoOs remain allowed) for 1 round."
+page = 63
+
+[[maneuvers]]
+id = "Distracting Ember"
+name = "Distracting Ember"
+discipline = "Desert Wind"
+level = 1
+stance = false
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Boost (Su): Conjure a Small fire elemental in any unoccupied square within 30 ft. until end of turn; it takes no actions/AoOs but threatens adjacent squares to provide flanking."
+page = 52
+
+[[maneuvers]]
+id = "Divine Surge"
+name = "Divine Surge"
+discipline = "Devoted Spirit"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Make 1 melee attack dealing +8d8 bonus damage."
+page = 58
+
+[[maneuvers]]
+id = "Divine Surge, Greater"
+name = "Divine Surge, Greater"
+discipline = "Devoted Spirit"
+level = 8
+stance = false
+action = "1 full-round action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack deals +6d8 damage; optionally take up to IL points of Con damage beforehand for +1 attack and +2d8 damage per Con taken (leaves you flat-footed until next turn)."
+page = 58
+
+[[maneuvers]]
+id = "Doom Charge"
+name = "Doom Charge"
+discipline = "Devoted Spirit"
+level = 5
+stance = false
+action = "1 full-round action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike [Evil] (Req: evil alignment): Charge attack; against a good-aligned foe, deal +6d6 damage and gain DR 10/— until start of your next turn on hit."
+page = 58
+
+[[maneuvers]]
+id = "Douse the Flames"
+name = "Douse the Flames"
+discipline = "White Raven"
+level = 1
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack; on hit, target cannot make attacks of opportunity for 1 round (still threatens its area)."
+page = 91
+
+[[maneuvers]]
+id = "Dragon's Flame"
+name = "Dragon's Flame"
+discipline = "Desert Wind"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike (Su) [Fire]: Unleash a 30-ft. cone of fire dealing 6d6 fire damage (Ref DC 15 + Wis mod half)."
+page = 53
+
+[[maneuvers]]
+id = "Drain Vitality"
+name = "Drain Vitality"
+discipline = "Shadow Hand"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike (Su): Single melee attack deals normal damage plus 2 Con damage (Fort DC 12 + Wis mod negates Con damage)."
+page = 77
+
+[[maneuvers]]
+id = "Earthstrike Quake"
+name = "Earthstrike Quake"
+discipline = "Stone Dragon"
+level = 8
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: 20-ft.-radius ground tremor centered on you knocks grounded creatures prone (Ref DC 18 + Str mod negates; you are immune, walls do not block) and forces grounded spellcasters to pass Concentration DC 20 + spell level."
+page = 82
+
+[[maneuvers]]
+id = "Elder Mountain Hammer"
+name = "Elder Mountain Hammer"
+discipline = "Stone Dragon"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +6d6 damage and automatically bypasses all damage reduction and object hardness."
+page = 82
+
+[[maneuvers]]
+id = "Emerald Razor"
+name = "Emerald Razor"
+discipline = "Diamond Mind"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Make 1 melee touch attack that deals full normal melee weapon damage on hit."
+page = 63
+
+[[maneuvers]]
+id = "Enervating Shadow Strike"
+name = "Enervating Shadow Strike"
+discipline = "Shadow Hand"
+level = 8
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike (Su): Single melee attack deals normal damage and bestows 1d4 negative levels for 24 hours (Fort DC 18 + Wis mod negates negative levels; gain 5 temp HP per negative level bestowed for the encounter)."
+page = 77
+
+[[maneuvers]]
+id = "Entangling Blade"
+name = "Entangling Blade"
+discipline = "Devoted Spirit"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Single melee attack deals +2d6 damage and reduces all of target's movement speeds by 20 ft. until end of its next turn (flying foes reduced to 0 ft. fall)."
+page = 58
+
+[[maneuvers]]
+id = "Exorcism of Steel"
+name = "Exorcism of Steel"
+discipline = "Iron Heart"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Strike opponent's manufactured weapon (without provoking AoOs); on hit, wielder takes -4 penalty on melee damage rolls for 1 minute (Will DC 13 + Str mod halves to -2)."
+page = 67
+
+[[maneuvers]]
+id = "Fan the Flames"
+name = "Fan the Flames"
+discipline = "Desert Wind"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike (Su) [Fire]: 30-ft. ranged touch fire orb deals 6d6 fire damage to 1 target."
+page = 53
+
+[[maneuvers]]
+id = "Feigned Opening"
+name = "Feigned Opening"
+discipline = "Setting Sun"
+level = 3
+stance = false
+action = "1 immediate action"
+prerequisite_count = 1
+teleportation = false
+summary = "Counter: Declare when a foe makes an AoO against you; if the AoO misses, foe provokes an AoO from you, and if it hits, foe provokes AoOs from threatening allies."
+page = 72
+
+[[maneuvers]]
+id = "Feral Death Blow"
+name = "Feral Death Blow"
+discipline = "Tiger Claw"
+level = 9
+stance = false
+action = "1 full-round action"
+prerequisite_count = 4
+teleportation = false
+summary = "Strike: Roll Jump (DC = adjacent foe's AC) and make 1 melee attack vs. flat-footed AC; on damage, crit-vulnerable foe must pass Fort DC 19 + Str mod or die instantly (-10 HP), taking +20d6 bonus damage on a passed save (or vs. crit-immune foes)."
+page = 87
+
+[[maneuvers]]
+id = "Fiery Assault"
+name = "Fiery Assault"
+discipline = "Desert Wind"
+level = 6
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance (Su) [Fire]: All of your melee attacks deal +1d6 fire damage."
+page = 53
+
+[[maneuvers]]
+id = "Finishing Move"
+name = "Finishing Move"
+discipline = "Iron Heart"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Single melee attack deals +4d6 damage vs. uninjured target, +6d6 vs. injured target (<100% HP), or +14d6 vs. target at <=50% full HP."
+page = 67
+
+[[maneuvers]]
+id = "Fire Riposte"
+name = "Fire Riposte"
+discipline = "Desert Wind"
+level = 2
+stance = false
+action = "1 immediate action"
+prerequisite_count = 1
+teleportation = false
+summary = "Counter (Su) [Fire]: After an enemy hits you with a melee or natural attack, make an immediate melee touch attack dealing 4d6 fire damage."
+page = 53
+
+[[maneuvers]]
+id = "Firesnake"
+name = "Firesnake"
+discipline = "Desert Wind"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike (Su) [Fire]: Shape a twisting 60-ft. ground line of fire starting in an adjacent square; creatures entered take 6d6 fire damage (Ref DC 14 + Wis mod half; max 1 hit/creature; 2007-03 errata)."
+page = 53
+
+[[maneuvers]]
+id = "Five-Shadow Creeping Ice Enervation Strike"
+name = "Five-Shadow Creeping Ice Enervation Strike"
+discipline = "Shadow Hand"
+level = 9
+stance = false
+action = "1 standard action"
+prerequisite_count = 5
+teleportation = false
+summary = "Strike (Su): Melee hit deals +15d6 damage plus d20 shadow chill for 1d6 rounds (1–7: 2d6 Dex & 0 speed; 8–14: 2d6 Str & -6 attack/Concentration; 15–20: 2d6 Str, 2d6 Dex, & 2d6 Con; Fort DC 19 + Wis mod halves ability damage and negates rider; 2007-03 errata)."
+page = 77
+
+[[maneuvers]]
+id = "Flame's Blessing"
+name = "Flame's Blessing"
+discipline = "Desert Wind"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance (Su) [Fire]: Gain fire resistance scaling by Tumble ranks (4–8 ranks: resist 5; 9–13: resist 10; 14–18: resist 20; 19+ ranks: fire immunity)."
+page = 53
+
+[[maneuvers]]
+id = "Flanking Maneuver"
+name = "Flanking Maneuver"
+discipline = "White Raven"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Melee attack against a flanked foe; on hit, every ally flanking that foe who can see you immediately makes 1 free melee attack against it."
+page = 91
+
+[[maneuvers]]
+id = "Flashing Sun"
+name = "Flashing Sun"
+discipline = "Desert Wind"
+level = 2
+stance = false
+action = "1 full-round action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike: Make a full attack with 1 extra melee attack at highest BAB, taking a -2 penalty on all attacks this round."
+page = 54
+
+[[maneuvers]]
+id = "Flesh Ripper"
+name = "Flesh Ripper"
+discipline = "Tiger Claw"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack vs. crit-vulnerable foe; on hit, Fort DC 13 + Str mod or -4 attack and -4 AC for 1 round (or for rounds = weapon crit multiplier on a critical hit)."
+page = 87
+
+[[maneuvers]]
+id = "Foehammer"
+name = "Foehammer"
+discipline = "Devoted Spirit"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack deals +2d6 damage and automatically overcomes target's damage reduction."
+page = 59
+
+[[maneuvers]]
+id = "Fool's Strike"
+name = "Fool's Strike"
+discipline = "Setting Sun"
+level = 8
+stance = false
+action = "1 immediate action"
+prerequisite_count = 3
+teleportation = false
+summary = "Counter: Roll an opposed attack roll against an enemy attacking you; if your roll exceeds the enemy's, the attacker takes its own normal attack damage instead of hitting you."
+page = 72
+
+[[maneuvers]]
+id = "Fountain of Blood"
+name = "Fountain of Blood"
+discipline = "Tiger Claw"
+level = 4
+stance = false
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Boost: After dropping a threatened living foe to <= -1 HP on your turn, deal +1d6 damage to it and force enemies within 30 ft. to pass Will DC 14 + Str mod (+1 per prior foe dropped this turn) or be shaken 1 min."
+page = 87
+
+[[maneuvers]]
+id = "Ghost Blade"
+name = "Ghost Blade"
+discipline = "Shadow Hand"
+level = 6
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike (Su): Make 1 melee attack with an illusory double; target is caught flat-footed against this strike."
+page = 77
+
+[[maneuvers]]
+id = "Ghostly Defense"
+name = "Ghostly Defense"
+discipline = "Setting Sun"
+level = 8
+stance = true
+action = "1 swift action"
+prerequisite_count = 3
+teleportation = false
+summary = "Stance: While not flat-footed, whenever an enemy attack misses you due to a miss chance (such as concealment), redirect that original attack roll (without rerolling miss chance) to another adjacent valid target."
+page = 72
+
+[[maneuvers]]
+id = "Giant Killing Style"
+name = "Giant Killing Style"
+discipline = "Setting Sun"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Gain +2 bonus on attack rolls and +4 bonus on damage rolls against foes of a larger size category than yours."
+page = 72
+
+[[maneuvers]]
+id = "Giant's Stance"
+name = "Giant's Stance"
+discipline = "Stone Dragon"
+level = 5
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance: Deal weapon and unarmed damage as if 1 size category larger (max Large; no reach/AC/stat change; ends immediately if you move >5 ft.)."
+page = 83
+
+[[maneuvers]]
+id = "Girallon Windmill Flesh Rip"
+name = "Girallon Windmill Flesh Rip"
+discipline = "Tiger Claw"
+level = 8
+stance = false
+action = "1 swift action"
+prerequisite_count = 3
+teleportation = false
+summary = "Boost: Initiate before attacking while dual-wielding; each foe you hit multiple times this turn takes rend damage at end of turn (2 hits: 8d6; 3: 10d6; 4: 12d6; 5: 14d6; 6: 16d6; 7: 18d6; 8+: 20d6)."
+page = 87
+
+[[maneuvers]]
+id = "Hamstring Attack"
+name = "Hamstring Attack"
+discipline = "Tiger Claw"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Single melee attack deals normal damage plus 1d8 Dex damage and -10 ft. speed for 1 minute (Fort DC 17 + Str mod halves both)."
+page = 88
+
+[[maneuvers]]
+id = "Hand of Death"
+name = "Hand of Death"
+discipline = "Shadow Hand"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Melee touch attack against a flat-footed opponent paralyzes the target for 1d3 rounds (Fort DC 14 + Wis mod negates)."
+page = 77
+
+[[maneuvers]]
+id = "Hatchling's Flame"
+name = "Hatchling's Flame"
+discipline = "Desert Wind"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike (Su) [Fire]: Unleash a 30-ft. cone of fire dealing 2d6 fire damage (Ref DC 12 + Wis mod half)."
+page = 54
+
+[[maneuvers]]
+id = "Hearing the Air"
+name = "Hearing the Air"
+discipline = "Diamond Mind"
+level = 5
+stance = true
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Stance: Gain blindsense 30 ft. and a +5 insight bonus on Listen checks."
+page = 63
+
+[[maneuvers]]
+id = "Holocaust Cloak"
+name = "Holocaust Cloak"
+discipline = "Desert Wind"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance (Su) [Fire]: Any adjacent attacker that hits you in melee takes 5 fire damage (does not affect non-adjacent reach attackers)."
+page = 54
+
+[[maneuvers]]
+id = "Hunter's Sense"
+name = "Hunter's Sense"
+discipline = "Tiger Claw"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Gain the Scent special quality."
+page = 88
+
+[[maneuvers]]
+id = "Hydra Slaying Strike"
+name = "Hydra Slaying Strike"
+discipline = "Setting Sun"
+level = 7
+stance = false
+action = "1 standard action"
+prerequisite_count = 3
+teleportation = false
+summary = "Strike: Single melee attack; on hit, target takes normal damage and cannot make a full attack on its next turn."
+page = 73
+
+[[maneuvers]]
+id = "Immortal Fortitude"
+name = "Immortal Fortitude"
+discipline = "Devoted Spirit"
+level = 8
+stance = true
+action = "1 swift action"
+prerequisite_count = 3
+teleportation = false
+summary = "Stance: When HP damage reduces you to <=0 HP, pass Fort save (DC = negative HP total) to remain conscious at 1 HP instead of dying/collapsing (stance ends after 3 save attempts; does not stop non-HP death effects)."
+page = 59
+
+[[maneuvers]]
+id = "Inferno Blade"
+name = "Inferno Blade"
+discipline = "Desert Wind"
+level = 7
+stance = false
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Boost (Su) [Fire]: Until end of turn, your melee attacks deal +3d6 + IL fire damage."
+page = 54
+
+[[maneuvers]]
+id = "Inferno Blast"
+name = "Inferno Blast"
+discipline = "Desert Wind"
+level = 9
+stance = false
+action = "1 full-round action"
+prerequisite_count = 5
+teleportation = false
+summary = "Strike (Su) [Fire]: 60-ft.-radius explosion centered on you deals 100 fire damage to all other creatures in the area (Ref DC 19 + Wis mod half; you are unharmed)."
+page = 55
+
+[[maneuvers]]
+id = "Insightful Strike"
+name = "Insightful Strike"
+discipline = "Diamond Mind"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack; on hit, replace normal weapon/Str/bonus damage with damage equal to a Concentration check result."
+page = 63
+
+[[maneuvers]]
+id = "Insightful Strike, Greater"
+name = "Insightful Strike, Greater"
+discipline = "Diamond Mind"
+level = 6
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack; on hit, replace normal weapon/Str/bonus damage with damage equal to 2x a Concentration check result."
+page = 64
+
+[[maneuvers]]
+id = "Iron Bones"
+name = "Iron Bones"
+discipline = "Stone Dragon"
+level = 6
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground); on hit, gain DR 10/adamantine for 1 round."
+page = 83
+
+[[maneuvers]]
+id = "Iron Guard's Glare"
+name = "Iron Guard's Glare"
+discipline = "Devoted Spirit"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance: Any opponent you threaten takes a -4 penalty on attack rolls made against your allies (attacks against you are unpenalized)."
+page = 59
+
+[[maneuvers]]
+id = "Iron Heart Endurance"
+name = "Iron Heart Endurance"
+discipline = "Iron Heart"
+level = 6
+stance = false
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Boost: While at <=50% of full normal HP, heal HP equal to 2x your character level."
+page = 68
+
+[[maneuvers]]
+id = "Iron Heart Focus"
+name = "Iron Heart Focus"
+discipline = "Iron Heart"
+level = 5
+stance = false
+action = "1 immediate action"
+prerequisite_count = 2
+teleportation = false
+summary = "Counter: Reroll 1 saving throw you just made (must accept the second result)."
+page = 68
+
+[[maneuvers]]
+id = "Iron Heart Surge"
+name = "Iron Heart Surge"
+discipline = "Iron Heart"
+level = 3
+stance = false
+action = "1 standard action"
+prerequisite_count = 1
+teleportation = false
+summary = "Immediately end 1 spell, effect, or condition currently affecting you that has a duration of >=1 round, and gain +2 morale bonus on attack rolls until end of your next turn."
+page = 68
+
+[[maneuvers]]
+id = "Irresistible Mountain Strike"
+name = "Irresistible Mountain Strike"
+discipline = "Stone Dragon"
+level = 6
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +4d6 damage, and grounded foe must pass Fort DC 16 + Str mod or lose its standard action for 1 round."
+page = 83
+
+[[maneuvers]]
+id = "Island of Blades"
+name = "Island of Blades"
+discipline = "Shadow Hand"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance: You and allies flank any enemy to which you are both adjacent, regardless of positioning."
+page = 78
+
+[[maneuvers]]
+id = "Law Bearer"
+name = "Law Bearer"
+discipline = "Devoted Spirit"
+level = 5
+stance = false
+action = "1 full-round action"
+prerequisite_count = 1
+teleportation = false
+summary = "Strike [Law] (Req: lawful alignment): Charge attack; against a chaotic-aligned foe, gain +8 attack (plus charge bonus), deal +4d6 damage, and on hit gain +5 saves and +5 AC until start of next turn."
+page = 59
+
+[[maneuvers]]
+id = "Leading the Attack"
+name = "Leading the Attack"
+discipline = "White Raven"
+level = 1
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack; on hit, allies gain a +4 morale bonus on attack rolls against that creature for 1 round."
+page = 91
+
+[[maneuvers]]
+id = "Leading the Charge"
+name = "Leading the Charge"
+discipline = "White Raven"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance (60-ft. emanation): Allies within 60 ft. who hear you gain a bonus equal to your Initiator Level on charge damage rolls."
+page = 92
+
+[[maneuvers]]
+id = "Leaping Dragon Stance"
+name = "Leaping Dragon Stance"
+discipline = "Tiger Claw"
+level = 3
+stance = true
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Stance: Gain +10-ft. enhancement bonus on Jump checks (adds +10 ft. to jump distance), and treat all jumps as running jumps."
+page = 88
+
+[[maneuvers]]
+id = "Leaping Flame"
+name = "Leaping Flame"
+discipline = "Desert Wind"
+level = 5
+stance = false
+action = "1 immediate action"
+prerequisite_count = 2
+teleportation = true
+summary = "Counter (Su) [Teleportation]: After resolving an enemy's melee or ranged attack against you, instantly teleport up to 100 ft. to an unoccupied square adjacent to that attacker."
+page = 55
+
+[[maneuvers]]
+id = "Lightning Recovery"
+name = "Lightning Recovery"
+discipline = "Iron Heart"
+level = 4
+stance = false
+action = "1 immediate action"
+prerequisite_count = 2
+teleportation = false
+summary = "Counter: When one of your melee attacks misses, reroll that attack roll with a +2 bonus."
+page = 68
+
+[[maneuvers]]
+id = "Lightning Throw"
+name = "Lightning Throw"
+discipline = "Iron Heart"
+level = 8
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Hurl melee weapon in a 30-ft. line (rolling 1 melee attack); creatures in line take normal melee damage + 12d6 (Ref DC = attack roll result for half), and weapon returns at end of round."
+page = 68
+
+[[maneuvers]]
+id = "Lingering Inferno"
+name = "Lingering Inferno"
+discipline = "Desert Wind"
+level = 5
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike (Su) [Fire]: Single melee attack deals +2d6 fire damage on hit plus 2d6 fire damage at the start of target's turn for 3 rounds."
+page = 55
+
+[[maneuvers]]
+id = "Lion's Roar"
+name = "Lion's Roar"
+discipline = "White Raven"
+level = 3
+stance = false
+action = "1 swift action"
+prerequisite_count = 1
+teleportation = false
+summary = "Boost: After reducing an opponent below 0 HP, you and allies within 60 ft. gain a +5 morale bonus on damage rolls for 1 round."
+page = 92
+
+[[maneuvers]]
+id = "Manticore Parry"
+name = "Manticore Parry"
+discipline = "Iron Heart"
+level = 6
+stance = false
+action = "1 immediate action"
+prerequisite_count = 2
+teleportation = false
+summary = "Counter: Against an armed melee attack targeting you (before result is known), roll 1 melee attack; if higher than foe's roll, redirect foe's attack roll onto an adjacent creature."
+page = 69
+
+[[maneuvers]]
+id = "Martial Spirit"
+name = "Martial Spirit"
+discipline = "Devoted Spirit"
+level = 1
+stance = true
+action = "1 swift action"
+prerequisite_count = 0
+teleportation = false
+summary = "Stance: Each time you hit an opponent in melee, you or 1 chosen ally within 30 ft. heals 2 HP."
+page = 60
+
+[[maneuvers]]
+id = "Mighty Throw"
+name = "Mighty Throw"
+discipline = "Setting Sun"
+level = 1
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Melee touch + trip check (using higher of Str or Dex, +4 bonus, no AoO or counter-trip); on success, throw opponent up to 10 ft. into an empty space prone (no movement AoOs)."
+page = 73
+
+[[maneuvers]]
+id = "Mind Over Body"
+name = "Mind Over Body"
+discipline = "Diamond Mind"
+level = 3
+stance = false
+action = "1 immediate action"
+prerequisite_count = 0
+teleportation = false
+summary = "Counter: Roll a Concentration check in place of a Fortitude saving throw before rolling the save (natural 1 is not an automatic failure)."
+page = 64
+
+[[maneuvers]]
+id = "Mind Strike"
+name = "Mind Strike"
+discipline = "Diamond Mind"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Single melee attack deals normal damage plus 1d4 Wis damage (Will DC 14 + Str mod negates Wis damage)."
+page = 64
+
+[[maneuvers]]
+id = "Mirrored Pursuit"
+name = "Mirrored Pursuit"
+discipline = "Setting Sun"
+level = 5
+stance = false
+action = "1 immediate action"
+prerequisite_count = 2
+teleportation = false
+summary = "Counter: When an adjacent opponent moves, immediately move up to your speed without provoking AoOs to any square adjacent to that opponent once its movement ends."
+page = 73
+
+[[maneuvers]]
+id = "Mithral Tornado"
+name = "Mithral Tornado"
+discipline = "Iron Heart"
+level = 4
+stance = false
+action = "1 standard action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Make 1 melee attack at highest BAB with a +2 bonus against every adjacent opponent."
+page = 69
+
+[[maneuvers]]
+id = "Moment of Alacrity"
+name = "Moment of Alacrity"
+discipline = "Diamond Mind"
+level = 6
+stance = false
+action = "1 swift action"
+prerequisite_count = 2
+teleportation = false
+summary = "Boost: Increase your initiative count by +20 at the end of the current round for all remaining rounds of the encounter."
+page = 64
+
+[[maneuvers]]
+id = "Moment of Perfect Mind"
+name = "Moment of Perfect Mind"
+discipline = "Diamond Mind"
+level = 1
+stance = false
+action = "1 immediate action"
+prerequisite_count = 0
+teleportation = false
+summary = "Counter: Roll a Concentration check in place of a Will saving throw before rolling the save (natural 1 is not an automatic failure)."
+page = 64
+
+[[maneuvers]]
+id = "Mountain Avalanche"
+name = "Mountain Avalanche"
+discipline = "Stone Dragon"
+level = 5
+stance = false
+action = "1 full-round action"
+prerequisite_count = 2
+teleportation = false
+summary = "Strike: Move up to 2x speed and trample same-or-smaller foes whose full space you traverse for 2d6 + 1.5x Str bonus damage (max 1/round per foe; partially overrun foes get AoO or Ref DC 15 + Str mod half)."
+page = 84
+
+[[maneuvers]]
+id = "Mountain Hammer"
+name = "Mountain Hammer"
+discipline = "Stone Dragon"
+level = 2
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals +2d6 damage and automatically overcomes all damage reduction and object hardness."
+page = 84
+
+[[maneuvers]]
+id = "Mountain Tombstone Strike"
+name = "Mountain Tombstone Strike"
+discipline = "Stone Dragon"
+level = 9
+stance = false
+action = "1 standard action"
+prerequisite_count = 0
+teleportation = false
+summary = "Strike: Single melee attack (must stand on ground) deals normal damage plus 2d6 Con damage (no save)."
+page = 84

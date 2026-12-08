@@ -1,0 +1,349 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Homebrew — Rich Burlew (Giant in the Playground Gaming Articles)
+# Part 1: Ancestral Weapon Epic Feats (2), Champion / Avatar Feats (20) &
+# Fey Druidic Feats (5) — 27 Feats Total
+#
+# Homonym & Typo Notes:
+#   - Changeling (Rich Burlew) is disambiguated from Eberron's Changeling race.
+#   - Ascetic Avatar and Crisis Transformation correct source .lst typos
+#     ("Aesetic Avatar" and "Crisis Transformationa").
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Ancestral Weapon Epic Feats (2)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Improved Ancestral Weapon"
+name = "Improved Ancestral Weapon"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bearer of the Ancestral Weapon", min_level = 10 } }], min_count = 1 } },
+]
+summary = "Requires Ancestral Weapon with >= 2 Greater Powers: Ancestor spirit increases Int, Wis, and Cha by +2 and gains 1 Superior Power (5th–6th spell 3/day, 3rd–4th spell at will, or two 1st–2nd spells as free action at will; CL = class level). Repeatable up to 3 times."
+
+[[feats]]
+id = "Epic Ancestral Weapon"
+name = "Epic Ancestral Weapon"
+feat_types = ["Epic"]
+repeatable = true
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Ancestral Weapon" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires Ancestral Weapon with >= 3 Superior Powers: Ancestor spirit increases Int, Wis, and Cha by +2 and gains 1 Supreme Power (7th–8th spell 3/day, 5th–6th spell at will, or two 3rd–4th spells as free action at will; CL = class level). Repeatable up to 3 times."
+
+# ------------------------------------------------------------------------------
+# Section 2: Champion / Avatar Feats (20)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Ascetic Avatar"
+name = "Ascetic Avatar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { special_ability = { prefixes = ["Flurry of Blows"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monk", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and Monk levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; use Monk unarmed damage, ki strike, AC bonus, unarmored speed, and flurry of blows in Avatar form, and multiclass freely between Monk and Champion."
+
+[[feats]]
+id = "Avatar Kinship"
+name = "Avatar Kinship"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Taken by Avatar: Avatar gains your base race's racial skill, save, and attack bonuses, low-light vision, scent, and racial natural armor, and counts as a member of your race (in addition to Outsider) for items, spells, and class abilities."
+
+[[feats]]
+id = "Avatar Knight"
+name = "Avatar Knight"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { special_ability = { prefixes = ["Smite Evil"], min_count = 1 } },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and Paladin levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; use Divine Grace, Smite Evil, and Lay on Hands in Avatar form, and multiclass freely between Paladin and Champion."
+
+[[feats]]
+id = "Avatar Mount"
+name = "Avatar Mount"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Avatar Knight" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Special Mount"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Paladin", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "Taken by Avatar: When entering Avatar form, transform your Paladin Special Mount within 30 ft. to share your Avatar's energy resistance and DR and gain temporary HP equal to its normal maximum HP until you revert."
+
+[[feats]]
+id = "Avatar Training"
+name = "Avatar Training"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Your Avatar learns one additional feat of your choice for which the Avatar meets all prerequisites."
+
+[[feats]]
+id = "Charging Transformation"
+name = "Charging Transformation"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "When you transform into Avatar form during the same round as a charge, add your Champion class level to the weapon damage roll of the first attack at the end of the charge."
+
+[[feats]]
+id = "Crisis Transformation"
+name = "Crisis Transformation"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 11 } }], min_count = 1 } },
+]
+summary = "Requires Hero Form 3/day: Immediate action when an attack or spell would reduce your Champion form to <= 0 HP: pass a Will save (DC = damage dealt) and expend 1 Hero Form use so your Avatar takes the attack/spell instead (if Avatar also takes this feat, it may revert to Champion form the same way)."
+
+[[feats]]
+id = "Divine Avatar"
+name = "Divine Avatar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and divine spellcasting levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; cast other classes' divine spells in Avatar form using Avatar ability scores for save DCs and normal caster level."
+
+[[feats]]
+id = "Dragonblooded Avatar"
+name = "Dragonblooded Avatar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and arcane spellcasting levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; cast arcane spells in Avatar form using Avatar ability scores for save DCs and normal caster level."
+
+[[feats]]
+id = "Explosive Transformation"
+name = "Explosive Transformation"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 7 } }], min_count = 1 } },
+]
+summary = "Requires Hero Form 2/day & Avatar energy resistance 10+: Entering Avatar form unleashes 1d6 damage per 2 Champion levels of that energy to creatures within 5 ft. (Ref DC 10 + 1/2 Champion level + Avatar Con mod half, no save if grappling; if Avatar also takes this feat, triggers on reverting too)."
+
+[[feats]]
+id = "Extra Hero Form"
+name = "Extra Hero Form"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 6 } }], min_count = 1 } },
+]
+summary = "Requires Hero Form 2/day: Transform into Avatar form 2 additional times per day."
+
+[[feats]]
+id = "Fearful Transformation"
+name = "Fearful Transformation"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Free action upon entering Avatar form: make an Intimidate check (using Avatar's Intimidate bonus) against every enemy that can see you; demoralized foes are shaken for 1d6 rounds."
+
+[[feats]]
+id = "Improved Avatar Healing"
+name = "Improved Avatar Healing"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { known_spell = { names = ["Cure Light Wounds"] } },
+]
+summary = "Whenever you cast a cure spell on yourself, both your Champion form and your Avatar form heal the full hit point amount simultaneously."
+
+[[feats]]
+id = "Improved Avatar Kinship"
+name = "Improved Avatar Kinship"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Avatar Kinship" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Taken by Avatar: Avatar may use all racial spell-like abilities of your base race (Avatar ability scores for save DCs, normal caster level) and retains any racial spell resistance."
+
+[[feats]]
+id = "Psychic Avatar"
+name = "Psychic Avatar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and psionic manifester levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; manifest psionic powers in Avatar form using Avatar stats for DCs and normal manifester level."
+
+[[feats]]
+id = "Stealthy Transformation"
+name = "Stealthy Transformation"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Transform into or out of Avatar form without speaking a magic word, without ruining Hide checks, and without granting observers a +10 Spot bonus to notice you."
+
+[[feats]]
+id = "Stunning Transformation"
+name = "Stunning Transformation"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 6 } }], min_count = 1 } },
+]
+summary = "Requires Hero Form 2/day: When you enter Avatar form, enemies within 30 ft. must pass a Fortitude save (DC 10 + Champion level + Avatar Con mod) or be stunned for 1 round (if Avatar also takes this feat, triggers on reverting too)."
+
+[[feats]]
+id = "Titanic Avatar"
+name = "Titanic Avatar"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 11 } }], min_count = 1 } },
+]
+summary = "Requires Hero Form 3/day: Avatar permanently gains Powerful Build (treated as Large when advantageous on opposed checks, size-based special attacks, and wielding Large weapons without penalty while keeping 5-ft. space/reach; Avatar Weapon may upsize to match)."
+
+[[feats]]
+id = "Twilight Avatar"
+name = "Twilight Avatar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+  ] },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and Rogue levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; use Sneak Attack, Uncanny Dodge, and Improved Uncanny Dodge while in Avatar form."
+
+[[feats]]
+id = "Warrior Avatar"
+name = "Warrior Avatar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Hero Form", "Avatar"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Champion (Rich Burlew)", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Fighter" }], excluded = [], min_count = 2 } },
+]
+summary = "Both Champion and Avatar must take this feat: Champion and Fighter levels stack for Avatar HD (max character level + 4 in gestalt), BAB, saves, and skill points; use all possessed Fighter-list feats and gain heavy armor proficiency in Avatar form."
+
+# ------------------------------------------------------------------------------
+# Section 3: Fey Druidic Feats (5)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Changeling (Rich Burlew)"
+name = "Changeling (Rich Burlew)"
+feat_types = ["Epic"]
+requirements = [
+  { character_level = { min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Blood" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 9 }], count = 1 } },
+]
+summary = "Requires Fey Blood & 9th-level Druid spells: Permanently change creature type to Fey (immune to humanoid-only spells), gain low-light vision, DR 5/cold iron, and +2 racial bonus on Diplomacy checks with members of the opposite gender."
+
+[[feats]]
+id = "Fey Blood"
+name = "Fey Blood"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { stat = { stat = "CHA", min = 11 } },
+  { language = { names = ["Sylvan"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Humanoid" }, { kind = "creature_type", value = "Giant" }], min_count = 1 } },
+]
+summary = "1st level only: Druid spellcasting (minimum casting ability, bonus spells, and save DCs) is based on Charisma rather than Wisdom; 4th+ level Druids with Resist Nature's Lure gain +2 on saves against your Druid spells."
+
+[[feats]]
+id = "Fey Defiance"
+name = "Fey Defiance"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { language = { names = ["Sylvan"] } },
+  { any = [
+    { special_ability = { prefixes = ["Resist Nature's Lure"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Turn (never destroy), dispel turning of, or bolster Fey creatures 3 + Cha mod times/day using Druid level as turning level (each Fey counts total HD including class levels and has turn resistance equal to its Charisma bonus)."
+
+[[feats]]
+id = "Fey Shape"
+name = "Fey Shape"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Blood" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 18 } }], min_count = 1 } },
+]
+summary = "Requires Fey Blood & Wild Shape 6/day: Spend Wild Shape to assume familiar same-gender Fey forms up to your Druid level in HD, gaining Ex and non-item/terrain Su abilities (not spells/SLAs) and +10 circumstance on Disguise checks as a fey."
+
+[[feats]]
+id = "Leader of the Pack"
+name = "Leader of the Pack"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Animal Companion"], min_count = 1 } },
+    { variable = { name = "AnimalCompanionLVL", min = 1 } },
+  ] },
+  { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+]
+summary = "When you use Bardic Music to inspire courage, inspire greatness, or inspire heroics in your Animal Companion, it receives double the normal numerical bonuses and bonus Hit Dice."

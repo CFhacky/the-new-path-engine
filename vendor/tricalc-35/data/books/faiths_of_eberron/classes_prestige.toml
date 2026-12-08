@@ -1,0 +1,58 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Planar Shepherd"
+name = "Planar Shepherd"
+zh_name = "位面牧者"
+description = "10-level druid prestige class attuned to a chosen plane of Eberron, advancing full divine casting, wild shape into planar forms, and Planar Bubble."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "Handle Animal", "Heal", "Knowledge (Nature)", "Knowledge (The Planes)", "Listen", "TYPE.Profession", "Ride", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 104
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Natural Spell" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "PlanarShepherdWildShapeLevelBonus", expression = "ClassLevel_planar_20shepherd" }, source = { source = "foe_w4", rule_id = "35e:foe_w4:class:planar_shepherd:planarshepherdwildshapelevelbonus", reason = "PlanarShepherdWildShapeLevelBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "PlanarBubbleUses", expression = "if(ClassLevel_planar_20shepherd>=10,3,if(ClassLevel_planar_20shepherd>=8,2,if(ClassLevel_planar_20shepherd>=5,1,0)))" }, source = { source = "foe_w4", rule_id = "35e:foe_w4:class:planar_shepherd:planarbubbleuses", reason = "PlanarBubbleUses" } },
+  { phase = "class", action = { action = "define_variable", name = "PlanarWildShapeExSpSuQualities", expression = "if(ClassLevel_planar_20shepherd>=9,1,0)" }, source = { source = "foe_w4", rule_id = "35e:foe_w4:class:planar_shepherd:planarwildshapeexspsuqualities", reason = "PlanarWildShapeExSpSuQualities" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Planar Attunement, Wild Shape / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 1: Planar Attunement, Wild Shape; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 2, name = "Detect Manifest Zone / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 2: Detect Manifest Zone; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 3, name = "Wild Shape (Magical Beast) / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 3: Wild Shape (Magical Beast); see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 4, name = "Plane Shift 1/day / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 4: Plane Shift 1/day; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 5, name = "Planar Bubble 1/day / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 5: Planar Bubble 1/day; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 6, name = "Planar Self / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 6: Planar Self; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 7, name = "Plane Shift 2/day / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 7: Plane Shift 2/day; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 8, name = "Planar Bubble 2/day / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 8: Planar Bubble 2/day; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 9, name = "Wild Shape (Elemental, Outsider; Ex/Sp/Su) / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 9: Wild Shape (Elemental, Outsider; Ex/Sp/Su); see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+  { level = 10, name = "Planar Bubble 3/day / +1 Divine Spellcasting", summary = "Faiths of Eberron, Planar Shepherd p. 105. Level 10: Planar Bubble 3/day; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Alignment, chosen-plane attunement, wild-shape entry, plane traits and inherited abilities require explicit DM adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "PlanarShepherdWildShapeLevelBonus", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "PlanarBubbleUses", values = { value = "if(CLASSLEVEL>=10,3,if(CLASSLEVEL>=8,2,if(CLASSLEVEL>=5,1,0)))" } },
+  { at_level = 1, name = "PlanarWildShapeExSpSuQualities", values = { value = "if(CLASSLEVEL>=9,1,0)" } },
+]
+

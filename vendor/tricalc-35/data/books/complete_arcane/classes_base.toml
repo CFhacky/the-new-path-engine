@@ -1,0 +1,189 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Warlock"
+name = "Warlock"
+zh_name = "魔契师"
+description = "At-will invocation caster wielding scaling Eldritch Blast (1d6 to 9d6), light-armor somatic casting, cold-iron damage reduction, Use Magic Device mastery, and fiendish resilience."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Disguise", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "TYPE.Profession", "Sense Motive", "Spellcraft", "Use Magic Device"]
+page = 5
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE", "CN", "CG"] } },
+]
+features = [
+  { level = 1, anchor = "eldritch_blast", name = "Eldritch Blast 1d6", summary = "At-will 60-ft. ranged touch ray dealing 1d6 untyped magical damage (SR applies; half damage to objects; Errata 2005-03-16: 1st-level spell equivalent unless raised by blast shape or essence)." },
+  { level = 1, name = "Eldritch blast 1d6; least invocations", summary = "CAr Table 1-1, printed p.8: Eldritch blast 1d6; least invocations.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native invocation acquisition now records chronological learning and optional same/lower-grade replacement at each new-known level, with least/lesser/greater/dark access checked at the acquisition level. This records choices only; individual activation/effects, extra-invocation feats and prestige advancement remain pending. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending.", anchor = "invocations" },
+  { level = 1, anchor = "warlock_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; somatic invocations incur no arcane spell failure in light armor (medium/heavy armor and shields incur normal ASF)." },
+  { level = 2, name = "Detect magic", summary = "CAr Table 1-1, printed p.8: Detect magic.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Warlock Detect Magic now records source class and class-level caster level, concentration duration, staged aura studies, residual auras and damage disruption without spending Spellthief daily resources. Scene discovery and complete interruption handling remain pending." },
+  { level = 3, name = "Damage reduction 1/cold iron; eldritch blast 2d6", summary = "CAr Table 1-1, printed p.8: Damage reduction 1/cold iron; eldritch blast 2d6.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 4, name = "Deceive item", summary = "CAr Table 1-1, printed p.8: Deceive item.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them." },
+  { level = 5, name = "Eldritch blast 3d6", summary = "CAr Table 1-1, printed p.8: Eldritch blast 3d6.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 6, name = "Lesser invocations", summary = "CAr Table 1-1, printed p.8: Lesser invocations.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native invocation acquisition now records chronological learning and optional same/lower-grade replacement at each new-known level, with least/lesser/greater/dark access checked at the acquisition level. This records choices only; individual activation/effects, extra-invocation feats and prestige advancement remain pending." },
+  { level = 7, name = "Damage reduction 2/cold iron; eldritch blast 4d6", summary = "CAr Table 1-1, printed p.8: Damage reduction 2/cold iron; eldritch blast 4d6.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 8, name = "Fiendish resilience 1", summary = "CAr Table 1-1, printed p.8: Fiendish resilience 1.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native Fiendish Resilience activation spends one daily use as an own-turn free action and stores a 120-second fast-healing state at rate 1/2/5. Explicit actual-turn healing consumes each turn once and updates supported encounter HP; supernatural suppression prevents healing without extending duration. Nonlethal wounds, other fast-healing sources and exact start-phase scheduling remain pending." },
+  { level = 9, name = "Eldritch blast 5d6", summary = "CAr Table 1-1, printed p.8: Eldritch blast 5d6.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 10, name = "Energy resistance 5", summary = "CAr Table 1-1, printed p.8: Energy resistance 5.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native immutable two-energy selection at class level 10 grants resistance 5, increasing to 10 at level 20, through encounter spell/breath damage consumers. Supernatural suppression removes only this contribution; other resistance uses the highest value. Other grouped features remain pending." },
+  { level = 11, name = "Damage reduction 3/cold iron; eldritch blast 6d6; greater invocations", summary = "CAr Table 1-1, printed p.8: Damage reduction 3/cold iron; eldritch blast 6d6; greater invocations.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native invocation acquisition now records chronological learning and optional same/lower-grade replacement at each new-known level, with least/lesser/greater/dark access checked at the acquisition level. This records choices only; individual activation/effects, extra-invocation feats and prestige advancement remain pending. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 12, name = "Imbue item", summary = "CAr Table 1-1, printed p.8: Imbue item.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native Imbue Item spell-prerequisite UMD checks retain corresponding creation feats, use arcane/divine DCs, support Deceive Item and lock failed canonical spells across projects until a higher character level. Recipe facts and complete crafting output/cost/time transactions remain pending." },
+  { level = 13, name = "Fiendish resilience 2", summary = "CAr Table 1-1, printed p.8: Fiendish resilience 2.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native Fiendish Resilience activation spends one daily use as an own-turn free action and stores a 120-second fast-healing state at rate 1/2/5. Explicit actual-turn healing consumes each turn once and updates supported encounter HP; supernatural suppression prevents healing without extending duration. Nonlethal wounds, other fast-healing sources and exact start-phase scheduling remain pending." },
+  { level = 14, name = "Eldritch blast 7d6", summary = "CAr Table 1-1, printed p.8: Eldritch blast 7d6.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 15, name = "Damage reduction 4/cold iron", summary = "CAr Table 1-1, printed p.8: Damage reduction 4/cold iron.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them." },
+  { level = 16, name = "Dark invocations", summary = "CAr Table 1-1, printed p.8: Dark invocations.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native invocation acquisition now records chronological learning and optional same/lower-grade replacement at each new-known level, with least/lesser/greater/dark access checked at the acquisition level. This records choices only; individual activation/effects, extra-invocation feats and prestige advancement remain pending." },
+  { level = 17, name = "Eldritch blast 8d6", summary = "CAr Table 1-1, printed p.8: Eldritch blast 8d6.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+  { level = 18, name = "Fiendish resilience 5", summary = "CAr Table 1-1, printed p.8: Fiendish resilience 5.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native Fiendish Resilience activation spends one daily use as an own-turn free action and stores a 120-second fast-healing state at rate 1/2/5. Explicit actual-turn healing consumes each turn once and updates supported encounter HP; supernatural suppression prevents healing without extending duration. Nonlethal wounds, other fast-healing sources and exact start-phase scheduling remain pending." },
+  { level = 19, name = "Damage reduction 5/cold iron", summary = "CAr Table 1-1, printed p.8: Damage reduction 5/cold iron.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them." },
+  { level = 20, name = "Eldritch blast 9d6; energy resistance 10", summary = "CAr Table 1-1, printed p.8: Eldritch blast 9d6; energy resistance 10.", qualification = "partial", execution = "partial", note = "Native base progression and proficiencies; cold-iron DR uses supernatural suppression and the shared physical damage pipeline. Deceive Item permits trained Use Magic Device take 10 under stress. Other named features remain pending; table presence does not execute them. Native immutable two-energy selection at class level 10 grants resistance 5, increasing to 10 at level 20, through encounter spell/breath damage consumers. Supernatural suppression removes only this contribution; other resistance uses the highest value. Other grouped features remain pending. Native at-will Eldritch Blast activation uses official errata equivalent level 1 and freezes base-class damage progression 1d6 through 9d6 in a guarded SLA event. Ranged touch delivery, shapes/essences and full attack/defense integration remain pending." },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 99, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+[classes.magic.invocations]
+ability = "CHA"
+known_by_level = { 1 = 1, 2 = 2, 3 = 2, 4 = 3, 5 = 3, 6 = 4, 7 = 4, 8 = 5, 9 = 5, 10 = 6, 11 = 7, 12 = 7, 13 = 8, 14 = 8, 15 = 9, 16 = 10, 17 = 10, 18 = 11, 19 = 11, 20 = 12 }
+max_grade_by_level = { 1 = "least", 2 = "least", 3 = "least", 4 = "least", 5 = "least", 6 = "lesser", 7 = "lesser", 8 = "lesser", 9 = "lesser", 10 = "lesser", 11 = "greater", 12 = "greater", 13 = "greater", 14 = "greater", 15 = "greater", 16 = "dark", 17 = "dark", 18 = "dark", 19 = "dark", 20 = "dark" }
+eldritch_blast_dice_by_level = { 1 = 1, 2 = 1, 3 = 2, 4 = 2, 5 = 3, 6 = 3, 7 = 4, 8 = 4, 9 = 5, 10 = 5, 11 = 6, 12 = 6, 13 = 6, 14 = 7, 15 = 7, 16 = 7, 17 = 8, 18 = 8, 19 = 8, 20 = 9 }
+
+[[classes]]
+id = "Warmage"
+name = "Warmage"
+zh_name = "战法师"
+description = "Fixed-list spontaneous arcane artillery caster knowing the entire Warmage spell list, adding Intelligence bonus via Warmage Edge, casting in light/medium armor and light shields, and gaining Sudden metamagic feats."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Intimidate", "Knowledge (Arcana)", "Knowledge (History)", "TYPE.Profession", "Spellcraft"]
+page = 10
+features = [
+  { level = 1, name = "Armored Mage", summary = "Ignore light armor and light shield spell failure for Warmage casting.", anchor = "armored_mage_light" },
+  { level = 1, name = "Warmage Edge", summary = "INT bonus to spell damage; once per casting or damaging round.", anchor = "warmage_edge" },
+  { level = 3, name = "Advanced Learning", summary = "Choose a Wizard evocation no higher than the highest spell level already known.", anchor = "advanced_learning_3" },
+  { level = 6, name = "Advanced Learning", summary = "Choose one additional Wizard evocation.", anchor = "advanced_learning_6" },
+  { level = 7, name = "Sudden Empower", summary = "One use per day; no slot or casting-time increase. If already possessed, choose another metamagic feat." },
+  { level = 8, name = "Armored Mage (medium)", summary = "Medium armor spell failure is also ignored.", anchor = "armored_mage_medium" },
+  { level = 10, name = "Sudden Enlarge", summary = "One use per day; duplicate grant permits a replacement metamagic feat." },
+  { level = 11, name = "Advanced Learning", summary = "Choose one additional Wizard evocation.", anchor = "advanced_learning_11" },
+  { level = 15, name = "Sudden Widen", summary = "One use per day; duplicate grant permits a replacement metamagic feat." },
+  { level = 16, name = "Advanced Learning", summary = "Choose one additional Wizard evocation.", anchor = "advanced_learning_16" },
+  { level = 20, name = "Sudden Maximize", summary = "One use per day; duplicate grant permits a replacement metamagic feat." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+[classes.magic]
+knows_entire_list = true
+edge_ability = "INT"
+armored_casting = { light_from_level = 1, medium_from_level = 8, light_shield = true }
+advanced_learning = { levels = [3, 6, 11, 16], lists = ["Wizard"], schools = ["Evocation"] }
+sudden_grants = [
+  { level = 7, feat = "Sudden Empower", rule = "empower" },
+  { level = 10, feat = "Sudden Enlarge", rule = "enlarge" },
+  { level = 15, feat = "Sudden Widen", rule = "widen" },
+  { level = 20, feat = "Sudden Maximize", rule = "maximize" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = ["light"] },
+  { level = 8, weapon_groups = [], weapons = [], armor = ["medium"], shields = [] },
+]
+
+[[classes]]
+id = "Wu Jen"
+name = "Wu Jen"
+zh_name = "巫忍"
+description = "Prepared 9-level spellbook arcane caster bound by personal taboos, wielding Watchful Spirit initiative rerolls, Elemental Mastery (+2 CL/+2 save), and permanent zero-slot Spell Secrets."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft"]
+page = 14
+requirements = [
+  { alignment = { allowed = ["NG", "N", "NE", "CG", "CN", "CE"] } },
+]
+feat_pools = [
+  { id = "wu_jen_bonus_metamagic_1", name = "Wu Jen Bonus Metamagic Feat", levels = [1], allowed_types = ["Metamagic"] },
+]
+features = [
+  { level = 1, name = "Bonus Metamagic Feat", summary = "One metamagic bonus feat, with normal prerequisites.", anchor = "bonus_metamagic" },
+  { level = 1, name = "Taboos", summary = "Choose an initial taboo and one more for each learned spell secret; a violation bars further spells that day.", anchor = "wu_jen_proficiencies" },
+  { level = 1, anchor = "taboos", name = "Taboos", summary = "Adopt one personal taboo at 1st level plus one additional taboo per Spell Secret learned; violating any taboo prevents casting further Wu Jen spells for the rest of that day." },
+  { level = 1, name = "Watchful Spirit", summary = "Reroll initiative once per day immediately before learning order; keep the better roll.", anchor = "watchful_spirit" },
+  { level = 3, name = "Spell Secret", summary = "Permanently Enlarge, Extend, Still or Silence one known spell without a spell-level increase.", anchor = "spell_secret_3" },
+  { level = 6, name = "Elemental Mastery", summary = "Choose one of five spell groups; +2 caster level and +2 competence on saves against its spells, including All-group spells.", anchor = "elemental_mastery" },
+  { level = 9, name = "Spell Secret", summary = "One additional permanent spell/modification pair and taboo.", anchor = "spell_secret_9" },
+  { level = 12, name = "Spell Secret", summary = "One additional permanent spell/modification pair and taboo.", anchor = "spell_secret_12" },
+  { level = 15, name = "Spell Secret", summary = "One additional permanent spell/modification pair and taboo.", anchor = "spell_secret_15" },
+  { level = 18, name = "Spell Secret", summary = "One additional permanent spell/modification pair and taboo.", anchor = "spell_secret_18" },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [4, 3, 2] },
+  { level = 5, slots = [4, 3, 2, 1] },
+  { level = 6, slots = [4, 3, 3, 2] },
+  { level = 7, slots = [4, 4, 3, 2, 1] },
+  { level = 8, slots = [4, 4, 3, 3, 2] },
+  { level = 9, slots = [4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [4, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [4, 4, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [4, 4, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [4, 4, 4, 4, 4, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [4, 4, 4, 4, 4, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [4, 4, 4, 4, 4, 4, 4, 4, 3, 3] },
+  { level = 20, slots = [4, 4, 4, 4, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+

@@ -1,0 +1,1530 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Warrior — Chapter 2: Prestige Classes (36 classes, pp. 16–91)
+# + 2004-09 Errata
+# ==============================================================================
+
+[[classes]]
+id = "Bear Warrior"
+name = "Bear Warrior"
+zh_name = "熊战士"
+description = "10-level d12 primal berserker prestige class transforming into black, brown, and dire bear forms during rage or frenzy."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Handle Animal", "Intimidate", "Jump", "Listen", "Ride", "Survival", "Swim", "TYPE.Craft"]
+page = 16
+requirements = [
+  { total_bab = { min = 7 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "BearFormStrBonus", expression = "if(ClassLevel_bear_20warrior>=10,20,if(ClassLevel_bear_20warrior>=5,16,8))" }, source = { source = "cw_w4", rule_id = "35e:cw_w4:class:bear_warrior:bearformstrbonus", reason = "BearFormStrBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "BearFormConBonus", expression = "if(ClassLevel_bear_20warrior>=5,8,4)" }, source = { source = "cw_w4", rule_id = "35e:cw_w4:class:bear_warrior:bearformconbonus", reason = "BearFormConBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "BearFormNaturalArmor", expression = "if(ClassLevel_bear_20warrior>=10,7,if(ClassLevel_bear_20warrior>=5,5,2))" }, source = { source = "cw_w4", rule_id = "35e:cw_w4:class:bear_warrior:bearformnaturalarmor", reason = "BearFormNaturalArmor" } },
+]
+features = [
+  { level = 1, name = "Bear Form (Black Bear)", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 1: Bear Form (Black Bear); see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 2, name = "Bear Form and Rage Progression", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 2: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 3, name = "Scent", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 3: Scent; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 4, name = "Bear Form and Rage Progression", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 4: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 5, name = "Bear Form (Brown Bear)", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 5: Bear Form (Brown Bear); see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 6, name = "Bear Form and Rage Progression", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 6: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 7, name = "Extra Rage", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 7: Extra Rage; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 8, name = "Bear Form and Rage Progression", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 8: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 9, name = "Bear Form and Rage Progression", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 9: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+  { level = 10, name = "Bear Form (Dire Bear)", summary = "Complete Warrior, Bear Warrior p. 16; Zen Archery p. 106. Level 10: Bear Form (Dire Bear); see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Rage or frenzy entry, bear-form equipment and transformed attacks require explicit adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "BearFormStrBonus", values = { value = "if(CLASSLEVEL>=10,20,if(CLASSLEVEL>=5,16,8))" } },
+  { at_level = 1, name = "BearFormConBonus", values = { value = "if(CLASSLEVEL>=5,8,4)" } },
+  { at_level = 1, name = "BearFormNaturalArmor", values = { value = "if(CLASSLEVEL>=10,7,if(CLASSLEVEL>=5,5,2))" } },
+]
+
+[[classes]]
+id = "Bladesinger"
+name = "Bladesinger"
+zh_name = "剑咏者"
+description = "10-level elven sword-and-spell prestige class advancing 5/10 arcane casting with Int-to-AC Bladesong Style, light-armor casting, Song of Celerity, and Song of Fury."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Balance", "Concentration", "Jump", "Knowledge (Arcana)", "Perform", "Spellcraft", "Tumble"]
+page = 17
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 2 }, { name = "Concentration", is_type = false, min_ranks = 4 }, { name = "Perform (Dance)", is_type = false, min_ranks = 2 }, { name = "Perform (Sing)", is_type = false, min_ranks = 2 }, { name = "Tumble", is_type = false, min_ranks = 2 }], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longsword)" }, { kind = "name", value = "Weapon Focus (Rapier)" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with light armor, no additional weapons or shields." },
+  { level = 1, name = "Spells per Day (+1 Odd Levels)", summary = "Advances spells per day/known and caster level in an existing arcane spellcasting class at levels 1, 3, 5, 7, and 9." },
+  { level = 1, name = "Bladesong Style", summary = "Ex: Add Intelligence bonus (max +Bladesinger level) as a dodge bonus to AC when wearing no or light armor and wielding a longsword or rapier in one hand with nothing in the other." },
+  { level = 2, name = "Lesser Spellsong", summary = "Ex: Take 10 on Concentration checks to cast defensively while using Bladesong Style." },
+  { level = 4, name = "Song of Celerity (2nd)", summary = "Ex (Errata 2004-09): 1/day while using Bladesong Style, quicken one arcane spell up to 2nd level as a free action without increasing its spell slot." },
+  { level = 6, name = "Greater Spellsong", summary = "Ex: Ignore arcane spell failure chance when wearing light armor." },
+  { level = 8, name = "Song of Celerity (4th)", summary = "Ex (Errata 2004-09): 1/day Song of Celerity can quicken an arcane spell of up to 4th level." },
+  { level = 10, name = "Song of Fury", summary = "Ex: Full attack with one-handed longsword or rapier and empty off hand grants 1 extra attack at highest BAB, with all attacks in the round taking -2." },
+]
+[classes.magic]
+armored_casting = { light_from_level = 6, medium_from_level = 99, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Cavalier"
+name = "Cavalier"
+zh_name = "骑士"
+description = "10-level lawful heavy cavalry prestige class stacking Special Mount progression and delivering quadruple- or quintuple-damage mounted lance charges."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Diplomacy", "Handle Animal", "Intimidate", "Knowledge (Nobility and Royalty)", "Profession", "Ride", "TYPE.Craft", "TYPE.Profession"]
+page = 19
+requirements = [
+  { total_bab = { min = 8 } },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ride-By Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spirited Charge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SpecialMountLVL", expression = "0" }, source = { source = "complete_warrior", reason = "Cavalier Special Mount base" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SpecialMountLVL"], expression = "ClassLevel_cavalier", source = { source = "complete_warrior", reason = "Cavalier Special Mount" } }, source = { source = "complete_warrior", reason = "Cavalier Special Mount" } },
+  { phase = "class", action = { action = "define_variable", name = "CavalierDeadlyChargeUses", expression = "floor((ClassLevel_cavalier+2)/4)" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:cavalier:cavalierdeadlychargeuses", reason = "Complete Warrior p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "CavalierMountedWeaponBonus", expression = "floor((ClassLevel_cavalier+2)/3)" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:cavalier:cavaliermountedweaponbonus", reason = "Complete Warrior p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "CavalierUnstoppableChargeMultiplier", expression = "if(ClassLevel_cavalier>=10,5,if(ClassLevel_cavalier>=2,4,3))" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:cavalier:cavalierunstoppablechargemultiplier", reason = "Complete Warrior p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "CavalierFullMountedAttackActive", expression = "if(ClassLevel_cavalier>=6,1,0)" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:cavalier:cavalierfullmountedattackactive", reason = "Complete Warrior p. 19" } },
+]
+features = [
+  { level = 1, name = "Cavalier 1: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 1: CavalierDeadlyChargeUses = floor((1+2)/4); CavalierMountedWeaponBonus = floor((1+2)/3); CavalierUnstoppableChargeMultiplier = if(1>=10,5,if(1>=2,4,3)); CavalierFullMountedAttackActive = if(1>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 2, name = "Cavalier 2: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 2: CavalierDeadlyChargeUses = floor((2+2)/4); CavalierMountedWeaponBonus = floor((2+2)/3); CavalierUnstoppableChargeMultiplier = if(2>=10,5,if(2>=2,4,3)); CavalierFullMountedAttackActive = if(2>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 3, name = "Cavalier 3: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 3: CavalierDeadlyChargeUses = floor((3+2)/4); CavalierMountedWeaponBonus = floor((3+2)/3); CavalierUnstoppableChargeMultiplier = if(3>=10,5,if(3>=2,4,3)); CavalierFullMountedAttackActive = if(3>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 4, name = "Cavalier 4: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 4: CavalierDeadlyChargeUses = floor((4+2)/4); CavalierMountedWeaponBonus = floor((4+2)/3); CavalierUnstoppableChargeMultiplier = if(4>=10,5,if(4>=2,4,3)); CavalierFullMountedAttackActive = if(4>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 5, name = "Cavalier 5: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 5: CavalierDeadlyChargeUses = floor((5+2)/4); CavalierMountedWeaponBonus = floor((5+2)/3); CavalierUnstoppableChargeMultiplier = if(5>=10,5,if(5>=2,4,3)); CavalierFullMountedAttackActive = if(5>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 6, name = "Cavalier 6: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 6: CavalierDeadlyChargeUses = floor((6+2)/4); CavalierMountedWeaponBonus = floor((6+2)/3); CavalierUnstoppableChargeMultiplier = if(6>=10,5,if(6>=2,4,3)); CavalierFullMountedAttackActive = if(6>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 7, name = "Cavalier 7: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 7: CavalierDeadlyChargeUses = floor((7+2)/4); CavalierMountedWeaponBonus = floor((7+2)/3); CavalierUnstoppableChargeMultiplier = if(7>=10,5,if(7>=2,4,3)); CavalierFullMountedAttackActive = if(7>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 8, name = "Cavalier 8: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 8: CavalierDeadlyChargeUses = floor((8+2)/4); CavalierMountedWeaponBonus = floor((8+2)/3); CavalierUnstoppableChargeMultiplier = if(8>=10,5,if(8>=2,4,3)); CavalierFullMountedAttackActive = if(8>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 9, name = "Cavalier 9: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 9: CavalierDeadlyChargeUses = floor((9+2)/4); CavalierMountedWeaponBonus = floor((9+2)/3); CavalierUnstoppableChargeMultiplier = if(9>=10,5,if(9>=2,4,3)); CavalierFullMountedAttackActive = if(9>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+  { level = 10, name = "Cavalier 10: Cavalier Deadly Charge Uses, Cavalier Mounted Weapon Bonus, Cavalier Unstoppable Charge Multiplier, Cavalier Full Mounted Attack Active", summary = "Complete Warrior p. 19, level 10: CavalierDeadlyChargeUses = floor((10+2)/4); CavalierMountedWeaponBonus = floor((10+2)/3); CavalierUnstoppableChargeMultiplier = if(10>=10,5,if(10>=2,4,3)); CavalierFullMountedAttackActive = if(10>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deadly charge uses, multiplier combination, mounted weapon identity and full mounted attacks require actual mount movement, targets and encounter resolution." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "CavalierDeadlyChargeUses", values = { value = "floor((CLASSLEVEL+2)/4)" } },
+  { at_level = 1, name = "CavalierMountedWeaponBonus", values = { value = "floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "CavalierUnstoppableChargeMultiplier", values = { value = "if(CLASSLEVEL>=10,5,if(CLASSLEVEL>=2,4,3))" } },
+  { at_level = 1, name = "CavalierFullMountedAttackActive", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+]
+
+[[classes]]
+id = "Dark Hunter"
+name = "Dark Hunter"
+zh_name = "幽暗猎手"
+description = "5-level subterranean stalker prestige class gaining Improved Stonecunning, +60 ft. darkvision, +1d6 Sneak Attack, Stone's Hue camouflage, and Death Attack."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "Craft", "Disable Device", "Hide", "Knowledge (Dungeoneering)", "Listen", "Move Silently", "Profession", "Spot", "Survival", "Swim", "Use Rope", "TYPE.Craft", "Handle Animal", "Jump", "Search"]
+page = 20
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_warrior", reason = "Dark Hunter Sneak Attack" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dark Hunter", min_level = 3 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "1", source = { source = "complete_warrior", reason = "Dark Hunter Sneak Attack +1d6" } }, source = { source = "complete_warrior", reason = "Dark Hunter Sneak Attack" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkHunterStonecraftBonus", expression = "if(ClassLevel_dark_20hunter>=1,2,0)" }, source = { source = "cw_w12", rule_id = "35e:cw_w12:class:dark_hunter:darkhunterstonecraftbonus", reason = "Complete Warrior p. 24" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkHunterSneakAttackDice", expression = "if(ClassLevel_dark_20hunter>=5,2,if(ClassLevel_dark_20hunter>=2,1,0))" }, source = { source = "cw_w12", rule_id = "35e:cw_w12:class:dark_hunter:darkhuntersneakattackdice", reason = "Complete Warrior p. 24" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkHunterDarkvisionRangeBonusFeet", expression = "if(ClassLevel_dark_20hunter>=3,30,0)" }, source = { source = "cw_w12", rule_id = "35e:cw_w12:class:dark_hunter:darkhunterdarkvisionrangebonusfeet", reason = "Complete Warrior p. 24" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkHunterDeathAttackActive", expression = "if(ClassLevel_dark_20hunter>=5,1,0)" }, source = { source = "cw_w12", rule_id = "35e:cw_w12:class:dark_hunter:darkhunterdeathattackactive", reason = "Complete Warrior p. 24" } },
+]
+features = [
+  { level = 1, name = "Dark Hunter 1: Dark Hunter Stonecraft Bonus, Dark Hunter Sneak Attack Dice, Dark Hunter Darkvision Range Bonus Feet, Dark Hunter Death Attack Active", summary = "Complete Warrior p. 24, level 1: DarkHunterStonecraftBonus = if(1>=1,2,0); DarkHunterSneakAttackDice = if(1>=5,2,if(1>=2,1,0)); DarkHunterDarkvisionRangeBonusFeet = if(1>=3,30,0); DarkHunterDeathAttackActive = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Stonecraft circumstances, existing darkvision, sneak-attack eligibility and death-attack study or saves require explicit target and encounter evidence." },
+  { level = 2, name = "Dark Hunter 2: Dark Hunter Stonecraft Bonus, Dark Hunter Sneak Attack Dice, Dark Hunter Darkvision Range Bonus Feet, Dark Hunter Death Attack Active", summary = "Complete Warrior p. 24, level 2: DarkHunterStonecraftBonus = if(2>=1,2,0); DarkHunterSneakAttackDice = if(2>=5,2,if(2>=2,1,0)); DarkHunterDarkvisionRangeBonusFeet = if(2>=3,30,0); DarkHunterDeathAttackActive = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Stonecraft circumstances, existing darkvision, sneak-attack eligibility and death-attack study or saves require explicit target and encounter evidence." },
+  { level = 3, name = "Dark Hunter 3: Dark Hunter Stonecraft Bonus, Dark Hunter Sneak Attack Dice, Dark Hunter Darkvision Range Bonus Feet, Dark Hunter Death Attack Active", summary = "Complete Warrior p. 24, level 3: DarkHunterStonecraftBonus = if(3>=1,2,0); DarkHunterSneakAttackDice = if(3>=5,2,if(3>=2,1,0)); DarkHunterDarkvisionRangeBonusFeet = if(3>=3,30,0); DarkHunterDeathAttackActive = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Stonecraft circumstances, existing darkvision, sneak-attack eligibility and death-attack study or saves require explicit target and encounter evidence." },
+  { level = 4, name = "Dark Hunter 4: Dark Hunter Stonecraft Bonus, Dark Hunter Sneak Attack Dice, Dark Hunter Darkvision Range Bonus Feet, Dark Hunter Death Attack Active", summary = "Complete Warrior p. 24, level 4: DarkHunterStonecraftBonus = if(4>=1,2,0); DarkHunterSneakAttackDice = if(4>=5,2,if(4>=2,1,0)); DarkHunterDarkvisionRangeBonusFeet = if(4>=3,30,0); DarkHunterDeathAttackActive = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Stonecraft circumstances, existing darkvision, sneak-attack eligibility and death-attack study or saves require explicit target and encounter evidence." },
+  { level = 5, name = "Dark Hunter 5: Dark Hunter Stonecraft Bonus, Dark Hunter Sneak Attack Dice, Dark Hunter Darkvision Range Bonus Feet, Dark Hunter Death Attack Active", summary = "Complete Warrior p. 24, level 5: DarkHunterStonecraftBonus = if(5>=1,2,0); DarkHunterSneakAttackDice = if(5>=5,2,if(5>=2,1,0)); DarkHunterDarkvisionRangeBonusFeet = if(5>=3,30,0); DarkHunterDeathAttackActive = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Stonecraft circumstances, existing darkvision, sneak-attack eligibility and death-attack study or saves require explicit target and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "DarkHunterStonecraftBonus", values = { value = "if(CLASSLEVEL>=1,2,0)" } },
+  { at_level = 1, name = "DarkHunterSneakAttackDice", values = { value = "if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=2,1,0))" } },
+  { at_level = 1, name = "DarkHunterDarkvisionRangeBonusFeet", values = { value = "if(CLASSLEVEL>=3,30,0)" } },
+  { at_level = 1, name = "DarkHunterDeathAttackActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Darkwood Stalker"
+name = "Darkwood Stalker"
+zh_name = "暗木追猎者"
+description = "10-level elven orc-hunter prestige class with scaling Ancient Foe bonuses, Uncanny Dodge, +3d6 Sneak Attack, 60-ft. darkvision, Dodge Critical, and orc Death Attack."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Heal", "Hide", "Jump", "Knowledge (Nature)", "Listen", "Move Silently", "Profession", "Ride", "Search", "Spot", "Survival", "Swim", "Use Rope", "TYPE.Craft", "TYPE.Profession"]
+page = 23
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Listen", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }, { name = "Spot", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_warrior", reason = "Darkwood Stalker Sneak Attack" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Darkwood Stalker", min_level = 3 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor(ClassLevel_darkwood_20stalker/3)", source = { source = "complete_warrior", reason = "Darkwood Stalker Sneak Attack" } }, source = { source = "complete_warrior", reason = "Darkwood Stalker Sneak Attack" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkwoodStalkerAncientFoeBonus", expression = "floor((ClassLevel_darkwood_20stalker+2)/3)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:darkwood_stalker:darkwoodstalkerancientfoebonus", reason = "Complete Warrior p. 25" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkwoodStalkerUncannyDodgeTier", expression = "if(ClassLevel_darkwood_20stalker>=5,2,if(ClassLevel_darkwood_20stalker>=2,1,0))" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:darkwood_stalker:darkwoodstalkeruncannydodgetier", reason = "Complete Warrior p. 25" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkwoodStalkerSneakAttackDice", expression = "floor(ClassLevel_darkwood_20stalker/3)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:darkwood_stalker:darkwoodstalkersneakattackdice", reason = "Complete Warrior p. 25" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkwoodStalkerDarkvisionFeet", expression = "if(ClassLevel_darkwood_20stalker>=8,60,30)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:darkwood_stalker:darkwoodstalkerdarkvisionfeet", reason = "Complete Warrior p. 25" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkwoodStalkerDeathBlowActive", expression = "if(ClassLevel_darkwood_20stalker>=10,1,0)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:darkwood_stalker:darkwoodstalkerdeathblowactive", reason = "Complete Warrior p. 25" } },
+]
+features = [
+  { level = 1, name = "Darkwood Stalker 1: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 1: DarkwoodStalkerAncientFoeBonus = floor((1+2)/3); DarkwoodStalkerUncannyDodgeTier = if(1>=5,2,if(1>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(1/3); DarkwoodStalkerDarkvisionFeet = if(1>=8,60,30); DarkwoodStalkerDeathBlowActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 2, name = "Darkwood Stalker 2: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 2: DarkwoodStalkerAncientFoeBonus = floor((2+2)/3); DarkwoodStalkerUncannyDodgeTier = if(2>=5,2,if(2>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(2/3); DarkwoodStalkerDarkvisionFeet = if(2>=8,60,30); DarkwoodStalkerDeathBlowActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 3, name = "Darkwood Stalker 3: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 3: DarkwoodStalkerAncientFoeBonus = floor((3+2)/3); DarkwoodStalkerUncannyDodgeTier = if(3>=5,2,if(3>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(3/3); DarkwoodStalkerDarkvisionFeet = if(3>=8,60,30); DarkwoodStalkerDeathBlowActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 4, name = "Darkwood Stalker 4: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 4: DarkwoodStalkerAncientFoeBonus = floor((4+2)/3); DarkwoodStalkerUncannyDodgeTier = if(4>=5,2,if(4>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(4/3); DarkwoodStalkerDarkvisionFeet = if(4>=8,60,30); DarkwoodStalkerDeathBlowActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 5, name = "Darkwood Stalker 5: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 5: DarkwoodStalkerAncientFoeBonus = floor((5+2)/3); DarkwoodStalkerUncannyDodgeTier = if(5>=5,2,if(5>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(5/3); DarkwoodStalkerDarkvisionFeet = if(5>=8,60,30); DarkwoodStalkerDeathBlowActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 6, name = "Darkwood Stalker 6: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 6: DarkwoodStalkerAncientFoeBonus = floor((6+2)/3); DarkwoodStalkerUncannyDodgeTier = if(6>=5,2,if(6>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(6/3); DarkwoodStalkerDarkvisionFeet = if(6>=8,60,30); DarkwoodStalkerDeathBlowActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 7, name = "Darkwood Stalker 7: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 7: DarkwoodStalkerAncientFoeBonus = floor((7+2)/3); DarkwoodStalkerUncannyDodgeTier = if(7>=5,2,if(7>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(7/3); DarkwoodStalkerDarkvisionFeet = if(7>=8,60,30); DarkwoodStalkerDeathBlowActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 8, name = "Darkwood Stalker 8: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 8: DarkwoodStalkerAncientFoeBonus = floor((8+2)/3); DarkwoodStalkerUncannyDodgeTier = if(8>=5,2,if(8>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(8/3); DarkwoodStalkerDarkvisionFeet = if(8>=8,60,30); DarkwoodStalkerDeathBlowActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 9, name = "Darkwood Stalker 9: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 9: DarkwoodStalkerAncientFoeBonus = floor((9+2)/3); DarkwoodStalkerUncannyDodgeTier = if(9>=5,2,if(9>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(9/3); DarkwoodStalkerDarkvisionFeet = if(9>=8,60,30); DarkwoodStalkerDeathBlowActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+  { level = 10, name = "Darkwood Stalker 10: Darkwood Stalker Ancient Foe Bonus, Darkwood Stalker Uncanny Dodge Tier, Darkwood Stalker Sneak Attack Dice, Darkwood Stalker Darkvision Feet, Darkwood Stalker Death Blow Active", summary = "Complete Warrior p. 25, level 10: DarkwoodStalkerAncientFoeBonus = floor((10+2)/3); DarkwoodStalkerUncannyDodgeTier = if(10>=5,2,if(10>=2,1,0)); DarkwoodStalkerSneakAttackDice = floor(10/3); DarkwoodStalkerDarkvisionFeet = if(10>=8,60,30); DarkwoodStalkerDeathBlowActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Racial training and ancient-foe identity, uncanny-dodge stacking, sneak attack, darkvision conditions and death-blow targets require explicit character and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "DarkwoodStalkerAncientFoeBonus", values = { value = "floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "DarkwoodStalkerUncannyDodgeTier", values = { value = "if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=2,1,0))" } },
+  { at_level = 1, name = "DarkwoodStalkerSneakAttackDice", values = { value = "floor(CLASSLEVEL/3)" } },
+  { at_level = 1, name = "DarkwoodStalkerDarkvisionFeet", values = { value = "if(CLASSLEVEL>=8,60,30)" } },
+  { at_level = 1, name = "DarkwoodStalkerDeathBlowActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Dervish"
+name = "Dervish"
+zh_name = "旋舞客"
+description = "10-level mobile slashing-blade dancer moving while making full attacks, treating scimitars as light weapons, and culminating in A Thousand Cuts."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Craft", "Escape Artist", "Jump", "Listen", "Perform", "Profession", "Swim", "Tumble", "TYPE.Craft", "TYPE.Perform", "TYPE.Profession"]
+page = 25
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "DervishDanceUses", expression = "1+floor((ClassLevel_dervish-1)/2)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:dervish:dervishdanceuses", reason = "Dervish Dance daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "DervishDanceBonus", expression = "1+floor((ClassLevel_dervish-1)/2)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:dervish:dervishdancebonus", reason = "Dervish Dance attack and damage bonus" } },
+  { phase = "class", action = { action = "define_variable", name = "DervishACBonus", expression = "if(ClassLevel_dervish>=9,3,if(ClassLevel_dervish>=5,2,1))" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:dervish:dervishacbonus", reason = "Dervish AC bonus" } },
+]
+features = [
+  { level = 1, name = "Dervish Dance 1/day (+1), AC Bonus +1, Movement Mastery, Slashing Blades", summary = "Dervish Dance (+1 attack/damage while moving and full attacking with slashing weapons) 1/day; treats scimitar as a light weapon; can take 10 on Jump, Perform (Dance), and Tumble.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Fast Movement +5 ft.", summary = "Land speed increases by +5 ft.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Spring Attack, Dervish Dance 2/day (+2)", summary = "Gains Spring Attack as a bonus feat; Dervish Dance 2/day (+2).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Dance of Death", summary = "While in a Dervish Dance, gains the benefit of the Cleave feat even while moving.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Fast Movement +10 ft., Dervish Dance 3/day (+3), AC Bonus +2", summary = "Fast Movement +10 ft., Dervish Dance 3/day (+3), AC Bonus +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Improved Reaction (+2 Initiative)", summary = "+2 bonus on initiative checks.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Elaborate Parry, Dervish Dance 4/day (+4)", summary = "+4 extra AC when fighting defensively or using total defense; Dervish Dance 4/day (+4).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Fast Movement +15 ft.", summary = "Fast Movement increases to +15 ft.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Tireless Dance, Dervish Dance 5/day (+5), AC Bonus +3", summary = "No longer fatigued at the end of a Dervish Dance; Dervish Dance 5/day (+5), AC Bonus +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "A Thousand Cuts 1/day", summary = "Once per day, double the number of melee attacks made during a full attack action.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Spring Attack" },
+]
+feature_values = [
+  { at_level = 1, name = "Dervish Dance", values = { attack_damage_bonus = "1+floor((CLASSLEVEL-1)/2)" }, daily_uses = "1+floor((CLASSLEVEL-1)/2)" },
+  { at_level = 1, name = "AC Bonus", values = { bonus = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=5,2,1))" } },
+  { at_level = 2, name = "Fast Movement", values = { speed_bonus_feet = "5*floor((CLASSLEVEL+2)/4)" } },
+  { at_level = 10, name = "A Thousand Cuts", values = { attack_multiplier = "2" }, daily_uses = "1" },
+]
+
+[[classes]]
+id = "Drunken Master"
+name = "Drunken Master"
+zh_name = "醉拳大师"
+description = "10-level martial-arts brawler channeling alcohol for physical boosts, deadly improvised weapons (+1d4 to +1d12), zigzag charges, self-healing, and fire breath."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Swim", "Tumble"]
+page = 27
+requirements = [
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+  { special_ability = { prefixes = ["Flurry of Blows"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Drink Like a Demon & Improvised Weapons (+1d4)", summary = "Each alcoholic drink grants +2 Str or +2 Dex and imposes -2 Int and -2 Wis for class level rounds (max drinks = class level; +1 morale Will while drunk); wield improvised melee weapons using unarmed strike + 1d4 extra damage (Monks may freely multiclass)." },
+  { level = 2, name = "Stagger", summary = "Ex: DC 15 Tumble check allows charging along non-straight paths without provoking movement AoOs." },
+  { level = 3, name = "Swaying Waist", summary = "Ex: +2 dodge bonus to AC against one chosen opponent." },
+  { level = 4, name = "AC Bonus +1 & Improved Improvised Weapons", summary = "+1 AC (+2 at 9th); long improvised items grant reach, multi-pronged items +2 disarm/grapple, large flat items +2 shield AC." },
+  { level = 5, name = "Greater Improvised Weapons (+1d8)", summary = "Improvised weapons deal unarmed damage + 1d8 extra damage." },
+  { level = 6, name = "Improved Feint", summary = "Gain Improved Feint as a bonus feat without needing prerequisites." },
+  { level = 7, name = "Improved Grapple", summary = "Gain Improved Grapple as a bonus feat without needing prerequisites." },
+  { level = 8, name = "For Medicinal Purposes", summary = "Su: Standard action converts 1 ingested drink into a self Cure Moderate Wounds effect (2d8+5 hp; max Con mod/day)." },
+  { level = 9, name = "AC Bonus +2, Corkscrew Rush & Superior Improvised Weapons (+1d12)", summary = "+2 AC; leaping charge adds free bull rush + stun (Fort DC 10 + class level + Wis mod); improvised weapons deal +1d12 extra damage." },
+  { level = 10, name = "Breath of Flame", summary = "Su: Free action expending 1 ingested drink breathes a 20-ft. cone of 3d12 fire damage (Reflex DC 10 + class level + Con mod half)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 6, feat = "Improved Feint" },
+  { level = 7, feat = "Improved Grapple" },
+]
+
+[[classes]]
+id = "Exotic Weapon Master"
+name = "Exotic Weapon Master"
+zh_name = "奇门武器大师"
+description = "3-level specialist prestige class unlocking three customizable Exotic Weapon Stunts (Uncanny Blow, Flurry of Strikes, Twin Exotic Weapon Fighting, Exotic Reach, and more)."
+kind = "prestige"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Craft", "Intimidate", "Profession", "TYPE.Craft", "TYPE.Profession"]
+page = 30
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ExoticWeaponMasterStuntsKnown", expression = "ClassLevel_exotic_20weapon_20master" }, source = { source = "cw_w8", rule_id = "35e:cw_w8:class:exotic_weapon_master:exoticweaponmasterstuntsknown", reason = "Complete Warrior p. 30" } },
+  { phase = "class", action = { action = "define_variable", name = "ExoticWeaponMasterUncannyBlowStrMultiplier", expression = "if(ClassLevel_exotic_20weapon_20master>=1,2,0)" }, source = { source = "cw_w8", rule_id = "35e:cw_w8:class:exotic_weapon_master:exoticweaponmasteruncannyblowstrmultiplier", reason = "Complete Warrior p. 30" } },
+  { phase = "class", action = { action = "define_variable", name = "ExoticWeaponMasterFlurryOfStrikesActive", expression = "if(ClassLevel_exotic_20weapon_20master>=2,1,0)" }, source = { source = "cw_w8", rule_id = "35e:cw_w8:class:exotic_weapon_master:exoticweaponmasterflurryofstrikesactive", reason = "Complete Warrior p. 30" } },
+  { phase = "class", action = { action = "define_variable", name = "ExoticWeaponMasterShowOffIntimidateBonus", expression = "if(ClassLevel_exotic_20weapon_20master>=3,4,0)" }, source = { source = "cw_w8", rule_id = "35e:cw_w8:class:exotic_weapon_master:exoticweaponmastershowoffintimidatebonus", reason = "Complete Warrior p. 30" } },
+]
+features = [
+  { level = 1, name = "Exotic Weapon Master 1: Exotic Weapon Master Stunts Known, Exotic Weapon Master Uncanny Blow Str Multiplier, Exotic Weapon Master Flurry Of Strikes Active, Exotic Weapon Master Show Off Intimidate Bonus", summary = "Complete Warrior p. 30, level 1: ExoticWeaponMasterStuntsKnown = 1; ExoticWeaponMasterUncannyBlowStrMultiplier = if(1>=1,2,0); ExoticWeaponMasterFlurryOfStrikesActive = if(1>=2,1,0); ExoticWeaponMasterShowOffIntimidateBonus = if(1>=3,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Stunt flags represent the sample uncanny blow, flurry and show-off selections; eligible exotic weapons, grip and attack routines require recorded choices." },
+  { level = 2, name = "Exotic Weapon Master 2: Exotic Weapon Master Stunts Known, Exotic Weapon Master Uncanny Blow Str Multiplier, Exotic Weapon Master Flurry Of Strikes Active, Exotic Weapon Master Show Off Intimidate Bonus", summary = "Complete Warrior p. 30, level 2: ExoticWeaponMasterStuntsKnown = 2; ExoticWeaponMasterUncannyBlowStrMultiplier = if(2>=1,2,0); ExoticWeaponMasterFlurryOfStrikesActive = if(2>=2,1,0); ExoticWeaponMasterShowOffIntimidateBonus = if(2>=3,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Stunt flags represent the sample uncanny blow, flurry and show-off selections; eligible exotic weapons, grip and attack routines require recorded choices." },
+  { level = 3, name = "Exotic Weapon Master 3: Exotic Weapon Master Stunts Known, Exotic Weapon Master Uncanny Blow Str Multiplier, Exotic Weapon Master Flurry Of Strikes Active, Exotic Weapon Master Show Off Intimidate Bonus", summary = "Complete Warrior p. 30, level 3: ExoticWeaponMasterStuntsKnown = 3; ExoticWeaponMasterUncannyBlowStrMultiplier = if(3>=1,2,0); ExoticWeaponMasterFlurryOfStrikesActive = if(3>=2,1,0); ExoticWeaponMasterShowOffIntimidateBonus = if(3>=3,4,0).", qualification = "partial", execution = "partial", note = "Boundary: Stunt flags represent the sample uncanny blow, flurry and show-off selections; eligible exotic weapons, grip and attack routines require recorded choices." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "ExoticWeaponMasterStuntsKnown", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "ExoticWeaponMasterUncannyBlowStrMultiplier", values = { value = "if(CLASSLEVEL>=1,2,0)" } },
+  { at_level = 1, name = "ExoticWeaponMasterFlurryOfStrikesActive", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "ExoticWeaponMasterShowOffIntimidateBonus", values = { value = "if(CLASSLEVEL>=3,4,0)" } },
+]
+
+[[classes]]
+id = "Eye of Gruumsh"
+name = "Eye of Gruumsh"
+zh_name = "格乌什之眼"
+description = "10-level d12 one-eyed orc zealot of Gruumsh gaining Blind-Fight, ferocious Swing Blindly rage, natural armor scarring, Blinding Spittle, blindsight, and Sight of Gruumsh."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Intimidate", "Jump", "Ride", "Survival", "Swim"]
+page = 31
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Orc" }, { kind = "name", value = "Half-Orc" }, { kind = "subtype", value = "Orc" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Orc Double Axe)" }, { kind = "name", value = "Exotic Weapon Proficiency" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Orc Double Axe)" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Blind-Fight, Command the Horde & Rage", summary = "Special entry: worship Gruumsh and sacrifice right eye. Gain Blind-Fight (no penalty from missing eye); direct nongood orcs/half-orcs with fewer HD in 30 ft. (+2 morale Will); class levels stack with Barbarian for Rage uses and tiers (or grant Rage 1/day)." },
+  { level = 2, name = "Swing Blindly", summary = "Ex: Rage grants an additional +4 Strength (+8 Str total at base tier) at an additional -2 AC penalty (-4 AC total)." },
+  { level = 3, name = "Ritual Scarring +1", summary = "Ex: +1 natural armor bonus (+2 at 6th, +3 at 9th)." },
+  { level = 4, name = "Blinding Spittle 2/day", summary = "Ex: 20-ft. ranged touch attack at -4 blinds target until washed away (Reflex DC 10 + class level + Con mod negates; 4/day at 7th)." },
+  { level = 5, name = "Blindsight 5 ft.", summary = "Ex: Gain blindsight out to 5 ft. (10 ft. at 8th)." },
+  { level = 6, name = "Ritual Scarring +2", summary = "Natural armor bonus from scarring rises to +2." },
+  { level = 7, name = "Blinding Spittle 4/day", summary = "Blinding Spittle usable 4/day." },
+  { level = 8, name = "Blindsight 10 ft.", summary = "Blindsight range increases to 10 ft." },
+  { level = 9, name = "Ritual Scarring +3", summary = "Natural armor bonus from scarring reaches +3." },
+  { level = 10, name = "Sight of Gruumsh", summary = "Su: Foreknowledge of own death grants +2 morale bonus on all saves and allows normal actions at 0 to -9 hp until dead at -10." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Blind-Fight" },
+]
+
+[[classes]]
+id = "Frenzied Berserker"
+name = "Frenzied Berserker"
+zh_name = "狂暴战狂"
+description = "10-level d12 unstoppable berserker entering +6/+10 Str Frenzy, shrugging off lethal damage via Deathless Frenzy, and multiplying Power Attack to 4-for-1."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Intimidate", "Jump", "Ride", "Swim"]
+page = 34
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Destructive Rage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Intimidating Rage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FrenzyUsesPerDay", expression = "floor((ClassLevel_frenzied_20berserker+1)/2)" }, source = { source = "cw_prestige", rule_id = "35e:cw_prestige:frenzied_berserker:frenzyusesperday", reason = "Frenzy daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "FrenzyStrBonus", expression = "if(ClassLevel_frenzied_20berserker>=8,10,6)" }, source = { source = "cw_prestige", rule_id = "35e:cw_prestige:frenzied_berserker:frenzystrbonus", reason = "Frenzy Strength bonus" } },
+]
+features = [
+  { level = 1, name = "Frenzy 1/day, Diehard", summary = "Frenzy (+6 STR, 1 extra melee attack at highest bonus, -4 AC, 2 nonlethal/round) 1/day; gains Diehard as a bonus feat.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Supreme Cleave", summary = "Can take a 5-foot step between attacks when using the Cleave or Great Cleave feat.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Frenzy 2/day", summary = "Frenzy uses increase to 2/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Deathless Frenzy", summary = "Scorned death while in a frenzy: does not become disabled at 0 HP or dying/dead at -1 to -10 HP or lower until the frenzy ends.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Frenzy 3/day, Improved Power Attack", summary = "Frenzy 3/day; Power Attack adds +50% (+3 per -1 with two-handed weapon, +1.5 per -1 with one-handed).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Inspire Frenzy 1/day", summary = "Grant all willing allies within 10 ft the benefits of Frenzy for 2 rounds 1/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Frenzy 4/day", summary = "Frenzy uses increase to 4/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Greater Frenzy, Inspire Frenzy 2/day", summary = "Frenzy Strength bonus increases to +10; Inspire Frenzy 2/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Frenzy 5/day", summary = "Frenzy uses increase to 5/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Supreme Power Attack, Tireless Frenzy, Inspire Frenzy 3/day", summary = "Power Attack adds +100% (+4 per -1 two-handed, +2 per -1 one-handed); no longer fatigued after Frenzy; Inspire Frenzy 3/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Diehard" },
+]
+feature_values = [
+  { at_level = 1, name = "Frenzy", values = { str_bonus = "if(CLASSLEVEL>=8,10,6)", extra_attack = "1", ac_penalty = "-4" }, daily_uses = "floor((CLASSLEVEL+1)/2)" },
+  { at_level = 5, name = "Enhanced Power Attack", values = { two_handed_multiplier = "if(CLASSLEVEL>=10,4,3)" } },
+]
+
+[[classes]]
+id = "Gnome Giant-Slayer"
+name = "Gnome Giant-Slayer"
+zh_name = "侏儒屠巨人者"
+description = "10-level gnome skirmisher specializing in dodging, escaping, harassing, and felling giants and larger monsters."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Escape Artist", "Hide", "Intimidate", "Jump", "Move Silently", "Tumble", "Use Rope"]
+page = 36
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gnome" }, { kind = "subtype", value = "Gnome" }], min_count = 1 } },
+  { language = { names = ["Giant"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 3 }, { name = "Tumble", is_type = false, min_ranks = 3 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spring Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Favored Enemy (Giant +2)", summary = "Proficient with simple/martial weapons, light/medium armor, and shields; +2 Bluff/Listen/Sense Motive/Spot/Survival and weapon damage vs. giants (+4 at 4th, +6 at 7th, +8 at 10th; stacks with Ranger)." },
+  { level = 2, name = "Crafty Fighter", summary = "Ex: +4 dodge AC vs. giants (replaces racial +4), or +2 dodge AC vs. non-giant foes at least 1 size larger." },
+  { level = 3, name = "Slippery", summary = "Ex: Add class level to grapple and Escape Artist checks to escape grapples by foes 2+ sizes larger." },
+  { level = 4, name = "Favored Enemy (Giant +4)", summary = "Favored Enemy (Giant) bonus rises to +4." },
+  { level = 5, name = "Close Shot", summary = "Ex: Ranged weapon attacks do not provoke AoOs from giants." },
+  { level = 6, name = "Fast Movement", summary = "Ex: +10 ft. land speed in no/light/medium armor without heavy load." },
+  { level = 7, name = "Favored Enemy (Giant +6)", summary = "Favored Enemy (Giant) bonus rises to +6." },
+  { level = 8, name = "Improved Mobility", summary = "Ex: +4 additional dodge AC against movement AoOs from giants (stacks with Mobility)." },
+  { level = 9, name = "Annoying Strike", summary = "Ex: Damaging a giant in melee leaves it shaken for 1 round." },
+  { level = 10, name = "Defensive Roll 1/day & Favored Enemy (Giant +8)", summary = "Ex: 1/day Reflex save (DC = damage dealt) halves lethal weapon blow; Favored Enemy (Giant) reaches +8." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Halfling Outrider"
+name = "Halfling Outrider"
+zh_name = "半身人先遣骑手"
+description = "10-level halfling mounted scout stacking both Special Mount and Animal Companion levels while mastering acrobatic saddle combat."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Handle Animal", "Listen", "Ride", "Spot", "Survival"]
+page = 38
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 3 }, { name = "Ride", is_type = false, min_ranks = 6 }, { name = "Spot", is_type = false, min_ranks = 3 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }, { kind = "name", value = "Mounted Archery" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SpecialMountLVL", expression = "0" }, source = { source = "complete_warrior", reason = "Halfling Outrider Special Mount" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SpecialMountLVL"], expression = "ClassLevel_halfling_20outrider", source = { source = "complete_warrior", reason = "Halfling Outrider Special Mount" } }, source = { source = "complete_warrior", reason = "Halfling Outrider Special Mount" } },
+  { phase = "class", action = { action = "define_variable", name = "AnimalCompanionLVL", expression = "0" }, source = { source = "complete_warrior", reason = "Halfling Outrider Animal Companion" } },
+  { phase = "class", action = { action = "modify_variable", names = ["AnimalCompanionLVL"], expression = "ClassLevel_halfling_20outrider", source = { source = "complete_warrior", reason = "Halfling Outrider Animal Companion" } }, source = { source = "complete_warrior", reason = "Halfling Outrider Animal Companion" } },
+  { phase = "class", action = { action = "define_variable", name = "HalflingOutriderMountAndCompanionLevelBonus", expression = "ClassLevel_halfling_20outrider" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:halfling_outrider:halflingoutridermountandcompanionlevelbonus", reason = "Complete Warrior p. 38: HalflingOutriderMountAndCompanionLevelBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "HalflingOutriderDefensiveRidingBonus", expression = "floor((ClassLevel_halfling_20outrider+2)/3)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:halfling_outrider:halflingoutriderdefensiveridingbonus", reason = "Complete Warrior p. 38: HalflingOutriderDefensiveRidingBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "HalflingOutriderFullMountedAttack", expression = "if(ClassLevel_halfling_20outrider>=8,1,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:halfling_outrider:halflingoutriderfullmountedattack", reason = "Complete Warrior p. 38: HalflingOutriderFullMountedAttack" } },
+]
+features = [
+  { level = 1, name = "Mount and companion advancement; defensive riding", summary = "Complete Warrior p. 38, level 1: HalflingOutriderMountAndCompanionLevelBonus = 1; HalflingOutriderDefensiveRidingBonus = floor((1+2)/3); HalflingOutriderFullMountedAttack = if(1>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 2, name = "Halfling Outrider feature progression", summary = "Complete Warrior p. 38, level 2: HalflingOutriderMountAndCompanionLevelBonus = 2; HalflingOutriderDefensiveRidingBonus = floor((2+2)/3); HalflingOutriderFullMountedAttack = if(2>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 3, name = "Halfling Outrider feature progression", summary = "Complete Warrior p. 38, level 3: HalflingOutriderMountAndCompanionLevelBonus = 3; HalflingOutriderDefensiveRidingBonus = floor((3+2)/3); HalflingOutriderFullMountedAttack = if(3>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 4, name = "Defensive riding +2", summary = "Complete Warrior p. 38, level 4: HalflingOutriderMountAndCompanionLevelBonus = 4; HalflingOutriderDefensiveRidingBonus = floor((4+2)/3); HalflingOutriderFullMountedAttack = if(4>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 5, name = "Halfling Outrider feature progression", summary = "Complete Warrior p. 38, level 5: HalflingOutriderMountAndCompanionLevelBonus = 5; HalflingOutriderDefensiveRidingBonus = floor((5+2)/3); HalflingOutriderFullMountedAttack = if(5>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 6, name = "Halfling Outrider feature progression", summary = "Complete Warrior p. 38, level 6: HalflingOutriderMountAndCompanionLevelBonus = 6; HalflingOutriderDefensiveRidingBonus = floor((6+2)/3); HalflingOutriderFullMountedAttack = if(6>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 7, name = "Defensive riding +3", summary = "Complete Warrior p. 38, level 7: HalflingOutriderMountAndCompanionLevelBonus = 7; HalflingOutriderDefensiveRidingBonus = floor((7+2)/3); HalflingOutriderFullMountedAttack = if(7>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 8, name = "Full mounted attack", summary = "Complete Warrior p. 38, level 8: HalflingOutriderMountAndCompanionLevelBonus = 8; HalflingOutriderDefensiveRidingBonus = floor((8+2)/3); HalflingOutriderFullMountedAttack = if(8>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 9, name = "Halfling Outrider feature progression", summary = "Complete Warrior p. 38, level 9: HalflingOutriderMountAndCompanionLevelBonus = 9; HalflingOutriderDefensiveRidingBonus = floor((9+2)/3); HalflingOutriderFullMountedAttack = if(9>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+  { level = 10, name = "Defensive riding +4", summary = "Complete Warrior p. 38, level 10: HalflingOutriderMountAndCompanionLevelBonus = 10; HalflingOutriderDefensiveRidingBonus = floor((10+2)/3); HalflingOutriderFullMountedAttack = if(10>=8,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Halfling identity, the selected mount or companion and shared progression benefits require explicit companion acquisition records." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Alertness" },
+]
+feature_values = [
+  { at_level = 1, name = "HalflingOutriderMountAndCompanionLevelBonus", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "HalflingOutriderDefensiveRidingBonus", values = { value = "floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "HalflingOutriderFullMountedAttack", values = { value = "if(CLASSLEVEL>=8,1,0)" } },
+]
+
+[[classes]]
+id = "Hulking Hurler"
+name = "Hulking Hurler"
+zh_name = "巨力投掷手"
+description = "3-level Large+ brute prestige class hurling boulders, weapons, and massive objects up to medium load with devastating Two-Handed Hurl Tricks."
+kind = "prestige"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Intimidate", "Jump", "Swim"]
+page = 40
+requirements = [
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Power Attack" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ReallyThrowAnythingActive", expression = "1" }, source = { source = "hulking_hurler_w6", rule_id = "35e:hulking_hurler_w6:class:hulking_hurler:reallythrowanythingactive", reason = "Hulking Hurler p. 40: ReallyThrowAnythingActive" } },
+  { phase = "class", action = { action = "define_variable", name = "HulkingHurlerTricksKnown", expression = "ClassLevel_hulking_20hurler" }, source = { source = "hulking_hurler_w6", rule_id = "35e:hulking_hurler_w6:class:hulking_hurler:hulkinghurlertricksknown", reason = "Hulking Hurler p. 40: HulkingHurlerTricksKnown" } },
+  { phase = "class", action = { action = "define_variable", name = "OverburdenedHeaveActive", expression = "if(ClassLevel_hulking_20hurler>=2,1,0)" }, source = { source = "hulking_hurler_w6", rule_id = "35e:hulking_hurler_w6:class:hulking_hurler:overburdenedheaveactive", reason = "Hulking Hurler p. 40: OverburdenedHeaveActive" } },
+]
+features = [
+  { level = 1, name = "Really throw anything; throwing tricks", summary = "Complete Warrior p. 40, class level 1: Really throw anything; throwing tricks; ReallyThrowAnythingActive = 1; HulkingHurlerTricksKnown = 1; OverburdenedHeaveActive = if(1>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Large-size qualification, selected throwing tricks, object weight, lifting capacity and ranged full attacks require physical and encounter adjudication." },
+  { level = 2, name = "Overburdened heave", summary = "Complete Warrior p. 40, class level 2: Overburdened heave; ReallyThrowAnythingActive = 1; HulkingHurlerTricksKnown = 2; OverburdenedHeaveActive = if(2>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Large-size qualification, selected throwing tricks, object weight, lifting capacity and ranged full attacks require physical and encounter adjudication." },
+  { level = 3, name = "Throwing trick", summary = "Complete Warrior p. 40, class level 3: Throwing trick; ReallyThrowAnythingActive = 1; HulkingHurlerTricksKnown = 3; OverburdenedHeaveActive = if(3>=2,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Large-size qualification, selected throwing tricks, object weight, lifting capacity and ranged full attacks require physical and encounter adjudication." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Snatch Arrows" },
+  { level = 1, feat = "Throw Anything" },
+]
+feature_values = [
+  { at_level = 1, name = "ReallyThrowAnythingActive", values = { value = "1" } },
+  { at_level = 1, name = "HulkingHurlerTricksKnown", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "OverburdenedHeaveActive", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+]
+
+[[classes]]
+id = "Hunter of the Dead"
+name = "Hunter of the Dead"
+zh_name = "亡灵猎手"
+description = "10-level undead-slaying divine champion with 1st–4th-level divine spells, Smite Undead, Spurn Death's Touch, True Death, Positive Energy Burst, and energy-drain immunity."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Heal", "Knowledge (Religion)", "Profession", "Ride", "Search"]
+page = 42
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Turn"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Detect Undead & Divine Spells", summary = "Special entry: previously lost 1+ level or ability point to undead. Detect Undead at will (Sp); prepares Wis-based 1st–4th-level divine spells from the Hunter of the Dead list. No added proficiencies." },
+  { level = 2, name = "Smite Undead 1/day", summary = "Su: Add Wisdom bonus to melee attack roll and Hunter of the Dead level to damage against an undead foe." },
+  { level = 3, name = "Spurn Death's Touch", summary = "Su: Add positive Wisdom modifier as a bonus on all saving throws against effects and spells used by undead." },
+  { level = 5, name = "True Death", summary = "Su: Undead destroyed by the Hunter's melee attacks or spells can never rise again as undead." },
+  { level = 6, name = "Extra Turning", summary = "Gain Extra Turning (+4 turn attempts/day) as a bonus feat." },
+  { level = 8, name = "Positive Energy Burst", summary = "Su: Standard action spending 2 turn attempts deals 1d6 positive energy damage per class level to all undead in a 20-ft. burst (Reflex DC 10 + class level + Wis mod half)." },
+  { level = 10, name = "Sealed Life", summary = "Su: Immune to energy drain (negative levels)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+bonus_feats = [
+  { level = 6, feat = "Extra Turning" },
+]
+
+[[classes]]
+id = "Invisible Blade"
+name = "Invisible Blade"
+zh_name = "无形刀客"
+description = "5-level unarmored dagger/kukri duelist gaining +3d6 Dagger Sneak Attack, Int-to-AC Unfettered Defense, Feint Mastery, and 1/round free-action Uncanny Feint."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Sense Motive", "Spot", "Tumble", "TYPE.Craft", "TYPE.Perform", "TYPE.Profession"]
+page = 44
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Far Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "InvisibleBladeDaggerSneakAttackDice", expression = "floor((ClassLevel_invisible_20blade+1)/2)" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:invisible_blade:invisiblebladedaggersneakattackdice", reason = "Complete Warrior p. 44" } },
+  { phase = "class", action = { action = "define_variable", name = "InvisibleBladeUnfetteredDefenseMaxIntBonus", expression = "ClassLevel_invisible_20blade" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:invisible_blade:invisiblebladeunfettereddefensemaxintbonus", reason = "Complete Warrior p. 44" } },
+  { phase = "class", action = { action = "define_variable", name = "InvisibleBladeBleedingWoundActive", expression = "if(ClassLevel_invisible_20blade>=2,1,0)" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:invisible_blade:invisiblebladebleedingwoundactive", reason = "Complete Warrior p. 44" } },
+  { phase = "class", action = { action = "define_variable", name = "InvisibleBladeUncannyFeintFreeAction", expression = "if(ClassLevel_invisible_20blade>=5,1,0)" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:invisible_blade:invisiblebladeuncannyfeintfreeaction", reason = "Complete Warrior p. 44" } },
+]
+features = [
+  { level = 1, name = "Invisible Blade 1: Invisible Blade Dagger Sneak Attack Dice, Invisible Blade Unfettered Defense Max Int Bonus, Invisible Blade Bleeding Wound Active, Invisible Blade Uncanny Feint Free Action", summary = "Complete Warrior p. 44, level 1: InvisibleBladeDaggerSneakAttackDice = floor((1+1)/2); InvisibleBladeUnfetteredDefenseMaxIntBonus = 1; InvisibleBladeBleedingWoundActive = if(1>=2,1,0); InvisibleBladeUncannyFeintFreeAction = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dagger-specific precision damage, defense armor restrictions, bleeding targets and free-action feint limits require explicit weapons, targets and action adjudication." },
+  { level = 2, name = "Invisible Blade 2: Invisible Blade Dagger Sneak Attack Dice, Invisible Blade Unfettered Defense Max Int Bonus, Invisible Blade Bleeding Wound Active, Invisible Blade Uncanny Feint Free Action", summary = "Complete Warrior p. 44, level 2: InvisibleBladeDaggerSneakAttackDice = floor((2+1)/2); InvisibleBladeUnfetteredDefenseMaxIntBonus = 2; InvisibleBladeBleedingWoundActive = if(2>=2,1,0); InvisibleBladeUncannyFeintFreeAction = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dagger-specific precision damage, defense armor restrictions, bleeding targets and free-action feint limits require explicit weapons, targets and action adjudication." },
+  { level = 3, name = "Invisible Blade 3: Invisible Blade Dagger Sneak Attack Dice, Invisible Blade Unfettered Defense Max Int Bonus, Invisible Blade Bleeding Wound Active, Invisible Blade Uncanny Feint Free Action", summary = "Complete Warrior p. 44, level 3: InvisibleBladeDaggerSneakAttackDice = floor((3+1)/2); InvisibleBladeUnfetteredDefenseMaxIntBonus = 3; InvisibleBladeBleedingWoundActive = if(3>=2,1,0); InvisibleBladeUncannyFeintFreeAction = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dagger-specific precision damage, defense armor restrictions, bleeding targets and free-action feint limits require explicit weapons, targets and action adjudication." },
+  { level = 4, name = "Invisible Blade 4: Invisible Blade Dagger Sneak Attack Dice, Invisible Blade Unfettered Defense Max Int Bonus, Invisible Blade Bleeding Wound Active, Invisible Blade Uncanny Feint Free Action", summary = "Complete Warrior p. 44, level 4: InvisibleBladeDaggerSneakAttackDice = floor((4+1)/2); InvisibleBladeUnfetteredDefenseMaxIntBonus = 4; InvisibleBladeBleedingWoundActive = if(4>=2,1,0); InvisibleBladeUncannyFeintFreeAction = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dagger-specific precision damage, defense armor restrictions, bleeding targets and free-action feint limits require explicit weapons, targets and action adjudication." },
+  { level = 5, name = "Invisible Blade 5: Invisible Blade Dagger Sneak Attack Dice, Invisible Blade Unfettered Defense Max Int Bonus, Invisible Blade Bleeding Wound Active, Invisible Blade Uncanny Feint Free Action", summary = "Complete Warrior p. 44, level 5: InvisibleBladeDaggerSneakAttackDice = floor((5+1)/2); InvisibleBladeUnfetteredDefenseMaxIntBonus = 5; InvisibleBladeBleedingWoundActive = if(5>=2,1,0); InvisibleBladeUncannyFeintFreeAction = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Dagger-specific precision damage, defense armor restrictions, bleeding targets and free-action feint limits require explicit weapons, targets and action adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "InvisibleBladeDaggerSneakAttackDice", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "InvisibleBladeUnfetteredDefenseMaxIntBonus", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "InvisibleBladeBleedingWoundActive", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "InvisibleBladeUncannyFeintFreeAction", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Justiciar"
+name = "Justiciar"
+zh_name = "执法官"
+description = "10-level lawful bounty hunter capturing fugitives alive with penalty-free nonlethal weapon strikes, +4d6 Nonlethal Strike, Crippling Strike, manacle combat, and Hog-Tie."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Disguise", "Gather Information", "Heal", "Hide", "Intimidate", "Jump", "Knowledge", "Listen", "Move Silently", "Open Lock", "Ride", "Search", "Sense Motive", "Spot", "Survival", "Swim", "Use Rope"]
+page = 47
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 5 }, { name = "Search", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Gather Information)" }, { kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Bring 'em Back Alive & Nonlethal Strike +1d6", summary = "Deal nonlethal damage with any melee weapon at no -4 penalty; +1d6 nonlethal precision damage against flanked/Dex-denied targets when using Bring 'em Back Alive (+2d6 at 4th, +3d6 at 7th, +4d6 at 10th). Paladins may freely multiclass." },
+  { level = 2, name = "Improved Grapple & Crippling Strike", summary = "Gain Improved Grapple as bonus feat; Nonlethal Strike also deals 1 point of Strength damage." },
+  { level = 3, name = "Exotic Weapon Proficiency (Manacles) & Street Savvy +2", summary = "Wield masterwork/normal manacles as 1d4/1d4 light double weapon (+2 disarm/grapple); +2 circumstance on Gather Information when pursuing a criminal (+4 at 6th, +6 at 9th)." },
+  { level = 4, name = "Nonlethal Strike +2d6", summary = "Nonlethal Strike rises to +2d6." },
+  { level = 5, name = "Hog-Tie", summary = "Ex: When pinning a foe in grapple, bind foe with rope/manacles via grapple check at -4 (Escape Artist DC = 20 + class level)." },
+  { level = 6, name = "Street Savvy +4", summary = "Street Savvy bonus rises to +4." },
+  { level = 7, name = "Nonlethal Strike +3d6", summary = "Nonlethal Strike rises to +3d6." },
+  { level = 8, name = "Improved Hog-Tie", summary = "Ex: Attempt Hog-Tie immediately upon establishing a grapple without needing to pin first." },
+  { level = 9, name = "Street Savvy +6", summary = "Street Savvy bonus reaches +6." },
+  { level = 10, name = "Intuition & Nonlethal Strike +4d6", summary = "Su: DC 15 Survival check senses direction toward hunted individual within 1 mile; Nonlethal Strike reaches +4d6." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Improved Grapple" },
+]
+
+[[classes]]
+id = "Kensai"
+name = "Kensai"
+zh_name = "剑圣"
+description = "10-level lawful weapon-saint imbuing a chosen Signature Weapon with up to +10 personal ki magic, +8 Str Power Surge, Concentration Reflex saves, and ally Instill."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft", "Diplomacy", "Intimidate", "Jump", "Knowledge (Local)", "Knowledge (Nobility and Royalty)", "Ride", "Sense Motive", "TYPE.Craft", "Swim", "Tumble"]
+page = 49
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SignatureWeaponMaxBonus", expression = "ClassLevel_kensai" }, source = { source = "cw_prestige", rule_id = "35e:cw_prestige:kensai:signatureweaponmaxbonus", reason = "Signature Weapon maximum effective enhancement bonus" } },
+]
+features = [
+  { level = 1, name = "Signature Weapon (+1)", summary = "Imbue a chosen masterwork or natural weapon with a +1 enhancement bonus via meditation and XP.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Power Surge, Signature Weapon (+2)", summary = "DC 15 Concentration check as a move action grants +8 STR for rounds equal to half Kensai level; Signature Weapon up to +2.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Signature Weapon (+3)", summary = "Signature Weapon maximum total bonus increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Ki Projection, Signature Weapon (+4)", summary = "Adds half Kensai level to Bluff, Diplomacy, Gather Information, and Intimidate; Signature Weapon up to +4.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Withstand, Signature Weapon (+5)", summary = "Use a Concentration check in place of a Reflex save vs area effects; Signature Weapon up to +5.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Signature Weapon (+6)", summary = "Signature Weapon maximum total bonus increases to +6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Signature Weapon (+7)", summary = "Signature Weapon maximum total bonus increases to +7.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Instill, Signature Weapon (+8)", summary = "Transfer BAB and saves to an ally by taking an equal penalty; Ki Projection adds full Kensai level; Signature Weapon up to +8.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Signature Weapon (+9)", summary = "Signature Weapon maximum total bonus increases to +9.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Ki Warlord, Signature Weapon (+10)", summary = "Allies within 30 ft gain +1 morale on attack/damage/Will saves and +10% barbarian rage duration; Signature Weapon up to +10.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Signature Weapon", values = { max_total_bonus = "CLASSLEVEL" } },
+  { at_level = 2, name = "Power Surge", values = { str_bonus = "8", concentration_dc_base = "15" } },
+  { at_level = 4, name = "Ki Projection", values = { social_skill_bonus = "if(CLASSLEVEL>=8,CLASSLEVEL,floor(CLASSLEVEL/2))" } },
+]
+
+[[classes]]
+id = "Knight of the Chalice"
+name = "Knight of the Chalice"
+zh_name = "圣杯骑士"
+description = "10-level Lawful Good demon-slayer casting 1st–4th-level divine spells with +4/+4d6 Fiendslaying, Censure Demons, Courage of Heaven, Consecrated Casting, and Holy Aura."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Intimidate", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive"]
+page = 53
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 8 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 10 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { known_spell = { names = ["Protection from Evil"] } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Fiendslaying (+1/+1d6) & Divine Spells", summary = "+1 competence attack, +1d6 melee damage, and +1 competence Bluff/Intimidate/Listen/Sense Motive/Spot/Survival against evil outsiders (+2/+2d6 at 3rd, +3/+3d6 at 6th, +4/+4d6 at 9th); Wis-based 1st–4th-level divine spells. Paladins may freely multiclass." },
+  { level = 2, name = "Censure Demons & Courage of Heaven (Fear)", summary = "Su: Censure/stun/banish evil outsiders (3 + Cha mod/day, stacking Cleric levels); immune to fear from evil outsiders." },
+  { level = 3, name = "Fiendslaying (+2/+2d6)", summary = "Fiendslaying rises to +2 attack/checks and +2d6 melee damage vs. evil outsiders." },
+  { level = 4, name = "Consecrated Casting", summary = "Ex: +2 spell save DC and +2 caster level checks to overcome spell resistance against evil outsiders." },
+  { level = 5, name = "Courage of Heaven (Enchantments)", summary = "Su: Immune to enchantment spells and effects from evil outsiders." },
+  { level = 6, name = "Fiendslaying (+3/+3d6)", summary = "Fiendslaying rises to +3 attack/checks and +3d6 melee damage vs. evil outsiders." },
+  { level = 8, name = "Courage of Heaven (20-ft. Aura)", summary = "Su: Allies within 20 ft. share your immunity to fear and enchantments from evil outsiders." },
+  { level = 9, name = "Fiendslaying (+4/+4d6)", summary = "Fiendslaying reaches +4 attack/checks and +4d6 melee damage vs. evil outsiders." },
+  { level = 10, name = "Holy Aura 1/day", summary = "Sp: Personal Holy Aura 1/day effective against evil outsiders (CL 10th)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Knight Protector"
+name = "Knight Protector"
+zh_name = "护国骑士"
+description = "10-level chivalric bodyguard prestige class shielding weaker allies via Defensive Stance, Shining Beacon fear aura, Supreme Cleave, extra AoOs, and Retributive Attack."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Diplomacy", "Intimidate", "Knowledge (Nobility and Royalty)", "Ride", "Spot"]
+page = 55
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 6 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 4 }, { name = "Ride", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { armor_prof = { categories = ["heavy"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Tower Shield Proficiency, Defensive Stance (2) & Shining Beacon", summary = "Gain tower shield proficiency; transfer up to 2 points of AC to an adjacent ally with fewer HD (up to 4 at 5th, 6 at 9th); allies within 30 ft. gain +4 morale vs. fear (Paladins and Samurai may freely multiclass; violating code forfeits Shining Beacon and Retributive Attack)." },
+  { level = 2, name = "Best Effort +2 & Iron Will", summary = "1/day add +2 insight bonus to one skill check (+3 at 5th, +4 at 8th); gain Iron Will as a bonus feat." },
+  { level = 3, name = "Supreme Cleave", summary = "Ex: Take one 5-ft. step between Cleave or Great Cleave attacks." },
+  { level = 5, name = "Defensive Stance (4) & Best Effort +3", summary = "Transfer up to 4 AC to weaker adjacent ally; Best Effort rises to +3." },
+  { level = 6, name = "No Mercy (+1 AoO)", summary = "Ex: Make +1 extra attack of opportunity per round (+2 at 9th)." },
+  { level = 8, name = "Best Effort +4", summary = "Best Effort insight bonus reaches +4." },
+  { level = 9, name = "Defensive Stance (6) & No Mercy (+2 AoOs)", summary = "Transfer up to 6 AC; extra AoOs per round rise to +2." },
+  { level = 10, name = "Retributive Attack", summary = "Su: When a foe renders an ally helpless or unconscious, gain +4 morale bonus on attack and damage rolls against that foe for the rest of the encounter." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = [], armor = [], shields = ["tower"] },
+]
+bonus_feats = [
+  { level = 2, feat = "Iron Will" },
+]
+
+[[classes]]
+id = "Master Thrower"
+name = "Master Thrower"
+zh_name = "飞掷大师"
+description = "5-level thrown-weapon virtuoso gaining Quick Draw, Evasion, Snatch Arrows, Improved Critical, and three signature Thrown Weapon Tricks including Weak Spot."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "Craft", "Jump", "Perform", "Profession", "Sleight of Hand", "Spot", "Tumble", "Use Rope", "TYPE.Craft", "TYPE.Perform", "TYPE.Profession"]
+page = 58
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Sleight of Hand", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }, { kind = "name", value = "Precise Shot" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MasterThrowerThrownWeaponTricks", expression = "if(ClassLevel_master_20thrower>=5,3,if(ClassLevel_master_20thrower>=3,2,if(ClassLevel_master_20thrower>=1,1,0)))" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:master_thrower:masterthrowerthrownweapontricks", reason = "Complete Warrior p. 58: MasterThrowerThrownWeaponTricks" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterThrowerPalmThrowActive", expression = "if(ClassLevel_master_20thrower>=1,1,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:master_thrower:masterthrowerpalmthrowactive", reason = "Complete Warrior p. 58: MasterThrowerPalmThrowActive" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterThrowerCriticalMultiplierBonus", expression = "if(ClassLevel_master_20thrower>=4,1,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:master_thrower:masterthrowercriticalmultiplierbonus", reason = "Complete Warrior p. 58: MasterThrowerCriticalMultiplierBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterThrowerWeakSpotTouchAttack", expression = "if(ClassLevel_master_20thrower>=5,1,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:class:master_thrower:masterthrowerweakspottouchattack", reason = "Complete Warrior p. 58: MasterThrowerWeakSpotTouchAttack" } },
+]
+features = [
+  { level = 1, name = "Throwing trick; palm throw", summary = "Complete Warrior p. 58, level 1: MasterThrowerThrownWeaponTricks = if(1>=5,3,if(1>=3,2,if(1>=1,1,0))); MasterThrowerPalmThrowActive = if(1>=1,1,0); MasterThrowerCriticalMultiplierBonus = if(1>=4,1,0); MasterThrowerWeakSpotTouchAttack = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Selected throwing tricks, two-projectile attacks and touch attacks require weapon, target and encounter adjudication." },
+  { level = 2, name = "Master Thrower feature progression", summary = "Complete Warrior p. 58, level 2: MasterThrowerThrownWeaponTricks = if(2>=5,3,if(2>=3,2,if(2>=1,1,0))); MasterThrowerPalmThrowActive = if(2>=1,1,0); MasterThrowerCriticalMultiplierBonus = if(2>=4,1,0); MasterThrowerWeakSpotTouchAttack = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Selected throwing tricks, two-projectile attacks and touch attacks require weapon, target and encounter adjudication." },
+  { level = 3, name = "Second throwing trick", summary = "Complete Warrior p. 58, level 3: MasterThrowerThrownWeaponTricks = if(3>=5,3,if(3>=3,2,if(3>=1,1,0))); MasterThrowerPalmThrowActive = if(3>=1,1,0); MasterThrowerCriticalMultiplierBonus = if(3>=4,1,0); MasterThrowerWeakSpotTouchAttack = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Selected throwing tricks, two-projectile attacks and touch attacks require weapon, target and encounter adjudication." },
+  { level = 4, name = "Critical multiplier bonus", summary = "Complete Warrior p. 58, level 4: MasterThrowerThrownWeaponTricks = if(4>=5,3,if(4>=3,2,if(4>=1,1,0))); MasterThrowerPalmThrowActive = if(4>=1,1,0); MasterThrowerCriticalMultiplierBonus = if(4>=4,1,0); MasterThrowerWeakSpotTouchAttack = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Selected throwing tricks, two-projectile attacks and touch attacks require weapon, target and encounter adjudication." },
+  { level = 5, name = "Third trick; weak spot touch attack", summary = "Complete Warrior p. 58, level 5: MasterThrowerThrownWeaponTricks = if(5>=5,3,if(5>=3,2,if(5>=1,1,0))); MasterThrowerPalmThrowActive = if(5>=1,1,0); MasterThrowerCriticalMultiplierBonus = if(5>=4,1,0); MasterThrowerWeakSpotTouchAttack = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Selected throwing tricks, two-projectile attacks and touch attacks require weapon, target and encounter adjudication." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Quick Draw" },
+  { level = 4, feat = "Snatch Arrows" },
+]
+feature_values = [
+  { at_level = 1, name = "MasterThrowerThrownWeaponTricks", values = { value = "if(CLASSLEVEL>=5,3,if(CLASSLEVEL>=3,2,if(CLASSLEVEL>=1,1,0)))" } },
+  { at_level = 1, name = "MasterThrowerPalmThrowActive", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "MasterThrowerCriticalMultiplierBonus", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "MasterThrowerWeakSpotTouchAttack", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Master of the Unseen Hand"
+name = "Master of the Unseen Hand"
+zh_name = "无形之手大师"
+description = "5-level telekinetic combat prestige class giving full BAB to telekinetic maneuvers, move-action concentration, telekinetic flight, and Fling Skyward."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Intimidate", "Knowledge (Arcana)", "Profession", "Spellcraft"]
+page = 60
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { known_spell = { names = ["Telekinesis"] } },
+]
+features = [
+  { level = 1, name = "Improved Caster Level & Versatile Telekinesis", summary = "Add class level to effective caster level of Telekinesis; freely switch between sustained force, combat maneuver, and violent thrust without ending Telekinesis." },
+  { level = 2, name = "Sustained Concentration & Telekinetic Wielder", summary = "Maintain concentration on Telekinesis as a move action; telekinetically wield a weapon in melee using Int or Cha mod in place of Str/Dex." },
+  { level = 3, name = "Full Attack Telekinesis", summary = "Make iterative telekinetic weapon attacks or combat maneuvers during a full-round action using Telekinesis caster level as BAB." },
+  { level = 4, name = "Improved Violent Thrust & Telekinetic Flight", summary = "Use Telekinesis caster level in place of BAB for violent thrust; fly at 20 ft. (good) via sustained force along with willing allies within weight limit." },
+  { level = 5, name = "Fling Skyward", summary = "Violent thrust can launch a foe up to 10 ft./caster level straight upward (Will negates), inflicting up to 20d6 falling damage." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Mindspy"
+name = "Mindspy"
+zh_name = "窥心谍卫"
+description = "5-level telepathic duelist turning Detect Thoughts into an instant 60-ft. spherical battle radar granting up to +5 insight AC and attack bonuses."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft", "Intimidate", "Profession", "Sense Motive", "Decipher Script", "Gather Information", "Listen", "Spot"]
+page = 62
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MindspyCombatTelepathyBonus", expression = "ClassLevel_mindspy" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:mindspy:mindspycombattelepathybonus", reason = "Complete Warrior p. 62" } },
+  { phase = "class", action = { action = "define_variable", name = "MindspySphericalDetectThoughtsActive", expression = "if(ClassLevel_mindspy>=2,1,0)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:mindspy:mindspysphericaldetectthoughtsactive", reason = "Complete Warrior p. 62" } },
+  { phase = "class", action = { action = "define_variable", name = "MindspyMultipleTargetsCount", expression = "1+floor(ClassLevel_mindspy/2)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:mindspy:mindspymultipletargetscount", reason = "Complete Warrior p. 62" } },
+  { phase = "class", action = { action = "define_variable", name = "MindspyInstantMindscanFreeAction", expression = "if(ClassLevel_mindspy>=5,1,0)" }, source = { source = "cw_w13", rule_id = "35e:cw_w13:class:mindspy:mindspyinstantmindscanfreeaction", reason = "Complete Warrior p. 62" } },
+]
+features = [
+  { level = 1, name = "Mindspy 1: Mindspy Combat Telepathy Bonus, Mindspy Spherical Detect Thoughts Active, Mindspy Multiple Targets Count, Mindspy Instant Mindscan Free Action", summary = "Complete Warrior p. 62, level 1: MindspyCombatTelepathyBonus = 1; MindspySphericalDetectThoughtsActive = if(1>=2,1,0); MindspyMultipleTargetsCount = 1+floor(1/2); MindspyInstantMindscanFreeAction = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Detect-thoughts access, actual scanned targets, combat telepathy eligibility, spherical detection and free-action scanning require explicit character choices and encounter evidence." },
+  { level = 2, name = "Mindspy 2: Mindspy Combat Telepathy Bonus, Mindspy Spherical Detect Thoughts Active, Mindspy Multiple Targets Count, Mindspy Instant Mindscan Free Action", summary = "Complete Warrior p. 62, level 2: MindspyCombatTelepathyBonus = 2; MindspySphericalDetectThoughtsActive = if(2>=2,1,0); MindspyMultipleTargetsCount = 1+floor(2/2); MindspyInstantMindscanFreeAction = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Detect-thoughts access, actual scanned targets, combat telepathy eligibility, spherical detection and free-action scanning require explicit character choices and encounter evidence." },
+  { level = 3, name = "Mindspy 3: Mindspy Combat Telepathy Bonus, Mindspy Spherical Detect Thoughts Active, Mindspy Multiple Targets Count, Mindspy Instant Mindscan Free Action", summary = "Complete Warrior p. 62, level 3: MindspyCombatTelepathyBonus = 3; MindspySphericalDetectThoughtsActive = if(3>=2,1,0); MindspyMultipleTargetsCount = 1+floor(3/2); MindspyInstantMindscanFreeAction = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Detect-thoughts access, actual scanned targets, combat telepathy eligibility, spherical detection and free-action scanning require explicit character choices and encounter evidence." },
+  { level = 4, name = "Mindspy 4: Mindspy Combat Telepathy Bonus, Mindspy Spherical Detect Thoughts Active, Mindspy Multiple Targets Count, Mindspy Instant Mindscan Free Action", summary = "Complete Warrior p. 62, level 4: MindspyCombatTelepathyBonus = 4; MindspySphericalDetectThoughtsActive = if(4>=2,1,0); MindspyMultipleTargetsCount = 1+floor(4/2); MindspyInstantMindscanFreeAction = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Detect-thoughts access, actual scanned targets, combat telepathy eligibility, spherical detection and free-action scanning require explicit character choices and encounter evidence." },
+  { level = 5, name = "Mindspy 5: Mindspy Combat Telepathy Bonus, Mindspy Spherical Detect Thoughts Active, Mindspy Multiple Targets Count, Mindspy Instant Mindscan Free Action", summary = "Complete Warrior p. 62, level 5: MindspyCombatTelepathyBonus = 5; MindspySphericalDetectThoughtsActive = if(5>=2,1,0); MindspyMultipleTargetsCount = 1+floor(5/2); MindspyInstantMindscanFreeAction = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Detect-thoughts access, actual scanned targets, combat telepathy eligibility, spherical detection and free-action scanning require explicit character choices and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "MindspyCombatTelepathyBonus", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "MindspySphericalDetectThoughtsActive", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "MindspyMultipleTargetsCount", values = { value = "1+floor(CLASSLEVEL/2)" } },
+  { at_level = 1, name = "MindspyInstantMindscanFreeAction", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Nature's Warrior"
+name = "Nature's Warrior"
+zh_name = "自然战士"
+description = "5-level Wild Shape combat prestige class advancing Wild Shape/Animal Companion, 2/5 divine spellcasting at even levels, and three Nature's Armament powers."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Diplomacy", "Handle Animal", "Intimidate", "Jump", "Knowledge (Nature)", "Listen", "Survival", "Swim"]
+page = 63
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AnimalCompanionLVL", expression = "0" }, source = { source = "complete_warrior", reason = "Nature's Warrior Wilding" } },
+  { phase = "class", action = { action = "modify_variable", names = ["AnimalCompanionLVL"], expression = "ClassLevel_nature_27s_20warrior", source = { source = "complete_warrior", reason = "Nature's Warrior Wilding" } }, source = { source = "complete_warrior", reason = "Nature's Warrior Wilding" } },
+  { phase = "class", action = { action = "define_variable", name = "ClassLevel_natures_20warrior", expression = "ClassLevel_nature_27s_20warrior" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:natures_warrior:level_alias", reason = "Explicit requested formula alias for the losslessly encoded display-name variable" } },
+  { phase = "class", action = { action = "define_variable", name = "NaturesWarriorWildShapeAdvance", expression = "ClassLevel_natures_20warrior" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:natures_warrior:natureswarriorwildshapeadvance", reason = "Complete Warrior p. 63" } },
+  { phase = "class", action = { action = "define_variable", name = "NaturesWarriorNaturesArmamentCount", expression = "floor((ClassLevel_natures_20warrior+1)/2)" }, source = { source = "cw_w9", rule_id = "35e:cw_w9:class:natures_warrior:natureswarriornaturesarmamentcount", reason = "Complete Warrior p. 63" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Nature's Warrior 1: Natures Warrior Wild Shape Advance, Natures Warrior Natures Armament Count", summary = "Complete Warrior p. 63, level 1: NaturesWarriorWildShapeAdvance = 1; NaturesWarriorNaturesArmamentCount = floor((1+1)/2).", qualification = "partial", execution = "partial", note = "Boundary: Wild-shape advancement is a contribution and does not itself grant wild shape to Druid four; actual eligibility, chosen forms and nature armaments require explicit class-feature evidence and selections." },
+  { level = 2, name = "Nature's Warrior 2: Natures Warrior Wild Shape Advance, Natures Warrior Natures Armament Count / +1 divine", summary = "Complete Warrior p. 63, level 2: NaturesWarriorWildShapeAdvance = 2; NaturesWarriorNaturesArmamentCount = floor((2+1)/2).", qualification = "partial", execution = "partial", note = "Boundary: Wild-shape advancement is a contribution and does not itself grant wild shape to Druid four; actual eligibility, chosen forms and nature armaments require explicit class-feature evidence and selections." },
+  { level = 3, name = "Nature's Warrior 3: Natures Warrior Wild Shape Advance, Natures Warrior Natures Armament Count", summary = "Complete Warrior p. 63, level 3: NaturesWarriorWildShapeAdvance = 3; NaturesWarriorNaturesArmamentCount = floor((3+1)/2).", qualification = "partial", execution = "partial", note = "Boundary: Wild-shape advancement is a contribution and does not itself grant wild shape to Druid four; actual eligibility, chosen forms and nature armaments require explicit class-feature evidence and selections." },
+  { level = 4, name = "Nature's Warrior 4: Natures Warrior Wild Shape Advance, Natures Warrior Natures Armament Count / +1 divine", summary = "Complete Warrior p. 63, level 4: NaturesWarriorWildShapeAdvance = 4; NaturesWarriorNaturesArmamentCount = floor((4+1)/2).", qualification = "partial", execution = "partial", note = "Boundary: Wild-shape advancement is a contribution and does not itself grant wild shape to Druid four; actual eligibility, chosen forms and nature armaments require explicit class-feature evidence and selections." },
+  { level = 5, name = "Nature's Warrior 5: Natures Warrior Wild Shape Advance, Natures Warrior Natures Armament Count", summary = "Complete Warrior p. 63, level 5: NaturesWarriorWildShapeAdvance = 5; NaturesWarriorNaturesArmamentCount = floor((5+1)/2).", qualification = "partial", execution = "partial", note = "Boundary: Wild-shape advancement is a contribution and does not itself grant wild shape to Druid four; actual eligibility, chosen forms and nature armaments require explicit class-feature evidence and selections." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "NaturesWarriorWildShapeAdvance", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "NaturesWarriorNaturesArmamentCount", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+]
+
+[[classes]]
+id = "Occult Slayer"
+name = "Occult Slayer"
+zh_name = "猎魔杀手"
+description = "5-level anti-mage warrior wielding a bonded weapon (+1d6 vs. casters), double-damage readied disruptions, Mind over Magic spell turning, Nondetection, and Blank Thoughts."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Craft", "Gather Information", "Knowledge (Arcana)", "Profession", "Sense Motive", "Spellcraft"]
+page = 66
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 3 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency, Magical Defense +1 & Weapon Bond", summary = "Proficient with simple/martial weapons and all armor/shields; +1 bonus on saves vs. spells and spell-like abilities (+2 at 3rd, +3 at 5th); chosen masterwork Weapon Focus weapon deals +1d6 extra damage against spellcasters and creatures with spell-like abilities." },
+  { level = 2, name = "Mind over Magic 1/day & Vicious Strike", summary = "Su/Ex: 1/day free action rebounds a targeted spell or spell-like ability back on its caster (as Spell Turning; 2/day at 4th); readied melee attacks to disrupt spellcasting deal double damage." },
+  { level = 3, name = "Auravision & Magical Defense +2", summary = "Su: Detect magical auras within 60 ft. as a free action (as Detect Magic); save bonus vs. magic rises to +2." },
+  { level = 4, name = "Nondetection Cloak & Mind over Magic 2/day", summary = "Su: Continuous Nondetection on self and gear (DC 15 + class level); Mind over Magic 2/day." },
+  { level = 5, name = "Blank Thoughts & Magical Defense +3", summary = "Ex: Immune to all mind-affecting effects (toggle as free action); save bonus vs. magic reaches +3." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Order of the Bow Initiate"
+name = "Order of the Bow Initiate"
+zh_name = "弓道修会武者"
+description = "10-level contemplative master archer firing single standard-action Ranged Precision shots (+1d8 to +5d8 out to 60 ft.) without provoking melee AoOs."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Knowledge (Religion)", "Ride", "Spot", "Swim", "TYPE.Craft"]
+page = 68
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapid Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "OrderOfTheBowRangedPrecisionDice", expression = "floor((ClassLevel_order_20of_20the_20bow_20initiate+1)/2)" }, source = { source = "cw_w10", rule_id = "35e:cw_w10:class:order_of_the_bow_initiate:orderofthebowrangedprecisiondice", reason = "Complete Warrior p. 68" } },
+  { phase = "class", action = { action = "define_variable", name = "OrderOfTheBowCloseCombatShotNoAoO", expression = "if(ClassLevel_order_20of_20the_20bow_20initiate>=2,1,0)" }, source = { source = "cw_w10", rule_id = "35e:cw_w10:class:order_of_the_bow_initiate:orderofthebowclosecombatshotnoaoo", reason = "Complete Warrior p. 68" } },
+  { phase = "class", action = { action = "define_variable", name = "OrderOfTheBowExtendedPrecisionFeet", expression = "if(ClassLevel_order_20of_20the_20bow_20initiate>=10,60,30)" }, source = { source = "cw_w10", rule_id = "35e:cw_w10:class:order_of_the_bow_initiate:orderofthebowextendedprecisionfeet", reason = "Complete Warrior p. 68" } },
+]
+features = [
+  { level = 1, name = "Order of the Bow Initiate 1: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 1: OrderOfTheBowRangedPrecisionDice = floor((1+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(1>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(1>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 2, name = "Order of the Bow Initiate 2: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 2: OrderOfTheBowRangedPrecisionDice = floor((2+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(2>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(2>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 3, name = "Order of the Bow Initiate 3: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 3: OrderOfTheBowRangedPrecisionDice = floor((3+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(3>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(3>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 4, name = "Order of the Bow Initiate 4: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 4: OrderOfTheBowRangedPrecisionDice = floor((4+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(4>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(4>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 5, name = "Order of the Bow Initiate 5: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 5: OrderOfTheBowRangedPrecisionDice = floor((5+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(5>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(5>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 6, name = "Order of the Bow Initiate 6: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 6: OrderOfTheBowRangedPrecisionDice = floor((6+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(6>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(6>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 7, name = "Order of the Bow Initiate 7: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 7: OrderOfTheBowRangedPrecisionDice = floor((7+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(7>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(7>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 8, name = "Order of the Bow Initiate 8: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 8: OrderOfTheBowRangedPrecisionDice = floor((8+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(8>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(8>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 9, name = "Order of the Bow Initiate 9: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 9: OrderOfTheBowRangedPrecisionDice = floor((9+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(9>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(9>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+  { level = 10, name = "Order of the Bow Initiate 10: Order Of The Bow Ranged Precision Dice, Order Of The Bow Close Combat Shot No Ao O, Order Of The Bow Extended Precision Feet", summary = "Complete Warrior p. 68, level 10: OrderOfTheBowRangedPrecisionDice = floor((10+1)/2); OrderOfTheBowCloseCombatShotNoAoO = if(10>=2,1,0); OrderOfTheBowExtendedPrecisionFeet = if(10>=10,60,30).", qualification = "partial", execution = "partial", note = "Boundary: Ranged precision is not a full-attack grant; eligible targets, the precision action, close-combat shot and extended range require explicit weapon and encounter context." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 6, feat = "Sharp-Shooting" },
+]
+feature_values = [
+  { at_level = 1, name = "OrderOfTheBowRangedPrecisionDice", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "OrderOfTheBowCloseCombatShotNoAoO", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "OrderOfTheBowExtendedPrecisionFeet", values = { value = "if(CLASSLEVEL>=10,60,30)" } },
+]
+
+[[classes]]
+id = "Purple Dragon Knight"
+name = "Purple Dragon Knight"
+zh_name = "紫龙骑士"
+description = "5-level battlefield commander prestige class rallying allies with Heroic Shield, Rallying Cry, Inspire Courage, Fear, Oath of Wrath, and Final Stand."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Diplomacy", "Handle Animal", "Intimidate", "Jump", "Knowledge (Local)", "Ride", "Swim"]
+page = 70
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 1 }, { name = "Intimidate", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 2 }, { name = "Ride", is_type = false, min_ranks = 2 }, { name = "Spot", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mounted Combat" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Negotiator" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Tower Shield Proficiency, Heroic Shield & Rallying Cry 3/day", summary = "Special entry: Purple Dragons membership (Paladins may freely multiclass). Gain tower shield proficiency; aid another grants +4 AC instead of +2; 3/day free-action shout grants allies in 60 ft. +1 morale on melee attacks and +5 ft. speed for 1 round." },
+  { level = 2, name = "Inspire Courage 1/day", summary = "Su: Inspire Courage +1 (as Bard; 2/day at 4th)." },
+  { level = 3, name = "Fear 1/day", summary = "Sp: Standard action Fear cone (Will DC 10 + class level + Cha mod, CL = character level)." },
+  { level = 4, name = "Oath of Wrath 1/day & Inspire Courage 2/day", summary = "Su: Free action against one foe within 60 ft. grants +2 morale on attacks, damage, saves, and skill checks vs. that foe for the encounter; Inspire Courage 2/day." },
+  { level = 5, name = "Final Stand 1/day", summary = "Su: Standard action grants up to (class level + Cha mod) allies within 10 ft. 2d10 temporary HP for (class level + Cha mod) rounds." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = [], armor = [], shields = ["tower"] },
+]
+
+[[classes]]
+id = "Rage Mage"
+name = "Rage Mage"
+zh_name = "狂怒法师"
+description = "10-level barbarian-arcanist hybrid advancing 5/10 arcane casting at even levels while casting full-character-level heightened-DC spells in Spell Rage."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Profession", "Spellcraft", "Survival"]
+page = 72
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { special_ability = { prefixes = ["Rage", "Frenzy", "Whirling Frenzy"], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Spell Rage 1/day", summary = "Ex: Free action rage (2/day at 5th, 3/day at 10th) allowing spells with casting time <= 1 full round; abjuration, conjuration, evocation, necromancy, and transmutation spells use total character level as caster level. No added proficiencies." },
+  { level = 2, name = "Overcome Spell Failure (-10%) & Spells per Day (+1 Even Levels)", summary = "Reduce arcane spell failure in light or medium armor by 10%; advance existing arcane spellcasting class at levels 2, 4, 6, 8, and 10." },
+  { level = 3, name = "Rage +1/day", summary = "Gain +1 daily use of standard Barbarian Rage (+2/day at 8th)." },
+  { level = 5, name = "Angry Spell (+2 DC) & Spell Rage 2/day", summary = "Abjuration, conjuration, evocation, necromancy, and transmutation spells cast during Spell Rage gain +2 save DC (+4 at 10th); Spell Rage 2/day." },
+  { level = 7, name = "Spell Fury", summary = "Ex: Once per Spell Rage, quicken one arcane spell of 4th level or lower as a free action without slot increase." },
+  { level = 8, name = "Rage +2/day", summary = "Bonus standard Rage uses rise to +2/day." },
+  { level = 9, name = "Tireless Rage", summary = "Ex: No longer fatigued after Rage or Spell Rage." },
+  { level = 10, name = "Warrior Cry 1/day, Angry Spell (+4 DC) & Spell Rage 3/day", summary = "Sp: 1/day free action personal Tenser's Transformation for Con mod rounds while retaining spellcasting; Angry Spell +4 DC; Spell Rage 3/day." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Ravager"
+name = "Ravager"
+zh_name = "屠戮者"
+description = "10-level chaotic/neutral evil champion of Erythnul inflicting Pain Touch, save-crushing Aura of Fear, Con-draining Cruelest Cut, and lethal Visage of Terror."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Intimidate", "Knowledge (Religion)", "Move Silently", "Profession", "Ride"]
+page = 73
+requirements = [
+  { alignment = { allowed = ["NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 3 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Pain Touch 1/day (1d8)", summary = "Su: Special entry: Erythnul initiation. On unarmed or melee hit, deal +1d8 damage and impose -2 on attacks/skill/ability checks for 1 min. (+1/day at 4th, 7th, 10th; 2d8 at 5th, 3d8 at 9th). No added proficiencies." },
+  { level = 2, name = "Aura of Fear 10 ft. 1/day", summary = "Su: Enemies within 10 ft. take -2 morale penalty on all saves for 3 + Cha mod rounds (20 ft. 2/day at 5th; 30 ft. 3/day at 8th)." },
+  { level = 3, name = "Cruelest Cut 1/day", summary = "Ex: Declare before melee attack to deal 1d4 Constitution damage on hit (2/day at 6th, 3/day at 9th)." },
+  { level = 4, name = "Pain Touch 2/day", summary = "Pain Touch usable 2/day." },
+  { level = 5, name = "Pain Touch (2d8) & Aura of Fear 20 ft. 2/day", summary = "Pain Touch damage rises to 2d8; Aura of Fear expands to 20 ft. 2/day." },
+  { level = 6, name = "Cruelest Cut 2/day", summary = "Cruelest Cut usable 2/day." },
+  { level = 7, name = "Pain Touch 3/day", summary = "Pain Touch usable 3/day." },
+  { level = 8, name = "Aura of Fear 30 ft. 3/day", summary = "Aura of Fear expands to 30 ft. 3/day." },
+  { level = 9, name = "Pain Touch (3d8) & Cruelest Cut 3/day", summary = "Pain Touch rises to 3d8; Cruelest Cut 3/day." },
+  { level = 10, name = "Visage of Terror 1/day & Pain Touch 4/day", summary = "Sp: 1/day Phantasmal Killer effect against foes within 30 ft. (Will then Fort DC 10 + class level + Cha mod or die; 3d6 damage on Fort save); Pain Touch 4/day." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Reaping Mauler"
+name = "Reaping Mauler"
+zh_name = "夺命摔角手"
+description = "5-level close-combat grappler rendering pinned foes unconscious via 1-round Sleeper Lock or slaying them outright via 3-round Devastating Grapple."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Escape Artist", "Intimidate", "Jump", "Perform", "Profession", "Swim", "Tumble"]
+page = 75
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Escape Artist", is_type = false, min_ranks = 5 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Clever Wrestling" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Improved Grapple & Mobility", summary = "Special entry: barehandedly defeated 3 foes 1+ size larger. Gain benefits of Improved Grapple and Mobility while in no or light armor. No added proficiencies." },
+  { level = 2, name = "Adept Wrestling +1", summary = "Ex: +1 bonus on grapple checks and opposed Str/Dex checks in no or light armor (+2 at 4th)." },
+  { level = 3, name = "Counter Grapple & Sleeper Lock", summary = "Ex: Attempt grapple or Escape Artist check as a move action when grappled/pinned; pinning an opponent for 1 full round forces Fortitude DC (10 + class level + Wis mod) or unconsciousness for 1d3 rounds." },
+  { level = 4, name = "Adept Wrestling +2", summary = "Adept Wrestling bonus rises to +2." },
+  { level = 5, name = "Devastating Grapple", summary = "Ex: Maintaining a pin for 3 consecutive rounds forces Fortitude DC (10 + class level + Wis mod) or instant death (creatures immune to critical hits are immune to Sleeper Lock and Devastating Grapple)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Ronin"
+name = "Ronin"
+zh_name = "浪人"
+description = "10-level masterless nonlawful warrior trading bushido honor for +4d6 Sneak Attack, reckless Banzai Charge, bonus combat feats, and Ex-Samurai feature retention."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Bluff", "Disguise", "Intimidate", "Knowledge (History)", "Knowledge (Nobility and Royalty)", "Ride", "Sense Motive"]
+page = 77
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Exotic Weapon Proficiency (Bastard Sword)" }, { kind = "name", value = "Exotic Weapon Proficiency" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "complete_warrior", reason = "Ronin Sneak Attack" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "1+floor((ClassLevel_ronin-1)/3)", source = { source = "complete_warrior", reason = "Ronin Sneak Attack" } }, source = { source = "complete_warrior", reason = "Ronin Sneak Attack" } },
+]
+features = [
+  { level = 1, name = "Infamy, Sneak Attack +1d6 & Fallen Samurai Retention", summary = "Ex: -4 Diplomacy/Gather Information with honorable nobles, +2 Intimidate; +1d6 Sneak Attack (+2d6 at 4th, +3d6 at 7th, +4d6 at 10th); Ex-Samurai regain Kiai Smite and Staredown tiers, and 11th+ Ex-Samurai may trade up to 10 Samurai levels 1-for-1 for Ronin levels." },
+  { level = 2, name = "Banzai Charge", summary = "Ex: On a charge, take an additional AC penalty up to Ronin level to gain +1 melee damage per -1 AC sacrificed." },
+  { level = 4, name = "Sneak Attack +2d6", summary = "Ronin Sneak Attack rises to +2d6." },
+  { level = 5, name = "Bonus Feat (1st)", summary = "Select Mounted Combat, Mounted Archery, Ride-By Attack, Spirited Charge, Trample, Two-Weapon Fighting, Improved Two-Weapon Fighting, Greater Two-Weapon Fighting, Quick Draw, or Exotic Weapon Proficiency." },
+  { level = 7, name = "Sneak Attack +3d6", summary = "Ronin Sneak Attack rises to +3d6." },
+  { level = 9, name = "Bonus Feat (2nd)", summary = "Select a second Ronin bonus feat." },
+  { level = 10, name = "Sneak Attack +4d6", summary = "Ronin Sneak Attack reaches +4d6." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Spellsword"
+name = "Spellsword"
+zh_name = "魔剑士"
+description = "10-level armored gish prestige class advancing 5/10 arcane spellcasting, cutting arcane spell failure by up to 30%, and channeling spells directly through melee strikes."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Jump", "Knowledge", "Profession", "Spellcraft", "TYPE.Knowledge", "TYPE.Profession"]
+page = 79
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SpellswordIgnoreASF", expression = "10+5*floor((ClassLevel_spellsword-1)/2)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:spellsword:spellswordignoreasf", reason = "Spellsword Ignore Spell Failure percentage" } },
+  { phase = "class", action = { action = "define_variable", name = "SpellswordChannelSpellUses", expression = "if(ClassLevel_spellsword>=8,5,if(ClassLevel_spellsword>=6,4,if(ClassLevel_spellsword>=4,3,0)))" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:spellsword:spellswordchannelspelluses", reason = "Channel Spell daily uses" } },
+]
+feat_pools = [
+  { id = "spellsword_bonus", name = "Spellsword Bonus Feat", levels = [2], allowed_types = ["Fighter", "Metamagic"] },
+  { id = "spellsword_bonus_feat", name = "Spellsword Bonus Feat", levels = [2], allowed_types = ["Fighter", "Metamagic"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Ignore Spell Failure 10%, +1 Arcane Spellcaster Level", summary = "Reduces arcane spell failure chance from armor and shields by 10%; advances arcane spellcasting.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Bonus Feat", summary = "Gains a Fighter or Metamagic bonus feat.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Ignore Spell Failure 15%, +1 Arcane Spellcaster Level", summary = "Arcane spell failure reduction increases to 15%; advances arcane spellcasting.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Channel Spell 3/day", summary = "Channel any targeted spell into a melee weapon as a move action (3/day) and deliver it on the next hit.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Ignore Spell Failure 20%, +1 Arcane Spellcaster Level", summary = "Arcane spell failure reduction increases to 20%; advances arcane spellcasting.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Channel Spell 4/day", summary = "Channel Spell uses increase to 4/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Ignore Spell Failure 25%, +1 Arcane Spellcaster Level", summary = "Arcane spell failure reduction increases to 25%; advances arcane spellcasting.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Channel Spell 5/day", summary = "Channel Spell uses increase to 5/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Ignore Spell Failure 30%, +1 Arcane Spellcaster Level", summary = "Arcane spell failure reduction increases to 30%; advances arcane spellcasting.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Multiple Channel Spell", summary = "Can channel two spells simultaneously into a melee weapon and release both on a single hit.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Ignore Spell Failure", values = { asf_reduction_percent = "10+5*floor((CLASSLEVEL-1)/2)" } },
+  { at_level = 4, name = "Channel Spell", values = { multiple_spells = "if(CLASSLEVEL>=10,2,1)" }, daily_uses = "if(CLASSLEVEL>=8,5,if(CLASSLEVEL>=6,4,3))" },
+]
+
+[[classes]]
+id = "Stonelord"
+name = "Stonelord"
+zh_name = "岩石领主"
+description = "10-level dwarven earth-champion wielding five customizable Stone Powers alongside Earth's Blood healing, Stone Shape, Meld into Stone, Stone Tell, and Earthquake."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Knowledge", "Profession", "Spot", "Survival"]
+page = 81
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { language = { names = ["Terran"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Craft (Stoneworking)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Earth's Blood 1/day", summary = "Su: Special entry: gem ritual (1,000 gp). Standard action with mud heals HP equal to Stonelord's Con score + class level. No added proficiencies." },
+  { level = 2, name = "Stone Power (1st)", summary = "Choose 1 unique Stone Power (CL = class level, DC 10 + class level + Con mod) at levels 2, 4, 6, 8, and 10: Earthgrip (1/day Hold Monster on grounded foe), Earth Magic (1/day free Maximize Spell), Earth's Endurance (1/day Bear's Endurance), Earth's Strength (1/day Bull's Strength), Earth Power (1/day +2 melee attack & +2d6 damage for 1 round), Earth Shadows (class level/day flanking earth figment), Gravity (1/day Slow), Stoneskin (1/day, pays 250 gp), or Summon Earth Elemental (1/day Small/Medium/Large/Huge at 2nd/4th/7th/10th)." },
+  { level = 3, name = "Stone Shape 1/day", summary = "Sp: Use Stone Shape 1/day (CL = class level)." },
+  { level = 4, name = "Stone Power (2nd)", summary = "Choose a second Stone Power." },
+  { level = 5, name = "Meld into Stone", summary = "Sp: Use Meld into Stone 1/day per class level (CL = class level)." },
+  { level = 6, name = "Stone Power (3rd)", summary = "Choose a third Stone Power." },
+  { level = 7, name = "Stone Tell 1/day", summary = "Sp: Use Stone Tell 1/day (CL = class level)." },
+  { level = 8, name = "Stone Power (4th)", summary = "Choose a fourth Stone Power." },
+  { level = 9, name = "Earthquake 1/day", summary = "Sp: Use Earthquake 1/day (CL = class level)." },
+  { level = 10, name = "Stone Power (5th)", summary = "Choose a fifth Stone Power." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Tattooed Monk"
+name = "Tattooed Monk"
+zh_name = "刺青武僧"
+description = "10-level ascetic prestige class stacking Monk unarmed damage, AC, and speed while inscribing up to five supernatural body tattoos."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft", "Diplomacy", "Escape Artist", "Hide", "Jump", "Knowledge", "Listen", "Move Silently", "Perform", "Profession", "Swim", "Tumble", "TYPE.Craft", "Knowledge (Arcana)", "Knowledge (Religion)", "TYPE.Perform", "TYPE.Profession", "Sense Motive", "Spot"]
+page = 82
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Grapple" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "TattooedMonkProgressionLevel", expression = "ClassLevel_tattooed_20monk" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:tattooed_monk:tattooedmonkprogressionlevel", reason = "Complete Warrior p. 82" } },
+  { phase = "class", action = { action = "define_variable", name = "TattooedMonkTattooCount", expression = "floor((ClassLevel_tattooed_20monk+1)/2)" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:tattooed_monk:tattooedmonktattoocount", reason = "Complete Warrior p. 82" } },
+  { phase = "class", action = { action = "define_variable", name = "TattooedMonkDailyTattooUsesPerTattoo", expression = "1" }, source = { source = "cw_w11", rule_id = "35e:cw_w11:class:tattooed_monk:tattooedmonkdailytattoousespertattoo", reason = "Complete Warrior p. 82" } },
+]
+features = [
+  { level = 1, name = "Tattooed Monk 1: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 1: TattooedMonkProgressionLevel = 1; TattooedMonkTattooCount = floor((1+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 2, name = "Tattooed Monk 2: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 2: TattooedMonkProgressionLevel = 2; TattooedMonkTattooCount = floor((2+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 3, name = "Tattooed Monk 3: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 3: TattooedMonkProgressionLevel = 3; TattooedMonkTattooCount = floor((3+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 4, name = "Tattooed Monk 4: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 4: TattooedMonkProgressionLevel = 4; TattooedMonkTattooCount = floor((4+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 5, name = "Tattooed Monk 5: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 5: TattooedMonkProgressionLevel = 5; TattooedMonkTattooCount = floor((5+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 6, name = "Tattooed Monk 6: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 6: TattooedMonkProgressionLevel = 6; TattooedMonkTattooCount = floor((6+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 7, name = "Tattooed Monk 7: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 7: TattooedMonkProgressionLevel = 7; TattooedMonkTattooCount = floor((7+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 8, name = "Tattooed Monk 8: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 8: TattooedMonkProgressionLevel = 8; TattooedMonkTattooCount = floor((8+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 9, name = "Tattooed Monk 9: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 9: TattooedMonkProgressionLevel = 9; TattooedMonkTattooCount = floor((9+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+  { level = 10, name = "Tattooed Monk 10: Tattooed Monk Progression Level, Tattooed Monk Tattoo Count, Tattooed Monk Daily Tattoo Uses Per Tattoo", summary = "Complete Warrior p. 82, level 10: TattooedMonkProgressionLevel = 10; TattooedMonkTattooCount = floor((10+1)/2); TattooedMonkDailyTattooUsesPerTattoo = 1.", qualification = "partial", execution = "partial", note = "Boundary: Tattoo selections, daily use expenditure, monk stacking, monastic training and actual tattoo effects require explicit character choices and encounter resolution." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "TattooedMonkProgressionLevel", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "TattooedMonkTattooCount", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "TattooedMonkDailyTattooUsesPerTattoo", values = { value = "1" } },
+]
+
+[[classes]]
+id = "Thayan Knight"
+name = "Thayan Knight"
+zh_name = "塞尔骑士"
+description = "5-level sworn human bodyguard of the Red Wizards of Thay fortified by magic tattoos, mental saves, retaliatory attack bonuses, a Fighter bonus feat, and Final Stand."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Bluff", "Climb", "Craft", "Gather Information", "Handle Animal", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Local)", "Profession", "Spot", "Swim"]
+page = 85
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 2 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longsword)" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "thayan_knight_fighter", name = "Thayan Knight Fighter Feat", levels = [3], allowed_types = ["Fighter"] },
+]
+features = [
+  { level = 1, name = "Horrors of Thay (+1/+2) & Zulkir's Favor", summary = "+1 morale on fear saves and +2 morale on mind-affecting Will saves (+2/+4 at 3rd); magic tattoo grants +2 resistance on Reflex saves and +2 morale on Intimidate when displayed." },
+  { level = 2, name = "Zulkir's Defender", summary = "Ex: +2 morale bonus on attack and damage rolls against any creature that attacks you or has attacked a Red Wizard." },
+  { level = 3, name = "Fighter Bonus Feat & Horrors of Thay (+2/+4)", summary = "Gain one Fighter bonus feat (excluding Weapon Specialization); Horrors of Thay rises to +2 vs. fear and +4 vs. mind-affecting." },
+  { level = 4, name = "Final Stand 1/day", summary = "Su: Standard action grants up to (class level + Cha mod) allies within 10 ft. 2d10 temporary HP for (class level + Cha mod) rounds." },
+  { level = 5, name = "Zulkir's Champion", summary = "Su: Facial tattoo grants 1/day +2 luck bonus on one saving throw (declarable after rolling) and +4 additional morale on Intimidate (+6 total)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "War Chanter"
+name = "War Chanter"
+zh_name = "战歌吟者"
+description = "10-level skaldic warrior-singer stacking Bardic Music uses to fuel Inspire Toughness, Inspire Recklessness, dual Combine Songs, Inspire Awe, Singing Shout, and Inspire Legion."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "Craft", "Diplomacy", "Escape Artist", "Gather Information", "Intimidate", "Jump", "Perform", "Profession", "Sense Motive", "Swim"]
+page = 87
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Perform (Oratory)", is_type = false, min_ranks = 6 }, { name = "Perform (Sing)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Bardic Music", "Inspire Courage"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "War Chanter Music & Inspire Toughness", summary = "Class levels stack with Bard for daily music uses; with Perform (Sing/Oratory) 9+ ranks, allies within 60 ft. gain 2 temporary HP per War Chanter level and Diehard while singing + 5 rounds. No added proficiencies." },
+  { level = 3, name = "Inspire Recklessness", summary = "Su (Perform 12+ ranks): One ally within 60 ft. (or self) may trade an AC penalty up to BAB for an equal melee attack bonus." },
+  { level = 5, name = "Combine Songs", summary = "Ex (Perform 12+ ranks): Maintain two Bardic Music or War Chanter Music effects simultaneously (expends 2 music uses)." },
+  { level = 7, name = "Inspire Awe", summary = "Su (Perform 15+ ranks): Enemies within 60 ft. pass Will DC = Perform check or become shaken (frightened if fewer HD; panicked if half HD or less)." },
+  { level = 8, name = "Singing Shout", summary = "Su: Standard action grants self and allies within 60 ft. a +4 enhancement bonus to Strength for rounds = 1/2 War Chanter level." },
+  { level = 10, name = "Inspire Legion", summary = "Su (Perform 18+ ranks): Allies within 60 ft. all fight using the highest BAB among affected allies and gain +2 competence on melee damage for up to 1 minute." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Warshaper"
+name = "Warshaper"
+zh_name = "战形师"
+description = "5-level shapechanger combat prestige class granting critical/stun immunity, natural weapon growth, +4 Str/+4 Con, +5 ft. reach, fast healing 2, and Flashmorph/Multimorph in alternate forms."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Balance", "Climb", "Concentration", "Craft", "Disguise", "Escape Artist", "Jump", "Swim", "TYPE.Craft"]
+page = 89
+requirements = [
+  { total_bab = { min = 4 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MorphicImmunities", expression = "1" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:warshaper:morphicimmunities", reason = "Immunity to stunning and critical hits in alternate form" } },
+  { phase = "class", action = { action = "define_variable", name = "MorphicBodyStrBonus", expression = "if(ClassLevel_warshaper>=2,4,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:warshaper:morphicbodystrbonus", reason = "Morphic Body +4 Strength in alternate form" } },
+  { phase = "class", action = { action = "define_variable", name = "MorphicBodyConBonus", expression = "if(ClassLevel_warshaper>=2,4,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:warshaper:morphicbodyconbonus", reason = "Morphic Body +4 Constitution in alternate form" } },
+  { phase = "class", action = { action = "define_variable", name = "MorphicReachFeet", expression = "if(ClassLevel_warshaper>=3,5,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:warshaper:morphicreachfeet", reason = "Morphic Reach +5 ft natural reach in alternate form" } },
+  { phase = "class", action = { action = "define_variable", name = "MorphicFastHealing", expression = "if(ClassLevel_warshaper>=4,2,0)" }, source = { source = "cw_minmax", rule_id = "35e:cw_minmax:warshaper:morphicfasthealing", reason = "Morphic Healing Fast Healing 2 in alternate form" } },
+]
+features = [
+  { level = 1, name = "Morphic Immunities, Morphic Weapons", summary = "Immune to stunning and critical hits while in an alternate form; grow natural weapons or increase existing natural weapon damage by one size category.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Morphic Body (+4 STR, +4 CON)", summary = "Gain +4 untyped bonus to Strength and +4 untyped bonus to Constitution while in an alternate form.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Morphic Reach (+5 ft)", summary = "Extend natural reach by +5 feet while in an alternate form.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Morphic Healing (Fast Healing 2)", summary = "Gain Fast Healing 2 while in an alternate form and heal 10 HP with a Concentration check.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Multimorph / Flashmorph", summary = "Change forms as a move action or switch between multiple forms within a single Wild Shape / Polymorph duration.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 2, name = "Morphic Body", values = { str_bonus = "4", con_bonus = "4" } },
+  { at_level = 3, name = "Morphic Reach", values = { reach_feet = "5" } },
+]
+

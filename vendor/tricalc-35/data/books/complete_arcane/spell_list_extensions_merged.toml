@@ -1,0 +1,115 @@
+format = "gladius.module"
+
+# Complete class spell-list parity entries for complete_arcane (migrated from legacy data/rules).
+
+[[spell_list_extensions]]
+spell = "Animate Water"
+class_levels = { "Wu Jen" = 1 }
+
+[[spell_list_extensions]]
+spell = "Animate Wood"
+class_levels = { "Wu Jen" = 1 }
+
+[[spell_list_extensions]]
+spell = "Antiplant Shell"
+class_levels = { "Wu Jen" = 4 }
+
+[[spell_list_extensions]]
+spell = "Arc of Lightning"
+class_levels = { Warmage = 5 }
+
+[[spell_list_extensions]]
+spell = "Backbiter"
+class_levels = { "Wu Jen" = 1 }
+
+[[spell_list_extensions]]
+spell = "Blades of Fire"
+class_levels = { Warmage = 2 }
+
+[[spell_list_extensions]]
+spell = "Blast of Flame"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Command Plants"
+class_levels = { "Wu Jen" = 4 }
+
+[[spell_list_extensions]]
+spell = "Fire Shield (Mass)"
+class_levels = { Warmage = 5 }
+
+[[spell_list_extensions]]
+spell = "Fireburst"
+class_levels = { Warmage = 2 }
+
+[[spell_list_extensions]]
+spell = "Fireburst (Greater)"
+class_levels = { Warmage = 5 }
+
+[[spell_list_extensions]]
+spell = "Fist of Stone"
+class_levels = { Warmage = 1 }
+
+[[spell_list_extensions]]
+spell = "Hail of Stone"
+class_levels = { Warmage = 1, "Wu Jen" = 1 }
+
+[[spell_list_extensions]]
+spell = "Ice Knife"
+class_levels = { Warmage = 2 }
+
+[[spell_list_extensions]]
+spell = "Orb of Acid"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Orb of Acid (Lesser)"
+class_levels = { Warmage = 1 }
+
+[[spell_list_extensions]]
+spell = "Orb of Cold"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Orb of Cold (Lesser)"
+class_levels = { Warmage = 1 }
+
+[[spell_list_extensions]]
+spell = "Orb of Electricity"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Orb of Electricity (Lesser)"
+class_levels = { Warmage = 1 }
+
+[[spell_list_extensions]]
+spell = "Orb of Fire"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Orb of Fire (Lesser)"
+class_levels = { Warmage = 1 }
+
+[[spell_list_extensions]]
+spell = "Orb of Force"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Orb of Sound"
+class_levels = { Warmage = 4 }
+
+[[spell_list_extensions]]
+spell = "Orb of Sound (Lesser)"
+class_levels = { Warmage = 1 }
+
+[[spell_list_extensions]]
+spell = "Prismatic Ray"
+class_levels = { Warmage = 5 }
+
+[[spell_list_extensions]]
+spell = "Ring of Blades"
+class_levels = { Warmage = 3 }
+
+[[spell_list_extensions]]
+spell = "Whirling Blade"
+class_levels = { Warmage = 2 }

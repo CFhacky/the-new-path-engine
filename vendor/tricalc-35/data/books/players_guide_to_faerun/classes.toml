@@ -1,0 +1,1002 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Guide to Faerun — Prestige Classes & Epic Prestige Classes
+#   - Chapter 2: Prestige Classes (15 PGtF-owned 3.5e Prestige Classes:
+#     Evereskan Tomb Guardian, Eye of Horus-Re, Hammer of Moradin, Harper Agent,
+#     Hathran, Incantatrix, Justiciar of Tyr, Monk of the Long Death,
+#     Morninglord of Lathander, Runecaster, Shaaryan Hunter, Shadow Adept,
+#     Shadow Thief of Amn, Spellguard of Silverymoon, Zhentarim Spy)
+#   - Chapter 5: Epic Prestige Classes (1: Spellfire Hierophant)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Purple Dragon Knight is canonically defined in complete_warrior and omitted.
+#   - Arcane Devotee, Divine Champion, Divine Disciple, and Divine Seeker are
+#     canonically authored in frcs and omitted here to prevent cross-book collisions.
+#   - All Ex-* fallen pseudo-classes are stripped per D&D 3.5e RAW integrity rules.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 2 Prestige Classes (15, pp. 53–78)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Evereskan Tomb Guardian"
+name = "Evereskan Tomb Guardian"
+zh_name = "埃弗瑞斯卡墓穴卫士"
+description = "5-level elven arcane scout-warden sworn to defend the ancestral crypts of Evereska against tomb robbers, advancing arcane spellcasting at every level while gaining Sacred Duty, Dodge AC, Swift Tracking, and Silent Guardian vigilance."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Disable Device",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 53
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 5 },
+    { name = "Listen", is_type = false, min_ranks = 2 },
+    { name = "Move Silently", is_type = false, min_ranks = 5 },
+    { name = "Spot", is_type = false, min_ranks = 2 },
+    { name = "Survival", is_type = false, min_ranks = 5 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Track" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Elf from Evereska)." },
+  { level = 1, name = "Sacred Duty & +1 Arcane Spellcasting", summary = "+2 sacred bonus on Gather Information, Hide, Move Silently, and Survival checks within Evereska (+4 inside Evereskan tombs/crypts); +1 level of existing arcane spellcasting class." },
+  { level = 2, name = "Devoted Pursuit, Dodge Bonus +1 & +1 Arcane Spellcasting", summary = "Retain Sacred Duty skill bonuses anywhere when pursuing an Evereskan tomb defiler; +1 dodge bonus to AC in light/no armor (+2 at 4th); +1 arcane spellcasting." },
+  { level = 3, name = "Swift Tracking & +1 Arcane Spellcasting", summary = "Track at normal speed with no -5 Survival penalty (and at twice normal speed with only -10); +1 arcane spellcasting." },
+  { level = 4, name = "Dodge Bonus +2 & +1 Arcane Spellcasting", summary = "Dodge bonus to AC in light or no armor rises to +2; +1 arcane spellcasting." },
+  { level = 5, name = "Silent Guardian & +1 Arcane Spellcasting", summary = "Spend 10 minutes attuning to surroundings to gain +4 competence bonus on Listen and Spot within 100 ft. while remaining within 30 ft. of the spot (Ex); +1 arcane spellcasting." },
+]
+
+[[classes]]
+id = "Eye of Horus-Re"
+name = "Eye of Horus-Re"
+zh_name = "荷鲁斯-拉之眼"
+description = "10-level Lawful Good Mulhorandi solar priest of Horus-Re wielding intensified light magic, extra Greater Turnings, an added divine domain, Positive Energy Bursts, and continuous True Seeing while advancing divine spellcasting (9/10)."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+]
+page = 54
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 9 },
+    { name = "Spot", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }, { kind = "name", value = "Extra Turning" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Mulhorand region, patron Horus-Re, and Sun domain)." },
+  { level = 1, name = "Greater Turning, Radiance & Turn Undead", summary = "Class levels stack with Cleric for Turn Undead; use Sun domain Greater Turning (3 + Cha mod)/day (min 1/day); [Light] spells have doubled illumination radius and count as 1 spell level higher vs. darkness effects (Su)." },
+  { level = 2, name = "Everlight & +1 Divine Spellcasting", summary = "Gain Darkvision 60 ft. and Low-Light Vision (Ex); +1 level of existing Cleric/divine spellcasting." },
+  { level = 3, name = "Touch of the Sun & +1 Divine Spellcasting", summary = "All weapon and unarmed attacks count as good-aligned for overcoming damage reduction (Su); +1 divine spellcasting." },
+  { level = 4, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 5, name = "Bonus Domain & +1 Divine Spellcasting", summary = "Gain 1 additional Cleric domain offered by Horus-Re (Good, Law, Nobility, Retribution, or War) with its granted power and domain spells; +1 divine spellcasting." },
+  { level = 6, name = "Piercing Sight & +1 Divine Spellcasting", summary = "Ignore miss chances caused by magical darkness and gain Blind-Fight as a bonus benefit (Su); +1 divine spellcasting." },
+  { level = 7, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 8, name = "Positive Energy Burst & +1 Divine Spellcasting", summary = "Expend 2 Turn Undead attempts as a standard action to deal 1d6 positive energy damage per class level to all undead within a 100-ft. burst (Ref DC 10 + class lvl + Cha mod half, Su); +1 divine spellcasting." },
+  { level = 9, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 10, name = "True Seeing & +1 Divine Spellcasting", summary = "Continuously see as if under true seeing (Su); +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Hammer of Moradin"
+name = "Hammer of Moradin"
+zh_name = "摩拉丁之锤"
+description = "10-level full-BAB dwarven holy champion of Citadel Adbar hurling returning bane/axiomatic warhammers, shaking the ground with Quake, shrugging off blows with DR 6/—, and traversing stone via Bones of the Earth."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Heal", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Religion)", "Knowledge (The Planes)", "TYPE.Profession", "Spellcraft", "Intimidate", "Jump", "Ride", "Search", "Sense Motive", "Spot"]
+page = 56
+requirements = [
+  { total_bab = { min = 7 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "HammerOfMoradinHammerReturnActive", expression = "if(ClassLevel_hammer_20of_20moradin>=1,1,0)" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:hammer_of_moradin:hammerofmoradinhammerreturnactive", reason = "Player's Guide to Faerun p. 57" } },
+  { phase = "class", action = { action = "define_variable", name = "HammerOfMoradinPowerfulGripBonus", expression = "if(ClassLevel_hammer_20of_20moradin>=2,1,0)" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:hammer_of_moradin:hammerofmoradinpowerfulgripbonus", reason = "Player's Guide to Faerun p. 57" } },
+  { phase = "class", action = { action = "define_variable", name = "HammerOfMoradinDamageReduction", expression = "if(ClassLevel_hammer_20of_20moradin>=8,10,if(ClassLevel_hammer_20of_20moradin>=4,5,0))" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:hammer_of_moradin:hammerofmoradindamagereduction", reason = "Player's Guide to Faerun p. 57" } },
+  { phase = "class", action = { action = "define_variable", name = "HammerOfMoradinThunderStrikeActive", expression = "if(ClassLevel_hammer_20of_20moradin>=10,1,0)" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:hammer_of_moradin:hammerofmoradinthunderstrikeactive", reason = "Player's Guide to Faerun p. 57" } },
+]
+features = [
+  { level = 1, name = "Hammer of Moradin 1: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 1: HammerOfMoradinHammerReturnActive = if(1>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(1>=2,1,0); HammerOfMoradinDamageReduction = if(1>=8,10,if(1>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 2, name = "Hammer of Moradin 2: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 2: HammerOfMoradinHammerReturnActive = if(2>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(2>=2,1,0); HammerOfMoradinDamageReduction = if(2>=8,10,if(2>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 3, name = "Hammer of Moradin 3: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 3: HammerOfMoradinHammerReturnActive = if(3>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(3>=2,1,0); HammerOfMoradinDamageReduction = if(3>=8,10,if(3>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 4, name = "Hammer of Moradin 4: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 4: HammerOfMoradinHammerReturnActive = if(4>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(4>=2,1,0); HammerOfMoradinDamageReduction = if(4>=8,10,if(4>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 5, name = "Hammer of Moradin 5: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 5: HammerOfMoradinHammerReturnActive = if(5>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(5>=2,1,0); HammerOfMoradinDamageReduction = if(5>=8,10,if(5>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 6, name = "Hammer of Moradin 6: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 6: HammerOfMoradinHammerReturnActive = if(6>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(6>=2,1,0); HammerOfMoradinDamageReduction = if(6>=8,10,if(6>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 7, name = "Hammer of Moradin 7: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 7: HammerOfMoradinHammerReturnActive = if(7>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(7>=2,1,0); HammerOfMoradinDamageReduction = if(7>=8,10,if(7>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 8, name = "Hammer of Moradin 8: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 8: HammerOfMoradinHammerReturnActive = if(8>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(8>=2,1,0); HammerOfMoradinDamageReduction = if(8>=8,10,if(8>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 9, name = "Hammer of Moradin 9: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 9: HammerOfMoradinHammerReturnActive = if(9>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(9>=2,1,0); HammerOfMoradinDamageReduction = if(9>=8,10,if(9>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+  { level = 10, name = "Hammer of Moradin 10: Hammer Of Moradin Hammer Return Active, Hammer Of Moradin Powerful Grip Bonus, Hammer Of Moradin Damage Reduction, Hammer Of Moradin Thunder Strike Active", summary = "Player's Guide to Faerun p. 57, level 10: HammerOfMoradinHammerReturnActive = if(10>=1,1,0); HammerOfMoradinPowerfulGripBonus = if(10>=2,1,0); HammerOfMoradinDamageReduction = if(10>=8,10,if(10>=4,5,0)); HammerOfMoradinThunderStrikeActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Returning hammer attacks, powerful grip, DR bypass, thunder strikes and Moradin or dwarf membership require explicit equipment, target and campaign evidence." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "HammerOfMoradinHammerReturnActive", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "HammerOfMoradinPowerfulGripBonus", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "HammerOfMoradinDamageReduction", values = { value = "if(CLASSLEVEL>=8,10,if(CLASSLEVEL>=4,5,0))" } },
+  { at_level = 1, name = "HammerOfMoradinThunderStrikeActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Harper Agent"
+name = "Harper Agent"
+zh_name = "竖琴手密探"
+description = "5-level field operative of Those Who Harp combining broad investigative skill mastery, Harper Knowledge, sacred blessings of Deneir, Lliira, Tymora, Lurue, and Mystra, and 4/5 advancement of existing spellcasting."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+page = 58
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 2 },
+    { name = "Survival", is_type = false, min_ranks = 2 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }, { kind = "name", value = "Negotiator" }], excluded = [], min_count = 2 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor (requires sponsorship and approval by the High Harpers)." },
+  { level = 1, name = "Harper Knowledge", summary = "Make lore checks (1d20 + Harper Agent level + Int mod) identical to Bardic Knowledge, stacking with Bard/Loremaster levels." },
+  { level = 2, name = "Deneir's Eye, Lliira's Heart & +1 Spellcasting", summary = "+3 sacred bonus on saves vs. glyphs, runes, and symbols (Su); +2 sacred bonus on saves vs. compulsion and fear effects (Su); +1 level of existing arcane or divine spellcasting class (and add Harper Agent spells to your class spell list)." },
+  { level = 3, name = "Tymora's Smile & +1 Spellcasting", summary = "1/day add a +2 luck bonus to any single saving throw after rolling but before results are revealed (Su); +1 existing spellcasting." },
+  { level = 4, name = "Lurue's Voice & +1 Spellcasting", summary = "Use speak with animals 3/day (Sp, CL = Harper Agent level); +1 existing spellcasting." },
+  { level = 5, name = "Mystra's Boon & +1 Spellcasting", summary = "+2 sacred bonus on all saving throws against spells (Su); +1 existing spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Hathran"
+name = "Hathran"
+zh_name = "哈斯兰女巫"
+description = "10-level Sisterhood of the Wychlaran witch of Rashemen advancing arcane or divine spellcasting at all 10 levels, casting any known spell spontaneously within Rashemen via Rashemi Spirit Magic, and leading Great Circle Magic."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Diplomacy", "TYPE.Knowledge", "TYPE.Perform", "TYPE.Profession", "Speak Language", "Spellcraft", "Survival", "Swim"]
+page = 59
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Local)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ethran" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "RashemiSpiritMagicSpontaneousKnown", expression = "1" }, source = { source = "hathran_w5", rule_id = "35e:hathran_w5:hathran:rashemispiritmagicspontaneousknown", reason = "Hathran: RashemiSpiritMagicSpontaneousKnown (p. 59)" } },
+  { phase = "class", action = { action = "define_variable", name = "HathranCircleLeaderActive", expression = "if(ClassLevel_hathran>=5,1,0)" }, source = { source = "hathran_w5", rule_id = "35e:hathran_w5:hathran:hathrancircleleaderactive", reason = "Hathran: HathranCircleLeaderActive (p. 59)" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Rashemi spirit magic / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(1>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 2, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(2>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 3, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(3>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 4, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(4>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 5, name = "Circle leader / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(5>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 6, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(6>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 7, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(7>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 8, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(8>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 9, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(9>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+  { level = 10, name = "Core feature progression / +1 any level", summary = "Player's Guide to Faerûn p. 59: RashemiSpiritMagicSpontaneousKnown = 1; HathranCircleLeaderActive = if(10>=5,1,0). Advances one selected any class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Rashemi identity, regional spontaneous casting and circle membership require DM adjudication." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Whip"], armor = [], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "RashemiSpiritMagicSpontaneousKnown", values = { value = "1" } },
+  { at_level = 1, name = "HathranCircleLeaderActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Incantatrix"
+name = "Incantatrix"
+zh_name = "咒法女巫"
+description = "10-level arcane metamagic specialist giving up one additional non-Abjuration/non-Divination school to gain full 10/10 arcane spellcasting, four bonus metamagic feats, Cooperative Metamagic, Metamagic Effect, Metamagic Spell Trigger, Seize Concentration, Instant Metamagic, Snatch Spell, and Improved Metamagic (-1 slot adjustment)."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (The Planes)", "TYPE.Profession", "Spellcraft"]
+page = 61
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 4 }, { name = "Knowledge (Arcana)", min_ranks = 8 }, { name = "Spellcraft", min_ranks = 8 }], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ImprovedMetamagicReduction", expression = "if(ClassLevel_incantatrix>=10,1,0)" }, source = { source = "pgf", rule_id = "35e:pgf:incantatrix:improved_metamagic_reduction", reason = "Improved Metamagic reduction at Incantatrix 10" } },
+]
+feat_pools = [
+  { id = "incantatrix_metamagic", name = "Incantatrix Metamagic", levels = [1, 4, 7, 10], allowed_types = ["Metamagic"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Bonus Metamagic Feat", summary = "Choose one metamagic feat whose prerequisites are met.", anchor = "focused_studies" },
+  { level = 1, name = "Focused Studies", summary = "Additional prohibited school, excluding Abjuration and Divination." },
+  { level = 2, name = "Cooperative Metamagic", summary = "Readied standard action; adjacent willing ally; Spellcraft DC 18 + 3 times modified level; 3 + INT daily uses.", anchor = "cooperative_metamagic" },
+  { level = 3, name = "Metamagic Effect", summary = "Full-round action; adjacent or within an existing effect; separate 3 + INT daily uses.", anchor = "metamagic_effect" },
+  { level = 4, name = "Bonus Metamagic Feat", summary = "One additional metamagic feat." },
+  { level = 5, name = "Metamagic Spell Trigger", summary = "Appropriate item creation feat required; additional item charges equal adjusted metamagic cost.", anchor = "metamagic_spell_trigger" },
+  { level = 6, name = "Seize Concentration", summary = "Within 30 feet; willing transfer or opposed CL checks; divine caster +2.", anchor = "seize_concentration" },
+  { level = 7, name = "Bonus Metamagic Feat", summary = "One additional metamagic feat." },
+  { level = 7, name = "Instant Metamagic 1/day", summary = "One feat, no extra slot or casting time; adjusted slot must be castable.", anchor = "instant_metamagic" },
+  { level = 8, name = "Snatch Spell", summary = "Control a non-concentration controllable effect within 30 feet; opposed CL check.", anchor = "snatch_spell" },
+  { level = 9, name = "Instant Metamagic 2/day", summary = "Second daily use." },
+  { level = 10, name = "Bonus Metamagic Feat", summary = "One additional metamagic feat." },
+  { level = 10, name = "Improved Metamagic", summary = "Reduce each positive metamagic adjustment by one, minimum +1; also applies to class abilities.", anchor = "improved_metamagic" },
+]
+[classes.magic]
+school_choice = { at_level = 1, choice_key = "Incantatrix.FocusedStudies", allowed = ["Conjuration", "Enchantment", "Evocation", "Illusion", "Necromancy", "Transmutation"] }
+entry_forbidden_schools = [
+  "Abjuration",
+]
+improved_metamagic = 10
+instant_metamagic = [
+  { level = 7, uses = 1 },
+  { level = 9, uses = 2 },
+]
+trigger_from_level = 5
+seize_from_level = 6
+snatch_from_level = 8
+metamagic_features = [
+  { mode = "cooperative", at_level = 2, dc_base = 18, dc_per_spell_level = 3, uses_base = 3, uses_ability = "INT", action = "Readied standard action", excluded = ["silent", "still", "quicken"], source = "Players Guide to Faerun, p.62: Cooperative Metamagic" },
+  { mode = "effect", at_level = 3, dc_base = 18, dc_per_spell_level = 3, uses_base = 3, uses_ability = "INT", action = "Full-round action", excluded = ["silent", "still", "quicken"], source = "Players Guide to Faerun, p.62: Metamagic Effect" },
+]
+
+[[classes]]
+id = "Justiciar of Tyr"
+name = "Justiciar of Tyr"
+zh_name = "提尔审判官"
+description = "10-level Lawful Good magistrate-crusader of the Maimed God advancing divine spellcasting at all 10 levels while enforcing absolute order via Smite Anarchy, Axiomatic Spellcasting, Order's Calm, Blade of Justice, and Aura of Absolute Law."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 63
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 7 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 },
+  ], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, and no new armor or shields (requires patron Tyr)." },
+  { level = 1, name = "Detect Chaos, Smite Anarchy 1/day & +1 Divine Spellcasting", summary = "Use detect chaos at will (Sp); Smite Anarchy 1/day (+Cha bonus to melee attack, +class level damage vs. chaotic creatures; 2/day at 4th, 3/day at 7th, 4/day at 10th, Su); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Bureaucratic Knowledge & +1 Divine Spellcasting", summary = "Add Justiciar of Tyr class level on Diplomacy, Gather Information, Intimidate, and Knowledge checks concerning laws, courts, and legal precedent (Ex); +1 divine spellcasting." },
+  { level = 3, name = "Axiomatic Spellcasting +1 & +1 Divine Spellcasting", summary = "+1 save DC on all spells with the [Lawful] descriptor (+2 at 6th, +3 at 9th, Ex); +1 divine spellcasting." },
+  { level = 4, name = "Detect Lie, Smite Anarchy 2/day & +1 Divine Spellcasting", summary = "Use discern lies 1/day (Sp, CL = divine CL); Smite Anarchy 2/day; +1 divine spellcasting." },
+  { level = 5, name = "Maimed God's Boon & +1 Divine Spellcasting", summary = "+2 sacred bonus on saving throws against spells and abilities of chaotic creatures (Su); +1 divine spellcasting." },
+  { level = 6, name = "Axiomatic Spellcasting +2 & +1 Divine Spellcasting", summary = "Save DC bonus on [Lawful] spells rises to +2; +1 divine spellcasting." },
+  { level = 7, name = "Order's Calm, Smite Anarchy 3/day & +1 Divine Spellcasting", summary = "1/day touch dispels rage, heroism/greater heroism, confusion, symbol of insanity, and fear/emotion effects (Sp); Smite Anarchy 3/day; +1 divine spellcasting." },
+  { level = 8, name = "Blade of Justice & +1 Divine Spellcasting", summary = "Cha bonus/day (min 1/day) free action imbue held melee weapon with the axiomatic property for 1 minute (Su); +1 divine spellcasting." },
+  { level = 9, name = "Axiomatic Spellcasting +3 & +1 Divine Spellcasting", summary = "Save DC bonus on [Lawful] spells rises to +3; +1 divine spellcasting." },
+  { level = 10, name = "Aura of Absolute Law, Smite Anarchy 4/day & +1 Divine Spellcasting", summary = "Continuous magic circle against chaos aura, dictum 1/day (Sp, CL = divine CL), Smite Anarchy 4/day, and +1 divine spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Monk of the Long Death"
+name = "Monk of the Long Death"
+zh_name = "漫长死亡武僧"
+description = "10-level morbid ascetic philosopher studying the moment of dying, stacking unarmed damage, AC bonus, and fast movement with Monk while gaining Poison Use, Deathguard, Death Knell, Death Attack, and Death Touch."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Disguise",
+  "Forgery",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Speak Language",
+  "Tumble",
+]
+page = 65
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 5 },
+    { name = "Craft (Poisonmaking)", is_type = false, min_ranks = 7 },
+    { name = "Heal", is_type = false, min_ranks = 3 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Monk Abilities, Deathguard +1 & Poison Use", summary = "Class levels stack with Monk levels for unarmed damage, unarmored AC bonus, and unarmored speed bonus; never risk self-poisoning when applying poison; +1 bonus on saves vs. death effects (+1 at every odd level: +2 at 3rd, +3 at 5th, +4 at 7th, +5 at 9th)." },
+  { level = 2, name = "Macabre Shroud", summary = "Unsettling presence increases the DC of Gather Information, Survival (tracking), and Wisdom checks made to recall, identify, or trace the monk by +4 (Ex)." },
+  { level = 3, name = "Death Knell 1/day & Deathguard +2", summary = "Use death knell 1/day (Sp, CL = class level; rising to 2/day at 5th, 3/day at 7th, and 4/day at 9th); Deathguard rises to +2." },
+  { level = 5, name = "Death Knell 2/day & Deathguard +3", summary = "Use death knell 2/day; Deathguard save bonus rises to +3." },
+  { level = 6, name = "Death Attack", summary = "After 3 rounds studying a victim, make a melee sneak/unarmed/weapon Death Attack to paralyze (1d6 + class lvl rounds) or kill (Fort DC 10 + class lvl + Int mod negates; stacks with Assassin levels)." },
+  { level = 7, name = "Death Knell 3/day & Deathguard +4", summary = "Use death knell 3/day; Deathguard save bonus rises to +4." },
+  { level = 9, name = "Death Knell 4/day & Deathguard +5", summary = "Use death knell 4/day; Deathguard save bonus rises to +5." },
+  { level = 10, name = "Death Touch 1/day", summary = "1/day melee touch slays a living target whose current HP is less than 1d6 per class level rolled (Su, as Death domain granted power)." },
+]
+
+[[classes]]
+id = "Morninglord of Lathander"
+name = "Morninglord of Lathander"
+zh_name = "洛山达晨曦领主"
+description = "10-level radiant priest of the Morninglord advancing divine spellcasting at all 10 levels while doubling light areas, unleashing Greater and Maximized Turnings, performing dawn Rejuvenation, and shining with Aura of Radiance."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Perform",
+  "Spellcraft",
+]
+page = 66
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [
+    { name = "Craft", is_type = true, min_ranks = 4 },
+    { name = "Diplomacy", is_type = false, min_ranks = 7 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 },
+    { name = "Perform", is_type = true, min_ranks = 2 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Turning" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Lathander and ability to cast daylight)." },
+  { level = 1, name = "Bane of the Restless, Lathander's Light & +1 Divine Spellcasting", summary = "Class levels stack for Turn Undead; double the illumination/effect area of all [Light] spells you cast; +1 level of existing divine spellcasting." },
+  { level = 2, name = "Creative Fire & +1 Divine Spellcasting", summary = "Add class level as a competence bonus on Craft and Perform checks made to create original artistic works (Ex); +1 divine spellcasting." },
+  { level = 3, name = "Daylight 1/day & +1 Divine Spellcasting", summary = "Use daylight 1/day (Sp, CL = divine CL); +1 divine spellcasting." },
+  { level = 4, name = "Searing Light 1/day & +1 Divine Spellcasting", summary = "Use searing light 1/day (Sp, CL = divine CL); +1 divine spellcasting." },
+  { level = 5, name = "Greater Turning 1/day & +1 Divine Spellcasting", summary = "Perform Sun domain Greater Turning 1/day (2/day at 9th, Su); +1 divine spellcasting." },
+  { level = 6, name = "Blessing of Dawn & +1 Divine Spellcasting", summary = "+2 morale bonus on Will saves whenever standing in natural sunlight (Ex); +1 divine spellcasting." },
+  { level = 7, name = "Maximize Turning 1/day & +1 Divine Spellcasting", summary = "1/day (2/day at 10th) automatically achieve maximum turning damage on a Turn Undead check (Su); +1 divine spellcasting." },
+  { level = 8, name = "Rejuvenation of the Morn & +1 Divine Spellcasting", summary = "1/tenday spend 1 uninterrupted hour at dawn to bestow atonement or greater restoration without XP cost (Sp); +1 divine spellcasting." },
+  { level = 9, name = "Greater Turning 2/day & +1 Divine Spellcasting", summary = "Greater Turning increases to 2/day; +1 divine spellcasting." },
+  { level = 10, name = "Aura of Radiance, Maximize Turning 2/day & +1 Divine Spellcasting", summary = "Free-action 30-ft. golden aura illuminates as daylight, grants allies +2 morale on attacks/saves/skill checks, and dazzles undead/light-sensitive foes (Su); Maximize Turning 2/day; +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Runecaster"
+name = "Runecaster"
+zh_name = "符文师"
+description = "10-level divine rune-smith advancing divine spellcasting at all 10 levels while crafting multi-charge, permanent, proximity-triggered, and maximized divine runes and empowering spells with Rune Chant."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 69
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Calligraphy)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Gemcutting)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Metalworking)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Stonecarving)", is_type = false, min_ranks = 8 },
+    { name = "Craft (Woodcarving)", is_type = false, min_ranks = 8 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Inscribe Rune" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Rune Craft +1 & +1 Divine Spellcasting", summary = "+1 competence bonus on Craft checks made to inscribe runes (+2 at 4th, +3 at 7th, +4 at 10th); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Rune Power +1 & +1 Divine Spellcasting", summary = "+1 to save DCs and +1 to erase, dispel, Search, and Disable Device DCs of all runes you inscribe (+2 at 5th, +3 at 9th); +1 divine spellcasting." },
+  { level = 3, name = "Improved Runecasting & +1 Divine Spellcasting", summary = "Inscribe multi-use runes (charged or uses/day) and runes triggered when read/passed within 5 ft. (permanent uses/day runes unlocked at 8th level); +1 divine spellcasting." },
+  { level = 4, name = "Rune Craft +2 & +1 Divine Spellcasting", summary = "Rune Craft bonus increases to +2; +1 divine spellcasting." },
+  { level = 5, name = "Rune Power +2 & +1 Divine Spellcasting", summary = "Rune Power DC bonus increases to +2; +1 divine spellcasting." },
+  { level = 6, name = "Maximize Rune & +1 Divine Spellcasting", summary = "Inscribe runes maximized as Maximize Spell without raising spell level (+5 Craft DC and x1.75 rune price); +1 divine spellcasting." },
+  { level = 7, name = "Rune Craft +3 & +1 Divine Spellcasting", summary = "Rune Craft bonus increases to +3; +1 divine spellcasting." },
+  { level = 8, name = "Permanent Runes & +1 Divine Spellcasting", summary = "Improved Runecasting now allows permanent charges-per-day runes (spell lvl x CL x 2,000 gp per daily charge); +1 divine spellcasting." },
+  { level = 9, name = "Rune Power +3 & +1 Divine Spellcasting", summary = "Rune Power DC bonus increases to +3; +1 divine spellcasting." },
+  { level = 10, name = "Rune Craft +4, Rune Chant & +1 Divine Spellcasting", summary = "Rune Craft rises to +4; cast any divine spell at +1 caster level by tracing a rune in the air as a full-round extra somatic action (Su); +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Shaaryan Hunter"
+name = "Shaaryan Hunter"
+zh_name = "夏亚猎手"
+description = "10-level full-BAB plains outrider and horse-archer of the Shaar tracking from horseback at full gallop, coaxing double-speed sprints, halving mounted archery penalties, and gaining Spirited Charge."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+page = 71
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 4 },
+    { name = "Ride", is_type = false, min_ranks = 6 },
+    { name = "Survival", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Animal Affinity" },
+    { kind = "name", value = "Mounted Archery" },
+    { kind = "name", value = "Mounted Combat" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 4 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shaaryan Hunter", min_level = 5 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "spirited_charge" }, ignore_prerequisites = true }, source = { source = "PGtF p.72", reason = "Shaaryan Hunter 5th-level Spirited Charge" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Ride Bonus +2", summary = "Gains no new weapon/armor proficiencies (requires Shaar region); +2 competence bonus on Ride checks (+4 at 4th, +6 at 7th, +8 at 10th)." },
+  { level = 2, name = "Mounted Tracking", summary = "Track from horseback at half mount speed with no penalty, or at full mount speed with only -5 (improves at 6th to full mount speed at 0 penalty and 2x mount speed at -10) (Ex)." },
+  { level = 3, name = "Burst of Speed 1/day", summary = "1/day (2/day at 6th, 3/day at 9th) urge mount to move at double its normal speed for 1 round without fatigue (Ex)." },
+  { level = 4, name = "Mounted Accuracy & Ride Bonus +4", summary = "Ranged attack penalty while mount double-moves drops to -1 and while running to -2 (improves to 0 and -1 at 8th); Ride bonus rises to +4." },
+  { level = 5, name = "Spirited Charge", summary = "Gain Spirited Charge as a bonus feat even if lacking Ride-By Attack." },
+  { level = 6, name = "Improved Mounted Tracking & Burst of Speed 2/day", summary = "Track at full mount speed with no penalty (2x speed at -10); Burst of Speed usable 2/day." },
+  { level = 7, name = "Long Riding & Ride Bonus +6", summary = "Mount can hustle or make forced marches for twice the normal duration before risking nonlethal/lethal damage; Ride bonus rises to +6." },
+  { level = 8, name = "Born in the Saddle & Superior Mounted Accuracy", summary = "1/day reroll any Ride check or mount saving throw while mounted; ranged penalty while mount double-moves drops to 0 (-1 while running)." },
+  { level = 9, name = "Burst of Speed 3/day", summary = "Burst of Speed usable 3/day." },
+  { level = 10, name = "Ride Bonus +8", summary = "Competence bonus on Ride checks rises to +8." },
+]
+
+[[classes]]
+id = "Shadow Adept"
+name = "Shadow Adept"
+zh_name = "暗影术士"
+description = "10-level master of Shar's Shadow Weave advancing existing arcane or divine spellcasting at all 10 levels while gaining all three Shadow Weave metamagic/mastery feats at 1st level, two bonus feats, Shield of Shadows, Shadow Walk, and a spellcasting Shadow Double."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Disguise", "Hide", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft", "Knowledge (Arcana)", "Knowledge (Local)", "Move Silently"]
+page = 72
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadow Weave Magic" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "any" } },
+]
+effects = [
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "players_guide_to_faerun", entity_type = "feat", key = "insidious_magic" }, ignore_prerequisites = true }, source = { source = "PGtF p.73", reason = "Shadow Adept 1st-level Shadow Feats" } },
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "players_guide_to_faerun", entity_type = "feat", key = "pernicious_magic" }, ignore_prerequisites = true }, source = { source = "PGtF p.73", reason = "Shadow Adept 1st-level Shadow Feats" } },
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "players_guide_to_faerun", entity_type = "feat", key = "tenacious_magic_shadow_weave" }, ignore_prerequisites = true }, source = { source = "PGtF p.73", reason = "Shadow Adept 1st-level Shadow Feats" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowAdeptDefenseFeatCount", expression = "if(ClassLevel_shadow_20adept>=1,3,0)" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:shadow_adept:shadowadeptdefensefeatcount", reason = "Player's Guide to Faerun p. 71" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowAdeptShieldOfShadowsACBonus", expression = "if(ClassLevel_shadow_20adept>=8,4,if(ClassLevel_shadow_20adept>=2,2,0))" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:shadow_adept:shadowadeptshieldofshadowsacbonus", reason = "Player's Guide to Faerun p. 71" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowAdeptMetamagicFeatBonus", expression = "if(ClassLevel_shadow_20adept>=10,2,if(ClassLevel_shadow_20adept>=5,1,0))" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:shadow_adept:shadowadeptmetamagicfeatbonus", reason = "Player's Guide to Faerun p. 71" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowAdeptShadowDoubleActive", expression = "if(ClassLevel_shadow_20adept>=10,1,0)" }, source = { source = "pgtf_w10", rule_id = "35e:pgtf_w10:class:shadow_adept:shadowadeptshadowdoubleactive", reason = "Player's Guide to Faerun p. 71" } },
+]
+feat_pools = [
+  { id = "shadow_adept_bonus_feat", name = "Shadow Adept Bonus Feat", levels = [5, 10], allowed_types = ["Metamagic"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Shadow Adept 1: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 1: ShadowAdeptDefenseFeatCount = if(1>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(1>=8,4,if(1>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(1>=10,2,if(1>=5,1,0)); ShadowAdeptShadowDoubleActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 2, name = "Shadow Adept 2: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 2: ShadowAdeptDefenseFeatCount = if(2>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(2>=8,4,if(2>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(2>=10,2,if(2>=5,1,0)); ShadowAdeptShadowDoubleActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 3, name = "Shadow Adept 3: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 3: ShadowAdeptDefenseFeatCount = if(3>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(3>=8,4,if(3>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(3>=10,2,if(3>=5,1,0)); ShadowAdeptShadowDoubleActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 4, name = "Shadow Adept 4: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 4: ShadowAdeptDefenseFeatCount = if(4>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(4>=8,4,if(4>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(4>=10,2,if(4>=5,1,0)); ShadowAdeptShadowDoubleActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 5, name = "Shadow Adept 5: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 5: ShadowAdeptDefenseFeatCount = if(5>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(5>=8,4,if(5>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(5>=10,2,if(5>=5,1,0)); ShadowAdeptShadowDoubleActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 6, name = "Shadow Adept 6: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 6: ShadowAdeptDefenseFeatCount = if(6>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(6>=8,4,if(6>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(6>=10,2,if(6>=5,1,0)); ShadowAdeptShadowDoubleActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 7, name = "Shadow Adept 7: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 7: ShadowAdeptDefenseFeatCount = if(7>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(7>=8,4,if(7>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(7>=10,2,if(7>=5,1,0)); ShadowAdeptShadowDoubleActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 8, name = "Shadow Adept 8: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 8: ShadowAdeptDefenseFeatCount = if(8>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(8>=8,4,if(8>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(8>=10,2,if(8>=5,1,0)); ShadowAdeptShadowDoubleActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 9, name = "Shadow Adept 9: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 9: ShadowAdeptDefenseFeatCount = if(9>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(9>=8,4,if(9>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(9>=10,2,if(9>=5,1,0)); ShadowAdeptShadowDoubleActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+  { level = 10, name = "Shadow Adept 10: Shadow Adept Defense Feat Count, Shadow Adept Shield Of Shadows ACBonus, Shadow Adept Metamagic Feat Bonus, Shadow Adept Shadow Double Active / +1 any", summary = "Player's Guide to Faerun p. 71, level 10: ShadowAdeptDefenseFeatCount = if(10>=1,3,0); ShadowAdeptShieldOfShadowsACBonus = if(10>=8,4,if(10>=2,2,0)); ShadowAdeptMetamagicFeatBonus = if(10>=10,2,if(10>=5,1,0)); ShadowAdeptShadowDoubleActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Defense feats are automatically granted and metamagic rewards have a restricted pool; shadow shields, doubles, regional devotion and Shadow Weave interactions require explicit choices and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "ShadowAdeptDefenseFeatCount", values = { value = "if(CLASSLEVEL>=1,3,0)" } },
+  { at_level = 1, name = "ShadowAdeptShieldOfShadowsACBonus", values = { value = "if(CLASSLEVEL>=8,4,if(CLASSLEVEL>=2,2,0))" } },
+  { at_level = 1, name = "ShadowAdeptMetamagicFeatBonus", values = { value = "if(CLASSLEVEL>=10,2,if(CLASSLEVEL>=5,1,0))" } },
+  { at_level = 1, name = "ShadowAdeptShadowDoubleActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+bonus_feats = [
+  { level = 1, feat = "Insidious Magic" },
+  { level = 1, feat = "Pernicious Magic" },
+  { level = 1, feat = "Tenacious Magic" },
+]
+
+[[classes]]
+id = "Shadow Thief of Amn"
+name = "Shadow Thief of Amn"
+zh_name = "安姆影贼"
+description = "5-level guild operative of the Shadow Thieves of Amn combining +3d6 Sneak Attack, Doublespeak social guile, Uncanny/Improved Uncanny Dodge, Amnian underworld Reputation, and two guild bonus feats."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disable Device",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Use Rope",
+]
+page = 74
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 3 },
+    { name = "Gather Information", is_type = false, min_ranks = 3 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 3 },
+    { name = "Move Silently", is_type = false, min_ranks = 3 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Persuasive" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "shadow_thief_bonus_feat", name = "Shadow Thief Bonus Feat", levels = [2, 4], allowed_types = [], allowed_feats = ["Acrobatic", "Agile", "Alertness", "Blind-Fight", "Combat Expertise", "Deceitful", "Deft Hands", "Exotic Weapon Proficiency", "Improved Feint", "Leadership", "Lightning Reflexes", "Negotiator", "Nimble Fingers", "Silent Spell", "Skill Focus", "Stealthy", "Still Spell", "Track", "Weapon Finesse", "Weapon Focus"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor (requires membership in a Shadow Thieves' guild)." },
+  { level = 1, name = "Doublespeak & Sneak Attack +1d6", summary = "+2 bonus on all Bluff and Diplomacy checks; Sneak Attack +1d6 (stacks with Rogue/other sources; rises to +2d6 at 3rd and +3d6 at 5th)." },
+  { level = 2, name = "Bonus Feat & Uncanny Dodge", summary = "Select a Shadow Thief bonus feat; retain Dex bonus to AC when flat-footed (or gain Improved Uncanny Dodge if already possessing Uncanny Dodge)." },
+  { level = 3, name = "Reputation +1 & Sneak Attack +2d6", summary = "+1 Leadership score and +2 circumstance bonus on Intimidate checks against those aware of Shadow Thieves (+2 Leadership/+4 Intimidate at 5th); Sneak Attack +2d6." },
+  { level = 4, name = "Bonus Feat (4th)", summary = "Select a second Shadow Thief bonus feat." },
+  { level = 5, name = "Improved Uncanny Dodge, Reputation +2 & Sneak Attack +3d6", summary = "Cannot be flanked except by a Rogue 4+ levels higher (stacking Uncanny Dodge classes); Reputation rises to +2 Leadership/+4 Intimidate; Sneak Attack +3d6." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Spellguard of Silverymoon"
+name = "Spellguard of Silverymoon"
+zh_name = "银月城法术卫士"
+description = "5-level elite civic battle-mage of High Lady Alustriel's Spellguard advancing arcane spellcasting at all 5 levels while attuning to Silverymoon's mythal, shaping Selective Spells, sharing personal defensive buffs by touch via Spellguard, and gaining +1 Spell Power."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Decipher Script", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft", "Spot"]
+page = 75
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", min_ranks = 8 }, { name = "Spellcraft", min_ranks = 5 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "NG", "TN", "CG", "CN"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "spellguard_metamagic", name = "Spellguard of Silverymoon bonus feats", levels = [2, 4], allowed_types = ["Metamagic"] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Obligation", summary = "The Spellguard is a military unit, not just a loose fraternity of mages. As such, each spellguard of Silverymoon must spend at least two days out of every tenday on active duty, usually either guarding the walls of Silverymoon itself or patrolling the surrounding area with a detachment of the Knights in Silver.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Spells per Day/Spells Known", summary = "When a new spellguard of Silverymoon level is gained, the character gains new spells per day (and spells known, if applicable) as if he had also gained a level in whatever arcane spellcasting class granted him access to 4th-level spells before he added the prestige class. He does not, however, gain any other benefit a character of that class would have gained (bonus metamagic or item creation feats, bard or assassin abilities, and so on), except for an increased effective level of spellcasting. This essentially means that he adds the level of spellguard of Silverymoon to the level of whatever other arcane spellcasting class granted him access to 4th-level spells, then determines spells per day, spells known, and caster level accordingly. If a character had more than one arcane spellcasting class that granted access to 4th-level spells before he became a spellguard of Silverymoon, he must decide to which class he adds each level of spellguard for the purpose of determining spells per day and spells known.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Token", summary = "As a member of the Spellguard, a 1st-level spellguard of Silverymoon receives an adrath token-a small metal disk that allows him to cast spells that are normally forbidden by the mythal. As long as he has this token in his possession, he may cast conjuration (summoning) spells, evocation [fire] spells, and spells with the teleportation descriptor within the wards of Silverymoon. He may also freely use magic items that produce those effects. This token does not magically appear in the spellguard's possession; he must return to Silverymoon to receive it from his superior.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Ward Attunement", summary = "Each 1st-level spellguard of Silverymoon is inducted formally into the order through an elaborate ceremony held in the High Palace of Silverymoon. This ceremony attunes the spellguard to the mythal that surrounds Silverymoon without the 2,500 XP cost normally required. See the sidebar for information on ward attunement.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Spellguards of Silverymoon gain no proficiency with any weapon, armor, or shield. Armor check penalties for armor heavier than leather apply to the skills Balance, Climb, Escape Artist, Hide, Jump, Move Silently, Sleight of Hand, and Tumble, and double the normal armor check penalty applies to Swim checks.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 2, name = "Metamagic Feat", summary = "At 2nd level and again at 4th level, the spellguard may select any metamagic feat he does not already have as a bonus feat. He must meet any prerequisites for a feat in order to select it.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 3, name = "Selective Spell", summary = "Spellguards are specifically trained to minimize collateral damage when casting their combat spells. Once per day per point of Intelligence bonus (minimum once per day), a spellguard o f at least 3 rd level may d esignate a s ingle type (and subtype, if desired) of creature when casting a spell. When a single creature type has multiple subtypes, the spellguard may choose to count only one of the subtypes or all of them, at his discretion. At the spellguard's option, that type of creature is either the only type affected by the spell or the only type unaffected by it. Inorganic material, objects, and anything else that does not have a creature type i s affected normally. Casting a selective spell requires a fullround action. For example, suppose a spellguard is patrolling the forest around Silverymoon with a p arty o f Knights in S ilver made up o f two humans, an elf, and a dwarf. Suddenly, the group is rushed by goblins. The spellguard uses his selective spell ability to cast a fireball, designating humanoid (goblinoid) as the only creature type affected. The fireball detonates in the midst of the melee, and although the spellguard's companions are within the area of the spell, they are spared any ill effects. At 5th level, the spellguard may designate multiple creature types and subtypes for a s elective spell. Each type o r subtype so designated, however, uses up one additional use per day of his selective spell ability.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 4, name = "Metamagic Feat", summary = "Second bonus metamagic feat; prerequisites still apply.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 4, name = "Spellguard", summary = "The Spellguard was originally formed to protect High Lady Alustriel from personal attacks. Though that purpose has largely become secondary to defending the city, spellguards still receive some training in serving as bodyguards. At 4th level, the spellguard of Silverymoon may cast any personal-range defensive arcane spell on another character with a touch. For this purpose, a defensive spell is one that improves AC, increases a saving throw modifier, or grants additional hit points (either by healing wounds or by bestowing temporary hit points).", qualification = "implemented", execution = "partial", note = "Actual class level, arcane power and verified defensive spell profile checked. Conversion and tapestry range are resolved; spell effects use their own resolvers.", anchor = "spellguard" },
+  { level = 5, name = "Improved Selective Spell", summary = "Multiple creature types or subtypes; each additional type or subtype spends another daily use.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+  { level = 5, name = "Spell Power", summary = "At 5th level, the spellguard's effective caster level increases by 1 for the purpose of determining level-dependent variables and making caster level checks.", qualification = "not_assessed", execution = "not_implemented", note = "Level and RAW description recorded; no claim of a complete combat resolver." },
+]
+[classes.magic]
+entry_states = [
+  "Nonevil; Combat Casting and a metamagic feat; Silverymoon or Silver Marches; accepted into Spellguard",
+]
+
+[[classes]]
+id = "Zhentarim Spy"
+name = "Zhentarim Spy"
+zh_name = "散塔林会密探"
+description = "5-level evil deep-cover infiltrator of the Black Network combining Sneak Attack +2d6, Poison Use, Slippery Mind, constant Undetectable Alignment, and divination-proof Deep Cover personas."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spot",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 77
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 5 },
+    { name = "Disguise", is_type = false, min_ranks = 5 },
+    { name = "Forgery", is_type = false, min_ranks = 5 },
+    { name = "Gather Information", is_type = false, min_ranks = 5 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Deceitful" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, name = "Cover Identity", summary = "Establish 1 prepared cover identity per Craft or Profession skill with 4+ ranks, gaining +4 circumstance bonus on Bluff and Disguise checks while maintaining that persona (Ex)." },
+  { level = 2, name = "Sneak Attack +1d6 & Undetectable Alignment", summary = "Sneak Attack +1d6 (stacks with other sources; +2d6 at 4th) and constant undetectable alignment (Su)." },
+  { level = 3, name = "Poison Use & Unlikely Cover", summary = "Never risk accidental self-poisoning when applying venom; designate Cha bonus (min 1) Cover Identities as Unlikely Covers that return false surface thoughts/alignment unless diviner wins opposed CL check vs. Bluff (Ex/Su)." },
+  { level = 4, name = "Slippery Mind & Sneak Attack +2d6", summary = "Attempt a second saving throw 1 round later if affected by an enchantment spell/effect (Ex); Sneak Attack rises to +2d6." },
+  { level = 5, name = "Deep Cover", summary = "Establish Int bonus (min 1) Deep Cover personas that completely fool detect thoughts, discern lies, zone of truth, and alignment-sensing magic as if the cover were true (Su)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 5 Epic Prestige Class (1, p. 134)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Spellfire Hierophant"
+name = "Spellfire Hierophant"
+zh_name = "咒火教长"
+description = "10-level Epic prestige class for supreme wielders of Mystra's raw spellfire, draining charged and permanent magic items by touch, healing at range, accelerating via Spellfire Haste, banking a deep Spellfire Reserve, and detonating long-range Spellfire Bursts."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Survival",
+]
+page = 134
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 24 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 12 },
+    { name = "Spellcraft", is_type = false, min_ranks = 12 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Spellfire Wielder" },
+    { kind = "name", value = "Epic Spellfire Wielder" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 4 } },
+]
+feat_pools = [
+  { id = "spellfire_hierophant_bonus_feat", name = "Spellfire Hierophant Bonus Epic Feat", levels = [4, 8], allowed_types = [], allowed_feats = ["Energy Resistance", "Epic Skill Focus", "Epic Spellfire Wielder", "Epic Toughness", "Epic Weapon Focus", "Exceptional Deflection", "Fast Healing", "Infinite Deflection", "Reflect Arrows"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Greater Charged Item Drain", summary = "Gains no new weapon/armor proficiencies (epic entry, 21st+ character level, Weapon Focus [spellfire]). Standard-action touch drains up to (class level + Cha mod) charges from a charged item into spellfire levels (attended Will DC 10 + class lvl + Cha mod negates, Su)." },
+  { level = 2, name = "Ranged Healing", summary = "Project healing spellfire out to Close range (25 ft. + 5 ft./2 class levels) as a ranged touch (Su)." },
+  { level = 3, name = "Spellfire Haste", summary = "1/day (+1/day every 3 levels: 2/day at 6th, 3/day at 9th) expend stored spellfire energy levels to gain haste for 1 round per spellfire level spent (Su)." },
+  { level = 4, name = "Bonus Epic Feat (4th)", summary = "Select an epic bonus feat from the Spellfire Hierophant list (waiving Dex/unarmed prerequisites for Exceptional Deflection, Infinite Deflection, and Reflect Arrows when deflecting with spellfire)." },
+  { level = 5, name = "Greater Permanent Item Drain", summary = "Standard-action touch suppresses a permanent magic item for 24 hours + 1 hour/class level, absorbing spellfire levels equal to half the item's caster level (attended Will DC 10 + class lvl + Cha mod negates, Su)." },
+  { level = 7, name = "Spellfire Reserve", summary = "Store up to (5 x class level) additional spellfire energy levels in a deep reserve usable for healing, flight, deflection, or Spellfire Haste without risking Constitution overflow checks (Ex)." },
+  { level = 8, name = "Bonus Epic Feat (8th)", summary = "Select a second Spellfire Hierophant epic bonus feat." },
+  { level = 10, name = "Spellfire Burst", summary = "1/day unleash stored spellfire as a 20-ft.-radius spread at Long range (400 ft. + 40 ft./class level) with no touch roll required (Ref DC 20 + Cha mod half, Su)." },
+]

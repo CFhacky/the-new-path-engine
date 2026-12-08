@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "complete_psionic"
+title = "Complete Psionic"
+zh_title = "心灵异能全书"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/complete_psionic/_complete_psionic.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "races.toml",
+  "feats.toml",
+  "powers.toml",
+  "equipment.toml",
+]

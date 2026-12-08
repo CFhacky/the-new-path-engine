@@ -1,0 +1,776 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Lords of Madness — Spells, Domains, Deities, Equipment & Grafts
+#
+# Cross-Book Canonical Deduplication & Subsystem Notes:
+#   - Spells (7 omitted): Blast of Force, Bolts of Bedevilment, Brain Spider,
+#     Darkbolt, Maddening Scream, Probe Thoughts, and Touch of Madness are
+#     canonically owned by spell_compendium (and complete_divine). The 15
+#     LoM-exclusive Vancian spells are authored below.
+#   - Psionic Powers (0 in [[powers]]): Lords of Madness introduces no new
+#     standalone psionic powers (psionic monsters use Expanded Psionics Handbook
+#     powers, and psionic seals use Craft Psionic Seal + Psionic Seal modifier).
+#   - Domains (4 omitted): Force, Hatred, Madness, and Mind are canonically
+#     owned by spell_compendium / complete_divine; Corruption and Vile Darkness
+#     are authored below.
+#   - Deities (3 omitted): Great Mother, Ilsensine, and Tharizdun are
+#     canonically owned by complete_divine; Ghaunadaur, Mak Thuum Ngatha,
+#     Piscaethces, and The Patient One are authored below.
+#   - Equipment (3 omitted): Amulet of Inviolate Form, Ring of Lightning
+#     Flashes, and Rod of Freedom are canonically owned by magic_item_compendium.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Vancian Spells (15 LoM-Exclusive Spells, pp. 25, 131, 208–213)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Arms of Plenty"
+name = "Arms of Plenty"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (xill's claw); 1 std; Touch; 1 round/level; None, SR No. Sprouts two clawed arms granting 2 primary magic claw attacks (1d6 Medium, 1d4 Small, +Str, usable without penalty alongside weapon attacks) plus Rend (2d6 + 1.5x Str if both claws hit)."
+page = 208
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Befoul"
+name = "Befoul"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 8 }
+domains = ["Corruption"]
+summary = "V, S, M (dead fish & drop of poison); 1 min; Touch (100 ft./level x 100 ft./level x 10 ft./level volume of water); Permanent; Fortitude negates (see text), SR No. Permanently poisons water, instantly slaying <=1 HD aquatic creatures and inflicting 1d4 Con damage on creatures drinking or swimming in it (dilutes to 1d2 Con if body of water <=4x volume)."
+page = 209
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent", instantaneous = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Damning Darkness"
+name = "Damning Darkness"
+school = "Evocation"
+descriptors = ["Darkness", "Evil"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+domains = ["Vile Darkness"]
+summary = "V, S, M/DF (pitch & needle); 1 std; Touch (object radiating 20-ft. radius); 10 min/level (D); None, SR See text. Radiates unholy magical darkness (as darkness, counters/dispels <=4th-level light) that deals 2d6 damage/round to Good creatures and 1d6 damage/round to Neutral creatures inside (SR applies to damage only)."
+page = 209
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Despoil"
+name = "Despoil"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 9 }
+domains = ["Corruption"]
+summary = "V, S, M (fresh/preserved corpse); 1 min; Touch (100-ft./level radius); Instantaneous; Fortitude partial (plants) or negates (creatures), SR Yes. Blights land permanently: kills <=1 HD plants forever, slays >1 HD plants (5d6 damage on pass), deals 1d4 Str damage to other living creatures (excluding caster), and reduces unattended objects' hardness by 1 plus 1d6 bypassing damage."
+page = 209
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Aberration"
+name = "Detect Aberration"
+school = "Divination"
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; 60-ft. cone emanation; Concentration, up to 1 min/level (D); None, SR No. Detects presence (rd 1), aura count and strongest intensity (rd 2; overwhelming >=2x your level stuns 1 rd), and exact locations/strengths (rd 3) of Aberrations and Aberration Blood creatures."
+page = 210
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 1 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Elder Glyph of Warding"
+name = "Elder Glyph of Warding"
+school = "Abjuration"
+class_levels = { Cleric = 9 }
+summary = "V, S, M (incense & >=1,000 gp diamond dust); 10 min; Touch (object or up to 5 sq. ft./level); Permanent until discharged (D); See text, SR Yes (object). Functions as glyph of warding (DC 33 Search/Disable Device), except an elder blast glyph deals 1d8 energy damage/CL (max 30d8; Ref half) and an elder spell glyph stores any harmful spell up to 9th level."
+page = 25
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent until discharged (D)", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Invoke Magic"
+name = "Invoke Magic"
+school = "Evocation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (1,000 gp diamond); 1 swift; Personal; 1 round; None, SR No. Ignites a fleeting spark of magic inside an antimagic field, dead-magic zone, or null-magic plane, enabling you to cast one 4th-level or lower spell before the round ends."
+page = 211
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Invoke the Cerulean Sign"
+name = "Invoke the Cerulean Sign"
+school = "Evocation"
+class_levels = { Bard = 3, Cleric = 3, Druid = 2, Paladin = 3, Ranger = 2, Sorcerer = 3, Wizard = 3 }
+summary = "S; 1 std; 30-ft.-radius spread centered on you (up to 2x CL total HD of aberrations, closest first); Instantaneous; Fortitude negates, SR No. Aberrations failing Fort suffer cascading 1-round conditions by HD relative to CL: <=CL-10 Stunned -> Dazed -> Nauseated -> Sickened; <=CL-5 Dazed+; <=CL Nauseated+; <=CL+5 Sickened."
+page = 210
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, widenable = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Morality Undone"
+name = "Morality Undone"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Bard = 5, Cleric = 5 }
+domains = ["Corruption"]
+summary = "V, S, M/DF (powdered holy symbol); 1 std; Close (1 nonevil creature); 10 min/level; Will negates, SR Yes. Turns target's moral alignment axis to Evil (preserving Law/Chaos axis and existing loyalties except where overridden by cruel self-interest)."
+page = 211
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "10 min./level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nature's Purity"
+name = "Nature's Purity"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Druid = 3 }
+summary = "V, S; 1 std; Medium (1 ray + 1/4 levels above 5th, max 4 rays at 17th within 30 ft.); Instantaneous; None, SR Yes. Ranged touch ray deals 1d6 force damage normally, 2d8 force damage vs. constructs/undead, or 5d6 force damage (19–20/x2 crit; turns slain target to inert plant matter) vs. aberrations."
+page = 211
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Permeable Form"
+name = "Permeable Form"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 immediate; Personal; 1 round; None, SR No. Renders you Incorporeal for 1 round (50% miss chance vs. corporeal magic/weapons, pass through solid objects or exit an inhabited host harmlessly; cannot make attacks while incorporeal)."
+page = 131
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "immediate", range = "personal", duration = "1 round", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Pox"
+name = "Pox"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Druid = 6 }
+domains = ["Corruption"]
+summary = "V, S, DF; 1 std; Close (up to 1 living creature/level within 10 ft. of each other); Instantaneous; Fortitude negates, SR Yes. Erupts yellow lesions across targets, inflicting 1d4 points of Constitution drain."
+page = 212
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Undulant Innards"
+name = "Undulant Innards"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Close (1 living creature); 1 round/level; None, SR No. Shifting internal organs grant immunity to extra damage from critical hits and sneak attacks, minimum possible falling damage, and +4 enhancement bonus on saves against disease, paralysis, and poison."
+page = 213
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Utterdark"
+name = "Utterdark"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Darkness", "Evil"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+domains = ["Vile Darkness"]
+summary = "V, S, M/DF (6-in. blood-smeared black stick); 3 rounds; Close (100-ft./level radius spread); 1 hour/level; None, SR No. Fills a vast spread with cloying magical darkness undispellable by light (only temporarily suppressed by 9th-level light), through which Evil-aligned creatures see normally as in shadowy illumination."
+page = 213
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "close", duration = "1 hour/level", instantaneous = false, widenable = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Whispercast"
+name = "Whispercast"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. If you can whisper, cast your next <=5th-level spell this round as a purely mental action requiring no somatic or <=1 gp material components (costly components/foci on your person are consumed/used automatically without manipulation)."
+page = 131
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Domains & Aberration Deities (2 Domains, 4 Deities, pp. 17, 206–208)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Corruption"
+name = "Corruption"
+granted_power = "1/day strike an object in melee and ignore its hardness completely."
+spells = { "1" = "Doom", "2" = "Blindness/Deafness", "3" = "Contagion", "4" = "Morality Undone", "5" = "Feeblemind", "6" = "Pox", "7" = "Insanity", "8" = "Befoul", "9" = "Despoil" }
+page = 207
+
+[[domains]]
+id = "Vile Darkness"
+name = "Vile Darkness"
+granted_power = "Gain Blind-Fight as a bonus feat."
+spells = { "1" = "Darkvision", "2" = "Darkbolt", "3" = "Deeper Darkness", "4" = "Damning Darkness", "5" = "Black Tentacles", "6" = "Wall of Force", "7" = "Shadow Walk", "8" = "Utterdark", "9" = "Screen" }
+page = 208
+
+[[deities]]
+id = "Ghaunadaur"
+name = "Ghaunadaur"
+alignment = "CE"
+domains = ["Chaos", "Corruption", "Evil", "Hatred"]
+favored_weapon = "Warhammer"
+pantheon = "Aberrations"
+page = 206
+
+[[deities]]
+id = "Mak Thuum Ngatha"
+name = "Mak Thuum Ngatha"
+alignment = "CE"
+domains = ["Destruction", "Knowledge", "Madness", "Travel"]
+favored_weapon = "Morningstar"
+pantheon = "Aberrations"
+page = 206
+
+[[deities]]
+id = "Piscaethces"
+name = "Piscaethces"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Madness"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Aberrations"
+page = 17
+
+[[deities]]
+id = "The Patient One"
+name = "The Patient One"
+alignment = "NE"
+domains = ["Corruption", "Evil", "Vile Darkness"]
+favored_weapon = "Flail (Light)"
+pantheon = "Aberrations"
+page = 206
+
+# ------------------------------------------------------------------------------
+# Section 3: Equipment Modifiers (2, pp. 46, 69)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Mouthpick"
+name = "Mouthpick"
+plus = 1
+type_tags = ["Magic", "Enhancement", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "+1 melee weapon enhancement: reshapes to fit any wielder with a natural bite attack, replacing its bite with proficient primary and iterative weapon attacks using the weapon's sized damage."
+page = 46
+
+[[equipment_modifiers]]
+id = "Psionic Seal"
+name = "Psionic Seal"
+cost_gp = 350.0
+type_tags = ["Psionic", "Enhancement"]
+item_types = ["Armor", "Shield", "Weapon", "Wondrous"]
+summary = "Crafted via Craft Psionic Seal (cost = power level x ML x 50 gp + 5x XP): imbues an item or surface with a condition-triggered psionic power that discharges on unauthorized contact or command."
+page = 69
+
+# ------------------------------------------------------------------------------
+# Section 4: Master Glyphs, Aberration Gear, Magic/Psionic Items & Fleshwarping
+#            Grafts (47 LoM-Exclusive Items, pp. 25–26, 45–46, 68–80, 114–115,
+#            130, 186, 205, 214–217)
+# ------------------------------------------------------------------------------
+
+# --- Chapter 2: Aboleth Master Glyphs (6, pp. 25–26) ---
+
+[[equipment]]
+id = "Glyph of the Deep"
+name = "Glyph of the Deep"
+cost_gp = 120000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Master Glyph"]
+summary = "Aboleth Master Glyph (20-ft. radius): air-breathing creatures entering must pass Fort DC 19 or have their lungs instantly fill with water and begin drowning (0 HP rd 1, -1 HP rd 2, dead rd 3; cured by positive-HP healing or DC 15 Heal)."
+page = 25
+
+[[equipment]]
+id = "Glyph of Enfeeblement"
+name = "Glyph of Enfeeblement"
+cost_gp = 72000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Master Glyph"]
+summary = "Aboleth Master Glyph (20-ft. radius): non-aboleths inside (and for 1d4 rounds after leaving) take a -6 penalty to Strength, Dexterity, and Constitution (Will DC 16 negates)."
+page = 26
+
+[[equipment]]
+id = "Glyph of Extension"
+name = "Glyph of Extension"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Master Glyph"]
+summary = "Aboleth Master Glyph (20-ft. radius): doubles the range of any aboleth's Enslave special attack while the aboleth is within 20 ft. of the glyph."
+page = 26
+
+[[equipment]]
+id = "Glyph of Law"
+name = "Glyph of Law"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Master Glyph"]
+summary = "Aboleth Master Glyph (30-ft. radius): nonlawful creatures inside take a -1 penalty on attack rolls, weapon damage rolls, and saving throws (no save)."
+page = 26
+
+[[equipment]]
+id = "Glyph of Slave's Glory"
+name = "Glyph of Slave's Glory"
+cost_gp = 40000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Master Glyph"]
+summary = "Aboleth Master Glyph (30-ft. radius): aboleth-enslaved creatures inside gain +2 morale to Str, Con, and Will saves, but take 10d6 force damage (Ref DC 16 half) if they attack any aboleth."
+page = 26
+
+[[equipment]]
+id = "Glyph of the Slime Curse"
+name = "Glyph of the Slime Curse"
+cost_gp = 25000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Psionic", "Master Glyph"]
+summary = "Aboleth Master Glyph (30-ft. radius): creatures inside take a -4 penalty on Fortitude saves against aboleth Slime, and failed saves complete transformation in 1 round."
+page = 26
+
+# --- Chapter 3: Beholder Magic Items (5, pp. 45–46) ---
+
+[[equipment]]
+id = "Lens of Ray Chaining"
+name = "Lens of Ray Chaining"
+cost_gp = 11000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Eyegear", "Beholder"]
+summary = "Crystal lens (handheld or worn over an eyestalk; 9 uses before shattering): rays fired through it that hit their primary target arc to 1 secondary target within ray range."
+page = 45
+
+[[equipment]]
+id = "Lens of Ray Doubling"
+name = "Lens of Ray Doubling"
+cost_gp = 16000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Eyegear", "Beholder"]
+summary = "Crystal lens (handheld or worn over an eyestalk; 9 uses before shattering): splits a ray fired through it into two rays targeting the same foe twice or two foes within 30 ft."
+page = 45
+
+[[equipment]]
+id = "Lens of Ray Extending"
+name = "Lens of Ray Extending"
+cost_gp = 2500.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Eyegear", "Beholder"]
+summary = "Crystal lens (handheld or worn over an eyestalk; 9 uses before shattering): doubles the range of any ray spell or eye ray fired through it."
+page = 45
+
+[[equipment]]
+id = "Lens of Ray Widening"
+name = "Lens of Ray Widening"
+cost_gp = 2500.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Eyegear", "Beholder"]
+summary = "Crystal lens (handheld or worn over an eyestalk; 9 uses before shattering): converts a ray into a cone affecting creatures inside (Ref DC 15 negates ray hit; +2 bonus on subsequent ray saves)."
+page = 45
+
+[[equipment]]
+id = "Sphere Mirror"
+name = "Sphere Mirror"
+cost_gp = 91000.0
+weight_lb = 20.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Beholder"]
+summary = "Floating silvered orb that reflects only beholders and eye rays/ray spells, enabling beholders to bounce eye rays around corners within range."
+page = 46
+
+# --- Chapter 4: Mind Flayer Psionic & Magic Items (6, pp. 68–80) ---
+
+[[equipment]]
+id = "Brain Canister"
+name = "Brain Canister"
+cost_gp = 30000.0
+weight_lb = 15.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous", "Illithid"]
+summary = "Alchemical-psionic cylinder preserving a harvested living brain indefinitely in nutrient fluid, allowing telepathic communication and spell/psionic interrogation."
+page = 68
+
+[[equipment]]
+id = "Brainmate"
+name = "Brainmate"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Psionic", "Wondrous", "Illithid"]
+summary = "Psionic crystal nodule for telepathic users: stores sensory memories and grants 10 virtual ranks in 2 preselected Knowledge/mental skills."
+page = 68
+
+[[equipment]]
+id = "Thought Extruder"
+name = "Thought Extruder"
+cost_gp = 45000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous", "Illithid"]
+summary = "Illithid psionic interrogation apparatus that extracts surface thoughts and deep memories from a restrained or canister-held brain (as Probe Thoughts)."
+page = 68
+
+[[equipment]]
+id = "Resonance Stone of Delirium"
+name = "Resonance Stone of Delirium"
+cost_gp = 45000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous", "Illithid"]
+summary = "Empathic crystal radiating a 30-ft. psychic aura: non-illithids entering must pass Will DC 14 or be blinded and nauseated while remaining within 30 ft."
+page = 80
+
+[[equipment]]
+id = "Resonance Stone of Despair"
+name = "Resonance Stone of Despair"
+cost_gp = 56000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous", "Illithid"]
+summary = "Empathic crystal radiating a 30-ft. psychic aura: non-illithids entering must pass Will DC 16 or suffer Crushing Despair (-2 attacks, saves, skills, checks, damage) while within 30 ft."
+page = 80
+
+[[equipment]]
+id = "Resonance Stone of Fear"
+name = "Resonance Stone of Fear"
+cost_gp = 56000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Psionic", "Wondrous", "Illithid"]
+summary = "Empathic crystal radiating a 30-ft. psychic aura: non-illithids entering must pass Will DC 16 or be panicked as Fear while remaining within 30 ft."
+page = 80
+
+# --- Chapter 6: Grell Alchemical & Grellcraft Items (4, pp. 114–115) ---
+
+[[equipment]]
+id = "Grell Crystal"
+name = "Grell Crystal"
+cost_gp = 10.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Alchemical", "Adventuring Gear", "Grell"]
+summary = "1 lb. silver-gray salt powder + 5 gal. water expands over 1 hour (shapeable via Craft [Crystalwork]) into a 25-sq.-ft., 1-in.-thick structural sheet (hardness 7, 20 HP/in., Break DC 20, Climb DC 25)."
+page = 114
+
+[[equipment]]
+id = "Lightning Lance"
+name = "Lightning Lance"
+cost_gp = 3800.0
+weight_lb = 1.0
+slot = "weapon"
+type_tags = ["Magic", "Wondrous", "Weapon", "Ranged", "Grellcraft"]
+summary = "3-ft. Grellcraft silver tube (5 regenerating daily charges; non-grell require DC 25 UMD): std 60-ft. ranged touch ray deals 3d6 electricity damage (no save)."
+page = 114
+
+[[equipment]]
+id = "Greater Lightning Lance"
+name = "Greater Lightning Lance"
+cost_gp = 18000.0
+weight_lb = 1.0
+slot = "weapon"
+type_tags = ["Magic", "Wondrous", "Weapon", "Ranged", "Grellcraft"]
+summary = "5-ft. Grellcraft silver tube (7 regenerating daily charges; non-grell require DC 25 UMD): std 60-ft. ranged touch ray deals 5d6 electricity damage (no save) and arcs to a 2nd target within 30 ft. for 5d6 electricity on a second ranged touch hit."
+page = 114
+
+[[equipment]]
+id = "Silverspear"
+name = "Silverspear"
+cost_gp = 8392.0
+weight_lb = 3.0
+damage = "1d8"
+crit_mult = "x3"
+wield = "OneHanded"
+base_item = "Spear"
+proficiency = "Spear"
+material = "Alchemical Silver"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Grellcraft"]
+summary = "+2 alchemical silver Grellcraft spear (socketed over a grell tentacle tip): replaces 1 tentacle attack without penalty and channels the grell's natural paralytic venom on a hit."
+page = 115
+
+# --- Chapter 7 & Chapter 9: Organization & Anti-Aberration Magic Items (6, pp. 130, 186, 205, 214) ---
+
+[[equipment]]
+id = "Ring of Reduction"
+name = "Ring of Reduction"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+summary = "Command-activated ring that shrinks any intelligent wearer by 1 size category (regardless of creature type; +2 size Dex, -2 size Str, new size AC/attack modifiers) until removed or dismissed."
+page = 130
+
+[[equipment]]
+id = "Darkrunner Emblem"
+name = "Darkrunner Emblem"
+cost_gp = 1200.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Wondrous"]
+summary = "Badge granting +2 competence bonus on underground Survival checks; a Darkrunner wearer can also use Light at will on the emblem."
+page = 186
+
+[[equipment]]
+id = "Topaz Diadem"
+name = "Topaz Diadem"
+cost_gp = 12000.0
+weight_lb = 0.5
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear"]
+summary = "Crown of the Topaz Order: grants a Topaz Guardian +1/+2/+3 sacred bonus to AC and saves vs. evil creatures (at class levels 1/3/5) and continuous warding against possession and mental control (as Protection from Evil)."
+page = 205
+
+[[equipment]]
+id = "Chuulface Mask"
+name = "Chuulface Mask"
+cost_gp = 65000.0
+weight_lb = 1.0
+slot = "head"
+type_tags = ["Magic", "Wondrous", "Headgear"]
+summary = "Chitinous mask merging with face (full-round removal; 10% failure on verbal spells): grants water breathing, Darkvision 60 ft., and 1/round free-action tentacle touch in a grapple that paralyzes target for 6 rounds (Fort DC 19 negates)."
+page = 214
+
+[[equipment]]
+id = "Codex Anathema"
+name = "Codex Anathema"
+cost_gp = 37500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Book", "Consumable"]
+summary = "Forbidden tome (48 hours study over >=6 days, single-use): grants +2 inherent Intelligence, inflicts -2 permanent Wisdom drain, and bestows 5 ranks in Knowledge (Dungeoneering) plus 2 ranks each in Knowledge (Arcana) and Knowledge (The Planes)."
+page = 214
+
+[[equipment]]
+id = "Dust of Negation"
+name = "Dust of Negation"
+cost_gp = 3300.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Consumable"]
+summary = "Thrown pinch of gray dust (single-use) that creates a stationary 10-ft.-radius Antimagic Field for 11 minutes."
+page = 214
+
+# --- Chapter 9: Fleshwarping Grafts — Aboleth, Illithid & Silthilar (20, pp. 216–217) ---
+
+[[equipment]]
+id = "Amphibious Skin"
+name = "Amphibious Skin"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+summary = "Aboleth Graft (skin): coats an aquatic or air-breathing recipient in glistening membrane granting the Amphibious quality (breathe water and air equally)."
+page = 216
+
+[[equipment]]
+id = "Inksac"
+name = "Inksac"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+summary = "Aboleth Graft (torso): 1/minute free action underwater sprays a 20-ft. cloud of black ink providing total concealment (as Darkness) for 1 minute."
+page = 216
+
+[[equipment]]
+id = "Mucus Projector"
+name = "Mucus Projector"
+cost_gp = 36000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+summary = "Aboleth Graft (back/shoulder): std action once every 1d4 rounds fires a 30-ft. ranged touch mucus jet (air or water) inflicting aboleth Slime transformation (Fort DC 10 + 1/2 HD + Con mod negates)."
+page = 216
+
+[[equipment]]
+id = "Waterjet"
+name = "Waterjet"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Aboleth Graft", "Graft", "Magic"]
+summary = "Aboleth Graft (back): 1/minute while swimming, double your swim speed for 1 round."
+page = 216
+
+[[equipment]]
+id = "Burrowing Claws"
+name = "Burrowing Claws"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (hands): replaces hands with iron-ridged claws granting Burrow 20 ft. (even through solid stone up to hardness 8) and lethal unarmed strikes, at -4 on Disable Device, Open Lock, and Sleight of Hand."
+page = 216
+
+[[equipment]]
+id = "Darksight Eyes"
+name = "Darksight Eyes"
+cost_gp = 24000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (eyes): replaces eyes with pale illithid orbs granting Darkvision 60 ft."
+page = 217
+
+[[equipment]]
+id = "Mind Blast Relay"
+name = "Mind Blast Relay"
+cost_gp = 50000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Illithid Graft", "Graft", "Magic"]
+summary = "Illithid Graft (brain): grants complete immunity to Mind Blast, and allows any mind flayer within 60 ft. (with line of sight) to chain or detonate its Mind Blast as a 20-ft.-radius burst centered on the grafted creature (-2 DC per relay hop)."
+page = 217
+
+[[equipment]]
+id = "Chitin Plating +1"
+name = "Chitin Plating +1"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.217", reason = "Chitin Plating +1" } } }, source = { source = "Lords of Madness p.217", reason = "Chitin Plating +1" } },
+]
+summary = "Silthilar Graft (skin): grants a +1 natural armor bonus to AC."
+page = 217
+
+[[equipment]]
+id = "Chitin Plating +2"
+name = "Chitin Plating +2"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.217", reason = "Chitin Plating +2" } } }, source = { source = "Lords of Madness p.217", reason = "Chitin Plating +2" } },
+]
+summary = "Silthilar Graft (skin): grants a +2 natural armor bonus to AC."
+page = 217
+
+[[equipment]]
+id = "Chitin Plating +3"
+name = "Chitin Plating +3"
+cost_gp = 36000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.217", reason = "Chitin Plating +3" } } }, source = { source = "Lords of Madness p.217", reason = "Chitin Plating +3" } },
+]
+summary = "Silthilar Graft (skin): grants a +3 natural armor bonus to AC."
+page = 217
+
+[[equipment]]
+id = "Chitin Plating +4"
+name = "Chitin Plating +4"
+cost_gp = 64000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.217", reason = "Chitin Plating +4" } } }, source = { source = "Lords of Madness p.217", reason = "Chitin Plating +4" } },
+]
+summary = "Silthilar Graft (skin): grants a +4 natural armor bonus to AC."
+page = 217
+
+[[equipment]]
+id = "Chitin Plating +5"
+name = "Chitin Plating +5"
+cost_gp = 100000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Lords of Madness p.217", reason = "Chitin Plating +5" } } }, source = { source = "Lords of Madness p.217", reason = "Chitin Plating +5" } },
+]
+summary = "Silthilar Graft (skin): grants a +5 natural armor bonus to AC."
+page = 217
+
+[[equipment]]
+id = "Extended Legs"
+name = "Extended Legs"
+cost_gp = 91000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+summary = "Silthilar Graft (legs): lengthens leg bones (+5% height, same size category), permanently increasing base land speed by +5 feet."
+page = 217
+
+[[equipment]]
+id = "Flexible Spine"
+name = "Flexible Spine"
+cost_gp = 91000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance,Escape Artist,Tumble", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Lords of Madness p.217", reason = "Flexible Spine" } } }, source = { source = "Lords of Madness p.217", reason = "Flexible Spine" } },
+]
+summary = "Silthilar Graft (spine): grants a +4 racial bonus on Initiative, Balance, Escape Artist, and Tumble checks."
+page = 217
+
+[[equipment]]
+id = "Healing Blood"
+name = "Healing Blood"
+cost_gp = 182000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+summary = "Silthilar Graft (blood): infuses circulatory system with regenerative silthilar symbionts granting Fast Healing 2."
+page = 217
+
+[[equipment]]
+id = "Rudimentary Eyespots"
+name = "Rudimentary Eyespots"
+cost_gp = 60000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Untyped", source = { source = "Lords of Madness p.217", reason = "Rudimentary Eyespots" } } }, source = { source = "Lords of Madness p.217", reason = "Rudimentary Eyespots" } },
+]
+summary = "Silthilar Graft (neck/hands): photosensitive patches grant +4 bonus on Spot checks and prevent the recipient from being flanked."
+page = 217
+
+[[equipment]]
+id = "Silthilar Bones"
+name = "Silthilar Bones"
+cost_gp = 110000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Lords of Madness p.217", reason = "Silthilar Bones" } } }, source = { source = "Lords of Madness p.217", reason = "Silthilar Bones" } },
+]
+summary = "Silthilar Graft (skeleton): reinforces skeleton with living silthilar bone, granting an untyped +2 bonus to Constitution."
+page = 217
+
+[[equipment]]
+id = "Silthilar Heart"
+name = "Silthilar Heart"
+cost_gp = 91000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+summary = "Silthilar Graft (heart): 1/day when recipient drops below 1 HP (between 0 and -9 HP), automatically pulses to heal 4d8+20 hit points."
+page = 217
+
+[[equipment]]
+id = "Silthilar Muscles"
+name = "Silthilar Muscles"
+cost_gp = 110000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Lords of Madness p.217", reason = "Silthilar Muscles" } } }, source = { source = "Lords of Madness p.217", reason = "Silthilar Muscles" } },
+]
+summary = "Silthilar Graft (musculature): weaves dense silthilar fibers through muscles, granting an untyped +2 bonus to Strength."
+page = 217
+
+[[equipment]]
+id = "Silthilar Tendons"
+name = "Silthilar Tendons"
+cost_gp = 110000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Silthilar Graft", "Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Lords of Madness p.217", reason = "Silthilar Tendons" } } }, source = { source = "Lords of Madness p.217", reason = "Silthilar Tendons" } },
+]
+summary = "Silthilar Graft (tendons): replaces tendons with elastic silthilar cords, granting an untyped +2 bonus to Dexterity."
+page = 217

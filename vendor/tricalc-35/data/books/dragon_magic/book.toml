@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "dragon_magic"
+title = "Dragon Magic"
+zh_title = "巨龙魔法"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/dragon_magic/_dragon_magic.pcc"
+includes = [
+  "classes.toml",
+  "races_and_monsters.toml",
+  "feats_and_invocations.toml",
+  "spells_and_items.toml",
+]

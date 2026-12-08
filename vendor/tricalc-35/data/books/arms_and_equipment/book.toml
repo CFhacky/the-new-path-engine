@@ -1,0 +1,24 @@
+format = "gladius.book"
+id = "arms_and_equipment"
+title = "Arms and Equipment Guide"
+zh_title = "武器与装备指南"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/arms_and_equipment/_arms_and_equipment.pcc"
+includes = [
+  "weapons_armor_and_modifiers.toml",
+  "adventuring_gear_a_o.toml",
+  "adventuring_gear_p_z.toml",
+  "clothing_and_jewelry.toml",
+  "alchemical_vehicles_and_mounts.toml",
+  "magic_armor_shields_and_ammo.toml",
+  "magic_weapons_a_c.toml",
+  "magic_weapons_d_h.toml",
+  "magic_weapons_i_l.toml",
+  "magic_weapons_m_sn.toml",
+  "magic_weapons_sp_z.toml",
+  "magic_rings_rods_and_staffs.toml",
+  "magic_wondrous_and_artifacts.toml",
+]

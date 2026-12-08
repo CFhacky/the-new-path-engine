@@ -1,0 +1,1320 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Forgotten Realms Campaign Setting — Special Materials, Weapons, Gear,
+# Alchemical Items, Herbs, Gems, Harper Items, Artifacts, Templates & Monsters
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Weapons canonically defined in prior books and omitted here:
+#     * `complete_warrior`: Maul, Scourge
+#     * `stormwrack`: Cutlass
+#     * `sandstorm`: Khopesh
+#     * `oriental_adventures`: Chakram
+#   - Plain `Aspergillum` is authored in `races_of_faerun` (`rac_equip.lst`);
+#     `Aspergillum (Silver)` from `_frcs.pcc` is authored here.
+#   - Magic items & properties canonically defined in prior books and omitted:
+#     * `dmg`: Cloak of Arachnida
+#     * `magic_item_compendium`: Weapon ~ Corrosive, Goggles of Foefinding,
+#       Ring of Four Winds, Ring of Nine Lives, Ring of Spell-Battle
+#     * `fiendish_codex_ii`: Ruby Rod of Asmodeus
+#   - Templates & monsters canonically owned by prior or sibling 3.5e FR books:
+#     * `draconomicon`: Dracolich
+#     * `monster_manual_3`: Rakshasa, Ak'chazar
+#     * `players_guide_to_faerun`: Shade, Lizard (Pack), Lizard (Riding),
+#       Lizard (Spitting Crawler), Snake (Two-Headed Adder),
+#       Snake (Winged Viper), Tressym
+#     * `races_of_faerun`: Gargoyle (Kir-Lanan)
+#     * `unapproachable_east`: Dread Warrior
+#     * `lost_empires_of_faerun`: Phaerimm age categories
+#   - All monsters with RAW `Level Adjustment: —` strictly set
+#     `playability = "non_playable"` (`cohort_only` for `(cohort)`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Faerunian Special Materials & Weapon Properties (11)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Arandur"
+name = "Arandur"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Arandur", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Blue-green gnomish/elven metal tempered with red dragon blood that grants the wearer sonic resistance 2."
+page = 97
+
+[[equipment_modifiers]]
+id = "Darksteel (Armor)"
+name = "Darksteel (Armor)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Darksteel", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Silvery-purple dwarven meteoric alloy granting the wearer acid resistance 5."
+page = 97
+
+[[equipment_modifiers]]
+id = "Darksteel (Weapon)"
+name = "Darksteel (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Darksteel", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "FRCS p.97", reason = "Darksteel masterwork weapon" } } }, source = { source = "FRCS p.97", reason = "Darksteel (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,500 gp). Meteoric dwarven alloy dealing +1 electricity damage on every successful hit."
+page = 97
+
+[[equipment_modifiers]]
+id = "Dlarun (Armor)"
+name = "Dlarun (Armor)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Dlarun", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Bone-white halfling alloy refined from river clay that grants the wearer fire resistance 5."
+page = 97
+
+[[equipment_modifiers]]
+id = "Dlarun (Weapon)"
+name = "Dlarun (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Dlarun", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "FRCS p.97", reason = "Dlarun masterwork weapon" } } }, source = { source = "FRCS p.97", reason = "Dlarun (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,500 gp). Frost-cool bone-white alloy dealing +1 cold damage on every successful hit."
+page = 97
+
+[[equipment_modifiers]]
+id = "Duskwood (Armor)"
+name = "Duskwood (Armor)"
+cost_gp = 3000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Wooden", "Duskwood", "Masterwork"]
+armor_check_penalty_delta = 2
+summary = "Hardness 10, 20 hp/in (half normal weight; masterwork included, ACP lessened by 2, ASF -5%). Steel-strong black timber wearable by Druids in place of metal breastplates and shields."
+page = 97
+
+[[equipment_modifiers]]
+id = "Duskwood (Weapon)"
+name = "Duskwood (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Wooden", "Duskwood", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "FRCS p.97", reason = "Duskwood masterwork weapon" } } }, source = { source = "FRCS p.97", reason = "Duskwood (Weapon)" } },
+]
+summary = "Hardness 10, 20 hp/in (half normal weight; masterwork +1 attack included, +1,500 gp). Iron-hard Faerunian forest timber suitable for wooden or normally metal-hafted weapons."
+page = 97
+
+[[equipment_modifiers]]
+id = "Fever Iron (Armor)"
+name = "Fever Iron (Armor)"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "FeverIron", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Volcanic iron ore granting +2 resistance bonus on Fortitude saves against cold-based attacks and cold resistance 2."
+page = 97
+
+[[equipment_modifiers]]
+id = "Fever Iron (Weapon)"
+name = "Fever Iron (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "FeverIron", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "FRCS p.97", reason = "Fever Iron masterwork weapon" } } }, source = { source = "FRCS p.97", reason = "Fever Iron (Weapon)" } },
+]
+summary = "Hardness 10, 30 hp/in (masterwork +1 attack included, +1,500 gp). Volcanic iron weapon dealing +1 fire damage on every successful hit."
+page = 97
+
+[[equipment_modifiers]]
+id = "Hizagkuur"
+name = "Hizagkuur"
+cost_gp = 2000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Metal", "Hizagkuur", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 10, 30 hp/in (masterwork included, ACP lessened by 1). Rare silvery-white Underdark clay metal granting fire resistance 5 and electricity reflection (melee attackers take 1d4 electricity)."
+page = 97
+
+[[equipment_modifiers]]
+id = "Bane (Drow)"
+name = "Bane (Drow)"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate conjuration, CL 8th (+1 bonus). Against Drow, the weapon's effective enhancement bonus is +2 higher than normal and it deals an extra +2d6 points of damage."
+page = 92
+
+# ------------------------------------------------------------------------------
+# Section 2: FRCS-Exclusive Weapons (3, p. 97)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blade Boot"
+name = "Blade Boot"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Exotic", "Melee", "Light", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Blade Boot"
+summary = "Exotic light melee weapon (1d4 piercing, 19–20/x2; Weapon Finesse eligible; Monks may use unarmed attack rate). Spring-loaded sole dagger preventing running/charging while extended and granting +4 bonus on Escape Artist checks against rope bonds."
+page = 97
+
+[[equipment]]
+id = "Claw Bracer"
+name = "Claw Bracer"
+cost_gp = 30.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Exotic", "Melee", "Light", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Claw Bracer"
+summary = "Exotic light melee weapon (1d4 piercing, 19–20/x2; Weapon Finesse eligible; favored weapon of Malar, Sharess, and Luthic). Three-clawed steel armband allowing somatic spellcasting with the hand free and immunity to disarm attempts."
+page = 97
+
+[[equipment]]
+id = "Saber"
+name = "Saber"
+cost_gp = 20.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Martial", "Melee", "OneHanded", "Slashing", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Saber"
+summary = "Martial one-handed cavalry sword of the Tuigan and Nar peoples (1d8 slashing or piercing, 19–20/x2): grants a +1 circumstance bonus on attack rolls when wielded while mounted."
+page = 97
+
+# ------------------------------------------------------------------------------
+# Section 3: Adventuring Gear & Faerunian Games (14, pp. 95–96)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aspergillum (Silver)"
+name = "Aspergillum, Silver"
+cost_gp = 50.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Silver mace-shaped reservoir holding up to 3 flasks (5 pints) of holy water; standard action sprinkles 1 flask onto a target within melee reach via a non-provoking ranged touch attack (no weapon proficiency required)."
+page = 95
+
+[[equipment]]
+id = "Bandoleer"
+name = "Bandoleer"
+cost_gp = 5.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+summary = "Cross-chest leather strap with loops and small pouches holding up to 8 dagger-sized or smaller items."
+page = 95
+
+[[equipment]]
+id = "Bandoleer (Masterwork)"
+name = "Bandoleer, Masterwork"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear", "Container", "Masterwork"]
+slot = "none"
+summary = "Well-balanced leather bandoleer holding up to 12 dagger-sized or smaller items."
+page = 96
+
+[[equipment]]
+id = "Chess (Common)"
+name = "Chess Set (Common)"
+cost_gp = 2.0
+weight_lb = 4.0
+type_tags = ["Goods", "Gear", "Game"]
+slot = "none"
+summary = "Carved and dyed wooden Faerunian chess set (kings, queens, priests, knights-errant, rooks, and pawns; 32 pieces and folding wooden board case)."
+page = 96
+
+[[equipment]]
+id = "Chess (Fine)"
+name = "Chess Set (Fine)"
+cost_gp = 25.0
+weight_lb = 7.0
+type_tags = ["Goods", "Gear", "Game"]
+slot = "none"
+summary = "Luxury Faerunian chess set with ebony and ivory pieces modeled on rulers or deities and an inlaid marble board."
+page = 96
+
+[[equipment]]
+id = "Draughts"
+name = "Draughts Set"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "Game"]
+slot = "none"
+summary = "Twenty-four clay or polished stone checkers pieces with a checkered wooden board case."
+page = 96
+
+[[equipment]]
+id = "Hammock"
+name = "Hammock"
+cost_gp = 0.1
+weight_lb = 2.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Maztican cord-woven hemp or linen sleeping sling strung between two trees, pillars, or ship bulkheads."
+page = 96
+
+[[equipment]]
+id = "Insect Netting"
+name = "Insect Netting"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Fine Kara-Turan silk mesh draped over a bedroll or hammock to keep out mundane Fine vermin while sleeping (does not block magical swarms)."
+page = 96
+
+[[equipment]]
+id = "Marbles"
+name = "Marbles (Pouch)"
+cost_gp = 0.2
+weight_lb = 0.25
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Pouch of two dozen glass or stone spheres covering one 5-ft. square (checks floor slope; creatures moving/fighting in the square must pass DC 15 Balance check or halt movement / fall prone)."
+page = 96
+
+[[equipment]]
+id = "Old Men's Bones"
+name = "Old Men's Bones"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "Game"]
+slot = "none"
+summary = "Pick-up-sticks tavern dexterity game of carved fowl bones carried in a leather or metal cylinder."
+page = 96
+
+[[equipment]]
+id = "Potion Belt"
+name = "Potion Belt"
+cost_gp = 1.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "waist"
+summary = "Fitted leather belt with tied pockets securely holding 6 potion vials; retrieving 1 potion from the belt is a free action once per round."
+page = 96
+
+[[equipment]]
+id = "Potion Belt (Masterwork)"
+name = "Potion Belt, Masterwork"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "Gear", "Container", "Masterwork"]
+slot = "waist"
+summary = "Reinforced leather belt securely holding up to 10 potion vials; retrieving 1 potion from the belt is a free action once per round."
+page = 96
+
+[[equipment]]
+id = "Scroll Organizer"
+name = "Scroll Organizer"
+cost_gp = 5.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+summary = "Overlapping 15-pocket leather strip displaying the top title margin of up to 15 single-spell scrolls for rapid scanning."
+page = 96
+
+[[equipment]]
+id = "Talis Deck"
+name = "Talis Deck"
+cost_gp = 2.0
+weight_lb = 0.25
+type_tags = ["Goods", "Gear", "Game"]
+slot = "none"
+summary = "Seventy-eight lacquered parchment divination and gaming cards housed in a fitted wooden box."
+page = 96
+
+# ------------------------------------------------------------------------------
+# Section 4: Alchemical Items, Smokepowder & Faerunian Herbs (8, pp. 96–97)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Alchemical Sleep Gas"
+name = "Alchemical Sleep Gas"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Thrown flask (10-ft. range increment; Craft [Alchemy] DC 25): direct hit forces 1 Small+ living target (or all Tiny- creatures in 5-ft. square) to pass Fort DC 15 or sleep 1 minute (second Fort DC 15 or +1d4 min; poison effect, bypasses magical sleep immunity)."
+page = 96
+
+[[equipment]]
+id = "Cassil"
+name = "Cassil (Herb)"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Goods", "Herb", "Consumable"]
+slot = "none"
+summary = "Tasteless ground mustard-shrub seed powder rendering a male humanoid infertile for 3d4 days beginning 1 hour after ingestion (Heal or Profession [Herbalist] DC 15 detects, DC 20 counters)."
+page = 96
+
+[[equipment]]
+id = "Disappearing Ink"
+name = "Disappearing Ink"
+cost_gp = 5.0
+weight_lb = 0.1
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical ink (Craft [Alchemy] DC 15) whose writing vanishes 1 hour after drying; gentle heat restores visibility, while DC 20 Search or Spot notices faint traces."
+page = 96
+
+[[equipment]]
+id = "Nararoot"
+name = "Nararoot (Herb)"
+cost_gp = 0.2
+weight_lb = 0.0
+type_tags = ["Goods", "Herb", "Consumable"]
+slot = "none"
+summary = "Black woody licorice-flavored tuber rendering a female humanoid infertile for 1d4+2 days when brewed as tea, or 2d4+4 days when chewed raw (Heal or Profession [Herbalist] DC 15 detects, DC 20 counters)."
+page = 96
+
+[[equipment]]
+id = "Powderhorn"
+name = "Powderhorn"
+cost_gp = 35.0
+weight_lb = 2.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+summary = "Waterproofed animal horn holding up to 2 pounds (32 charges) of smokepowder."
+page = 96
+
+[[equipment]]
+id = "Powderkeg"
+name = "Powderkeg"
+cost_gp = 250.0
+weight_lb = 20.0
+type_tags = ["Goods", "Gear", "Container"]
+slot = "none"
+summary = "Sealed wooden keg holding 15 pounds (240 ounces) of smokepowder."
+page = 96
+
+[[equipment]]
+id = "Scentbreaker"
+name = "Scentbreaker"
+cost_gp = 5.0
+weight_lb = 0.25
+type_tags = ["Goods", "Alchemical", "Herb", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Thrown or scattered aromatic pouch (10-ft. range, covers 5-ft. square for 1 hr; Craft [Alchemy] DC 15, +2 synergy with 5 ranks Profession [Herbalist]): direct hit forces Fort DC 18 (DC 15 on splash/sniff) or suppresses Scent for 1 min (second save or +1 hr)."
+page = 96
+
+[[equipment]]
+id = "Smokepowder"
+name = "Smokepowder (1 oz.)"
+cost_gp = 25.0
+weight_lb = 0.0625
+type_tags = ["Magic", "Wondrous", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Magical Gondite propellant (Craft Wondrous Item, CL 9th; inert inside antimagic field): 1 ounce fires a pistol or musket shot, or explodes in a 5-ft. radius for 1d6 fire/bludgeoning damage when ignited (+1d6 per extra ounce, max 20d6, Ref DC 15 half)."
+page = 97
+
+# ------------------------------------------------------------------------------
+# Section 5: Gems of Faerun (32, p. 94)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Agate (Fire)"
+name = "Fire Agate"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: iridescent brown-red chalcedony flashing warm orange sparks."
+page = 94
+
+[[equipment]]
+id = "Crown of Silver"
+name = "Crown of Silver"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: metallic silver-banded gray cabochon."
+page = 94
+
+[[equipment]]
+id = "Fluorspar"
+name = "Fluorspar"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: translucent violet, blue, or sea-green fluorite crystal."
+page = 94
+
+[[equipment]]
+id = "Greenstone"
+name = "Greenstone"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: mottled green chlorastrolite pebble prized in Cormyr and the Dalelands."
+page = 94
+
+[[equipment]]
+id = "Hyaline"
+name = "Hyaline"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: milky water-clear opalescent quartz."
+page = 94
+
+[[equipment]]
+id = "Nelvine"
+name = "Nelvine"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: pale rose-cream feldspar cabochon."
+page = 94
+
+[[equipment]]
+id = "Sanidine"
+name = "Sanidine"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: glassy straw-yellow volcanic feldspar."
+page = 94
+
+[[equipment]]
+id = "Violine"
+name = "Violine"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "10 gp Faerunian ornamental stone: deep violet porphyry quartz."
+page = 94
+
+[[equipment]]
+id = "Andar"
+name = "Andar"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: hard brown-green andalusite flashing crimson flecks."
+page = 94
+
+[[equipment]]
+id = "Aventurine"
+name = "Aventurine"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: spangled mica-glinting green quartz."
+page = 94
+
+[[equipment]]
+id = "Hydrophane"
+name = "Hydrophane"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: opaque pale opal that turns rainbow-translucent when immersed in water."
+page = 94
+
+[[equipment]]
+id = "Iol"
+name = "Iol"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: pleochroic indigo-violet iolite ('water sapphire') used by mariners."
+page = 94
+
+[[equipment]]
+id = "Orprase"
+name = "Orprase"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: golden-apple green chrysoprase."
+page = 94
+
+[[equipment]]
+id = "Phenalope"
+name = "Phenalope"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: pale peach-pink rhodonite crystal."
+page = 94
+
+[[equipment]]
+id = "Spodumene"
+name = "Spodumene"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: clear lilac-pink kunzite or emerald-green hiddenite prism."
+page = 94
+
+[[equipment]]
+id = "Tchazar"
+name = "Tchazar"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "50 gp Faerunian semiprecious stone: fragile straw-yellow Chessentan aragonite prism."
+page = 94
+
+[[equipment]]
+id = "Angelar's Skin"
+name = "Angelar's Skin"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "100 gp Faerunian fancy stone: soft blush-pink precious coral polished smooth."
+page = 94
+
+[[equipment]]
+id = "Laeral's Tears"
+name = "Laeral's Tears"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "100 gp Faerunian fancy stone: clear tear-shaped colorless crystal humming faintly near magic."
+page = 94
+
+[[equipment]]
+id = "Tourmaline (Golden)"
+name = "Golden Tourmaline"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "100 gp Faerunian fancy stone: honey-gold faceted tourmaline."
+page = 94
+
+[[equipment]]
+id = "Tourmaline (Pink)"
+name = "Pink Tourmaline"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "100 gp Faerunian fancy stone: rose-crimson rubellite tourmaline."
+page = 94
+
+[[equipment]]
+id = "Tourmaline (Silver Pearl)"
+name = "Silver Pearl Tourmaline"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "100 gp Faerunian fancy stone: chatoyant silvery-gray tourmaline."
+page = 94
+
+[[equipment]]
+id = "Tourmaline (White)"
+name = "White Tourmaline"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "100 gp Faerunian fancy stone: rare colorless achroite tourmaline."
+page = 94
+
+[[equipment]]
+id = "Corundum (Black)"
+name = "Black Corundum"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: lustrous jet-black sapphire corundum."
+page = 94
+
+[[equipment]]
+id = "Corundum (Blue)"
+name = "Blue Corundum"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: rich cornflower-blue faceted corundum."
+page = 94
+
+[[equipment]]
+id = "Jade (Tomb)"
+name = "Tomb Jade"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: ancient russet-and-emerald nephrite jade recovered from royal crypts."
+page = 94
+
+[[equipment]]
+id = "Opal (Water)"
+name = "Water Opal"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: limpid colorless precious opal flickering with internal blue-green fire."
+page = 94
+
+[[equipment]]
+id = "Orl"
+name = "Orl"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: silky orange-red Northern gem with sharp twin-pointed natural facets."
+page = 94
+
+[[equipment]]
+id = "Ravenar"
+name = "Ravenar"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: glossy raven-black spinel favored in Sembia and Thay."
+page = 94
+
+[[equipment]]
+id = "Red Tears"
+name = "Red Tears"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "1,000 gp Faerunian gem: fiery blood-crimson teardrop crystals said to be shed by fallen lovers on battlefields."
+page = 94
+
+[[equipment]]
+id = "Beljuril"
+name = "Beljuril"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "5,000 gp Faerunian jewel: fist-sized deep seawater-green gem that periodically discharges silent, cold sparkling flashes of absorbed ambient light."
+page = 94
+
+[[equipment]]
+id = "King's Tears"
+name = "King's Tears"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "5,000 gp Faerunian jewel: legendary clear-amber teardrop gem holding miniature frozen landscapes within its heart."
+page = 94
+
+[[equipment]]
+id = "Rogue Stone"
+name = "Rogue Stone"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Gem"]
+slot = "none"
+summary = "5,000 gp Faerunian jewel: rare shifting-rainbow iridescent stone prized for portal and planar enchantment."
+page = 94
+
+# ------------------------------------------------------------------------------
+# Section 6: Harper Magic Items, Moonblade & FRCS Major Artifacts (14, pp. 47, 92–93, 276–279)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Harper Pin (Lesser)"
+name = "Harper Pin, Lesser"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Harper"]
+slot = "neck"
+summary = "Faint abjuration, CL 5th (Craft Harper Item). Silver crescent-moon-and-harp badge shielding the wearer with continuous mind shielding (undetectable alignment and immunity to detect thoughts / discern lies) plus resistance to magic missiles (absorbs magic missile as brooch of shielding or +1 resistance)."
+page = 47
+
+[[equipment]]
+id = "Harper Pin (Greater)"
+name = "Harper Pin, Greater"
+cost_gp = 79000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Harper"]
+slot = "neck"
+summary = "Strong abjuration, CL 15th (Silverymoon/Mystra High Harper pin). Grants continuous mind blank, negative-energy protection against energy drain, darkvision 60 ft., and light on command."
+page = 47
+
+[[equipment]]
+id = "Ashenelli's Harp"
+name = "Ashenelli's Harp"
+cost_gp = 13000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Instrument", "Harper"]
+slot = "none"
+summary = "Moderate abjuration/enchantment, CL 7th (Craft Harper Item). Masterwork silver-inlaid dovewood handharp granting +2 competence on Perform (String Instruments) and casting calm emotions, cure light wounds, and protection from evil 1/day each when played."
+page = 47
+
+[[equipment]]
+id = "Claws of the Ice Bear"
+name = "Claws of the Ice Bear"
+cost_gp = 6000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "feet"
+summary = "Faint transmutation, CL 3rd. Spiked white-furred boots/straps granting +5 competence bonus on Climb and Balance checks on ice/snow, full movement across slippery ice without Balance checks, and spider climb on icy surfaces 3/day."
+page = 92
+
+[[equipment]]
+id = "Moonblade"
+name = "Moonblade"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "OneHanded", "Slashing", "Artifact", "Minor"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Ancient intelligent CG/NG elven heirloom longsword (Ego varies by runes; bonds only to a worthy elf heir of its bloodline, dealing 4d6/round or disintegrating unworthy wielders): accumulates +1 to +5 enhancement plus ancestral rune powers (keen, ghost touch, spell storing, Elfshadow, ring-powers)."
+page = 93
+
+[[equipment]]
+id = "Crenshinibon"
+name = "Crenshinibon (The Crystal Shard)"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Intelligent NE Major Artifact crystal relic of seven Netherese/illithid liches (Int 18, Wis 16, Cha 18, Ego 26): Raises tower Cryshal-Tirith in sunlight, projects 30d6 fiery beam, casts dominate person, fireball, magic circle against good, and summons fiends."
+page = 276
+
+[[equipment]]
+id = "Crown of Horns"
+name = "Crown of Horns"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "head"
+summary = "Intelligent NE Major Artifact silver-and-black-diamond circlet holding a remnant of Myrkul (Int 22, Wis 20, Cha 22, Ego 28): Grants +4 Cha, Undeath domain powers, circle of death, finger of death, animate dead at will, and Myrkul's Crownfire beam while transforming the wearer into a lich."
+page = 277
+
+[[equipment]]
+id = "Cyrando's Lyre"
+name = "Cyrando's Lyre"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major", "Instrument"]
+slot = "none"
+summary = "Major Artifact of Milil and Oghma: Golden-stringed lyre granting +10 competence on Perform, mass charm monster, Otto's irresistible dance, song of discord, heal 1/day, and protection from all sonic and language-dependent attacks while played."
+page = 277
+
+[[equipment]]
+id = "Gatekeeper's Crystal"
+name = "Gatekeeper's Crystal"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Major Artifact ruby-black crystal forged by High Netheril: Automatically detects all portals within 1 mile, opens/locks/redirects any Faerunian portal at will, and casts gate 1/day and dimensional lock at will."
+page = 277
+
+[[equipment]]
+id = "Larloch's Soulstaff"
+name = "Larloch's Soulstaff"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Weapon", "Simple", "Melee", "TwoHanded", "Bludgeoning", "Artifact", "Major"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+summary = "Major Artifact bone-and-emerald staff of the Shadow King of Warlock's Crypt: Functions as a +5 quarterstaff of power/magi that traps slain foes' souls (as trap the soul) to recharge arcane spell slots and rebuke/command any undead within 120 ft."
+page = 277
+
+[[equipment]]
+id = "Nether Scrolls"
+name = "Nether Scrolls"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+summary = "Major Artifact set of 50 indestructible golden metallic scrolls (five chapters of 10 scrolls: Arcanus Fundare, Magicus Creare, Maior Creare, Planus Mechanus, Ars Factum) that taught Netheril arcane magic, granting arcane bonus levels, item-creation mastery, and +30 Spellcraft."
+page = 278
+
+[[equipment]]
+id = "Scepter of Savras"
+name = "Scepter of Savras"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod", "Weapon", "Simple", "Melee", "Light", "Bludgeoning", "Artifact", "Major"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Light Mace"
+summary = "Major Artifact translucent duskwood-and-star-gem rod of the All-Seeing: Grants continuous foresight and true seeing, casts discern location and legend lore at will, and can imprison or release a divine/mortal essence within its matrix."
+page = 278
+
+[[equipment]]
+id = "Tome of the Unicorn"
+name = "Tome of the Unicorn"
+cost_gp = 0.0
+weight_lb = 6.0
+type_tags = ["Magic", "Artifact", "Major", "Spellbook"]
+slot = "none"
+summary = "Major Artifact silver-bound holy spellbook of Lurue and Mielikki: Contains every core/Realms Ranger, Druid, and healing/unicorn arcane spell, enables spontaneous cure conversion for arcane good casters, and summons a celestial unicorn guardian 1/day."
+page = 278
+
+[[equipment]]
+id = "Wyvern Crown of Cormyr"
+name = "Wyvern Crown of Cormyr"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "head"
+summary = "Major Artifact royal gold-and-gem crown of House Obarskyr: Grants SR 22, immunity to mind-affecting compulsion, detect thoughts and discern lies at will, spell turning 3/day, and backlash destruction against illegitimate usurpers."
+page = 279
+
+# ------------------------------------------------------------------------------
+# Section 7: Chapter 11 Template (1: Revenant)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Revenant"
+name = "Revenant"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, CHA = 2 }
+type_override = "Undead"
+summary = "Vengeful Undead template (CR +1; LA —; d12 HD): Murdered humanoid risen solely to hunt its killer (Find the Guilty locates killer anywhere on same plane). Gains +4 Str, +2 Cha, DR 5/magic, Fast Healing 3 (fire deals non-regenerating normal damage), Turn Immunity, Acid/Cold/Electricity/Gas/Polymorph Immunity, Paralyzing Glare (Will DC 10 + 1/2 HD + Cha mod vs. killer, 2d4 rds), and Vengeful Strike (+1d10 damage and choke grapple vs. killer); crumbles to dust once killer dies."
+page = 310
+
+# ------------------------------------------------------------------------------
+# Section 8: Chapter 11 Monsters of Faerun (22, FRCS pp. 310–314 & 3.5e PGtF Updates)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Beholder (Death Tyrant)"
+name = "Beholder, Death Tyrant"
+size = "L"
+speed_feet = 5
+creature_type = "Undead"
+ability_adjustments = { STR = 0, DEX = 2, INT = -8, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "FRCS p.310", reason = "Death Tyrant skeletal carapace" } } }, source = { source = "FRCS p.310", reason = "Death Tyrant natural armor" } },
+]
+summary = "Large Undead (CR 12; LA —; fly 20 ft. [good, Ex]; Space/Reach 10 ft./5 ft.; Single Actions Only). Necromantically animated undead beholder retaining +4 Search/Spot, Flight (Ex), Antimagic Cone (150 ft., suppresses unless creator programmed eye open/shut), and 1d4+6 surviving Eye Rays (CL 13th, DC 17: charm, sleep, flesh to stone, disintegrate, fear, slow, inflict moderate wounds, finger of death, telekinesis)."
+page = 310
+
+[[races]]
+id = "Rothe (Deep)"
+name = "Rothe, Deep"
+size = "M"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 0, DEX = 0, CON = 4, INT = -8, WIS = 0, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "FRCS p.313", reason = "Deep Rothe hide" } } }, source = { source = "FRCS p.313", reason = "Deep Rothe natural armor" } },
+]
+summary = "Medium Magical Beast (CR 1; LA —; Scent). Subterranean Underdark herd beast bred by drow and duergar: gore (1d8), Stampede (1d12 trample, Ref DC 11 half), +4 save vs. enchantment, Telepathy (silent herd warning within 60 ft.), and dancing lights at will (Sp)."
+page = 313
+
+[[races]]
+id = "Rothe (Ghost)"
+name = "Rothe, Ghost"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "FRCS p.313", reason = "Ghost Rothe hide" } } }, source = { source = "FRCS p.313", reason = "Ghost Rothe natural armor" } },
+]
+summary = "Large Magical Beast (CR 3; LA —; fly 30 ft. [poor]; Space/Reach 10 ft./5 ft.; Scent). Pale luminescent wild rothe with gore (1d8+6), Stampede (1d12+6), Silence (Su: continuous personal silence), Ghost Flight (Su), and +4 save vs. enchantment."
+page = 313
+
+[[races]]
+id = "Rothe (Surface)"
+name = "Rothe, Surface"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 0, CON = 6, INT = -8, WIS = 0, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "FRCS p.314", reason = "Surface Rothe hide" } } }, source = { source = "FRCS p.314", reason = "Surface Rothe natural armor" } },
+]
+summary = "Large Magical Beast (CR 2; LA —; Space/Reach 10 ft./5 ft.; Scent; Cold Resistance 5). Shaggy northern musk-ox-like herd beast with gore (1d8+6), Stampede (1d12+6, Ref DC 15 half), and +4 save vs. enchantment."
+page = 314
+
+[[races]]
+id = "Baneguard"
+name = "Baneguard"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 4, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.186", reason = "Baneguard skeletal armor" } } }, source = { source = "PGtF p.186", reason = "Baneguard natural armor" } },
+]
+summary = "Medium Undead (CR 2; LA —; DR 5/bludgeoning; Immunity to Cold). Intelligent skeletal sentinel created by priests of Bane: blinks (as blink 1/day for 8 rounds) and fires 1 magic missile bolt every 3 rounds (Sp, CL 3rd)."
+page = 310
+
+[[races]]
+id = "Baneguard (Direguard)"
+name = "Baneguard, Direguard"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 4, INT = 0, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "See Invisibility"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.186", reason = "Direguard natural armor" } } }, source = { source = "PGtF p.186", reason = "Direguard natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "PGtF p.186", reason = "Direguard unholy warding" } } }, source = { source = "PGtF p.186", reason = "Direguard deflection" } },
+]
+summary = "Medium Undead (CR 3; LA —; DR 5/bludgeoning; Turn Resistance +2). Elite crimson-eyed commander Baneguard with continuous see invisibility, +1 deflection AC, blink, darkness 1/day, and 3-missile magic missile volleys every 3 rounds."
+page = 310
+
+[[races]]
+id = "Swarm (Crawling Claw)"
+name = "Crawling Claw Swarm"
+size = "T"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = 0, DEX = 0, INT = -10, WIS = 0, CHA = -8 }
+vision = ["Blindsight (30 ft.)", "Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+summary = "Tiny Construct (Swarm) (CR 2; LA —; Space/Reach 10 ft./0 ft.; Half damage from slashing and piercing). Animated swarm of severed hands (3.5e PGtF p. 187 update): swarm attack deals 1d6 bludgeoning + Distraction (Fort DC 12) + Leap (20-ft. jump) + Trample/Clutch."
+page = 310
+
+[[races]]
+id = "Darkenbeast"
+name = "Darkenbeast"
+size = "M"
+speed_feet = 5
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = -6, WIS = 0, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+summary = "Medium Magical Beast (CR 4; LA —; fly 40 ft. [good]; SR 15; Immunity to Mind-Affecting). Wyvern-like monster transmuted from a small animal via dark magic: 2 claws (1d4+3) and bite (1d6+1), Spell Imprinting (stores 1 touch/ray/area spell up to 4th lvl to discharge on melee hit), and Sunlight Vulnerability (reverts to animal in natural daylight)."
+page = 310
+
+[[races]]
+id = "Ghaunadan"
+name = "Ghaunadan"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 2, WIS = 2, CHA = 6 }
+vision = ["Blindsight (60 ft.)"]
+favored_class = "Cleric"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 6
+damage_reduction = ["5/piercing or slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.187", reason = "Ghaunadan resilient slime" } } }, source = { source = "PGtF p.187", reason = "Ghaunadan natural armor" } },
+]
+summary = "Medium Aberration (Shapechanger) (CR 5; 5d8 RHD + LA +6; DR 5/piercing or slashing). Intelligent ooze-servitor of Ghaunadaur able to assume attractive humanoid form (Change Shape), retaining ooze immunities (critical hits, flanking, poison, sleep, paralysis, polymorph, stunning), Charming Gaze (30 ft., Will DC 15), and 2 paralytic pseudopods (1d6+1 + Fort DC 13 paralysis). Favored Class: Cleric."
+page = 311
+
+[[races]]
+id = "Golem (Ruby)"
+name = "Golem, Ruby"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = 2, WIS = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.187", reason = "Ruby Golem gemstone body" } } }, source = { source = "PGtF p.187", reason = "Ruby Golem natural armor" } },
+]
+summary = "Large Construct (CR 11; LA —; burrow 10 ft.; Space/Reach 10 ft./10 ft.; DR 10/adamantine; Immunity to Magic). Intelligent (Int 10) crystalline ruby guardian with 2 slams (2d6+6), Fast Repair/Regeneration 10 (bypassed by sonic), earth glide, and vulnerability to shatter/monk ki strike."
+page = 311
+
+[[races]]
+id = "Golem (Emerald)"
+name = "Golem, Emerald"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 14, DEX = 2, WIS = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.187", reason = "Emerald Golem gemstone body" } } }, source = { source = "PGtF p.187", reason = "Emerald Golem natural armor" } },
+]
+summary = "Large Construct (CR 12; LA —; Space/Reach 10 ft./10 ft.; DR 10/adamantine; Immunity to Magic). Intelligent (Int 10) emerald guardian with 2 slams (2d6+7), Emerald Gates (dimension door through gemstone facets), blinding emerald flare, and sonic/ki vulnerability."
+page = 311
+
+[[races]]
+id = "Golem (Diamond)"
+name = "Golem, Diamond"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 20, DEX = 2, WIS = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.187", reason = "Diamond Golem gemstone body" } } }, source = { source = "PGtF p.187", reason = "Diamond Golem natural armor" } },
+]
+summary = "Large Construct (CR 13; LA —; Space/Reach 10 ft./10 ft.; DR 10/adamantine; Immunity to Magic). Supreme intelligent (Int 10) diamond guardian with 2 slams (2d8+10), true strike at will, targeted dispel magic on slam hits, sunbeam 1/3 rounds (CL 15th), and vulnerability to monk ki strike."
+page = 311
+
+[[races]]
+id = "Golem (Thayan)"
+name = "Golem, Thayan"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 6, DEX = 6, INT = -10, WIS = 0, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.187", reason = "Thayan Golem clay-stone body" } } }, source = { source = "PGtF p.187", reason = "Thayan Golem natural armor" } },
+]
+summary = "Medium Construct (CR 8; LA —; DR 10/adamantine; SR 12; Immunity to Magic Missile). Red Wizard bodyguard construct skilled in ranged combat with Point Blank Shot, Precise Shot, Rapid Shot, composite longbow mastery, and magic missile reflection."
+page = 311
+
+[[races]]
+id = "Ibrandlin"
+name = "Ibrandlin"
+size = "G"
+speed_feet = 20
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 24, DEX = 0, CON = 14, INT = -6, WIS = 0, CHA = -2 }
+vision = ["Darkvision (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.188", reason = "Ibrandlin dragon scales" } } }, source = { source = "PGtF p.188", reason = "Ibrandlin natural armor" } },
+]
+summary = "Gargantuan Dragon (Fire) (CR 5; LA —; climb 20 ft.; Space/Reach 20 ft./15 ft.; SR 20; Immunity to Fire, Vulnerability to Cold). Wingless subterranean lurker dragon bred by followers of Ibrandul: bite (4d6+12), 4 claws (2d8+6), Pinning Crush, and 30-ft. cone of fire breath (2d6 fire, Ref DC 22 half)."
+page = 312
+
+[[races]]
+id = "Malaugrym"
+name = "Malaugrym"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 6
+damage_reduction = ["10/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.188", reason = "Malaugrym natural armor" } } }, source = { source = "PGtF p.188", reason = "Malaugrym natural armor" } },
+]
+summary = "Medium Outsider (Evil, Extraplanar, Shapechanger) (CR 5; 5d8 RHD + LA +6; fly 30 ft. [perfect] in tentacled true form; DR 10/silver; SR 15 + class lvl; Fast Healing 3; Immunity to Poison). Shadow-plane shapeshifting rival of the Harpers and Elminster with Change Shape (any creature Small to Large, as shapechange without Su abilities) and silver vulnerability. Favored Class: Wizard."
+page = 312
+
+[[races]]
+id = "Nishruu"
+name = "Nishruu"
+size = "L"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { DEX = 0, CON = 6, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+summary = "Large Outsider (Chaotic, Extraplanar) (CR 6; LA —; fly 20 ft. [perfect]; Space/Reach 10 ft./5 ft.; DR 10/magic; Cold Resistance 10; Immunity to Mind-Affecting). Misty red magic-devouring entity: gaseous body heals from targeted spells (Absorb Magic), drains 1d4 prepared spells/slots per round of engulfment, drains 1d4 charges from magic items on contact (destroying non-artifact potions/scrolls), and takes 2d6 damage from handfuls of salt."
+page = 312
+
+[[races]]
+id = "Sharn"
+name = "Sharn"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 10, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 5
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.188", reason = "Sharn amorphous hide" } } }, source = { source = "PGtF p.188", reason = "Sharn natural armor" } },
+]
+summary = "Large Aberration (CR 6; 4d8 RHD + LA +5; fly 40 ft. [perfect]; Space/Reach 10 ft./10 ft.; DR 10/cold iron; Regeneration 2 [bypassed by lawful weapons/spells]). Ancient Phaerimm-hunting tri-headed multi-limbed mage casting as a 6th-level Sorcerer AND 5th-level Favored Soul/Cleric simultaneously: Independent Action (extra standard action/round for spells), Hex Portals (attack/cast through miniature portals up to 20 ft. away), Fixed Shape (immune to polymorph/transmutation), and Mind-Affecting Immunity. Favored Class: Sorcerer."
+page = 314
+
+[[races]]
+id = "Siv"
+name = "Siv"
+size = "M"
+speed_feet = 40
+creature_type = "Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { DEX = 2, CHA = -2 }
+favored_class = "Monk"
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.189", reason = "Siv scaly skin" } } }, source = { source = "PGtF p.189", reason = "Siv natural armor" } },
+]
+summary = "Medium Humanoid (Aquatic) (CR 1; LA +1; speed 40 ft., swim 20 ft.; Amphibious; Cold Resistance 5; Dazzled in bright sunlight). Frog-skinned marsh martial artist of the Vast Swamp with +2 natural armor, Exotic Weapon Proficiency (siangham), proficiency with net and sling, and Waterwalking (Su: move across water surfaces at full speed as water walk). Favored Class: Monk."
+page = 315
+
+[[races]]
+id = "Spectral Harpist"
+name = "Spectral Harpist"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+summary = "Medium Undead (Incorporeal) (CR 7; LA —; fly 60 ft. [good]; Turn Resistance +4). Sacred incorporeal Harper guardian spirit bound to watch over Harper strongholds and lore vaults: incorporeal touch drains 1d6 Wisdom, Keening Harper Song enthralls allies or dazes/frightens foes (Will DC 18), and senses anyone bearing or forging a Harper pin within 300 ft."
+page = 315
+
+[[races]]
+id = "Spectral Panther"
+name = "Spectral Panther"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "cohort_only"
+racial_hd = 3
+racial_hit_die = 10
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.189", reason = "Spectral Panther natural armor" } } }, source = { source = "PGtF p.189", reason = "Spectral Panther natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.189", reason = "Spectral Panther stealth" } } }, source = { source = "PGtF p.189", reason = "Spectral Panther stealth" } },
+]
+summary = "Large Magical Beast (CR 4; 3d10 RHD + LA +3 [cohort]; Space/Reach 10 ft./5 ft.; Scent; Fast Healing 2). Shadow-furred intelligent feline predator with bite (1d8+6), Fear Aura (30 ft., Will DC 12 shaken), and Spectral Form (Su: become incorporeal up to 3/day for 3 minutes, dealing 1d6 Str damage touch)."
+page = 315
+
+[[races]]
+id = "Tall Mouther"
+name = "Tall Mouther"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 2, DEX = 8, CON = 2, INT = -2, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.189", reason = "Tall Mouther hide" } } }, source = { source = "PGtF p.189", reason = "Tall Mouther natural armor" } },
+]
+summary = "Medium Magical Beast (CR 2; LA —; Reach 10 ft. with bite). Long-legged, wide-jawed savanna predator with 10-ft.-reach bite (2d6+1), Improved Initiative, Weapon Finesse, Spring Attack, and +4 racial Jump bonus."
+page = 316
+
+[[races]]
+id = "Tomb Tapper"
+name = "Tomb Tapper (Thaalud)"
+size = "H"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 18, DEX = 0, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsight (120 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "PGtF p.189", reason = "Tomb Tapper mineral body" } } }, source = { source = "PGtF p.189", reason = "Tomb Tapper natural armor" } },
+]
+summary = "Huge Construct (CR 10; LA —; burrow 10 ft. [earth glide]; Space/Reach 15 ft./15 ft.; Blindsight 120 ft., Sightless; DR 10/adamantine; Immunity to Magic, Cold, and Fire). Faceless Netherese relic-hunter construct wielding a Huge adamantine warhammer (3d6+13, x3) and chest-jaw bite (2d6+4)."
+page = 316

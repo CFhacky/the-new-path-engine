@@ -1,0 +1,2428 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Magic — Chapter 2: Shadow Magic (pp. 91–189)
+# Base Class (Shadowcaster), 5 Prestige Classes, 69 Shadow Mysteries
+# (9 Fundamentals, 21 Apprentice, 21 Initiate, 18 Master), 17 Shadow/Metashadow
+# Feats, 2 Equipment Modifiers, 52 Shadow Magic Items, 1 Template, and 8 Monsters
+# ==============================================================================
+
+# ==============================================================================
+# Base & Prestige Classes (6)
+# ==============================================================================
+
+[[classes]]
+id = "Shadowcaster"
+name = "Shadowcaster"
+zh_name = "影术师"
+description = "Wielder of Plane of Shadow mysteries that evolve from somatic arcane spells into spell-like abilities at 7th level and supernatural abilities at 13th level, supported by Fundamentals of Shadow, path-based bonus feats, Umbral Sight, and Sustaining Shadow."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Hide", "Intimidate", "Knowledge (Arcana)", "Knowledge (The Planes)", "Move Silently", "TYPE.Profession", "Spellcraft", "Spot"]
+page = 111
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ShadowcasterMysteryLevel", expression = "ClassLevel_shadowcaster" }, source = { source = "shadowcaster_w6", rule_id = "35e:shadowcaster_w6:class:shadowcaster:shadowcastermysterylevel", reason = "Shadowcaster p. 111: ShadowcasterMysteryLevel" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowcasterMaxMysteryGrade", expression = "if(ClassLevel_shadowcaster>=13,3,if(ClassLevel_shadowcaster>=7,2,1))" }, source = { source = "shadowcaster_w6", rule_id = "35e:shadowcaster_w6:class:shadowcaster:shadowcastermaxmysterygrade", reason = "Shadowcaster p. 111: ShadowcasterMaxMysteryGrade" } },
+  { phase = "class", action = { action = "define_variable", name = "ShadowcasterFundamentalsKnown", expression = "3+floor(ClassLevel_shadowcaster/4)" }, source = { source = "shadowcaster_w6", rule_id = "35e:shadowcaster_w6:class:shadowcaster:shadowcasterfundamentalsknown", reason = "Shadowcaster p. 111: ShadowcasterFundamentalsKnown" } },
+]
+feat_pools = [
+  { id = "shadowcaster_bonus_feat", name = "Shadowcaster Path Bonus Feat", levels = [2], allowed_types = ["Metamagic", "Metashadow"], allowed_feats = ["Favored Mystery", "Greater Path Focus", "Nocturnal Caster", "Path Focus", "Shadow Vision"] },
+]
+features = [
+  { level = 1, name = "Fundamentals; apprentice mysteries and paths", summary = "Tome of Magic p. 111, class level 1: Fundamentals; apprentice mysteries and paths; ShadowcasterMysteryLevel = 1; ShadowcasterMaxMysteryGrade = if(1>=13,3,if(1>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(1/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices.", anchor = "shadowcaster_proficiencies" },
+  { level = 2, name = "Bonus feats", summary = "Tome of Magic p. 111, class level 2: Bonus feats; ShadowcasterMysteryLevel = 2; ShadowcasterMaxMysteryGrade = if(2>=13,3,if(2>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(2/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices.", anchor = "shadowcaster_bonus_feats" },
+  { level = 3, name = "Umbral sight", summary = "Tome of Magic p. 111, class level 3: Umbral sight; ShadowcasterMysteryLevel = 3; ShadowcasterMaxMysteryGrade = if(3>=13,3,if(3>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(3/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices.", anchor = "umbral_sight_30" },
+  { level = 4, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 4: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 4; ShadowcasterMaxMysteryGrade = if(4>=13,3,if(4>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(4/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 5, name = "Sustaining shadow", summary = "Tome of Magic p. 111, class level 5: Sustaining shadow; ShadowcasterMysteryLevel = 5; ShadowcasterMaxMysteryGrade = if(5>=13,3,if(5>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(5/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices.", anchor = "sustaining_shadow_eat" },
+  { level = 6, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 6: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 6; ShadowcasterMaxMysteryGrade = if(6>=13,3,if(6>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(6/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 7, name = "Initiate mysteries", summary = "Tome of Magic p. 111, class level 7: Initiate mysteries; ShadowcasterMysteryLevel = 7; ShadowcasterMaxMysteryGrade = if(7>=13,3,if(7>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(7/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 8, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 8: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 8; ShadowcasterMaxMysteryGrade = if(8>=13,3,if(8>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(8/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 9, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 9: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 9; ShadowcasterMaxMysteryGrade = if(9>=13,3,if(9>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(9/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 10, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 10: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 10; ShadowcasterMaxMysteryGrade = if(10>=13,3,if(10>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(10/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices.", anchor = "sustaining_shadow_sleep" },
+  { level = 11, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 11: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 11; ShadowcasterMaxMysteryGrade = if(11>=13,3,if(11>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(11/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 12, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 12: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 12; ShadowcasterMaxMysteryGrade = if(12>=13,3,if(12>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(12/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 13, name = "Master mysteries", summary = "Tome of Magic p. 111, class level 13: Master mysteries; ShadowcasterMysteryLevel = 13; ShadowcasterMaxMysteryGrade = if(13>=13,3,if(13>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(13/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 14, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 14: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 14; ShadowcasterMaxMysteryGrade = if(14>=13,3,if(14>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(14/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 15, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 15: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 15; ShadowcasterMaxMysteryGrade = if(15>=13,3,if(15>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(15/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 16, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 16: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 16; ShadowcasterMaxMysteryGrade = if(16>=13,3,if(16>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(16/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 17, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 17: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 17; ShadowcasterMaxMysteryGrade = if(17>=13,3,if(17>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(17/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 18, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 18: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 18; ShadowcasterMaxMysteryGrade = if(18>=13,3,if(18>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(18/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 19, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 19: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 19; ShadowcasterMaxMysteryGrade = if(19>=13,3,if(19>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(19/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+  { level = 20, name = "Continuing Shadowcaster features", summary = "Tome of Magic p. 111, class level 20: Continuing Shadowcaster features; ShadowcasterMysteryLevel = 20; ShadowcasterMaxMysteryGrade = if(20>=13,3,if(20>=7,2,1)); ShadowcasterFundamentalsKnown = 3+floor(20/4).", qualification = "partial", execution = "partial", note = "Boundary: Mystery selection, paths, daily uses and the change from spells to spell-like/supernatural abilities require explicit shadow-magic choices." },
+]
+[classes.magic]
+save_dc_ability = "CHA"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "ShadowcasterMysteryLevel", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "ShadowcasterMaxMysteryGrade", values = { value = "if(CLASSLEVEL>=13,3,if(CLASSLEVEL>=7,2,1))" } },
+  { at_level = 1, name = "ShadowcasterFundamentalsKnown", values = { value = "3+floor(CLASSLEVEL/4)" } },
+]
+[classes.magic.shadow_magic]
+ability = "INT"
+fundamentals_known_by_level = { 1 = 3, 2 = 3, 3 = 3, 4 = 4, 5 = 4, 6 = 4, 7 = 4, 8 = 5, 9 = 5, 10 = 5, 11 = 5, 12 = 6, 13 = 6, 14 = 6, 15 = 6, 16 = 7, 17 = 7, 18 = 7, 19 = 7, 20 = 8 }
+mysteries_known_by_level = { 1 = 1, 2 = 2, 3 = 3, 4 = 4, 5 = 5, 6 = 6, 7 = 7, 8 = 8, 9 = 9, 10 = 10, 11 = 11, 12 = 12, 13 = 13, 14 = 14, 15 = 15, 16 = 16, 17 = 17, 18 = 18, 19 = 19, 20 = 20 }
+uses_per_mystery_by_level = { 1 = 1, 2 = 1, 3 = 1, 4 = 1, 5 = 1, 6 = 1, 7 = 2, 8 = 2, 9 = 2, 10 = 2, 11 = 2, 12 = 2, 13 = 3, 14 = 3, 15 = 3, 16 = 3, 17 = 3, 18 = 3, 19 = 3, 20 = 3 }
+max_mystery_level_by_level = { 1 = 1, 2 = 1, 3 = 2, 4 = 2, 5 = 3, 6 = 3, 7 = 4, 8 = 4, 9 = 5, 10 = 5, 11 = 6, 12 = 6, 13 = 7, 14 = 7, 15 = 8, 16 = 8, 17 = 9, 18 = 9, 19 = 9, 20 = 9 }
+grade_cast_mode = { fundamental = "supernatural", apprentice = "arcane_1_sla_7_supernatural_13", initiate = "arcane_7_sla_13", master = "arcane_13" }
+
+[[classes]]
+id = "Child of Night"
+name = "Child of Night"
+zh_name = "暗夜之子"
+description = "Shadow-infused ascetic who advances mysteries or spellcasting 9/10 while gradually shedding mortal needs and merging into translucent blur, displacement, and incorporeal Night Form."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "Move Silently",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["ShadowcasterMysteryLevel"], expression = "max(ClassLevel_child_20of_20night-1,0)", source = { source = "Tome of Magic, p.117", reason = "Child of Night mystery progression (9/10)" } }, source = { source = "Tome of Magic, p.117", reason = "Child of Night mystery progression (9/10)" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Hide", expression = "ClassLevel_child_20of_20night", source = { source = "Tome of Magic, p.117", reason = "Cloak of Shadows Hide bonus" } }, source = { source = "Tome of Magic, p.117", reason = "Cloak of Shadows Hide bonus" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 117
+features = [
+  { level = 1, name = "Cloak of Shadows", summary = "Gain a bonus equal to Child of Night level on Hide checks (Su)." },
+  { level = 1, name = "Cold Resistance 5", summary = "Gain resistance to cold 5 (Su)." },
+  { level = 2, name = "Mysteries/Spellcasting", summary = "Advance mysteries or spells per day, caster level, and mysteries/spells known in one prior casting class at levels 2nd through 10th (9/10)." },
+  { level = 2, name = "Sustaining Shadow (Eat 1/week)", summary = "Gain Sustaining Shadow tiers at 2nd, 4th, 6th, and 8th level (advancing one step further if already possessed from Shadowcaster) (Ex)." },
+  { level = 3, name = "Dancing Shadows (1/day)", summary = "Use dancing shadows 1/day as a supernatural ability (CL = Child of Night level + mystery-user levels) (Su)." },
+  { level = 4, name = "Cloak of Shadows (Blur 1/day)", summary = "1/day swift action: gain blur for 1 minute/class level (Su)." },
+  { level = 4, name = "Sustaining Shadow (Sleep 1 hr/day)", summary = "Advance to second Sustaining Shadow tier (Ex)." },
+  { level = 5, name = "Cold Resistance 10", summary = "Cold resistance increases to 10 (Su)." },
+  { level = 6, name = "Cloak of Shadows (Blur 3/day)", summary = "Swift-action blur increases to 3/day (Su)." },
+  { level = 6, name = "Sustaining Shadow (Immune to Poison/Disease)", summary = "Advance to third Sustaining Shadow tier (Ex)." },
+  { level = 7, name = "Dancing Shadows (2/day)", summary = "Supernatural dancing shadows increases to 2/day (Su)." },
+  { level = 8, name = "Cloak of Shadows (Continuous Blur)", summary = "Benefit from blur continuously (Su)." },
+  { level = 8, name = "Sustaining Shadow (Life Support)", summary = "No longer need to breathe, eat, or sleep (Ex)." },
+  { level = 9, name = "Cold Resistance 15", summary = "Cold resistance increases to 15 (Su)." },
+  { level = 10, name = "Cloak of Shadows (Displacement 2/day)", summary = "2/day swift action: gain displacement for 10 rounds (Su)." },
+  { level = 10, name = "Night Form", summary = "Become incorporeal with fly 40 ft. (perfect) for up to 1 minute per day (Ex)." },
+]
+
+[[classes]]
+id = "Master of Shadow"
+name = "Master of Shadow"
+zh_name = "御影大师"
+description = "Commander of a permanent shadow elemental servant empowered round-by-round via Master's Bidding, advancing mysteries or spellcasting 9/10 while gaining cold immunity."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shadow Familiar" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["ShadowcasterMysteryLevel"], expression = "max(ClassLevel_master_20of_20shadow-1,0)", source = { source = "Tome of Magic, p.122", reason = "Master of Shadow mystery progression (9/10)" } }, source = { source = "Tome of Magic, p.122", reason = "Master of Shadow mystery progression (9/10)" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+page = 121
+features = [
+  { level = 1, name = "Shadow Servant", summary = "Transform your shadow familiar permanently into a scaling Medium->Huge shadow elemental companion tethered within 30 ft. + 10 ft./class level (replaceable after 24 hours if slain) (Su)." },
+  { level = 1, name = "Master's Bidding (Standard Action)", summary = "Standard action: grant your shadow servant 1 enhancement for 1 round from level-unlocked options (cold damage, extra attack, fast healing, reach, DR, speed) (Su)." },
+  { level = 2, name = "Mysteries/Spellcasting", summary = "Advance mysteries or spells per day, caster level, and mysteries/spells known in one prior casting class at levels 2nd through 10th (9/10)." },
+  { level = 2, name = "Resistance to Cold 5", summary = "Gain resistance to cold 5 (Su)." },
+  { level = 4, name = "Resistance to Cold 10", summary = "Cold resistance increases to 10 (Su)." },
+  { level = 5, name = "Master's Bidding (Move Action)", summary = "Grant shadow servant abilities as a move action (allowing 2 abilities per round with double move) (Su)." },
+  { level = 6, name = "Resistance to Cold 20", summary = "Cold resistance increases to 20 (Su)." },
+  { level = 10, name = "Immunity to Cold", summary = "Gain complete immunity to cold damage (Su)." },
+  { level = 10, name = "Master's Bidding (Swift Action)", summary = "Grant a shadow servant ability as a swift action (plus move actions for up to 3 abilities per round) (Su)." },
+  { level = 10, name = "Rapid Shadow", summary = "Summon a replacement shadow servant in 10 minutes instead of 24 hours (Su)." },
+]
+
+[[classes]]
+id = "Noctumancer"
+name = "Noctumancer"
+zh_name = "夜魔导师"
+description = "Arcane-shadow theurge advancing both mystery casting and arcane spellcasting 10/10 while harvesting dispelled magic for caster level surges, immediate-action counterspells, and caster-level-draining vortexes."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Knowledge (Arcana)", "Knowledge (The Planes)", "TYPE.Profession", "Spellcraft"]
+page = 125
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Spellcraft", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["ShadowcasterMysteryLevel"], expression = "ClassLevel_noctumancer", source = { source = "Tome of Magic, p.125", reason = "Noctumancer advances Shadowcaster mystery track (10/10)" } }, source = { source = "Tome of Magic, p.125", reason = "Noctumancer advances Shadowcaster mystery track (10/10)" } },
+  { phase = "class", action = { action = "define_variable", name = "NoctumancerInnateCounterspellUses", expression = "if(ClassLevel_noctumancer>=8,3,if(ClassLevel_noctumancer>=5,2,if(ClassLevel_noctumancer>=2,1,0)))" }, source = { source = "noctumancer_w6", rule_id = "35e:noctumancer_w6:class:noctumancer:noctumancerinnatecounterspelluses", reason = "Noctumancer p. 139: NoctumancerInnateCounterspellUses" } },
+  { phase = "class", action = { action = "define_variable", name = "NoctumancerEldritchVortexActive", expression = "if(ClassLevel_noctumancer>=10,1,0)" }, source = { source = "noctumancer_w6", rule_id = "35e:noctumancer_w6:class:noctumancer:noctumancereldritchvortexactive", reason = "Noctumancer p. 139: NoctumancerEldritchVortexActive" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Arcane and mystery progression / +1 arcane", summary = "Tome of Magic p. 139, class level 1: Arcane and mystery progression; NoctumancerInnateCounterspellUses = if(1>=8,3,if(1>=5,2,if(1>=2,1,0))); NoctumancerEldritchVortexActive = if(1>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 2, name = "Innate counterspell / +1 arcane", summary = "Tome of Magic p. 139, class level 2: Innate counterspell; NoctumancerInnateCounterspellUses = if(2>=8,3,if(2>=5,2,if(2>=2,1,0))); NoctumancerEldritchVortexActive = if(2>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 3, name = "Continuing Noctumancer features / +1 arcane", summary = "Tome of Magic p. 139, class level 3: Continuing Noctumancer features; NoctumancerInnateCounterspellUses = if(3>=8,3,if(3>=5,2,if(3>=2,1,0))); NoctumancerEldritchVortexActive = if(3>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 4, name = "Continuing Noctumancer features / +1 arcane", summary = "Tome of Magic p. 139, class level 4: Continuing Noctumancer features; NoctumancerInnateCounterspellUses = if(4>=8,3,if(4>=5,2,if(4>=2,1,0))); NoctumancerEldritchVortexActive = if(4>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 5, name = "Innate counterspell 2/day / +1 arcane", summary = "Tome of Magic p. 139, class level 5: Innate counterspell 2/day; NoctumancerInnateCounterspellUses = if(5>=8,3,if(5>=5,2,if(5>=2,1,0))); NoctumancerEldritchVortexActive = if(5>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 6, name = "Continuing Noctumancer features / +1 arcane", summary = "Tome of Magic p. 139, class level 6: Continuing Noctumancer features; NoctumancerInnateCounterspellUses = if(6>=8,3,if(6>=5,2,if(6>=2,1,0))); NoctumancerEldritchVortexActive = if(6>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 7, name = "Continuing Noctumancer features / +1 arcane", summary = "Tome of Magic p. 139, class level 7: Continuing Noctumancer features; NoctumancerInnateCounterspellUses = if(7>=8,3,if(7>=5,2,if(7>=2,1,0))); NoctumancerEldritchVortexActive = if(7>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 8, name = "Innate counterspell 3/day / +1 arcane", summary = "Tome of Magic p. 139, class level 8: Innate counterspell 3/day; NoctumancerInnateCounterspellUses = if(8>=8,3,if(8>=5,2,if(8>=2,1,0))); NoctumancerEldritchVortexActive = if(8>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 9, name = "Continuing Noctumancer features / +1 arcane", summary = "Tome of Magic p. 139, class level 9: Continuing Noctumancer features; NoctumancerInnateCounterspellUses = if(9>=8,3,if(9>=5,2,if(9>=2,1,0))); NoctumancerEldritchVortexActive = if(9>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+  { level = 10, name = "Eldritch vortex / +1 arcane", summary = "Tome of Magic p. 139, class level 10: Eldritch vortex; NoctumancerInnateCounterspellUses = if(10>=8,3,if(10>=5,2,if(10>=2,1,0))); NoctumancerEldritchVortexActive = if(10>=10,1,0) ; advances the selected arcane track(s).", qualification = "partial", execution = "partial", note = "Boundary: Mystery prerequisites, counterspell targets and the vortex require explicit encounter context; mystery-level advancement does not automatically grant mystery choices." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "NoctumancerInnateCounterspellUses", values = { value = "if(CLASSLEVEL>=8,3,if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=2,1,0)))" } },
+  { at_level = 1, name = "NoctumancerEldritchVortexActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+  { at_level = 1, name = "Mystery advancement", values = { additional_mystery_levels = "CLASSLEVEL" } },
+]
+
+[[classes]]
+id = "Shadowblade"
+name = "Shadowblade"
+zh_name = "影刃客"
+description = "Stealthy martial assassin who cloaks melee weapons in extraplanar shadow to ignore concealment, deny Dexterity, deal bonus shadow damage, strike as melee touch attacks, extend reach, and deliver scaling Sudden Strike."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Move Silently",
+  "TYPE.Profession",
+  "Ride",
+  "Swim",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 5 }, { name = "Hide", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowblade", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "SKILL.Hide", expression = "floor(ClassLevel_shadowblade/2)", bonus_type = "Circumstance", source = { source = "Tome of Magic, p.130", reason = "Shadow and Stealth" } }, source = { source = "Tome of Magic, p.130", reason = "Shadow and Stealth" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowblade", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "SKILL.Move Silently", expression = "floor(ClassLevel_shadowblade/2)", bonus_type = "Circumstance", source = { source = "Tome of Magic, p.130", reason = "Shadow and Stealth" } }, source = { source = "Tome of Magic, p.130", reason = "Shadow and Stealth" } },
+]
+page = 129
+features = [
+  { level = 1, name = "Unseen Weapon (Unerring Strike)", summary = "Wrap wielded melee weapon in shadow; 1/day per class level as a swift action activate an Unseen Weapon strike — Unerring Strike ignores all concealment/total concealment miss chances (Su)." },
+  { level = 2, name = "Shadow and Stealth", summary = "Gain a circumstance bonus equal to 1/2 Shadowblade level on Hide and Move Silently checks (Su)." },
+  { level = 2, name = "Sudden Strike +1d6", summary = "Deal +1d6 precision damage (+1d6 every 2 levels thereafter) when target is denied Dex bonus to AC (stacks with Sneak Attack) (Ex)." },
+  { level = 3, name = "Shadow Vision", summary = "See clearly in shadowy illumination (doubling clear vision range around light sources) (Su)." },
+  { level = 3, name = "Unseen Weapon (Unexpected Strike)", summary = "Unseen Weapon option: deny opponent its Dexterity bonus to AC against your next melee attack (Su)." },
+  { level = 4, name = "Sudden Strike +2d6", summary = "Sudden Strike increases to +2d6 (Ex)." },
+  { level = 5, name = "Unseen Weapon (Ephemeral Weapon)", summary = "Unseen Weapon option: deal +2d6 bonus shadow damage on your next melee attack (Su)." },
+  { level = 6, name = "Sudden Strike +3d6", summary = "Sudden Strike increases to +3d6 (Ex)." },
+  { level = 7, name = "See in Darkness", summary = "See perfectly in any natural or magical darkness, including deeper darkness (Su)." },
+  { level = 7, name = "Unseen Weapon (Shadowy Strike)", summary = "Unseen Weapon option: resolve your next melee attack as a melee touch attack ignoring armor, shield, and natural armor (Su)." },
+  { level = 8, name = "Sudden Strike +4d6", summary = "Sudden Strike increases to +4d6 (Ex)." },
+  { level = 9, name = "Unseen Weapon (Far Shadow)", summary = "Unseen Weapon option: increase melee reach by +10 ft. for 1 round (Su)." },
+  { level = 10, name = "Sudden Strike +5d6", summary = "Sudden Strike reaches +5d6 (Ex)." },
+  { level = 10, name = "Unseen Weapon (Free Action)", summary = "Activate Unseen Weapon strike options as a free action instead of a swift action (still 1/day per class level) (Su)." },
+]
+
+[[classes]]
+id = "Shadowsmith"
+name = "Shadowsmith"
+zh_name = "铸影匠"
+description = "Full-BAB shadow artisan who learns limited Apprentice mysteries and forges solid tools, enhanced weapons, improved-shadow light armor, and shadow-striking blades directly out of darkness."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "Move Silently",
+  "TYPE.Profession",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Craft (Armorsmithing)", is_type = false, min_ranks = 5 }, { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 3 }], min_count = 2 } },
+]
+page = 132
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gain proficiency with simple and martial weapons, light armor, and shields (except tower shields)." },
+  { level = 1, name = "Mysteries Known (1st)", summary = "Learn 1 Apprentice-path mystery (1/day as an arcane spell; requires Int >= 10 + mystery level, save DC 10 + mystery level + Int mod); learn +1 Apprentice mystery at 5th and 9th level." },
+  { level = 1, name = "Touch of Shadow", summary = "1/day per class level (1 min/level): gain +class level bonus on Climb checks and leave no tracks (Su)." },
+  { level = 2, name = "Shroud of Shadow", summary = "1/day per class level (1 min/level): gain +class level bonus on Hide and Move Silently checks (Su)." },
+  { level = 3, name = "Shadow Craft", summary = "1/2 class level/day standard action: pull 1–2 rigid nonmagical weapons or tools weighing up to 2 lb./level from shadow for 1 hour/level (Su)." },
+  { level = 4, name = "Armor of Shadow (+2)", summary = "1/2 class level/day standard action: gain +2 deflection bonus to AC for 10 minutes/level (Su)." },
+  { level = 5, name = "Mysteries Known (2nd)", summary = "Learn a 2nd Apprentice-path mystery." },
+  { level = 5, name = "Widen Shroud", summary = "Expend a Touch of Shadow use to extend Touch of Shadow to up to 1/2 class level allies within 10 ft. (Su)." },
+  { level = 6, name = "Shadow Craft (Enhanced)", summary = "Full-round Craft check (DC 20 + bonus) imbues shadow-crafted weapon or shield with total enhancement bonus equal to class level - 5 (Su)." },
+  { level = 7, name = "Armor of Shadow (+4)", summary = "Armor of Shadow deflection bonus increases to +4 (Su)." },
+  { level = 8, name = "Shadow Craft (Light Armor)", summary = "Forge light armor from shadow that automatically carries the improved shadow armor property (Su)." },
+  { level = 9, name = "Mysteries Known (3rd)", summary = "Learn a 3rd Apprentice-path mystery." },
+  { level = 9, name = "Shadow Craft (Quickened)", summary = "Forge nonmagical shadow items as a swift action and enhanced shadow items as a standard action (Su)." },
+  { level = 10, name = "Armor of Shadow (Swift)", summary = "Activate Armor of Shadow as a swift action (Su)." },
+  { level = 10, name = "Shadow Craft (Shadow Striking)", summary = "Apply the shadow striking (+3 equivalent) weapon property to one magic weapon forged via Shadow Craft (Su)." },
+]
+[classes.magic]
+save_dc_ability = "INT"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+[classes.magic.shadow_magic]
+ability = "INT"
+mysteries_known_by_level = { "1" = 1, "2" = 1, "3" = 1, "4" = 1, "5" = 2, "6" = 2, "7" = 2, "8" = 2, "9" = 3, "10" = 3 }
+uses_per_mystery_by_level = { "1" = 1, "2" = 1, "3" = 1, "4" = 1, "5" = 1, "6" = 1, "7" = 1, "8" = 1, "9" = 1, "10" = 1 }
+max_mystery_level_by_level = { "1" = 1, "2" = 1, "3" = 1, "4" = 1, "5" = 2, "6" = 2, "7" = 2, "8" = 2, "9" = 3, "10" = 3 }
+grade_cast_mode = { apprentice = "arcane" }
+
+# ==============================================================================
+# Shadow Mysteries (69 — pp. 141–153)
+# 9 Fundamentals, 21 Apprentice, 21 Initiate, 18 Master
+# ==============================================================================
+
+# --- Fundamentals of Shadow (9) ---
+
+[[mysteries]]
+id = "Arrow of Dusk"
+name = "Arrow of Dusk"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Evocation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "Ranged touch ray of shadow dealing 2d4 nonlethal damage (x3 critical multiplier)."
+page = 141
+
+[[mysteries]]
+id = "Black Candle"
+name = "Black Candle"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Evocation"
+descriptors = ["Darkness", "Light"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Functions as either light or darkness (chosen upon casting) on one touched object for 1 round/level."
+page = 142
+
+[[mysteries]]
+id = "Caul of Shadow"
+name = "Caul of Shadow"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Abjuration"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Grants +1 deflection bonus to AC, plus +1 per 6 caster levels (max +4 at CL 18th)."
+page = 143
+
+[[mysteries]]
+id = "Liquid Night"
+name = "Liquid Night"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Conjuration"
+subschool = "Creation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "Conjures 1 page's worth of shadow ink (non-spellbook grade) that glows with red or yellow candlelight in darkness until washed away by water."
+page = 147
+
+[[mysteries]]
+id = "Mystic Reflections"
+name = "Mystic Reflections"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Divination"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Detects magical auras within 30 ft. as detect magic for up to 1 round/level."
+page = 147
+
+[[mysteries]]
+id = "Shadow Hood"
+name = "Shadow Hood"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Evocation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "Will negates"
+spell_resistance = false
+summary = "Swirling shadows around a target's head impose -1 penalty on attack rolls and Dexterity-based checks."
+page = 148
+
+[[mysteries]]
+id = "Sight Obscured"
+name = "Sight Obscured"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Illusion"
+subschool = "Glamer"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 round/level (D)"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Grants +5 circumstance bonus on Hide, Sleight of Hand, and other checks concealing physical movements or gestures."
+page = 150
+
+[[mysteries]]
+id = "Umbral Hand"
+name = "Umbral Hand"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "Will negates (object)"
+spell_resistance = false
+summary = "Functions as mage hand (directed as a free action each round) affecting unattended objects or magic items weighing up to 5 lb./level."
+page = 152
+
+[[mysteries]]
+id = "Widened Eyes"
+name = "Widened Eyes"
+path = "Fundamental"
+grade = "fundamental"
+level = 0
+school = "Divination"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "10 minutes/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Grants low-light vision, or doubles existing low-light vision to four times human range."
+page = 153
+
+# --- Apprentice Path Mysteries (21 — Levels 1–3) ---
+
+[[mysteries]]
+id = "Steel Shadows"
+name = "Steel Shadows"
+path = "Cloak of Shadows"
+grade = "apprentice"
+level = 1
+school = "Abjuration"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "10 minutes/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Grants +3 armor bonus and +3 shield bonus to AC with zero weight, ACP, or ASF (ignored by incorporeal attacks)."
+page = 150
+
+[[mysteries]]
+id = "Sight Eclipsed"
+name = "Sight Eclipsed"
+path = "Cloak of Shadows"
+grade = "apprentice"
+level = 2
+school = "Illusion"
+subschool = "Glamer"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Allows attempting Hide checks even while directly observed, as if possessing cover or concealment."
+page = 150
+
+[[mysteries]]
+id = "Sharp Shadows"
+name = "Sharp Shadows"
+path = "Cloak of Shadows"
+grade = "apprentice"
+level = 3
+school = "Abjuration"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = true
+summary = "Foes striking you with unarmed/natural attacks or non-reach melee weapons take 1d6 + 1/CL piercing shadow damage (max +15)."
+page = 150
+
+[[mysteries]]
+id = "Carpet of Shadow"
+name = "Carpet of Shadow"
+path = "Dark Terrain"
+grade = "apprentice"
+level = 1
+school = "Conjuration"
+subschool = "Creation"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Superimposes jagged shadow terrain over one 5-ft. square/level (shapeable), doubling movement costs across affected squares."
+page = 142
+
+[[mysteries]]
+id = "Black Fire"
+name = "Black Fire"
+path = "Dark Terrain"
+grade = "apprentice"
+level = 2
+school = "Evocation"
+descriptors = ["Cold"]
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "Reflex negates"
+spell_resistance = true
+summary = "Ignites shapeable black ground-flames across one 5-ft. square/level dealing 1d6 cold damage per 2 CL to creatures entering or starting turn inside."
+page = 142
+
+[[mysteries]]
+id = "Clinging Darkness"
+name = "Clinging Darkness"
+path = "Dark Terrain"
+grade = "apprentice"
+level = 3
+school = "Conjuration"
+subschool = "Creation"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 minute/level (D)"
+saving_throw = "Reflex negates"
+spell_resistance = true
+summary = "20-ft.-radius emanation of oozing shadow immobilizes creatures inside (Ref negates; full-round action Ref save each round to break free)."
+page = 143
+
+[[mysteries]]
+id = "Voice of Shadow"
+name = "Voice of Shadow"
+path = "Ebon Whispers"
+grade = "apprentice"
+level = 1
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Functions as command against a living creature, or as a necromancy effect dazing an undead or construct for 1 round (Will negates)."
+page = 152
+
+[[mysteries]]
+id = "Congress of Shadows"
+name = "Congress of Shadows"
+path = "Ebon Whispers"
+grade = "apprentice"
+level = 2
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "1 mile/level"
+duration = "Instantaneous"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Delivers a mental message of 5 + CL words to a known/located living creature on the same plane and receives an equal-length reply."
+page = 143
+
+[[mysteries]]
+id = "Flicker"
+name = "Flicker"
+path = "Ebon Whispers"
+grade = "apprentice"
+level = 3
+school = "Conjuration"
+subschool = "Teleportation"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "1/round as an immediate action, teleport up to 5 ft. per 2 CL; teleporting in response to an attack imposes a 50% miss chance on that strike."
+page = 146
+
+[[mysteries]]
+id = "Bend Perspective"
+name = "Bend Perspective"
+path = "Eyes of Darkness"
+grade = "apprentice"
+level = 1
+school = "Divination"
+subschool = "Scrying"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Project visual viewpoint to any line-of-effect spot within 25 ft. + 5 ft./2 CL (movable 10 ft./round at -1 min duration per round moved)."
+page = 142
+
+[[mysteries]]
+id = "Piercing Sight"
+name = "Piercing Sight"
+path = "Eyes of Darkness"
+grade = "apprentice"
+level = 2
+school = "Divination"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Grants see invisibility plus darkvision 60 ft."
+page = 147
+
+[[mysteries]]
+id = "Killing Shadows"
+name = "Killing Shadows"
+path = "Eyes of Darkness"
+grade = "apprentice"
+level = 3
+school = "Transmutation"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "30 ft."
+duration = "Instantaneous"
+saving_throw = "Will half"
+spell_resistance = true
+summary = "30-ft. cone gaze blast dealing 1d8 damage per caster level (max 10d8; Will half)."
+page = 146
+
+[[mysteries]]
+id = "Dusk and Dawn"
+name = "Dusk and Dawn"
+path = "Shutters and Clouds"
+grade = "apprentice"
+level = 1
+school = "Evocation"
+descriptors = ["Darkness", "Light"]
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "10 minutes/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Sets illumination in a 20-ft.-radius emanation to shadowy illumination (raising darkness or dimming bright light; normal darkvision works inside)."
+page = 144
+
+[[mysteries]]
+id = "Shadow Skin"
+name = "Shadow Skin"
+path = "Shutters and Clouds"
+grade = "apprentice"
+level = 2
+school = "Abjuration"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 immediate action"
+range = "Personal"
+duration = "1 round"
+saving_throw = "None"
+spell_resistance = false
+summary = "Immediate action until start of next turn: gain DR 5/magic (CL 1–4), 10/magic (CL 5–9), 10/silver (CL 10–14), 15/silver (CL 15–19), or 15/- (CL 20+)."
+page = 148
+
+[[mysteries]]
+id = "Dancing Shadows"
+name = "Dancing Shadows"
+path = "Shutters and Clouds"
+grade = "apprentice"
+level = 3
+school = "Illusion"
+subschool = "Glamer"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 round/level (D)"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Grants concealment (20% miss chance) to 1 touched creature per 5 CL, or total concealment (50% miss chance) if cast on a single creature (pierced only by true seeing/truth revealed)."
+page = 144
+
+[[mysteries]]
+id = "Life Fades"
+name = "Life Fades"
+path = "Touch of Twilight"
+grade = "apprentice"
+level = 1
+school = "Necromancy"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "Instantaneous"
+saving_throw = "Fortitude partial"
+spell_resistance = true
+summary = "Melee touch deals 1d6 nonlethal damage/CL (max 5d6) and fatigues target for 1 round/CL (Fort negates fatigue; does not stack to exhaustion)."
+page = 146
+
+[[mysteries]]
+id = "Flesh Fails"
+name = "Flesh Fails"
+path = "Touch of Twilight"
+grade = "apprentice"
+level = 2
+school = "Necromancy"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = true
+summary = "Melee touch inflicts 4 Str damage, 4 Dex damage, or 2 Con damage (chosen upon casting; no saving throw)."
+page = 145
+
+[[mysteries]]
+id = "Umbral Touch"
+name = "Umbral Touch"
+path = "Touch of Twilight"
+grade = "apprentice"
+level = 3
+school = "Conjuration"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 minute/level (D)"
+saving_throw = "Fortitude partial"
+spell_resistance = true
+summary = "Arm 1 hand with shadow energy (threatening AoOs): melee touch attacks deal 5d6 damage plus slow (Fort negates slow); each hit expends 1 minute of duration."
+page = 152
+
+[[mysteries]]
+id = "Mesmerizing Shade"
+name = "Mesmerizing Shade"
+path = "Umbral Mind"
+grade = "apprentice"
+level = 1
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round"
+saving_throw = "Will partial"
+spell_resistance = true
+summary = "Dazes one living creature for 1 round (Will negates daze, inflicting -1 penalty on attacks, checks, and saves instead)."
+page = 147
+
+[[mysteries]]
+id = "Thoughts of Shadow"
+name = "Thoughts of Shadow"
+path = "Umbral Mind"
+grade = "apprentice"
+level = 2
+school = "Transmutation"
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 minute/level (D)"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Grants +4 enhancement bonus to Intelligence, Wisdom, or Charisma (chosen upon casting)."
+page = 151
+
+[[mysteries]]
+id = "Afraid of the Dark"
+name = "Afraid of the Dark"
+path = "Umbral Mind"
+grade = "apprentice"
+level = 3
+school = "Illusion"
+subschool = "Shadow"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster", "Shadowsmith"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "Instantaneous"
+saving_throw = "Will half"
+spell_resistance = true
+summary = "Twisted shadow-double clutches one living foe, dealing 1d6 + 1 per 4 CL Wisdom damage (max +5; Will half)."
+page = 141
+
+# --- Initiate Path Mysteries (21 — Levels 4–6) ---
+
+[[mysteries]]
+id = "Warp Spell"
+name = "Warp Spell"
+path = "Black Magic"
+grade = "initiate"
+level = 4
+school = "Abjuration"
+classes = ["Shadowcaster"]
+casting_time = "1 immediate action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "Immediate action opposed CL check: counters an enemy's spell or mystery and grants 1 bonus use of a known Apprentice mystery (usable immediately or within 1 hour)."
+page = 153
+
+[[mysteries]]
+id = "Echo Spell"
+name = "Echo Spell"
+path = "Black Magic"
+grade = "initiate"
+level = 5
+school = "Universal"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "See text"
+saving_throw = "See text"
+spell_resistance = true
+summary = "Remanifests under your control (using your CL and Cha-based DC) any spell or mystery up to 4th level cast by another creature within range on the previous round."
+page = 145
+
+[[mysteries]]
+id = "Flood of Shadow"
+name = "Flood of Shadow"
+path = "Black Magic"
+grade = "initiate"
+level = 6
+school = "Abjuration"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "10 minutes/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "20-ft.-radius spread: non-shadow spells cast inside or into the zone require Spellcraft DC 15 + spell level or fizzle, while mysteries and [Shadow] spells originating inside are automatically Empowered (+50%)."
+page = 146
+
+[[mysteries]]
+id = "Bolster"
+name = "Bolster"
+path = "Body and Soul"
+grade = "initiate"
+level = 4
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "10 minutes/level or until discharged (D)"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Grants touched creature 5 temporary hit points per target Hit Die (max 75 temporary hp)."
+page = 142
+
+[[mysteries]]
+id = "Languor"
+name = "Languor"
+path = "Body and Soul"
+grade = "initiate"
+level = 5
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/2 levels (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Functions either as slow on 1 creature/level or as hold monster on 1 creature (chosen upon casting)."
+page = 146
+
+[[mysteries]]
+id = "Shadow Investiture"
+name = "Shadow Investiture"
+path = "Body and Soul"
+grade = "initiate"
+level = 6
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "Fortitude negates (harmless)"
+spell_resistance = true
+summary = "Grants target cold resistance 15, Evasion, and perfect vision in natural and magical darkness."
+page = 148
+
+[[mysteries]]
+id = "Shadow Evocation"
+name = "Shadow Evocation"
+path = "Dark Reflections"
+grade = "initiate"
+level = 4
+school = "Illusion"
+subschool = "Shadow"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "See text"
+duration = "See text"
+saving_throw = "Will disbelief (if interacted with)"
+spell_resistance = true
+summary = "Functions as shadow evocation, mimicking any Sorcerer/Wizard Evocation spell of 4th level or lower (20% real on disbelief)."
+page = 148
+
+[[mysteries]]
+id = "Feign Life"
+name = "Feign Life"
+path = "Dark Reflections"
+grade = "initiate"
+level = 5
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Animates up to 1 Small object/CL as animate objects, granting all animated objects 20% concealment."
+page = 145
+
+[[mysteries]]
+id = "Shadow Evocation, Greater"
+name = "Shadow Evocation, Greater"
+path = "Dark Reflections"
+grade = "initiate"
+level = 6
+school = "Illusion"
+subschool = "Shadow"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "See text"
+duration = "See text"
+saving_throw = "Will disbelief (if interacted with)"
+spell_resistance = true
+summary = "Functions as greater shadow evocation, mimicking any Sorcerer/Wizard Evocation spell of 6th level or lower (60% real on disbelief)."
+page = 148
+
+[[mysteries]]
+id = "Step into Shadow"
+name = "Step into Shadow"
+path = "Ebon Roads"
+grade = "initiate"
+level = 4
+school = "Conjuration"
+subschool = "Teleportation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Long (400 ft. + 40 ft./level)"
+duration = "Instantaneous"
+saving_throw = "None and Will negates (object)"
+spell_resistance = false
+summary = "Transports you and touched willing creatures via your shadow as dimension door."
+page = 151
+
+[[mysteries]]
+id = "Pass into Shadow"
+name = "Pass into Shadow"
+path = "Ebon Roads"
+grade = "initiate"
+level = 5
+school = "Conjuration"
+subschool = "Teleportation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "Instantaneous"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Functions as plane shift, except destination or origin must be the Plane of Shadow."
+page = 147
+
+[[mysteries]]
+id = "Voyage into Shadow"
+name = "Voyage into Shadow"
+path = "Ebon Roads"
+grade = "initiate"
+level = 6
+school = "Illusion"
+subschool = "Shadow"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 hour/level (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Functions as shadow walk at double overland speed (100 mph), with a DC 30 Knowledge (The Planes) check to arrive at exact destination without shunting."
+page = 153
+
+[[mysteries]]
+id = "Aura of Shade"
+name = "Aura of Shade"
+path = "Elemental Shadows"
+grade = "initiate"
+level = 4
+school = "Abjuration"
+descriptors = ["Cold"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 round/level (D)"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Absorbs up to 12 points of cold damage/CL (max 120) as protection from energy (cold) while adding +1d6 cold damage to target's melee/natural attacks."
+page = 142
+
+[[mysteries]]
+id = "Dark Air or Water"
+name = "Dark Air or Water"
+path = "Elemental Shadows"
+grade = "initiate"
+level = 5
+school = "Transmutation"
+descriptors = ["Air", "Water"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Long (400 ft. + 40 ft./level)"
+duration = "10 minutes/level"
+saving_throw = "Fortitude negates (air) or None (water)"
+spell_resistance = false
+summary = "Functions as either control winds or control water (chosen upon casting)."
+page = 144
+
+[[mysteries]]
+id = "Shadow Storm"
+name = "Shadow Storm"
+path = "Elemental Shadows"
+grade = "initiate"
+level = 6
+school = "Evocation"
+descriptors = ["Cold", "Electricity"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = true
+summary = "Strikes primary target for 1d6/CL (max 20d6, half cold / half electricity) and arcs to up to CL secondary targets within 30 ft. for half damage (Ref half)."
+page = 149
+
+[[mysteries]]
+id = "Shadows Fade"
+name = "Shadows Fade"
+path = "Unbinding Shade"
+grade = "initiate"
+level = 4
+school = "Abjuration"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "Functions as dispel magic (max +10 on dispel checks)."
+page = 150
+
+[[mysteries]]
+id = "Unravel Dweomer"
+name = "Unravel Dweomer"
+path = "Unbinding Shade"
+grade = "initiate"
+level = 5
+school = "Abjuration"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "Instantaneous"
+saving_throw = "See text"
+spell_resistance = false
+summary = "Functions as break enchantment (1 std action casting time) on up to 1 creature/level within 30 ft."
+page = 152
+
+[[mysteries]]
+id = "Shadows Fade, Greater"
+name = "Shadows Fade, Greater"
+path = "Unbinding Shade"
+grade = "initiate"
+level = 6
+school = "Abjuration"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "Functions as greater dispel magic (max +20 on dispel checks)."
+page = 150
+
+[[mysteries]]
+id = "Shadow Vision"
+name = "Shadow Vision"
+path = "Veil of Shadows"
+grade = "initiate"
+level = 4
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "1 round/level (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Target with Int 3+ takes -4 on attacks, saves, ability checks, and skill checks, and treats you as having total concealment (50% miss chance)."
+page = 149
+
+[[mysteries]]
+id = "Curtain of Shadows"
+name = "Curtain of Shadows"
+path = "Veil of Shadows"
+grade = "initiate"
+level = 5
+school = "Transmutation"
+descriptors = ["Cold"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Creates an opaque shapeable wall (one 10-ft. square/level) blocking line of sight and dealing 1d6 cold damage/CL (max 15d6) to creatures passing through."
+page = 143
+
+[[mysteries]]
+id = "Unveil"
+name = "Unveil"
+path = "Veil of Shadows"
+grade = "initiate"
+level = 6
+school = "Divination"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "Instantaneous"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "Immediately ends ability damage, blinded, confused, curses, dazed, dazzled, deafened, diseased, exhausted, fatigued, immobilized, insanity, nauseated, poisoned, sickened, and stunned on touched creature."
+page = 152
+
+# --- Master Path Mysteries (18 — Levels 7–9) ---
+
+[[mysteries]]
+id = "Life Fades, Greater"
+name = "Life Fades, Greater"
+path = "Breath of Twilight"
+grade = "master"
+level = 7
+school = "Necromancy"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "Instantaneous"
+saving_throw = "Fortitude partial"
+spell_resistance = true
+summary = "1 living creature/level in a 20-ft.-radius spread takes 1d6 nonlethal damage/CL (max 20d6) and exhaustion for 1 round/CL (Fort halves damage and reduces exhaustion to fatigue)."
+page = 147
+
+[[mysteries]]
+id = "Flesh Fails, Greater"
+name = "Flesh Fails, Greater"
+path = "Breath of Twilight"
+grade = "master"
+level = 8
+school = "Necromancy"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = true
+summary = "1 living creature/level in a 20-ft.-radius spread takes 6 Str damage, 6 Dex damage, or 4 Con damage (no saving throw)."
+page = 146
+
+[[mysteries]]
+id = "Ephemeral Storm"
+name = "Ephemeral Storm"
+path = "Breath of Twilight"
+grade = "master"
+level = 9
+school = "Evocation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "Instantaneous"
+saving_throw = "Fortitude partial"
+spell_resistance = true
+summary = "1 living creature per 2 CL (within 20 ft. of each other) must make a Fortitude save or die; creatures that save take 5d6 damage."
+page = 145
+
+[[mysteries]]
+id = "Ephemeral Image"
+name = "Ephemeral Image"
+path = "Dark Metamorphosis"
+grade = "master"
+level = 7
+school = "Illusion"
+subschool = "Shadow"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Functions as project image, and your projected shadow duplicate enjoys 20% concealment outside direct sunlight or daylight."
+page = 145
+
+[[mysteries]]
+id = "Umbral Body"
+name = "Umbral Body"
+path = "Dark Metamorphosis"
+grade = "master"
+level = 8
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Transforms you into living shadow, granting the Incorporeal subtype and all incorporeal traits."
+page = 152
+
+[[mysteries]]
+id = "Shadow Time"
+name = "Shadow Time"
+path = "Dark Metamorphosis"
+grade = "master"
+level = 9
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1d4+4 rounds (apparent time)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Functions as time stop, granting 1d4+4 rounds of apparent time."
+page = 149
+
+[[mysteries]]
+id = "Prison of Night"
+name = "Prison of Night"
+path = "Ebon Walls"
+grade = "master"
+level = 7
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "Seals 1 Huge or smaller creature in an opaque, impenetrable shadow cube dealing 1d6 cold damage/round; standard-action Fort save breaks free or inflicts 1d4 Con damage on failure."
+page = 147
+
+[[mysteries]]
+id = "Tomb of Night"
+name = "Tomb of Night"
+path = "Ebon Walls"
+grade = "master"
+level = 8
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "Upgraded prison of night dealing 3d6 cold damage/round and inflicting 1 negative level each time the trapped victim fails a standard-action Fortitude escape attempt."
+page = 151
+
+[[mysteries]]
+id = "Consume Essence"
+name = "Consume Essence"
+path = "Ebon Walls"
+grade = "master"
+level = 9
+school = "Necromancy"
+descriptors = ["Death"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "Instantaneous, then 1 round/level (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Touched living creature dies on failed Will save and immediately rises with the Dark Creature template under your command for 1 round/CL before dying again."
+page = 143
+
+[[mysteries]]
+id = "Truth Revealed"
+name = "Truth Revealed"
+path = "Eyes of the Night Sky"
+grade = "master"
+level = 7
+school = "Divination"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 minute/level (D)"
+saving_throw = "See text"
+spell_resistance = false
+summary = "Grants continuous true seeing, plus 1-minute concentration options duplicating detect alignments/thoughts, zone of truth, analyze dweomer, or legend lore."
+page = 151
+
+[[mysteries]]
+id = "Far Sight"
+name = "Far Sight"
+path = "Eyes of the Night Sky"
+grade = "master"
+level = 8
+school = "Divination"
+subschool = "Scrying"
+classes = ["Shadowcaster"]
+casting_time = "10 minutes"
+range = "See text"
+duration = "1 minute/level (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Functions as greater scrying (10-minute cast) while automatically applying truth revealed through the scrying sensor."
+page = 145
+
+[[mysteries]]
+id = "Reflections of Things to Come"
+name = "Reflections of Things to Come"
+path = "Eyes of the Night Sky"
+grade = "master"
+level = 9
+school = "Divination"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "10 minutes/level or until discharged"
+saving_throw = "None"
+spell_resistance = false
+summary = "Grants Uncanny Dodge, +10 insight on initiative (always act in surprise rounds), and +4 insight to AC; discharge as immediate action to make a hit miss or reroll a failed save."
+page = 148
+
+[[mysteries]]
+id = "Dark Soul"
+name = "Dark Soul"
+path = "Heart and Soul"
+grade = "master"
+level = 7
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 round/level"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Standard action each round: compel one living creature within 30 ft. (Will negates) to immediately make a melee attack against a target in its reach."
+page = 144
+
+[[mysteries]]
+id = "Soul Puppet"
+name = "Soul Puppet"
+path = "Heart and Soul"
+grade = "master"
+level = 8
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "1 day/level (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Controls a touched living creature as dominate monster for 1 day/level via shadowy soul-tendrils."
+page = 150
+
+[[mysteries]]
+id = "Shadow Surge"
+name = "Shadow Surge"
+path = "Heart and Soul"
+grade = "master"
+level = 9
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Dominates up to 1 living creature/level (within 30 ft. of each other) as dominate monster for 1 round."
+page = 149
+
+[[mysteries]]
+id = "Summon Umbral Servant"
+name = "Summon Umbral Servant"
+path = "Shadow Calling"
+grade = "master"
+level = 7
+school = "Conjuration"
+subschool = "Summoning"
+classes = ["Shadowcaster"]
+casting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Summons 1 Huge, 2 Large, or 4 Medium/Small shadow elementals to fight at your command."
+page = 151
+
+[[mysteries]]
+id = "Shadow Plague"
+name = "Shadow Plague"
+path = "Shadow Calling"
+grade = "master"
+level = 8
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium (100 ft. + 10 ft./level)"
+duration = "1 round/level (D)"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Functions as incendiary cloud, except the roiling shadow-fog deals 4d6 cold damage per round."
+page = 148
+
+[[mysteries]]
+id = "Army of Shadow"
+name = "Army of Shadow"
+path = "Shadow Calling"
+grade = "master"
+level = 9
+school = "Conjuration"
+subschool = "Summoning"
+classes = ["Shadowcaster"]
+casting_time = "1 round"
+range = "Close (25 ft. + 5 ft./2 levels)"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Summons 1 Elder, 2 Greater, 4 Huge, or 8 Large shadow elementals for 1 minute/level."
+page = 141
+
+# ==============================================================================
+# Shadow Magic & Metashadow Feats (17 — pp. 136–138)
+# ==============================================================================
+
+[[feats]]
+id = "Empower Mystery"
+name = "Empower Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metashadow" }], excluded = [], min_count = 1 } },
+]
+summary = "1/day cast a mystery as a full-round action with all variable numeric effects increased by +50% (repeatable for extra daily uses)."
+page = 136
+
+[[feats]]
+id = "Enlarge Mystery"
+name = "Enlarge Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+summary = "1/day double the range of a close, medium, or long mystery (repeatable for extra daily uses)."
+page = 136
+
+[[feats]]
+id = "Extend Mystery"
+name = "Extend Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+summary = "1/day cast a mystery as a full-round action with double its normal duration (repeatable for extra daily uses)."
+page = 136
+
+[[feats]]
+id = "Favored Mystery"
+name = "Favored Mystery"
+feat_types = ["General", "Shadow"]
+repeatable = true
+summary = "Choose 1 known mystery: upgrade its casting mode by one step (arcane spell -> spell-like ability, or SLA -> supernatural ability; if already supernatural, gain +1 daily use)."
+page = 136
+requirements = [
+  { variable = { name = "ShadowcasterMysteryLevel", min = 1 } },
+]
+
+[[feats]]
+id = "Greater Path Focus"
+name = "Greater Path Focus"
+feat_types = ["General", "Shadow"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Path Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain an additional +1 caster level and +1 save DC (stacking to +2 total with Path Focus) with mysteries of one chosen shadow path."
+page = 136
+
+[[feats]]
+id = "Line of Shadow"
+name = "Line of Shadow"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metashadow" }], excluded = [], min_count = 2 } },
+]
+summary = "1/day full-round action: cast a non-touch/non-ray mystery without current line of sight or effect against a target seen within Int-mod rounds (+1 save bonus per round out of sight)."
+page = 136
+
+[[feats]]
+id = "Maximize Mystery"
+name = "Maximize Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metashadow" }], excluded = [], min_count = 2 } },
+]
+summary = "1/day cast a mystery as a full-round action with all variable numeric effects maximized."
+page = 136
+
+[[feats]]
+id = "Nocturnal Caster"
+name = "Nocturnal Caster"
+feat_types = ["General", "Shadow"]
+repeatable = true
+summary = "Choose 1 mystery path or school of magic: at night (regardless of ambient light), save DCs of mysteries/spells from that path or school increase by +1."
+page = 137
+
+[[feats]]
+id = "Path Focus"
+name = "Path Focus"
+feat_types = ["General", "Shadow"]
+repeatable = true
+summary = "Choose 1 shadow magic path: gain +1 caster level and +1 save DC when casting mysteries from that path."
+page = 137
+
+[[feats]]
+id = "Quicken Mystery"
+name = "Quicken Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metashadow" }], excluded = [], min_count = 3 } },
+]
+summary = "1/day cast a mystery as a swift action without provoking attacks of opportunity."
+page = 137
+
+[[feats]]
+id = "Reach Mystery"
+name = "Reach Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metashadow" }], excluded = [], min_count = 1 } },
+]
+summary = "1/day convert a touch-range mystery into a 30-ft. ranged touch ray."
+page = 137
+
+[[feats]]
+id = "Shadow Cast"
+name = "Shadow Cast"
+feat_types = ["General", "Shadow"]
+summary = "Designate an adjacent square when casting a spell or using a spell-like ability: if no foe threatens that square, your casting does not provoke attacks of opportunity."
+page = 137
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Shadow Familiar"
+name = "Shadow Familiar"
+feat_types = ["General", "Shadow"]
+requirements = [
+  { variable = { name = "ShadowcasterMysteryLevel", min = 3 } },
+]
+summary = "Summon a familiar (24 hours, 100 gp) possessing the Dark Creature template; mystery-user and arcane spellcaster levels stack for familiar progression."
+page = 138
+
+[[feats]]
+id = "Shadow Reflection"
+name = "Shadow Reflection"
+feat_types = ["General", "Shadow"]
+requirements = [
+  { variable = { name = "ShadowcasterMysteryLevel", min = 3 } },
+]
+summary = "Sight-reliant foes making attacks of opportunity against you suffer a 50% miss chance (requires knowing clinging darkness or dancing shadows)."
+page = 138
+
+[[feats]]
+id = "Shadow Vision"
+name = "Shadow Vision"
+feat_types = ["General", "Shadow"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+]
+summary = "While in shadowy illumination or darkness, spend a move action to sense the count and direction (not exact square) of creatures within 20 ft. also in shadow/darkness (requires bend perspective or truth revealed)."
+page = 138
+
+[[feats]]
+id = "Still Mystery"
+name = "Still Mystery"
+feat_types = ["General", "Metashadow", "Shadow"]
+summary = "Cast arcane-spell mysteries with no somatic components (eliminating arcane spell failure from armor and hiding your shadow's telltale casting gestures)."
+page = 138
+
+[[feats]]
+id = "Unseen Arrow"
+name = "Unseen Arrow"
+feat_types = ["General", "Shadow"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowblade", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Apply Shadowblade Unseen Weapon abilities to thrown and projectile weapons (Far Shadow adds +30 ft. before the first range increment penalty)."
+page = 138
+
+# ==============================================================================
+# Shadow Equipment Modifiers (2) & Magic Items (52 — pp. 154–157)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Weapon ~ Shadow Striking"
+name = "Shadow Striking"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee", "Metal"]
+summary = "+3 weapon bonus: absorbs ambient shadow to automatically attune against a struck creature's alignment-based and material-based damage reduction on subsequent hits. Moderate universal; CL 9th."
+page = 155
+
+[[equipment_modifiers]]
+id = "Armor ~ Shadow Silk"
+name = "Shadow Silk"
+arcane_failure_delta = 0
+type_tags = ["SpecialMaterial", "Armor"]
+item_types = ["Armor"]
+armor_types = ["Light"]
+summary = "Woven shadowstuff fabric for padded (+1,200 gp), leather (+1,450 gp), or hide (+2,200 gp) armor: weighs 1/4 normal, grants +2 competence on Hide and Move Silently, reduces ASF by -5% in shadowy/darkness, and self-repairs 1 hp/round in shadow."
+page = 155
+
+[[equipment]]
+id = "Shadow Silk Padded Armor"
+name = "Shadow Silk Padded Armor"
+cost_gp = 1355.0
+weight_lb = 2.5
+armor_bonus = 1
+max_dex_bonus = 10
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Armor", "Light", "Nonmetal", "Masterwork"]
+slot = "body"
+base_item = "Padded"
+proficiency = "Padded"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } } }, source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } } }, source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } },
+]
+page = 155
+summary = "Masterwork shadow silk padded armor (+1 AC, Max Dex +10, ACP 0, 5% ASF [0% in shadowy/darkness], +2 competence Hide & Move Silently, self-repairs 1 hp/round in shadow)."
+
+[[equipment]]
+id = "Shadow Silk Leather Armor"
+name = "Shadow Silk Leather Armor"
+cost_gp = 1610.0
+weight_lb = 4.0
+armor_bonus = 2
+max_dex_bonus = 8
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal", "Masterwork"]
+slot = "body"
+base_item = "Leather"
+proficiency = "Leather"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } } }, source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } } }, source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } },
+]
+page = 155
+summary = "Masterwork shadow silk leather armor (+2 AC, Max Dex +8, ACP 0, 10% ASF [5% in shadowy/darkness], +2 competence Hide & Move Silently, self-repairs 1 hp/round in shadow)."
+
+[[equipment]]
+id = "Shadow Silk Hide Armor"
+name = "Shadow Silk Hide Armor"
+cost_gp = 2365.0
+weight_lb = 5.5
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Nonmetal", "Masterwork"]
+slot = "body"
+base_item = "Hide"
+proficiency = "Hide"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } } }, source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } } }, source = { source = "Tome of Magic, p.155", reason = "Shadow Silk" } },
+]
+page = 155
+summary = "Masterwork shadow silk hide armor (Light armor category; +3 AC, Max Dex +6, ACP -2, 20% ASF [15% in shadowy/darkness], +2 competence Hide & Move Silently, self-repairs 1 hp/round in shadow)."
+
+# --- Shadow Magic Staffs (9 — p. 154) ---
+
+[[equipment]]
+id = "Shadow Magic Staff (One Apprentice Path)"
+name = "Shadow Magic Staff (One Apprentice Path)"
+cost_gp = 30000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 3 mysteries of one Apprentice shadow path (1st-level costs 1 charge, 2nd costs 1, 3rd costs 2). Moderate shadow; CL 8th."
+
+[[equipment]]
+id = "Shadow Magic Staff (One Initiate Path)"
+name = "Shadow Magic Staff (One Initiate Path)"
+cost_gp = 48469.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 3 mysteries of one Initiate shadow path. Moderate shadow; CL 11th."
+
+[[equipment]]
+id = "Shadow Magic Staff (One Master Path)"
+name = "Shadow Magic Staff (One Master Path)"
+cost_gp = 69375.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 3 mysteries of one Master shadow path. Strong shadow; CL 17th."
+
+[[equipment]]
+id = "Shadow Magic Staff (Two Apprentice Paths)"
+name = "Shadow Magic Staff (Two Apprentice Paths)"
+cost_gp = 49500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 6 mysteries of two Apprentice shadow paths. Moderate shadow; CL 8th."
+
+[[equipment]]
+id = "Shadow Magic Staff (Two Initiate Paths)"
+name = "Shadow Magic Staff (Two Initiate Paths)"
+cost_gp = 81318.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 6 mysteries of two Initiate shadow paths. Moderate shadow; CL 11th."
+
+[[equipment]]
+id = "Shadow Magic Staff (Two Master Paths)"
+name = "Shadow Magic Staff (Two Master Paths)"
+cost_gp = 115313.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 6 mysteries of two Master shadow paths. Strong shadow; CL 17th."
+
+[[equipment]]
+id = "Shadow Magic Staff (One Apprentice and One Initiate Path)"
+name = "Shadow Magic Staff (One Apprentice and One Initiate Path)"
+cost_gp = 74690.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 6 mysteries of one Apprentice path and one Initiate path. Moderate shadow; CL 11th."
+
+[[equipment]]
+id = "Shadow Magic Staff (One Apprentice and One Master Path)"
+name = "Shadow Magic Staff (One Apprentice and One Master Path)"
+cost_gp = 104063.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 6 mysteries of one Apprentice path and one Master path. Strong shadow; CL 17th."
+
+[[equipment]]
+id = "Shadow Magic Staff (One Initiate and One Master Path)"
+name = "Shadow Magic Staff (One Initiate and One Master Path)"
+cost_gp = 112500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff", "Shadow"]
+page = 154
+summary = "50 charges: contains all 6 mysteries of one Initiate path and one Master path. Strong shadow; CL 17th."
+
+# --- Metashadow Rods (24 — pp. 154–155) ---
+
+[[equipment]]
+id = "Metashadow Rod, Empower (Lesser)"
+name = "Metashadow Rod, Empower (Lesser)"
+cost_gp = 9000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Empower Mystery to Apprentice (1st–3rd) mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Empower"
+name = "Metashadow Rod, Empower"
+cost_gp = 32500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Empower Mystery to mysteries up to 6th level (Apprentice or Initiate). Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Empower (Greater)"
+name = "Metashadow Rod, Empower (Greater)"
+cost_gp = 73000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Empower Mystery to mysteries up to 9th level (any grade). Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Enlarge (Lesser)"
+name = "Metashadow Rod, Enlarge (Lesser)"
+cost_gp = 3000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Enlarge Mystery to Apprentice (1st–3rd) mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Enlarge"
+name = "Metashadow Rod, Enlarge"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Enlarge Mystery to mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Enlarge (Greater)"
+name = "Metashadow Rod, Enlarge (Greater)"
+cost_gp = 24500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Enlarge Mystery to mysteries up to 9th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Extend (Lesser)"
+name = "Metashadow Rod, Extend (Lesser)"
+cost_gp = 3000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Extend Mystery to Apprentice (1st–3rd) mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Extend"
+name = "Metashadow Rod, Extend"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Extend Mystery to mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Extend (Greater)"
+name = "Metashadow Rod, Extend (Greater)"
+cost_gp = 24500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Extend Mystery to mysteries up to 9th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Line of Shadow (Lesser)"
+name = "Metashadow Rod, Line of Shadow (Lesser)"
+cost_gp = 14000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Line of Shadow to Apprentice (1st–3rd) mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Line of Shadow"
+name = "Metashadow Rod, Line of Shadow"
+cost_gp = 54000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Line of Shadow to mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Line of Shadow (Greater)"
+name = "Metashadow Rod, Line of Shadow (Greater)"
+cost_gp = 121500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Line of Shadow to mysteries up to 9th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Maximize (Lesser)"
+name = "Metashadow Rod, Maximize (Lesser)"
+cost_gp = 14000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Maximize Mystery to Apprentice (1st–3rd) mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Maximize"
+name = "Metashadow Rod, Maximize"
+cost_gp = 54000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Maximize Mystery to mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Maximize (Greater)"
+name = "Metashadow Rod, Maximize (Greater)"
+cost_gp = 121500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 154
+summary = "3/day apply Maximize Mystery to mysteries up to 9th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Quicken (Lesser)"
+name = "Metashadow Rod, Quicken (Lesser)"
+cost_gp = 35500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Quicken Mystery to Apprentice (1st–3rd) mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Quicken"
+name = "Metashadow Rod, Quicken"
+cost_gp = 75500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Quicken Mystery to mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Quicken (Greater)"
+name = "Metashadow Rod, Quicken (Greater)"
+cost_gp = 170000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Quicken Mystery to mysteries up to 9th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Reach (Lesser)"
+name = "Metashadow Rod, Reach (Lesser)"
+cost_gp = 14000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Reach Mystery to Apprentice (1st–3rd) touch mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Reach"
+name = "Metashadow Rod, Reach"
+cost_gp = 54000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Reach Mystery to touch mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Reach (Greater)"
+name = "Metashadow Rod, Reach (Greater)"
+cost_gp = 121500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Reach Mystery to touch mysteries up to 9th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Still (Lesser)"
+name = "Metashadow Rod, Still (Lesser)"
+cost_gp = 3000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Still Mystery to Apprentice (1st–3rd) arcane mysteries. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Still"
+name = "Metashadow Rod, Still"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Still Mystery to arcane mysteries up to 6th level. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Metashadow Rod, Still (Greater)"
+name = "Metashadow Rod, Still (Greater)"
+cost_gp = 24500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod", "Shadow"]
+page = 155
+summary = "3/day apply Still Mystery to arcane mysteries up to 9th level. Strong universal; CL 17th."
+
+# --- Shadow Wondrous Items & Rings (16 — pp. 156–157) ---
+
+[[equipment]]
+id = "Collar of Umbral Metamorphosis"
+name = "Collar of Umbral Metamorphosis"
+cost_gp = 10800.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "Command up to 10 minutes/day (divisible into 1-minute increments): grants the wearer the Dark Creature template (+10 ft. speed, darkvision 60 ft., cold resistance 10, +8 Hide, +6 Move Silently, Hide in Plain Sight). Moderate transmutation; CL 7th."
+
+[[equipment]]
+id = "Collar of Umbral Metamorphosis (Continuous)"
+name = "Collar of Umbral Metamorphosis (Continuous)"
+cost_gp = 22000.0
+weight_lb = 1.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "Continuously grants the wearer the Dark Creature template (+10 ft. speed, darkvision 60 ft., cold resistance 10, +8 Hide, +6 Move Silently, Hide in Plain Sight). Strong transmutation; CL 14th."
+
+[[equipment]]
+id = "Dark Lantern"
+name = "Dark Lantern"
+cost_gp = 2000.0
+weight_lb = 2.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "Command word: projects shadowy illumination in a 30-ft. cone or 20-ft. radius (overriding normal bright light or pitch darkness) for up to 1 hour/day. Faint evocation; CL 3rd."
+
+[[equipment]]
+id = "Gem of Night"
+name = "Gem of Night"
+cost_gp = 1500.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "Black onyx gem granting 1/day black candle and +2 competence bonus on Hide checks while carried in shadowy illumination or darkness. Faint evocation/illusion; CL 3rd."
+
+[[equipment]]
+id = "Orb of Shadow (1st Level)"
+name = "Orb of Shadow (1st Level)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "Pearl-like shadow orb: 1/day grants a Shadowcaster 1 extra daily use of a known 1st-level mystery (comparable to pearl of power). Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (2nd Level)"
+name = "Orb of Shadow (2nd Level)"
+cost_gp = 4000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 2nd-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (3rd Level)"
+name = "Orb of Shadow (3rd Level)"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 3rd-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (4th Level)"
+name = "Orb of Shadow (4th Level)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 4th-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (5th Level)"
+name = "Orb of Shadow (5th Level)"
+cost_gp = 25000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 5th-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (6th Level)"
+name = "Orb of Shadow (6th Level)"
+cost_gp = 36000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 6th-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (7th Level)"
+name = "Orb of Shadow (7th Level)"
+cost_gp = 49000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 7th-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (8th Level)"
+name = "Orb of Shadow (8th Level)"
+cost_gp = 64000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 8th-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (9th Level)"
+name = "Orb of Shadow (9th Level)"
+cost_gp = 81000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use of a known 9th-level mystery. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Orb of Shadow (Two Mysteries)"
+name = "Orb of Shadow (Two Mysteries)"
+cost_gp = 70000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+page = 156
+summary = "1/day grants a Shadowcaster 1 extra daily use each of two known mysteries of 6th level or lower. Strong universal; CL 17th."
+
+[[equipment]]
+id = "Ring of Nullification"
+name = "Ring of Nullification"
+cost_gp = 3200.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring", "Shadow"]
+page = 157
+summary = "1/day automatically absorbs up to 10 points of cold damage OR negates 1 point of ability damage from a single attack. Faint abjuration; CL 5th."
+
+[[equipment]]
+id = "Shroud of Night"
+name = "Shroud of Night"
+cost_gp = 10160.0
+weight_lb = 0.0
+slot = "body"
+type_tags = ["Magic", "Wondrous", "Shadow"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Tome of Magic, p.157", reason = "Shroud of Night" } } }, source = { source = "Tome of Magic, p.157", reason = "Shroud of Night" } },
+]
+page = 157
+summary = "Shadowy cloak/robe granting +5 competence bonus on Hide checks, protection from sunlight dazzle/vulnerability, and 20% concealment while in shadowy illumination. Moderate illusion; CL 7th."
+
+# ==============================================================================
+# Shadow Template (1) & Monsters (8 — pp. 158–167)
+# ==============================================================================
+
+[[templates]]
+id = "Dark Creature"
+name = "Dark Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+subtypes = ["Extraplanar"]
+vision = ["Darkvision (60 ft.)", "Superior Low-Light Vision"]
+type_tags = ["Template", "Inherited", "Shadow"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, source = { source = "Tome of Magic, p.158", reason = "Dark Creature Hide bonus" } } }, source = { source = "Tome of Magic, p.158", reason = "Dark Creature Hide bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 6, denominator = 1 }, source = { source = "Tome of Magic, p.158", reason = "Dark Creature Move Silently bonus" } } }, source = { source = "Tome of Magic, p.158", reason = "Dark Creature Move Silently bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Hide in Plain Sight (Ex)" }, source = { source = "Tome of Magic, p.158", reason = "Hide while observed except in natural daylight or daylight spell" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Tome of Magic, p.158", reason = "Dark Creature cold resistance" } },
+]
+summary = "Plane of Shadow inherited/acquired template (Extraplanar on Material Plane): +10 ft. to all movement modes, darkvision 60 ft., superior low-light vision (4x), cold resistance 10, +8 Hide, +6 Move Silently, and extraordinary Hide in Plain Sight outside natural daylight or a daylight spell. CR +1; LA +1."
+page = 158
+
+[[races]]
+id = "Ephemeral Hangman"
+name = "Ephemeral Hangman"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 10, INT = -2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.160", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.160", reason = "Natural armor" } },
+]
+summary = "Large Extraplanar Aberration (CR 7; Space/Reach 10 ft./10 ft. [20 ft. in shadow]). Attacks: 4 tendrils (1d8+6 plus slow and improved grab/strangle) and bite (1d6+3). Hide in Plain Sight, shadow mysteries (Sp), cold resistance 10."
+page = 160
+
+[[races]]
+id = "Khayal"
+name = "Khayal"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 4, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+summary = "Medium Extraplanar Outsider genie of the Plane of Shadow (CR 6; fly 50 ft. perfect). Wields scimitar and shadow-illusion SLAs (disguise self, major image, plane shift, shadow walk), Sneak Attack +2d6, Hide in Plain Sight, cold resistance 10, telepathy 100 ft."
+page = 162
+
+[[races]]
+id = "Shadow Elemental (Small)"
+name = "Shadow Elemental, Small"
+size = "S"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 2, CON = 2, INT = -6 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+summary = "Small Incorporeal Extraplanar Elemental (CR 1; fly 30 ft. perfect). Incorporeal touch (1d4 plus 1d4 cold), Dusk and Dawn (3/day), Shadow Mastery (+1 attack/damage in darkness/shadow), elemental and incorporeal traits."
+page = 165
+
+[[races]]
+id = "Shadow Elemental (Medium)"
+name = "Shadow Elemental, Medium"
+size = "M"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 4, INT = -6 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+summary = "Medium Incorporeal Extraplanar Elemental (CR 3; fly 40 ft. perfect). Incorporeal touch (1d6 plus 1d6 cold), Dusk and Dawn (3/day), Shadow Mastery, elemental and incorporeal traits."
+page = 165
+
+[[races]]
+id = "Shadow Elemental (Large)"
+name = "Shadow Elemental, Large"
+size = "L"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 10, CON = 6, INT = -4 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+summary = "Large Incorporeal Extraplanar Elemental (CR 5; fly 40 ft. perfect; Space/Reach 10 ft./10 ft.). 2 incorporeal touches (2d6 plus 2d6 cold), Dusk and Dawn, Shadow Mastery, DR 5/-, elemental and incorporeal traits."
+page = 165
+
+[[races]]
+id = "Shadow Elemental (Huge)"
+name = "Shadow Elemental, Huge"
+size = "H"
+speed_feet = 50
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 14, CON = 8, INT = -4 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+summary = "Huge Incorporeal Extraplanar Elemental (CR 7; fly 50 ft. perfect; Space/Reach 15 ft./15 ft.). 2 incorporeal touches (2d8 plus 2d8 cold), Dusk and Dawn, Shadow Mastery, DR 5/-, elemental and incorporeal traits."
+page = 165
+
+[[races]]
+id = "Shadow Elemental (Greater)"
+name = "Shadow Elemental, Greater"
+size = "H"
+speed_feet = 50
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 16, CON = 10, INT = -2 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+summary = "Huge Incorporeal Extraplanar Elemental (CR 9; fly 50 ft. perfect; Space/Reach 15 ft./15 ft.). 2 incorporeal touches (2d10 plus 2d10 cold), Dusk and Dawn, Shadow Mastery, DR 10/-, elemental and incorporeal traits."
+page = 165
+
+[[races]]
+id = "Shadow Elemental (Elder)"
+name = "Shadow Elemental, Elder"
+size = "H"
+speed_feet = 60
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 18, CON = 10 }
+vision = ["Darkvision (60 ft.)", "Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+summary = "Huge Incorporeal Extraplanar Elemental (CR 11; fly 60 ft. perfect; Space/Reach 15 ft./15 ft.). 2 incorporeal touches (2d10 plus 3d8 cold), Dusk and Dawn, Shadow Mastery, DR 10/-, elemental and incorporeal traits."
+page = 165

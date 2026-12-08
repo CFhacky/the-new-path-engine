@@ -1,0 +1,400 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chaositech (Malhavoc Press, 3.5e) — Skill, Feat, Intrinsic Implants & Sscree
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chaositech Craft Subskill & Surgical Feat (pp. 11–12)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Chaositech)"
+name = "Craft (Chaositech)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Craft"]
+page = 12
+
+[[feats]]
+id = "Chaos Surgery"
+name = "Chaos Surgery"
+feat_types = ["General", "ItemCreation"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Craft (Chaositech)", is_type = false, min_ranks = 5 },
+    { name = "Heal", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+]
+summary = "Surgically implant intrinsic chaositech organs, lacings, and grafts into living hosts using Craft (Chaositech) and Heal."
+page = 11
+
+# ------------------------------------------------------------------------------
+# Section 2: Intrinsic Chaositech Implants & Grafts (32, pp. 42–53)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Chaositech - Arachnid Covey"
+name = "Chaositech - Arachnid Covey"
+cost_gp = 6500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Subdermal spider-sac implant (max 1): command tiny spiders to swarm a touched Huge or smaller foe (-2 circumstance on attacks, saves, and checks on failed Will DC 16; after 1 round, Fort DC 16 poison deals 1 Dex/1 Dex)."
+page = 44
+
+[[equipment]]
+id = "Chaositech - Back-Up Organ"
+name = "Chaositech - Back-Up Organ"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft", "Consumable"]
+summary = "Parasitic slug-like internal implant (max 1, single-use): when a single wound exceeds your massive damage threshold, instantly heals that wound completely and negates the massive damage save."
+page = 44
+
+[[equipment]]
+id = "Chaositech - Bone Lacing"
+name = "Chaositech - Bone Lacing"
+cost_gp = 95000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Inherent", source = { source = "Chaositech p.45", reason = "Bone Lacing" } } }, source = { source = "Chaositech p.45", reason = "Bone Lacing" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "HP", operation = "add", value = { numerator = 20, denominator = 1 }, source = { source = "Chaositech p.45", reason = "Bone Lacing" } } }, source = { source = "Chaositech p.45", reason = "Bone Lacing" } },
+]
+summary = "Four-stage metallic and living-tissue skeletal reinforcement granting a +2 inherent bonus to Strength, +20 bonus hit points, and DR 10/slashing or piercing (applies against bludgeoning, crushing, and falling damage)."
+page = 45
+
+[[equipment]]
+id = "Chaositech - Breathers"
+name = "Chaositech - Breathers"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Throat-implanted respiratory organs that filter all toxic gases, granting complete immunity to inhaled poisons and dangerous inhalant attacks (does not allow water breathing)."
+page = 45
+
+[[equipment]]
+id = "Chaositech - Disease Destroyer"
+name = "Chaositech - Disease Destroyer"
+cost_gp = 4500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Pericardial bio-organ that automatically destroys any virulent disease entering your bloodstream (no save required); lives 6 months or up to 20 activations before withering."
+page = 45
+
+[[equipment]]
+id = "Chaositech - Dragon"
+name = "Chaositech - Dragon"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "3-ft. draconic head-and-neck shoulder/back graft: bite for 1d6 damage (20/x2, no Str bonus; -5 on all attacks if used in a full attack), and 3/day breathe a 50-ft. line of fire dealing 5d6 fire damage (Reflex DC 15 half)."
+page = 45
+
+[[equipment]]
+id = "Chaositech - Emitter"
+name = "Chaositech - Emitter"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Chest/body emitter mount for a Large or larger host (max 1; +6,000 gp to conceal, Search DC 25): wield an implanted chaositech emitter as a standard action, taking 1d4 self-damage per firing."
+page = 46
+
+[[equipment]]
+id = "Chaositech - Extra Spine"
+name = "Chaositech - Extra Spine"
+cost_gp = 110000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "Chaositech p.46", reason = "Extra Spine" } } }, source = { source = "Chaositech p.46", reason = "Extra Spine" } },
+]
+summary = "Secondary spinal column surgically grafted alongside the host's spine (max 1), granting a +4 inherent bonus to Strength."
+page = 46
+
+[[equipment]]
+id = "Chaositech - Fleshworkers"
+name = "Chaositech - Fleshworkers"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Microscopic symbiotic blood-organisms (max 1 fleshworker set): fast-heal 1 lethal HP per character level every hour and 1 nonlethal damage per character level every 5 minutes (cannot regrow lost limbs)."
+page = 46
+
+[[equipment]]
+id = "Chaositech - Fleshworkers (Efficient)"
+name = "Chaositech - Fleshworkers (Efficient)"
+cost_gp = 90000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "High-potency symbiotic blood-organisms (max 1 fleshworker set): grants fast healing 1 (heal 1 hit point per round; cannot regrow severed limbs)."
+page = 46
+
+[[equipment]]
+id = "Chaositech - Gills"
+name = "Chaositech - Gills"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Artificial neck/windpipe gill organs allowing an air-breathing host to breathe underwater indefinitely as well as in air."
+page = 47
+
+[[equipment]]
+id = "Chaositech - Headclamp"
+name = "Chaositech - Headclamp"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Temple neural socket (max 2): lets non-intrinsic chaositech devices plug directly into your brain for mental control and sensory feedback (cord AC 14 + Dex, hardness 1, 5 hp; Str DC 8 pulls free, Craft [Chaositech] DC 18 repairs)."
+page = 47
+
+[[equipment]]
+id = "Chaositech - Heart Plug"
+name = "Chaositech - Heart Plug"
+cost_gp = 500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Dual-valve cardiac implant triggered mentally or by a master control device within 500 ft. (no line of sight needed); opening the valves drains 25% max HP per round and kills the host in 1d3+1 rounds."
+page = 47
+
+[[equipment]]
+id = "Chaositech - Heart Regulator"
+name = "Chaositech - Heart Regulator"
+cost_gp = 22000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Cardiac/adrenal regulator: 5/day surge (max 1/round) grants an extra move action, +2 damage on melee attacks, and +1 dodge bonus to AC for that round."
+page = 48
+
+[[equipment]]
+id = "Chaositech - Horn"
+name = "Chaositech - Horn"
+cost_gp = 3000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Bone-and-steel combat horn implanted on the head, shoulder, or arm: natural gore attack scaled by host size (standard action, or part of a full attack with a -5 penalty on all attacks)."
+page = 48
+
+[[equipment]]
+id = "Chaositech - Invader Garrison"
+name = "Chaositech - Invader Garrison"
+cost_gp = 18000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Chest bio-hive (1/day): touch infects target after 1 round (Fort DC 15 negates) for 8 hours; within 100 ft. gain +6 competence on Bluff/Diplomacy/Intimidate vs. target (Will DC 15), track direction/condition, or sacrifice invaders for 1d4 Con damage (Fort DC 15 half)."
+page = 48
+
+[[equipment]]
+id = "Chaositech - Misting Spray (Acid)"
+name = "Chaositech - Misting Spray (Acid)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Wrist/fingertip sac and nozzle: 5/day standard action sprays an adjacent 10-ft. cloud of acidic mist dealing 3d6 acid damage (Reflex DC 15 half; disperses in 1 round)."
+page = 49
+
+[[equipment]]
+id = "Chaositech - Misting Spray (Confusion)"
+name = "Chaositech - Misting Spray (Confusion)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Wrist/fingertip sac and nozzle: 5/day standard action sprays an adjacent 10-ft. dark mind-affecting cloud lasting 1d4 rounds (blocks sight/grants total concealment; Fort DC 15 or dazed 1d4 rounds)."
+page = 49
+
+[[equipment]]
+id = "Chaositech - Misting Spray (Sleep)"
+name = "Chaositech - Misting Spray (Sleep)"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Wrist/fingertip sac and nozzle: 5/day standard action sprays an adjacent 10-ft. soporific mist (Fort DC 15 or fall into normal slumber for 10 + 1d4 rounds; disperses in 1 round)."
+page = 49
+
+[[equipment]]
+id = "Chaositech - Muscle Lacing"
+name = "Chaositech - Muscle Lacing"
+cost_gp = 165000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Inherent", source = { source = "Chaositech p.49", reason = "Muscle Lacing" } } }, source = { source = "Chaositech p.49", reason = "Muscle Lacing" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Inherent", source = { source = "Chaositech p.49", reason = "Muscle Lacing" } } }, source = { source = "Chaositech p.49", reason = "Muscle Lacing" } },
+]
+summary = "Four-operation organic/inorganic myofibril lacing granting a +4 inherent bonus to Strength and a +2 inherent bonus to Constitution."
+page = 49
+
+[[equipment]]
+id = "Chaositech - Pocket"
+name = "Chaositech - Pocket"
+cost_gp = 400.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Concealed fleshy pouch grafted onto the leg, hip, torso, or back that hides flat items up to 6 inches across (Search DC 20 to detect)."
+page = 50
+
+[[equipment]]
+id = "Chaositech - Poison Neutralizer"
+name = "Chaositech - Poison Neutralizer"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Pericardial antitoxin organ that automatically neutralizes any poison entering your bloodstream (no save required); lives 6 months or up to 20 activations before withering."
+page = 50
+
+[[equipment]]
+id = "Chaositech - Psionic Tendrils"
+name = "Chaositech - Psionic Tendrils"
+cost_gp = 32000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Cranial/chin tendrils: standard-action melee touch attaches filaments to an adjacent living Int 2+ target (Fort DC 18 negates), letting you implant a suggestion or probe 10-word answers 1/round (Will DC 18 resists; taking damage severs link)."
+page = 50
+
+[[equipment]]
+id = "Chaositech - Serpent"
+name = "Chaositech - Serpent"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "3-ft. fanged serpent shoulder/back graft: bite for 1d6 damage (20/x2, no Str bonus; -5 on all attacks if used in a full attack), plus 6/day venom (Fort DC 14, 1d3 Con/1d3 Con)."
+page = 51
+
+[[equipment]]
+id = "Chaositech - Spinal Clamp"
+name = "Chaositech - Spinal Clamp"
+cost_gp = 2500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Lower-spine power socket (max 1): full-round action connects a non-intrinsic chaositech device to run on your life force instead of chaotic failure (costs 1d2 Con on hookup and 1 Con per chaotic-failure check avoided)."
+page = 51
+
+[[equipment]]
+id = "Chaositech - Stamina Booster"
+name = "Chaositech - Stamina Booster"
+cost_gp = 55000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Inherent", source = { source = "Chaositech p.51", reason = "Stamina Booster" } } }, source = { source = "Chaositech p.51", reason = "Stamina Booster" } },
+]
+summary = "Neck-implanted chemical-nutrient gland continually fortifying health and endurance, granting a +2 inherent bonus to Constitution."
+page = 51
+
+[[equipment]]
+id = "Chaositech - Tail"
+name = "Chaositech - Tail"
+cost_gp = 7500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Chaositech p.52", reason = "Tail" } } }, source = { source = "Chaositech p.52", reason = "Tail" } },
+]
+summary = "3-ft. prehensile muscular tail (max 1): grants +4 competence bonus on Balance and Climb checks and can make off-hand whip-like attacks against adjacent foes while hands remain occupied."
+page = 52
+
+[[equipment]]
+id = "Chaositech - Tail (Poisonous)"
+name = "Chaositech - Tail (Poisonous)"
+cost_gp = 12500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance,Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Chaositech p.52", reason = "Tail (Poisonous)" } } }, source = { source = "Chaositech p.52", reason = "Tail (Poisonous)" } },
+]
+summary = "Prehensile tail (+4 competence on Balance and Climb, adjacent off-hand whip attack) tipped with a venomous stinger delivering poison up to 6/day."
+page = 52
+
+[[equipment]]
+id = "Chaositech - Tentacle"
+name = "Chaositech - Tentacle"
+cost_gp = 11000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Chaositech p.52", reason = "Tentacle" } } }, source = { source = "Chaositech p.52", reason = "Tentacle" } },
+]
+summary = "3-ft. muscular grasping tentacle on shoulder, hip, or arm (max 2): grants +4 competence on Climb checks and can hold a shield or wield a light weapon for normal off-hand attacks."
+page = 52
+
+[[equipment]]
+id = "Chaositech - Translator"
+name = "Chaositech - Translator"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Auditory-telepathic neck organ allowing you to understand the meaning of any spoken language uttered by a speaker who understands what they are saying (does not grant speaking or reading)."
+page = 52
+
+[[equipment]]
+id = "Chaositech - Vigor Organ"
+name = "Chaositech - Vigor Organ"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Abdominal chemical gland: 1/day mental command grants a +4 enhancement bonus to Strength and a +2 enhancement bonus to Constitution for 1 minute."
+page = 53
+
+[[equipment]]
+id = "Chaositech - Web Spinneret"
+name = "Chaositech - Web Spinneret"
+cost_gp = 14000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Chaositech", "Graft"]
+summary = "Concealed wrist spinneret (Search DC 25 to spot): 4/day spray spidersilk functioning as a web spell (CL 5th, DC 14)."
+page = 53
+
+# ------------------------------------------------------------------------------
+# Section 3: Chaositech Monsters (1, p. 105)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Sscree"
+name = "Sscree"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, INT = -4, WIS = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/law"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Chaositech p.105", reason = "Natural armor" } } }, source = { source = "Chaositech p.105", reason = "Natural armor" } },
+]
+summary = "Medium chaotic extraplanar three-armed outsider (CR 5; 6d8 RHD). Primary bite (1d6) + 2 secondary bites (1d4), acid spittle & acid streams, DR 10/law, SR 18, resistance 20 to all 5 energy types, immune to fear/stun/daze, takes +50% damage from force effects; bonus feats Alertness, Iron Will, Multiattack."
+page = 105

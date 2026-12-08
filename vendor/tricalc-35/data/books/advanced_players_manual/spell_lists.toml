@@ -1,0 +1,295 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Advanced Player's Manual (Green Ronin Publishing, 2005)
+# Chapter 8: Core PHB Spell List Extensions for Eldritch Weaver, Evangelist,
+# Spellmaster, Thanemage & Warpriest (pp. 112–125)
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, Spellmaster = 1 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, "Evangelist (Advanced Player's Manual)" = 1, Spellmaster = 1 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Shocking Grasp"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, Spellmaster = 1 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, Spellmaster = 1 }
+page = 115
+
+[[spell_list_extensions]]
+spell = "Mage Armor"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, Spellmaster = 1 }
+page = 120
+
+[[spell_list_extensions]]
+spell = "Shield"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, Spellmaster = 1 }
+page = 119
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, "Warpriest (Advanced Player's Manual)" = 1, Spellmaster = 1 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Thanemage = 1, "Warpriest (Advanced Player's Manual)" = 1, Spellmaster = 1 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, "Evangelist (Advanced Player's Manual)" = 1, Spellmaster = 1 }
+page = 116
+
+[[spell_list_extensions]]
+spell = "Identify"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 1, Spellmaster = 1 }
+page = 116
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 1, "Warpriest (Advanced Player's Manual)" = 1, Spellmaster = 1 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 1, "Warpriest (Advanced Player's Manual)" = 1, Spellmaster = 1 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Spellmaster = 2 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Gust of Wind"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Spellmaster = 2 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Scorching Ray"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Thanemage = 2, Spellmaster = 2 }
+page = 115
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Thanemage = 2, "Warpriest (Advanced Player's Manual)" = 2, Spellmaster = 2 }
+page = 118
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Thanemage = 2, Spellmaster = 2 }
+page = 113
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Thanemage = 2, "Warpriest (Advanced Player's Manual)" = 2, Spellmaster = 2 }
+page = 118
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 2, Thanemage = 2, Spellmaster = 2 }
+page = 116
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 2, "Warpriest (Advanced Player's Manual)" = 2, Spellmaster = 2 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Fly"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 3, Thanemage = 3, Spellmaster = 3 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Wind Wall"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 3, "Warpriest (Advanced Player's Manual)" = 3, Spellmaster = 3 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Fireball"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 3, Thanemage = 3, Spellmaster = 3 }
+page = 115
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 3, Thanemage = 3, Spellmaster = 3 }
+page = 113
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 3, Thanemage = 3, "Warpriest (Advanced Player's Manual)" = 3, Spellmaster = 3 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Arcane Sight"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 3, Spellmaster = 3 }
+page = 116
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 3, "Warpriest (Advanced Player's Manual)" = 3, Spellmaster = 3 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 3, "Warpriest (Advanced Player's Manual)" = 3, Spellmaster = 3 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 4, Thanemage = 4, Spellmaster = 4 }
+page = 113
+
+[[spell_list_extensions]]
+spell = "Fire Shield"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 4, Thanemage = 4, "Warpriest (Advanced Player's Manual)" = 4, Spellmaster = 4 }
+page = 115
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 4, Thanemage = 4, Spellmaster = 4 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Solid Fog"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 4, Spellmaster = 4 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 4, "Warpriest (Advanced Player's Manual)" = 4, Spellmaster = 4 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 4, "Warpriest (Advanced Player's Manual)" = 4, Spellmaster = 4 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Overland Flight"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 5, Spellmaster = 5 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 5, Spellmaster = 5 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Righteous Might"
+source_book = "phb"
+class_levels = { "Warpriest (Advanced Player's Manual)" = 5, Spellmaster = 5 }
+page = 125
+
+[[spell_list_extensions]]
+spell = "Flame Strike"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 5, "Warpriest (Advanced Player's Manual)" = 5, Spellmaster = 5 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Chain Lightning"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 6, Spellmaster = 6 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Flesh to Stone"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 6, Spellmaster = 6 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Blade Barrier"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 6, "Warpriest (Advanced Player's Manual)" = 6, Spellmaster = 6 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { "Evangelist (Advanced Player's Manual)" = 6, "Warpriest (Advanced Player's Manual)" = 6, Spellmaster = 6 }
+page = 121
+
+[[spell_list_extensions]]
+spell = "Reverse Gravity"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 7 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Delayed Blast Fireball"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 7 }
+page = 115
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 8 }
+page = 112
+
+[[spell_list_extensions]]
+spell = "Earthquake"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 8 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Iron Body"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 8 }
+page = 114
+
+[[spell_list_extensions]]
+spell = "Meteor Swarm"
+source_book = "phb"
+class_levels = { "Eldritch Weaver" = 9 }
+page = 115

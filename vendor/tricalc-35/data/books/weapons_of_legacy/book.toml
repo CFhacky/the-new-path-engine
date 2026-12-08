@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "weapons_of_legacy"
+title = "Weapons of Legacy"
+zh_title = "传承武器"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/weapons_of_legacy/_weapons_of_legacy.pcc"
+includes = [
+  "classes_feats_spells.toml",
+  "items_and_monsters.toml",
+]

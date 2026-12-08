@@ -1,0 +1,524 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Lost Empires of Faerun (2005-02) — Chapter 1 & Chapter 7 Prestige
+# Classes and Ancient, Item Creation, Metamagic & Regional Feats
+#
+# Semantic Authority & .LST Hygiene Notes:
+#   - All 5 Prestige Classes (pp. 10–29) are verified against 3.5e RAW tables:
+#     * Cultist of the Shattered Peak (5 levels, d6, 3/4 BAB, good Ref/Will,
+#       1st–3rd Int-based prepared Sorcerer/Wizard Abjuration & Enchantment).
+#     * Glorious Servitor (7 levels, d4, 3/4 BAB, good Will, non-advancing;
+#       fixes PCGen .lst errors of d8 HD, poor Will save, and Mass Cure Light
+#       instead of Mass Cure/Inflict Serious Wounds + Poison Immunity at L7).
+#     * Magelord (10 levels, d4, 1/2 BAB, good Will, 10/10 arcane casting,
+#       Sneak Attack +1d6/+2d6/+3d6, Bonus Mastered Spells, Signature Supremacy,
+#       and Magelord Mastery spontaneous metamagic conversion).
+#     * Olin Gisir (10 levels, d4, 1/2 BAB, good Will, 10/10 arcane casting,
+#       Ancient Knowledge +1 to +4, Secrets I–IV, Signs and Portents, Word of
+#       Dispel, and Word of Might).
+#     * Sunmaster (10 levels, d8, 3/4 BAB, good Fort/Will, 10/10 divine casting;
+#       fixes missing BAB, saves, and max_level in PCGen .lst).
+#   - All 17 LEoF-exclusive Feats (16 on Table 1-1 pp. 6–9 plus Spell Mantle on
+#     p. 112) are authored with RAW names (fixing .lst typos "Arcane
+#     Transformation" -> "Arcane Transfiguration" and "Greenbond Summoning" ->
+#     "Greenbound Summoning").
+#   - PCGen conditional skill hacks (Hide [Forested Areas], Move Silently
+#     [Forested Areas]) are stripped per .lst hygiene rules.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Prestige Classes (5, pp. 10–29)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Cultist of the Shattered Peak"
+name = "Cultist of the Shattered Peak"
+zh_name = "碎峰教徒"
+description = "5-level secretive Netherese-descended mage-hunter guarding buried arcanist ruins from reckless magic-users through Ominous Presence, anti-arcane Zeal, Sneak Attack, Smite Mage, Death Attack, and 1st–3rd-level prepared Abjuration/Enchantment spells."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Disable Device",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (History)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Profession",
+  "Sleight of Hand",
+  "Spot",
+  "Use Rope",
+]
+page = 10
+requirements = [
+  { total_bab = { min = 5 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Decipher Script", is_type = false, min_ranks = 4 }, { name = "Disable Device", is_type = false, min_ranks = 4 }, { name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { language = { names = ["Loross"] } },
+  { special_ability = { prefixes = ["Sneak Attack"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and bucklers (armor/shields still incur normal arcane spell failure). Entry requires Human from Anauroch, Halruaa, Nimbral, the North, the Ride, Uthgardt, or Western Heartlands, and zero levels in any other arcane spellcasting class." },
+  { level = 1, name = "Spells", summary = "Prepares and casts 1st–3rd-level Intelligence-based arcane spells from a spellbook (save DC 10 + spell level + Int mod), chosen exclusively from Sorcerer/Wizard spells of the Abjuration and Enchantment schools." },
+  { level = 1, name = "Ominous Presence", summary = "Gain a bonus equal to Cultist of the Shattered Peak level on all Bluff and Intimidate checks (Ex)." },
+  { level = 1, name = "Zeal", summary = "Gain +1 morale bonus on attack rolls against arcane spellcasters and +1 morale bonus on saving throws against arcane spells and effects (does not apply against creatures possessing only arcane SLAs) (Ex)." },
+  { level = 2, name = "Sneak Attack +1d6", summary = "Gain +1d6 sneak attack damage (+2d6 at 4th level), stacking with sneak attack from other classes (Ex)." },
+  { level = 3, name = "Smite Mage 1/day", summary = "1/day on one normal melee attack against an arcane spellcaster: add Cha bonus to attack roll and +class level to damage (wasted if target is not an arcane spellcaster) (Su)." },
+  { level = 4, name = "Sneak Attack +2d6", summary = "Class sneak attack bonus increases to +2d6 (Ex)." },
+  { level = 5, name = "Death Attack", summary = "Study victim 3 rounds and deliver a melee sneak attack forcing Fortitude DC (15 + Int mod) or kill/paralyze (1d6 + class level rounds), as the Assassin class feature (Ex)." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler"] },
+]
+
+[[classes]]
+id = "Glorious Servitor"
+name = "Glorious Servitor"
+zh_name = "光辉仆从"
+description = "7-level Mulhorandi divine avatar prestige class assuming a patron deity's sacred Bestial Form while gaining Fearlessness, scaling Spell Resistance, Divine Shield, inherent Strength, True Seeing, Greater Command, and Native Outsider apotheosis."
+kind = "prestige"
+hit_die = 4
+max_level = 7
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Intimidate",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+page = 13
+requirements = [
+  { total_bab = { min = 7 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Aasimar" }, { kind = "name", value = "Tiefling" }, { kind = "subtype", value = "Human" }, { kind = "subtype", value = "Planetouched" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 6 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 6 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Godsight" }, { kind = "name", value = "Improved Turning" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { deity = { names = ["Anhur", "Bast", "Sharess", "Geb", "Hathor", "Horus-Re", "Isis", "Nephthys", "Osiris", "Sebek", "Set", "Thoth"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Mulhorand region, Knowledge [Local: Mulhorand] 6 ranks, and approval of the patron Mulhorandi deity's church)." },
+  { level = 1, name = "Bestial Form", summary = "1/day per class level (standard action, up to 1 hr, as self-only polymorph at CL = class level without HP recovery; natural attacks count as magic vs. DR): assume Mulhorandi patron's sacred creature — Anhur (lion), Bast/Sharess (leopard), Geb (brown bear), Hathor (bison), Horus-Re (giant eagle), Isis (giant eagle), Nephthys (Huge viper), Osiris (brown bear), Sebek (giant crocodile), Set (Large monstrous scorpion), or Thoth (giant owl) (Su)." },
+  { level = 1, name = "Fearlessness & Spell Resistance", summary = "Immune to all fear effects (Su), and gain Spell Resistance equal to 12 + Glorious Servitor level (Su)." },
+  { level = 2, name = "Divine Shield +2 & Increased Strength +1", summary = "Gain +2 deflection bonus to AC while in bestial form (+4 at 4th, +6 at 6th) (Su), and +1 inherent bonus to Strength in both normal and bestial forms (+2 at 4th, +3 at 6th) (Ex)." },
+  { level = 3, name = "Divine Voice & True Seeing", summary = "Speak known languages and supply verbal spell components normally while in bestial form (Ex); use true seeing 1/day at CL = character level (Sp)." },
+  { level = 4, name = "Divine Shield +4 & Increased Strength +2", summary = "Deflection bonus to AC in bestial form increases to +4; cumulative inherent Strength bonus increases to +2." },
+  { level = 5, name = "Greater Command", summary = "Use greater command 1/day at CL = character level (Sp)." },
+  { level = 6, name = "Divine Shield +6 & Increased Strength +3", summary = "Deflection bonus to AC in bestial form increases to +6; cumulative inherent Strength bonus reaches +3." },
+  { level = 7, name = "Divine Transformation, Immunity to Poison & Mass Cure/Inflict", summary = "Type changes to Outsider (Native) (Su); gain complete immunity to poison (Ex); use mass cure serious wounds 1/day (or mass inflict serious wounds 1/day if worshiping Sebek or Set) at CL = character level (Sp)." },
+]
+
+[[classes]]
+id = "Magelord"
+name = "Magelord"
+zh_name = "法王"
+description = "10-level Athalantaran battle-arcanist prestige class advancing full arcane spellcasting (10/10) while combining ray precision and Sneak Attack with Bonus Mastered Spells, Signature Supremacy spontaneous conversion, and Magelord Mastery spontaneous metamagic."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Hide",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Move Silently",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Tumble",
+]
+page = 16
+requirements = [
+  { alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 3 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Knowledge (History)", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Initiative" }, { kind = "name", value = "Spell Mastery" }, { kind = "name", value = "Signature Spell" }], excluded = [], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }, { kind = "name", value = "Weapon Focus (Ray)" }, { kind = "name", value = "Weapon Focus (Ranged Spell)" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Evasion"], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 5 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires tutelage by an existing Magelord or study of rare Athalantaran codices worth at least 10,000 gp)." },
+  { level = 1, name = "Sneak Attack +1d6 & +1 Arcane Spellcasting", summary = "Deal +1d6 sneak attack damage (+2d6 at 5th, +3d6 at 9th; stacks with other sneak attack sources, including weaponlike spells/rays within 30 ft.) (Ex); +1 level of existing arcane spellcasting class (all 10 levels)." },
+  { level = 2, name = "Bonus Mastered Spell I", summary = "Select 1 known spell to master permanently without a spellbook as if via Spell Mastery (additional bonus mastered spells at 4th, 6th, and 8th level) (Ex)." },
+  { level = 3, name = "Signature Supremacy (Up to 4th Level)", summary = "Spontaneously convert any prepared 4th-level or lower spell into any 4th-level or lower mastered spell (as a Cleric converts prepared spells into cure spells) (Ex)." },
+  { level = 4, name = "Bonus Mastered Spell II", summary = "Master a 2nd additional known spell as via Spell Mastery (Ex)." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Magelord sneak attack bonus increases to +2d6 (Ex)." },
+  { level = 6, name = "Bonus Mastered Spell III", summary = "Master a 3rd additional known spell as via Spell Mastery (Ex)." },
+  { level = 7, name = "Signature Supremacy (Up to 9th Level)", summary = "Spontaneously convert any prepared 9th-level or lower spell into any mastered spell of equal or lower level (Ex)." },
+  { level = 8, name = "Bonus Mastered Spell IV", summary = "Master a 4th additional known spell as via Spell Mastery (Ex)." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Magelord sneak attack bonus reaches +3d6 (Ex)." },
+  { level = 10, name = "Magelord Mastery", summary = "Apply one or more known metamagic feats on the fly when spontaneously converting a prepared spell into a mastered spell via Signature Supremacy or Signature Spell (sacrificed prepared slot must equal or exceed the metamagic-adjusted spell level, without increasing casting time) (Ex)." },
+]
+
+[[classes]]
+id = "Olin Gisir"
+name = "Olin Gisir"
+zh_name = "奥林·吉希尔秘守师"
+description = "10-level elven/half-elven keeper of forbidden Crown Wars and Myth Drannor lore, advancing full arcane spellcasting (10/10) while unlocking Ancient Knowledge, four Lore Secrets, Augury omens, Word of Dispel, and Word of Might."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Heal",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 19
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 }, { name = "Knowledge (History)", is_type = false, min_ranks = 10 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires that Abjuration not be a prohibited school)." },
+  { level = 1, name = "Ancient Knowledge +1 & +1 Arcane Spellcasting", summary = "+1 bonus (+2 at 4th, +3 at 7th, +4 at 10th) on Knowledge (Arcana), Knowledge (History), Use Magic Device, and Bardic Knowledge (if possessed) checks (Ex); +1 level of existing arcane spellcasting class (all 10 levels)." },
+  { level = 1, name = "Secret I", summary = "Select 1 unchosen Secret with threshold <= (Olin Gisir level + Int mod) at 1st, 4th, 7th, and 10th: 1 Lore of Tongues (+3 non-secret languages), 2 Secret of Health (+3 HP), 3 Secret of Inner Strength (+2 Will), 4 Lore of True Stamina (+2 Fort), 5 Dungeon Navigation (Trap Sense +2), 6 Sight of the Hidden (+4 Search), 7 Ancient Artifice (bonus Item Creation feat), 8 Forgotten Spell Lore (bonus Metamagic feat), 9 Fiend Warding (+2 sacred AC & saves vs. evil outsiders), 10 Focused Mind (SR 20 vs. Enchantment) (Ex)." },
+  { level = 2, name = "Signs and Portents", summary = "Use augury 3/day as a spell-like ability at CL = character level (Sp)." },
+  { level = 4, name = "Ancient Knowledge +2 & Secret II", summary = "Ancient Knowledge bonus increases to +2; select a 2nd Olin Gisir Secret." },
+  { level = 5, name = "Word of Dispel", summary = "Add dispel chaos, dispel evil, or dispel law (choose one) to your 5th-level arcane spellbook or spells known (Sp)." },
+  { level = 7, name = "Ancient Knowledge +3 & Secret III", summary = "Ancient Knowledge bonus increases to +3; select a 3rd Olin Gisir Secret." },
+  { level = 8, name = "Word of Might", summary = "Add dictum, holy word, or word of chaos (choose one) to your 7th-level arcane spellbook or spells known (Sp)." },
+  { level = 10, name = "Ancient Knowledge +4 & Secret IV", summary = "Ancient Knowledge bonus reaches +4; select a 4th Olin Gisir Secret." },
+]
+
+[[classes]]
+id = "Sunmaster"
+name = "Sunmaster"
+zh_name = "日曜宗师"
+description = "10-level lawful solar priest of fallen Netherese sun-god Amaunator advancing full divine spellcasting (10/10) while mastering Sun and Law domain spells, Glaring Eyes searing beams, Fire Resistance, the Planning domain, and incandescent Sunform."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Gather Information",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 25
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Geography)", is_type = false, min_ranks = 4 }, { name = "Knowledge (History)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 3 } },
+  { language = { names = ["Loross"] } },
+  { deity = { names = ["Amaunator"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Servant of the Fallen" }], excluded = [], min_count = 1 } },
+  { domain = { names = ["Law"] } },
+  { domain = { names = ["Sun"] } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires owning a holy symbol of Amaunator recovered from a ruined temple or bestowed by an existing Sunmaster)." },
+  { level = 1, name = "Sun Spells & +1 Divine Spellcasting", summary = "Prepare any Sun domain spell in regular divine spell slots as if on your divine spell list; +1 level of existing divine spellcasting class (all 10 levels)." },
+  { level = 2, name = "Glaring Eyes 1/day", summary = "Immune to blindness or dazing from [Light] spells/effects and natural light; project searing light from your eyes 1/day (2/day at 5th, 3/day at 8th) at CL = character level (Sp)." },
+  { level = 3, name = "Resistance to Fire 5", summary = "Gain Fire Resistance 5 (increases to 10 at 6th and 15 at 9th) (Ex)." },
+  { level = 4, name = "Law Spells", summary = "Prepare any Law domain spell in regular divine spell slots as if on your divine spell list." },
+  { level = 5, name = "Glaring Eyes 2/day", summary = "Glaring Eyes searing light usable 2/day (Sp)." },
+  { level = 6, name = "Resistance to Fire 10", summary = "Fire Resistance increases to 10 (Ex)." },
+  { level = 7, name = "Planning Domain", summary = "Gain the Planning domain (including its granted Extend Spell feat and domain spell access)." },
+  { level = 8, name = "Glaring Eyes 3/day", summary = "Glaring Eyes searing light usable 3/day (Sp)." },
+  { level = 9, name = "Resistance to Fire 15", summary = "Fire Resistance increases to 15 (Ex)." },
+  { level = 10, name = "Sunform 1/day", summary = "1/day for up to 10 rounds (8th-level spell equivalent): transform into a Medium ball of solar brilliance as gaseous form, except radiating daylight, flying 120 ft. (perfect), immune to fire/light/air effects, and delivering a 6d6 fire melee touch attack (Sp)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Ancient, Item Creation, Metamagic & Regional Feats (17, pp. 6–9, 112)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Arcane Manipulation"
+name = "Arcane Manipulation"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+]
+summary = "When preparing arcane spells, break down up to 3 spell slots into multiple lower-level slots whose combined spell levels equal the sacrificed slot's level (0th-level slots count as 1/2 level) until you next prepare spells."
+page = 6
+
+[[feats]]
+id = "Arcane Transfiguration"
+name = "Arcane Transfiguration"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 10 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Item Reprieve" }, { kind = "name", value = "Spell Reprieve" }], excluded = [], min_count = 2 } },
+]
+summary = "Select one prohibited school of magic (from specialist Wizard specialization) for which you already possess both Spell Reprieve and Item Reprieve; that school is no longer prohibited, allowing you to learn, prepare, and cast its spells normally (may be taken only once)."
+page = 6
+
+[[feats]]
+id = "Channel Charge"
+name = "Channel Charge"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Use Magic Device", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+summary = "When activating a charged spell-trigger item (such as a wand or staff), succeed on a Use Magic Device check (DC 15 + item CL) to sacrifice a prepared spell or spell slot 1 level higher than the item's spell instead of expending 1 charge (failure expends both the slot and 1 charge)."
+page = 7
+
+[[feats]]
+id = "Cormanthyran Moon Magic"
+name = "Cormanthyran Moon Magic"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Gain +2 effective caster level on all spells cast while bathed in visible natural moonlight (no benefit indoors, underground, by day, or during a new moon)."
+page = 7
+
+[[feats]]
+id = "Craft Scepter"
+name = "Craft Scepter"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { spellcasting_level = { level = 9, scope = "any" } },
+]
+summary = "Craft 50-charge spell-trigger scepters holding 1 or 2 known spells of up to 7th level (0th–4th-level spells cost 1 charge; 5th–7th-level spells cost 2 charges; base price = CL x spell lvl x 750 gp for highest spell + CL x spell lvl x 375 gp for optional 2nd spell, plus 50x costly material/XP components)."
+page = 8
+
+[[feats]]
+id = "Familiar Concentration"
+name = "Familiar Concentration"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Familiar" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 9, scope = "any" } },
+]
+summary = "Free action: transfer ongoing concentration and direction of one active spell to your familiar within 5 ft. (requires familiar Int >= 10 + spell level; transfer is one-way for that spell)."
+page = 8
+
+[[feats]]
+id = "Godsight"
+name = "Godsight"
+feat_types = ["Regional"]
+requirements = [
+  { character_level = { min = 1, max = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Aasimar" }, { kind = "name", value = "Tiefling" }, { kind = "subtype", value = "Human" }, { kind = "subtype", value = "Planetouched" }], min_count = 1 } },
+]
+summary = "1st-level Mulhorand regional feat: use detect magic, detect poison, detect undead, read magic, and one chosen alignment sense (detect chaos, detect evil, detect good, or detect law) each 3/day as SLAs at CL = character level."
+page = 8
+
+[[feats]]
+id = "Greenbound Summoning"
+name = "Greenbound Summoning"
+feat_types = ["General"]
+summary = "All animals you summon with any summon nature's ally spell automatically acquire the Greenbound Creature template (+6 Str, +2 Dex, +4 Con, +4 Cha, +6 natural armor, Plant type, DR 10/magic and slashing, fast healing 3, cold/electricity resistance 10, tremorsense 60 ft., at-will entangle/pass without trace/speak with plants, and 1/day wall of thorns) for the summoning's duration."
+page = 8
+requirements = [
+  { any = [{ known_spell = { names = ["Summon Nature's Ally I", "Summon Nature's Ally II", "Summon Nature's Ally III", "Summon Nature's Ally IV", "Summon Nature's Ally V", "Summon Nature's Ally VI", "Summon Nature's Ally VII", "Summon Nature's Ally VIII", "Summon Nature's Ally IX"] } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 1 } }, { kind = "class", value = { class_id = "Spirit Shaman", min_level = 1 } }, { kind = "class", value = { class_id = "Ranger", min_level = 4 } }], min_count = 1 } }, { domain = { names = ["Animal", "Plant"] } }] },
+]
+
+[[feats]]
+id = "Item Reprieve"
+name = "Item Reprieve"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 5 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Reprieve" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one prohibited school of magic (from specialist Wizard specialization) for which you have taken Spell Reprieve; use spell-completion and spell-trigger magic items of that school normally (may be taken only once)."
+page = 8
+
+[[feats]]
+id = "Jergal's Pact"
+name = "Jergal's Pact"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +2 bonus on saving throws to resist or remove negative levels, and you may attempt the Fortitude save to remove a negative level after 1 hour instead of waiting 24 hours."
+page = 8
+
+[[feats]]
+id = "Multilingual"
+name = "Multilingual"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 1, max = 1 } },
+  { stat = { stat = "INT", min = 15 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Decipher Script", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Lost Empires of Faerun p.8", reason = "Multilingual" } } }, source = { source = "Lost Empires of Faerun p.8", reason = "Multilingual" } },
+]
+summary = "1st-level only: learn 3 extra non-secret languages (unrestricted by racial/regional bonus language lists), treat Speak Language as an always-class skill, and gain +2 bonus on Decipher Script checks."
+page = 8
+
+[[feats]]
+id = "Netherese Battle Curse"
+name = "Netherese Battle Curse"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+summary = "Sacrifice an arcane spell slot or prepared spell before rolling a melee attack to gain +spell level on the attack roll; if it hits, target must pass Will DC (10 + sacrificed spell level + Cha mod) or take -2 on attacks, weapon damage, saves, ability checks, and skill checks for 1 minute (nonstacking; successful save grants 24-hr immunity; removable as a curse at CL = character level)."
+page = 8
+
+[[feats]]
+id = "Servant of the Fallen"
+name = "Servant of the Fallen"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }], min_count = 1 } },
+  { deity = { names = ["Amaunator", "Auppenser", "Bhaal", "Gilgeam", "Ibrandul", "Leira", "Moander", "Myrkul", "Ramman", "Tchazzar"], min_count = 1 } },
+]
+summary = "Receive Cleric spells and domains normally from a dead or forgotten patron deity, be raised or resurrected without dead-god restrictions, and call upon your fallen deity's remnant 1/day for a +1 luck bonus on any single die roll."
+page = 9
+
+[[feats]]
+id = "Spell Mantle"
+name = "Spell Mantle"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Knowledge (History)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Contingent Spell" }], excluded = [], min_count = 1 } },
+]
+summary = "Standard action: manually trigger and activate one contingent spell you currently carry as a spell-like ability even if its specified trigger condition has not yet occurred."
+page = 112
+
+[[feats]]
+id = "Spell Reprieve"
+name = "Spell Reprieve"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Select one spell of a castable level from one of your specialist Wizard prohibited schools; you can learn, prepare, and cast that spell normally (repeatable, choosing a new prohibited-school spell each time)."
+page = 9
+
+[[feats]]
+id = "Trapmaster"
+name = "Trapmaster"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { special_ability = { prefixes = ["Trap Sense"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Disable Device", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "Lost Empires of Faerun p.9", reason = "Trapmaster" } } }, source = { source = "Lost Empires of Faerun p.9", reason = "Trapmaster" } },
+]
+summary = "Requires Trap Sense +2: increases your Trap Sense bonus to Reflex saves and AC against traps by +4, and grants a +2 bonus on all Disable Device checks."
+page = 9
+
+[[feats]]
+id = "Wounding Spell"
+name = "Wounding Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 2, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Empower Spell" }], excluded = [], min_count = 1 } },
+]
+summary = "+2 spell slot level (damage-dealing spells only): any creature dealt damage by the spell suffers 1 point of ongoing bleeding HP loss at the start of each of your turns until halted by a Heal check (DC = spell's save DC) or any cure/heal spell."
+page = 9

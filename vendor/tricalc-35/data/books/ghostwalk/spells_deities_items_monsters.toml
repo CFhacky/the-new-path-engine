@@ -1,0 +1,1997 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Ghostwalk — Deities, Domains, Spells, Equipment, Templates & Monsters
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Deity Orcus is canonically defined in libris_mortis.
+#   - Domains Repose (sandstorm), Scalykind (spell_compendium), and Undeath
+#     (spell_compendium) are canonically defined in those supplements.
+#   - 21 reprinted spells are canonically defined in phb (Undeath to Death),
+#     sandstorm (Surelife), and spell_compendium (Camouflage, Camouflage [Mass],
+#     Death Armor, Disguise Undead, General of Undeath, Ghost Touch Armor,
+#     Hunter's Mercy, Iron Bones, Nightmare Lullaby, Shroud of Undeath,
+#     Stone Bones, Summon Undead I–V, Undead Bane Weapon, Undead Torch, and
+#     Weapon of the Deity).
+#   - Weapon special abilities Merciful (dmg) and Screaming, Vampiric, and
+#     Venomous (magic_item_compendium) are canonically defined in those books.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Manifest Pantheon Deities (13, Ch. 3, p. 79)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Aluvan"
+name = "Aluvan"
+alignment = "NG"
+domains = ["Ghost", "Good", "Protection", "Repose"]
+favored_weapon = "Short Sword"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Chaniud"
+name = "Chaniud"
+alignment = "LN"
+domains = ["Healing", "Knowledge", "Law"]
+favored_weapon = "Longsword"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Dracanish"
+name = "Dracanish"
+alignment = "LN"
+domains = ["Law", "Protection", "Repose"]
+favored_weapon = "Scimitar"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Durann"
+name = "Durann"
+alignment = "LG"
+domains = ["Good", "Healing", "Law"]
+favored_weapon = "Warhammer"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Eanius"
+name = "Eanius"
+alignment = "NG"
+domains = ["Air", "Good", "Healing"]
+favored_weapon = "Quarterstaff"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Galaedros"
+name = "Galaedros"
+alignment = "TN"
+domains = ["Animal", "Earth", "Plant"]
+favored_weapon = "Quarterstaff"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Khostren"
+name = "Khostren"
+alignment = "NE"
+domains = ["Destruction", "Evil", "Trickery"]
+favored_weapon = "Spiked Gauntlet"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Nessek"
+name = "Nessek"
+alignment = "TN"
+domains = ["Destruction", "Fire", "Magic"]
+favored_weapon = "Dagger"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Phaant"
+name = "Phaant"
+alignment = "LE"
+domains = ["Evil", "Law", "Luck"]
+favored_weapon = "Greataxe"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Soggelos"
+name = "Soggelos"
+alignment = "CG"
+domains = ["Chaos", "Good", "Water"]
+favored_weapon = "Trident"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Tephaneron"
+name = "Tephaneron"
+alignment = "CN"
+domains = ["Chaos", "Luck", "Strength", "War"]
+favored_weapon = "Battleaxe"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Uhanam"
+name = "Uhanam"
+alignment = "LN"
+domains = ["Knowledge", "Law", "Magic"]
+favored_weapon = "Light Flail"
+pantheon = "Manifest"
+page = 79
+
+[[deities]]
+id = "Wyst"
+name = "Wyst"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "Travel"]
+favored_weapon = "Shortspear"
+pantheon = "Manifest"
+page = 79
+
+# ------------------------------------------------------------------------------
+# Section 2: Cleric Domains (1, Ch. 2, p. 46)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Ghost"
+name = "Ghost"
+granted_power = "Cast all spells with the [Ectomancy] descriptor at +1 caster level."
+spells = { "1" = "Protection from Possession", "2" = "Hold Person or Ghost", "3" = "Undead Bane Weapon", "4" = "Proper State", "5" = "Contingent Spell Lock", "6" = "Undeath to Death", "7" = "Repel Ectoplasm", "8" = "Trap the Soul", "9" = "Forcecage" }
+page = 46
+
+# ------------------------------------------------------------------------------
+# Section 3: Ghostwalk-Exclusive Spells (43, Ch. 2, pp. 49–61)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Anti-Ectoplasm Shell"
+name = "Anti-Ectoplasm Shell"
+school = "Abjuration"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 full round; 10 ft.; 10 min/level (D); None, SR Yes. Mobile 10-ft.-radius emanation hedged as Antilife Shell against raw/shaped ectoplasm, ghosts, and ectoplasmic creatures."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 10, duration = "10 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Black Lungs"
+name = "Black Lungs"
+school = "Necromancy"
+class_levels = { Cleric = 2 }
+summary = "V, S; 1 std; Touch; 1 hour/level; Fortitude negates, SR Yes. Afflicts living target's lungs: halves speed, denies Dex bonus to AC, and imposes -2 on attack rolls (curable early via Remove Disease)."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blessing of the Snake Mother"
+name = "Blessing of the Snake Mother"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3 }
+summary = "V, S, M; 1 std; Touch; 10 min/level; Fortitude negates (harmless), SR Yes (harmless). Grants living humanoid Alertness, +2 Con, immunity to snake and yuan-ti venom, and yuan-ti blood subtype traits (cannot manifest as a ghost if slain while active)."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bonerattle"
+name = "Bonerattle"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 1, "Bone Collector" = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M/DF; 1 std; Close; Instantaneous; Fortitude half, SR Yes. Resonating sonic vibration deals 1d4 sonic damage/CL (max 5d4) to one creature possessing bones or an exoskeleton."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bottomless Hate"
+name = "Bottomless Hate"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Ranger = 2 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Grants +1 morale bonus per 3 caster levels on attack and weapon damage rolls against all your Favored Enemies."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Charm Person or Ghost"
+name = "Charm Person or Ghost"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Ectomancy", "Mind-Affecting"]
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close; 1 hour/level; Will negates, SR Yes. Functions as Charm Person, except it affects one humanoid or ghost."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Contingent Spell Lock"
+name = "Contingent Spell Lock"
+school = "Transmutation"
+descriptors = ["Ectomancy"]
+class_levels = { Bard = 6, Cleric = 6, Sorcerer = 6, Wizard = 6 }
+domains = ["Ghost"]
+summary = "V, S, DF; 10 min; Personal; Instantaneous; None, SR No. Sequester up to 1 prepared spell or unused spell slot per spell level in your soul so that if you die and form a ghost, those spells/slots remain immediately ready to cast."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Create Ectoplasm"
+name = "Create Ectoplasm"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; 10 min/level; None, SR No. Creates 1 lb./CL of raw sticky or slippery ghost-touch ectoplasm that persists until the spell expires."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Death Lock"
+name = "Death Lock"
+school = "Necromancy"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close; 10 min/level; Will negates, SR Yes. If target dies while affected, its soul passes straight through the Veil of Souls to the True Afterlife and cannot voluntarily manifest as a ghost."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Delay Manifestation"
+name = "Delay Manifestation"
+school = "Abjuration"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch; 1 hour/level; Will negates, SR Yes. Prevents a living creature (if slain) or ethereal ghost from manifesting onto the Material Plane until the duration expires."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Ghost"
+name = "Detect Ghost"
+school = "Divination"
+descriptors = ["Ectomancy"]
+class_levels = { Bard = 0, Cleric = 0, Druid = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; 60 ft.; Concentration, up to 1 min/level (D); None, SR No. 60-ft. cone reveals presence, count, and exact location of ghosts over 3 rounds of study."
+page = 51
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Concentration, up to 1 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dispel Possession"
+name = "Dispel Possession"
+school = "Abjuration"
+descriptors = ["Ectomancy"]
+class_levels = { Bard = 4, Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF (1 gp silver); 1 std; Close; Instantaneous; None, SR No. Automatically expels a possessing entity (ghost Malevolence/Ride, Magic Jar, etc.) from its host body, or functions as Dispel Magic against a charm or compulsion on the target."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Disrupt Ectoplasm"
+name = "Disrupt Ectoplasm"
+school = "Necromancy"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close; Instantaneous; None, SR Yes. Ranged touch ray deals 1d6 damage to a ghost, ectoplasmic creature, or ectoplasmic object, bypassing ectoplasmic hardness and damage reduction."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dominate Person or Ghost"
+name = "Dominate Person or Ghost"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Ectomancy", "Mind-Affecting"]
+class_levels = { Bard = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 full round; Medium; 1 day/level; Will negates, SR Yes. Functions as Dominate Person, except it affects one Medium or smaller humanoid or ghost."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ectoplasmic Decay"
+name = "Ectoplasmic Decay"
+school = "Necromancy"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Medium; Instantaneous; Fortitude half, SR Yes. 20-ft.-radius spread deals 1d6 damage/CL to all ghosts, ectoplasmic creatures, and ectoplasmic objects (harmless to non-ectoplasmic targets)."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ectoplasmic Web"
+name = "Ectoplasmic Web"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Medium; 10 min/level; Reflex negates (see text), SR Yes. Functions as Web in a 20-ft.-radius spread, except sticky ghost-touch ectoplasmic strands entangle both corporeal and incorporeal creatures."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "10 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ethereal Alarm"
+name = "Ethereal Alarm"
+school = "Abjuration"
+class_levels = { Bard = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F/DF; 1 std; Close; 2 hours/level (D); None, SR No. Functions as Alarm over a 20-ft.-radius emanation, except it detects ethereal creatures entering the warded area."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "2 hours/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Forced Incorporeality"
+name = "Forced Incorporeality"
+school = "Transmutation"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium; 1 round/level; Will negates, SR Yes. Envelops a manifested ghost or incorporeal undead in an orange haze forcing it into incorporeality (counters and dispels Forced Manifestation)."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Forced Manifestation"
+name = "Forced Manifestation"
+school = "Transmutation"
+descriptors = ["Ectomancy"]
+class_levels = { "Bone Collector" = 3, Cleric = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium; 1 round/level; Will negates, SR Yes. Envelops a ghost or naturally incorporeal undead in a violet haze forcing it to manifest fully as corporeal (counters and dispels Forced Incorporeality)."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ghost Bane Weapon"
+name = "Ghost Bane Weapon"
+school = "Transmutation"
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, DF; 1 std; Touch; 1 hour/level; Will negates (harmless, object), SR Yes (harmless, object). Grants touched weapon (or 50 projectiles) the ghost bane property (+2 enhancement and +2d6 damage vs. ghosts; +1 base enhancement if nonmagical at CL 9+)."
+page = 53
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ghost Companion"
+name = "Ghost Companion"
+school = "Necromancy"
+descriptors = ["Ectomancy"]
+class_levels = { Druid = 2, Paladin = 2, Ranger = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch; 1 day/level; None, SR No. Willing animal companion, familiar, or special mount dies painlessly and immediately manifests as a ghost for 1 day/CL before passing to the True Afterlife (unless raised first)."
+page = 53
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 day/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ghost Lock"
+name = "Ghost Lock"
+school = "Abjuration"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 2, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close; 1 hour/level or until discharged; None, SR No. Allows one willing nonhumanoid creature, if slain during the duration, to manifest on the Material Plane as a ghost until the spell expires."
+page = 53
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level or until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ghost Venom"
+name = "Ghost Venom"
+school = "Necromancy"
+descriptors = ["Ectomancy"]
+class_levels = { Druid = 3, Ranger = 3 }
+summary = "V, S, DF; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Functions as Poison (1d10 initial and 1d10 secondary Con damage, or Cha damage if Con —), except it affects only ghosts and ectoplasmic creatures."
+page = 54
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Glyph of Turning"
+name = "Glyph of Turning"
+school = "Abjuration"
+class_levels = { Cleric = 3 }
+summary = "V, S, M (200 gp diamond dust + 1 Turn/Rebuke attempt); 10 min; Touch; Permanent until discharged; Special, SR Yes (object). Wards an object or up to 5 sq. ft./CL as Glyph of Warding, unleashing your stored Turn or Rebuke Undead attempt when triggered."
+page = 54
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 200, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, hit_point_damage = false, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hail of Ectoplasm"
+name = "Hail of Ectoplasm"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Close; Instantaneous; Reflex half, SR Yes. 10-ft.-radius burst of hardened ghost-touch ectoplasm spheres deals 1d6 bludgeoning damage per 2 caster levels (max 5d6) to corporeal and incorporeal creatures."
+page = 54
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Harmony"
+name = "Harmony"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 1 }
+summary = "V, S; 1 std; Personal; See text; None, SR No. If you start Inspire Courage within 1 minute, its morale bonuses increase to +4 on saves vs. charm and fear and +2 on attack and weapon damage rolls for the performance's duration."
+page = 54
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "See text", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Hold Person or Ghost"
+name = "Hold Person or Ghost"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Ectomancy", "Mind-Affecting"]
+class_levels = { Bard = 3, Cleric = 3, Sorcerer = 4, Wizard = 4 }
+domains = ["Ghost"]
+summary = "V, S, F/DF; 1 std; Medium; 1 round/level (D); Will negates, SR Yes. Functions as Hold Person, except it paralyzes one Medium or smaller humanoid or ghost."
+page = 54
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "I Smell Your Fear"
+name = "I Smell Your Fear"
+school = "Divination"
+class_levels = { Ranger = 4 }
+summary = "V, S, M (sample of target's body or ectoplasm); 1 std; Long; 1 hour/level; None, SR No. Functions as Locate Creature for 1 hour/level using a physical or ectoplasmic trace of the quarry."
+page = 55
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 hour/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Incorporeal Disharmonics"
+name = "Incorporeal Disharmonics"
+school = "Evocation"
+descriptors = ["Ectomancy", "Sonic"]
+class_levels = { Bard = 2 }
+summary = "V, S, F (silver tuning fork); 1 std; Close; Instantaneous; Will half, SR Yes. Sonic wave strikes one incorporeal creature without incorporeal miss chance for 1d6 sonic damage per 2 caster levels, plus 1 sonic splash damage to adjacent squares."
+page = 55
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Irresistible Force"
+name = "Irresistible Force"
+school = "Evocation"
+class_levels = { Paladin = 4 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Grants Freedom of Movement, Mobility, +10 on bull rush checks and checks to resist trips, 5-ft. minimum charge distance, movement through enemy squares, and 5-ft. movement even while pinned."
+page = 55
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Painless Death"
+name = "Painless Death"
+school = "Necromancy"
+class_levels = { Cleric = 1 }
+summary = "V, S, DF; 1 std; Touch; Instantaneous; None, SR No. One willing living creature touched dies instantly and painlessly (commonly used in Manifest rituals so the subject can manifest cleanly as a ghost)."
+page = 56
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Persuade to Manifest"
+name = "Persuade to Manifest"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Ectomancy", "Mind-Affecting"]
+class_levels = { Bard = 2, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 full round; Touch; Instantaneous; Will negates (harmless), SR Yes (harmless). Calls the newly departed soul of a corpse not yet passed beyond the Veil to appear on the Ethereal Plane and roll an immediate Wisdom check at +10 morale to manifest."
+page = 56
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Pleasant Visage"
+name = "Pleasant Visage"
+school = "Illusion"
+subschool = "Glamer"
+descriptors = ["Ectomancy"]
+class_levels = { Bard = 1, Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch; 24 hours; Will negates (harmless), SR Yes (harmless). Conceals gruesome death wounds on a touched ghost for 24 hours so it appears whole and unmarred without hiding its identity."
+page = 56
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "24 hours", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Preserve Ectoplasm"
+name = "Preserve Ectoplasm"
+school = "Transmutation"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 0, Wizard = 0 }
+summary = "V, S, M; 1 std; 10 ft.; Instantaneous; Will negates (harmless, object), SR Yes (harmless, object). Purifies and resets decay on up to 1 cu. ft./CL of spoiled or dissipating ectoplasm as Purify Food and Drink."
+page = 56
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Proper State"
+name = "Proper State"
+school = "Necromancy"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 4 }
+domains = ["Ghost"]
+summary = "V, S, DF; 1 full round; Close; Instantaneous; None, SR No. Redeems one willing humanoid-shaped incorporeal undead into a Manifest ghost (Outsider [Incorporeal]) retaining up to its undead HD in former class levels."
+page = 56
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Protection from Possession"
+name = "Protection from Possession"
+school = "Abjuration"
+class_levels = { Bard = 1, "Bone Collector" = 1, Cleric = 1, Paladin = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Ghost"]
+summary = "V, S, M/DF; 1 std; Touch; 10 min/level; Will negates (harmless), SR No. Blocks all possession attempts (Ghost Ride, Malevolence, Magic Jar) and suppresses mental command from charms and compulsions for the duration."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Raise Ghost"
+name = "Raise Ghost"
+school = "Conjuration"
+subschool = "Healing"
+descriptors = ["Ectomancy"]
+class_levels = { Cleric = 4 }
+summary = "V, S, M (500 gp diamond + preserved ectoplasm or corpse), DF; 1 min; Touch; Instantaneous; None, SR Yes (harmless). Restores a slain ghost or willing dead humanoid back as a ghost (no level/Con loss if cast inside the Manifest Ward)."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Repel Ectoplasm"
+name = "Repel Ectoplasm"
+school = "Abjuration"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+domains = ["Ghost"]
+summary = "V, S; 1 std; Medium; 1 min/level (D); None, SR No. 120-ft.-wide waves of energy push back all raw/shaped ectoplasm (including Wall of Ectoplasm), ectoplasmic creatures, and ghosts at 40 ft./round as Repel Wood."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 min./level (D)", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sherem Transformation"
+name = "Sherem Transformation"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (150 gp gold spheres + sorcerer blood), F (1,000 gp emerald); 1 hour; Touch; Instantaneous; Will negates, SR Yes. Alters an unborn human child in the womb so upon adulthood the child qualifies for Kihu-Sherem Guardian (male) or Sherem-Lar / Sherezem-Lar Sorcery (female)."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 150, xp_cost = 0, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Song of the Calling"
+name = "Song of the Calling"
+school = "Abjuration"
+descriptors = ["Ectomancy"]
+class_levels = { Bard = 3 }
+summary = "V, S; 1 std; Close; Instantaneous; Will negates, SR Yes. Compels one ghost to succumb to the Calling and pass immediately into the True Afterlife (-1 penalty on target's Will save per Eidolon level)."
+page = 58
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spittle Spray"
+name = "Spittle Spray"
+school = "Transmutation"
+class_levels = { Cleric = 1 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Enables you to spit venom from a natural poison bite attack as a Close-range touch attack delivering full bite poison."
+page = 58
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Unmovable Object"
+name = "Unmovable Object"
+school = "Evocation"
+class_levels = { Paladin = 4 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. While standing on solid ground without moving from your square, gain +2 Str, +4 Con, +2 resistance on saves, +4 dodge AC, and +10 to resist bull rush, trip, or forced movement."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Ectoplasm"
+name = "Wall of Ectoplasm"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Ectomancy"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Medium; 1 min/level; Reflex negates (hemisphere), SR Yes. Conjures an opaque ghost-touch barrier blocking corporeal and incorporeal passage (up to one 10-ft. square/CL, 1 in./CL thick, hardness 0, 2 hp/in., Str DC 12+CL break; or 3+1/CL ft. radius hemisphere)."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Bone Collector Spell List Extensions (16, Ch. 1, p. 21)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { "Bone Collector" = 1 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Bone Collector" = 1 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+class_levels = { "Bone Collector" = 1 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { "Bone Collector" = 1 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Hide from Undead"
+source_book = "phb"
+class_levels = { "Bone Collector" = 1 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Magic Stone"
+source_book = "phb"
+class_levels = { "Bone Collector" = 1 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Consecrate"
+source_book = "phb"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "False Life"
+source_book = "phb"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Ghost Touch Armor"
+source_book = "spell_compendium"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Ghoul Touch"
+source_book = "phb"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Shroud of Undeath"
+source_book = "spell_compendium"
+class_levels = { "Bone Collector" = 2 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Bone Collector" = 3 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Searing Light"
+source_book = "phb"
+class_levels = { "Bone Collector" = 3 }
+page = 21
+
+[[spell_list_extensions]]
+spell = "Vampiric Touch"
+source_book = "phb"
+class_levels = { "Bone Collector" = 3 }
+page = 21
+
+# ------------------------------------------------------------------------------
+# Section 5: Special Materials & Magic Item Modifiers (8, pp. 44, 62–64)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Ectoplasmic Equipment"
+name = "Ectoplasmic Equipment"
+cost_gp = 5.0
+type_tags = ["BaseMaterial", "Weapon", "Armor", "Shield", "Other"]
+item_types = ["Ectoplasmic"]
+summary = "Crafted from shaped ectoplasm (+5 gp per lb. of item weight; +50 gp/lb. pre-stabilized for 100 days): inherently functions as ghost touch equipment for incorporeal wearers/wielders; untreated ectoplasmic gear decays after 10 days unless treated with Ectoplasmic Stabilizer."
+page = 44
+
+[[equipment_modifiers]]
+id = "Armor ~ Ghost Disrupting"
+name = "Ghost Disrupting"
+plus = 2
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "4/day fire a Disrupt Ectoplasm ray (CL 5th; ranged touch deals 1d6 damage to ghosts and ectoplasm, bypassing hardness and DR)."
+page = 62
+
+[[equipment_modifiers]]
+id = "Shield ~ Ghost Disrupting"
+name = "Ghost Disrupting"
+plus = 2
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "4/day fire a Disrupt Ectoplasm ray (CL 5th; ranged touch deals 1d6 damage to ghosts and ectoplasm, bypassing hardness and DR)."
+page = 62
+
+[[equipment_modifiers]]
+id = "Weapon ~ Ghost Bane"
+name = "Ghost Bane"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Against ghosts (regardless of alignment or manifestation state), weapon's effective enhancement bonus increases by +2 and it deals +2d6 bonus damage."
+page = 63
+
+[[equipment_modifiers]]
+id = "Weapon ~ Snakebiter"
+name = "Snakebiter"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Against yuan-ti of all types (including broodguards and tainted ones), weapon's effective enhancement bonus increases by +2 and it deals +2d6 bonus damage."
+page = 63
+
+[[equipment_modifiers]]
+id = "Weapon ~ Tortuous I"
+name = "Tortuous I"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Any creature struck must pass a DC 12 Fortitude save or be stunned for 1 round from wracking pain."
+page = 64
+
+[[equipment_modifiers]]
+id = "Weapon ~ Tortuous II"
+name = "Tortuous II"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Requires Tortuous I (+2 total bonus): increases the pain-stun Fortitude save DC on every hit from DC 12 to DC 17."
+page = 64
+
+[[equipment_modifiers]]
+id = "Weapon ~ Truesilver"
+name = "Truesilver"
+plus = 1
+type_tags = ["Magic", "Weapon", "Ammunition"]
+item_types = ["Enhancement", "Weapon", "Silver"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Magically purified silver alloy (+1 bonus; applies no silver damage penalty): counts as silver and enables critical hits and sneak attacks to deal full extra damage against ghosts in addition to silver's DC 15 stun."
+page = 64
+
+# ------------------------------------------------------------------------------
+# Section 6: Mundane Weapons, Armor, Regional Gear & Alchemical Items (12, pp. 42–44)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bola Flail"
+name = "Bola Flail"
+cost_gp = 5.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Exotic", "Thrown", "Bludgeoning", "Disarm", "Trip"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Bola Flail"
+summary = "Exotic 5-ft. corded 2-lb. weight (10-ft. thrown range increment): grants +2 on disarm checks, makes melee trip attacks (drop to avoid counter-trip), or makes ranged touch trip attacks when thrown."
+page = 42
+
+[[equipment]]
+id = "Thurkasian Breastplate"
+name = "Thurkasian Breastplate"
+cost_gp = 250.0
+weight_lb = 30.0
+armor_bonus = 5
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Metal"]
+slot = "body"
+proficiency = "ARMOR|Breastplate"
+base_item = "Breastplate"
+material = "Steel"
+summary = "Cord-and-rivet hinged medium breastplate (+5 AC, Max Dex +3, ACP -4, ASF 25%): can be donned, donned hastily, or removed as a single full-round action."
+page = 42
+
+[[equipment]]
+id = "Desk Clock"
+name = "Desk Clock"
+cost_gp = 25.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Gnome-invented bronze, copper, and steel spring-wound clock that keeps accurate time within a few minutes per day when wound daily."
+page = 43
+
+[[equipment]]
+id = "Ghost Disguise Kit"
+name = "Ghost Disguise Kit"
+cost_gp = 50.0
+weight_lb = 8.0
+type_tags = ["Goods", "Tools", "Alchemical"]
+slot = "none"
+summary = "Alchemically translucent cosmetics kit (Craft [Alchemy] DC 15; 10 uses) enabling a living creature to attempt a Disguise check to pass as a ghost (at a -10 circumstance penalty)."
+page = 44
+
+[[equipment]]
+id = "Tereppekian Paper"
+name = "Tereppekian Paper (Sheet)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "Writing"]
+slot = "none"
+summary = "High-grade wood-pulp paper sheet milled in Tereppek (1 sp per sheet)."
+page = 43
+
+[[equipment]]
+id = "Tereppekian Blank Book"
+name = "Tereppekian Blank Book"
+cost_gp = 3.0
+weight_lb = 3.0
+type_tags = ["Goods", "Writing"]
+slot = "none"
+summary = "Bound 100-page journal crafted with inexpensive Tereppekian paper."
+page = 43
+
+[[equipment]]
+id = "Tereppekian Spellbook"
+name = "Tereppekian Spellbook"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Goods", "Writing", "Spellbook"]
+slot = "none"
+summary = "Leather-bound 100-page wizard's blank spellbook bound with Tereppekian vellum/paper."
+page = 43
+
+[[equipment]]
+id = "Cretchwater Oil"
+name = "Cretchwater Oil"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Poison", "Consumable"]
+slot = "none"
+summary = "Pungent green plant poison: against living creatures acts as Small centipede poison (Injury Fort DC 11, 1d2 Dex/1d2 Dex); against manifested ghosts acts as greenblood oil (Injury Fort DC 13, 1 Con/1d2 Con)."
+page = 44
+
+[[equipment]]
+id = "Dark Ectoplasm"
+name = "Dark Ectoplasm"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Poison", "Consumable"]
+slot = "none"
+summary = "Corrupted gray-black ectoplasmic poison (harms ghosts only; harmless to non-ghosts): Injury Fortitude DC 18, initial 1d6 Cha damage, secondary 1d6 Cha damage."
+page = 44
+
+[[equipment]]
+id = "Ectoplasmic Stabilizer"
+name = "Ectoplasmic Stabilizer"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Fine blue alchemical powder (Craft [Alchemy] DC 15): 1 dose instantly preserves 1 lb. of raw ectoplasm or ectoplasmic equipment against evaporation for 10 days."
+page = 44
+
+[[equipment]]
+id = "Raw Ectoplasm"
+name = "Raw Ectoplasm (1 lb.)"
+cost_gp = 0.01
+weight_lb = 1.0
+type_tags = ["Goods", "Consumable"]
+slot = "none"
+summary = "1 lb. of unshaped sticky or slippery ghost-touch ectoplasm (coats one 5-ft. square); evaporates after 10 minutes unless stabilized."
+page = 44
+
+[[equipment]]
+id = "Soul Venom"
+name = "Soul Venom"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Poison", "Consumable"]
+slot = "none"
+summary = "Incense-scented alchemical ghost poison (harms manifested ghosts only; harmless to living creatures): Injury Fortitude DC 18, initial 1d6 Str damage, secondary 1d6 Str damage."
+page = 44
+
+# ------------------------------------------------------------------------------
+# Section 7: Specific Magic Armors (2, p. 63)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Breastplate of Kaltar"
+name = "Breastplate of Kaltar"
+cost_gp = 25350.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Metal", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Breastplate"
+base_item = "Breastplate"
+material = "Steel"
+summary = "Ram-skull-engraved +1 undead controlling breastplate (+6 total armor AC; control up to 26 HD of undead as Control Undead). Strong necromancy; CL 13th."
+page = 63
+
+[[equipment]]
+id = "Holoran's Chainmail"
+name = "Holoran's Chainmail"
+cost_gp = 36300.0
+weight_lb = 40.0
+armor_bonus = 7
+max_dex_bonus = 2
+armor_check_penalty = -5
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium", "Magic", "Metal", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Chainmail"
+base_item = "Chainmail"
+material = "Steel"
+summary = "+2 ghost disrupting chainmail (+7 total armor AC; 4/day Disrupt Ectoplasm CL 5th) that also grants continuous Death Ward / negative energy protection against energy drain and negative energy. Moderate abjuration and necromancy; CL 9th."
+page = 63
+
+# ------------------------------------------------------------------------------
+# Section 8: Specific Magic Weapons & Ammunition (20, pp. 65–66)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Banisher of Nightmares"
+name = "Banisher of Nightmares"
+cost_gp = 18310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+base_item = "Short Sword"
+summary = "Aluvan-consecrated +1 undead bane short sword (+3 enhancement and +2d6 damage vs. undead)."
+page = 65
+
+[[equipment]]
+id = "Bonecrushers (Arrow)"
+name = "Bonecrusher Arrow"
+cost_gp = 366.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Piercing", "Magic", "Specific"]
+slot = "none"
+base_item = "Arrow"
+summary = "Single +1 undead bane arrow (+3 enhancement and +2d6 damage vs. undead; 366 gp each)."
+page = 65
+
+[[equipment]]
+id = "Bonecrushers (Bolt)"
+name = "Bonecrusher Bolt"
+cost_gp = 366.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Piercing", "Magic", "Specific"]
+slot = "none"
+base_item = "Crossbow Bolt"
+summary = "Single +1 undead bane crossbow bolt (+3 enhancement and +2d6 damage vs. undead; 366 gp each)."
+page = 65
+
+[[equipment]]
+id = "Bone Sword"
+name = "Bone Sword"
+cost_gp = 18310.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+summary = "Serrated bone-hilted +1 ghost bane longsword (+3 enhancement and +2d6 damage vs. ghosts)."
+page = 65
+
+[[equipment]]
+id = "Crash"
+name = "Crash"
+cost_gp = 16315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Martial", "Thrown", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Trident"
+base_item = "Trident"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ghostwalk", reason = "Crash" } } }, source = { source = "ghostwalk", reason = "Crash" } },
+]
+summary = "Soggelos-forged +1 frost trident (+1d6 cold damage) that grants its wielder a +2 enhancement bonus to Wisdom while held."
+page = 65
+
+[[equipment]]
+id = "Due Process"
+name = "Due Process"
+cost_gp = 37315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+summary = "Chaniud-blessed +2 axiomatic longsword (+2d6 lawful damage vs. chaotic creatures) allowing the wielder to cast Protection from Chaos 1/day."
+page = 65
+
+[[equipment]]
+id = "Fate of the Undevoured"
+name = "Fate of the Undevoured"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Scimitar"
+base_item = "Scimitar"
+summary = "Dracanish-blessed +1 undead bane scimitar (+3 enhancement and +2d6 damage vs. undead)."
+page = 65
+
+[[equipment]]
+id = "First Thaw"
+name = "First Thaw"
+cost_gp = 12500.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Wooden", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+base_item = "Quarterstaff"
+summary = "Galaedros-blessed +1 frost/+1 frost quarterstaff (+1d6 cold damage on both ends) granting the wielder Cold Resistance 5."
+page = 65
+
+[[equipment]]
+id = "Kihanam's Mace"
+name = "Kihanam's Mace"
+cost_gp = 18312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+base_item = "Heavy Mace"
+summary = "+2 tortuous I heavy mace (target struck must pass Fortitude DC 12 or be stunned for 1 round from pain)."
+page = 65
+
+[[equipment]]
+id = "Kisses of Traagash"
+name = "Kiss of Traagash"
+cost_gp = 366.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Piercing", "Magic", "Specific"]
+slot = "none"
+base_item = "Arrow"
+summary = "Single +1 ghost bane arrow (+3 enhancement and +2d6 damage vs. ghosts; 366 gp each)."
+page = 66
+
+[[equipment]]
+id = "Mace of Undead Prowess"
+name = "Mace of Undead Prowess"
+cost_gp = 7812.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+base_item = "Heavy Mace"
+summary = "+1 heavy mace granting its wielder +2 effective Cleric level on Turn or Rebuke Undead attempts while held."
+page = 66
+
+[[equipment]]
+id = "Maladur's Warhammer"
+name = "Maladur's Warhammer"
+cost_gp = 35912.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+base_item = "Warhammer"
+summary = "+2 disruption warhammer (undead struck pass Will DC 14 or be destroyed) allowing Detect Undead 1/day."
+page = 66
+
+[[equipment]]
+id = "Oathkeeper"
+name = "Oathkeeper"
+cost_gp = 29312.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Warhammer"
+base_item = "Warhammer"
+summary = "Durann-engraved +1 thundering warhammer (+2d8 sonic on critical + Fort DC 14 permanent deafness) allowing Discern Lies 1/day."
+page = 66
+
+[[equipment]]
+id = "Paladincutter"
+name = "Paladincutter"
+cost_gp = 32320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Greataxe"
+base_item = "Greataxe"
+summary = "Phaant-consecrated +1 keen unholy greataxe (19–20/x3 crit; +2d6 evil damage vs. good creatures)."
+page = 66
+
+[[equipment]]
+id = "Patient Lesson"
+name = "Patient Lesson"
+cost_gp = 11900.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Wooden", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+base_item = "Quarterstaff"
+summary = "Eanius-blessed +1 merciful/+1 merciful quarterstaff (+1d6 damage, all damage nonlethal unless suppressed) allowing Cure Light Wounds 1/day."
+page = 66
+
+[[equipment]]
+id = "Rapid Wrath"
+name = "Rapid Wrath"
+cost_gp = 11702.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Simple", "Thrown", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+base_item = "Shortspear"
+summary = "Wyst-blessed +1 mighty cleaving shortspear that doubles all movement speeds of any creature carrying it."
+page = 66
+
+[[equipment]]
+id = "Sharkjaw"
+name = "Sharkjaw"
+cost_gp = 18312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+base_item = "Heavy Mace"
+summary = "Shark-toothed skull-headed +1 wounding heavy mace (deals 1 point of Constitution damage on every hit)."
+page = 66
+
+[[equipment]]
+id = "Spiritwarder"
+name = "Spiritwarder"
+cost_gp = 4510.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Light", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+base_item = "Short Sword"
+summary = "+1 short sword granting Protection from Possession 1/day (automatically triggers as a free reaction if the wielder is targeted by a possession attempt)."
+page = 66
+
+[[equipment]]
+id = "War's Armor"
+name = "War's Armor"
+cost_gp = 6310.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Battleaxe"
+base_item = "Battleaxe"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "ghostwalk", reason = "War's Armor" } } }, source = { source = "ghostwalk", reason = "War's Armor" } },
+]
+summary = "Tephaneron-blessed +1 battleaxe granting its bearer a +1 enhancement bonus to natural armor while carried."
+page = 66
+
+[[equipment]]
+id = "War's Craft"
+name = "War's Craft"
+cost_gp = 20308.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Flail"
+base_item = "Flail"
+summary = "Uhanam-blessed +2 defending flail that automatically grants any wielder weapon proficiency with itself while held."
+page = 66
+
+# ------------------------------------------------------------------------------
+# Section 9: Oils, Rings & Staffs (6, pp. 67–68)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Oil of Animate Dead"
+name = "Oil of Animate Dead"
+cost_gp = 1550.0
+weight_lb = 0.0
+type_tags = ["Magic", "Potion", "Consumable"]
+slot = "none"
+summary = "Necromantic oil (CL 5th): pouring onto up to 10 HD of corpses animates them as skeletons or zombies under the user's control as Animate Dead (onyx cost included)."
+page = 67
+
+[[equipment]]
+id = "Ring of Manifesting"
+name = "Ring of Manifesting"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Inherent ghost-touch iron ring: allows an incorporeal wearer to manifest fully onto the Material Plane at will (or become incorporeal again) as a standard action."
+page = 67
+
+[[equipment]]
+id = "Staff of Bonefriend"
+name = "Staff of Bonefriend"
+cost_gp = 17000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+base_item = "Staff"
+summary = "50 charges (CL 8th): Inflict Light Wounds (1 charge), Disguise Undead (1 charge), Stone Bones (1 charge), Summon Undead II (2 charges)."
+page = 68
+
+[[equipment]]
+id = "Staff of Ectoplasm"
+name = "Staff of Ectoplasm"
+cost_gp = 20000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+base_item = "Staff"
+summary = "50 charges (CL 8th, inherent ghost-touch): Create Ectoplasm (1 charge), Hail of Ectoplasm (1 charge), Ectoplasmic Decay (2 charges), Ectoplasmic Web (2 charges)."
+page = 68
+
+[[equipment]]
+id = "Staff of Skulls (Ghostwalk)"
+name = "Staff of Skulls (Ghostwalk)"
+cost_gp = 39200.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+base_item = "Staff"
+summary = "50 charges (CL 9th): Cure Light Wounds (1 charge), Inflict Light Wounds (1 charge), Animate Dead (1 charge, requires onyx), Mass Inflict Light Wounds (2 charges)."
+page = 68
+
+[[equipment]]
+id = "Staff of Undead Slaying"
+name = "Staff of Undead Slaying"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+base_item = "Staff"
+summary = "50 charges (CL 11th): Bonerattle (1 charge), Undead Bane Weapon (2 charges), Undeath to Death (2 charges, requires 500 gp diamond powder)."
+page = 68
+
+# ------------------------------------------------------------------------------
+# Section 10: Wondrous Items (27, pp. 70–73)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blood of Orcus"
+name = "Blood of Orcus"
+cost_gp = 3300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Vial of thick demonic ichor: if drunk by a living creature, slays the drinker (Fort DC 17 negates) and animates the corpse 1d4 rounds later as a ghoul (or ghast if 4+ HD)."
+page = 70
+
+[[equipment]]
+id = "Bloodsweets"
+name = "Bloodsweets"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Crimson necromantic candy favored by intelligent undead: eating one piece delivers Inflict Light Wounds (1d8+1 negative energy, healing undead or harming living creatures)."
+page = 70
+
+[[equipment]]
+id = "Chain of Tephaneron"
+name = "Chain of Tephaneron"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Iron weapon-wrapping chain: 1/day grants wrapped weapon Magic Weapon and Keen Edge simultaneously for 50 minutes (CL 5th)."
+page = 70
+
+[[equipment]]
+id = "Chains of Shield Other"
+name = "Chains of Shield Other"
+cost_gp = 2200.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Matched pair of silver bracelets: when worn by two allies within 35 ft., activates Shield Other 1/day for 3 hours (CL 3rd)."
+page = 70
+
+[[equipment]]
+id = "Diamond Eye Circlet"
+name = "Diamond Eye Circlet"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Silver brow circlet set with a diamond chip allowing the wearer to use Detect Undead at will."
+page = 70
+
+[[equipment]]
+id = "Dracanite Helm"
+name = "Dracanite Helm"
+cost_gp = 12000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "ghostwalk", reason = "Dracanite Helm" } } }, source = { source = "ghostwalk", reason = "Dracanite Helm" } },
+]
+summary = "Bronze-visored helm granting a +2 deflection bonus to AC and continuous immunity to all forms of possession."
+page = 70
+
+[[equipment]]
+id = "Driftwood Amulet"
+name = "Driftwood Amulet"
+cost_gp = 7400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Soggelos-carved driftwood amulet granting Cold Resistance 5, ability to speak and read Aquan, and Chill Metal 1/day (CL 3rd)."
+page = 70
+
+[[equipment]]
+id = "Durann's Vestment"
+name = "Durann's Vestment"
+cost_gp = 22000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+summary = "Priestly vestment granting Cold Resistance 5, Cure Critical Wounds 1/day, and Zone of Truth 1/day (wearer can speak no deliberate lies while worn)."
+page = 71
+
+[[equipment]]
+id = "Feather Mask"
+name = "Feather Mask"
+cost_gp = 14500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Eanius-blessed feathered mask granting Feather Fall at will and Summon Nature's Ally IV 1/day (summons a giant eagle/raven)."
+page = 71
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Bone Ape)"
+name = "Figurine of Wondrous Power (Bone Ape)"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Carved bone statuette that animates 1/week for up to 6 hours into a Large skeletal dire ape under the owner's command."
+page = 71
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Jet Serpent)"
+name = "Figurine of Wondrous Power (Jet Serpent)"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Polished jet statuette that animates up to 2/week (up to 4 hours/use) into a Large viper snake with fiendish resilience."
+page = 71
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Pearl Octopus)"
+name = "Figurine of Wondrous Power (Pearl Octopus)"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Mother-of-pearl statuette that animates 1/week for up to 12 hours into a normal octopus mount/companion."
+page = 71
+
+[[equipment]]
+id = "Flesh of Orcus"
+name = "Flesh of Orcus"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Desiccated vampire-ichor meat: a living creature that consumes it dies (Fort DC 19 negates) and rises 1d4 nights later as a free-willed vampire or monstrous vampire."
+page = 71
+
+[[equipment]]
+id = "Ghost Prison"
+name = "Ghost Prison"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Yellow-misted crystal cylinder capable of trapping and holding up to 5 ghosts within 30 ft. (Will DC 16 negates); shattering the cylinder destroys all trapped ghosts."
+page = 71
+
+[[equipment]]
+id = "Glove of the Master Strategist"
+name = "Glove of the Master Strategist"
+cost_gp = 3600.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "hands"
+summary = "Functions as a Glove of Storing (shrinks and stores one held item up to 20 lb. in stasis, retrieving or storing as a free action) and allows the wearer to cast True Strike 1/day."
+page = 71
+
+[[equipment]]
+id = "Green Tooth Necklace"
+name = "Green Tooth Necklace"
+cost_gp = 26000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "ghostwalk", reason = "Green Tooth Necklace" } } }, source = { source = "ghostwalk", reason = "Green Tooth Necklace" } },
+]
+summary = "Green dragon-tooth necklace granting +3 resistance bonus on Will saves, Acid Resistance 15, Draconic language fluency, and +10 competence on Diplomacy checks with dragons."
+page = 72
+
+[[equipment]]
+id = "Ioun Stone (Clear Teardrop)"
+name = "Ioun Stone (Clear Teardrop)"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Orbiting clear teardrop ioun stone enabling the bearer to use Detect Undead at will."
+page = 72
+
+[[equipment]]
+id = "Lawkeeper's Lock"
+name = "Lawkeeper's Lock"
+cost_gp = 12100.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Iron padlock amulet granting continuous/at-will Protection from Chaos."
+page = 72
+
+[[equipment]]
+id = "Living Mask"
+name = "Living Mask"
+cost_gp = 400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "head"
+summary = "Single-use porcelain mask for corporeal undead: adheres for 24 hours, disguising the wearer as a living humanoid and masking undead auras from Detect Undead and Deathwatch."
+page = 72
+
+[[equipment]]
+id = "Necklace of Skulljewels"
+name = "Necklace of Skulljewels"
+cost_gp = 7000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Strand of 5 carved gem skulls: detaching and hurling a skulljewel casts Summon Undead III (CL 5th; 5 single-use gems)."
+page = 72
+
+[[equipment]]
+id = "Nessek's Crown"
+name = "Nessek's Crown"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Flame-motif copper crown granting Fire Resistance 15 and Burning Hands 1/day (CL 5th)."
+page = 72
+
+[[equipment]]
+id = "Phaant's Luckstone"
+name = "Phaant's Luckstone"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use flawed gray gemstone: crush or invoke before knowing outcome to reroll any one d20 roll as the Luck domain granted power, crumbling to dust afterward."
+page = 72
+
+[[equipment]]
+id = "Phasestone"
+name = "Phasestone"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Ghost-touch gray stone: standard action 1/day allows a ghost bearer to switch between incorporeal and fully manifested states for 10 minutes even against local Manifest Ward conditions."
+page = 72
+
+[[equipment]]
+id = "Pouch of Purest Earth"
+name = "Pouch of Purest Earth"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "5-pinch pouch of Spirit Wood loam (CL 11th): tossing 1 pinch casts Entangle (DC 11), Plant Growth, or Antiplant Shell."
+page = 73
+
+[[equipment]]
+id = "Skullmarble"
+name = "Skullmarble"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use tiny skull-carved marble: throwing into a square creates a 1-round Scare/Cause Fear rattle or distracts mindless undead within 30 ft."
+page = 73
+
+[[equipment]]
+id = "Wanderer's Boots"
+name = "Wanderer's Boots"
+cost_gp = 7800.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "ghostwalk", reason = "Wanderer's Boots" } } }, source = { source = "ghostwalk", reason = "Wanderer's Boots" } },
+]
+summary = "Wyst-blessed boots granting a +3 resistance bonus on Fortitude saves and Expeditious Retreat 1/day."
+page = 73
+
+[[equipment]]
+id = "White Robe of the Ghostwarden"
+name = "White Robe of the Ghostwarden"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "ghostwalk", reason = "White Robe of the Ghostwarden" } } }, source = { source = "ghostwalk", reason = "White Robe of the Ghostwarden" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "ghostwalk", reason = "White Robe of the Ghostwarden" } } }, source = { source = "ghostwalk", reason = "White Robe of the Ghostwarden" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "ghostwalk", reason = "White Robe of the Ghostwarden" } } }, source = { source = "ghostwalk", reason = "White Robe of the Ghostwarden" } },
+]
+summary = "Inherent ghost-touch white robe granting +1 resistance bonus on all saving throws and Prayer 1/day (CL 5th)."
+page = 73
+
+# ------------------------------------------------------------------------------
+# Section 11: Minor Artifacts (2, p. 73)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Starfire"
+name = "Starfire"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Adamantine", "Magic", "Artifact", "Minor"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+base_item = "Longsword"
+material = "Adamantine"
+summary = "Minor Artifact: +5 defending holy keen mighty cleaving adamantine longsword shedding Daylight at will."
+page = 73
+
+[[equipment]]
+id = "The Seven Crowns"
+name = "The Seven Crowns"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Deflection", source = { source = "ghostwalk", reason = "The Seven Crowns" } } }, source = { source = "ghostwalk", reason = "The Seven Crowns" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ghostwalk", reason = "The Seven Crowns" } } }, source = { source = "ghostwalk", reason = "The Seven Crowns" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "ghostwalk", reason = "The Seven Crowns" } } }, source = { source = "ghostwalk", reason = "The Seven Crowns" } },
+]
+summary = "Minor Artifact (each of the seven Bazareene ruler crowns): Grants +5 deflection bonus to AC, +4 enhancement to Strength and Constitution, Fire Resistance 15, and maximized Searing Light 1/day (40 damage)."
+page = 73
+
+# ------------------------------------------------------------------------------
+# Section 12: Playable & Monster Templates (6, Ch. 8, pp. 158–173)
+#   Note: Ghost (Ghostwalk) is disambiguated from mm's Undead Ghost template.
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Ghost (Ghostwalk)"
+name = "Ghost (Ghostwalk)"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 1
+type_override = "Outsider"
+subtypes = ["Incorporeal", "Extraplanar"]
+vision = ["Low-Light Vision"]
+type_tags = ["Template", "Acquired", "Ghost"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.163", reason = "Ghost (Ghostwalk) racial Hide" } } }, source = { source = "GW p.163", reason = "Ghost (Ghostwalk) racial Hide" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Disembodied Soul (Ex): Counts as living Outsider (Extraplanar); raisable with body" }, source = { source = "GW p.164", reason = "Ghost (Ghostwalk) Disembodied Soul" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "No Discernible Anatomy (Ex): Immune to crits, sneak attacks, physical disease/poison" }, source = { source = "GW p.164", reason = "Ghost (Ghostwalk) No Discernible Anatomy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ectoplasmic Body (Ex), Incorporeal, Sense Physical Body (Su), & Silver Weakness (Ex)" }, source = { source = "GW p.164", reason = "Ghost (Ghostwalk) traits" } },
+]
+summary = "Acquired Manifest ghost template for any humanoid (non-yuan-ti) slain near the Veil of Souls: becomes Outsider (Extraplanar, Incorporeal) retaining Constitution, HD, BAB, saves, and class features (automatically manifests fully inside the Manifest Ward; incorporeal outside with deflection AC = max[Cha, +1]). Immune to crits, sneak attacks, fatigue/exhaustion, and physical poison/disease; silver crit/sneak attack forces Fort DC 15 or stunned 1 rd; +4 racial Hide; qualifies for Eidolon, Eidoloncer, and [Ghost] feats. CR +1; Level Adjustment +0."
+page = 163
+
+[[templates]]
+id = "Bonesinger"
+name = "Bonesinger"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 0
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "BonesingerNA", source = { source = "GW p.158", reason = "Bonesinger natural armor" } } }, source = { source = "GW p.158", reason = "Bonesinger natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = -10, denominator = 1 }, source = { source = "GW p.159", reason = "Bonesinger Singing Bones noise" } } }, source = { source = "GW p.159", reason = "Bonesinger Singing Bones noise" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Singing Bones (+2 Perform), Wind of Death 1/day (Su), Cooperative Magic (Sp), & Corrupt Healing" }, source = { source = "GW p.158", reason = "Bonesinger traits" } },
+]
+summary = "Acquired skeletal undead template for creatures with skeletons and at least 1 Bard level: type becomes Undead (Augmented, d12 HD, Con —), +3 natural armor, Singing Bones (+2 Perform in air, -10 Move Silently), Wind of Death 1/day (Gust of Wind + Fort DC 10 + 1/2 HD + Cha mod or nauseated 1d4+1 rds), Cooperative Magic (+2 adjacent bonesinger save DC), and Corrupt Healing (cure spells convert to inflict). CR +0; LA —."
+page = 158
+
+[[templates]]
+id = "Monstrous Vampire"
+name = "Monstrous Vampire"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 2
+ability_adjustments = { STR = 6, DEX = 4, INT = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["10/silver and magic"]
+type_tags = ["Template", "Acquired", "Undead"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Fey" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "MonstrousVampireNA", source = { source = "GW p.166", reason = "Monstrous Vampire natural armor" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "GW p.166", reason = "Monstrous Vampire skill" } } }, source = { source = "GW p.166", reason = "Monstrous Vampire skill" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Blood Drain, Energy Drain, Dominate, Gaseous/Alternate Form, Fast Healing 5, Cold/Elec Res 10, & Turn Resistance +4" }, source = { source = "GW p.166", reason = "Monstrous Vampire traits" } },
+]
+summary = "Acquired undead vampire template expanded beyond humanoids to aberrations, animals, dragons, fey, giants, magical beasts, monstrous humanoids, and vermin: Undead (Augmented, d12 HD), Str +6, Dex +4, Int +2, Wis +2, Cha +4, +6 natural armor, slam + magic natural weapons, Blood Drain (1d4 Con), Energy Drain (2 negative levels), Dominate, Fast Healing 5, DR 10/silver and magic, Cold/Electricity Resistance 10, Turn Resistance +4, +8 racial stealth/senses, and 5 bonus feats (Alertness, Combat Reflexes, Dodge, Improved Initiative, Lightning Reflexes). CR +2; Level Adjustment +5."
+page = 166
+
+[[templates]]
+id = "Mumia"
+name = "Mumia"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "MumiaNA", source = { source = "GW p.167", reason = "Mumia natural armor" } } }, source = { source = "GW p.167", reason = "Mumia natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Withering Touch (Su), Fast Healing 2 (Ex), & Turn Resistance +2 (Ex)" }, source = { source = "GW p.167", reason = "Mumia traits" } },
+]
+summary = "Acquired alchemically preserved intelligent undead template: becomes Undead (Augmented, d12 HD, Con —) retaining mental scores and class abilities, +3 natural armor, Withering Touch on natural attacks (Fort DC 10 + 1/2 HD + Cha mod or 2 Con drain), Fast Healing 2, and Turn Resistance +2. CR +1; LA —."
+page = 167
+
+[[templates]]
+id = "Yuan-ti (Broodguard)"
+name = "Yuan-ti Broodguard"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 0
+ability_adjustments = { DEX = 2, CON = 2, INT = -4, CHA = -4 }
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Rage 1/day (Ex), Mental Resistance (immune to hold/charm), Snake Poison Immunity (Ex), & Yuan-ti Blood" }, source = { source = "GW p.173", reason = "Yuan-ti Broodguard traits" } },
+]
+summary = "Acquired yuan-ti servitor template for corrupted humans: Dex +2, Con +2, Int -4, Cha -4, Alertness bonus feat, Rage 1/day (as Barbarian), immunity to charm and hold spells, immunity to snake venom, and Yuan-ti Blood (counts as yuan-ti; cannot become a ghost). CR +0; LA —."
+page = 173
+
+[[templates]]
+id = "Yuan-ti (Tainted One)"
+name = "Yuan-ti Tainted One"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { CON = 2 }
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Poison Bite/Kiss (Ex), Psionics (Poison & Snake Polymorph), Snake Poison Immunity, SR 12 + 1/3 HD, & Yuan-ti Blood" }, source = { source = "GW p.173", reason = "Yuan-ti Tainted One traits" } },
+]
+summary = "Acquired yuan-ti infiltrator template for corrupted humans: Con +2, Alertness bonus feat, Poison Bite in grapple (Fort DC 10 + 1/2 HD + Con mod, 1d4/1d4 Con; kiss DC -2), Psionics (Poison and snake-form Polymorph), immunity to snake venom, SR 12 + 1 per 3 levels, and Yuan-ti Blood (cannot become a ghost). CR +1; Level Adjustment +2."
+page = 173
+
+# ------------------------------------------------------------------------------
+# Section 13: Monsters (11 across 9 families, Ch. 8, pp. 157–172)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Artaaglith"
+name = "Artaaglith"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "GW p.157", reason = "Artaaglith natural armor" } } }, source = { source = "GW p.157", reason = "Artaaglith natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "5th-Level Cleric Casting (Evil/Undeath), Turn/Rebuke Undead, Tanar'ri Immunities/Resistances 20, Telepathy 100 ft., & SR 11" }, source = { source = "GW p.157", reason = "Artaaglith traits" } },
+]
+summary = "Medium CE Outsider (Chaotic, Evil, Extraplanar, Tanar'ri; CR 6; 5d8 HD). Ram-headed demon priest of Orcus: +7 natural armor, DR 10/magic, SR 11, casts spells and rebukes undead as a 5th-level Cleric (Evil and Undeath domains), 1/day Animate Dead, Cause Fear (DC 12), Death Knell (DC 13), Desecrate, and Stinking Cloud (DC 14), electricity/poison immunity, acid/cold/fire resistance 20, and telepathy 100 ft."
+page = 157
+
+[[races]]
+id = "Dread Ram"
+name = "Dread Ram"
+size = "L"
+speed_feet = 40
+creature_type = "Undead"
+ability_adjustments = { STR = 8, INT = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "GW p.160", reason = "Dread Ram natural armor" } } }, source = { source = "GW p.160", reason = "Dread Ram natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Breath 5d6 1/day (Su), Frightful Presence (Su), & Trample 1d8+6 (Ex)" }, source = { source = "GW p.160", reason = "Dread Ram traits" } },
+]
+summary = "Large NE Undead mount (CR 3; 6d12 HD; Space/Reach 10 ft./5 ft.). Gore/butt 1d8+6; 1/day 10-ft. cone of cold breath (5d6 cold, Ref DC 16 half), Trample 1d8+6 (Ref DC 16 half), and Frightful Presence on charge (30 ft., <6 HD Will DC 12 or shaken 5d6 rds)."
+page = 160
+
+[[races]]
+id = "Ectoplasmic Vermin (Tiny)"
+name = "Ectoplasmic Vermin (Tiny)"
+size = "T"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = -8, DEX = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 10 ft., Poison (Fort DC 11, 1d2 Dex), Fast Healing 1 (Ex), & Light Sensitivity (Ex)" }, source = { source = "GW p.161", reason = "Ectoplasmic Vermin (Tiny) traits" } },
+]
+summary = "Tiny N Vermin (CR 1/2; 1d8 HD; climb 10 ft.). Ghost-touch ectoplasmic arthropod: bite 1d3-4 + poison (Fort DC 11, initial/secondary 1d2 Dex), Fast Healing 1, Light Sensitivity, and mindless vermin traits (can strike incorporeal and corporeal foes alike)."
+page = 161
+
+[[races]]
+id = "Ectoplasmic Vermin (Small)"
+name = "Ectoplasmic Vermin (Small)"
+size = "S"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = -4, DEX = 4, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Poison (Fort DC 11, 1d3 Dex), Fast Healing 1 (Ex), & Light Sensitivity (Ex)" }, source = { source = "GW p.161", reason = "Ectoplasmic Vermin (Small) traits" } },
+]
+summary = "Small N Vermin (CR 1; 1d8 HD; climb 20 ft.). Ghost-touch ectoplasmic arthropod: bite 1d4-2 + poison (Fort DC 11, initial/secondary 1d3 Dex), Fast Healing 1, Light Sensitivity, and mindless vermin traits."
+page = 161
+
+[[races]]
+id = "Ectoplasmic Vermin (Medium)"
+name = "Ectoplasmic Vermin (Medium)"
+size = "M"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { DEX = 4, CON = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "GW p.161", reason = "Ectoplasmic Vermin (Medium) natural armor" } } }, source = { source = "GW p.161", reason = "Ectoplasmic Vermin (Medium) natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Poison (Fort DC 14, 1d4 Dex), Fast Healing 1 (Ex), & Light Sensitivity (Ex)" }, source = { source = "GW p.161", reason = "Ectoplasmic Vermin (Medium) traits" } },
+]
+summary = "Medium N Vermin (CR 2; 2d8+2 HD; climb 20 ft.). Ghost-touch ectoplasmic arthropod: +1 natural armor, bite 1d6 + poison (Fort DC 14, initial/secondary 1d4 Dex), Fast Healing 1, Light Sensitivity, and mindless vermin traits."
+page = 161
+
+[[races]]
+id = "Fire Spectre"
+name = "Fire Spectre"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good), Fire Breath 3d6 (Su), Burn (Ex), Illumination (Ex), & Turn Resistance +2" }, source = { source = "GW p.162", reason = "Fire Spectre traits" } },
+]
+summary = "Medium CE Undead (Incorporeal; CR 6; 5d12 HD; fly 40 ft. good). Incorporeal touch deals 1d6 + 1d6 fire plus Burn (Ref DC 12 or catch fire 1d4 rds; attackers with natural/unarmed strikes also burn), 10-ft. fire cone every 1d4 rds (3d6 fire, Ref DC 12 half), Illumination (suspends magical darkness as Daylight), and Turn Resistance +2."
+page = 162
+
+[[races]]
+id = "Ghosteater"
+name = "Ghosteater"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good), Wisdom Damage 1d4 (Su), Consume Ghost (Ex), Cannibalize Spells (Ex), & Ethereal Jaunt 3/day (Su)" }, source = { source = "GW p.165", reason = "Ghosteater traits" } },
+]
+summary = "Medium NE Aberration (Incorporeal; CR 3; 5d8 HD; fly 40 ft. good). 2 incorporeal tentacles (1d4 + 1d4 Wis damage; 0 Wis causes helpless nightmare sleep) and bite (2d4); Consume Ghost swallows helpless ghosts into fleshy sacs (1d4 Wis + 1d4 HP/rd) and Cannibalize Spells casts the digested ghost's prepared spells/slots; Ethereal Jaunt 3/day."
+page = 165
+
+[[races]]
+id = "Necroplasm"
+name = "Necroplasm"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 2, INT = -4, WIS = 4 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "GW p.168", reason = "Necroplasm natural armor" } } }, source = { source = "GW p.168", reason = "Necroplasm natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 15 ft., Improved Grab (Ex), Drain Fluids 1d2 Con drain (Ex), Create Spawn (Su), Fast Healing 2, & Turn Resistance +2" }, source = { source = "GW p.168", reason = "Necroplasm traits" } },
+]
+summary = "Medium NE Undead ectoplasmic ooze-horror (CR 3; 5d12 HD; climb 15 ft.). +4 natural armor, 2 claws (1d6) with Improved Grab and Drain Fluids (1d2 permanent Con drain/rd in grapple), Create Spawn (slain victims rise in 1 min as necroplasms), Fast Healing 2, and Turn Resistance +2."
+page = 168
+
+[[races]]
+id = "Spectral Steed"
+name = "Spectral Steed"
+size = "L"
+speed_feet = 60
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 2, INT = -6, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 100 ft. (good), Energy Drain Bite (Su), Soul Charge 1/day (Su), Sunlight Powerlessness, Scent, & Turn Resistance +2" }, source = { source = "GW p.169", reason = "Spectral Steed traits" } },
+]
+summary = "Large NE Undead mount (Incorporeal; CR 3; 4d12 HD; speed 60 ft., fly 100 ft. good). 2 incorporeal hooves (1d4) and bite (1d6 + 1 negative level, Fort DC 12); 1/day Soul Charge passes through corporeal foe bestowing 1d4 negative levels + Fort DC 12 stun 1 rd; Scent, Turn Resistance +2, and Sunlight Powerlessness."
+page = 169
+
+[[races]]
+id = "Spirit Tree"
+name = "Spirit Tree"
+size = "H"
+speed_feet = 10
+creature_type = "Plant"
+ability_adjustments = { STR = 18, DEX = -2, CON = 10, INT = 4, WIS = 4, CHA = 2 }
+vision = ["Blindsight (30 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "GW p.170", reason = "Spirit Tree natural armor" } } }, source = { source = "GW p.170", reason = "Spirit Tree natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample 2d12+4 (Ex), Potion Sap, Tree Leader, Wood Speech 1 mi., Plurality of Minds, Half Piercing Damage, Fire Vulnerability, & Druid SLAs" }, source = { source = "GW p.170", reason = "Spirit Tree traits" } },
+]
+summary = "Huge NG sentient multi-souled Plant (CR 10; 7d8+35 HD; Space/Reach 15 ft./15 ft.). +13 natural armor, 2 slams (2d6+9), Trample 2d12+4 (Ref DC 22 half), Blindsight 30 ft., Potion Sap (brews <=3rd-level potions for 2 Con damage/spell level), Wood Speech (1-mile telepathy with Arboreal Guardians), Tree Leader, Plurality of Minds (penalty-free multiclassing), half damage from piercing, fire vulnerability, +16 Hide in forests, and 12 nature SLAs 1/day (CL 7th)."
+page = 170
+
+[[races]]
+id = "Undead Martyr"
+name = "Undead Martyr"
+size = "S"
+speed_feet = 5
+creature_type = "Undead"
+ability_adjustments = { DEX = 4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "GW p.172", reason = "Undead Martyr natural armor" } } }, source = { source = "GW p.172", reason = "Undead Martyr natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Buoyant Flight 20 ft. (Ex), Profane Touch 1 neg. energy (Su), & Shield Other 1/day (Sp, CL 4th)" }, source = { source = "GW p.172", reason = "Undead Martyr traits" } },
+]
+summary = "Small NE Undead support creature (CR 2; 4d12 HD; speed 5 ft., buoyant fly 20 ft. + permanent Feather Fall). +4 natural armor, Profane Touch (deals 1 negative energy damage to living targets and heals itself 1 HP, or heals touched undead 1 HP at will), and Shield Other 1/day (CL 4th) to absorb damage for stronger undead masters."
+page = 172

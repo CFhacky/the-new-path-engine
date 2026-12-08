@@ -1,0 +1,910 @@
+format = "gladius.module"
+
+[[races]]
+id = "Blink Dog"
+name = "Blink Dog"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { DEX = 6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.28", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.28", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.28", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blink" }, source = { source = "Monster Manual, p.28", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dimension Door" }, source = { source = "Monster Manual, p.28", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.28", reason = "Racial trait" } },
+]
+summary = "Lawful good magical beast cohort (CR 2, LA +2 cohort). Natural attack: bite (1d6). Blink (Su, CL 8th, evoke/end as free action); Dimension Door (Su, CL 8th, 1/round free action, self only, act immediately); Scent. Bonus feat: Track. Languages: Blink Dog."
+page = 28
+
+[[races]]
+id = "Celestial Charger"
+name = "Celestial Charger"
+species_family = "Unicorn"
+branch_axis = "prebaked_template"
+counts_as = ["Unicorn"]
+size = "L"
+speed_feet = 60
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 10, WIS = 10, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 8
+racial_hd = 8
+racial_hit_die = 10
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.249", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.249", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.249", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.249", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Circle against Evil" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wild Empathy" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Charm" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Compulsion" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Poison" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 10" }, source = { source = "Monster Manual, p.249", reason = "Celestial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.249", reason = "Celestial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "Monster Manual, p.249", reason = "Celestial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smite Evil" }, source = { source = "Monster Manual, p.249", reason = "Celestial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance 20" }, source = { source = "Monster Manual, p.249", reason = "Celestial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cleric Spellcasting (7th Level)" }, source = { source = "Monster Manual, p.249", reason = "Racial sample advancement" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+]
+summary = "Advanced celestial unicorn cohort (8 Magical Beast HD + 7th-level Cleric with Animal & Good domains; CR 13, LA +8 cohort). Natural attacks: horn (1d8, +3 magic natural weapon), 2 hooves (1d4). DR 10/magic; SR 20; resist acid/cold/electricity 10; smite evil 1/day (+15 damage); continuous magic circle against evil; immunity to poison, charm, compulsion; wild empathy (+6 racial); +4 racial Move Silently (+3 competence Survival in home forest). SLAs (CL 5th/8th): At will—detect evil; 3/day—cure light wounds; 1/day—cure moderate wounds, neutralize poison, greater teleport (within forest). Languages: Celestial, Common, Sylvan."
+page = 249
+
+[[races]]
+id = "Chimera"
+name = "Chimera"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.34", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.34", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.34", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.34", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.34", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.34", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.34", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.34", reason = "Racial trait" } },
+]
+summary = "Three-headed magical beast cohort (CR 7, LA +2 cohort). Fly 50 ft. (poor). Natural attacks: dragon bite (2d6), lion bite (1d8), gore (1d8), 2 claws (1d6). Breath weapon (Su, 1/1d4 rounds, 3d8 damage determined by dragon head color, Reflex half Con-based). +2 racial Listen and Spot (+4 Hide in scrubland or brush). Languages: Draconic."
+page = 34
+
+[[races]]
+id = "Displacer Beast"
+name = "Displacer Beast"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.66", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.66", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.66", reason = "Displacement Hide bonus" } } }, source = { source = "Monster Manual, p.66", reason = "Displacement Hide bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Displacement" }, source = { source = "Monster Manual, p.66", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Ranged Attacks" }, source = { source = "Monster Manual, p.66", reason = "Racial trait" } },
+]
+summary = "Magical beast cohort (CR 4, LA +4 cohort). Natural attacks: 2 tentacles (1d6, 10 ft. reach), bite (1d8). Displacement (Su, 50% miss chance to melee/ranged attacks unless located nonvisually); Resistance to Ranged Attacks (Su, +2 resistance bonus on saves vs ranged magical attacks targeting it, except ranged touch); +8 racial Hide. Languages: Common."
+page = 66
+
+[[races]]
+id = "Dragonne"
+name = "Dragonne"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.89", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.89", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.89", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.89", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.89", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.89", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.89", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Roar" }, source = { source = "Monster Manual, p.89", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.89", reason = "Racial trait" } },
+]
+summary = "Magical beast cohort (CR 7, LA +4 cohort). Fly 30 ft. (poor). Natural attacks: bite (2d6), 2 claws (2d4). Pounce (Ex); Roar (Su, 1/1d4 rounds, creatures within 120 ft. fatigued, within 30 ft. exhausted, Will negates Cha-based). +4 racial Listen and Spot. Languages: Draconic."
+page = 89
+
+[[races]]
+id = "Giant Eagle"
+name = "Giant Eagle"
+branch_axis = "base"
+size = "L"
+speed_feet = 10
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 6, CON = 2, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.93", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.93", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.93", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.93", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evasion" }, source = { source = "Monster Manual, p.93", reason = "Racial trait" } },
+]
+summary = "Intelligent avian magical beast cohort (CR 3, LA +2 cohort). Fly 80 ft. (average). Natural attacks: 2 claws (1d6), bite (1d8). Evasion (Ex); +4 racial Spot. Languages: Auran (understands Common)."
+page = 93
+
+[[races]]
+id = "Giant Owl"
+name = "Giant Owl"
+branch_axis = "base"
+size = "L"
+speed_feet = 10
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 6, CON = 2, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Superior Low-Light"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.205", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.205", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.205", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.205", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.205", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.205", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Superior Low-Light Vision" }, source = { source = "Monster Manual, p.205", reason = "Racial trait" } },
+]
+summary = "Intelligent nocturnal magical beast cohort (CR 3, LA +2 cohort). Fly 70 ft. (average). Natural attacks: 2 claws (1d6), bite (1d8). Superior low-light vision (5x human distance in dim light); +8 racial Listen, +4 racial Spot (+8 Move Silently when in flight). Languages: Sylvan (understands Common)."
+page = 205
+
+[[races]]
+id = "Griffon"
+name = "Griffon"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.139", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.139", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.139", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.139", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.139", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.139", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.139", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.139", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.139", reason = "Racial trait" } },
+]
+summary = "Winged magical beast cohort (CR 4, LA +3 cohort). Fly 80 ft. (average). Natural attacks: bite (2d6), 2 claws (1d4), 2 rakes on pounce (1d6+2). +4 racial Jump and Spot. Understands Common (cannot speak)."
+page = 139
+
+[[races]]
+id = "Hell Hound"
+name = "Hell Hound"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Fire", "Lawful"]
+ability_adjustments = { STR = 2, DEX = 2, CON = 2, INT = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.151", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.151", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.151", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.151", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.151", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.151", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.151", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.151", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiery Bite" }, source = { source = "Monster Manual, p.151", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.151", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.151", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.151", reason = "Racial trait" } },
+]
+summary = "Lawful evil outsider cohort (CR 3, LA +3 cohort). Natural attack: bite (1d8 plus 1d6 fire). Breath weapon (Su, 10-ft. cone, 1/2d4 rounds, 2d6 fire, Reflex half Con-based); fire subtype (immunity to fire, vulnerability to cold); +5 racial Hide and Move Silently (+8 Survival tracking by scent). Bonus feat: Track. Understands Infernal (cannot speak)."
+page = 151
+
+[[races]]
+id = "Howler"
+name = "Howler"
+branch_axis = "base"
+size = "L"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 4, INT = -4, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.154", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.154", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Howl" }, source = { source = "Monster Manual, p.154", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Quills" }, source = { source = "Monster Manual, p.154", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chaotic and Evil Natural Weapons" }, source = { source = "Monster Manual, p.154", reason = "Racial trait" } },
+]
+summary = "Chaotic evil outsider cohort (CR 3, LA +3 cohort). Natural attacks: bite (2d8), 1d4 quills (1d6; failed Dex-based Reflex save lodges quill for -1 penalty on attacks/saves/checks each). Howl (Ex, 1 hour continuous hearing forces Cha-based Will save or 1 Wis damage); chaotic- and evil-aligned natural/wielded weapons. Understands Abyssal (cannot speak)."
+page = 154
+
+[[races]]
+id = "Krenshar"
+name = "Krenshar"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { DEX = 4, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.163", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.163", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.163", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.163", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.163", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.163", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.163", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scare" }, source = { source = "Monster Manual, p.163", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.163", reason = "Racial trait" } },
+]
+summary = "Feline magical beast cohort (CR 1, LA +2 cohort). Natural attacks: bite (1d6), 2 claws (1d4). Scare (Ex/Su, skin retraction grants +3 Bluff or with screech duplicates scare spell at CL 3rd, Cha-based Will negates). +4 racial Jump and Move Silently. Bonus feat: Track."
+page = 163
+
+[[races]]
+id = "Lammasu"
+name = "Lammasu"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, INT = 6, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 5
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.165", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.165", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.165", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.165", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Circle against Evil" }, source = { source = "Monster Manual, p.165", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.165", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.165", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cleric Spellcasting (7th Level)" }, source = { source = "Monster Manual, p.165", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.165", reason = "Racial trait" } },
+]
+summary = "Lawful good magical beast cohort (CR 8, LA +5 cohort). Fly 60 ft. (average). Natural attacks: 2 claws (1d6), 2 rakes on pounce (1d6+3). Casts spells as 7th-level Cleric (any two domains from Good, Healing, Knowledge, Law). Continuous magic circle against evil (20-ft. radius). SLAs (CL 7th): 2/day—greater invisibility (self only); 1/day—dimension door. +2 racial Spot. Languages: Celestial, Common, Draconic."
+page = 165
+
+[[races]]
+id = "Manticore"
+name = "Manticore"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.179", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.179", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.179", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.179", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.179", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spikes" }, source = { source = "Monster Manual, p.179", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.179", reason = "Racial trait" } },
+]
+summary = "Lawful evil magical beast cohort (CR 5, LA +3 cohort). Fly 50 ft. (clumsy). Natural attacks: 2 claws (2d4), bite (1d8), volley of 6 tail spikes (1d8+Str/2, 19-20/x2, 180 ft. range, 24 spikes/day). +4 racial Spot. Bonus feat: Track. Languages: Common."
+page = 179
+
+[[races]]
+id = "Mephit (Air)"
+name = "Air Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { DEX = 6, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.181", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.181", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.181", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.181", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.181", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Air-elemental outsider cohort (CR 3, LA +3 cohort). Fly 60 ft. (perfect). Natural attacks: 2 claws (1d3, treated as magic). DR 5/magic; Fast Healing 2 (while exposed to moving air). Breath weapon (Su, 1/1d4 rounds, 15-ft. cone of dust/grit, 1d8 damage, Reflex DC 12 half, Con-based +1 racial). SLAs: 1/hour—blur (CL 3rd); 1/day—gust of wind (DC 14, CL 6th), summon mephit (25% chance, 2nd-level spell equiv). Languages: Auran, Common."
+page = 181
+
+[[races]]
+id = "Mephit (Dust)"
+name = "Dust Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { DEX = 6, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.181", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.181", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.181", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.181", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.181", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Dust-elemental outsider cohort (CR 3, LA +3 cohort). Fly 50 ft. (perfect). Natural attacks: 2 claws (1d3, treated as magic). DR 5/magic; Fast Healing 2 (in arid, dusty environment). Breath weapon (Su, 1/1d4 rounds, 10-ft. cone of irritating particles, 1d4 damage, Reflex DC 12 half; failed save imposes -4 AC and -2 attack for 3 rounds). SLAs: 1/hour—blur (CL 3rd); 1/day—wind wall (DC 15, CL 6th), summon mephit (25% chance). Languages: Auran, Common."
+page = 181
+
+[[races]]
+id = "Mephit (Earth)"
+name = "Earth Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = -2, CON = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.182", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.182", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Change Size" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Earth-elemental outsider cohort (CR 3, LA +3 cohort). Fly 40 ft. (average). Natural attacks: 2 claws (1d3, treated as magic). DR 5/magic; Fast Healing 2 (underground or buried to waist in earth). Breath weapon (Su, 1/1d4 rounds, 15-ft. cone of rock shards, 1d8 damage, Reflex DC 13 half, Con-based +1 racial). SLAs: 1/hour—change size (self only, as enlarge person); 1/day—soften earth and stone (CL 6th), summon mephit (25% chance). Languages: Common, Terran."
+page = 182
+
+[[races]]
+id = "Mephit (Fire)"
+name = "Fire Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { DEX = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.182", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.182", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.182", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.182", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Fire-elemental outsider cohort (CR 3, LA +3 cohort). Fly 50 ft. (average). Natural attacks: 2 claws (1d3 plus 1d4 fire, treated as magic). DR 5/magic; Fast Healing 2 (touching flame at least torch-sized); immunity to fire, vulnerability to cold. Breath weapon (Su, 1/1d4 rounds, 15-ft. cone of flame, 1d8 fire, Reflex DC 12 half). SLAs: 1/hour—scorching ray (CL 3rd); 1/day—heat metal (DC 14, CL 6th), summon mephit (25% chance). Languages: Common, Ignan."
+page = 182
+
+[[races]]
+id = "Mephit (Ice)"
+name = "Ice Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Air", "Cold", "Extraplanar"]
+ability_adjustments = { DEX = 6, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.182", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.182", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.182", reason = "Cold subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Fire" }, source = { source = "Monster Manual, p.182", reason = "Cold subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.182", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Ice-elemental outsider cohort (CR 3, LA +3 cohort). Fly 50 ft. (perfect). Natural attacks: 2 claws (1d3 plus 1d4 cold, treated as magic). DR 5/magic; Fast Healing 2 (touching Tiny+ ice or ambient temperature <=32 F); immunity to cold, vulnerability to fire. Breath weapon (Su, 1/1d4 rounds, 10-ft. cone of ice shards, 1d4 cold, Reflex DC 12 half; failed save imposes -4 AC and -2 attack for 3 rounds). SLAs: 1/hour—magic missile (CL 3rd); 1/day—chill metal (DC 14, CL 6th), summon mephit (25% chance). Languages: Auran, Common."
+page = 182
+
+[[races]]
+id = "Mephit (Magma)"
+name = "Magma Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { DEX = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.183", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.183", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.183", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.183", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.183", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.183", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.183", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Magma-elemental outsider cohort (CR 3, LA +3 cohort). Fly 50 ft. (average). Natural attacks: 2 claws (1d3 plus 1d4 fire, treated as magic). DR 5/magic; Fast Healing 2 (touching magma, lava, or torch-sized flame); immunity to fire, vulnerability to cold. Breath weapon (Su, 1/1d4 rounds, 10-ft. cone of magma, 1d4 fire, Reflex DC 12 half; failed save imposes -4 AC and -2 attack for 3 rounds). SLAs: 1/hour—shapechange (pool of lava form with DR 20/magic and speed 10 ft.); 1/day—pyrotechnics (DC 14, CL 6th), summon mephit (25% chance). Languages: Common, Ignan."
+page = 183
+
+[[races]]
+id = "Mephit (Ooze)"
+name = "Ooze Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 4, CON = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.183", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.183", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.183", reason = "Swim speed racial bonus" } } }, source = { source = "Monster Manual, p.183", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.183", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.183", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.183", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Ooze-elemental outsider cohort (CR 3, LA +3 cohort). Fly 40 ft. (average), swim 30 ft. Natural attacks: 2 claws (1d3, treated as magic). DR 5/magic; Fast Healing 2 (in wet or muddy environment); +8 racial Swim. Breath weapon (Su, 1/1d4 rounds, 10-ft. cone of caustic liquid, 1d4 acid, Reflex DC 13 half; failed save imposes -4 AC and -2 attack for 3 rounds). SLAs: 1/hour—acid arrow (CL 3rd); 1/day—stinking cloud (DC 15, CL 6th), summon mephit (25% chance). Languages: Aquan, Common."
+page = 183
+
+[[races]]
+id = "Mephit (Salt)"
+name = "Salt Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = -2, CON = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.184", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.184", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.184", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.184", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.184", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Salt-elemental outsider cohort (CR 3, LA +3 cohort). Fly 40 ft. (average). Natural attacks: 2 claws (1d3, treated as magic). DR 5/magic; Fast Healing 2 (in arid environment). Breath weapon (Su, 1/1d4 rounds, 10-ft. cone of salt crystals, 1d4 damage, Reflex DC 13 half; failed save imposes -4 AC and -2 attack for 3 rounds). SLAs: 1/hour—glitterdust (DC 14, CL 3rd); 1/day—draw moisture (20-ft. radius, 2d8 damage, Fortitude DC 14 half, CL 6th), summon mephit (25% chance). Languages: Common, Terran."
+page = 184
+
+[[races]]
+id = "Mephit (Steam)"
+name = "Steam Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { DEX = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.184", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.184", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.184", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.184", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.184", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.184", reason = "Fire subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.184", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Steam-elemental outsider cohort (CR 3, LA +3 cohort). Fly 50 ft. (average). Natural attacks: 2 claws (1d3 plus 1d4 fire, treated as magic). DR 5/magic; Fast Healing 2 (touching boiling water or in hot, humid area); immunity to fire, vulnerability to cold. Breath weapon (Su, 1/1d4 rounds, 10-ft. cone of steam, 1d4 fire, Reflex DC 12 half; failed save imposes -4 AC and -2 attack for 3 rounds). SLAs: 1/hour—blur (CL 3rd); 1/day—boiling rainstorm (20-ft. square, 2d6 fire, Reflex DC 14 half, CL 6th), summon mephit (25% chance). Languages: Common, Ignan."
+page = 184
+
+[[races]]
+id = "Mephit (Water)"
+name = "Water Mephit"
+species_family = "Mephit"
+branch_axis = "subrace"
+counts_as = ["Mephit"]
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 4, CON = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.185", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.185", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.185", reason = "Swim speed racial bonus" } } }, source = { source = "Monster Manual, p.185", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.185", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.185", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Natural Weapons" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.185", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Mephit" }, source = { source = "Monster Manual, p.180", reason = "Racial trait" } },
+]
+summary = "Water-elemental outsider cohort (CR 3, LA +3 cohort). Fly 40 ft. (average), swim 30 ft. Natural attacks: 2 claws (1d3, treated as magic). DR 5/magic; Fast Healing 2 (exposed to rain or submerged to waist in water); +8 racial Swim. Breath weapon (Su, 1/1d4 rounds, 15-ft. cone of caustic liquid, 1d8 acid, Reflex DC 13 half, Con-based +1 racial). SLAs: 1/hour—acid arrow (CL 3rd); 1/day—stinking cloud (DC 15, CL 6th), summon mephit (25% chance). Languages: Aquan, Common."
+page = 185
+
+[[races]]
+id = "Nightmare"
+name = "Nightmare"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.194", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.194", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Astral Projection" }, source = { source = "Monster Manual, p.194", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Etherealness" }, source = { source = "Monster Manual, p.194", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flaming Hooves" }, source = { source = "Monster Manual, p.194", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smoke" }, source = { source = "Monster Manual, p.194", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evil Natural Weapons" }, source = { source = "Monster Manual, p.194", reason = "Racial trait" } },
+]
+summary = "Neutral evil outsider cohort (CR 5, LA +4 cohort). Fly 90 ft. (good). Natural attacks: 2 hooves (1d8 plus 1d4 fire), bite (1d8). Smoke (Su, 15-ft. cone, Fort DC 16 or -2 attack/damage for 1d6 minutes plus concealment); Astral Projection and Etherealness (Su, at will, CL 20th); evil-aligned natural/wielded weapons."
+page = 194
+
+[[races]]
+id = "Pegasus"
+name = "Pegasus"
+branch_axis = "base"
+size = "L"
+speed_feet = 60
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.206", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.206", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.206", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.206", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.206", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.206", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.206", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.206", reason = "Racial trait" } },
+]
+summary = "Chaotic good winged equine magical beast cohort (CR 3, LA +2 cohort). Fly 120 ft. (average). Natural attacks: 2 hooves (1d6), bite (1d3). SLAs (CL 5th): At will—detect good, detect evil (60-ft. radius). +4 racial Listen and Spot. Understands Common (cannot speak)."
+page = 206
+
+[[races]]
+id = "Pseudodragon"
+name = "Pseudodragon"
+branch_axis = "base"
+size = "T"
+speed_feet = 15
+creature_type = "Dragon"
+subtypes = []
+ability_adjustments = { STR = -4, DEX = 4, CON = 2, WIS = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 2
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.210", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.210", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.210", reason = "Chameleonlike coloration" } } }, source = { source = "Monster Manual, p.210", reason = "Chameleonlike coloration" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.210", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual Errata", reason = "Bonus feat per MM Errata" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blindsense (60 ft.)" }, source = { source = "Monster Manual, p.210", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Paralysis" }, source = { source = "Monster Manual, p.210", reason = "Dragon trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Sleep" }, source = { source = "Monster Manual, p.210", reason = "Dragon trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison" }, source = { source = "Monster Manual, p.210", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance 19" }, source = { source = "Monster Manual, p.210", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy (60 ft.)" }, source = { source = "Monster Manual, p.210", reason = "Racial trait" } },
+]
+summary = "Tiny neutral good dragon cohort (CR 1, LA +3 cohort). Fly 60 ft. (good). Natural attacks: sting (1d3 plus poison, reach 5 ft.), bite (1). Poison (Ex, Fort DC 14 [includes +2 racial], sleep 1 minute / 1d3 hours); SR 19; Blindsense 60 ft.; Telepathy 60 ft. (Common, Sylvan); +4 racial Hide (+8 in forests/overgrown areas). Bonus feats: Weapon Finesse, Alertness (MM Errata)."
+page = 210
+
+[[races]]
+id = "Shadow Mastiff"
+name = "Shadow Mastiff"
+branch_axis = "base"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, INT = -6, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.222", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.222", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.222", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bay" }, source = { source = "Monster Manual, p.222", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Blend" }, source = { source = "Monster Manual, p.222", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.222", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.222", reason = "Racial trait" } },
+]
+summary = "Neutral evil planar hound cohort (CR 5, LA +3 cohort). Natural attack: bite (1d6). Bay (Su, 300-ft. spread, Cha-based Will negates or panicked 2d4 rounds); Shadow Blend (Su, total concealment in any illumination other than full daylight or daylight spell); Trip (Ex, +3 check); +4 racial Survival tracking by scent. Bonus feat: Track. Understands Common (cannot speak)."
+page = 222
+
+[[races]]
+id = "Sphinx (Androsphinx)"
+name = "Androsphinx"
+species_family = "Sphinx"
+branch_axis = "subrace"
+counts_as = ["Sphinx"]
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 14, CON = 8, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 5
+racial_hd = 12
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.232", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.232", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "track" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.232", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Roar" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cleric Spellcasting (6th Level)" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+]
+summary = "Chaotic good sphinx cohort (CR 9, LA +5 cohort). Fly 80 ft. (poor). Natural attacks: 2 claws (2d4), 2 rakes on pounce (2d4+3). Casts divine spells as 6th-level Cleric (Good, Healing, and Protection domains). Roar (Su, 3/day, escalating 500-ft. fear / 250-ft. paralysis / 250-ft. stun, deafness, and Strength damage). Bonus feat: Track. Languages: Common, Draconic, Sphinx."
+page = 232
+
+[[races]]
+id = "Sphinx (Criosphinx)"
+name = "Criosphinx"
+species_family = "Sphinx"
+branch_axis = "subrace"
+counts_as = ["Sphinx"]
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 12, CON = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.233", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.233", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.233", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.233", reason = "Racial trait" } },
+]
+summary = "Ram-headed magical beast cohort (CR 7, LA +3 cohort). Fly 60 ft. (poor). Natural attacks: gore (2d6), 2 claws (1d6), 2 rakes on pounce (1d6+3). Languages: Common, Draconic, Sphinx."
+page = 233
+
+[[races]]
+id = "Sphinx (Gynosphinx)"
+name = "Gynosphinx"
+species_family = "Sphinx"
+branch_axis = "subrace"
+counts_as = ["Sphinx"]
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 8, DEX = 2, CON = 2, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.233", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.233", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce" }, source = { source = "Monster Manual, p.233", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake" }, source = { source = "Monster Manual, p.233", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.233", reason = "Racial trait" } },
+]
+summary = "Magical beast cohort (CR 8, LA +4 cohort). Fly 60 ft. (poor). Natural attacks: 2 claws (1d6), 2 rakes on pounce (1d6+2). SLAs (CL 14th, Cha-based): 3/day—clairaudience/clairvoyance, detect magic, read magic, see invisibility; 1/day—comprehend languages, locate object, dispel magic, remove curse, legend lore; 1/week—any symbol spell (death, fear, insanity, pain, persuasion, sleep, stunning, or weakness). Languages: Common, Draconic, Sphinx."
+page = 233
+
+[[races]]
+id = "Unicorn"
+name = "Unicorn"
+branch_axis = "base"
+size = "L"
+speed_feet = 60
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 10, DEX = 6, CON = 10, WIS = 10, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 4
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.249", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.249", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.249", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.249", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Circle against Evil" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wild Empathy" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Charm" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Compulsion" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Poison" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.249", reason = "Racial trait" } },
+]
+summary = "Chaotic good magical beast cohort (CR 3, LA +4 cohort). Natural attacks: horn (1d8, +3 magic natural weapon), 2 hooves (1d4). Continuous magic circle against evil; immunity to poison, charm, and compulsion; wild empathy (+6 racial); +4 racial Move Silently (+3 competence Survival in home forest). SLAs (CL 5th/8th): At will—detect evil; 3/day—cure light wounds; 1/day—cure moderate wounds, neutralize poison, greater teleport (within forest). Languages: Common, Sylvan."
+page = 249
+
+[[races]]
+id = "Winter Wolf"
+name = "Winter Wolf"
+branch_axis = "base"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.256", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.256", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breath Weapon" }, source = { source = "Monster Manual, p.256", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Freezing Bite" }, source = { source = "Monster Manual, p.256", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.256", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.256", reason = "Cold subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Fire" }, source = { source = "Monster Manual, p.256", reason = "Cold subtype" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.256", reason = "Racial trait" } },
+]
+summary = "Neutral evil arctic magical beast cohort (CR 5, LA +3 cohort). Natural attack: bite (1d8 plus 1d6 cold). Trip (Ex, +8 check); Breath weapon (Su, 15-ft. cone, 1/1d4 rounds, 4d6 cold, Reflex half Con-based); cold subtype (immunity to cold, vulnerability to fire); +1 racial Listen/Move Silently/Spot, +2 racial Hide (+7 in snow and ice, +4 Survival tracking by scent). Languages: Common, Giant."
+page = 256
+
+[[races]]
+id = "Worg"
+name = "Worg"
+branch_axis = "base"
+size = "M"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = []
+ability_adjustments = { STR = 6, DEX = 4, CON = 4, INT = -4, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "cohort_only"
+level_adjustment = 1
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.256", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.256", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.256", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.256", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.256", reason = "Racial trait" } },
+]
+summary = "Neutral evil intelligent wolf-like magical beast cohort (CR 2, LA +1 cohort). Natural attack: bite (1d6). Trip (Ex, +3 check); +1 racial Listen/Move Silently/Spot, +2 racial Hide (+4 Survival tracking by scent). Languages: Worg (many also speak Common or Goblin)."
+page = 256
+
+[[races]]
+id = "Yeth Hound"
+name = "Yeth Hound"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 4, INT = -4, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["10/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.260", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.260", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bay" }, source = { source = "Monster Manual, p.260", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight" }, source = { source = "Monster Manual, p.260", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trip" }, source = { source = "Monster Manual, p.260", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evil Natural Weapons" }, source = { source = "Monster Manual, p.260", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Monster Manual, p.260", reason = "Racial trait" } },
+]
+summary = "Neutral evil flying outsider hound cohort (CR 3, LA +3 cohort). Fly 60 ft. (good, Su, cease or resume as free action). Natural attack: bite (1d8). DR 10/silver; Bay (Su, 300-ft. spread, Cha-based Will negates or panicked 2d4 rounds); Trip (Ex, +3 check); evil-aligned natural/wielded weapons; +4 racial Survival tracking by scent. Understands Infernal (cannot speak)."
+page = 260

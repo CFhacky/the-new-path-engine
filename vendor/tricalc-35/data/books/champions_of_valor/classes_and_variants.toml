@@ -1,0 +1,773 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Champions of Valor (November 2005) + Official Web Enhancement
+# ("Benefits of Membership: Substitution Levels", March 2006)
+#   - Section 1: Chapter 4 Prestige Classes (4, pp. 106–128)
+#   - Section 2: Chapter 2 Organization & Racial Substitution Levels (24, pp. 35–52)
+#   - Section 3: Web Enhancement Organization Substitution Levels (8)
+#
+# RAW Verification & .LST Bug Fixes:
+#   - Knight of the Flying Hunt: Fixed PCGen .lst HD:6 error -> RAW d10 HD.
+#   - Knight of the Weave: Fixed Armored Caster levels (Light at 2nd, Medium at
+#     8th rather than 1st), Knowledge (History) 1 rank prerequisite, and full
+#     1st–6th Cha-based spontaneous arcane progression + Spellfire + Fast Metamagic.
+#   - Moonsea Skysentinel: Authored complete 10-level aerial cavalry PrC omitted
+#     from PCGen's alpha .lst.
+#   - Vigilant Eye of Helm: Authored 1st/3rd/4th Paladin substitution progression
+#     omitted from cv_classes.lst, plus all 8 Official Web Enhancement substitution
+#     progressions (Dark Moon Disciple, Golden Hands of Vergadain, Harmonious
+#     Knight, High One Warrior-Wizard, Hin Disciple, Shadow Cloak Knight,
+#     Wayward Warden, Zhentarim Soldier).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 4 Prestige Classes (4, pp. 106–128)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Knight of the Flying Hunt"
+name = "Knight of the Flying Hunt"
+zh_name = "飞猎骑士"
+description = "10-level elite pegasus-mounted aerial defender of Nimbral clad in signature glassteel Flying Hunt, Storm, and Greater Storm Armor, combining full BAB, Armored Ease, and mounted lance bonus feats."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Diplomacy",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Ride",
+  "Search",
+  "Spot",
+  "Swim",
+]
+page = 106
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN"] } },
+  { total_bab = { min = 7 } },
+  { race_matches = { specs = [
+    { kind = "name", value = "Human" },
+    { kind = "name", value = "Half-Elf" },
+    { kind = "subtype", value = "Human" },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Ride", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Favored in Guild" },
+    { kind = "name", value = "Mounted Combat" },
+    { kind = "name", value = "Weapon Focus (Lance)" },
+  ], excluded = [], min_count = 3 } },
+]
+feat_pools = [
+  { id = "kotfh_bonus_feat", name = "Knight of the Flying Hunt Bonus Feat", levels = [4, 8], allowed_types = ["General", "Fighter"], allowed_feats = ["Animal Affinity", "Greater Weapon Focus (Lance)", "Greater Weapon Specialization (Lance)", "Ride-By Attack", "Skill Focus (Ride)", "Spirited Charge", "Trample", "Weapon Specialization (Lance)"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with light, medium, and heavy armor (entry requires Human or moon-elf-descended Half-Elf and membership in the Knights of the Flying Hunt)." },
+  { level = 1, name = "Flying Hunt Armor", summary = "Receive a custom-fitted suit of Flying Hunt Armor (+1 glassteel full plate with continuous feather fall; wearer pays standard replacement cost if lost or destroyed)." },
+  { level = 1, name = "Pegasus Mount", summary = "Gain a loyal trained pegasus steed for the defense of Nimbral and a competence bonus equal to class level on Ride checks made while riding it (replaceable after 1 week if slain) (Ex)." },
+  { level = 2, name = "Armored Ease +2", summary = "Reduce the armor check penalty of any worn armor by 2 (minimum 0; improves to -4 at 7th level) (Ex)." },
+  { level = 4, name = "Bonus Feat", summary = "Select a bonus feat from Animal Affinity, Greater Weapon Focus (Lance), Greater Weapon Specialization (Lance), Ride-By Attack, Skill Focus (Ride), Spirited Charge, Trample, or Weapon Specialization (Lance) (must meet prerequisites)." },
+  { level = 5, name = "Storm Armor", summary = "Attain full knighthood; your Flying Hunt Armor is enchanted into Storm Armor (+1 invulnerability electricity-resistance glassteel full plate with continuous feather fall)." },
+  { level = 7, name = "Armored Ease +4", summary = "Armor check penalty reduction improves to 4 (minimum 0) (Ex)." },
+  { level = 8, name = "Bonus Feat", summary = "Select a second bonus feat from the Knight of the Flying Hunt bonus feat list." },
+  { level = 10, name = "Greater Storm Armor", summary = "Upgrade your Storm Armor at no cost with one additional property: arrow deflection, light fortification, 3/day magic missile (CL 7th), 1/day mirror image (CL 10th), spell resistance 13, or water walk; alternatively purchase another <=+3 / <=30,000 gp armor upgrade at 75% normal cost." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = [], armor = ["light", "medium", "heavy"], shields = [] },
+]
+
+[[classes]]
+id = "Knight of the Weave"
+name = "Knight of the Weave"
+zh_name = "魔网骑士"
+description = "10-level sworn champion of Mystra's Weave casting 1st–6th-level spontaneous Charisma-based arcane spells while mastering Armored Caster (light/medium), spontaneous Fast Metamagic, and healing/blasting Spellfire."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+  "Use Magic Device",
+]
+page = 111
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { any = [
+    { total_bab = { min = 5 } },
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  ] },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 },
+    { name = "Knowledge (History)", is_type = false, min_ranks = 1 },
+    { name = "Spellcraft", is_type = false, min_ranks = 1 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Shadow Weave Magic"], min_count = 0 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies. Entry requires BAB +5 OR ability to spontaneously cast 3rd-level arcane spells, no Shadow Weave Magic, and a sworn life-oath to defend the Weave." },
+  { level = 1, name = "Spells", summary = "Spontaneously casts 1st–6th-level Charisma-based arcane spells from the Knight of the Weave spell list (save DC 10 + spell level + Cha mod); Knight of the Weave levels stack with existing arcane spellcasting class levels to determine caster level." },
+  { level = 1, name = "Detect Magic & Read Magic", summary = "Use detect magic and read magic at will (CL = Knight of the Weave caster level) (Sp)." },
+  { level = 2, name = "Armored Caster (Light)", summary = "Ignore arcane spell failure chance from wearing light armor when casting arcane spells from any class (shields still incur normal ASF) (Ex)." },
+  { level = 4, name = "Fast Metamagic", summary = "When spontaneously casting a Knight of the Weave or Sorcerer/Bard arcane spell with one or more metamagic feats, expend an additional arcane spell slot of at least the metamagic-adjusted spell level to cast without increasing casting time (Ex)." },
+  { level = 6, name = "Spellfire", summary = "Convert available arcane spell slots (from any class) as a standard action into touch healing (2 HP per spell level expended) or a 400-ft. ranged touch spellfire blast dealing 1d6 damage per spell level expended (half fire, half raw magic; Reflex DC 20 half, SR Yes) (Su)." },
+  { level = 8, name = "Armored Caster (Medium)", summary = "Ignore arcane spell failure chance from wearing light or medium armor when casting arcane spells from any class (Ex)." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 4, 3, 2] },
+  { level = 6, slots = [0, 4, 3, 2, 2] },
+  { level = 7, slots = [0, 4, 4, 3, 2, 2] },
+  { level = 8, slots = [0, 4, 4, 3, 3, 2, 2] },
+  { level = 9, slots = [0, 4, 4, 4, 3, 3, 2] },
+  { level = 10, slots = [0, 4, 4, 4, 3, 3, 3] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 4, 3, 2] },
+  { level = 6, slots = [0, 4, 3, 2, 2] },
+  { level = 7, slots = [0, 4, 4, 3, 2, 2] },
+  { level = 8, slots = [0, 4, 4, 3, 3, 2, 2] },
+  { level = 9, slots = [0, 4, 4, 4, 3, 3, 2] },
+  { level = 10, slots = [0, 4, 4, 4, 3, 3, 3] },
+]
+[classes.magic]
+first_spell_level = 1
+
+[[classes]]
+id = "Moonsea Skysentinel"
+name = "Moonsea Skysentinel"
+zh_name = "月海空卫"
+description = "10-level aerial cavalryman of the Knights of the North patrolling Moonsea skies atop an advancing Dire Hawk Steed to counter Zhentarim skymages with Magical Defense, shared Shield, and immediate-action Spell Turning."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Geography)",
+  "Ride",
+  "Spot",
+]
+page = 117
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Ride", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Mounted Combat" },
+  ], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires membership in the Knights of the North)." },
+  { level = 1, name = "Dire Hawk Steed", summary = "Gain a loyal trained Large dire hawk mount (9 HD, maximum HP; cannot also serve as an animal companion). Gains +1 HD, +2 natural armor, and +2 Str every 3 levels beyond 1st (10 HD at 4th, 11 HD at 7th, 12 HD at 10th) (Ex)." },
+  { level = 1, name = "Magical Defense +1", summary = "While mounted on your dire hawk steed, both you and your mount gain +1 bonus on saving throws against spells and spell-like abilities (+2 at 4th, +3 at 7th, +4 at 10th) (Ex)." },
+  { level = 2, name = "Shield 1/day", summary = "Cast shield 1/day at CL = class level (2/day at 5th, 3/day at 8th); if mounted, protects both you and your dire hawk steed (Sp)." },
+  { level = 3, name = "Spell Turning 1/day", summary = "1/day as an immediate action (2/day at 6th, 3/day at 9th), invoke spell turning for 1 round or until expended at CL = class level, shared between you and your dire hawk steed while mounted (Sp)." },
+  { level = 4, name = "Dire Hawk Steed (10 HD) & Magical Defense +2", summary = "Dire hawk steed advances to 10 HD (+2 natural armor, +2 Str); mounted Magical Defense save bonus increases to +2 (Ex)." },
+  { level = 5, name = "Shield 2/day", summary = "Shared shield SLA usable 2/day (Sp)." },
+  { level = 6, name = "Spell Turning 2/day", summary = "Immediate-action shared spell turning SLA usable 2/day (Sp)." },
+  { level = 7, name = "Dire Hawk Steed (11 HD) & Magical Defense +3", summary = "Dire hawk steed advances to 11 HD (+4 total bonus natural armor, +4 total bonus Str); mounted Magical Defense save bonus increases to +3 (Ex)." },
+  { level = 8, name = "Shield 3/day", summary = "Shared shield SLA usable 3/day (Sp)." },
+  { level = 9, name = "Spell Turning 3/day", summary = "Immediate-action shared spell turning SLA usable 3/day (Sp)." },
+  { level = 10, name = "Dire Hawk Steed (12 HD) & Magical Defense +4", summary = "Dire hawk steed reaches 12 HD (+6 total bonus natural armor, +6 total bonus Str); mounted Magical Defense save bonus reaches +4 (Ex)." },
+]
+
+[[classes]]
+id = "Triadic Knight"
+name = "Triadic Knight"
+zh_name = "三圣骑士"
+description = "7-level holy champion of the Triad (Ilmater, Torm, and Tyr) advancing 5/7 divine spellcasting, Aura of Good, and Special Mount while channeling Hands of Ilmater, Eyes of Tyr, Heart of Torm, sacred SLAs, and Threefold Smite."
+kind = "prestige"
+hit_die = 10
+max_level = 7
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+]
+page = 123
+requirements = [
+  { alignment = { allowed = ["LG"] } },
+  { total_bab = { min = 5 } },
+  { deity = { names = ["Ilmater", "Torm", "Tyr"], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 2 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endurance" },
+  ], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Initiate of Ilmater" },
+    { kind = "name", value = "Initiate of Torm" },
+    { kind = "name", value = "Initiate of Tyr" },
+  ], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Aura of Good & Special Mount", summary = "Triadic Knight levels stack with Paladin/Cleric levels for Aura of Good strength and stack with Paladin levels for Special Mount progression." },
+  { level = 2, name = "Hands of Ilmater & +1 Divine Spellcasting", summary = "Gain immunity to sickened and nauseated conditions (Su); +1 level of existing divine spellcasting class (levels 2–6)." },
+  { level = 3, name = "Martyr's Embrace", summary = "Use shield other 1/day at CL = 2x Triadic Knight level (Sp)." },
+  { level = 4, name = "Eyes of Tyr", summary = "Gain immunity to dazzled and blindness effects (except physical eye loss) (Su)." },
+  { level = 5, name = "Judge's Insight & Smite Evil", summary = "Use discern lies 1/day at CL = 2x Triadic Knight level (Sp); gain Smite Evil +1/day (Triadic Knight levels stack with Paladin levels for Smite Evil extra damage) (Su)." },
+  { level = 6, name = "Heart of Torm", summary = "Gain complete immunity to fear effects (Su)." },
+  { level = 7, name = "Lion's Roar & Threefold Smite", summary = "Use shout 1/day at CL = 2x Triadic Knight level (Sp); as a full-round melee attack, expend 3 daily Smite Evil attempts simultaneously to triple your Smite Evil damage bonus on that strike (Su)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 2 Organization & Racial Substitution Levels (24, pp. 35–52)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "cov:sub:berronar_valkyrie"
+name = "Berronar Valkyrie"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Divine Health", "Turn Undead", "Remove Disease"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Everbright Blessing", summary = "Su (Replaces Divine Health): Worn armor, shield, and wielded primary weapon gain everbright immunity to acid/rust and gleam like silver; worn armor grants Acid Resistance 5." },
+  { level = 4, name = "Valiant Rescue", summary = "Ex (Replaces Turn Undead): Up to (3 + Cha mod)/day when charging an enemy that threatens an ally, make a full attack with one melee weapon and gain Mobility (shared with mount) during the charge." },
+  { level = 6, name = "Binding Oath & Touch of Fatigue", summary = "Su/Sp (Replaces Remove Disease progression): 1/week (+1/week per 3 Paladin levels above 6th) bind two willing oath-takers so any violator is instantly revealed and fatigued for Paladin level days; use touch of fatigue (DC 10 + Cha mod) at will." },
+]
+summary = "Req: Female Dwarf, patron Berronar Truesilver. Paladin substitution levels (3rd, 4th, 6th) trading Divine Health, Turn Undead, and Remove Disease for Everbright Blessing (+Acid Resistance 5), Valiant Rescue full-attack charges, Binding Oath, and at-will touch of fatigue."
+page = 35
+
+[[variants]]
+id = "cov:sub:broken_one"
+name = "Broken One"
+target_class = "Monk"
+kind = "substitution"
+replaces = ["Still Mind", "Bonus Feat (6th)", "Wholeness of Body"]
+add_class_skills = ["Heal", "Survival"]
+grants = [
+  { level = 3, name = "Lay on Hands", summary = "Su (Replaces Still Mind): Heal up to Monk level x max(1, Cha bonus) HP per day by touch (or damage undead on melee touch), as the Paladin class feature." },
+  { level = 6, name = "Tenacious Tracker", summary = "Su (Replaces 6th-level bonus feat): Gain Track as a bonus feat, +10 competence bonus on Survival checks to track followers of Loviatar, and touch a victim tortured within 1 hour by a Loviataran to receive a mental image of the torturer." },
+  { level = 7, name = "Locate Creature", summary = "Sp (Replaces Wholeness of Body): Cast locate creature 1/day at CL = Monk level solely to locate a worshiper of Loviatar." },
+]
+summary = "Req: Patron Ilmater (Broken Ones order). Monk substitution levels (3rd, 6th, 7th) adding Heal and Survival while trading Still Mind, 6th-level bonus feat, and Wholeness of Body for Lay on Hands, Track + anti-Loviatar Tenacious Tracker, and 1/day locate creature."
+page = 36
+
+[[variants]]
+id = "cov:sub:claw_of_the_sun_and_the_ankh"
+name = "Claw of the Sun and the Ankh"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Smite Evil", "Remove Disease", "3rd-level Paladin spell slot (at 12th)"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Bird of Prey", summary = "Su (Replaces Smite Evil progression): (1 + floor(Paladin level / 5))/day for (3 + Cha mod) rounds, transform hands into magic good-aligned hawk talons dealing 1d4 slashing (+floor(Paladin level / 2) bonus damage vs. evil foes)." },
+  { level = 6, name = "Smite Minions of Set", summary = "Su (Replaces Remove Disease progression): Smite followers/minions of Set (1 + floor((Paladin level - 6) / 3))/day (+Cha bonus to melee attack, +Paladin level damage)." },
+  { level = 12, name = "Horus-Re's Glory", summary = "Su (Replaces 3rd-level spell slot gained at 12th): Worn armor radiates daylight at will (suppress/resume as a standard action)." },
+]
+summary = "Req: Patron Horus-Re (Order of the Sun and the Ankh). Paladin substitution levels (1st, 6th, 12th) replacing Smite Evil, Remove Disease, and one 3rd-level spell slot with Bird of Prey hawk claws, Smite Minions of Set, and at-will daylight armor."
+page = 36
+
+[[variants]]
+id = "cov:sub:crescent_moon_knight"
+name = "Crescent Moon Knight"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Turn Undead", "Remove Disease (augmented)", "2nd-level Paladin spell slot (at 10th)"]
+add_class_skills = ["Knowledge (Local)"]
+spellcaster_advance = true
+grants = [
+  { level = 4, name = "Favored Enemy (Lycanthropes)", summary = "Ex (Replaces Turn Undead): Gain +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against all lycanthropes (shapechanger)." },
+  { level = 6, name = "Cure Lycanthropy", summary = "Su: Expend a weekly Remove Disease use within 3 days of infection (or on the night of a full moon) to cure afflicted lycanthropy as a 12th-level Cleric's break enchantment." },
+  { level = 10, name = "Battlesong 1/day", summary = "Su (Replaces 2nd-level spell slot gained at 10th): 1/day sing to Inspire Courage as a Bard of level (Paladin level - 4) without needing Perform ranks." },
+]
+summary = "Req: Patron Selune or Clangeddin Silverbeard (Order of the Crescent Moon). Paladin substitution levels (4th, 6th, 10th) adding Knowledge (Local) and trading Turn Undead and one 2nd-level slot for Favored Enemy (lycanthropes), Cure Lycanthropy, and 1/day Inspire Courage Battlesong."
+page = 37
+
+[[variants]]
+id = "cov:sub:darksong_knight"
+name = "Darksong Knight"
+target_class = "Fighter"
+kind = "substitution"
+replaces = ["Bonus Feat (2nd)", "Bonus Feat (6th)", "Bonus Feat (8th)"]
+add_class_skills = ["Perform (Dance)"]
+override_hit_die = 8
+grants = [
+  { level = 2, name = "Dancing Feint", summary = "Ex (Replaces 2nd-level Fighter bonus feat): Substitute Perform (Dance) checks for Bluff checks when feinting in combat." },
+  { level = 6, name = "Favored Enemy (Yochlols)", summary = "Ex (Replaces 6th-level Fighter bonus feat): Gain +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against yochlol demons." },
+  { level = 8, name = "Combat Dancing", summary = "Ex (Replaces 8th-level Fighter bonus feat; requires Perform [Dance] 5+ ranks): Gain +2 dodge bonus to AC against attacks of opportunity and +2 bonus on melee attack rolls made during a Spring Attack." },
+]
+summary = "Req: Patron Eilistraee (Darksong Knights). Uses d8 HD and adds Perform (Dance) on Fighter substitution levels (2nd, 6th, 8th), trading bonus feats for Dancing Feint, Favored Enemy (yochlols), and Combat Dancing (+2 dodge AC vs. AoOs, +2 Spring Attack hit)."
+page = 38
+
+[[variants]]
+id = "cov:sub:dukar"
+name = "Dukar"
+target_class = "Wizard"
+kind = "substitution"
+replaces = ["Bonus Feat (5th)", "Bonus Feat (10th)", "Bonus Feat (15th)", "Spellbook Free Spells (school-restricted)"]
+add_class_skills = ["Swim"]
+spellcaster_advance = true
+grants = [
+  { level = 5, name = "Coral Claw & Dukar Order", summary = "Ex (Replaces 5th-level Wizard bonus feat; requires implanted Dukar Hand Coral): Choose Jhimar/Red (Enchantment/Evocation), Kupav/Blue (Abjuration/Transmutation), Maalirn/Green (Conjuration/Divination), or Numos/White (Illusion/Necromancy) — free spells at Dukar levels must belong to those two schools; swift action extend/retract a 1d4 natural coral claw." },
+  { level = 10, name = "Coral Power I", summary = "Ex/Sp/Su (Replaces 10th-level Wizard bonus feat): Select one Coral Power — Acid (+1d4 acid on claw), Armor (3/day +1 natural armor enhancement for 10 min), Color Spray (at-will SLA, DC 11 + Int mod), or Wound Transfer (sacrifice 1d6 HP to heal touched ally, max +10 temp HP for 1 hr)." },
+  { level = 15, name = "Coral Power II", summary = "Ex/Sp/Su (Replaces 15th-level Wizard bonus feat): Select a second Coral Power or upgrade your 10th-level choice (+1d8 claw acid, +2 natural armor 3/day, +2 Color Spray DC, or 2d6 Wound Transfer)." },
+]
+summary = "Req: Implanted Dukar Hand Coral symbiote (Orders of the Dukars). Wizard substitution levels (5th, 10th, 15th) adding Swim and trading Wizard bonus feats for a 1d4 Coral Claw and two scaling Coral Powers (Acid, Armor, Color Spray, or Wound Transfer)."
+page = 38
+
+[[variants]]
+id = "cov:sub:eternal_order"
+name = "Eternal Order"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Smite Evil", "Divine Health", "Remove Disease"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Corpse Strike & Undead Knowledge +2", summary = "Su/Ex (Replaces Smite Evil progression): (1 + floor(Paladin level / 5))/day swift action imbue weapon for Paladin level minutes to bypass all non-Epic DR of undead; +2 competence bonus on Knowledge (Religion) checks regarding undead (+4 at 3rd, +6 at 6th)." },
+  { level = 3, name = "Eternal Vigor & Undead Knowledge +4", summary = "Ex (Replaces Divine Health): Ignore penalties and death/level-loss effects from negative levels bestowed by undead while active; Undead Knowledge increases to +4." },
+  { level = 6, name = "Greater Turning & Undead Knowledge +6", summary = "Su (Replaces Remove Disease progression): Perform a Sun-domain Greater Turning (destroying turned undead) (1 + floor((Paladin level - 6) / 3))/day; Undead Knowledge increases to +6." },
+]
+summary = "Req: Patron Kelemvor (Knights of the Eternal Order). Paladin substitution levels (1st, 3rd, 6th) trading Smite Evil, Divine Health, and Remove Disease for DR-bypassing Corpse Strike, +2/+4/+6 Undead Knowledge, negative-level immunity vs. undead, and Greater Turning."
+page = 39
+
+[[variants]]
+id = "cov:sub:fangshields_barbarian"
+name = "Fangshields Barbarian"
+target_class = "Barbarian"
+kind = "substitution"
+replaces = ["Trap Sense", "Improved Uncanny Dodge", "Damage Reduction (7th)"]
+grants = [
+  { level = 3, name = "Fast Charge", summary = "Ex (Replaces Trap Sense progression): Gain +10 ft. enhancement bonus to speed when charging (+10 ft. per 3 Barbarian levels: +20 ft. at 6th, +30 ft. at 9th, +40 ft. at 12th, +50 ft. at 15th, +60 ft. at 18th)." },
+  { level = 5, name = "Awesome Charge", summary = "Ex (Replaces Improved Uncanny Dodge): While raging, execute an Awesome Blow attack at the end of a charge without needing the Awesome Blow feat." },
+  { level = 7, name = "Raging Vigor", summary = "Ex (Replaces 7th-level DR 1/—; later DR reduced by 1): Standard action expend 1 daily Rage use (even while already raging) to heal 2 HP per Hit Die." },
+]
+summary = "Req: Nonhumanoid (Animal, Fey, Giant, Magical Beast, Monstrous Humanoid, etc.; Fangshields member). Barbarian substitution levels (3rd, 5th, 7th) trading Trap Sense, Improved Uncanny Dodge, and 1 point of DR for scaling Fast Charge speed, Awesome Charge knockback, and Raging Vigor self-healing."
+page = 40
+
+[[variants]]
+id = "cov:sub:fangshields_druid"
+name = "Fangshields Druid"
+target_class = "Druid"
+kind = "substitution"
+replaces = ["Resist Nature's Lure", "Wild Shape (modified)", "Wild Shape Extra Daily Use (7th)"]
+spellcaster_advance = true
+grants = [
+  { level = 4, name = "Spontaneous Curing", summary = "Su (Replaces Resist Nature's Lure): Spontaneously convert any prepared 1st-level or higher Druid spell into cure light wounds (in addition to summon nature's ally)." },
+  { level = 5, name = "Wild Shape Hands", summary = "Su: Expend a Wild Shape use (or include freely when assuming a Wild Shape form) to form functional humanoid hands in place of forepaws/hooves (forfeiting claw/hoof natural attacks while hands persist)." },
+  { level = 7, name = "Wild Shape (Humanoid)", summary = "Su (Forfeits 1 daily Wild Shape advancement): Expend Wild Shape to assume any Medium Humanoid form (human, elf, dwarf, etc.) as alter self / wild shape." },
+]
+summary = "Req: Nonhumanoid Fangshields member. Druid substitution levels (4th, 5th, 7th) granting spontaneous cure light wounds conversion, humanoid hands in natural/Wild Shape forms, and Medium Humanoid Wild Shape."
+page = 40
+
+[[variants]]
+id = "cov:sub:fangshields_ranger"
+name = "Fangshields Ranger"
+target_class = "Ranger"
+kind = "substitution"
+replaces = ["Combat Style (modified)", "Animal Companion (enhanced)", "2nd Favored Enemy (5th)"]
+spellcaster_advance = true
+grants = [
+  { level = 2, name = "Combat Style (Natural Attacks)", summary = "Ex: Unlock a 3rd Ranger Combat Style granting Multiattack or Improved Natural Attack at 2nd, Weapon Focus (natural weapon) at 6th, and a 2nd Weapon Focus (natural weapon) or Greater Weapon Focus at 11th." },
+  { level = 4, name = "Beastkin Animal Companion", summary = "Ex: Effective Druid level for your Ranger Animal Companion equals (floor(Ranger level / 2) + 2)." },
+  { level = 5, name = "Lion and the Unicorn", summary = "Su (Replaces 5th-level 2nd Favored Enemy): Dedicate yourself to Nobanion (+1 sacred bonus to AC during the day) or Lurue (+1 sacred bonus to AC during the night)." },
+]
+summary = "Req: Nonhumanoid Fangshields member. Ranger substitution levels (2nd, 4th, 5th) unlocking Natural Weapon Combat Style, boosting Animal Companion effective Druid level by +2, and granting +1 sacred AC by day (Nobanion) or night (Lurue)."
+page = 41
+
+[[variants]]
+id = "cov:sub:golden_cup"
+name = "Golden Cup"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Aura of Courage", "Turn Undead", "Smite Evil Extra Use (10th)"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Defend the Weak", summary = "Ex (Replaces Aura of Courage): Whenever you Fight Defensively, use Total Defense, or use Combat Expertise, grant the same dodge AC bonus to one adjacent ally as well as yourself." },
+  { level = 4, name = "Shield Other", summary = "Sp (Replaces Turn Undead): Use shield other up to max(1, Cha bonus)/day at CL = Paladin level." },
+  { level = 10, name = "Expanded Healing", summary = "Su (Replaces 10th-level extra Smite Evil use): Treat Paladin level as 3 higher for Lay on Hands HP pool and caster level of Conjuration (Healing) spells." },
+]
+summary = "Req: Patron Ilmater (Order of the Golden Cup). Paladin substitution levels (3rd, 4th, 10th) trading Aura of Courage, Turn Undead, and 10th-level Smite Evil for shared dodge AC, Cha/day shield other, and +3 effective Paladin healing level."
+page = 42
+
+[[variants]]
+id = "cov:sub:golden_lion"
+name = "Golden Lion"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Detect Evil", "Turn Undead", "Remove Disease"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Detect Magic", summary = "Sp (Replaces Detect Evil): Use detect magic at will at CL = Paladin level." },
+  { level = 4, name = "Enemy of Strife", summary = "Su (Replaces Turn Undead): Automatically ignore concealment miss chances and treat weapons as good-aligned for overcoming DR when attacking Zhentarim agents or followers of Bane or Cyric." },
+  { level = 6, name = "Restore the Weave", summary = "Sp (Replaces Remove Disease progression): (1 + floor((Paladin level - 6) / 3))/day while standing in normal magic, permanently repair one adjacent 5-ft. cube of dead magic or wild magic." },
+]
+summary = "Req: Patron Torm (Order of the Golden Lion). Paladin substitution levels (1st, 4th, 6th) trading Detect Evil, Turn Undead, and Remove Disease for at-will detect magic, anti-Bane/Cyric/Zhentarim Enemy of Strife, and Restore the Weave."
+page = 43
+
+[[variants]]
+id = "cov:sub:holy_judge"
+name = "Holy Judge"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Smite Evil", "Turn Undead", "Remove Disease"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Favored Enemy (Devils)", summary = "Ex (Replaces Smite Evil progression): Gain +2 bonus (+4 at 5th, +6 at 10th, +8 at 15th, +10 at 20th) on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against devils (baatezu)." },
+  { level = 4, name = "Censure Devil", summary = "Su (Replaces Turn Undead): (3 + Cha mod)/day utter a holy word dazing one devil within 30 ft. for 1 round unless it passes Will save (DC 10 + 1/2 Paladin level + Cha mod)." },
+  { level = 6, name = "Zone of Truth", summary = "Sp (Replaces Remove Disease progression): Cast zone of truth (1 + floor((Paladin level - 6) / 3))/week at CL = Paladin level." },
+]
+summary = "Req: Patron Tyr (Knights of Holy Judgment). Paladin substitution levels (1st, 4th, 6th) trading Smite Evil, Turn Undead, and Remove Disease for scaling Favored Enemy (devils), Censure Devil daze, and weekly zone of truth."
+page = 44
+
+[[variants]]
+id = "cov:sub:lion_legionnaire"
+name = "Lion Legionnaire"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Aura of Courage", "Turn Undead", "Special Mount"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Firemane Aura 1/day", summary = "Su (Replaces Aura of Courage): 1/day for 1 minute, golden flame wreathes you; any evil creature striking you in melee takes Paladin level damage (half fire, half sacred divine)." },
+  { level = 4, name = "Wild Fighting", summary = "Su (Replaces Turn Undead): (3 + Cha mod)/day as a free action on a full attack, make 1 extra melee attack at highest BAB while taking -2 penalty on all attacks for 1 round." },
+  { level = 5, name = "Flying Lion 1/day", summary = "Su (Replaces Special Mount): 1/day (full-round action, up to 10 min/Paladin level) sprout spectral eagle wings granting fly speed equal to land speed (poor maneuverability)." },
+]
+summary = "Req: Patron Nobanion (Legion of Lions). Paladin substitution levels (3rd, 4th, 5th) trading Aura of Courage, Turn Undead, and Special Mount for retributive Firemane Aura, flurry-style Wild Fighting, and 1/day Flying Lion wings."
+page = 44
+
+[[variants]]
+id = "cov:sub:mystic_fire_knight"
+name = "Mystic Fire Knight"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Turn Undead", "Smite Evil Extra Use (5th, modified)", "Remove Disease"]
+override_hit_die = 8
+spellcaster_advance = true
+grants = [
+  { level = 4, name = "Improved Spellcasting & Bonus Spell Slots", summary = "Ex (Replaces Turn Undead): Gain +1 bonus Paladin spell per day at each Paladin spell level you can cast (1st–4th), and increase Paladin caster level by +2 plus any arcane spellcasting class levels." },
+  { level = 5, name = "Disruptive Smite Evil", summary = "Su: Any spellcaster struck by your Smite Evil must succeed on Concentration checks (DC 10 + Paladin level + Cha mod + spell level) to cast spells or activate spell-completion/spell-trigger items for 1 round." },
+  { level = 6, name = "Spellshatter", summary = "Su (Replaces Remove Disease progression): (1 + floor(Paladin level / 5))/day declare before a melee attack to deliver a targeted greater dispel magic (CL = Paladin level + arcane caster levels) on hit." },
+]
+summary = "Req: Patron Mystra (Knights of the Mystic Fire). Uses d8 HD on Paladin substitution levels (4th, 5th, 6th), trading Turn Undead and Remove Disease for +1 bonus spell slot per Paladin spell level, +2 (+arcane levels) Paladin CL, Disruptive Smite Evil, and melee greater dispel Spellshatter."
+page = 45
+
+[[variants]]
+id = "cov:sub:noble_heart"
+name = "Noble Heart"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Divine Health", "Turn Undead", "Remove Disease"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Tenacious Tracker", summary = "Su (Replaces Divine Health): Gain Track as a bonus feat, +10 competence bonus on Survival checks to track Loviatarans, and touch a recent torture victim (<=1 hr) to glimpse the Loviataran perpetrator." },
+  { level = 4, name = "Sunder the Sadistic", summary = "Su (Replaces Turn Undead): Ignore hardness and apply Smite Evil against objects/structures owned by or consecrated to Loviatar and her clergy." },
+  { level = 6, name = "Delay Poison", summary = "Sp (Replaces Remove Disease progression): Cast delay poison (1 + floor(Paladin level / 5))/week at CL = Paladin level." },
+]
+summary = "Req: Patron Ilmater (Companions of the Noble Heart). Paladin substitution levels (3rd, 4th, 6th) trading Divine Health, Turn Undead, and Remove Disease for Track + anti-Loviatar Tenacious Tracker, hardness-ignoring Sunder the Sadistic, and weekly delay poison."
+page = 46
+
+[[variants]]
+id = "cov:sub:phoenix_disciple"
+name = "Phoenix Disciple"
+target_class = "Monk"
+kind = "substitution"
+replaces = ["Bonus Feat (1st)", "Still Mind", "Abundant Step"]
+grants = [
+  { level = 1, name = "Purifying Flame", summary = "Su (Replaces 1st-level Monk bonus feat): Up to Monk level times per day (max 1/round, declare before attack), wreathe an unarmed strike in ki fire dealing +1d6 fire damage." },
+  { level = 3, name = "Resistance to Fire 5", summary = "Ex (Replaces Still Mind): Gain permanent Fire Resistance 5." },
+  { level = 12, name = "Fire Stride 1/day", summary = "Sp (Replaces Abundant Step): Cast fire stride 1/day at CL = Monk level." },
+]
+summary = "Req: LG, patron Kossuth (Disciples of the Phoenix). Monk substitution levels (1st, 3rd, 12th) trading 1st-level bonus feat, Still Mind, and Abundant Step for Purifying Flame (+1d6 unarmed fire), Fire Resistance 5, and 1/day fire stride."
+page = 46
+
+[[variants]]
+id = "cov:sub:purple_staff"
+name = "Purple Staff"
+target_class = "Cleric"
+kind = "substitution"
+replaces = ["One 2nd-level Cleric spell slot (4th)", "One 3rd-level Cleric spell slot (6th)", "Turn Undead (expanded at 9th)"]
+spellcaster_advance = true
+grants = [
+  { level = 4, name = "Spontaneous Faith Healing", summary = "Su (Costs one 2nd-level Cleric spell slot): Spontaneously convert any prepared 1st-level or higher Cleric spell into faith healing." },
+  { level = 6, name = "Imbue with Spell Ability", summary = "Sp (Costs one 3rd-level Cleric spell slot): Cast imbue with spell ability floor(Cleric level / 2)/day to transfer one prepared 0- or 1st-level spell." },
+  { level = 9, name = "Turn Invader", summary = "Su: While standing inside the Holy Realm, expend Turn Undead attempts to turn (frighten, never destroy) invading foes and monsters of the Holy Realm." },
+]
+summary = "Req: Patron Chauntea, Helm, Lathander, Nobanion, Selune, or Sune (Fellowship of the Purple Staff). Cleric substitution levels (4th, 6th, 9th) sacrificing one 2nd- and 3rd-level slot for spontaneous faith healing, floor(level/2)/day imbue with spell ability, and Turn Invader."
+page = 47
+
+[[variants]]
+id = "cov:sub:red_falcon"
+name = "Red Falcon"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Divine Grace", "Turn Undead (reduced uses/day)", "1st-level Paladin spell slot (at 6th)"]
+spellcaster_advance = true
+grants = [
+  { level = 2, name = "Brilliant Strategy & Military Knowledge +2", summary = "Ex (Replaces Divine Grace): Floor(Paladin level / 2)/day as an immediate action, add Cha bonus (min +1) as an insight bonus to AC for 1 round; +2 competence bonus on military history/strategy Knowledge checks (+4 at 4th, +6 at 6th)." },
+  { level = 4, name = "Tactical Spell List & Reduced Turn Undead", summary = "Turn Undead usable max(1, Cha mod)/day (instead of 3 + Cha mod); add deathwatch (1st), augury (2nd), and status (2nd) to your Paladin spell list; Military Knowledge +4." },
+  { level = 6, name = "Spontaneous Extend & Trained Militia", summary = "Su/Ex (Costs one 1st-level Paladin spell slot): 1/day apply Extend Spell to a Paladin spell without higher slot or longer casting time; all cohorts/followers gain Martial Weapon Proficiency in 1 chosen weapon; Military Knowledge +6." },
+]
+summary = "Req: Patron Red Knight (Order of the Red Falcon). Paladin substitution levels (2nd, 4th, 6th) trading Divine Grace, 3 daily Turn Undead uses, and one 1st-level slot for immediate-action Cha insight AC, +2/+4/+6 Military Knowledge, deathwatch/augury/status, 1/day free Extend Spell, and follower weapon proficiency."
+page = 48
+
+[[variants]]
+id = "cov:sub:ruby_rose_knight"
+name = "Ruby Rose Knight"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Divine Health", "Remove Disease", "3rd-level Paladin spell slot (at 12th)"]
+override_hit_die = 8
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Enduring Personality & Expanded Spell List", summary = "Su (Replaces Divine Health): Gain complete immunity to Charisma damage and Charisma drain; add love bite (1st) to your Paladin spell list." },
+  { level = 6, name = "Heroism", summary = "Sp (Replaces Remove Disease progression): Cast heroism (1 + floor(Paladin level / 5))/week on another creature (not self) at CL = Paladin level." },
+  { level = 12, name = "Heroic Rapture 1/day", summary = "Su (Replaces 3rd-level spell slot gained at 12th): 1/day full-round embrace grants another creature +4 morale bonus on attacks, saves, and skill checks, immunity to fear, and Paladin level temporary HP for 1 minute." },
+]
+summary = "Req: Patron Sune (Sisters and Brothers of the Ruby Rose). Uses d8 HD on Paladin substitution levels (3rd, 6th, 12th), trading Divine Health, Remove Disease, and one 3rd-level slot for Cha damage/drain immunity, love bite, weekly ally heroism, and 1/day Heroic Rapture."
+page = 49
+
+[[variants]]
+id = "cov:sub:shadow_sword"
+name = "Shadow Sword"
+target_class = "Ranger"
+kind = "substitution"
+replaces = ["Endurance", "Improved Combat Style (6th)", "Swift Tracker"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Walk in Silence", summary = "Su (Replaces Endurance): Floor(Ranger level / 2)/day swift action gain +5 circumstance bonus on Move Silently checks for 1 round in light/no armor and light load." },
+  { level = 6, name = "Bane Weapon", summary = "Su (Replaces 6th-level Improved Combat Style): (1 + max(0, Wis mod))/day full-round action imbue wielded weapon with the bane property (+2 enhancement, +2d6 damage) against one of your favored enemies for floor(Ranger level / 2) rounds." },
+  { level = 8, name = "Portal Analysis", summary = "Su (Replaces Swift Tracker): Automatically sense portals within 10 ft., study them as analyze portal, and 1/day create an extradimensional portal well when entering an active portal." },
+]
+summary = "Req: Patron Shaundakul (Swords of the Shadow). Ranger substitution levels (3rd, 6th, 8th) trading Endurance, Improved Combat Style, and Swift Tracker for swift +5 Move Silently, favored-enemy Bane Weapon, and automatic Portal Analysis + 1/day portal well."
+page = 49
+
+[[variants]]
+id = "cov:sub:shooting_star"
+name = "Shooting Star"
+target_class = "Ranger"
+kind = "substitution"
+replaces = ["Endurance", "Animal Companion", "Swift Tracker"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Weavespeak 1/day", summary = "Sp (Replaces Endurance): 1/day send a 25-word sending message to the nearest Cleric, Paladin, or Ranger of Mystra." },
+  { level = 4, name = "Bonus Spells & Improved Spellcasting", summary = "Su/Ex (Replaces Animal Companion): Gain +1 bonus Ranger spell per day at each Ranger spell level you can cast (1st–4th), and increase Ranger caster level by +2 plus any arcane spellcasting class levels." },
+  { level = 8, name = "Expanded Weave Spell List", summary = "Replaces Swift Tracker: Add see invisibility (2nd) and word of recall (4th) to your Ranger spell list." },
+]
+summary = "Req: Patron Mystra (Order of the Shooting Star). Ranger substitution levels (3rd, 4th, 8th) trading Endurance, Animal Companion, and Swift Tracker for 1/day Weavespeak sending, +1 bonus spell slot per Ranger spell level, +2 (+arcane levels) Ranger CL, and see invisibility / word of recall."
+page = 50
+
+[[variants]]
+id = "cov:sub:vigilant_eye_of_helm"
+name = "Vigilant Eye of Helm"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Detect Evil", "Divine Health", "Turn Undead"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Know Greatest Enemy & Expanded Spell List", summary = "Su (Replaces Detect Evil): Automatically discern which visible enemy within 60 ft. has the highest CR; add see invisibility (2nd) to your Paladin spell list." },
+  { level = 3, name = "Vigilant Aid", summary = "Su (Replaces Divine Health): Use melee Aid Another to grant an ally +2 AC as a move action instead of a standard action (up to 2 different allies per round)." },
+  { level = 4, name = "Awesome Smite", summary = "Su (Replaces Turn Undead): Expend 1 daily Smite Evil attempt as a standard melee attack against an evil foe to execute an Awesome Blow (counting as 1 size category larger for target size limits, in place of normal Smite damage)." },
+]
+summary = "Req: Patron Helm (Vigilant Eyes of the God). Paladin substitution levels (1st, 3rd, 4th) trading Detect Evil, Divine Health, and Turn Undead for 60-ft. Know Greatest Enemy + see invisibility, move-action Vigilant Aid AC, and knockback Awesome Smite."
+page = 51
+
+[[variants]]
+id = "cov:sub:wary_swordknight"
+name = "Wary Swordknight"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Aura of Courage", "Turn Undead", "1st-level Paladin spell slot (at 6th)"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Tougher than Small", summary = "Ex (Replaces Aura of Courage): Count as one size category larger whenever advantageous on opposed checks and size modifiers (grapple, bull rush, trip, disarm, overrun, swallow whole/wind; stacks with size increases)." },
+  { level = 4, name = "Uncanny Dodge", summary = "Ex (Replaces Turn Undead): Retain Dexterity bonus to AC when flat-footed or struck by an invisible attacker (upgrades to Improved Uncanny Dodge if already possessing Uncanny Dodge)." },
+  { level = 6, name = "Haste Self", summary = "Sp (Replaces 1st-level spell slot gained at 6th): Cast self-only haste (1 + floor(Paladin level / 5))/day at CL = floor(Paladin level / 2)." },
+]
+summary = "Req: Halfling, patron Arvoreen (Wary Swordknights). Paladin substitution levels (3rd, 4th, 6th) trading Aura of Courage, Turn Undead, and one 1st-level slot for +1 effective size category on advantageous checks, Uncanny Dodge, and daily self-only haste."
+page = 51
+
+# ------------------------------------------------------------------------------
+# Section 3: Official Web Enhancement Substitution Levels ("Benefits of Membership", 8)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "cov:sub:dark_moon_disciple"
+name = "Dark Moon Disciple"
+target_class = "Monk"
+kind = "substitution"
+replaces = ["Still Mind", "Wholeness of Body", "Abundant Step"]
+grants = [
+  { level = 3, name = "Darkvision", summary = "Ex (Replaces Still Mind): Gain darkvision 60 ft. (or +30 ft. if already possessing racial darkvision)." },
+  { level = 7, name = "Shadow Blend", summary = "Su (Replaces Wholeness of Body): In any illumination other than natural daylight or a daylight spell, blend into shadows to gain total concealment (50% miss chance; artificial light does not negate)." },
+  { level = 12, name = "Walk the Shadows 1/day", summary = "Sp (Replaces Abundant Step): Use dimension door 1/day at CL = Monk level when both origin and destination lie within dim light, shadow, or darkness." },
+]
+summary = "Req: Patron Shar (Order of the Dark Moon; Web Enhancement). Monk substitution levels (3rd, 7th, 12th) trading Still Mind, Wholeness of Body, and Abundant Step for Darkvision 60 ft./+30 ft., continuous total-concealment Shadow Blend, and shadow-to-shadow Walk the Shadows."
+page = 1
+
+[[variants]]
+id = "cov:sub:golden_hands_of_vergadain"
+name = "Golden Hands of Vergadain"
+target_class = "Rogue"
+kind = "substitution"
+replaces = ["+1 Base Reflex Save (2nd)", "Trap Sense", "+1 Base Attack Bonus (6th)"]
+add_class_skills = ["Survival"]
+grants = [
+  { level = 2, name = "Favored Enemy (Anti-Dwarf Organization)", summary = "Ex (Costs +1 base Reflex save at 2nd): Gain +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against members of one chosen organization hostile to dwarves." },
+  { level = 3, name = "Track & Master Tracker", summary = "Ex (Replaces Trap Sense progression): Gain Track as a bonus feat plus +1 competence bonus on Survival tracking checks (+1 every 3 Rogue levels thereafter up to +6 at 18th)." },
+  { level = 6, name = "Urban Tracking", summary = "Ex (Costs +1 BAB at 6th): Gain Urban Tracking as a bonus feat (use Gather Information checks to track individuals through settlements)." },
+]
+summary = "Req: Dwarf, patron Vergadain (Golden Hands of Vergadain; Web Enhancement). Rogue substitution levels (2nd, 3rd, 6th) adding Survival and trading 2nd-level Ref, Trap Sense, and 6th-level BAB for organizational Favored Enemy, Track + scaling Survival bonus, and Urban Tracking."
+page = 2
+
+[[variants]]
+id = "cov:sub:harmonious_knight"
+name = "Harmonious Knight"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Detect Evil", "Remove Disease (1/week at 6th)", "Remove Disease (2/week at 9th)"]
+add_class_skills = ["TYPE.Perform"]
+spellcaster_advance = true
+grants = [
+  { level = 1, name = "Inspire Courage 1/day", summary = "Su (Replaces Detect Evil; Perform 3+ ranks): 1/day (+1/day per 4 Paladin levels above 1st) sing to Inspire Courage (+1 morale saves vs. charm/fear and attack/damage; +2 at 8th, +3 at 14th, +4 at 20th)." },
+  { level = 6, name = "Inspire Competence", summary = "Su (Replaces 6th-level Remove Disease use; Perform 6+ ranks): Expend daily music use to grant an ally within 30 ft. +2 competence bonus on skill checks while maintained." },
+  { level = 9, name = "Inspire Greatness", summary = "Su (Replaces 9th-level Remove Disease use; Perform 12+ ranks): Expend daily music use to grant yourself or an ally +2 bonus d10 HD, +2 competence attack, and +1 competence Fortitude." },
+]
+summary = "Req: Patron Milil (Harmonious Order; Web Enhancement). Paladin substitution levels (1st, 6th, 9th) adding Perform as a class skill and trading Detect Evil and Remove Disease uses for Bardic Inspire Courage, Inspire Competence, and Inspire Greatness."
+page = 3
+
+[[variants]]
+id = "cov:sub:high_one_warrior_wizard"
+name = "High One Warrior-Wizard"
+target_class = "Wizard"
+kind = "substitution"
+replaces = ["One 1st-level Wizard spell slot (2nd)", "One 2nd-level Wizard spell slot (4th)", "Summon Familiar & Bonus Feat (5th)"]
+add_class_skills = ["Diplomacy", "Handle Animal", "Heal", "Ride"]
+spellcaster_advance = true
+grants = [
+  { level = 2, name = "Wizardly Smiting", summary = "Su (Costs one 1st-level Wizard spell slot): Wizard levels stack with Paladin levels to determine both extra damage and daily uses of Smite Evil." },
+  { level = 4, name = "Reduce Armor Hindrances", summary = "Ex (Costs one 2nd-level Wizard spell slot): Reduce arcane spell failure chance of any worn armor (not shields) by 20% (minimum 0%)." },
+  { level = 5, name = "Familiar Mount", summary = "Su (Replaces Summon Familiar and 5th-level Wizard bonus feat): Your Paladin Special Mount also gains all Wizard Familiar abilities using (Paladin level + Wizard level) as effective arcane level." },
+]
+summary = "Req: Paladin 2+, patron Azuth (Swords of the High One; Web Enhancement). Wizard substitution levels (2nd, 4th, 5th) adding Diplomacy/Handle Animal/Heal/Ride and trading two spell slots, Familiar, and 5th-level bonus feat for Paladin+Wizard Smite Evil stacking, -20% armor ASF, and a merged Familiar Mount."
+page = 4
+
+[[variants]]
+id = "cov:sub:hin_disciple"
+name = "Hin Disciple"
+target_class = "Monk"
+kind = "substitution"
+replaces = ["Bonus Feat (1st)", "Bonus Feat (2nd)", "Bonus Feat (6th)", "Improved Evasion"]
+override_hit_die = 6
+grants = [
+  { level = 1, name = "Hin Bonus Feat (1st)", summary = "Ex (Replaces standard 1st-level Monk feat): Gain Stunning Fist or Underfoot Combat as a bonus feat (ignoring prerequisites)." },
+  { level = 2, name = "Hin Bonus Feat (2nd)", summary = "Ex (Replaces standard 2nd-level Monk feat): Gain Combat Reflexes or Improved Trip as a bonus feat (ignoring prerequisites)." },
+  { level = 6, name = "Blur of Motion", summary = "Ex (Replaces 6th-level Monk bonus feat; Tumble 5+ ranks): Make a single unarmed melee attack against a Large or larger foe while taking the Total Defense action." },
+  { level = 9, name = "The Harder They Fall", summary = "Ex (Replaces Improved Evasion permanently): Whenever you successfully trip a foe whose space you occupy via Underfoot Combat, threatening allies may immediately make AoOs against that foe." },
+]
+summary = "Req: Halfling (Hin Fist order; Web Enhancement). Uses d6 HD on Monk substitution levels (1st, 2nd, 6th, 9th), granting Underfoot Combat / Improved Trip access, Total-Defense strikes against Large+ foes, and ally AoOs on tripped giants."
+page = 5
+
+[[variants]]
+id = "cov:sub:shadow_cloak_knight"
+name = "Shadow Cloak Knight"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Turn Undead", "Remove Disease (6th)", "2nd-level Paladin spell slot (at 9th)"]
+add_class_skills = ["Hide", "Move Silently"]
+spellcaster_advance = true
+grants = [
+  { level = 4, name = "Favored Enemy (Goblinoids or Kobolds)", summary = "Ex (Replaces Turn Undead): Gain +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and weapon damage rolls against Humanoid (goblinoid) or Humanoid (reptilian)." },
+  { level = 6, name = "Hide in Plain Sight (Shadow)", summary = "Su (Replaces Remove Disease): Use the Hide skill even while being observed whenever within 10 ft. of shadowy illumination." },
+  { level = 9, name = "One with the Darkness 1/day", summary = "Sp (Costs one 2nd-level Paladin spell slot): Cast invisibility on yourself 1/day at CL = Paladin level." },
+]
+summary = "Req: Gnome, patron Baravar Cloakshadow (Knights of the Shadowy Cloak; Web Enhancement). Paladin substitution levels (4th, 6th, 9th) adding Hide and Move Silently and trading Turn Undead, Remove Disease, and one 2nd-level slot for Favored Enemy, shadow Hide in Plain Sight, and 1/day invisibility."
+page = 6
+
+[[variants]]
+id = "cov:sub:wayward_warden"
+name = "Wayward Warden"
+target_class = "Paladin"
+kind = "substitution"
+replaces = ["Aura of Courage", "Smite Evil Extra Use (5th)", "Smite Evil Extra Use (10th)"]
+spellcaster_advance = true
+grants = [
+  { level = 3, name = "Distracting Presence", summary = "Su (Replaces Aura of Courage): Enemies within 10 ft. suffer a -4 penalty on Listen and Spot checks made to notice your allies." },
+  { level = 5, name = "Use Your Allies (+1d6)", summary = "Ex (Replaces 5th-level extra Smite Evil use): Deal +1d6 sneak attack damage when flanking a Medium or larger opponent with an ally." },
+  { level = 10, name = "Commanding Presence", summary = "Ex (Replaces 10th-level extra Smite Evil use): Allies within 30 ft. gain +2 morale bonus on flanking attack rolls." },
+]
+summary = "Req: Halfling, patron Yondalla or Urogalan (Wayward Wardens; Web Enhancement). Paladin substitution levels (3rd, 5th, 10th) trading Aura of Courage and two Smite Evil uses for -4 enemy Spot/Listen aura, +1d6 flanking sneak attack vs. Medium+ foes, and +2 ally flanking hit."
+page = 7
+
+[[variants]]
+id = "cov:sub:zhentarim_soldier"
+name = "Zhentarim Soldier"
+target_class = "Fighter"
+kind = "substitution"
+replaces = ["Standard Fighter Progression (3rd, 5th, 9th)"]
+add_class_skills = ["Bluff", "Diplomacy"]
+grants = [
+  { level = 3, name = "Bonus Feat: Skill Focus (Intimidate)", summary = "Ex: Gain Skill Focus (Intimidate) as a bonus feat." },
+  { level = 5, name = "Extended Intimidation", summary = "Ex: Noncombat Intimidate attitude shifts last up to 24 hours (instead of ending on departure), and you gain +4 competence bonus on follow-up Intimidate checks against the same target." },
+  { level = 9, name = "Swift Demoralization", summary = "Ex: Demoralize an opponent in combat with Intimidate as a swift action instead of a standard action." },
+]
+summary = "Req: Zhentarim member (Web Enhancement). Fighter substitution levels (3rd, 5th, 9th) adding Bluff and Diplomacy and granting Skill Focus (Intimidate), 24-hour Extended Intimidation, and swift-action combat demoralization."
+page = 8

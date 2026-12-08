@@ -1,0 +1,278 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Stormwrack — Ch. 4: Feats (23 Feats, pp. 90–94)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Clever Wrestling omitted (canonically defined in complete_warrior/feats.toml).
+# ==============================================================================
+
+[[feats]]
+id = "Aquatic Shot"
+name = "Aquatic Shot"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+summary = "Use thrown piercing weapons underwater (-2 per 5 ft.), bows/crossbows underwater (-2 per 10 ft.), and aquatic longbows at 30-ft. underwater range increment; ignore water surface cover when firing into water from above."
+page = 90
+
+[[feats]]
+id = "Blackwater Invocation"
+name = "Blackwater Invocation"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Dread Necromancer", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Expend 1 rebuke undead attempt to chill and darken water in a 30-ft. radius for 10 min: unprotected creatures entering take 1d6 nonlethal cold damage (Fort DC 15 negates; negative-energy channelers immune) and creatures inside gain concealment."
+page = 91
+
+[[feats]]
+id = "Breathing Link"
+name = "Breathing Link"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { base_save = { save = "Will", min = 2 } },
+  { race_matches = { specs = [{ kind = "name", value = "Aquatic Elf" }, { kind = "name", value = "Water Genasi" }, { kind = "name", value = "Genasi (Water)" }], min_count = 1 } },
+]
+summary = "Su: Free action grant 1 creature within 5 ft. (+1 creature per extra selection of this feat) the ability to breathe water while remaining within 5 ft. of you."
+page = 92
+
+[[feats]]
+id = "Curling Wave Strike"
+name = "Curling Wave Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Trip" }], excluded = [], min_count = 1 } },
+]
+summary = "1/round when you trip a foe in melee, forgo your Improved Trip bonus melee attack to immediately make a trip attempt against another foe within reach at the same attack bonus (without a follow-up free attack)."
+page = 92
+
+[[feats]]
+id = "Expert Swimmer"
+name = "Expert Swimmer"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Swim", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+summary = "Hold your breath for 3 x Con rounds (+4 on Con checks to keep holding breath), swim full land speed as a full-round action or half land speed as a move action on a successful Swim check, and increase any natural swim speed by +10 ft."
+page = 92
+
+[[feats]]
+id = "Flying Fish Leap"
+name = "Flying Fish Leap"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Jump", is_type = false, min_ranks = 8 }, { name = "Swim", is_type = false, min_ranks = 4 }], min_count = 2 } },
+]
+summary = "Ignore the -10 Jump penalty when making a high jump out of water, and simultaneously leap horizontally across the surface as far as a long jump with the same check result."
+page = 92
+
+[[feats]]
+id = "Great Captain"
+name = "Great Captain"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Profession (Sailor)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Geography)", is_type = false, min_ranks = 7 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Leadership" }], excluded = [], min_count = 1 } },
+]
+summary = "While commanding a vessel, command the ship in combat as a move action (instead of standard) and apply a single Aid Another action to all crew members performing the same task that round."
+page = 92
+
+[[feats]]
+id = "Landwalker"
+name = "Landwalker"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aquatic Elf" }], min_count = 1 } },
+]
+summary = "Survive out of water for 3 hours per point of Constitution (instead of 1 hour/Con) before making hourly Fortitude checks (DC 15 + 1 per previous check) against suffocation."
+page = 92
+
+[[feats]]
+id = "Old Salt"
+name = "Old Salt"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Profession (Sailor)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Balance,Profession (Sailor),Use Rope", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Old Salt" } } }, source = { source = "stormwrack", reason = "Old Salt" } },
+]
+summary = "Gain +1 bonus on Balance, Profession (Sailor), and Use Rope checks, and use Profession (Sailor) in place of Survival to predict weather."
+page = 93
+
+[[feats]]
+id = "Rapid Swimming"
+name = "Rapid Swimming"
+feat_types = ["General"]
+requirements = [
+  { base_save = { save = "Fortitude", min = 2 } },
+  { any = [
+    { movement_at_least = { mode = "Swim", feet = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Aquatic" }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "MOVEADD.Swim", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "Untyped", source = { source = "stormwrack", reason = "Rapid Swimming" } } }, source = { source = "stormwrack", reason = "Rapid Swimming" } },
+]
+summary = "Increases your natural swim speed by +20 ft."
+page = 93
+
+[[feats]]
+id = "Sahuagin Flip"
+name = "Sahuagin Flip"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { any = [
+    { movement_at_least = { mode = "Swim", feet = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Aquatic" }], min_count = 1 } },
+  ] },
+]
+summary = "While swimming, after making a single melee attack you can take the withdraw action (moving up to 2x swim speed) as a move action."
+page = 93
+
+[[feats]]
+id = "Sailor's Balance"
+name = "Sailor's Balance"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Profession (Sailor)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Gain +5 competence bonus on Balance checks on a ship's deck or rigging, and move across slippery decks at normal speed without double movement cost."
+page = 93
+
+[[feats]]
+id = "Sanctify Water"
+name = "Sanctify Water"
+feat_types = ["Divine"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke Undead"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Expend 1 turn undead attempt to infuse water in a 20-ft. radius with positive energy for (1 + Cha mod) rounds, dealing direct-hit holy water damage (2d4) each round to undead and evil outsiders."
+page = 93
+
+[[feats]]
+id = "Scourge of the Seas"
+name = "Scourge of the Seas"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Roll Intimidate vs. an enemy captain's modified level check upon sighting your ship or colors: success renders the captain frightened (fleeing or striking colors if unable to flee) while in sight + 1d6 x 10 min; failure by <5 leaves them shaken."
+page = 93
+
+[[feats]]
+id = "Sea Legs"
+name = "Sea Legs"
+feat_types = ["General"]
+summary = "While aboard a ship, gain +2 bonus on Balance and Tumble checks and +1 bonus on initiative checks."
+page = 93
+
+[[feats]]
+id = "Ship's Mage"
+name = "Ship's Mage"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Profession (Sailor)", is_type = false, min_ranks = 2 }, { name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 2 } },
+]
+summary = "Bond with one ship (requires 1 week living/working aboard; fades after 1 month away): cast all spells at +1 caster level while aboard that ship, and your spells deal no damage to it."
+page = 93
+
+[[feats]]
+id = "Steam Magic"
+name = "Steam Magic"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Cast [Fire] spells and spell-like abilities into or underwater (generating scalding steam) without needing the normal DC 20 + spell level Spellcraft check."
+page = 93
+
+[[feats]]
+id = "Storm Magic"
+name = "Storm Magic"
+feat_types = ["General"]
+summary = "Cast all spells at +1 caster level while you are affected by a natural or magical storm."
+page = 94
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "StormMagicWeatherCasterLevelBonus", expression = "1" }, source = { source = "sw_w12", rule_id = "35e:sw_w12:feat:storm_magic:stormmagicweathercasterlevelbonus", reason = "Stormwrack p. 93" } },
+]
+
+[[feats]]
+id = "Sunken Song"
+name = "Sunken Song"
+feat_types = ["General", "BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform (Sing)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Use Perform (Sing) underwater without breathing water to project full-range Bardic Music effects via forceful humming."
+page = 94
+
+[[feats]]
+id = "Swim-By Attack"
+name = "Swim-By Attack"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { any = [
+    { movement_at_least = { mode = "Swim", feet = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Aquatic" }], min_count = 1 } },
+  ] },
+]
+summary = "While swimming, take a move action and another standard action at any point during the swim move (cannot take a second move action that round)."
+page = 94
+
+[[feats]]
+id = "Toothed Blow"
+name = "Toothed Blow"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+]
+summary = "Your unarmed strikes deal bludgeoning and piercing damage, avoiding the -2 attack penalty and half-damage underwater bludgeoning penalty."
+page = 94
+
+[[feats]]
+id = "Water Adaptation"
+name = "Water Adaptation"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aquatic Half-Elf" }], min_count = 1 } },
+]
+summary = "Breathe water as easily as air and improve your natural swim speed from 15 ft. to 20 ft."
+page = 94
+
+[[feats]]
+id = "Windsinger"
+name = "Windsinger"
+feat_types = ["General", "BardicMusic"]
+requirements = [
+  { any = [
+    { skill_ranks = { specs = [{ name = "Perform (Sing)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Perform (Wind Instruments)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  ] },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Expend 1 daily Bardic Music use while performing (plus 10 rounds after) to reduce wind hazard intensity on your ship's crew by 1 step without slowing sail propulsion, and shift wind direction by 1 compass point."
+page = 94

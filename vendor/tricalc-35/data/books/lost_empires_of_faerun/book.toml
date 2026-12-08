@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "lost_empires_of_faerun"
+title = "Lost Empires of Faerun"
+zh_title = "费伦失落帝国"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/lost_empires_of_faerun/_lost_empires_of_faerun.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_items_monsters.toml",
+]

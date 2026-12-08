@@ -1,0 +1,1064 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Unearthed Arcana — Chapter 2: Variant Character Classes & ACFs (pp. 48–68)
+#   - Barbarian: Whirling Frenzy, Hunter Barbarian, 10 Totem Barbarians
+#   - Bard: Bardic Sage, Divine Bard, Savage Bard, Fey Bard
+#   - Cleric: Cloistered Cleric, Champion Cleric, Spontaneous Cleric
+#   - Druid: Druidic Avenger, Swift Hunter Druid, Spontaneous Druid, Aspect of Nature
+#   - Fighter: Thug, Sneak Attack Fighter
+#   - Monk: 8 Fighting-Style Monks, Resilient Monk
+#   - Paladin: Paladin of Freedom, Paladin of Slaughter, Paladin of Tyranny, Avenging Paladin
+#   - Ranger: Planar Ranger, Urban Ranger, Wild Shape Ranger
+#   - Rogue: Wilderness Rogue, Martial Rogue
+#   - Sorcerer: Battle Sorcerer, Wilderness Companion Sorcerer
+#   - Wizard: Domain Wizard, Martial Wizard, Wilderness Companion Wizard,
+#             and all 24 Specialist Wizard School Variants (3 per school)
+#   - Variant Spells (Unholy Sword, Cone of Fire, Delayed Blast Frostball, Comet Swarm)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Preserved Core Tested Variants (Cloistered Cleric, Thug, Whirling Frenzy, Wilderness Rogue)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:cloistered_cleric"
+name = "Cloistered Cleric"
+target_class = "Cleric"
+kind = "class_variant"
+override_hit_die = 6
+override_attack = "half"
+override_skill_points = 6
+add_class_skills = [
+  "Decipher Script",
+  "Speak Language",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Knowledge (Nobility and Royalty)",
+]
+replaces = ["Armor & Shield Proficiency"]
+grants = [
+  { level = 1, name = "Light Armor Proficiency Only", summary = "Proficient with simple weapons and light armor only (loses medium/heavy armor and shields)." },
+  { level = 1, name = "Bonus Knowledge Domain & Expanded Spell List", summary = "Gains the Knowledge domain in addition to two deity domains, plus message (0), erase/identify/unseen servant (1st), fox's cunning (2nd), illusory script/secret page/tongues (3rd), detect scrying (4th), analyze dweomer (6th), sequester (7th), vision (9th)." },
+  { level = 1, name = "Lore", summary = "Bardic Knowledge-equivalent check (1d20 + Cleric level + Int mod) (Ex)." },
+]
+summary = "Scholarly Cleric patch (d6 HD, 1/2 BAB, 6 skill pts/lvl, all Knowledges, Lore, +Knowledge domain, light armor only) — modeled without cloning Cleric."
+page = 50
+
+[[variants]]
+id = "ua:variant:thug"
+name = "Thug (Urban Fighter)"
+target_class = "Fighter"
+kind = "class_variant"
+override_skill_points = 4
+add_class_skills = ["Bluff", "Gather Information", "Knowledge (Local)", "Sleight of Hand"]
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 1, name = "Streetwise Skill Training", summary = "Trades 1st-level Fighter bonus feat and medium/heavy armor + shield proficiencies for 4 skill points/level, urban social skills, and Urban Tracking on Fighter bonus feat list." },
+]
+summary = "Trades medium/heavy armor, shields, and 1st-level Fighter Bonus Feat for 4 skill points/level and Bluff, Gather Information, Knowledge (Local), Sleight of Hand."
+page = 51
+
+[[variants]]
+id = "ua:variant:whirling_frenzy"
+name = "Whirling Frenzy"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Rage 1/day", "Indomitable Will", "Greater Rage", "Mighty Rage (6/day)"]
+grants = [
+  { level = 1, name = "Whirling Frenzy 1/day", summary = "+4 Str, +2 dodge to AC and Reflex saves, and 1 extra attack at highest BAB (-2 on all attacks in full attack) instead of standard Rage (+1/day every 4 levels)." },
+  { level = 11, name = "Greater Whirling Frenzy", summary = "Frenzy bonuses rise to +6 Str and +3 dodge to AC and Reflex saves." },
+  { level = 14, name = "Evasion (While in Whirling Frenzy)", summary = "Gain Evasion while in a Whirling Frenzy (replaces Indomitable Will)." },
+  { level = 20, name = "Mighty Whirling Frenzy", summary = "Frenzy bonuses rise to +8 Str and +4 dodge to AC and Reflex saves." },
+]
+summary = "Replaces standard Rage progression with a speed-and-flurry frenzy (+Str, +Dodge AC/Reflex, extra full-attack strike, Evasion at 14th)."
+page = 66
+
+[[variants]]
+id = "ua:variant:wilderness_rogue"
+name = "Wilderness Rogue"
+target_class = "Rogue"
+kind = "class_variant"
+add_class_skills = ["Handle Animal", "Knowledge (Geography)", "Knowledge (Nature)", "Ride", "Survival"]
+grants = [
+  { level = 7, name = "Woodland Stride & Wilderness Special Abilities", summary = "Gains Woodland Stride at 7th level (loses Appraise, Diplomacy, Decipher Script, Forgery, Gather Information) and adds Camouflage and Hide in Plain Sight (natural terrain) to Rogue Special Ability options." },
+]
+summary = "Trades urban social skills for wilderness survival skills, gains Woodland Stride at 7th, and adds Camouflage and Hide in Plain Sight to Rogue Special Ability options."
+page = 56
+
+# ------------------------------------------------------------------------------
+# Barbarian Variants: Hunter Barbarian & 10 Totem Barbarians (pp. 48–49, 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:hunter_barbarian"
+name = "Hunter Barbarian (Favored Enemy & Archery)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Rage 1/day", "Rage 2/day", "Rage 3/day", "Greater Rage", "Rage 4/day", "Indomitable Will", "Rage 5/day", "Tireless Rage", "Mighty Rage (6/day)"]
+grants = [
+  { level = 1, name = "Favored Enemy", summary = "Gain Favored Enemy at 1st, 5th, 10th, 15th, and 20th levels as a Ranger." },
+  { level = 2, name = "Archery Combat Style Progression", summary = "Gain Rapid Shot at 2nd, Manyshot at 6th, and Improved Precise Shot at 11th in light/no armor as a Ranger." },
+]
+summary = "Trades all Barbarian Rage features for Ranger Favored Enemy progression and Archery Combat Style progression."
+page = 58
+
+[[variants]]
+id = "ua:variant:totem_ape"
+name = "Ape Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement", "Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 1, name = "Ape Totem Climb Speed (1/2 Land Speed)", summary = "Gain climb speed equal to half base land speed (+8 racial Climb, take 10 while climbing) (Ex)." },
+  { level = 2, name = "Ape Totem Intimidate (+2)", summary = "+2 bonus on Intimidate checks (Ex)." },
+  { level = 3, name = "Bonus Feat (Power Attack)", summary = "Gain Power Attack as a bonus feat." },
+  { level = 5, name = "Ape Totem Climb Speed (Full Land Speed)", summary = "Climb speed increases to equal full base land speed (Ex)." },
+]
+summary = "Ape Totem: trades Fast Movement, Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for a scaling climb speed, +2 Intimidate, and Power Attack."
+page = 48
+
+[[variants]]
+id = "ua:variant:totem_bear"
+name = "Bear Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement", "Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 1, name = "Bonus Feat (Toughness)", summary = "Gain Toughness as a bonus feat." },
+  { level = 2, name = "Bonus Feat (Improved Grapple)", summary = "Gain Improved Grapple as a bonus feat without needing prerequisites." },
+  { level = 3, name = "Bonus Feat (Great Fortitude)", summary = "Gain Great Fortitude as a bonus feat." },
+  { level = 5, name = "Bear Totem Raging Grapple (+4)", summary = "+4 bonus on grapple checks while raging (Ex)." },
+]
+summary = "Bear Totem: trades Fast Movement, Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for Toughness, Improved Grapple, Great Fortitude, and +4 raging grapple."
+page = 48
+
+[[variants]]
+id = "ua:variant:totem_boar"
+name = "Boar Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 1, name = "Raging Diehard", summary = "Treated as having the Diehard feat while raging without needing prerequisites (Ex)." },
+  { level = 3, name = "Extended Rage (+2 Rounds)", summary = "Rage lasts 2 rounds longer than normal (Ex)." },
+  { level = 7, name = "Enhanced Damage Reduction (+1/—)", summary = "Barbarian Damage Reduction is 1 point higher than normal (DR 2/— at 7th through DR 6/— at 19th) (Ex)." },
+]
+summary = "Boar Totem: trades Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for Diehard while raging, +2 rounds Rage duration, and +1/— DR."
+page = 48
+
+[[variants]]
+id = "ua:variant:totem_dragon"
+name = "Dragon Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement", "Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 1, name = "Bonus Feat (Blind-Fight)", summary = "Gain Blind-Fight as a bonus feat." },
+  { level = 2, name = "Draconic Resolve (+2 vs. Paralysis/Sleep)", summary = "+2 bonus on saving throws against paralysis and sleep effects (Ex)." },
+  { level = 5, name = "Frightful Presence", summary = "Enemies with fewer HD within 30 ft. when raging/charging/attacking pass Will save (DC 10 + 1/2 Barbarian level + Cha mod) or shaken for 4d6 rounds (Ex)." },
+]
+summary = "Dragon Totem: trades Fast Movement, Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for Blind-Fight, +2 saves vs. sleep/paralysis, and Frightful Presence."
+page = 48
+
+[[variants]]
+id = "ua:variant:totem_eagle"
+name = "Eagle Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement", "Trap Sense +1", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 1, name = "Eagle Eyes (+2 Spot)", summary = "+2 bonus on Spot checks (Ex)." },
+  { level = 3, name = "Bonus Feat (Lightning Reflexes)", summary = "Gain Lightning Reflexes as a bonus feat." },
+]
+summary = "Eagle Totem: trades Fast Movement and Trap Sense for +2 Spot at 1st and Lightning Reflexes at 3rd (retains Uncanny Dodge and Improved Uncanny Dodge)."
+page = 49
+
+[[variants]]
+id = "ua:variant:totem_horse"
+name = "Horse Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 2, name = "Bonus Feat (Run)", summary = "Gain Run as a bonus feat." },
+  { level = 3, name = "Horse Affinity (+2 Handle Animal & Ride)", summary = "+2 bonus on Handle Animal and Ride checks involving horses (Ex)." },
+  { level = 5, name = "Bonus Feat (Endurance)", summary = "Gain Endurance as a bonus feat." },
+]
+summary = "Horse Totem: retains Fast Movement and trades Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for Run, +2 Handle Animal/Ride with horses, and Endurance."
+page = 49
+
+[[variants]]
+id = "ua:variant:totem_jaguar"
+name = "Jaguar Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+grants = [
+  { level = 1, name = "Jaguar Totem Allegiance", summary = "Follows the Jaguar totem, retaining standard PHB Barbarian Fast Movement, Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge." },
+]
+summary = "Jaguar Totem: tribal totem option retaining the standard PHB Barbarian feature progression."
+page = 49
+
+[[variants]]
+id = "ua:variant:totem_lion"
+name = "Lion Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement", "Uncanny Dodge", "Improved Uncanny Dodge"]
+grants = [
+  { level = 1, name = "Bonus Feat (Run)", summary = "Gain Run as a bonus feat." },
+  { level = 2, name = "Stalker (+2 Hide)", summary = "+2 bonus on Hide checks (Ex)." },
+  { level = 5, name = "Charging Ferocity (+2 Charge Damage)", summary = "+2 bonus on weapon damage rolls whenever charging (Ex)." },
+]
+summary = "Lion Totem: trades Fast Movement, Uncanny Dodge, and Improved Uncanny Dodge (retaining Trap Sense) for Run, +2 Hide, and +2 damage on charges."
+page = 49
+
+[[variants]]
+id = "ua:variant:totem_serpent"
+name = "Serpent Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement", "Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 1, name = "Venom Resistance (+2 Fort vs. Poison)", summary = "+2 bonus on Fortitude saves against poison (Ex)." },
+  { level = 2, name = "Slithering Stealth (+2 Move Silently)", summary = "+2 bonus on Move Silently checks (Ex)." },
+  { level = 3, name = "Bonus Feat (Improved Grapple)", summary = "Gain Improved Grapple as a bonus feat without needing prerequisites." },
+  { level = 5, name = "Bonus Feat (Improved Initiative)", summary = "Gain Improved Initiative as a bonus feat." },
+]
+summary = "Serpent Totem: trades Fast Movement, Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for +2 poison saves, +2 Move Silently, Improved Grapple, and Improved Initiative."
+page = 49
+
+[[variants]]
+id = "ua:variant:totem_wolf"
+name = "Wolf Totem Barbarian"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Uncanny Dodge", "Trap Sense +1", "Improved Uncanny Dodge", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 2, name = "Bonus Feat (Improved Trip)", summary = "Gain Improved Trip as a bonus feat without needing prerequisites." },
+  { level = 5, name = "Bonus Feat (Track)", summary = "Gain Track as a bonus feat." },
+]
+summary = "Wolf Totem: retains Fast Movement and trades Uncanny Dodge, Trap Sense, and Improved Uncanny Dodge for Improved Trip at 2nd and Track at 5th."
+page = 49
+
+# ------------------------------------------------------------------------------
+# Bard Variants (pp. 49–50, 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:bardic_sage"
+name = "Bardic Sage"
+target_class = "Bard"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Scholarly Diviner Casting & Lore (+2)", summary = "Requires NG, TN, or NE alignment; Reflex save becomes poor; Int determines highest castable spell level (Cha governs bonus slots and save DCs); gains +1 known Divination spell per spell level (0–6) with expanded Divinations (detect chaos/evil/good/law, zone of truth, arcane sight, analyze dweomer, sending, contact other plane, greater scrying, true seeing, vision); +2 Bardic Knowledge; Inspire effects persist 3 rounds after stopping instead of 5." },
+]
+summary = "Neutral-good/neutral/neutral-evil scholarly Bard with poor Reflex, Int-gated spell access, +1 Divination known per level, +2 Bardic Knowledge, and 3-round lingering inspirations."
+page = 49
+
+[[variants]]
+id = "ua:variant:divine_bard"
+name = "Divine Bard"
+target_class = "Bard"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Divine Spontaneous Spellcasting", summary = "Casts Bard spells as divine spells (no arcane spell failure in any armor or shield, obeying Cleric alignment descriptor limits); Wis determines highest castable spell level (Cha governs bonus slots and save DCs); adds sacred/profane spells (create water, cure minor wounds, protection/magic circle, consecrate/desecrate, gentle repose, prayer, remove disease, speak with dead, divination, restoration, commune, hallow/unhallow, raise dead) to spell-known choices." },
+]
+summary = "Spontaneous divine Bard casting with Wis-gated spell levels, Cha-based DCs/bonus slots, zero arcane spell failure, and expanded divine spell options."
+page = 50
+
+[[variants]]
+id = "ua:variant:savage_bard"
+name = "Savage Bard"
+target_class = "Bard"
+kind = "class_variant"
+add_class_skills = ["Survival"]
+grants = [
+  { level = 1, name = "Primal Performer & Illiteracy", summary = "Requires Chaotic alignment (CG, CN, CE); Fortitude becomes good and Reflex becomes poor; begins illiterate (as Barbarian); adds Survival (loses Decipher Script and Speak Language); swaps urban Bard spells for primal nature spells including summon nature's ally I–VI, endure elements, pass without trace, snare, insect plague, commune with nature, creeping doom, and reincarnate." },
+]
+summary = "Chaotic wilderness Bard with good Fortitude (poor Reflex), Illiteracy, Survival class skill, and a nature-attuned Bard spell list."
+page = 50
+
+[[variants]]
+id = "ua:variant:fey_bard"
+name = "Fey Bard (Animal Companion & Nature Sense)"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Bardic Music, Bardic Knowledge, Countersong, Fascinate & Inspire Courage +1", "Inspire Competence", "Inspire Courage +2", "Inspire Greatness", "Inspire Courage +3", "Inspire Heroics", "Inspire Courage +4"]
+grants = [
+  { level = 1, name = "Animal Companion, Nature Sense & Wild Empathy", summary = "Gain Animal Companion, Nature Sense (+2 Knowledge [Nature] and Survival), and Wild Empathy as a Druid (retains Countersong, Fascinate, Suggestion, Song of Freedom, and Mass Suggestion)." },
+  { level = 4, name = "Resist Nature's Lure", summary = "+4 bonus on saving throws against spell-like abilities of fey." },
+]
+summary = "Trades Bardic Knowledge and all Inspire music abilities for Druid Animal Companion, Nature Sense, Wild Empathy, and Resist Nature's Lure."
+page = 58
+
+# ------------------------------------------------------------------------------
+# Cleric & Druid Variants (pp. 51, 58, 64, 67–68)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:champion_cleric"
+name = "Champion Cleric (Smite & Aura)"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Smite Evil or Smite Good", summary = "Gain Smite Evil (if channeling positive energy) or Smite Good (if channeling negative energy) 1/day at 1st (+1/day at 5th, 10th, 15th, 20th) as a Paladin." },
+  { level = 3, name = "Aura of Courage or Aura of Despair", summary = "Gain Paladin Aura of Courage (immune to fear, allies +4 morale save) or Aura of Despair (enemies -2 saves within 10 ft. if evil)." },
+]
+summary = "Trades Turn or Rebuke Undead for Paladin Smite progression (1/day to 5/day) and Aura of Courage (or Aura of Despair)."
+page = 58
+
+[[variants]]
+id = "ua:variant:spontaneous_cleric"
+name = "Spontaneous Divine Caster (Cleric)"
+target_class = "Cleric"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Spontaneous Cleric Spellcasting & Known Domain Spells", summary = "Casts Cleric spells spontaneously without advance preparation using the Sorcerer spells-known table, automatically adding both chosen Domains' spells (levels 1–9) to spells known (replaces Spontaneous Cure/Inflict conversion)." },
+]
+summary = "Converts Cleric from prepared full-list casting to Sorcerer-style spontaneous divine casting with automatic knowledge of both Domains' spells."
+page = 64
+
+[[variants]]
+id = "ua:variant:druidic_avenger"
+name = "Druidic Avenger"
+target_class = "Druid"
+kind = "class_variant"
+add_class_skills = ["Intimidate"]
+replaces = ["Animal Companion", "Spontaneous Casting"]
+grants = [
+  { level = 1, name = "Fast Movement (+10 ft.) & Avenger Rage 1/day", summary = "Adds Intimidate (loses Diplomacy), takes -4 on Wild Empathy, and trades Animal Companion and Spontaneous Summon Nature's Ally casting for +10 ft. Fast Movement and Barbarian Rage 1/day (+1/day every 5 levels: 2/day at 6th, 3/day at 11th, 4/day at 16th)." },
+  { level = 17, name = "Tireless Rage", summary = "No longer fatigued at the end of a rage." },
+]
+summary = "Fierce primal Druid trading Animal Companion, Diplomacy, and Spontaneous Summoning for Intimidate, +10 ft. Fast Movement, Rage (up to 4/day), and Tireless Rage."
+page = 51
+
+[[variants]]
+id = "ua:variant:swift_hunter_druid"
+name = "Swift and Deadly Hunter Druid"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Weapon & Armor Proficiency (Nonmetal Oath)", "Wild Shape (1/day, Small/Medium Animal)", "Wild Shape (2/day)", "Wild Shape (3/day)", "Wild Shape (Large)", "Wild Shape (4/day)", "Wild Shape (Tiny)", "Wild Shape (Plant)", "Wild Shape (5/day)", "Wild Shape (Huge)", "Wild Shape (Elemental 1/day)", "Wild Shape (6/day & Elemental 2/day)", "Wild Shape (Elemental 3/day, Huge)"]
+grants = [
+  { level = 1, name = "Unarmored AC Bonus, Monk Fast Movement, Favored Enemy & Track", summary = "Loses armor/shield proficiency and all Wild Shape; gains Monk unarmored AC bonus (Wis + floor(level/5)), Monk unarmored Fast Movement (+10 ft. at 3rd and every 3 levels), Ranger Favored Enemy progression (1st, 5th, 10th, 15th, 20th), and Track as a bonus feat." },
+]
+summary = "Trades armor/shield proficiencies and all Wild Shape for Monk unarmored AC and Fast Movement, Ranger Favored Enemies, and Track."
+page = 58
+
+[[variants]]
+id = "ua:variant:spontaneous_druid"
+name = "Spontaneous Divine Caster (Druid)"
+target_class = "Druid"
+kind = "class_variant"
+replaces = ["Spontaneous Casting"]
+grants = [
+  { level = 1, name = "Spontaneous Druid Spellcasting & Known Summon Nature's Ally", summary = "Casts Druid spells spontaneously using the Sorcerer spells-known table, automatically adding summon nature's ally I–IX to spells known as each spell level unlocks." },
+]
+summary = "Converts Druid from prepared full-list casting to Sorcerer-style spontaneous divine casting with automatic knowledge of Summon Nature's Ally I–IX."
+page = 64
+
+[[variants]]
+id = "ua:variant:aspect_of_nature"
+name = "Aspect of Nature Druid"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Shape (1/day, Small/Medium Animal)", "Wild Shape (2/day)", "Wild Shape (3/day)", "Wild Shape (Large)", "Wild Shape (4/day)", "Wild Shape (Tiny)", "Wild Shape (Plant)", "Wild Shape (5/day)", "Wild Shape (Huge)", "Wild Shape (Elemental 1/day)", "Wild Shape (6/day & Elemental 2/day)", "Wild Shape (Elemental 3/day, Huge)"]
+grants = [
+  { level = 5, name = "Aspect of Nature (1 Aspect, 1 min/level)", summary = "Standard action assumes 1 Aspect of Nature for 1 minute/level (1/day at 5th, 2/day 6th, 3/day 7th, 4/day 10th, 5/day 14th, 6/day 18th; retains normal form, gear, speech, and spellcasting): Agility (+4 Dex), Aquatic (gills, Swim 40 ft.), Scent, Speed (+30 ft.), or Tooth and Claw (2 claws + bite) (Su)." },
+  { level = 8, name = "Aspect of Nature (2 Simultaneous Aspects)", summary = "May manifest 2 Aspects simultaneously; unlocks Endurance (+4 Con), Flight (Fly 40 ft. average), Poison (1d4 Con bite/claw), and Vigor (+8 Str, -4 Dex)." },
+  { level = 12, name = "Aspect of Nature (3 Simultaneous Aspects & Plant)", summary = "May manifest 3 Aspects simultaneously; unlocks Plant aspect (+4 natural armor, slam, +10 forest Hide, immunity to poison/sleep/paralysis/stun)." },
+  { level = 16, name = "Aspect of Nature (Elemental Aspects)", summary = "Unlocks Elemental Air, Earth, Fire, and Water aspects (1/day at 16th, 2/day 18th, 3/day 20th)." },
+]
+summary = "Replaces full-body Wild Shape with partial supernatural Aspects of Nature (1 aspect at 5th, 2 at 8th, 3 at 12th) while retaining speech, gear, and spellcasting."
+page = 67
+
+# ------------------------------------------------------------------------------
+# Fighter Variant: Sneak Attack Fighter (p. 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:sneak_attack_fighter"
+name = "Sneak Attack Fighter"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat", "Bonus Feat (Weapon Specialization eligible)", "Bonus Feat (Greater Weapon Focus eligible)", "Bonus Feat (Greater Weapon Specialization eligible)"]
+grants = [
+  { level = 1, name = "Sneak Attack (+1d6 per Odd Level)", summary = "Trades all Fighter bonus feats for Rogue Sneak Attack progression (+1d6 at 1st and every odd Fighter level to +10d6 at 19th); compatible with Thug." },
+]
+summary = "Trades all 11 Fighter bonus feats for full Rogue Sneak Attack progression (+1d6 at 1st to +10d6 at 19th)."
+page = 58
+
+# ------------------------------------------------------------------------------
+# Monk Variants: 8 Fighting Styles & Resilient Monk (pp. 52–53, 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:monk_cobra_strike"
+name = "Fighting-Style Monk (Cobra Strike)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Cobra Strike: +2 Escape Artist & Dodge", summary = "+2 bonus on Escape Artist checks and Dodge as 1st-level bonus feat." },
+  { level = 2, name = "Cobra Strike: Mobility", summary = "Gain Mobility as 2nd-level bonus feat." },
+  { level = 6, name = "Cobra Strike: Spring Attack & Elusive Dodge", summary = "Gain Spring Attack as 6th-level bonus feat; with Balance 4 ranks and Escape Artist 9 ranks, Dodge grants +2 dodge AC instead of +1." },
+]
+summary = "Cobra Strike Monk: +2 Escape Artist; bonus feats Dodge (1st), Mobility (2nd), Spring Attack (6th); Dodge grants +2 AC at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_denying_stance"
+name = "Fighting-Style Monk (Denying Stance)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Denying Stance: +2 Tumble & Improved Grapple", summary = "+2 bonus on Tumble checks and Improved Grapple as 1st-level bonus feat." },
+  { level = 2, name = "Denying Stance: Combat Reflexes", summary = "Gain Combat Reflexes as 2nd-level bonus feat." },
+  { level = 6, name = "Denying Stance: Improved Disarm & Defensive Control", summary = "Gain Improved Disarm as 6th-level bonus feat; with Balance 4 ranks and Tumble 9 ranks, gain +2 on grapple and disarm checks when fighting defensively or using Combat Expertise." },
+]
+summary = "Denying Stance Monk: +2 Tumble; bonus feats Improved Grapple (1st), Combat Reflexes (2nd), Improved Disarm (6th); +2 defensive grapple/disarm at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_hand_and_foot"
+name = "Fighting-Style Monk (Hand and Foot)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Hand and Foot: +2 Balance & Stunning Fist", summary = "+2 bonus on Balance checks and Stunning Fist as 1st-level bonus feat." },
+  { level = 2, name = "Hand and Foot: Deflect Arrows", summary = "Gain Deflect Arrows as 2nd-level bonus feat." },
+  { level = 6, name = "Hand and Foot: Improved Trip & Grounded Stance", summary = "Gain Improved Trip as 6th-level bonus feat; with Balance 9 ranks and Tumble 4 ranks, gain +2 on AoOs vs. bull rush/trip attempts and +4 on Str/Dex checks to resist bull rush or trip." },
+]
+summary = "Hand and Foot Monk: +2 Balance; bonus feats Stunning Fist (1st), Deflect Arrows (2nd), Improved Trip (6th); +4 anti-trip/bull-rush stability at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_invisible_eye"
+name = "Fighting-Style Monk (Invisible Eye)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Invisible Eye: +2 Listen & Combat Reflexes", summary = "+2 bonus on Listen checks and Combat Reflexes as 1st-level bonus feat." },
+  { level = 2, name = "Invisible Eye: Lightning Reflexes", summary = "Gain Lightning Reflexes as 2nd-level bonus feat." },
+  { level = 6, name = "Invisible Eye: Blind-Fight & Unseen Guard", summary = "Gain Blind-Fight as 6th-level bonus feat; with Listen 9 ranks and Sense Motive 4 ranks, increase dodge AC bonus from fighting defensively, Combat Expertise, or total defense by +1 while unarmed." },
+]
+summary = "Invisible Eye Monk: +2 Listen; bonus feats Combat Reflexes (1st), Lightning Reflexes (2nd), Blind-Fight (6th); +1 extra defensive dodge AC at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_overwhelming_attack"
+name = "Fighting-Style Monk (Overwhelming Attack)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Overwhelming Attack: +2 Intimidate & Power Attack", summary = "+2 bonus on Intimidate checks and Power Attack as 1st-level bonus feat." },
+  { level = 2, name = "Overwhelming Attack: Improved Bull Rush", summary = "Gain Improved Bull Rush as 2nd-level bonus feat." },
+  { level = 6, name = "Overwhelming Attack: Improved Overrun & Menacing Momentum", summary = "Gain Improved Overrun as 6th-level bonus feat; with Intimidate 4 ranks and Jump 9 ranks, gain +4 on Str checks to bull rush or overrun foes demoralized within the past 10 rounds." },
+]
+summary = "Overwhelming Attack Monk: +2 Intimidate; bonus feats Power Attack (1st), Improved Bull Rush (2nd), Improved Overrun (6th); +4 bull rush/overrun vs. demoralized foes at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_passive_way"
+name = "Fighting-Style Monk (Passive Way)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Passive Way: +2 Bluff & Combat Expertise", summary = "+2 bonus on Bluff checks and Combat Expertise as 1st-level bonus feat." },
+  { level = 2, name = "Passive Way: Improved Trip", summary = "Gain Improved Trip as 2nd-level bonus feat." },
+  { level = 6, name = "Passive Way: Improved Feint & Opportunistic Throw", summary = "Gain Improved Feint as 6th-level bonus feat; with Bluff 4 ranks and Sense Motive 9 ranks, gain +4 on Str checks to trip opponents denied their Dex bonus to AC." },
+]
+summary = "Passive Way Monk: +2 Bluff; bonus feats Combat Expertise (1st), Improved Trip (2nd), Improved Feint (6th); +4 trip vs. Dex-denied foes at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_sleeping_tiger"
+name = "Fighting-Style Monk (Sleeping Tiger)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Sleeping Tiger: +2 Hide & Weapon Finesse", summary = "+2 bonus on Hide checks and Weapon Finesse as 1st-level bonus feat." },
+  { level = 2, name = "Sleeping Tiger: Improved Initiative", summary = "Gain Improved Initiative as 2nd-level bonus feat." },
+  { level = 6, name = "Sleeping Tiger: Improved Sunder & Pouncing Fang", summary = "Gain Improved Sunder as 6th-level bonus feat; with Hide 9 ranks and Move Silently 4 ranks, deal +1d6 melee damage 1/round with a light weapon against an opponent denied Dex to AC." },
+]
+summary = "Sleeping Tiger Monk: +2 Hide; bonus feats Weapon Finesse (1st), Improved Initiative (2nd), Improved Sunder (6th); +1d6 ambush strike 1/round at 6th."
+page = 52
+
+[[variants]]
+id = "ua:variant:monk_undying_way"
+name = "Fighting-Style Monk (Undying Way)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (Improved Grapple or Stunning Fist)", "Bonus Feat (Combat Reflexes or Deflect Arrows)", "Bonus Feat (Improved Disarm or Improved Trip)"]
+grants = [
+  { level = 1, name = "Undying Way: +2 Concentration & Toughness", summary = "+2 bonus on Concentration checks and Toughness as 1st-level bonus feat." },
+  { level = 2, name = "Undying Way: Endurance", summary = "Gain Endurance as 2nd-level bonus feat." },
+  { level = 6, name = "Undying Way: Diehard & Iron Guard (DR 2/—)", summary = "Gain Diehard as 6th-level bonus feat; with Concentration 9 ranks, gain DR 2/— whenever fighting defensively, using Combat Expertise, or taking total defense." },
+]
+summary = "Undying Way Monk: +2 Concentration; bonus feats Toughness (1st), Endurance (2nd), Diehard (6th); DR 2/— while fighting defensively at 6th."
+page = 53
+
+[[variants]]
+id = "ua:variant:resilient_monk"
+name = "Resilient Monk (Damage Reduction)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Fast Movement (+10 ft.)", "Fast Movement (+20 ft.) & Slow Fall (30 ft.)", "Fast Movement (+30 ft.) & Improved Evasion", "Fast Movement (+40 ft.) & Slow Fall (60 ft.)", "Fast Movement (+50 ft.) & AC Bonus (+3)", "Fast Movement (+60 ft.) & Slow Fall (90 ft.)"]
+grants = [
+  { level = 7, name = "Damage Reduction 1/— to 5/—", summary = "Trades Monk Fast Movement and the +1/+2/+3/+4 level-based AC bonus (retaining Wis to AC, Slow Fall, and Improved Evasion) for Barbarian Damage Reduction (DR 1/— at 7th, 2/— 10th, 3/— 13th, 4/— 16th, 5/— 19th)." },
+]
+summary = "Trades Monk Fast Movement and scaling level-based AC bonus (retaining Wisdom to AC) for Barbarian Damage Reduction 1/— to 5/—."
+page = 58
+
+# ------------------------------------------------------------------------------
+# Paladin Variants (pp. 53–55, 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:paladin_of_freedom"
+name = "Paladin of Freedom"
+target_class = "Paladin"
+kind = "class_variant"
+add_class_skills = ["Bluff"]
+replaces = ["Aura of Courage & Divine Health"]
+grants = [
+  { level = 1, name = "Chaotic Good Code & Liberation Spell List", summary = "Requires Chaotic Good (CG) alignment; adds Bluff (loses Diplomacy); swaps lawful Paladin spells (death ward, discern lies, dispel/magic circle/protection from chaos) for protection from law (1st), magic circle against law & remove curse (3rd), dispel law & freedom of movement (4th)." },
+  { level = 3, name = "Aura of Resolve & Divine Health", summary = "Immunity to compulsion effects; allies within 10 ft. gain +4 morale bonus on saves vs. compulsion (Su); immunity to all diseases (Ex)." },
+]
+summary = "Chaotic Good champion of liberty trading Diplomacy and Aura of Courage for Bluff, Aura of Resolve (anti-compulsion), and anti-law/freedom spells."
+page = 53
+
+[[variants]]
+id = "ua:variant:paladin_of_slaughter"
+name = "Paladin of Slaughter"
+target_class = "Paladin"
+kind = "class_variant"
+add_class_skills = ["Intimidate"]
+replaces = ["Aura of Good, Detect Evil & Smite Evil 1/day", "Divine Grace & Lay on Hands", "Aura of Courage & Divine Health", "Turn Undead & Divine Spellcasting", "Special Mount & Smite Evil 2/day", "Remove Disease 1/week", "Remove Disease 2/week", "Smite Evil 3/day", "Remove Disease 3/week", "Remove Disease 4/week & Smite Evil 4/day", "Remove Disease 5/week", "Smite Evil 5/day"]
+grants = [
+  { level = 1, name = "Aura of Evil, Detect Good & Smite Good 1/day", summary = "Requires Chaotic Evil (CE) alignment; adds Intimidate (loses Diplomacy); Detect Good at will; Smite Good 1/day (+Cha attack, +level damage; +1/day at 5th, 10th, 15th, 20th)." },
+  { level = 2, name = "Divine Grace & Deadly Touch", summary = "Add Cha bonus to saves; touch attack deals up to (level x Cha bonus) damage per day (Will DC 10 + 1/2 level + Cha half) or heals undead (Su)." },
+  { level = 3, name = "Debilitating Aura & Divine Health", summary = "Enemies within 10 ft. take -1 penalty to AC (Su); immunity to all diseases (Ex)." },
+  { level = 4, name = "Rebuke Undead & Corrupted Divine Spellcasting", summary = "Rebuke Undead as Cleric of (level - 3); prepares Paladin of Slaughter divine spell list (inflict wounds, bane, cause fear, corrupt weapon, curse water, darkness, blindness/deafness, poison, unholy sword)." },
+  { level = 5, name = "Fiendish Special Mount & Smite Good 2/day", summary = "Call a fiendish special mount; Smite Good 2/day." },
+  { level = 6, name = "Cause Disease 1/week", summary = "Inflict contagion 1/week (+1/week at 9th, 12th, 15th, 18th) (Sp)." },
+]
+summary = "Chaotic Evil antipaladin with Smite Good, Deadly Touch, Debilitating Aura (-1 enemy AC), Rebuke Undead, Fiendish Mount, Cause Disease, and evil divine spells."
+page = 53
+
+[[variants]]
+id = "ua:variant:paladin_of_tyranny"
+name = "Paladin of Tyranny"
+target_class = "Paladin"
+kind = "class_variant"
+replaces = ["Aura of Good, Detect Evil & Smite Evil 1/day", "Divine Grace & Lay on Hands", "Aura of Courage & Divine Health", "Turn Undead & Divine Spellcasting", "Special Mount & Smite Evil 2/day", "Remove Disease 1/week", "Remove Disease 2/week", "Smite Evil 3/day", "Remove Disease 3/week", "Remove Disease 4/week & Smite Evil 4/day", "Remove Disease 5/week", "Smite Evil 5/day"]
+grants = [
+  { level = 1, name = "Aura of Evil, Detect Good & Smite Good 1/day", summary = "Requires Lawful Evil (LE) alignment; Detect Good at will; Smite Good 1/day (+Cha attack, +level damage; +1/day at 5th, 10th, 15th, 20th)." },
+  { level = 2, name = "Divine Grace & Deadly Touch", summary = "Add Cha bonus to saves; touch attack deals up to (level x Cha bonus) damage per day (Will DC 10 + 1/2 level + Cha half) or heals undead (Su)." },
+  { level = 3, name = "Aura of Despair & Divine Health", summary = "Enemies within 10 ft. take -2 penalty on all saving throws (Su); immunity to all diseases (Ex)." },
+  { level = 4, name = "Rebuke Undead & Tyranny Divine Spellcasting", summary = "Rebuke Undead as Cleric of (level - 3); prepares Paladin of Tyranny divine spell list (bane, doom, hold person, bestow curse, discern lies, dominate person, unholy sword)." },
+  { level = 5, name = "Fiendish Special Mount & Smite Good 2/day", summary = "Call a fiendish special mount; Smite Good 2/day." },
+  { level = 6, name = "Cause Disease 1/week", summary = "Inflict contagion 1/week (+1/week at 9th, 12th, 15th, 18th) (Sp)." },
+]
+summary = "Lawful Evil antipaladin with Smite Good, Deadly Touch, Aura of Despair (-2 enemy saves), Rebuke Undead, Fiendish Mount, Cause Disease, and domination divine spells."
+page = 54
+
+[[variants]]
+id = "ua:variant:avenging_paladin"
+name = "Avenging Paladin (Favored Enemy)"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Turn Undead & Divine Spellcasting", "Remove Disease 1/week", "Remove Disease 2/week", "Remove Disease 3/week", "Remove Disease 4/week & Smite Evil 4/day", "Remove Disease 5/week"]
+grants = [
+  { level = 1, name = "Favored Enemy (1st, 5th, 10th, 15th, 20th)", summary = "Trades Lay on Hands, Turn Undead, and Remove Disease (retaining Divine Grace, Smite Evil, and Paladin Spellcasting) for Ranger Favored Enemy chosen from aberrations, dragons, giants, monstrous humanoids, evil outsiders, or undead." },
+]
+summary = "Trades Lay on Hands, Turn Undead, and Remove Disease for full 5-tier Favored Enemy progression against supernatural foes."
+page = 58
+
+# ------------------------------------------------------------------------------
+# Ranger Variants (pp. 55–56, 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:planar_ranger"
+name = "Planar Ranger"
+target_class = "Ranger"
+kind = "class_variant"
+add_class_skills = ["Knowledge (The Planes)", "Speak Language"]
+grants = [
+  { level = 1, name = "Planar Skills & Celestial/Fiendish Wild Empathy", summary = "Adds Knowledge (The Planes) and planar Speak Language (Abyssal, Aquan, Auran, Celestial, Ignan, Infernal, Terran) in place of Knowledge (Dungeoneering) and Knowledge (Nature); Wild Empathy applies to celestial/fiendish animals (+0) and celestial/fiendish magical beasts (-4)." },
+  { level = 4, name = "Planar Animal Companion", summary = "Animal Companion may acquire the Celestial or Fiendish template (at -1 effective Druid level adjustment per template tier)." },
+]
+summary = "Multiverse-roaming Ranger trading Dungeoneering/Nature Knowledge for Knowledge (The Planes), planar languages, planar Wild Empathy, and Celestial/Fiendish companions."
+page = 55
+
+[[variants]]
+id = "ua:variant:urban_ranger"
+name = "Urban Ranger"
+target_class = "Ranger"
+kind = "class_variant"
+add_class_skills = ["Gather Information", "Knowledge (Local)", "Sense Motive"]
+replaces = ["Track", "Woodland Stride", "Camouflage", "Hide in Plain Sight"]
+grants = [
+  { level = 1, name = "Urban Tracking, Rival Organization Favored Enemy & Half Wild Empathy", summary = "Adds Gather Information, Knowledge (Local), and Sense Motive (loses Knowledge [Dungeoneering], Knowledge [Nature], and Survival); gains Urban Tracking instead of Track; may choose Rival Organizations as Favored Enemies; Wild Empathy uses 1/2 Ranger level; urban spell list." },
+  { level = 17, name = "Urban Hide in Plain Sight", summary = "Use Hide in any area (natural or urban) even while being observed (loses Woodland Stride and Camouflage)." },
+]
+summary = "City-hunter Ranger with Urban Tracking, Organization Favored Enemies, urban social/investigative skills, divination/intrigue spells, and universal Hide in Plain Sight."
+page = 55
+
+[[variants]]
+id = "ua:variant:wild_shape_ranger"
+name = "Wild Shape Ranger"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Combat Style (Archery or Two-Weapon)", "Improved Combat Style", "Combat Style Mastery"]
+grants = [
+  { level = 1, name = "Fast Movement (+10 ft.)", summary = "+10 ft. land speed in no, light, or medium armor without heavy load (as Barbarian)." },
+  { level = 5, name = "Wild Shape (Small or Medium Animals)", summary = "Gain Druid Wild Shape for Small and Medium animals only (1/day at 5th, 2/day 6th, 3/day 7th, 4/day 10th, 5/day 14th, 6/day 18th; no Large, Tiny, Plant, or Elemental forms)." },
+]
+summary = "Trades Ranger Combat Style feats (2nd, 6th, 11th) for Barbarian Fast Movement at 1st and Small/Medium Animal Wild Shape from 5th."
+page = 58
+
+# ------------------------------------------------------------------------------
+# Rogue & Sorcerer Variants (pp. 56, 58)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:martial_rogue"
+name = "Martial Rogue (Feat Rogue)"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Sneak Attack +1d6", "Sneak Attack +2d6 & Trap Sense +1", "Sneak Attack +3d6", "Sneak Attack +4d6", "Sneak Attack +5d6 & Trap Sense +3", "Sneak Attack +6d6", "Special Ability & Sneak Attack +7d6", "Sneak Attack +8d6 & Trap Sense +5", "Sneak Attack +9d6", "Special Ability & Sneak Attack +10d6"]
+grants = [
+  { level = 1, name = "Fighter Bonus Feats (1st & Even Levels)", summary = "Trades all Sneak Attack damage (retaining Trap Sense and Rogue Special Abilities at 10th/13th/16th/19th) for Fighter bonus feats at 1st, 2nd, and every even Rogue level through 20th." },
+]
+summary = "Trades all 10d6 Sneak Attack progression for full 11-feat Fighter Bonus Feat progression while keeping 8 skill points/level, Trapfinding, Evasion, and Special Abilities."
+page = 58
+
+[[variants]]
+id = "ua:variant:battle_sorcerer"
+name = "Battle Sorcerer"
+target_class = "Sorcerer"
+kind = "class_variant"
+override_hit_die = 8
+override_attack = "three_quarter"
+add_class_skills = ["Intimidate"]
+grants = [
+  { level = 1, name = "Martial Weapon & Light Armor Arcane Casting", summary = "d8 HD and 3/4 BAB; adds Intimidate (loses Bluff); proficient with light armor and any 1 light or one-handed martial weapon; casts Battle Sorcerer spells in light armor without arcane spell failure; -1 spell per day and -1 spell known at each spell level (minimum 1)." },
+]
+summary = "Frontline d8, 3/4-BAB Sorcerer with light-armor arcane casting and 1 martial weapon in exchange for -1 slot and -1 spell known per spell level."
+page = 56
+
+[[variants]]
+id = "ua:variant:wilderness_companion_sorcerer"
+name = "Wilderness Companion Sorcerer"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["Summon Familiar & Spontaneous Arcane Casting"]
+grants = [
+  { level = 1, name = "Animal Companion (1/2 Level) & Spontaneous Arcane Casting", summary = "Trades Summon Familiar for a Druid Animal Companion at effective Druid level equal to 1/2 Sorcerer level." },
+]
+summary = "Trades Sorcerer Familiar for a Druid Animal Companion (effective Druid level = 1/2 Sorcerer level)."
+page = 58
+
+# ------------------------------------------------------------------------------
+# Wizard Variants: Domain Wizard, Martial Wizard, Wilderness Companion &
+# All 24 Specialist Wizard School Variants (pp. 57–64)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "ua:variant:domain_wizard"
+name = "Domain Wizard"
+target_class = "Wizard"
+kind = "class_variant"
+grants = [
+  { level = 1, name = "Arcane Domain (+1 Slot/Level, +1 CL, Zero Prohibited Schools)", summary = "Generalist Wizard (cannot combine with School Specialization) selects 1 Arcane Domain (Abjuration, Antimagic, Battle, Cold, Conjuration, Divination, Enchantment, Evocation, Fire, Illusion, Necromancy, Storm, or Transmutation), automatically inscribing its 0th–9th domain spells as levels unlock, preparing 1 bonus domain spell per spell level (0–9), and casting domain spells at +1 caster level with no prohibited schools." },
+]
+summary = "Generalist Wizard choosing 1 of 13 Arcane Domains for +1 bonus domain slot per level (0–9) and +1 caster level on domain spells with zero prohibited schools."
+page = 57
+
+[[variants]]
+id = "ua:variant:martial_wizard"
+name = "Martial Wizard (Fighter Bonus Feats)"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 1, name = "Fighter Bonus Feat (1st, 5th, 10th, 15th, 20th)", summary = "Trades 1st-level Scribe Scroll and 5th/10th/15th/20th-level Wizard Metamagic/Item Creation bonus feats for Fighter combat bonus feats at 1st, 5th, 10th, 15th, and 20th levels." },
+]
+summary = "Trades Scribe Scroll and Wizard Bonus Feats for Fighter combat bonus feats at 1st, 5th, 10th, 15th, and 20th levels."
+page = 59
+
+[[variants]]
+id = "ua:variant:wilderness_companion_wizard"
+name = "Wilderness Companion Wizard"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Animal Companion (1/2 Level), Scribe Scroll & Spellbook", summary = "Trades Summon Familiar for a Druid Animal Companion at effective Druid level equal to 1/2 Wizard level (retains Scribe Scroll and Spellbook)." },
+]
+summary = "Trades Wizard Familiar for a Druid Animal Companion (effective Druid level = 1/2 Wizard level)."
+page = 58
+
+# --- Abjurer Variants (3, p. 59) ---
+
+[[variants]]
+id = "ua:variant:abjurer_resistance_to_energy"
+name = "Abjurer Variant: Resistance to Energy"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Resistance to Energy 1/day, Scribe Scroll & Spellbook", summary = "Abjurer trades Summon Familiar for 1/day standard-action energy resistance (acid, cold, electricity, fire, or sonic) equal to 5 + 1/2 Wizard level for 1 hour (Su)." },
+]
+summary = "Abjurer trades Familiar for 1/day Resistance to Energy (5 + 1/2 Wizard level for 1 hour) (Su)."
+page = 59
+
+[[variants]]
+id = "ua:variant:abjurer_aura_of_protection"
+name = "Abjurer Variant: Aura of Protection"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 1, name = "Aura of Protection 1/day (+1/5 Levels)", summary = "Abjurer trades Wizard Bonus Feats for a standard-action protective ward (1/day + 1/day every 5 levels) granting +Int deflection AC and +Int resistance on saves against the next attack or spell within 1 round (Ex)." },
+]
+summary = "Abjurer trades Wizard Bonus Feats for +Int deflection AC and save resistance against an incoming attack/spell (1/day + 1/5 levels) (Ex)."
+page = 59
+
+[[variants]]
+id = "ua:variant:abjurer_spontaneous_dispelling"
+name = "Abjurer Variant: Spontaneous Dispelling"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 5, name = "Spontaneous Dispelling", summary = "Abjurer forfeits bonus specialty spell slots per day to spontaneously sacrifice 4+ levels of prepared spells for dispel magic (or 7+ levels for greater dispel magic at 11th+) (Ex)." },
+]
+summary = "Abjurer trades bonus specialty spell slots for spontaneous dispel magic (4+ spell levels) and greater dispel magic (7+ spell levels) from 5th level (Ex)."
+page = 59
+
+# --- Conjurer Variants (3, pp. 60–61) ---
+
+[[variants]]
+id = "ua:variant:conjurer_rapid_summoning"
+name = "Conjurer Variant: Rapid Summoning"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Rapid Summoning, Scribe Scroll & Spellbook", summary = "Conjurer trades Summon Familiar to cast any summon monster spell with a 1-round casting time as a standard action instead (metamagic still extends normally) (Ex)." },
+]
+summary = "Conjurer trades Familiar to cast 1-round summon monster spells as a standard action (Ex)."
+page = 60
+
+[[variants]]
+id = "ua:variant:conjurer_enhanced_summoning"
+name = "Conjurer Variant: Enhanced Summoning"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 1, name = "Augment Summoning (Replaces Scribe Scroll)", summary = "Conjurer trades Scribe Scroll for Augment Summoning without needing Spell Focus (Conjuration)." },
+  { level = 5, name = "Resistant Summons (+2 Dispel DC)", summary = "Dispel checks against summoned creatures have +2 DC (+4 DC at 15th) (Ex)." },
+  { level = 10, name = "Superior Summons (+6 Str/Con)", summary = "Augment Summoning bonus increases by +2 (to +6 enhancement to Str and Con) (Ex); gains Countersummoning/Bonus Feat scaling at 20th." },
+]
+summary = "Conjurer trades Scribe Scroll and Wizard Bonus Feats for 1st-level Augment Summoning, +2/+4 dispel DC on summons, and +6 Str/Con summons at 10th."
+page = 60
+
+[[variants]]
+id = "ua:variant:conjurer_spontaneous_summoning"
+name = "Conjurer Variant: Spontaneous Summoning"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Spontaneous Summoning", summary = "Conjurer forfeits bonus specialty spell slots per day to spontaneously convert any prepared spell into a summon monster spell at least 1 spell level lower (Ex)." },
+]
+summary = "Conjurer trades bonus specialty spell slots to spontaneously convert prepared spells into lower-level summon monster spells (Ex)."
+page = 60
+
+# --- Diviner Variants (3, p. 61) ---
+
+[[variants]]
+id = "ua:variant:diviner_enhanced_awareness"
+name = "Diviner Variant: Enhanced Awareness"
+target_class = "Wizard"
+kind = "acf"
+add_class_skills = ["Sense Motive"]
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Enhanced Awareness, Scribe Scroll & Spellbook", summary = "Diviner trades Summon Familiar to add Sense Motive as a class skill, cast identify in 10 minutes, double arcane eye speed to 20 ft./round, and add +1 to Divination spell save DCs (Ex)." },
+]
+summary = "Diviner trades Familiar for Sense Motive class skill, 10-minute identify, 20-ft./round arcane eye, and +1 Divination save DC (Ex)."
+page = 61
+
+[[variants]]
+id = "ua:variant:diviner_bonus_feat_list"
+name = "Diviner Variant: Expanded Bonus Feat List"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 5, name = "Diviner Seeker Bonus Feats (5th, 10th, 15th, 20th)", summary = "Diviner replaces Item Creation/Metamagic bonus feat list with Alertness, Blind-Fight, Improved Initiative, Iron Will, Lightning Reflexes, Skill Focus, and Spell Focus (Divination)." },
+]
+summary = "Diviner replaces standard Wizard Bonus Feat options with awareness, initiative, save, and divination feats at 5th, 10th, 15th, and 20th."
+page = 61
+
+[[variants]]
+id = "ua:variant:diviner_prescience"
+name = "Diviner Variant: Prescience"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Prescience 1/day (+1/5 Levels)", summary = "Diviner forfeits bonus specialty spell slots per day to add +Int insight bonus as a free action before rolling an attack, save, skill check, or level check (1/day + 1/day every 5 levels) (Ex)." },
+]
+summary = "Diviner trades bonus specialty spell slots for free-action +Int insight bonus on rolls 1/day (+1/day every 5 levels) (Ex)."
+page = 61
+
+# --- Enchanter Variants (3, pp. 61–62) ---
+
+[[variants]]
+id = "ua:variant:enchanter_cohort"
+name = "Enchanter Variant: Cohort"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Scribe Scroll & Spellbook (Awaiting Cohort)", summary = "Enchanter forfeits Summon Familiar." },
+  { level = 6, name = "Loyal Cohort", summary = "Gain a Cohort as Leadership (+2 effective Leadership score for attracting cohort, no followers) without needing the Leadership feat (Ex)." },
+]
+summary = "Enchanter trades Familiar for a Leadership-equivalent Cohort (+2 Leadership score) beginning at 6th level (Ex)."
+page = 61
+
+[[variants]]
+id = "ua:variant:enchanter_social_proficiency"
+name = "Enchanter Variant: Social Proficiency"
+target_class = "Wizard"
+kind = "acf"
+add_class_skills = ["Bluff", "Diplomacy", "Gather Information", "Intimidate", "Sense Motive"]
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 1, name = "Enchanter Social Class Skills", summary = "Enchanter trades Wizard Bonus Feats to treat Bluff, Diplomacy, Gather Information, Intimidate, and Sense Motive as Wizard class skills." },
+  { level = 5, name = "Social Competence (+2 per 5 Levels)", summary = "Gain +2 competence bonus on one chosen social skill at 5th, 10th, 15th, and 20th levels (Ex)." },
+]
+summary = "Enchanter trades Wizard Bonus Feats for Bluff, Diplomacy, Gather Information, Intimidate, and Sense Motive class skills plus +2 competence bonuses every 5 levels."
+page = 61
+
+[[variants]]
+id = "ua:variant:enchanter_extended_enchantment"
+name = "Enchanter Variant: Extended Enchantment"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Extended Enchantment (1 + floor((Level-1)/2)/day)", summary = "Enchanter forfeits bonus specialty spell slots per day to automatically apply Extend Spell to Enchantment spells without increasing slot level or casting time 1/day (+1/day every 2 levels after 1st) (Su)." },
+]
+summary = "Enchanter trades bonus specialty spell slots for free Extend Spell on Enchantment spells (1/day + 1/2 levels) (Su)."
+page = 62
+
+# --- Evoker Variants (3, p. 62) ---
+
+[[variants]]
+id = "ua:variant:evoker_energy_affinity"
+name = "Evoker Variant: Energy Affinity"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Energy Affinity (+1/+2 CL), Scribe Scroll & Spellbook", summary = "Evoker trades Summon Familiar to choose acid, cold, electricity, fire, or sonic, casting Evocation spells of that descriptor at +1 caster level (+2 caster level at 11th+) (Ex)." },
+]
+summary = "Evoker trades Familiar for +1 caster level (+2 at 11th+) with Evocation spells of one chosen energy type (Ex)."
+page = 62
+
+[[variants]]
+id = "ua:variant:evoker_energy_substitution"
+name = "Evoker Variant: Energy Substitution"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 5, name = "Spontaneous Energy Substitution (1/day per 5 Levels)", summary = "Evoker trades Wizard Bonus Feats to convert any energy Evocation spell to a chosen energy type on the fly without slot adjustment (1/day at 5th, 2/day 10th, 3/day 15th, 4/day 20th) (Su)." },
+]
+summary = "Evoker trades Wizard Bonus Feats for on-the-fly Energy Substitution 1/day per 5 Wizard levels (Su)."
+page = 62
+
+[[variants]]
+id = "ua:variant:evoker_overcome_resistance"
+name = "Evoker Variant: Overcome Resistance"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Overcome Energy Resistance 1/day (+1/5 Levels)", summary = "Evoker forfeits bonus specialty spell slots per day to let an Evocation spell ignore 10 points of energy resistance (or deal half damage through energy immunity at 11th+) 1/day (+1/day every 5 levels) (Su)." },
+]
+summary = "Evoker trades bonus specialty spell slots to pierce 10 energy resistance (or deal half damage through immunity at 11th+) 1/day + 1/5 levels (Su)."
+page = 62
+
+# --- Illusionist Variants (3, p. 63) ---
+
+[[variants]]
+id = "ua:variant:illusionist_chains_of_disbelief"
+name = "Illusionist Variant: Chains of Disbelief"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Chains of Disbelief, Scribe Scroll & Spellbook", summary = "Illusionist trades Summon Familiar: observers warned by an ally get no +4 disbelief bonus, and observers given incontrovertible proof must still pass a Will save (+10 bonus) to see through the illusion (Ex)." },
+]
+summary = "Illusionist trades Familiar so warned foes lose +4 disbelief saves and even proven illusions require a Will save (+10) to pierce (Ex)."
+page = 63
+
+[[variants]]
+id = "ua:variant:illusionist_shadow_shaper"
+name = "Illusionist Variant: Shadow Shaper"
+target_class = "Wizard"
+kind = "acf"
+add_class_skills = ["Hide"]
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 1, name = "Shadow Shaper (Hide Class Skill)", summary = "Illusionist trades Wizard Bonus Feats to add Hide as a class skill." },
+  { level = 5, name = "Shadow Blending (+Int to Hide)", summary = "Add Intelligence bonus to Hide checks when in shadowy illumination (Ex)." },
+  { level = 10, name = "Enhanced Shadow Reality (+10% / +20%)", summary = "Illusion (Shadow) spells deal +10% real damage/effect (+20% at 20th) (Ex)." },
+  { level = 15, name = "Hide in Plain Sight (Shadows)", summary = "Use Hide even while observed within 10 ft. of any shadow other than your own (Su)." },
+]
+summary = "Illusionist trades Wizard Bonus Feats for Hide class skill, +Int to Hide (5th), +10%/+20% Shadow spell reality (10th/20th), and Shadow Hide in Plain Sight (15th)."
+page = 63
+
+[[variants]]
+id = "ua:variant:illusionist_illusion_mastery"
+name = "Illusionist Variant: Illusion Mastery"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Illusion Mastery", summary = "Illusionist forfeits bonus specialty spell slots per day to automatically gain +2 free Illusion spells in spellbook per unlocked spell level and prepare any known Illusion spell without a spellbook as Spell Mastery (Ex)." },
+]
+summary = "Illusionist trades bonus specialty spell slots for +2 free spellbook Illusions per spell level and automatic Spell Mastery on all Illusions (Ex)."
+page = 63
+
+# --- Necromancer Variants (3, p. 63) ---
+
+[[variants]]
+id = "ua:variant:necromancer_skeletal_minion"
+name = "Necromancer Variant: Skeletal Minion"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Skeletal Minion, Scribe Scroll & Spellbook", summary = "Necromancer trades Summon Familiar for a Human Warrior Skeleton companion (24-hr, 100-gp ritual) that gains bonus HD equal to class level, +1 natural armor per 2 levels, and +1 Str/Dex per 3 levels (Ex)." },
+]
+summary = "Necromancer trades Familiar for a Human Warrior Skeleton companion whose HD, natural armor, and Str/Dex scale with class level (Ex)."
+page = 63
+
+[[variants]]
+id = "ua:variant:necromancer_undead_apotheosis"
+name = "Necromancer Variant: Undead Apotheosis"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 5, name = "Undead Resilience (+2 Saves)", summary = "Necromancer trades Wizard Bonus Feats: +2 saves vs. sleep, stun, paralysis, poison, and disease (+4 at 15th) (Ex)." },
+  { level = 10, name = "Shrouded Mind (+4 vs. Mind-Affecting)", summary = "+4 bonus on saves against mind-affecting effects and immunity to ability damage to physical stats (Ex)." },
+  { level = 20, name = "Undead Fortification (25% & Drain Immunity)", summary = "25% chance to negate critical hits/sneak attacks and immunity to energy drain and ability drain (Ex)." },
+]
+summary = "Necromancer trades Wizard Bonus Feats for progressive undead immunities (+2/+4 saves vs. sleep/paralysis/poison/disease, +4 vs. mind-affecting, 25% fortification, drain immunity)."
+page = 63
+
+[[variants]]
+id = "ua:variant:necromancer_enhanced_undead"
+name = "Necromancer Variant: Enhanced Undead"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Enhanced Undead (+4 Str/Dex, +2 HP/HD)", summary = "Necromancer forfeits bonus specialty spell slots per day; every undead creature created via necromancy spells gains +4 enhancement to Str and Dex and +2 hit points per Hit Die (Ex)." },
+]
+summary = "Necromancer trades bonus specialty spell slots to grant all created undead +4 Str, +4 Dex, and +2 HP/HD (Ex)."
+page = 63
+
+# --- Transmuter Variants (3, p. 64) ---
+
+[[variants]]
+id = "ua:variant:transmuter_enhance_attribute"
+name = "Transmuter Variant: Enhance Attribute"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Summon Familiar, Scribe Scroll & Spellbook"]
+grants = [
+  { level = 1, name = "Enhance Attribute (+2, 1/day + 1/5 Levels), Scribe Scroll & Spellbook", summary = "Transmuter trades Summon Familiar to grant self +2 enhancement bonus to any 1 ability score for 1 minute/level (1/day + 1/day every 5 levels; increases to +4 at 15th+) (Su)." },
+]
+summary = "Transmuter trades Familiar for self-buffing +2 (+4 at 15th+) enhancement to any ability score for 1 min/level (1/day + 1/5 levels) (Su)."
+page = 64
+
+[[variants]]
+id = "ua:variant:transmuter_spell_versatility"
+name = "Transmuter Variant: Spell Versatility"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 5, name = "Spell Versatility (5th, 10th, 15th, 20th)", summary = "Transmuter trades Wizard Bonus Feats to select 1 arcane spell of any school (even a prohibited school) at 5th, 10th, 15th, and 20th levels and permanently treat it as a Transmutation spell (Ex)." },
+]
+summary = "Transmuter trades Wizard Bonus Feats to reclassify 1 arcane spell (even from prohibited schools) as Transmutation at 5th, 10th, 15th, and 20th (Ex)."
+page = 64
+
+[[variants]]
+id = "ua:variant:transmuter_transmutable_memory"
+name = "Transmuter Variant: Transmutable Memory"
+target_class = "Wizard"
+kind = "acf"
+grants = [
+  { level = 1, name = "Transmutable Memory 1/day", summary = "Transmuter forfeits bonus specialty spell slots per day: 1/day concentrate 1 minute per spell level to swap prepared spells totaling up to floor(Wizard level / 2) spell levels for different spells from spellbook (Ex)." },
+]
+summary = "Transmuter trades bonus specialty spell slots to 1/day re-prepare up to 1/2 Wizard level in spell levels on the fly (Ex)."
+page = 64
+
+# ------------------------------------------------------------------------------
+# Unearthed Arcana Variant Spells (pp. 55, 57–58)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Unholy Sword"
+name = "Unholy Sword"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Paladin = 4 }
+summary = "V, S; 1 std; Touch (melee weapon); 1 round/level; None, SR No. Functions as holy sword (Paladin of Slaughter / Paladin of Tyranny 4th), except weapon becomes +5 unholy (+2d6 vs. good) and projects a magic circle against good."
+page = 55
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, hit_point_damage = false, variable_numeric_effect = false, targets_creatures = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Cone of Fire"
+name = "Cone of Fire"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Wizard = 5 }
+summary = "V, S, M; 1 std; 60 ft. (cone-shaped burst); Instantaneous; Reflex half, SR Yes. Domain Wizard (Fire Domain 5th) variant of cone of cold dealing 1d6/level fire damage (max 15d6)."
+page = 58
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "fire", targets_creatures = false, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Delayed Blast Frostball"
+name = "Delayed Blast Frostball"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Wizard = 7 }
+summary = "V, S, M; 1 std; Long (20-ft.-radius spread); up to 5 rounds; Reflex half, SR Yes. Domain Wizard (Cold Domain 7th) variant of delayed blast fireball dealing 1d6/level cold damage (max 20d6)."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "5 rounds or less", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, energy = "cold", targets_creatures = false, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Comet Swarm"
+name = "Comet Swarm"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Wizard = 9 }
+summary = "V, S; 1 std; Long (four 40-ft.-radius spreads); Instantaneous; None or Reflex half, SR Yes. Domain Wizard (Cold Domain 9th) variant of meteor swarm dealing 2d6 bludgeoning + 6d6 cold damage per sphere."
+page = 57
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, energy = "cold", targets_creatures = false, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }

@@ -1,0 +1,1869 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Unapproachable East (PGtF 3.5e Update & UE Errata) —
+# Feats, Spells, Prestige Domain, Spell List Extensions, Magic Items,
+# Special Materials, Templates & Chapter 6 Monsters of the East
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Feats canonically defined in other authored books and omitted here:
+#     Craft Contingent Spell, Explosive Spell, Fortify Spell, and
+#     Transdimensional Spell (complete_arcane); Extend Rage (complete_warrior);
+#     Improved Grapple (phb); PGtF-reprinted Regional feats (players_guide_to_faerun).
+#   - Spells canonically defined in other authored books and omitted here:
+#     Ball Lightning, Blink (Greater), Burning Blood [Beltyn's Burning Blood],
+#     Fiendform, Low-Light Vision, Mage Armor (Greater), Orb of Force [Force Orb],
+#     Recitation, Sphere of Ultimate Destruction, Wrathful Castigation [Nybor's
+#     Wrathful Castigation] (spell_compendium); Magnetism [Ghorus Toth's
+#     Magnetism] (complete_arcane); Nybor's Gentle Reminder and Nybor's Stern
+#     Reproof (players_guide_to_faerun).
+#   - Magic items & weapon properties updated in magic_item_compendium and
+#     omitted here: Weapon ~ Berserker, Weapon ~ Vampiric, Mask of Mental Armor,
+#     and Spectral Dagger.
+#   - Taer and Volodni are authored in races_and_classes.toml.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: UE-Exclusive Feats & Rashemi Berserker Lodge Feats (12, pp. 42–45)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Battle Jump"
+name = "Battle Jump"
+feat_types = ["General", "Fighter"]
+summary = "Req: Taer home region (1st-level regional feat). Execute a charge by dropping from a height of at least 5 ft. (up to 30 ft., without fly/levitate) onto an opponent below: on hit, deal double melee/natural weapon damage, or attempt a trip or grapple treated as one size category larger (DC 15 Jump reduces falling distance by 10 ft.)."
+page = 42
+
+[[feats]]
+id = "Draw from the Land"
+name = "Draw from the Land"
+feat_types = ["General"]
+summary = "Req: Rashemen (with Ethran) or Volodni home region. Draw sustenance from natural terrain before resting: double natural daily healing (2 hp/lvl and 2 ability pts/day, or 4 hp/lvl and 4 ability pts/day of complete rest), forego food and water for up to Con score days, and gain full rest from 2 hours of sleep."
+page = 43
+
+[[feats]]
+id = "Ettercap Berserker"
+name = "Ettercap Berserker"
+feat_types = ["General", "Fighter", "Lodge"]
+requirements = [
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Ettercap Berserker (+2 Poison Saves; +6/+8 Rage Con)" }, source = { source = "UE p.43", reason = "Ettercap Berserker lodge" } },
+]
+summary = "Req: Rashemen region, Rage ability, Ettercap Berserker Lodge initiation (PGtF p.33: non-regional, selectable after 1st level). Gain +2 bonus on Fortitude saves against poison, and your Rage Constitution bonus increases to +6 (+8 during Greater Rage)."
+page = 43
+
+[[feats]]
+id = "Great Stag Berserker"
+name = "Great Stag Berserker"
+feat_types = ["General", "Fighter", "Lodge"]
+requirements = [
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Req: Rashemen region, Rage ability, Great Stag Berserker Lodge initiation (PGtF p.33: selectable after 1st level). When executing a charge, you may take +4 on the attack roll and -4 to AC for 1 round instead of the standard +2/-2."
+page = 43
+
+[[feats]]
+id = "Ice Troll Berserker"
+name = "Ice Troll Berserker"
+feat_types = ["General", "Fighter", "Lodge"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Req: Con 13, Rashemen region, Rage ability, Ice Troll Berserker Lodge initiation (PGtF p.33: selectable after 1st level). While raging, gain a +2 natural armor bonus to AC (+4 natural armor during Greater Rage)."
+page = 44
+
+[[feats]]
+id = "Long Reach"
+name = "Long Reach"
+feat_types = ["General", "Fighter"]
+summary = "Req: Gnoll or Volodni home region (1st-level regional feat). On your turn when wielding a shortspear, spear, or longspear, increase your melee reach by +5 ft. (threatening 10 ft. with shortspear/spear, or 15 ft. with longspear; does not threaten adjacent squares when extended)."
+page = 44
+
+[[feats]]
+id = "Owlbear Berserker"
+name = "Owlbear Berserker"
+feat_types = ["General", "Fighter", "Lodge"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Req: Str 13, Rashemen region, Rage ability, Owlbear Berserker Lodge initiation (PGtF p.33: selectable after 1st level). While grappling, deal 1d6 lethal unarmed damage (Medium) on a successful grapple check without taking the standard -4 penalty for dealing lethal damage."
+page = 44
+
+[[feats]]
+id = "Rashemi Elemental Summoning"
+name = "Rashemi Elemental Summoning"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Req: Caster level 5th, Rashemen home region (PGtF p.33: non-regional, selectable after 1st level). Whenever you cast a spell that summons one or more air or earth elementals, you may summon an orglash (air/cold) or thomil (earth) of the same size instead, even outside Rashemen."
+page = 45
+
+[[feats]]
+id = "Snow Tiger Berserker"
+name = "Snow Tiger Berserker"
+feat_types = ["General", "Fighter", "Lodge"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Req: Dex 13, Rashemen region, Rage ability, Snow Tiger Berserker Lodge initiation (PGtF p.33: selectable after 1st level). Make a full attack at the end of a charge when armed only with light melee weapons (including off-hand light weapons under normal Two-Weapon Fighting rules)."
+page = 45
+
+[[feats]]
+id = "Vremyonni Training"
+name = "Vremyonni Training"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "UE p.45", reason = "Vremyonni Training" } } }, source = { source = "UE p.45", reason = "Vremyonni Training" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "UE p.45", reason = "Vremyonni Training" } } }, source = { source = "UE p.45", reason = "Vremyonni Training" } },
+]
+summary = "Req: Rashemen region (1st-level regional feat), ability to cast 1st-level spells. Gain +2 bonus on Knowledge (Arcana) and Spellcraft checks."
+page = 45
+
+[[feats]]
+id = "Wolf Berserker"
+name = "Wolf Berserker"
+feat_types = ["General", "Fighter", "Lodge"]
+requirements = [
+  { special_ability = { prefixes = ["Rage"], min_count = 1 } },
+]
+summary = "Req: Rashemen region, Rage ability, Wolf Berserker Lodge initiation (PGtF p.33: selectable after 1st level). Gain +4 bonus on Strength/Dexterity checks made to trip an opponent or to resist an opponent's trip attempt."
+page = 45
+
+[[feats]]
+id = "Woodwise"
+name = "Woodwise"
+feat_types = ["General"]
+summary = "Req: Star Elf or Volodni home region (1st-level regional feat). Ignore hampered movement penalties from naturally occurring moderate or heavy undergrowth, and gain a +1 dodge bonus to AC when fighting in wooded terrain."
+page = 45
+
+# ------------------------------------------------------------------------------
+# Section 2: UE-Exclusive Spells (11, pp. 47–53)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Abolish Shadows"
+name = "Abolish Shadows"
+school = "Abjuration"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (eye of newt); 1 std; 30-ft.-radius burst centered on you; Instantaneous; Fort half, SR Yes. Deals 1d6 damage/CL (max 10d6) to shadow creatures, Shadow-Walkers, and Plane of Shadow natives, and attempts a targeted dispel (max +10) against [Darkness] and Illusion (Shadow) spells in the burst."
+page = 47
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Animate Dread Warrior"
+name = "Animate Dread Warrior"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (braided onyx cord), XP (250 XP/HD); 10 min; Touch (1 humanoid corpse of >=3 HD slain within 10 days); Instantaneous; None, SR No. Animates a slain warrior's corpse with the Dread Warrior template, retaining its class levels, BAB, combat feats, and proficiencies under your permanent telepathic command."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 250, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Bladebane"
+name = "Bladebane"
+school = "Transmutation"
+class_levels = { Cleric = 3, Paladin = 2, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (500 gp ruby dust + drop of caster's blood); 1 std; Touch (slashing weapon touched); 1 round/level; Will negates (harmless, object), SR Yes (harmless, object). Bestows the bane weapon special ability (+2 higher enhancement bonus and +2d6 bonus damage) against one designated Ranger favored enemy creature type/subtype."
+page = 48
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, affects_objects = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Decastave"
+name = "Decastave"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (sliver of wood); 1 std; 0 ft. (8-ft. force quarterstaff in hand); 1 round/level (D); None, SR Yes. Conjures a thundering quarterstaff of pure force making melee touch attacks (or double-weapon attacks) for 1d6 + Str force damage (x2 crit deals +1d8 sonic and permanent deafness on failed Fort DC 14; strikes incorporeal foes normally)."
+page = 49
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Greenfire"
+name = "Greenfire"
+school = "Evocation"
+descriptors = ["Acid"]
+class_levels = { Druid = 3, "Nentyar Hunter" = 3 }
+summary = "V, S, DF; 1 std; Medium (shapeable 5-ft. cubes, 1 cube/CL); 1 round; Reflex half, SR Yes. Erupts emerald earth-energy from natural ground dealing 2d6 + CL (max +10) acid damage to creatures entering or remaining in the cubes."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ilyykur's Mantle"
+name = "Ilyykur's Mantle"
+school = "Abjuration"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (50 gp tourmaline); 1 std; Personal; 1 round/level (D); None, SR No. Luminous aura grants +1 luck bonus per 3 CL (max +5 at CL 15th) on all saving throws against spells and spell-like abilities, plus Resistance to Electricity 10."
+page = 50
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sinsabur's Baleful Bolt"
+name = "Sinsabur's Baleful Bolt"
+school = "Necromancy"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (5-ft.-wide line to Medium range); Instantaneous; Reflex half, SR Yes. Black necromantic lightning bolt deals 1d3 + 1 per 4 CL (max +3 at CL 12th) points of Strength damage and Constitution damage to every living creature in the line."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Snilloc's Snowball"
+name = "Snilloc's Snowball"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M (chunk of ice or snow); 1 std; 0 ft. (up to 1 snowball/CL, max 5); 1 round/level (D); None, SR Yes. Conjures glowing cold orbs thrown as ranged touch attacks (30-ft. range increment, 1/round or iterative) dealing 1d6 + 1/CL (max +5) cold damage."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Soul Scour"
+name = "Soul Scour"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (pinch of lich/vampire grave dust); 1 std; Touch (living creature touched); Instantaneous; Will negates, SR Yes. Melee touch corrupts target's spirit for 2d6 Charisma damage and 1d6 Wisdom damage immediately, plus an additional 1d6 Charisma damage 1 minute later on a second failed Will save."
+page = 52
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Superior Darkvision"
+name = "Superior Darkvision"
+school = "Transmutation"
+class_levels = { Ranger = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M (dried carrot or agate); 1 std; Touch (creature touched); 1 hour/level; Will negates (harmless), SR Yes (harmless). Subject gains darkvision with unlimited range (limited only by normal line of sight)."
+page = 53
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Watchware"
+name = "Watchware"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (500 gp gem dust + spiderweb); 1 round; Touch (inanimate object touched); Permanent until discharged; None, SR No. Links object to your mind across any distance on the same plane: if touched, moved, or damaged without speaking your password, you awaken with a clear mental image of the intruder."
+page = 53
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "longer", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Blightbringer Domain (p. 34) & Prestige Class Spell List Extensions
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Blightbringer"
+name = "Blightbringer"
+granted_power = "Su: Rebuke or command blightspawned creatures and evil-aligned animals or plants (3 + Cha mod)/day as an evil Cleric rebukes or commands undead."
+spells = { "1" = "Hold Animal", "2" = "Snowball Swarm", "3" = "Contagion", "4" = "Fear", "5" = "Cone of Cold", "6" = "Finger of Death", "7" = "Command Plants", "8" = "Horrid Wilting", "9" = "Energy Drain" }
+page = 34
+
+[[spell_list_extensions]]
+spell = "Air Walk"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 3, "Telflammar Shadowlord" = 2 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 5, "Thayan Slaver" = 2 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Antimagic Field"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Arcane Lock"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Banishment"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 6 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Barkskin"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 2 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Blacklight"
+source_book = "spell_compendium"
+class_levels = { "Telflammar Shadowlord" = 2 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Blasphemy"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 7 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 2 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Burning Blood"
+source_book = "spell_compendium"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Call Lightning"
+source_book = "phb"
+class_levels = { Durthan = 3 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Command Plants"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+class_levels = { Durthan = 5, "Nentyar Hunter" = 4 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Cone of Cold"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Confusion"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Control Winds"
+source_book = "phb"
+class_levels = { Durthan = 4, "Nentyar Hunter" = 4 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 3 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2, "Runescarred Berserker" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3, "Runescarred Berserker" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Darkbolt"
+source_book = "spell_compendium"
+class_levels = { "Telflammar Shadowlord" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 2, "Telflammar Shadowlord" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 3 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 5, "Telflammar Shadowlord" = 3 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Dispel Good"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 5 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Displacement"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 2 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 3 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Dominate Person"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Elemental Swarm"
+source_book = "phb"
+class_levels = { Durthan = 9 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Enervation"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Entangle"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Fear"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 2 }
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Fiendform"
+source_book = "spell_compendium"
+class_levels = { "Nar Demonbinder" = 6 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Find the Path"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Fire Storm"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 7 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Flame Strike"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 5, "Nentyar Hunter" = 5 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Flensing"
+source_book = "spell_compendium"
+class_levels = { "Nar Demonbinder" = 8 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3, "Runescarred Berserker" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 6 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 4, "Telflammar Shadowlord" = 2, "Thayan Slaver" = 3 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 4, "Runescarred Berserker" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Greater Planar Binding"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 8 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Gust of Wind"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 3, "Telflammar Shadowlord" = 2 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Hold Animal"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 2 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 8 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3, "Runescarred Berserker" = 2, "Telflammar Shadowlord" = 1, "Thayan Slaver" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Keen Edge"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3, "Runescarred Berserker" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 1, "Thayan Slaver" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Binding"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Levitate"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Low-Light Vision"
+source_book = "spell_compendium"
+class_levels = { "Runescarred Berserker" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Magic Missile"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mass Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Mass Invisibility"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Mind Fog"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 2 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Mislead"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Moon Blade"
+source_book = "spell_compendium"
+class_levels = { "Nentyar Hunter" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Moon Path"
+source_book = "spell_compendium"
+class_levels = { "Nentyar Hunter" = 5 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Moonbeam"
+source_book = "spell_compendium"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2, "Runescarred Berserker" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Nondetection"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 2, "Thayan Slaver" = 3 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Orb of Force"
+source_book = "spell_compendium"
+class_levels = { "Nentyar Hunter" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Planar Binding"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 6 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Plane Shift"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 5 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Polymorph"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 5 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 2 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 1 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Quench"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Ray of Enfeeblement"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Remove Paralysis"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 2 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Repel Wood"
+source_book = "phb"
+class_levels = { Durthan = 6 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2, "Runescarred Berserker" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 4 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Righteous Might"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 5, "Runescarred Berserker" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Scorch"
+source_book = "spell_compendium"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3, "Runescarred Berserker" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Sequester"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Shadow Mask"
+source_book = "spell_compendium"
+class_levels = { "Telflammar Shadowlord" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Shadow Spray"
+source_book = "spell_compendium"
+class_levels = { "Telflammar Shadowlord" = 1 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Snare"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Snowball Swarm"
+source_book = "spell_compendium"
+domains = ["Blightbringer"]
+page = 34
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Speak with Plants"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 4 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Spell Resistance"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 5, "Runescarred Berserker" = 5 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { "Runescarred Berserker" = 4 }
+page = 32
+
+[[spell_list_extensions]]
+spell = "Summon Monster IV"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Summon Monster V"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 5 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Summon Monster VI"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 6 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Summon Monster VII"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 7 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Summon Monster VIII"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 8 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Tree Shape"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 2 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Tree Stride"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 1, "Runescarred Berserker" = 1, "Thayan Slaver" = 1 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Vampiric Touch"
+source_book = "phb"
+class_levels = { "Telflammar Shadowlord" = 2 }
+page = 37
+
+[[spell_list_extensions]]
+spell = "Veil"
+source_book = "phb"
+class_levels = { "Thayan Slaver" = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Wall of Fire"
+source_book = "phb"
+class_levels = { "Nar Demonbinder" = 4 }
+page = 27
+
+[[spell_list_extensions]]
+spell = "Wall of Thorns"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 4 }
+page = 29
+
+[[spell_list_extensions]]
+spell = "Waterspout"
+source_book = "spell_compendium"
+class_levels = { Durthan = 7 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Whirlwind"
+source_book = "phb"
+class_levels = { Durthan = 8 }
+page = 23
+
+[[spell_list_extensions]]
+spell = "Wind Wall"
+source_book = "phb"
+class_levels = { "Nentyar Hunter" = 3 }
+page = 29
+
+# ------------------------------------------------------------------------------
+# Section 4: Special Materials & Weapon Special Abilities (7, pp. 29, 54, 58)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Bluewood (Armor)"
+name = "Bluewood (Armor)"
+cost_gp = 600.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Wooden", "Bluewood", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 5, 10 hp/in (half normal weight; masterwork included: +300 gp light, +600 gp medium, +1,200 gp heavy). Volodni-treated blue timber replacing metal in armor without metal oath violation for Druids (susceptible to warp wood/wood shape, immune to rust)."
+page = 58
+
+[[equipment_modifiers]]
+id = "Bluewood (Shield)"
+name = "Bluewood (Shield)"
+cost_gp = 300.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Wooden", "Bluewood", "Masterwork"]
+armor_check_penalty_delta = 1
+summary = "Hardness 5, 10 hp/in (half normal weight, +300 gp, masterwork ACP lessened by 1 included). Lightweight Volodni timber shield usable by Druids."
+page = 58
+
+[[equipment_modifiers]]
+id = "Bluewood (Weapon)"
+name = "Bluewood (Weapon)"
+cost_gp = 400.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Wooden", "Bluewood", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "UE p.58", reason = "Bluewood masterwork weapon" } } }, source = { source = "UE p.58", reason = "Bluewood (Weapon)" } },
+]
+summary = "Hardness 5, 10 hp/in (half normal weight; masterwork +1 attack included: +400 gp light/one-handed, +800 gp two-handed). Steel-edged Volodni bluewood weapon immune to rust."
+page = 58
+
+[[equipment_modifiers]]
+id = "Diseased"
+name = "Diseased"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Moderate necromancy, CL 7th (+1 bonus; Craft Magic Arms and Armor, contagion). Any living creature damaged by the weapon must pass a DC 12 Fortitude save or immediately contract filth fever (1d3 Dex and 1d3 Con damage, no incubation period); wielder is immune to the weapon's filth fever."
+page = 54
+
+[[equipment_modifiers]]
+id = "Dismisser"
+name = "Dismisser"
+plus = 3
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Strong abjuration, CL 9th (+3 bonus; Craft Magic Arms and Armor, dismissal). Any extraplanar creature struck in combat must succeed on a Will save (DC 17 - target HD + 9, as dismissal at CL 9th) or be banished back to its native plane (SR applies)."
+page = 54
+
+[[equipment_modifiers]]
+id = "Valorous"
+name = "Valorous"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Moderate evocation, CL 12th (+1 bonus, melee weapons only; Craft Magic Arms and Armor, righteous might). Deals double damage when used in a charge (stacks additively with other charge multipliers such as Spirited Charge or a lance)."
+page = 54
+
+[[equipment_modifiers]]
+id = "Raumathari Sword Focus"
+name = "Raumathari Sword Focus"
+cost_gp = 1000.0
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "3-day Raumathari Battlemage attunement rite (1,000 gp + masterwork/magic sword): grants its Battlemage +1 effective arcane caster level (+1 spell save DC at 5th level) and substitutes for material components worth up to 50 gp while wielded."
+page = 29
+
+# ------------------------------------------------------------------------------
+# Section 5: Specific Weapons, Bombard & Munitions, Hathran Masks, Wondrous
+# Items, Nar Demonbinder Signs & Regional Gear (33, pp. 27, 55–57, 63, 73, 137)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aglarondan Flight Lance"
+name = "Aglarondan Flight Lance"
+cost_gp = 21510.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Piercing", "Lance", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate evocation/transmutation, CL 8th (21,510 gp). +2 shock lance favored by Aglarondan Griffonriders that allows the wielder to activate feather fall (self only) 1/day as a free action."
+page = 55
+
+[[equipment]]
+id = "Ebon Lash"
+name = "Ebon Lash"
+cost_gp = 12020.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Exotic", "Melee", "Slashing", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate enchantment, CL 6th (12,020 gp). Thayan +2 whip delivering Nybor's gentle reminder on each hit: living creature struck (even through armor) must pass a DC 11 Fortitude save or be dazed 1 round and suffer -2 on attacks, saves, and checks for 6 rounds."
+page = 55
+
+[[equipment]]
+id = "Flamelance"
+name = "Flamelance"
+cost_gp = 21610.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Piercing", "Lance", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Strong evocation, CL 12th (21,610 gp). +1 flaming burst lance holding 50 charges; on command fires a 5-ft.-wide, 40-ft.-long jet of flame dealing 3d8 fire damage (Reflex DC 13 half)."
+page = 55
+
+[[equipment]]
+id = "Yuir Ghostblade"
+name = "Yuir Ghostblade"
+cost_gp = 26015.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Sword", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "UE p.56", reason = "Yuir Ghostblade deflection" } } }, source = { source = "UE p.56", reason = "Yuir Ghostblade" } },
+]
+summary = "Moderate conjuration/evocation, CL 9th (26,015 gp). Star elf +1 aberration-bane ghost touch longsword forged to battle nilshai, conferring a +2 deflection bonus to AC while wielded."
+page = 56
+
+[[equipment]]
+id = "Graystaff"
+name = "Graystaff"
+cost_gp = 30000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff", "Specific"]
+slot = "weapon"
+summary = "Strong evocation [Cold], CL 10th. Twisted pale staff wielded by a Bheur Hag (usable only by its hag creator): channels ray of frost at will, ice storm (1 charge), wall of ice (1 charge), and cone of cold (2 charges, DC 17), plus freezing touch paralysis."
+page = 63
+
+[[equipment]]
+id = "Thayan Bombard"
+name = "Thayan Bombard"
+cost_gp = 22500.0
+weight_lb = 500.0
+type_tags = ["Magic", "Weapon", "Exotic", "Ranged", "Specific"]
+slot = "weapon"
+summary = "Moderate transmutation, CL 9th (22,500 gp; Large magical siege cannon, 150-ft. range increment, crew 2 / reload 1 full-round action). Launches Stone Shot or spell-charged Thayan Bombard bombs up to 5 range increments."
+page = 55
+
+[[equipment]]
+id = "Stone Shot"
+name = "Stone Shot"
+cost_gp = 5.0
+weight_lb = 30.0
+type_tags = ["Ammunition", "Standard"]
+damage = "3d6"
+slot = "none"
+summary = "Mundane 30-lb. carved stone cannonball for a Thayan Bombard dealing 3d6 bludgeoning damage on a direct ranged hit."
+page = 55
+
+[[equipment]]
+id = "Snowball Swarm Bomb"
+name = "Snowball Swarm Bomb"
+cost_gp = 250.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Faint evocation, CL 5th (250 gp; Thayan Bombard shell). Detonates on impact as Snilloc's snowball swarm (10-ft.-radius burst, 3d6 cold damage, Reflex DC 13 half)."
+page = 55
+
+[[equipment]]
+id = "Fireball Bomb (Small)"
+name = "Fireball Bomb (Small)"
+cost_gp = 375.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Faint evocation, CL 5th (375 gp; Thayan Bombard shell). Detonates on impact as a 5d6 fireball (20-ft.-radius spread, Reflex DC 14 half)."
+page = 55
+
+[[equipment]]
+id = "Fireball Bomb (Medium)"
+name = "Fireball Bomb (Medium)"
+cost_gp = 450.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Moderate evocation, CL 6th (450 gp; Thayan Bombard shell). Detonates on impact as a 6d6 fireball (20-ft.-radius spread, Reflex DC 14 half)."
+page = 55
+
+[[equipment]]
+id = "Fireball Bomb (Large)"
+name = "Fireball Bomb (Large)"
+cost_gp = 750.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Moderate evocation, CL 10th (750 gp; Thayan Bombard shell). Detonates on impact as a 10d6 fireball (20-ft.-radius spread, Reflex DC 14 half)."
+page = 55
+
+[[equipment]]
+id = "Stinking Cloud Bomb"
+name = "Stinking Cloud Bomb"
+cost_gp = 375.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Faint conjuration, CL 5th (375 gp; Thayan Bombard shell). Detonates on impact as stinking cloud (20-ft.-radius spread for 5 rounds, Fort DC 14 or nauseated)."
+page = 55
+
+[[equipment]]
+id = "Cloudkill Bomb"
+name = "Cloudkill Bomb"
+cost_gp = 1125.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Moderate conjuration, CL 9th (1,125 gp; Thayan Bombard shell). Detonates on impact as cloudkill (20-ft.-radius spread for 9 min, Fort DC 17)."
+page = 55
+
+[[equipment]]
+id = "Death Bomb"
+name = "Death Bomb"
+cost_gp = 1650.0
+weight_lb = 20.0
+type_tags = ["Magic", "Ammunition", "Consumable"]
+slot = "none"
+summary = "Moderate necromancy, CL 11th (1,650 gp; Thayan Bombard shell). Detonates on impact as circle of death (40-ft.-radius burst slaying 11d4 HD of living creatures <9 HD, Fort DC 19 negates)."
+page = 55
+
+[[equipment]]
+id = "Breachstone"
+name = "Breachstone"
+cost_gp = 10000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 9th (10,000 gp; 5 charges). Pressed against wood, plaster, or stone, expends 1 charge to open a 5-ft.-wide, 8-ft.-high, 10-ft.-deep tunnel for 9 hours (as passwall)."
+page = 56
+
+[[equipment]]
+id = "Circlet of the Wilderness"
+name = "Circlet of the Wilderness"
+cost_gp = 50000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Moderate divination, CL 9th (50,000 gp). Grants 24-hour weather prediction within 50 miles and +4 competence bonus on Survival; Rangers also gain speak with animals 3/day, snare 1/day, and commune with nature 1/week."
+page = 56
+
+[[equipment]]
+id = "Hathran Mask of Disguise"
+name = "Hathran Mask of Disguise"
+cost_gp = 1000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Faint illusion, CL 1st (1,000 gp; face/eye slot). Alters the wearer's facial features at will (+10 circumstance bonus on Disguise checks involving facial appearance)."
+page = 56
+
+[[equipment]]
+id = "Hathran Mask of Flame"
+name = "Hathran Mask of Flame"
+cost_gp = 5700.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Faint abjuration/evocation, CL 5th (5,700 gp). Grants continuous endure elements (heat) and Resistance to Fire 5, plus burning hands (5d4, Ref DC 11) 1/day."
+page = 56
+
+[[equipment]]
+id = "Hathran Mask of Language"
+name = "Hathran Mask of Language"
+cost_gp = 4000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Faint divination, CL 3rd (4,000 gp). Grants fluency (speak, read, and write) in three specific languages chosen when the mask was crafted."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Nightseeing"
+name = "Hathran Mask of Nightseeing"
+cost_gp = 8000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Faint transmutation, CL 3rd (8,000 gp). Grants the wearer Darkvision out to 60 ft."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Protection and Resistance +1"
+name = "Hathran Mask of Protection and Resistance +1"
+cost_gp = 4000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "UE p.57", reason = "Mask deflection" } } }, source = { source = "UE p.57", reason = "Mask +1 AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "UE p.57", reason = "Mask resistance" } } }, source = { source = "UE p.57", reason = "Mask +1 saves" } },
+]
+summary = "Faint abjuration, CL 5th (4,000 gp). Grants +1 deflection bonus to AC and +1 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Protection and Resistance +2"
+name = "Hathran Mask of Protection and Resistance +2"
+cost_gp = 16000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "UE p.57", reason = "Mask deflection" } } }, source = { source = "UE p.57", reason = "Mask +2 AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "UE p.57", reason = "Mask resistance" } } }, source = { source = "UE p.57", reason = "Mask +2 saves" } },
+]
+summary = "Moderate abjuration, CL 6th (16,000 gp). Grants +2 deflection bonus to AC and +2 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Protection and Resistance +3"
+name = "Hathran Mask of Protection and Resistance +3"
+cost_gp = 36000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "UE p.57", reason = "Mask deflection" } } }, source = { source = "UE p.57", reason = "Mask +3 AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "UE p.57", reason = "Mask resistance" } } }, source = { source = "UE p.57", reason = "Mask +3 saves" } },
+]
+summary = "Moderate abjuration, CL 9th (36,000 gp). Grants +3 deflection bonus to AC and +3 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Protection and Resistance +4"
+name = "Hathran Mask of Protection and Resistance +4"
+cost_gp = 64000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "UE p.57", reason = "Mask deflection" } } }, source = { source = "UE p.57", reason = "Mask +4 AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "UE p.57", reason = "Mask resistance" } } }, source = { source = "UE p.57", reason = "Mask +4 saves" } },
+]
+summary = "Strong abjuration, CL 12th (64,000 gp). Grants +4 deflection bonus to AC and +4 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Protection and Resistance +5"
+name = "Hathran Mask of Protection and Resistance +5"
+cost_gp = 100000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Deflection", source = { source = "UE p.57", reason = "Mask deflection" } } }, source = { source = "UE p.57", reason = "Mask +5 AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "UE p.57", reason = "Mask resistance" } } }, source = { source = "UE p.57", reason = "Mask +5 saves" } },
+]
+summary = "Strong abjuration, CL 15th (100,000 gp). Grants +5 deflection bonus to AC and +5 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of True Seeing"
+name = "Hathran Mask of True Seeing"
+cost_gp = 75000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Moderate divination, CL 11th (75,000 gp). Confers continuous true seeing upon the wearer."
+page = 57
+
+[[equipment]]
+id = "Hathran Mask of Water Breathing"
+name = "Hathran Mask of Water Breathing"
+cost_gp = 3000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Faint transmutation, CL 5th (3,000 gp). Allows the wearer to breathe water continuously."
+page = 57
+
+[[equipment]]
+id = "Robe of Rukhyon"
+name = "Robe of Rukhyon"
+cost_gp = 48000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "UE p.57", reason = "Robe of Rukhyon resistance" } } }, source = { source = "UE p.57", reason = "Robe of Rukhyon" } },
+]
+summary = "Moderate abjuration, CL 9th (48,000 gp). Confers continuous nondetection (CL 9th, DC 24) and a +3 resistance bonus on all saving throws."
+page = 57
+
+[[equipment]]
+id = "Shaporyl's Mask"
+name = "Shaporyl's Mask"
+cost_gp = 65000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Moderate enchantment, CL 9th (65,000 gp). Grants +2 competence bonus on Intimidate and Sense Motive, plus a 30-ft. gaze usable 3/day for 1 round that dazes creatures for 1d4+1 rounds (Will DC 14 negates)."
+page = 57
+
+[[equipment]]
+id = "Witchboat"
+name = "Witchboat"
+cost_gp = 20000.0
+weight_lb = 1000.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 7th (20,000 gp). 25-ft. Rashemi river vessel (carries 8 Medium passengers or 2,000 lb., AC 5, hardness 5, 60 hp) propelled at 60 ft./round (~6 mph) by Rashemi voice commands without crew or oars."
+page = 57
+
+[[equipment]]
+id = "Warboat"
+name = "Warboat"
+cost_gp = 40000.0
+weight_lb = 4000.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 9th (40,000 gp). 50-ft. armored Rashemi river warship (carries 24 Medium troops or 6,000 lb., AC 5, hardness 8, 150 hp) propelled at 50 ft./round by voice commands."
+page = 57
+
+[[equipment]]
+id = "Iron Sign"
+name = "Iron Sign"
+cost_gp = 1000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Consumable Nar Demonbinder token (3 days, 1,000 gp): activates either as an instant Magic Circle + Dimensional Anchor calling diagram (1 day/CL) or as a Demon Trap forcing a free-roaming outsider into containment (Will DC 10 + class level + Cha mod [+4 at L3], SR applies)."
+page = 27
+
+[[equipment]]
+id = "Brazen Sign"
+name = "Brazen Sign"
+cost_gp = 2000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Consumable Nar Demonbinder token (5 days, 2,000 gp): functions as an Iron Sign except its Demon Trap completely bypasses the target outsider's spell resistance."
+page = 27
+
+[[equipment]]
+id = "Silver Sign"
+name = "Silver Sign"
+cost_gp = 5000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Consumable Nar Demonbinder token (7 days, 5,000 gp): functions as a Brazen Sign (bypasses SR) and increases its Demon Trap Will save DC by +5 (DC 15 + class level + Cha mod [+4 Master Summoner])."
+page = 27
+
+[[equipment]]
+id = "Jhuild (Rashemi Firewine)"
+name = "Jhuild (Rashemi Firewine)"
+cost_gp = 70.0
+weight_lb = 1.0
+type_tags = ["Goods", "General", "Consumable"]
+slot = "none"
+summary = "Spiced Rashemi berserker wine (70 gp/flask): drinker makes a DC 12 Fortitude save; on a failed save (or voluntary failure), takes 1 point of Wisdom damage and gains a +2 alchemical bonus to Strength for 2 hours (multiple doses within 24 hrs deal Wis damage without stacking Str)."
+page = 137
+
+[[equipment]]
+id = "Taer Stench Grease"
+name = "Taer Stench Grease"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Rancid Taer body-grease salve: grants +2 circumstance bonus on saves vs. cold weather for 8 hours and radiates a 10-ft. stench forcing non-Taers to pass a DC 15 Fortitude save or take -2 sickened penalty on attacks, weapon damage, saves, skill checks, and ability checks for 1d6+4 minutes."
+page = 73
+
+# ------------------------------------------------------------------------------
+# Section 6: Chapter 6 Creature Templates (8, pp. 60–76)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Blightspawned"
+name = "Blightspawned"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, CON = 2, WIS = -2, CHA = -2 }
+type_override = "Plant"
+type_tags = ["Template", "Acquired", "Plant"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.60", reason = "Blightspawned barky hide" } } }, source = { source = "UE p.60", reason = "Blightspawned natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Blight Touch (Su: Talona's Blight Disease)" }, source = { source = "UE p.60", reason = "Blightspawned disease" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Plant Traits" }, source = { source = "UE p.60", reason = "Blightspawned Plant type" } },
+]
+summary = "Acquired plague template for Animals, Magical Beasts, or Plants infected by Talona's blight: type becomes Plant (NE, d8 HD), Str +4, Con +2, Wis -2, Cha -2, +2 natural armor, slam attack, Blight Touch (spreads Talona's blight: Fort DC 10 + 1/2 HD + Con mod, 1d6 Str + 1d6 Con), and degenerates into a Juju Zombie after 1d4+1 weeks unless bound as a Talontar Blightlord companion. CR +1; Level Adjustment: —."
+page = 60
+
+[[templates]]
+id = "Blooded One"
+name = "Blooded One"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 2, CON = 4, INT = -2 }
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Humanoid" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.61", reason = "Blooded One toughened skin" } } }, source = { source = "UE p.61", reason = "Blooded One natural armor" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "combat_reflexes" }, ignore_prerequisites = true }, source = { source = "UE p.61", reason = "Blooded One bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bloodrage (Ex)" }, source = { source = "UE p.61", reason = "Blooded One Bloodrage" } },
+]
+summary = "Acquired Red Wizard alchemical war-ritual template for Humanoids (commonly creating Blood Orcs): Str +2, Con +4, Int -2 (min 3), +2 natural armor, Combat Reflexes as a bonus feat, and Bloodrage (Ex: involuntary +4 Str, +4 Con, -2 AC until combat ends whenever damaged in combat, without post-rage fatigue). CR +1; Level Adjustment +1."
+page = 61
+
+[[templates]]
+id = "Dread Warrior"
+name = "Dread Warrior"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 4, INT = -6, CHA = -4 }
+stat_minimums = { INT = 3 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.62", reason = "Dread Warrior racial skill" } } }, source = { source = "UE p.62", reason = "Dread Warrior Climb" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.62", reason = "Dread Warrior racial skill" } } }, source = { source = "UE p.62", reason = "Dread Warrior Jump" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.62", reason = "Dread Warrior racial skill" } } }, source = { source = "UE p.62", reason = "Dread Warrior Spot" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Traits & Commanded by Creator" }, source = { source = "UE p.62", reason = "Dread Warrior traits" } },
+]
+summary = "Acquired Thayan undead soldier template (created via animate dread warrior on a >=3 HD Humanoid): becomes Undead (NE, d12 HD, Con —), Str +4, Int -6 (min 3), Cha -4, retains base BAB, saves, proficiencies, and martial class features/feats, +4 racial Climb/Jump/Spot, and telepathically bound to creator. CR +1; Level Adjustment: —."
+page = 62
+
+[[templates]]
+id = "Juju Zombie"
+name = "Juju Zombie"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 4, DEX = 2, INT = -4, CHA = -2 }
+stat_minimums = { INT = 1 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/magic and slashing"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.67", reason = "Juju Zombie natural armor" } } }, source = { source = "UE p.67", reason = "Juju Zombie natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.67", reason = "Juju Zombie climb" } } }, source = { source = "UE p.67", reason = "Juju Zombie Climb" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "UE p.67", reason = "Juju Zombie bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "power_attack" }, ignore_prerequisites = true }, source = { source = "UE p.67", reason = "Juju Zombie bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "UE p.67", reason = "Juju Zombie bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4, Magic Missile/Cold/Electricity Immunity & Fire Resistance 10" }, source = { source = "UE p.67", reason = "Juju Zombie resistances" } },
+]
+summary = "Acquired intelligent undead template for corporeal creatures (Int 1+): becomes Undead (NE, d12 HD, Con —), Str +4, Dex +2, Int -4 (min 1), Cha -2, +3 natural armor, slam attack, +8 racial Climb, Improved Initiative/Power Attack/Toughness bonus feats, Turn Resistance +4, DR 5/magic and slashing, Cold/Electricity/Magic Missile Immunity, and Fire Resistance 10. CR +2; Level Adjustment: —."
+page = 66
+
+[[templates]]
+id = "Orglash"
+name = "Orglash"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { CON = 4 }
+stat_minimums = { INT = 10 }
+subtypes = ["Cold"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.69", reason = "Orglash icy density" } } }, source = { source = "UE p.69", reason = "Orglash natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Freezing Touch (+1d6 to +2d6 Cold), Cone of Cold 3/day & Sleet Storm 1/day (Sp)" }, source = { source = "UE p.69", reason = "Orglash ice powers" } },
+]
+summary = "Inherited Rashemi ice-wind spirit template for Air Elementals (Int 10+): gains Cold subtype (Cold Immunity, Fire Vulnerability), Con +4, +2 natural armor, Freezing Touch (+1d6/+1d8/+2d6 cold damage by size on slams), Cone of Cold 3/day (Sp, CL = HD), and Sleet Storm 1/day (Sp). CR +1; Level Adjustment +1."
+page = 69
+
+[[templates]]
+id = "Shadow-Walker"
+name = "Shadow-Walker"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, CON = -2 }
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.70", reason = "Shadow-Walker shadow stealth" } } }, source = { source = "UE p.70", reason = "Shadow-Walker Hide" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Light Blindness (Ex)" }, source = { source = "UE p.71", reason = "Shadow-Walker Light Blindness" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Shadow-Walker Spell-Like Abilities (HD-Scaled)" }, source = { source = "UE p.71", reason = "Shadow-Walker SLAs (Shadow Mask, Darkness, Shadow Spray, Dimension Door, Shadow Walk)" } },
+]
+summary = "Acquired Mask/Plane of Shadow ritual template for corporeal Humanoids and Monstrous Humanoids: Dex +2, Con -2, Darkvision 60 ft., +4 racial bonus on Hide checks in shadowy illumination, Light Blindness (blinded 1 round by abrupt bright light, dazzled thereafter), and HD-scaled SLAs (CL = HD: shadow mask 3/day [1 HD], darkness 3/day [3 HD], shadow spray 2/day [5 HD], dimension door 1–3/day [7/13/19 HD], shadow walk 1/day [11 HD]). CR +1; Level Adjustment +1."
+page = 70
+
+[[templates]]
+id = "Telthor"
+name = "Telthor"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+stat_minimums = { INT = 3 }
+type_override = "Fey"
+subtypes = ["Incorporeal"]
+type_tags = ["Template", "Acquired", "Fey"]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "UE p.75", reason = "Telthor incorporeal deflection" } }, source = { source = "UE p.75", reason = "Telthor deflection AC" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Bound to the Land, Cold Immunity, Spirit Empathy & Incorporeal Touch" }, source = { source = "UE p.75", reason = "Telthor guardian spirit traits" } },
+]
+summary = "Acquired Rashemi guardian spirit template for Animals, Magical Beasts, or Humanoids (Int 3+): becomes Fey (Incorporeal), gains deflection bonus to AC equal to Cha modifier (min +1), Cold Immunity, Spirit Empathy (+4 wild empathy/diplomacy with local fauna and Rashemi), incorporeal touch attacks, and Bound to the Land (weakens if >1 mile from guarded Rashemi site). CR +1; Level Adjustment +2."
+page = 75
+
+[[templates]]
+id = "Thomil"
+name = "Thomil"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 2
+ability_adjustments = { CON = 4 }
+stat_minimums = { INT = 10 }
+damage_reduction = ["10/magic"]
+spell_resistance = "HD+5"
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.76", reason = "Thomil stone density" } } }, source = { source = "UE p.76", reason = "Thomil natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Engulf (Petrification) & Stone Form (Ex/Su)" }, source = { source = "UE p.76", reason = "Thomil engulf and stone form" } },
+]
+summary = "Inherited Rashemi rock-spirit template for Earth Elementals (Int 10+): Con +4, +2 natural armor, DR 10/magic, SR equal to HD + 5, Stone Form (reshape rocky limbs into bludgeoning/slashing weapons or solid boulder), and Engulf (envelop smaller foes to petrify/crush on failed Fort save). CR +2; Level Adjustment +1."
+page = 76
+
+# ------------------------------------------------------------------------------
+# Section 7: Chapter 6 Monsters of the East (7, pp. 62–80)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Hag (Bheur)"
+name = "Bheur Hag"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 3, DEX = 4, CON = 4, INT = 2, WIS = 3, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.62", reason = "Bheur Hag natural armor" } } }, source = { source = "UE p.62", reason = "Bheur Hag natural armor" } },
+]
+summary = "Medium Monstrous Humanoid (Cold) (CR 9; 10d8 RHD; fly 60 ft. [good]; SR 20; Level Adjustment: —). Blue-skinned Rashemi winter hag wielding a Graystaff (ray of frost, ice storm, wall of ice, cone of cold), Cold Immunity, Fire Vulnerability, Freezing Touch, Control Weather 1/day, and Maddening Feast (devours slain victim to madden witnesses within 30 ft.)."
+page = 62
+
+[[races]]
+id = "Hag (Shrieking)"
+name = "Shrieking Hag"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 10, DEX = 3, CON = 6, INT = 1, WIS = 5, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.63", reason = "Shrieking Hag natural armor" } } }, source = { source = "UE p.63", reason = "Shrieking Hag natural armor" } },
+]
+summary = "Medium Monstrous Humanoid (CR 10; 12d8 RHD; fly 80 ft. [good]; SR 21; Level Adjustment: —). Tempestuous mountain crone with 2 claws (1d4+5), Sonic Immunity, Shriek (Su: 60-ft. cone every 1d4 rounds dealing 4d6 sonic damage and stunning 1d3 rounds, Fort DC 18), and disguise self/shatter/shout/wind wall SLAs."
+page = 63
+
+[[races]]
+id = "Nilshai"
+name = "Nilshai"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 5, INT = 5, CHA = 7 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 8
+racial_hit_die = 8
+level_adjustment = 5
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.67", reason = "Nilshai natural armor" } } }, source = { source = "UE p.67", reason = "Nilshai natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot,Use Magic Device", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.67", reason = "Nilshai racial skills" } } }, source = { source = "UE p.67", reason = "Nilshai skills" } },
+]
+summary = "Medium Aberration (Extraplanar) (CR 7; 8d8 RHD + LA +5; fly 50 ft. [perfect]; DR 10/magic). Trilaterally symmetrical Deep Ethereal sorcerer-raider besieging Sildeyuir: 3 tentacle slams (1d4+1 + Fearsome Touch panic), All-Around Vision (+4 Spot/Search, cannot be flanked), Ethereal Jaunt at will, Acid Resistance 10, and innate 7th-level Sorcerer spellcasting. Favored Class: Sorcerer."
+page = 67
+
+[[races]]
+id = "Troll (Fell)"
+name = "Fell Troll"
+size = "H"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 22, DEX = 1, CON = 14, INT = -3, WIS = 1, CHA = -2 }
+vision = ["Darkvision (90 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.77", reason = "Fell Troll natural armor" } } }, source = { source = "UE p.77", reason = "Fell Troll natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.77", reason = "Fell Troll two heads" } } }, source = { source = "UE p.77", reason = "Fell Troll senses" } },
+]
+summary = "Huge Giant (CR 14; 16d8 RHD; Space/Reach 15 ft./15 ft.; Level Adjustment: —). Monstrous two-headed giant troll with 2 claws (2d4+11 plus 4d4+16 Rend) and 2 bites (2d6+5), Regeneration 5 (overcome by acid or fire), Scent, and +2 racial Listen/Search/Spot."
+page = 77
+
+[[races]]
+id = "Troll (Ice)"
+name = "Ice Troll"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 12, DEX = 5, CON = 11, INT = -1, CHA = -2 }
+vision = ["Darkvision (90 ft.)", "Low-light"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.78", reason = "Ice Troll icy hide" } } }, source = { source = "UE p.78", reason = "Ice Troll natural armor" } },
+]
+summary = "Large Giant (Cold) (CR 4; 5d8 RHD + LA +5; Space/Reach 10 ft./10 ft.). Translucent blue-skinned northern troll with 2 claws (1d6+6 plus 2d6+9 Rend) and bite (1d6+3), Cold Immunity, Fire Vulnerability, Scent, and Water-Dependent Regeneration 3 (regenerates only while in contact with liquid water, snow, or ice; overcome by acid or fire). Favored Class: Fighter."
+page = 78
+
+[[races]]
+id = "Troll (Mur-Zhagul)"
+name = "Mur-Zhagul (Demon Troll)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Native"]
+ability_adjustments = { STR = 14, DEX = 6, CON = 16, WIS = 3, CHA = -1 }
+vision = ["Darkvision (90 ft.)", "Low-light"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 9
+racial_hit_die = 8
+level_adjustment = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.78", reason = "Mur-Zhagul natural armor" } } }, source = { source = "UE p.78", reason = "Mur-Zhagul natural armor" } },
+]
+summary = "Large Outsider (Evil, Native) (CR 10; 9d8 RHD + LA +8; Space/Reach 10 ft./10 ft.; SR 20). Tanar'ri-bred Narfell demon troll with 2 claws (1d6+7 plus 2d6+10 Rend) and bite (1d8+3), Regeneration 5 (overcome by acid or holy weapons), Cold/Electricity/Fire Resistance 10, Scent, darkness/desecrate/unholy blight SLAs, and summon dretch/babau 1/day. Favored Class: Barbarian."
+page = 78
+
+[[races]]
+id = "Uthraki"
+name = "Uthraki"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 3, INT = 2, WIS = 4, CHA = 7 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "UE p.79", reason = "Uthraki natural armor" } } }, source = { source = "UE p.79", reason = "Uthraki natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "UE p.79", reason = "Uthraki ring of eyes" } } }, source = { source = "UE p.79", reason = "Uthraki All-Around Vision" } },
+]
+summary = "Large Monstrous Humanoid (Shapechanger) (CR 3; 5d8 RHD + LA +5; Space/Reach 10 ft./10 ft.). Evil Rashemi predator with a dozen eyes encircling its head: All-Around Vision (+4 Search and Spot, cannot be flanked), 2 claws (1d6+5 plus 2d6+7 Rend), Cold Resistance 5, and Alternate Form (Su: assume Small/Medium humanoid or animal form at will; UE Errata). Favored Class: Rogue."
+page = 79

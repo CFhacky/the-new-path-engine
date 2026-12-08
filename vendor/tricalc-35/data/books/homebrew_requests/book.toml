@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "homebrew_requests"
+title = "Homebrew Requests"
+zh_title = "社区自制扩展请求集 (Homebrew Requests)"
+publisher = "BahamutDragon"
+edition = "3.5e"
+tier = "homebrew"
+stage = "rewritten"
+bahamut_pcc = "data/35e/homebrew/homebrew_requests/_homebrew_requests.pcc"
+includes = [
+  "races.toml",
+]

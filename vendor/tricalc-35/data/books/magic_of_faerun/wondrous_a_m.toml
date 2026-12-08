@@ -1,0 +1,540 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 6 Wondrous Items (A–M)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Wondrous items reprinted/updated in `magic_item_compendium`,
+#     `complete_arcane`, `frcs`, `city_of_splendors_waterdeep`,
+#     `races_of_faerun`, and `shining_south` (Amber Amulet of Vermin [Giant
+#     Bee, Giant Praying Mantis, Giant Stag Beetle, Giant Wasp, Huge Monstrous
+#     Centipede, Large Monstrous Scorpion, Large Monstrous Spider], Amulet of
+#     Laeral's Tears, Armband of Maximized Healing, Badge of the Svirfneblin,
+#     Bag of Boulders, Battle Bridle, Beholder Crown, Belt of Holy Might, Belt
+#     of Priestly Might, Belt of Priestly Might and Warding, Blast Globes, Book
+#     of Blood, Bracers of Blinding Strike, Cloak of Battle, Dove's Harp, Dust
+#     of Dispersion, Enemy Spirit Pouch, Fanged Mask, Gloves of Lightning,
+#     Gloves of the Balanced Hand, Gwaeron's Belt, Gwaeron's Boots, Halruaan
+#     Skyship, Hammer of the Weaponsmith, Harper Pin [Lesser/Greater], Headband
+#     of the Lorebinder, Helm of Gazes, Icy Strand of the North, Instruments of
+#     the Bards, Lenses of Darkness, Mask of Blood, Mithral Bells, Moonstone
+#     Mask) are omitted here.
+# ==============================================================================
+
+[[equipment]]
+id = "Amber Amulet of Vermin (Giant Ant Queen)"
+name = "Amber Amulet of Vermin (Giant Ant, Queen)"
+cost_gp = 700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Faint conjuration, CL 5th. Single-use fossilized amber talisman that detaches and summons an obedient Giant Ant Queen for 1 minute when hurled."
+page = 151
+
+[[equipment]]
+id = "Aquamarine of Spell Extending"
+name = "Aquamarine of Spell Extending"
+cost_gp = 7200.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Gem"]
+slot = "none"
+summary = "Moderate universal, CL 11th. Faceted sea-blue aquamarine allowing its bearer 1/day to apply Extend Spell to any spell of 6th level or lower without increasing spell slot level or casting time."
+page = 151
+
+[[equipment]]
+id = "Arvoreen's Amulet of Aid"
+name = "Arvoreen's Amulet of Aid"
+cost_gp = 4320.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Faint enchantment [Good], CL 3rd (6 charges). Crossed-shortsword halfling medallion casting aid on the wearer or touched ally per charge (inflicts 1 negative level on evil wearers)."
+page = 153
+
+[[equipment]]
+id = "Azlaer's Harp"
+name = "Azlaer's Harp"
+cost_gp = 16000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Moderate abjuration/conjuration, CL 7th. Masterwork Harper hand-harp playable (1+ rank Perform [String Instruments]) to soothe listeners, neutralize poison, and cure light wounds."
+page = 154
+
+[[equipment]]
+id = "Belt of the Lion"
+name = "Belt of the Lion"
+cost_gp = 20000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "waist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently,Tumble", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "MoF p.154", reason = "Belt of the Lion" } } }, source = { source = "MoF p.154", reason = "Belt of the Lion" } },
+]
+summary = "Moderate divination/transmutation, CL 8th. Tawny lion-pelt belt of Nobanion granting Low-Light Vision, +10 competence on Move Silently and Tumble, continuous speak with animals (felines), and +4 competence on Cha checks with felines."
+page = 154
+
+[[equipment]]
+id = "Bird Feather Headdress"
+name = "Bird Feather Headdress"
+cost_gp = 2900.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Faint transmutation, CL 5th (6 feathered plumes). Plucking a feather casts fly or animal messenger / avian scouting (1 use per feather)."
+page = 155
+
+[[equipment]]
+id = "Bone Bracers of the Death Deity"
+name = "Bone Bracers of the Death Deity"
+cost_gp = 58300.0
+weight_lb = 1.0
+armor_bonus = 3
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Moderate abjuration/evocation [Evil], CL 9th. Carved skeletal bracers of Myrkul/Velsharoon granting +3 armor bonus to AC and 1/day death ward, desecrate, and unholy blight (bestows 1 negative level on good wearers)."
+page = 155
+
+[[equipment]]
+id = "Bracers of Striking"
+name = "Bracers of Striking"
+cost_gp = 1310.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Faint transmutation, CL 3rd. Heavy leather-and-iron bracers granting Improved Unarmed Strike and allowing unarmed strikes to be enchanted as a double weapon."
+page = 155
+
+[[equipment]]
+id = "Cape of the Fire Bath"
+name = "Cape of the Fire Bath"
+cost_gp = 6200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.156", reason = "Cape of the Fire Bath" } } }, source = { source = "MoF p.156", reason = "Cape of the Fire Bath" } },
+]
+summary = "Faint abjuration, CL 6th. Flame-red cloak granting a +2 resistance bonus on all saving throws and continuous endure elements / minor fire protection (Fire Resistance 5)."
+page = 156
+
+[[equipment]]
+id = "Cape of Winter"
+name = "Cape of Winter"
+cost_gp = 6200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.156", reason = "Cape of Winter" } } }, source = { source = "MoF p.156", reason = "Cape of Winter" } },
+]
+summary = "Faint abjuration, CL 6th. Fur-trimmed white cloak granting a +2 resistance bonus on all saving throws and continuous endure elements / minor cold protection (Cold Resistance 5)."
+page = 156
+
+[[equipment]]
+id = "Cloak of Blackflame"
+name = "Cloak of Blackflame"
+cost_gp = 11800.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate abjuration, CL 9th (14 charges). Shadowy midnight cloak that automatically absorbs incoming energy drain attacks (1 charge per negative level negated)."
+page = 156
+
+[[equipment]]
+id = "Cowl of Warding"
+name = "Cowl of Warding"
+cost_gp = 200800.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Strong abjuration, CL 15th. Archmage's silver-embroidered hood granting continuous mind blank, freedom of movement, and spell turning (absorbing up to 6 spell levels/day)."
+page = 156
+
+[[equipment]]
+id = "Crystal Sphere of Singing Waters"
+name = "Crystal Sphere of Singing Waters"
+cost_gp = 28300.0
+weight_lb = 7.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration/divination, CL 9th. Eldathan water-filled crystal globe purifying nearby water, soothing emotions, and functioning as a scrying crystal over natural springs."
+page = 156
+
+[[equipment]]
+id = "Dragonskull Talisman"
+name = "Dragonskull Talisman"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Faint abjuration, CL 3rd. Miniature carved dragon-skull pendant granting hide from undead (30 minutes, 1/day)."
+page = 157
+
+[[equipment]]
+id = "Esheen's Harp"
+name = "Esheen's Harp"
+cost_gp = 6800.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Faint abjuration/transmutation, CL 5th. Masterwork weirwood harp granting feather fall and endure elements to companions while played."
+page = 157
+
+[[equipment]]
+id = "Eye of Druuthbane"
+name = "Eye of Druuthbane"
+cost_gp = 18000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.157", reason = "Eye of Druuthbane" } } }, source = { source = "MoF p.157", reason = "Eye of Druuthbane" } },
+]
+summary = "Moderate abjuration/divination, CL 11th. Inscribed crystal orb granting its bearer a +4 resistance bonus on Will saving throws and true seeing against shapechangers 1/day."
+page = 157
+
+[[equipment]]
+id = "Eye of Winking"
+name = "Eye of Winking"
+cost_gp = 120000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Strong conjuration/transmutation, CL 13th. Eyeball-shaped gem pendant enabling frequent short-range dimension door / blink jaunts on command."
+page = 158
+
+[[equipment]]
+id = "Gauntlet of Fury"
+name = "Gauntlet of Fury"
+cost_gp = 22000.0
+weight_lb = 2.0
+armor_bonus = 2
+type_tags = ["Magic", "Wondrous", "Weapon", "Simple", "Melee", "Bludgeoning"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+summary = "Moderate evocation/transmutation, CL 9th. Spiked/iron gauntlet granting +2 armor AC and 1/day barbarian rage + shocking retaliatory arcs."
+page = 158
+
+[[equipment]]
+id = "Golden Chalice of Lathander"
+name = "Golden Chalice of Lathander"
+cost_gp = 29500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate conjuration/evocation, CL 9th (3 daily charges renewed at dawn). Radiates continuous daylight on command and expends 1 charge to cast mass cure light wounds."
+page = 158
+
+[[equipment]]
+id = "Hair Shirt of Ilmater"
+name = "Hair Shirt of Ilmater"
+cost_gp = 17400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "AC.NaturalArmor", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "MoF p.159", reason = "Hair Shirt of Ilmater" } } }, source = { source = "MoF p.159", reason = "Hair Shirt of Ilmater AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = -3, denominator = 1 }, bonus_type = "Penalty", source = { source = "MoF p.159", reason = "Hair Shirt of Ilmater chafing" } } }, source = { source = "MoF p.159", reason = "Hair Shirt of Ilmater Dex penalty" } },
+]
+summary = "Moderate conjuration/transmutation, CL 9th. Coarse penitential shirt imposing -3 Dexterity while worn for >=1 hour in exchange for +3 natural armor and 1/day cure serious wounds (CL 9th)."
+page = 159
+
+[[equipment]]
+id = "Hand of the Oakfather"
+name = "Hand of the Oakfather"
+cost_gp = 41400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Moderate transmutation, CL 5th. Carved oak-leaf talisman of Silvanus casting barkskin, entangle, goodberry, plant growth, speak with plants, and tree shape each 1/day."
+page = 159
+
+[[equipment]]
+id = "Handharp"
+name = "Handharp"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Moderate enchantment/evocation, CL 9th. Signature crescent Harper instrument projecting dancing lights, dispel magic, cure light wounds, and levitate when played."
+page = 159
+
+[[equipment]]
+id = "Heart of the Beast"
+name = "Heart of the Beast"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Moderate transmutation, CL 10th. Preserved Malarite beast-heart that grants divine power (CL 10th) when consumed (+1 extra attack bonus if drinker already has BAB +10)."
+page = 160
+
+[[equipment]]
+id = "Helm of Darkness (Faerun)"
+name = "Helm of Darkness (Faerun)"
+cost_gp = 157000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Strong abjuration/necromancy [Evil], CL 15th. Sharran ebon helm granting Darkvision 120 ft. (piercing magical darkness), immunity to [Light] blindness, shadow walk, and crawling darkness."
+page = 160
+
+[[equipment]]
+id = "Instrument of the Winds"
+name = "Instrument of the Winds"
+cost_gp = 11000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Moderate conjuration, CL 11th. Masterwork lute that summons a Large Air Elemental 1/day for up to 11 rounds on a DC 15 Perform (String Instruments) check."
+page = 161
+
+[[equipment]]
+id = "Janthra's Harp"
+name = "Janthra's Harp"
+cost_gp = 12000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Moderate illusion, CL 7th. Masterwork harp cloaking its player and nearby allies in invisibility sphere and silence-muffled camp wards while played."
+page = 161
+
+[[equipment]]
+id = "Joyous Star Song"
+name = "Joyous Star Song"
+cost_gp = 5800.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Moderate evocation/conjuration, CL 9th. Illuminated sheet-music scroll of Lliira/Selune releasing dancing starlight, remove fear, and mass healing when sung aloud."
+page = 161
+
+[[equipment]]
+id = "Kiira"
+name = "Kiira"
+cost_gp = 7500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Spellbook"]
+slot = "head"
+summary = "Moderate divination/universal, CL 12th. Forehead-adhering elven lore-gem functioning as a mental 30-page spellbook and memory recorder."
+page = 162
+
+[[equipment]]
+id = "Knife of the Bowyer"
+name = "Knife of the Bowyer"
+cost_gp = 2055.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Tools"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Craft (Bowmaking)", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "MoF p.162", reason = "Knife of the Bowyer" } } }, source = { source = "MoF p.162", reason = "Knife of the Bowyer" } },
+]
+summary = "Faint transmutation, CL 3rd. Masterwork elven carving knife granting a +10 competence bonus on Craft (Bowmaking) checks and halving bow/arrow crafting time."
+page = 162
+
+[[equipment]]
+id = "Methild's Harp"
+name = "Methild's Harp"
+cost_gp = 4100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Faint transmutation, CL 5th. Masterwork Harper harp casting knock, levitate, and magic mouth 1/day each when played."
+page = 162
+
+[[equipment]]
+id = "Mierest's Starlit Sphere"
+name = "Mierest's Starlit Sphere"
+cost_gp = 53000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "LightSource"]
+slot = "none"
+summary = "Moderate evocation, CL 11th. Orbiting crystal globe shedding continuous starlight (20-ft. bright / 40-ft. shadowy) and firing searing star-bolts on command."
+page = 162
+
+[[equipment]]
+id = "Mirror Mask"
+name = "Mirror Mask"
+cost_gp = 8750.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate abjuration, CL 7th. Silvered half-mask granting a +5 resistance bonus on saving throws against gaze attacks and 1/day gaze reflection."
+page = 162
+
+[[equipment]]
+id = "Monk's Tattoo"
+name = "Monk's Tattoo"
+cost_gp = 80000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong transmutation, CL 12th. Sacred dragon/phoenix body tattoo treating a Monk's effective class level as +4 higher for unarmed damage, AC bonus, and unarmored speed."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +1"
+name = "Moon Bracers +1"
+cost_gp = 12100.0
+weight_lb = 1.0
+armor_bonus = 1
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Moderate conjuration, CL 7th. Silver Selunite bracers granting +1 armor bonus to AC and 1/day dimension door under moonlight or indoors."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +2"
+name = "Moon Bracers +2"
+cost_gp = 14100.0
+weight_lb = 1.0
+armor_bonus = 2
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Moderate conjuration, CL 7th. Silver Selunite bracers granting +2 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +3"
+name = "Moon Bracers +3"
+cost_gp = 19100.0
+weight_lb = 1.0
+armor_bonus = 3
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Moderate conjuration, CL 7th. Silver Selunite bracers granting +3 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +4"
+name = "Moon Bracers +4"
+cost_gp = 36200.0
+weight_lb = 1.0
+armor_bonus = 4
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Moderate conjuration, CL 8th. Silver Selunite bracers granting +4 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +5"
+name = "Moon Bracers +5"
+cost_gp = 45200.0
+weight_lb = 1.0
+armor_bonus = 5
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Moderate conjuration, CL 10th. Silver Selunite bracers granting +5 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +6"
+name = "Moon Bracers +6"
+cost_gp = 56200.0
+weight_lb = 1.0
+armor_bonus = 6
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Strong conjuration, CL 12th. Silver Selunite bracers granting +6 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +7"
+name = "Moon Bracers +7"
+cost_gp = 69160.0
+weight_lb = 1.0
+armor_bonus = 7
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Strong conjuration, CL 14th. Silver Selunite bracers granting +7 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Bracers +8"
+name = "Moon Bracers +8"
+cost_gp = 84160.0
+weight_lb = 1.0
+armor_bonus = 8
+type_tags = ["Magic", "Wondrous"]
+slot = "wrist"
+summary = "Strong conjuration, CL 16th. Silver Selunite bracers granting +8 armor bonus to AC and 1/day dimension door."
+page = 163
+
+[[equipment]]
+id = "Moon Mote"
+name = "Moon Mote"
+cost_gp = 180.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Faint evocation, CL 3rd. Tiny pearl-like Selunite bead casting dancing lights 1/day (or expended as a burst of moonlit flare)."
+page = 163
+
+[[equipment]]
+id = "Mooncloak +1"
+name = "Mooncloak +1"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.163", reason = "Mooncloak +1" } } }, source = { source = "MoF p.163", reason = "Mooncloak +1" } },
+]
+summary = "Moderate abjuration/transmutation, CL 7th. Silvery cloak of Selune granting +1 resistance on all saves and 1/day levitate and water walk."
+page = 163
+
+[[equipment]]
+id = "Mooncloak +2"
+name = "Mooncloak +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.163", reason = "Mooncloak +2" } } }, source = { source = "MoF p.163", reason = "Mooncloak +2" } },
+]
+summary = "Moderate abjuration/transmutation, CL 7th. Silvery cloak of Selune granting +2 resistance on all saves and 1/day levitate and water walk."
+page = 163
+
+[[equipment]]
+id = "Mooncloak +3"
+name = "Mooncloak +3"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.163", reason = "Mooncloak +3" } } }, source = { source = "MoF p.163", reason = "Mooncloak +3" } },
+]
+summary = "Moderate abjuration/transmutation, CL 9th. Silvery cloak of Selune granting +3 resistance on all saves and 1/day levitate and water walk."
+page = 163
+
+[[equipment]]
+id = "Mooncloak +4"
+name = "Mooncloak +4"
+cost_gp = 16000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.163", reason = "Mooncloak +4" } } }, source = { source = "MoF p.163", reason = "Mooncloak +4" } },
+]
+summary = "Strong abjuration/transmutation, CL 12th. Silvery cloak of Selune granting +4 resistance on all saves and 1/day levitate and water walk."
+page = 163
+
+[[equipment]]
+id = "Mooncloak +5"
+name = "Mooncloak +5"
+cost_gp = 25000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.163", reason = "Mooncloak +5" } } }, source = { source = "MoF p.163", reason = "Mooncloak +5" } },
+]
+summary = "Strong abjuration/transmutation, CL 15th. Silvery cloak of Selune granting +5 resistance on all saves and 1/day levitate and water walk."
+page = 163

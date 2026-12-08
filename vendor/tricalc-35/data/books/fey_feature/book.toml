@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "fey_feature"
+title = "Fey Feature"
+zh_title = "精类专题"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/web/fey_feature/_fey_feature.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "spells_and_items.toml",
+  "races_and_monsters.toml",
+]

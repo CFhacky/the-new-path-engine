@@ -1,0 +1,619 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Guide to Faerun — Spells & Spell List Extensions
+#   - Section 1: PGtF-Exclusive Arcane, Divine & Initiate Spells (45, pp. 100–118)
+#   - Section 2: Spell List Extensions for Hathran, Harper Agent, Initiate Feats,
+#     and Blessed of the Seven Sisters (pp. 80–82, 96–97, 176)
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Spells reprinted in Spell Compendium (Acid Storm, Anyspell, Ball Lightning,
+#     Blinding Spittle, Blindsight, Bombardment, Cloud of Bewilderment, Create
+#     Magic Tattoo, Eye of Power, Fireward, Fleshshiver, Forceward, General of
+#     Undeath, Holy Star, Howling Chain, Icelance, Inferno, Lawful Sword,
+#     Lightning Ring, Lively Step, Manyjaws, Moon Blade, Moon Path, Nature's
+#     Balance, Prismatic Eye, Ruby Ray of Reversal, Shroud of Flame, Skull Watch,
+#     Spell Enhancer, Stone Body, Transcribe Symbol, Undead Bane Weapon,
+#     Undeath's Eternal Foe, Vipergout), Book of Exalted Deeds (Glory of the
+#     Martyr), Ghostwalk (Harmony), Oriental Adventures (Possess Animal, Warning),
+#     and FRCS (Aganazzar's Scorcher, Elminster's Evasion, Gate Seal, Grimwald's
+#     Graymantle, Snilloc's Snowball Swarm) are omitted from [[spells]].
+#   - Claws of the Beast is disambiguated as `Claws of the Beast (Spell)` so its
+#     ID remains globally distinct from XPH's psionic power `Claws of the Beast`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: PGtF-Exclusive Arcane, Divine & Initiate Spells (41, pp. 100–118)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Battletide"
+name = "Battletide"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+summary = "V, S, DF (Initiate of Bane 5); 1 std; Close (you and up to 1 foe/CL within 30 ft.); 1 round/level; Will negates, SR Yes. Affected enemies take -2 penalty on saves, attacks, and weapon damage while you gain haste (+1 extra attack, +20 ft. speed, +1 attack/+1 dodge AC/+1 Ref)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Black Talon"
+name = "Black Talon"
+school = "Necromancy"
+class_levels = { Cleric = 2 }
+summary = "V, S (Initiate of Cyric 2); 1 std; Personal; 1 round/level; None, SR Yes (on touch). Transforms one arm into a shadowy talon granting +5 ft. reach and +1/4 CL profane bonus on melee attacks, dealing 1d6 slashing + 1/CL (max +10) negative energy damage (heals undead)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Briartangle"
+name = "Briartangle"
+school = "Transmutation"
+class_levels = { Cleric = 4, Druid = 4 }
+summary = "V, S, DF (Initiate of Nature 4, Druid 4); 1 std; Long (plants in 40-ft.-radius spread); 1 min/level (D); Reflex partial, SR No. Functions as entangle, except thorny briars deal 1d8 + 1/2 CL (max +10) piercing damage immediately (Ref half) and each round an entangled creature moves or tries to break free."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "1 min./level (D)", instantaneous = false, hit_point_damage = true, widenable = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Caligarde's Claw"
+name = "Caligarde's Claw"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Medium (invisible force claw); 1 round/level (D); None, SR Yes. Conjures an invisible force claw that guards a 5-ft. square or attacks a designated target at your BAB + Int/Cha mod, dealing 1d8 force damage and making AoOs."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Claws of the Beast (Spell)"
+name = "Claws of the Beast"
+school = "Transmutation"
+class_levels = { Druid = 1, Hathran = 1, Ranger = 2 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR No. Hands sprout beast claws (count as armed natural weapons; 1d8 slashing Medium, 1d6 Small; spellcasting blocked while claws remain unless dismissed)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dread Blast"
+name = "Dread Blast"
+school = "Necromancy"
+class_levels = { Cleric = 4 }
+summary = "V, S (Initiate of Cyric 4); 1 std; Medium (ray); Instantaneous; Will partial, SR Yes. Ranged touch ray of negative energy deals 4d8 + 1/CL (max +20) damage to a living target (or heals undead) and dazes the target for 1 round unless it passes a Will save."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, ranged_touch = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elminster's Effulgent Epuration"
+name = "Elminster's Effulgent Epuration"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Close (1 silvery sphere/CL); 10 min/level or until discharged; Will negates (harmless), SR Yes (harmless). Creates floating silvery spheres (up to 1/CL) that each absorb and negate one incoming hostile spell or SLA targeting you or an ally within 30 ft."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 min./level or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Favor of Ilmater"
+name = "Favor of Ilmater"
+school = "Necromancy"
+class_levels = { Cleric = 4, Paladin = 4 }
+summary = "V, S (Initiate of Ilmater 4); 1 std; Medium (1 willing creature); 1 min/level; None, SR Yes (harmless). Grants Endurance, immunity to nonlethal damage, charm/compulsion, and pain/torture effects, and full unhindered actions while disabled or dying at 0 to -9 hp."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Gedlee's Electric Loop"
+name = "Gedlee's Electric Loop"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Close (1 creature/3 CL, max 4, all within 15 ft.); Instantaneous; Reflex half and Will negates stun, SR Yes. Deals 1d6 electricity damage per 2 CL (max 5d6, Ref half); targets failing Reflex must also pass a Will save or be stunned for 1 round."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "electricity", casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Handfire"
+name = "Handfire"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Cleric = 1, Druid = 1, Hathran = 1, Ranger = 1 }
+summary = "V, S (Initiate of Selune 1); 1 std; Touch; 1 min/level or up to 1 touch/2 CL; None, SR Yes. Illuminates your hand as torchlight and delivers melee touch attacks dealing 1d8 + 1/CL (max +5) light damage to living foes or 2d6 + 1/CL (max +5) to undead."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mace of Odo"
+name = "Mace of Odo"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Cleric = 3, Paladin = 3 }
+summary = "V, S, DF (Initiate of Helm 3); 1 std; 0 ft. (glowing heavy mace of force); 1 min/level or until discharged; Fortitude partial, SR Yes. Wield as +2 heavy mace; discharge on a melee touch attack for 1d6/CL (max 10d6) force damage (1d8/CL max 10d8 vs. undead) plus 1d4-round paralysis (Fort half damage and negates paralysis); or absorb 1 incoming <=3rd-level spell."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 min./level or until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mold Touch"
+name = "Mold Touch"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF (Initiate of Nature 3); 1 std; Touch; Instantaneous; Fortitude negates (living creature), SR No. Creates a 5-ft. patch of heat-feeding brown mold on an object/surface (3d6 nonlethal cold within 5 ft., doubles on fire exposure, killed by cold) or deals 3d6 nonlethal cold on melee touch."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "cold", casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, affects_objects = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Moonweb"
+name = "Moonweb"
+school = "Abjuration"
+class_levels = { Cleric = 5, Druid = 5, Hathran = 5, Ranger = 5 }
+summary = "V, S, DF (Initiate of Selune 5); 1 std; Touch; 10 min/level; None, SR Yes. Creates a shimmering silvery web ward granting +8 cover AC, +4 Reflex saves, Improved Evasion, and automatic deflection of nonmagical missiles (blocks line of effect unless dispelled)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mystic Lash"
+name = "Mystic Lash"
+school = "Evocation"
+descriptors = ["Electricity", "Evil"]
+class_levels = { Cleric = 3 }
+summary = "V, S, DF (Initiate of Bane 3); 1 std; 15 ft. (crackling whip); 1 round/level (D); Fortitude partial, SR Yes. Wield a 15-ft.-reach lightning whip making melee touch attacks for 1d6 electricity damage per 3 CL (max 4d6) + Cha bonus, stunning struck foes 1 round on a failed Fortitude save."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "electricity", casting_time = "standard", range = "fixed", fixed_range_feet = 15, duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mystra's Miasma"
+name = "Mystra's Miasma"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M; 1 std; Medium ((30 + 5/CL)-ft.-radius emanation); 1 round/level; Will partial, SR No. Fills area with silver solid fog that also reduces all non-caster spellcasting inside by -4 effective caster level (and forces Will save or spell failure for spells of 4th level or lower)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, widenable = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Nchaser's Glowing Orb"
+name = "Nchaser's Glowing Orb"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Cleric = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F (50 gp glass sphere); 1 std; Touch; Permanent; None, SR No. Creates a permanent, mentally dimmed/brightened illumination orb (candlelight up to daylight 60-ft. brightness) controllable by its bearer."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Nybor's Gentle Reminder"
+name = "Nybor's Gentle Reminder"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F; 1 std; Close (1 living creature); 1 round/level; Fortitude negates, SR Yes. agonizing pang dazes the target for 1 round and imposes a -2 pain penalty on attacks, saves, and checks for the remaining duration (-2 Concentration)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nybor's Mild Admonishment"
+name = "Nybor's Mild Admonishment"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F; 1 std; Close (1 living creature); 1 round/level; Fortitude partial, SR Yes. Dazes the target for 1d4 rounds (1 round on passed Fortitude save) and imposes a -2 pain penalty on attacks, saves, and checks for the spell's duration."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nybor's Stern Reproof"
+name = "Nybor's Stern Reproof"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F; 1 std; Close (1 living creature); 1 round/level; Fortitude partial and Will partial, SR Yes. Target must pass a Fortitude save or die from excruciating agony; survivors take -2 on attacks/saves/checks and must pass a Will save or be dazed 1d4 rounds."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Pact of Martyrdom"
+name = "Pact of Martyrdom"
+school = "Necromancy"
+descriptors = ["Good"]
+class_levels = { Cleric = 4, Paladin = 4 }
+summary = "V, S (Initiate of Ilmater 4); 1 std; Medium (1 willing living creature); Instantaneous; None, SR Yes (harmless). Instantaneously exchanges your current hit point total with the target's current hit point total (capped at each creature's normal maximum HP)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Presper's Moonbow"
+name = "Presper's Moonbow"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (1d4 glowing electrical motes); Instantaneous or up to 4 rounds; None, SR Yes. Fires 1d4 moonlit lightning motes (1/round or all at once) as ranged touch attacks, each dealing 1d6 electricity damage per 2 CL (max 10d6 per mote)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, energy = "electricity", ranged_touch = true, casting_time = "standard", range = "medium", duration = "Instantaneous or up to 4 rounds", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Rosemantle"
+name = "Rosemantle"
+school = "Abjuration"
+class_levels = { Cleric = 1 }
+summary = "V, S (Initiate of Lathander 1); 1 std; Touch (creature touched); 1 round/level; Will negates (harmless), SR Yes (harmless). Surrounds subject in rosy radiance granting +1 sacred bonus per CL (max +5) on saves vs. pain, sickness, nausea, and fear, and suppressing shaken/sickened/nauseated while active."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Shield of Lathander"
+name = "Shield of Lathander"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 5 }
+summary = "V, S (Initiate of Lathander 5); 1 std; Touch (living creature touched); 1 round; Will negates (harmless), SR Yes (harmless). Grants the touched creature DR 15/— for 1 round."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Shield of Lathander (Greater)"
+name = "Shield of Lathander, Greater"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 7 }
+summary = "V, S (Initiate of Lathander 7); 1 std; Touch (living creature touched); 1 round; Will negates (harmless), SR Yes (harmless). Grants touched creature DR 20/—, immunity to negative energy and energy drain, and acid/cold/electricity/fire/sonic resistance 10 for 1 round."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Simbul's Spell Matrix"
+name = "Simbul's Spell Matrix"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (500 gp amber); 1 std (deals 1d6 unhealable-while-active damage to caster); Personal; 10 min/level (D); None, SR No. Prepares an arcane matrix holding 1 cast spell of up to 3rd level (takes 1 extra round to load), releasable later as a free/swift action."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Simbul's Spell Sequencer"
+name = "Simbul's Spell Sequencer"
+school = "Transmutation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F (1,000 gp sapphire); 1 std (deals 2d6 damage to caster while active); Personal; 10 min/level (D); None, SR No. Functions as Simbul's spell matrix, except it holds up to 4 spells of up to 2nd level (or 2 spells up to 4th level), firing 1 free-action spell/round or linked pairs."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Simbul's Spell Trigger"
+name = "Simbul's Spell Trigger"
+school = "Transmutation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, F (1,500 gp diamond); 1 std (deals 3d6 damage to caster while active); Personal; 10 min/level (D); None, SR No. Functions as Simbul's spell sequencer, holding up to 4 spells of up to 3rd level (or fewer up to 7th level) and firing them freely or on contingency trigger."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1500, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Skull Eyes"
+name = "Skull Eyes"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+summary = "V, S, F (Initiate of Cyric 5); 1 std; Personal; 1 round/3 CL; Will negates (on gaze), SR Yes. Eyes turn into shadowy skulls projecting a 30-ft. gaze attack chosen each round between charm monster, confusion, or fear (Will negates)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/3 levels", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Skull of Secrets"
+name = "Skull of Secrets"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Cleric = 4 }
+summary = "V, S (Initiate of Cyric 4); 1 full round; Close (illusory flaming skull); Permanent until discharged; Reflex half, SR Yes. Stationary shadow skull delivers a spoken message when triggered and spits a 20-ft. flame tongue dealing 1d8 fire damage per 2 CL (max 5d8, Ref half)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = false, energy = "fire", casting_time = "full_round", range = "close", duration = "Permanent until discharged", instantaneous = false, discharged = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spectral Stag"
+name = "Spectral Stag"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 2, Druid = 2 }
+summary = "V, S, DF (Initiate of Malar 2); 1 std; 0 ft. (phantom stag); 1 round/level (D); None, SR Yes. Conjures a quasi-real Large stag (AC 18, HP 15 + 2/CL, speed 50 ft. [air walk at CL 8th]) that serves as a mount or charges/gores foes (1d8 + CL/2)."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spell Phylactery"
+name = "Spell Phylactery"
+school = "Transmutation"
+class_levels = { Cleric = 5 }
+summary = "V, S, DF (Initiate of Mystra 5); 10 min; Touch (divine/arcane scroll touched); Permanent until discharged; None, SR Yes (object). Binds a scroll of up to 1/3 your CL (max 5th level) to a creature's body so the scroll triggers automatically on a specified condition (as contingency; max 1 active per creature)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Spell Shield"
+name = "Spell Shield"
+school = "Abjuration"
+class_levels = { Cleric = 2 }
+summary = "V, S, DF (Initiate of Mystra 2); 1 std; Touch (creature touched); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants the touched creature a +3 resistance bonus on saving throws against spells and spell-like abilities."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Spellmantle"
+name = "Spellmantle"
+school = "Abjuration"
+class_levels = { Cleric = 6 }
+summary = "V, S (Initiate of Mystra 6); 1 full round; Touch (creature touched); 10 min/level; Will negates (harmless), SR Yes (harmless). Absorbs up to 1d8 + 4 spell levels of specifically named <=4th-level targeted spells, converting absorbed levels into 1d8 healing per spell level or a pre-chosen prepared spell."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "10 min./level", instantaneous = false, variable_numeric_effect = true, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Stone Walk"
+name = "Stone Walk"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Cleric = 6 }
+summary = "V, S, M (2,500 gp amber/ruby paste, Initiate of Bane 6); 10 min; Touch (prepared stone slab); Permanent until discharged; Will negates (object), SR Yes (object). Links two consecrated stone slabs on the same plane so creatures speaking the command word teleport between them (up to 1 Medium creature/3 CL per use)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 2500, casting_time = "longer", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, affects_objects = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Strength of the Beast"
+name = "Strength of the Beast"
+school = "Transmutation"
+class_levels = { Cleric = 4, Druid = 4, Hathran = 4, Ranger = 4 }
+summary = "V, F (Initiate of Malar 4 / Initiate of Selune 4); 1 std; Personal; 1 round/level; None, SR No. Natural or afflicted lycanthrope caster gains its animal/hybrid physical ability bonuses, natural armor, and DR/silver while remaining in humanoid form (non-lycanthropes gain +2 enhancement to Str and Con and Low-Light Vision)."
+page = 114
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sunrise"
+name = "Sunrise"
+school = "Evocation"
+descriptors = ["Light"]
+class_levels = { Cleric = 3 }
+summary = "V, S, DF (Initiate of Lathander 3); 1 std; Close (5-ft.-radius burst of true sunlight); Instantaneous; Reflex partial, SR Yes. Blinds creatures in burst for 1 round (Ref dazzles instead), deals 1d6/CL (max 10d6) to undead/oozes/fungi (Ref half), and destroys sunlight-vulnerable vampires on a failed save."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sword and Hammer"
+name = "Sword and Hammer"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Cleric = 4 }
+summary = "V, S, DF (Initiate of Tyr 4); 1 std; Medium (1 force longsword and 1 force warhammer); 1 round/level (D); None, SR Yes. Functions as spiritual weapon, conjuring both a force longsword (1d8 + CL/3, 19–20/x2) and force warhammer (1d8 + CL/3, x3) that attack the same target with an extra +1 flanking bonus."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sword and Hammer (Greater)"
+name = "Sword and Hammer, Greater"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Cleric = 6 }
+summary = "V, S, DF (Initiate of Tyr 6); 1 std; Medium (Large force longsword and warhammer); 1 round/level (D); None, SR Yes. Functions as sword and hammer, except both force weapons are Large (2d6 + CL/3), gain +2 flanking attack bonus, and threaten criticals as if possessing Improved Critical."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Thorn Spray"
+name = "Thorn Spray"
+school = "Transmutation"
+class_levels = { Cleric = 4, Druid = 4 }
+summary = "V, S (Initiate of Nature 4); 1 std; Close (up to 1 target/CL within 30 ft.); Instantaneous; Fortitude partial, SR Yes. Ranged attacks hurl poisoned wooden thorns dealing 1d6/CL (max 20d6) piercing damage divided among targets; struck creatures failing Fortitude are sickened for 2d4 rounds."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tree Healing"
+name = "Tree Healing"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 5, Druid = 5 }
+summary = "V, S, DF (Initiate of Nature 5); 1 std; Personal and touch (you and 1 living tree); 1 day (D); None, SR No. Meld safely inside a Large+ living tree for up to 24 hours; 8 hours inside cures 2d8 + CL HP, 2 points of ability damage in every score, and neutralizes poison and disease."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 day (D)", instantaneous = false, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Triple Mask"
+name = "Triple Mask"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Cleric = 7 }
+summary = "V, S, DF (Initiate of Cyric 7); 1 std; Medium (3 mobile shadow duplicates); 1 round/level (D); Will disbelief (if interacted with), SR No. Creates three quasi-real shadow duplicates (AC 10 + Dex, 1/4 your HP) through which you can perceive, speak, and cast spells while your real body turns invisible."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Undeath after Death"
+name = "Undeath after Death"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7 }
+summary = "V, S, M (50 gp/HD obsidian shard, Initiate of Bane 7); 10 min; Touch (willing living creature); Permanent until discharged; None, SR No. Inflicts 2 Con damage and seeds dark power so when the subject dies it immediately rises as a free-willed Crypt Spawn retaining its class abilities."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, casting_time = "longer", range = "touch", duration = "Permanent until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Understand Device"
+name = "Understand Device"
+school = "Divination"
+class_levels = { Cleric = 3 }
+summary = "V, S (Initiate of Gond 3); 1 std; Personal; 1 min/level; None, SR No. Make Disable Device and Open Lock checks untrained as if having 1/2 rank, and gain an insight bonus equal to caster level (max +15) on Disable Device and Open Lock checks."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 min./level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Moonlight"
+name = "Wall of Moonlight"
+school = "Evocation"
+descriptors = ["Good", "Light"]
+class_levels = { Cleric = 4, Druid = 4, Hathran = 4 }
+summary = "V, S (Initiate of Selune 4); 1 std; Medium (up to 1 5-ft. square/CL vertical plane); 1 round/level; None, SR Yes. Luminous wall sheds bright light, dispels <=3rd-level darkness, and deals 4d12 radiant damage to undead passing through (2d10 to evil creatures, magical beasts, and clergy of Shar or Umberlee)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wieldskill"
+name = "Wieldskill"
+school = "Divination"
+class_levels = { Cleric = 1 }
+summary = "V, S (Initiate of Gond 1); 1 std; Touch (creature touched); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants +5 competence bonus (and trained-only access) on 1 chosen skill, OR grants proficiency with 1 chosen simple/martial/exotic weapon, armor, or shield."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Spell List Extensions (Hathran, Harper Agent & Initiate Lists)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Naturewatch"
+source_book = "spell_compendium"
+class_levels = { Hathran = 0 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Camouflage"
+source_book = "spell_compendium"
+class_levels = { "Harper Agent" = 1, Hathran = 1 }
+page = 96
+
+[[spell_list_extensions]]
+spell = "Low-Light Vision"
+source_book = "spell_compendium"
+class_levels = { "Harper Agent" = 1, Hathran = 1 }
+page = 96
+
+[[spell_list_extensions]]
+spell = "Scatterspray"
+source_book = "spell_compendium"
+class_levels = { Hathran = 1 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Flame Dagger"
+source_book = "spell_compendium"
+class_levels = { Hathran = 2 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Moonbeam"
+source_book = "spell_compendium"
+class_levels = { Hathran = 2 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "One with the Land"
+source_book = "spell_compendium"
+class_levels = { Hathran = 2 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Shadow Mask"
+source_book = "spell_compendium"
+class_levels = { "Harper Agent" = 2 }
+page = 96
+
+[[spell_list_extensions]]
+spell = "Shadow Spray"
+source_book = "spell_compendium"
+class_levels = { "Harper Agent" = 2 }
+page = 96
+
+[[spell_list_extensions]]
+spell = "Warning"
+source_book = "oriental_adventures"
+class_levels = { Cleric = 2, Paladin = 2 }
+page = 80
+
+[[spell_list_extensions]]
+spell = "Anyspell"
+source_book = "spell_compendium"
+class_levels = { Cleric = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Flashburst"
+source_book = "spell_compendium"
+class_levels = { Hathran = 3 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Forceward"
+source_book = "spell_compendium"
+class_levels = { Cleric = 3, Paladin = 3 }
+page = 80
+
+[[spell_list_extensions]]
+spell = "Moon Blade"
+source_book = "spell_compendium"
+class_levels = { Cleric = 3, Druid = 3, Hathran = 3, Ranger = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Possess Animal"
+source_book = "oriental_adventures"
+class_levels = { Cleric = 3, Druid = 3 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Glory of the Martyr"
+source_book = "book_of_exalted_deeds"
+class_levels = { Cleric = 4, Paladin = 4 }
+page = 80
+
+[[spell_list_extensions]]
+spell = "Land Womb"
+source_book = "spell_compendium"
+class_levels = { Hathran = 4 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Fireward"
+source_book = "spell_compendium"
+class_levels = { Cleric = 5, Druid = 5 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Moon Path"
+source_book = "spell_compendium"
+class_levels = { Cleric = 5, Druid = 5, Hathran = 5, Ranger = 5 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Owl's Insight"
+source_book = "spell_compendium"
+class_levels = { Hathran = 5 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Anyspell (Greater)"
+source_book = "spell_compendium"
+class_levels = { Cleric = 6 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Fires of Purity"
+source_book = "spell_compendium"
+class_levels = { Hathran = 6 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Holy Star"
+source_book = "spell_compendium"
+class_levels = { Cleric = 7 }
+page = 81
+
+[[spell_list_extensions]]
+spell = "Waterspout"
+source_book = "spell_compendium"
+class_levels = { Hathran = 7 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Fierce Pride of the Beastlands"
+source_book = "spell_compendium"
+class_levels = { Hathran = 8 }
+page = 97
+
+[[spell_list_extensions]]
+spell = "Undeath's Eternal Foe"
+source_book = "spell_compendium"
+class_levels = { Cleric = 9 }
+page = 80

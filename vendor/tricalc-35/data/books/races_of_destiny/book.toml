@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "races_of_destiny"
+title = "Races of Destiny"
+zh_title = "天命种族"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/races_of_destiny/_races_of_destiny.pcc"
+includes = [
+  "races_and_variants.toml",
+  "classes_prestige.toml",
+  "feats.toml",
+  "spells_equipment_deities.toml",
+]

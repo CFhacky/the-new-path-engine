@@ -1,0 +1,2856 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Arcane Spells (148)
+# ==============================================================================
+
+[[spells]]
+id = "Absorption"
+name = "Absorption"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9, "Wu Jen" = 9 }
+summary = "V, S; 1 std; Personal; 10 min/level or until expended; None, SR No. Absorbs 1d4+6 spell levels of single-target ranged spells/rays and converts absorbed levels into slot-free casting energy."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "10 min/level or until expended", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Accuracy"
+name = "Accuracy"
+school = "Transmutation"
+class_levels = { Warmage = 1, "Wu Jen" = 1 }
+summary = "V, S, M; 1 std; Touch (1 projectile weapon or 1 thrown weapon/level); 10 min/level; Will negates (harmless, object), SR Yes (object). Doubles the touched weapon's range increment."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Aiming at the Target"
+name = "Aiming at the Target"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "S; 1 swift; Personal; Concentration (up to 20 min); None, SR No. Grants a +10 circumstance bonus on Concentration checks to maintain a previously cast concentration spell."
+page = 96
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "personal", duration = "Concentration (up to 20 min)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Fire"
+name = "Animate Fire"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { Druid = 2, "Wu Jen" = 2 }
+summary = "V, S, M; 1 full round; Close (5-ft. cube of fire); Concentration (up to 1 round/level); None, SR No. Animates a normal fire into a Small animated object with fire subtype."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Concentration (up to 1 round/level)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Water"
+name = "Animate Water"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Druid = 1, "Wu Jen" = 1 }
+summary = "V, S, M; 1 full round; Close (5-ft. cube of water); Concentration (up to 1 round/level); None, SR No. Animates water into a Small animated object with aquatic/water traits."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Concentration (up to 1 round/level)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Animate Wood"
+name = "Animate Wood"
+school = "Transmutation"
+class_levels = { Druid = 1, "Wu Jen" = 1 }
+summary = "V, S, M; 1 full round; Touch (1 Small or smaller wooden item); Concentration (up to 1 round/level); None, SR No. Animates a wooden object as an animated object (hardness 5)."
+page = 96
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Concentration (up to 1 round/level)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Anticipate Teleportation"
+name = "Anticipate Teleportation"
+school = "Abjuration"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, F (500 gp); 1 full round; Touch (5-ft./level emanation); 1 hour/level; None, SR No. Detects incoming teleportation into the aura (identifying creature count/size) and delays arrival by 1 round."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Anticipate Teleportation (Greater)"
+name = "Anticipate Teleportation (Greater)"
+school = "Abjuration"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (1,000 gp); 10 min; Touch (5-ft./level emanation); 24 hours; None, SR No. Identifies creature type, size, and count of teleporting arrivals and delays their appearance by 3 rounds."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, xp_cost = 0, casting_time = "longer", range = "touch", duration = "24 hours", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Apparition"
+name = "Apparition"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { "Wu Jen" = 2 }
+summary = "V, S, M; 1 full round; Touch; 1 round/level; Will partial, SR Yes. Masks subject's face in terrifying phantom visage; viewers within 30 ft. make Will save or become shaken/panicked."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Arc of Lightning"
+name = "Arc of Lightning"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Electricity"]
+class_levels = { Druid = 4, Sorcerer = 5, Warmage = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S, M/DF; 1 std; Close (line between 2 creatures); Instantaneous; Reflex half, SR No. Arcs 1d6 electricity damage/level (max 15d6) between two targets and everything along the line."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "electricity", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Arrow of Bone"
+name = "Arrow of Bone"
+school = "Necromancy"
+descriptors = ["Death"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (50 gp); 10 min; Touch (1 missile/thrown weapon); 8 hours or until discharged; Fortitude partial, SR Yes. Imbues projectile (+4 enhancement) to slay living target on hit (Fort negates death, deals 3d6+CL damage on save, max +20)."
+page = 97
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 0, casting_time = "longer", range = "touch", duration = "8 hours or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Assay Resistance"
+name = "Assay Resistance"
+school = "Divination"
+class_levels = { Cleric = 4, Hexblade = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 swift; Personal; 1 round/level; None, SR No. Grants a +10 bonus on caster level checks to overcome the spell resistance of one designated visible creature."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Backbiter"
+name = "Backbiter"
+school = "Necromancy"
+class_levels = { Hexblade = 1, Sorcerer = 1, Wizard = 1, "Wu Jen" = 1 }
+summary = "V, S, F; 1 std; Close (1 wooded-hafted or two-handed weapon); 1 round/level or until discharged; Will negates (object), SR Yes (object). Next melee attack made with the weapon strikes its own wielder instead."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bands of Steel"
+name = "Bands of Steel"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Medium (1 Medium or smaller creature); 1 round/level; Reflex partial, SR No. Metallic bands immobilize/paralyze target on failed Reflex save (entangled on save; Str/Escape Artist DC 18 + spell mod to break free)."
+page = 98
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blackfire"
+name = "Blackfire"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M; 1 std; Medium (ray); 1 round/level; Fortitude negates (spread Reflex), SR Yes. Ranged touch ray engulfs target in cold black flames dealing 1d4 Con drain/round and nauseating it (Fort negates each round; spreads to adjacent creatures)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blades of Fire"
+name = "Blades of Fire"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { Ranger = 2, Sorcerer = 2, Warmage = 2, Wizard = 2 }
+summary = "V; 1 swift; Touch (up to 2 wielded melee weapons); 1 round; None, SR No. Wielded melee weapons deal +1d8 extra fire damage on hits for 1 round."
+page = 99
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "touch", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blast of Flame"
+name = "Blast of Flame"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; 60-ft. cone-shaped burst; Instantaneous; Reflex half, SR No. Conjured gout of fire deals 1d6 fire damage/level (max 10d6)."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blink (Greater)"
+name = "Blink (Greater)"
+school = "Transmutation"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Personal; 1 round/level (D); None, SR No. Controlled ethereal blinking: 50% miss chance on incoming attacks, zero own miss chance or spell failure, ready ethereal avoidance against area/targeted effects."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Blistering Radiance"
+name = "Blistering Radiance"
+school = "Evocation"
+descriptors = ["Fire", "Light"]
+class_levels = { Cleric = 5, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Long (50-ft.-radius spread); 1 round/level; Fortitude negates (dazzle) & Reflex half (fire), SR Yes. Stationary blazing orb dazzles sighted creatures and deals 2d6 fire damage/round across a 50-ft. spread."
+page = 99
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Body Outside Body"
+name = "Body Outside Body"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Wu Jen" = 7 }
+summary = "V, S, M; 1 std; 10 ft.; 1 minute (D); None, SR No. Creates 1 physical duplicate per 5 CL (1/4 current hp, same feats/skills/attacks, cannot cast spells or use magic items; caster takes 10 damage per slain duplicate)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 minute (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Brilliant Blade"
+name = "Brilliant Blade"
+school = "Transmutation"
+class_levels = { Cleric = 8, Sorcerer = 6, Wizard = 6 }
+summary = "V; 1 std; Close (1 weapon or 50 projectiles); 1 min/level; Will negates (harmless, object), SR Yes (object). Sheds 20-ft. bright light and ignores armor and shield bonuses to AC (as brilliant energy)."
+page = 100
+profile = { verbal = true, somatic = false, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Burning Blood"
+name = "Burning Blood"
+school = "Necromancy"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Medium (1 living creature with blood); 1 round/level; Fortitude partial, SR Yes. Boils target's blood for 1d8 acid + 1d8 fire damage/round and restricts target to a single move action each round failed."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Chameleon"
+name = "Chameleon"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Druid = 2, "Wu Jen" = 2 }
+summary = "V, S, M; 1 full round; Touch; 1 hour/level; None (harmless), SR Yes (harmless). Grants a +10 competence bonus on Hide checks as skin/clothing shifts to match surroundings."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Cloud Chariot"
+name = "Cloud Chariot"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Water"]
+class_levels = { "Wu Jen" = 8 }
+summary = "V, S, M; 1 std; Touch (you + 1 willing Medium creature/2 levels); 10 minutes (D); None, SR No. Rides a high-speed cloud at 10 miles/minute (fly 6,000 ft./round, 50% concealment)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "unknown", duration = "10 minutes (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Cobra's Breath"
+name = "Cobra's Breath"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 1 }
+summary = "S, M; 1 std; 10-ft. cone-shaped burst; Instantaneous; Fortitude negates, SR No. Spit venomous mist dealing 1d3 Constitution damage (initial only, Fort negates)."
+page = 101
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Commune with Greater Spirit"
+name = "Commune with Greater Spirit"
+school = "Divination"
+class_levels = { "Wu Jen" = 7 }
+summary = "V, S, M (25 gp), XP (100 XP); 10 min; 10 ft.; 1 min/level; None, SR No. Contacts a greater spirit (>8 HD) to answer up to 1 question/level accurately."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 25, xp_cost = 100, casting_time = "longer", range = "fixed", fixed_range_feet = 10, duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Commune with Lesser Spirit"
+name = "Commune with Lesser Spirit"
+school = "Divination"
+class_levels = { "Wu Jen" = 3 }
+summary = "V, S, M (10 gp); 10 min; 10 ft.; 1 min/level; None, SR No. Contacts a local lesser spirit (<=8 HD) to answer 1 yes/no or brief question per 2 caster levels."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 10, xp_cost = 0, casting_time = "longer", range = "fixed", fixed_range_feet = 10, duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Corpse Candle"
+name = "Corpse Candle"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 3, Wizard = 3, "Wu Jen" = 3 }
+summary = "S, M; 1 std; Close; 1 min/level (D); None, SR No. Ghostly hand bears a 5-ft. candle revealing invisible creatures, outlining ethereal/incorporeal foes (reducing incorporeal miss chance), and granting +2 saves vs. death/ghost attacks."
+page = 101
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Creeping Darkness"
+name = "Creeping Darkness"
+school = "Evocation"
+descriptors = ["Darkness"]
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M; 1 std; Medium (20-ft.-radius cloud); 3 rounds/level; None, SR No. Amorphous darkness cloud (20% concealment, blocks darkvision) moves 20 ft./round as directed and carries sound/sight back to caster."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "3 rounds/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dancing Blade"
+name = "Dancing Blade"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M; 1 full round; Close (1 unattended sword); 1 round/level; None, SR No. Animates a sword to fight adjacent to an ally using caster's BAB + Int/Cha mod (flanks and threatens squares)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Darkvision (Mass)"
+name = "Darkvision (Mass)"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; 10-ft.-radius burst centered on you; 1 hour/level; Will negates (harmless), SR Yes (harmless). Grants caster and all allies within 10 ft. darkvision out to 60 ft."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Decapitating Scarf"
+name = "Decapitating Scarf"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 7 }
+summary = "V, S, F; 1 std; Close (1 creature with discernible head); Instantaneous; Fortitude partial, SR No. Razor-stiffened silk scarf makes ranged touch attack: slays target on failed Fort save (or deals 4d6 + 1/CL slashing damage on save/vorpal-immune)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Defenestrating Sphere"
+name = "Defenestrating Sphere"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, F (100 gp); 1 std; Medium (2-ft. sphere); 1 round/level (D); Fortitude partial, SR Yes. Swirling air sphere (move action 30 ft.) deals 3d6 wind damage on ranged touch and hurls Medium or smaller target 1d8 x 10 ft. upward/outward toward nearest window/drop."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Discern Shapechanger"
+name = "Discern Shapechanger"
+school = "Divination"
+class_levels = { Sorcerer = 3, Wizard = 3, "Wu Jen" = 3 }
+summary = "V, S, M; 1 full round; Personal; 1 round/level; None, SR No. Concentrating as a standard action reveals the true form of disguised, transmuted, or shapechanging creatures within 60 ft."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Duelward"
+name = "Duelward"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Personal; 1 round/level or until discharged; None, SR No. Grants +4 competence on Spellcraft to identify spells; enables 1 immediate-action counterspell before discharging."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Earthbolt"
+name = "Earthbolt"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { "Wu Jen" = 3 }
+summary = "V, S; 1 std; Close (line along ground); Instantaneous; Reflex half, SR Yes. Erupting trench of earth and stone deals 1d6 bludgeoning damage/level (max 10d6) along a ground-bound Close line."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Earthen Grasp"
+name = "Earthen Grasp"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Close; 2 rounds/level; None, SR Yes. Medium earthen arm (AC 15, hardness 4, 3 hp/CL, Str 14 + 2 per 3 CL) attacks and grapples adjacent foes (1d6 + Str lethal/nonlethal)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "2 rounds/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elemental Burst"
+name = "Elemental Burst"
+school = "Evocation"
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S; 1 std; Close (10-ft.-radius burst); Instantaneous; Reflex half or negates, SR Yes. Detonates wood/fire/water/stone/air material: deals 1d8 piercing (wood/stone), 1d8 fire, knock-prone wave (water), or blinding dust (air)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elemental Ward"
+name = "Elemental Ward"
+school = "Abjuration"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M; 1 std; 60-ft.-radius emanation centered on you; 1 min/level (D); Will negates, SR Yes. Repels elementals of a chosen subtype (Air, Earth, Fire, or Water) out of a 60-ft. ward."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Emerald Flame Fist"
+name = "Emerald Flame Fist"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Touch; 1 round/level (D); Fortitude partial, SR Yes. Engulfs your hand in green flame: melee touch deals 3d6 + 1/CL fire damage (max +20) and ignites target for 2d6 fire/round until saved."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Energy Immunity"
+name = "Energy Immunity"
+school = "Abjuration"
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 7, Wizard = 7, "Wu Jen" = 7 }
+summary = "V, S; 1 std; Touch; 24 hours; None (harmless), SR Yes (harmless). Grants complete immunity to one chosen energy type (acid, cold, electricity, fire, or sonic)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "24 hours", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Enhance Familiar"
+name = "Enhance Familiar"
+school = "Universal"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch (your familiar); 1 hour/level; None (harmless), SR Yes (harmless). Grants your familiar +2 competence on attacks/saves/damage and +2 dodge bonus to AC."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Entangling Scarf"
+name = "Entangling Scarf"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 2 }
+summary = "V, S, F; 1 std; Close (1 creature); 1 round/level; Reflex negates, SR No. Lengthened scarf entangles target (-2 attack, -4 Dex, half speed; DC 20 Str/Escape Artist to break free) and anchors it if held."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Familiar Pocket"
+name = "Familiar Pocket"
+school = "Universal"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Touch (pocketed garment/bag); 1 hour/level (D); None, SR No. Turns a pocket into a breathable extradimensional shelter granting total cover to a Tiny or smaller familiar (free action entry/exit)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fiendform"
+name = "Fiendform"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M; 1 std; Personal; 1 min/level (D); None, SR No. Assume form of any summonable fiendish animal/vermin/outsider from summon monster I–IV, gaining its Outsider type, DR, resistances, SR, and supernatural/spell-like abilities."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fiery Eyes"
+name = "Fiery Eyes"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S; 1 std; Personal; 1 min/level; Reflex negates (ignite), SR No. Beams of fire from eyes illuminate 5 ft. and ignite unattended combustibles or deal 1d6 fire damage on focused gaze (3 rounds concentration)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Finding the Center"
+name = "Finding the Center"
+school = "Abjuration"
+class_levels = { "Wu Jen" = 8 }
+summary = "S; 1 swift; Personal; 10 minutes; None, SR No. Automatically maintains concentration on one previously cast spell without spending standard actions each round."
+page = 106
+profile = { verbal = false, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "swift", range = "personal", duration = "10 minutes", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fire Breath"
+name = "Fire Breath"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Wu Jen" = 5 }
+summary = "V, S; 1 std; Personal; 1 round/level; Reflex half (breath), SR Yes. Exhale a 15-ft. cone of fire as a standard action once per round dealing 1d8 fire damage/2 levels (max 5d8; Reflex half)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fire Shield (Mass)"
+name = "Fire Shield (Mass)"
+school = "Evocation"
+descriptors = ["Fire", "Cold"]
+class_levels = { Sorcerer = 5, Warmage = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Close (allies <=30 ft. apart); 1 round/level (D); Will negates (harmless), SR Yes (harmless). Wards multiple allies in warm or chill fire shield (1d6 + 1/CL retaliatory fire/cold damage, max +15, and half damage from opposing energy)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true }, harmless_or_willing = true, targets_creatures = true, variable_numeric_effect = true, widenable = false, targeting = { living_only = false, allied_only = true, creature_types = [], max_pair_distance_feet = 30, choices = ["warm", "chill"], requires_willing = false } }
+
+[[spells]]
+id = "Fire Shuriken"
+name = "Fire Shuriken"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Assassin = 2, "Wu Jen" = 2 }
+summary = "V, S, M; 1 std; 0 ft. (1 fiery shuriken/3 levels); Instantaneous; None, SR Yes. Conjures proficient magical shuriken dealing 3d6 fire damage each (crit 19–20/x2; vanish if not thrown on your turn)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 0, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fire Wings"
+name = "Fire Wings"
+school = "Transmutation"
+descriptors = ["Fire"]
+class_levels = { "Wu Jen" = 3 }
+summary = "V, S, M, F; 1 full round; Personal; 10 min/level (D); None, SR No. Transforms arms into wings of flame: fly 60 ft. (good), unarmed wing buffets deal 2d6 fire damage (cannot hold items or cast somatic spells unless Still)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fireburst"
+name = "Fireburst"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 2, Warmage = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; 5-ft.-radius burst centered on you; Instantaneous; Reflex half, SR Yes. Deals 1d8 fire damage/level (max 5d8) to all adjacent creatures without harming caster."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 5, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fireburst (Greater)"
+name = "Fireburst (Greater)"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 5, Warmage = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; 10-ft.-radius burst centered on you; Instantaneous; Reflex half, SR Yes. Deals 1d8 fire damage/level (max 15d8) to all other creatures within 10 ft. of caster."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fist of Stone"
+name = "Fist of Stone"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 1, Warmage = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Personal; 1 minute (D); None, SR No. Grants +6 enhancement bonus to Strength for attacks/grapples/Str checks and one natural slam attack (1d6 + Str)."
+page = 107
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 minute (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Flensing"
+name = "Flensing"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M; 1 std; Close (1 corporeal living creature); Up to 4 rounds; Fortitude partial, SR Yes. Strips flesh in up to 4 rounds of agony: each round deals 2d6 damage + 1d6 Cha & 1d6 Con trauma (Fort halves damage, negates ability damage, and ends spell)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Up to 4 rounds", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fly (Mass)"
+name = "Fly (Mass)"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F; 1 std; Close (1 creature/level <=30 ft. apart); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants each subject a 60-ft. fly speed (40 ft. in medium/heavy armor) with good maneuverability."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Force Whip"
+name = "Force Whip"
+school = "Evocation"
+descriptors = ["Sonic", "Mind-Affecting"]
+class_levels = { Bard = 2, "Wu Jen" = 2 }
+summary = "V, S, M; 1 std; 0 ft.; 1 round/level (D); Will negates (animals), SR No. Wields a cracking force whip (15-ft. reach, proficient): repels animals/magical beasts on failed Will save or makes melee attacks/trips as a +1 whip."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, energy = "sonic", defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Fortify Familiar"
+name = "Fortify Familiar"
+school = "Universal"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Touch (your familiar); 1 hour/level; None (harmless), SR Yes (harmless). Grants familiar +2 natural armor, 2d8 temporary hp, and 25% fortification against critical hits and sneak attacks."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Freezing Fog"
+name = "Freezing Fog"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium (20-ft. radius, 20 ft. high); 1 min/level; Reflex negates (slip), SR No. Solid fog obscures sight, limits speed to 5 ft., deals 1d6 cold damage/round, and coats surfaces as grease (-2 attack/AC, Reflex or fall prone)."
+page = 108
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "cold", defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ghost Light"
+name = "Ghost Light"
+school = "Necromancy"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S, M; 1 std; Medium; Concentration; Will negates (fear), SR Yes. Pale green corpse-light causes creatures within 30 ft. to become shaken (panicked if <=2 HD) on a failed Will save."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Concentration", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ghostform"
+name = "Ghostform"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S; 1 std; Personal; 1 round/level (D); None, SR No. Grants the Incorporeal subtype (+Cha deflection AC, pass through solid walls, 50% miss chance vs. magic weapons, cast spells normally across incorporeal boundary)."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Giant Size"
+name = "Giant Size"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 7 }
+summary = "V, S, M; 1 full round; Personal; 1 minute; None, SR No. Grow to Huge (CL 7+), Gargantuan (CL 13+), or Colossal (CL 16+), gaining +16/+24/+32 size Str, -2 Dex, +4/+8/+12 Con, and +4/+7/+12 natural armor."
+page = 109
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "1 minute", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Hail of Stone"
+name = "Hail of Stone"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth"]
+class_levels = { Warmage = 1, "Wu Jen" = 1 }
+summary = "V, S, M (5 gp jade); 1 full round; Medium (5-ft.-radius, 40-ft.-high cylinder); Instantaneous; None, SR Yes. Rains conjured stones dealing 1d4 bludgeoning damage/level (max 5d4) with no saving throw."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 5, xp_cost = 0, casting_time = "longer", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true }, affects_objects = true, targets_creatures = true, variable_numeric_effect = true, damage_kind = { kind = "untyped" }, damage = { dice = "min(CASTERLEVEL,5)", die_sides = 4, flat = "0", packets = "1", area = true } }
+
+[[spells]]
+id = "Heart Ripper"
+name = "Heart Ripper"
+school = "Necromancy"
+class_levels = { Assassin = 4, "Wu Jen" = 4 }
+summary = "V, S; 1 std; Close (living creatures <=30 ft. apart, max HD = CL); Instantaneous; Fortitude negates, SR Yes. Tears out hearts of corporeal living targets: instant death on failed Fortitude save (creatures >CL HD or heartless are immune)."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Heart of Stone"
+name = "Heart of Stone"
+school = "Necromancy"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (5,000 gp jade heart), XP (1,000 XP); 1 hour; Personal; 1 year; None, SR No. Exchanges living heart with carved jade heart: grants DR 5/- and energy resistance 5 (acid, cold, electricity, fire), while halving natural/magical healing."
+page = 110
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 5000, xp_cost = 1000, casting_time = "longer", range = "personal", duration = "1 year", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Ice Blast"
+name = "Ice Blast"
+school = "Evocation"
+descriptors = ["Cold"]
+class_levels = { "Wu Jen" = 2 }
+summary = "S, M; 1 std; 30-ft. cone-shaped burst; Instantaneous; Fortitude partial, SR Yes. Deals 1d6 cold damage/2 levels (max 10d6) and fatigues targets for 1 minute on failed Fortitude save."
+page = 110
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "cold", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ice Knife"
+name = "Ice Knife"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Assassin = 2, Warmage = 2, "Wu Jen" = 2 }
+summary = "S, M; 1 std/full round; Long (1 icy shard); Instantaneous; Fortitude half (Dex) / Reflex negates (splash), SR Yes. Ranged attack (+2 caster stat attack bonus) deals 2d8 cold + 2 Dex damage on hit, or bursts in 10-ft. radius for 1d8 cold on miss."
+page = 112
+profile = { verbal = false, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "long", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "cold", defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Illusory Pit"
+name = "Illusory Pit"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 full round; Medium (one 10-ft. cube/level); Concentration + 1 round/level; Will disbelief, SR Yes. Creatures entering area believe they plummet endlessly: stunned/prone screaming on failed Will save until spell ends or damaged."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Concentration + 1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Imbue Familiar with Spell Ability"
+name = "Imbue Familiar with Spell Ability"
+school = "Universal"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Touch (your familiar); 1 hour/level (D); Will negates (harmless), SR Yes (harmless). Transfers up to 1 prepared/known spell per 3 CL (max level = 1/3 CL, cap 5th) to your familiar to cast using your slots."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Internal Fire"
+name = "Internal Fire"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Wu Jen" = 9 }
+summary = "V, S, F; 1 full round; Medium (up to 1 HD/level of creatures <=20 ft. apart); Instantaneous; Fortitude partial, SR Yes. Ignites targets from within: failed Fort save slays creatures silently in ash (6d6 + 1/CL fire damage on successful save)."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Iron Scarf"
+name = "Iron Scarf"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S, F; 1 std; Close (1 creature); Instantaneous; None, SR No. Hurled scarf hardens like iron: ranged attack (1d20 + CL + Int/Cha mod) deals 1d8 + 1/2 CL bludgeoning damage (max +5)."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Kiss of the Toad"
+name = "Kiss of the Toad"
+school = "Necromancy"
+class_levels = { "Wu Jen" = 2 }
+summary = "V, S, F; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Melee touch inflicts lethal contact venom (initial 1d6 Con, secondary unconsciousness + 1d6 Con 1 minute later; Fort negates each)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Leomund's Hidden Lodge"
+name = "Leomund's Hidden Lodge"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F; 10 min; Close (20-ft.-square cottage); 24 hours (D); None, SR No. Conjures a sturdy camouflaged dwelling blending into natural terrain (+10 Survival DC to spot; secure doors/shutters and hearth)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "24 hours (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Lightning Blade"
+name = "Lightning Blade"
+school = "Evocation"
+descriptors = ["Electricity"]
+class_levels = { "Wu Jen" = 2 }
+summary = "V, S; 1 std; 0 ft.; 1 minute or until discharged; None (melee) or Reflex half (bolt), SR Yes. Wield a crackling blade of electricity: make melee touch attacks (1d6/2 CL, max 10d6) or discharge as a 30-ft. lightning line (1d6/CL, max 10d6)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 minute or until discharged", instantaneous = false, discharged = true, ranged_touch = false, hit_point_damage = true, energy = "electricity", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Low-Light Vision"
+name = "Low-Light Vision"
+school = "Transmutation"
+class_levels = { Assassin = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, M; 1 std; Touch; 1 hour/level; Will negates (harmless), SR Yes (harmless). Grants touched creature low-light vision (see twice as far in starlight, moonlight, and torchlight)."
+page = 113
+profile = { verbal = true, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Mage Armor (Greater)"
+name = "Mage Armor (Greater)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (25 gp platinum); 1 std; Touch; 1 hour/level (D); Will negates (harmless), SR No. Force field grants touched subject a +6 armor bonus to AC (applies against incorporeal touch attacks; zero ACP/ASF)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 25, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Magnetism"
+name = "Magnetism"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 3 }
+summary = "V, S, M; 1 std; Close (ray); Concentration (up to 1 round/level); None (unattended) or disarm/Str check, SR No. Magnetic ray pulls ferrous metal objects (up to 25 lb./CL) or disarms/drags metal-armored creatures toward your hand."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Concentration (up to 1 round/level)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Melt"
+name = "Melt"
+school = "Evocation"
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S, M; 1 std; Close; Instantaneous; None or Fortitude half, SR Yes (creatures). Melts 5-ft. cube of ice or 10-ft. cube of snow/level, or deals 2 points of damage/level (max 20) to cold/ice creatures (Fortitude half)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Metal Skin"
+name = "Metal Skin"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 5 }
+summary = "V, S, M; 1 std; Touch; 1 min/level; None, SR Yes (harmless). Turns skin to articulated steel: grants +8 natural armor bonus and imposes a -2 Dexterity penalty."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Minute Form"
+name = "Minute Form"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 8 }
+summary = "V, S, M; 1 full round; Personal; 1 minute (D); None, SR No. Shrink to Fine size (+8 size AC/attack, +16 Hide, -10 Str [min 1], +6 Dex, squeeze through 1-inch cracks)."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "personal", duration = "1 minute (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Acid"
+name = "Orb of Acid"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; Fortitude partial, SR No. Ranged touch orb deals 1d6 acid damage/level (max 15d6) and sickens living target for 1 round on failed Fortitude save."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "acid", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Acid (Lesser)"
+name = "Orb of Acid (Lesser)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 1, Warmage = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; None, SR No. Ranged touch orb deals 1d8 acid damage + 1d8 per 2 levels beyond 1st (max 5d8 at 9th)."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "acid", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Cold"
+name = "Orb of Cold"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; Fortitude partial, SR No. Ranged touch orb deals 1d6 cold damage/level (max 15d6) and blinds living target for 1 round on failed Fortitude save."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "cold", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Cold (Lesser)"
+name = "Orb of Cold (Lesser)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Cold"]
+class_levels = { Sorcerer = 1, Warmage = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; None, SR No. Ranged touch orb deals 1d8 cold damage + 1d8 per 2 levels beyond 1st (max 5d8 at 9th)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "cold", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Electricity"
+name = "Orb of Electricity"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; Fortitude partial, SR No. Ranged touch orb deals 1d6 electricity damage/level (max 15d6) and entangles metal-armored target for 1 round on failed Fortitude save."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "electricity", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Electricity (Lesser)"
+name = "Orb of Electricity (Lesser)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Electricity"]
+class_levels = { Sorcerer = 1, Warmage = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; None, SR No. Ranged touch orb deals 1d8 electricity damage + 1d8 per 2 levels beyond 1st (max 5d8 at 9th)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "electricity", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Fire"
+name = "Orb of Fire"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; Fortitude partial, SR No. Ranged touch orb deals 1d6 fire damage/level (max 15d6) and dazes living target for 1 round on failed Fortitude save."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "fire", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Fire (Lesser)"
+name = "Orb of Fire (Lesser)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Fire"]
+class_levels = { Sorcerer = 1, Warmage = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; None, SR No. Ranged touch orb deals 1d8 fire damage + 1d8 per 2 levels beyond 1st (max 5d8 at 9th)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "fire", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Force"
+name = "Orb of Force"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S; 1 std; Medium (1 orb); Instantaneous; None, SR No. Ranged touch orb of pure force deals 1d6 force damage/level (max 10d6; affects incorporeal targets)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Sound"
+name = "Orb of Sound"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Sonic"]
+class_levels = { Sorcerer = 4, Warmage = 4, Wizard = 4 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; Fortitude partial, SR No. Ranged touch orb deals 1d4 sonic damage/level (max 15d4) and deafens target for 1 round on failed Fortitude save."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "sonic", defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Orb of Sound (Lesser)"
+name = "Orb of Sound (Lesser)"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Sonic"]
+class_levels = { Sorcerer = 1, Warmage = 1, Wizard = 1 }
+summary = "V, S; 1 std; Close (1 orb); Instantaneous; None, SR No. Ranged touch orb deals 1d6 sonic damage + 1d6 per 2 levels beyond 1st (max 5d6 at 9th)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, energy = "sonic", defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Otiluke's Dispelling Screen"
+name = "Otiluke's Dispelling Screen"
+school = "Abjuration"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close (10-ft. sq./level wall or 1-ft./level sphere); 1 min/level (D); None, SR No. Violet energy screen subjects passing creatures, unattended items, and spell effects to targeted dispel magic (max +10)."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Otiluke's Dispelling Screen (Greater)"
+name = "Otiluke's Dispelling Screen (Greater)"
+school = "Abjuration"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M; 1 std; Close (10-ft. sq./level wall or 1-ft./level sphere); 1 min/level (D); None, SR No. Violet screen subjects passing creatures, unattended items, and spell effects to greater dispel magic (max +20)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Pain"
+name = "Pain"
+school = "Necromancy"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M; 1 std; Medium (up to 1 HD/level of creatures <=20 ft. apart); 1 min/level; Fortitude partial, SR Yes. Wracking spasms deal 2d4 nonlethal damage and impose -4 Str and -4 Dex (-2 on successful Fortitude save)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantasmal Assailants"
+name = "Phantasmal Assailants"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { Hexblade = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (1 living creature); Instantaneous; Will disbelief then Fortitude half, SR Yes. Nightmare attackers deal 8 Wisdom damage and 8 Dexterity damage (Will negates, Fort halves to 4 Wis / 4 Dex)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Poison Needles"
+name = "Poison Needles"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M; 1 std; Close (1 creature); Instantaneous; Fortitude negates (poison), SR Yes. Fires 1 poisoned pine needle/2 levels (max 5, ranged attack): each deals 1d4 piercing plus poison (1d3 Con/1d3 Con)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Prismatic Ray"
+name = "Prismatic Ray"
+school = "Evocation"
+class_levels = { Sorcerer = 5, Warmage = 5, Wizard = 5 }
+summary = "V, S; 1 std; Medium (ray); Instantaneous; Saving throw varies by color, SR Yes. Ranged touch ray blinds <=6 HD creatures for 2d4 rounds and strikes target with 1 random prismatic spray color (1d8)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = true, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Programmed Amnesia"
+name = "Programmed Amnesia"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (500 gp); 10 min; Close (1 living creature); Permanent; Will negates, SR Yes. Erases, rewrites, implants, or personality-reprograms all or selected memories of target permanently."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "longer", range = "close", duration = "Permanent", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Protection from Charm"
+name = "Protection from Charm"
+school = "Abjuration"
+class_levels = { "Wu Jen" = 2 }
+summary = "V, S, M; 1 std; Touch; 1 round/level; Will negates (harmless), SR Yes (harmless). Grants +4 resistance bonus (or immunity vs. charm subschool) against charm and compulsion effects."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Rain of Needles"
+name = "Rain of Needles"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 2 }
+summary = "V, S, M; 1 std; Close (up to 1 creature/level <=20 ft. apart); Instantaneous; None, SR Yes. Volley of iron needles makes ranged attack rolls (using caster's BAB + Int/Cha) dealing 1d6+1 piercing damage per target."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Reanimation"
+name = "Reanimation"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { "Wu Jen" = 7 }
+summary = "V, S, M, F; 1 full round; Touch (dead body); 1 day/level; None, SR Yes (harmless). Restores basic life and speech to a corpse at 1 hp (disabled, cannot fight or cast spells; preserves soul for later raise dead)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 day/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Reaving Dispel"
+name = "Reaving Dispel"
+school = "Abjuration"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Medium (target or 20-ft. burst); Instantaneous; Will negates (seizure), SR No. Functions as greater dispel magic (max +20); on targeted dispel, seize control of or steal dispelled beneficial spells for yourself."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Reciprocal Gyre"
+name = "Reciprocal Gyre"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (1 creature or object); Instantaneous; Will half then Fortitude negates (daze), SR No. Feedback loop deals 1d12 damage per active spell/SLA affecting target (max 25d12; Will halves, second Fort save or dazed 1d6 rounds)."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Refusal"
+name = "Refusal"
+school = "Abjuration"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (two 10-ft. squares/level); 1 hour/level; Will negates, SR Yes. Wards area so unauthorized spellcasters or creatures with SLAs cannot enter unless they pass a Will save penalized by their highest spell level."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Repair Critical Damage"
+name = "Repair Critical Damage"
+school = "Transmutation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S; 1 std; Touch (1 construct); Instantaneous; None, SR No. Repairs 4d8 + caster level (max +20) points of damage to a touched construct."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Repair Light Damage"
+name = "Repair Light Damage"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Touch (1 construct); Instantaneous; None, SR No. Repairs 1d8 + caster level (max +5) points of damage to a touched construct."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Repair Minor Damage"
+name = "Repair Minor Damage"
+school = "Transmutation"
+class_levels = { Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Touch (1 construct); Instantaneous; None, SR No. Repairs 1 point of damage to a touched construct."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Repair Moderate Damage"
+name = "Repair Moderate Damage"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (1 construct); Instantaneous; None, SR No. Repairs 2d8 + caster level (max +10) points of damage to a touched construct."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Repair Serious Damage"
+name = "Repair Serious Damage"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Touch (1 construct); Instantaneous; None, SR No. Repairs 3d8 + caster level (max +15) points of damage to a touched construct."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Resist Energy (Mass)"
+name = "Resist Energy (Mass)"
+school = "Abjuration"
+class_levels = { Cleric = 3, Druid = 3, Sorcerer = 4, Wizard = 4, "Wu Jen" = 4 }
+summary = "V, S, DF; 1 std; Close (1 creature/level <=30 ft. apart); 10 min/level; Fortitude negates (harmless), SR Yes (harmless). Grants multiple creatures resistance 10 (20 at CL 7th, 30 at CL 11th) to one chosen energy type."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "10 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Resonating Bolt"
+name = "Resonating Bolt"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 4, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; 60-ft. line; Instantaneous; Reflex half, SR Yes. Sonic bolt deals 1d4 sonic damage/level (max 10d4) to creatures and unattended objects (bypasses hardness; shatters brittle barriers)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "sonic", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Ring of Blades"
+name = "Ring of Blades"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 3, Warmage = 3 }
+summary = "V, S, M; 1 std; Personal; 1 min/level; None, SR No. Whirling silver/cold-iron/steel blades (aligned to caster) automatically deal 1d6 + CL (max +10) slashing damage each round to all adjacent creatures."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Scales of the Lizard"
+name = "Scales of the Lizard"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S, F; 1 std; Personal; 1 min/level; None, SR No. Toughens skin to grant +2 enhancement to natural armor (+3 at CL 6th, +4 at CL 9th, +5 at CL 12th)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Secret Signs"
+name = "Secret Signs"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { "Wu Jen" = 1 }
+summary = "F; 1 std; Close (1 intelligent creature); 1 round; None (harmless), SR Yes (harmless). Convey a silent, gesture-hidden message of up to 25 words understood by target regardless of shared language."
+page = 121
+profile = { verbal = false, somatic = false, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Servant Horde"
+name = "Servant Horde"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S, M; 1 std; Close; 1 hour/level; None, SR No. Conjures 2d6 + 1/level (max +15) unseen servants simultaneously."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Shadow Binding"
+name = "Shadow Binding"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (10-ft.-radius burst); 1 round/level; Will negates, SR Yes. Ribbonlike shadows entangle creatures in burst (immobilized in place; standard action Str or Escape Artist DC = spell DC to break free)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sign of Sealing"
+name = "Sign of Sealing"
+school = "Abjuration"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (100 gp crushed emerald); 1 full round; Close (door/chest/portal <=30 sq. ft./level); Permanent; Reflex half, SR No. Seals portal (+10 break DC, Knock fails) and blasts anyone forcing it open for 1d4 force damage/level (max 10d4) in 30-ft. cone."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "full_round", range = "close", duration = "Permanent", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Sign of Sealing (Greater)"
+name = "Sign of Sealing (Greater)"
+school = "Abjuration"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (500 gp crushed emerald); 10 min; Close (portal/open space <=30 sq. ft./level); Permanent; Reflex half, SR No. Reinforces portal (+10 hardness, +2 hp/CL, +10 break DC) and blasts intruders for 1d6 force damage/level (max 20d6)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 500, xp_cost = 0, casting_time = "longer", range = "close", duration = "Permanent", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Smoke Ladder"
+name = "Smoke Ladder"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 1 }
+summary = "V, S, F; 1 full round; Touch; 1 min/level (D); None, SR No. Shapes fire smoke into a weightless ladder up to 10 ft./level long (supports up to 200 lb.; climb at normal speed)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Snake Darts"
+name = "Snake Darts"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, F; 1 std; Medium (1 or 2 targets); Instantaneous; Fortitude partial (poison), SR Yes. Two tattoo snakes strike 1 or 2 targets automatically, each dealing 3d6 piercing damage plus poison (1d6 Con/1d6 Con; return to tattoo next round)."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sphere of Ultimate Destruction"
+name = "Sphere of Ultimate Destruction"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M; 1 std; Medium (2-ft. black sphere); 1 round/level (D); Fortitude partial, SR Yes. Move-action 30-ft. black void sphere makes ranged touch attacks disintegrating struck target for 2d6/level damage (max 40d6; 5d6 on Fort save)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spirit Binding"
+name = "Spirit Binding"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { "Wu Jen" = 6 }
+summary = "V, S; 10 min; Close (up to 16 HD of spirits); Instantaneous; Will negates, SR Yes. Calls and binds elemental, fey, or spirit outsiders up to 16 HD to perform a negotiated service (as planar binding)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spirit Binding (Greater)"
+name = "Spirit Binding (Greater)"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { "Wu Jen" = 8 }
+summary = "V, S; 10 min; Close (up to 32 HD of spirits); Instantaneous; Will negates, SR Yes. Calls and binds spirits totaling up to 32 HD to perform a negotiated service (as greater planar binding)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spirit Binding (Lesser)"
+name = "Spirit Binding (Lesser)"
+school = "Conjuration"
+subschool = "Calling"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S; 10 min; Close (1 spirit up to 8 HD); Instantaneous; Will negates, SR Yes. Calls and binds one spirit of up to 8 HD to perform a negotiated service (as lesser planar binding)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "close", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spirit Needle"
+name = "Spirit Needle"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 6 }
+summary = "V, S, F; 1 std; Close (1 incorporeal/spirit creature); 1 round/level; None, SR Yes. Silver needle strikes spirit on ranged attack: deals 1d6 piercing, blocks ethereal/astral jaunting, and strips incorporeality for spell duration."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Spirit Self"
+name = "Spirit Self"
+school = "Necromancy"
+class_levels = { "Wu Jen" = 5 }
+summary = "V, S, M; 1 std; Personal; 1 min/level (D); None, SR No. Project incorporeal spirit out of stationary body (fly 40 ft. perfect, cast non-material spells as ghost touch/transdimensional; body remains helpless)."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spiritwall"
+name = "Spiritwall"
+school = "Necromancy"
+descriptors = ["Fear", "Mind-Affecting"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Medium (10-ft. sq./level wall or 1-ft./level sphere); 1 min/level; Will negates (fear) & Fortitude negates (negative level), SR No. Groaning spirit barrier causes creatures within 60 ft. to flee 1d4 rounds (Will negates); touching/crossing deals 1d10 damage + 1 negative level."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 0, duration = "1 min/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Steam Breath"
+name = "Steam Breath"
+school = "Evocation"
+descriptors = ["Fire"]
+class_levels = { "Wu Jen" = 3 }
+summary = "V, S, M; 1 full round; 30-ft. cone-shaped burst; Instantaneous; Reflex half, SR Yes. Superheated steam cone deals 1d6 fire damage/level (max 10d6; works underwater)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Stony Grasp"
+name = "Stony Grasp"
+school = "Transmutation"
+descriptors = ["Earth"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close; 1 round/level; None, SR Yes. Animates a Medium stone arm (AC 18, hardness 8, 4 hp/CL, Str 14 + 2 per 3 CL) from earth/rock/stone to grapple and pin adjacent foes."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Elemental Monolith"
+name = "Summon Elemental Monolith"
+school = "Conjuration"
+subschool = "Summoning"
+class_levels = { Cleric = 9, Druid = 9, Sorcerer = 9, Wizard = 9, "Wu Jen" = 9 }
+summary = "V, S, M/DF (100 gp gem); 1 full round; Medium; Concentration (up to 1 round/level) (D); None, SR No. Summons an Air, Earth, Fire, or Water Monolith (CR 17 Gargantuan 36-HD elemental) that obeys your commands."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 100, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "Concentration (up to 1 round/level) (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summoning Wind"
+name = "Summoning Wind"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 5 }
+summary = "V, S; 10 min; 10 miles/level; Instantaneous; None, SR No. Sends an urgent whispered message and summoning breeze to up to 10 designated known creatures/level within 10 miles/level."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "unknown", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Superior Invisibility"
+name = "Superior Invisibility"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "V, S; 1 std; Personal or Touch (<=100 lb./level); 1 min/level (D); Will negates (harmless), SR No. Conceals sight, sound, scent, and blindsense/blindsight/tremorsense; attacks do not end spell; defeated only by true seeing."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "longer", range = "personal", duration = "1 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Swim"
+name = "Swim"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2, "Wu Jen" = 2 }
+summary = "V, S, M; 1 full round; Medium (1 creature); 10 min/level (D); None (harmless), SR Yes (harmless). Grants a swim speed equal to land speed and +8 racial bonus on Swim checks (does not grant water breathing)."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "10 min/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Sword of Darkness"
+name = "Sword of Darkness"
+school = "Evocation"
+class_levels = { Sorcerer = 7, Wizard = 7, "Wu Jen" = 7 }
+summary = "V, S, M; 1 std; Medium; 1 round/level (D); None, SR Yes. Floating black negative-energy sword attacks at CL + Int/Cha mod (move action redirect), bestowing 1 negative level per hit (+2 negative levels on 19–20 critical)."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sword of Deception"
+name = "Sword of Deception"
+school = "Evocation"
+class_levels = { Sorcerer = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S, F; 1 std; Medium; 1 round/level (D); None, SR Yes. Floating green force blade attacks at CL (1d4 force damage) and imposes cumulative -1 (-2 on crit, max -5) penalty on target's next saving throw."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Terra Cotta Lion"
+name = "Terra Cotta Lion"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 5 }
+summary = "V, S, F (10 gp statuette); 1 std; Touch; 1 round/level (D); None, SR No. Animates ceramic lion figurine into a Large animated object (with pounce/improved grab) obeying verbal commands."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 10, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Terra Cotta Warrior"
+name = "Terra Cotta Warrior"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 3 }
+summary = "V, S, F (1 gp statuette); 1 std; Touch; 1 round/level (D); None, SR No. Animates ceramic soldier figurine into a Medium animated object armed with sword (1d8) obeying verbal commands."
+page = 126
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1, xp_cost = 0, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Thornskin"
+name = "Thornskin"
+school = "Transmutation"
+class_levels = { Druid = 3, "Wu Jen" = 3 }
+summary = "V, S, M; 1 std; Personal; 1 round/level; None, SR No. Sprouts woody thorns: unarmed strikes deal +1d6 lethal piercing damage, and foes hitting you with natural/unarmed attacks take 5 piercing damage."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Transfix"
+name = "Transfix"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 6, Wizard = 6, "Wu Jen" = 6 }
+summary = "V, S, M; 1 full round; Medium (humanoids in 10-ft. radius); 1 hour/level; Will negates, SR Yes. Freezes affected humanoids motionless until a caster-specified condition occurs (new Will save each hour or if attacked)."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "1 hour/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Transmute Rock to Lava"
+name = "Transmute Rock to Lava"
+school = "Transmutation"
+descriptors = ["Earth", "Fire"]
+class_levels = { Druid = 9, Sorcerer = 9, Wizard = 9, "Wu Jen" = 9 }
+summary = "V, S; 1 std; Medium (one 10-ft. cube); Instantaneous; Reflex half (splash/entry), SR No. Turns natural rock into molten lava: 20d6 fire damage to immersed creatures (2d6 splash in 10 ft.), cools to stone over 1d6 hours."
+page = 127
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "fire", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Unluck"
+name = "Unluck"
+school = "Divination"
+class_levels = { Bard = 4, Hexblade = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Close (1 creature); 1 round/level; Will negates, SR Yes. Forces target to roll every d20/percentile/damage roll twice and take the worse result."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Vitriolic Sphere"
+name = "Vitriolic Sphere"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Acid"]
+class_levels = { Sorcerer = 5, Wizard = 5, "Wu Jen" = 5 }
+summary = "V, S, M; 1 std; Long (10-ft.-radius burst); Instantaneous (lingering 2 rounds); Reflex half, SR No. Deals 1d4 acid damage/level (max 15d4); creatures failing Reflex save take 6d4 acid next round and 3d4 acid on round 3 (new Reflex negates lingering)."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "long", duration = "Instantaneous (lingering 2 rounds)", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, energy = "acid", defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Bones"
+name = "Wall of Bones"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M; 1 full round; Medium (one 10-ft. square/level); 10 minutes; Reflex negates (entrap), SR No. Raises jagged skeletal barrier (hardness 6, 15 hp/5-ft. section) granting cover and concealment; squeezing through deals 2d6 slashing/piercing damage."
+page = 128
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "full_round", range = "medium", duration = "10 minutes", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wall of Gloom"
+name = "Wall of Gloom"
+school = "Illusion"
+subschool = "Shadow"
+descriptors = ["Darkness", "Fear", "Mind-Affecting"]
+class_levels = { Sorcerer = 2, Wizard = 2, "Wu Jen" = 2 }
+summary = "V, S, M; 1 std; Medium (40-ft. sheet or 15-ft. ring, 20 ft. high); Concentration + 1 round/level; Will negates (halt), SR Yes. Blocks sight beyond 5 ft. (total concealment) and prevents creatures of <=6 HD from approaching/crossing on failed Will save."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "medium", duration = "Concentration + 1 round/level", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Water to Poison"
+name = "Water to Poison"
+school = "Transmutation"
+class_levels = { "Wu Jen" = 4 }
+summary = "V, S, M (50 gp); 1 full round; Touch (1 oz. water/level); Instantaneous; Fortitude negates (ingested), SR No. Converts ordinary water into colorless ingested poison (DC = spell DC, initial 1d6 Con / secondary 2d6 Con; loses potency after 1 hour)."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 50, xp_cost = 0, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Whirling Blade"
+name = "Whirling Blade"
+school = "Transmutation"
+class_levels = { Bard = 2, Hexblade = 2, Sorcerer = 2, Warmage = 2, Wizard = 2 }
+summary = "V, S, F (slashing melee weapon); 1 std; 60-ft. line; Instantaneous; None, SR No. Hurls held slashing weapon down a 60-ft. line and back, making one melee attack against each foe in line using Int or Cha mod in place of Str on attack and damage."
+page = 129
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 60, duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Withering Palm"
+name = "Withering Palm"
+school = "Necromancy"
+class_levels = { Cleric = 7, "Wu Jen" = 7 }
+summary = "V, S; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Melee touch attack inflicts 1 point of Strength drain and 1 point of Constitution drain per 2 caster levels (max 10 Str / 10 Con drain)."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = false, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wood Rot"
+name = "Wood Rot"
+school = "Transmutation"
+class_levels = { Druid = 5, "Wu Jen" = 5 }
+summary = "V, S, M; 1 std; Touch; Instantaneous (objects) or 4 rounds (plants); Will negates (magic object) or Fortitude partial (plant), SR Yes. Rots nonmagical wood up to 10 cu. ft./CL or deals 3d6 + 1/CL damage (max +15) to a plant creature."
+page = 130
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "touch", duration = "Instantaneous (objects) or 4 rounds (plants)", instantaneous = true, discharged = false, ranged_touch = false, hit_point_damage = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = false } }
+
+# ==============================================================================
+# Complete Arcane Spell List Extensions for PHB Spells (236)
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Acid Fog"
+source_book = "phb"
+class_levels = { Warmage = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Acid Splash"
+source_book = "phb"
+class_levels = { Warmage = 0 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Animal Growth"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Animate Rope"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Antipathy"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Arcane Lock"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Arcane Mark"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Astral Projection"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Baleful Polymorph"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Blade Barrier"
+source_book = "phb"
+class_levels = { Warmage = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Burning Hands"
+source_book = "phb"
+class_levels = { Warmage = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Chain Lightning"
+source_book = "phb"
+class_levels = { Warmage = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Charm Monster"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { Warmage = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Circle of Death"
+source_book = "phb"
+class_levels = { Warmage = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Cloudkill"
+source_book = "phb"
+class_levels = { Warmage = 5 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Cone of Cold"
+source_book = "phb"
+class_levels = { Warmage = 5, "Wu Jen" = 5 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Confusion"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { Warmage = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Continual Flame"
+source_book = "phb"
+class_levels = { Warmage = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Control Plants"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Control Water"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Crushing Despair"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Dancing Lights"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Daze"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Delayed Blast Fireball"
+source_book = "phb"
+class_levels = { Warmage = 7, "Wu Jen" = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Detect Good"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Detect Law"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Detect Poison"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Disintegrate"
+source_book = "phb"
+class_levels = { Warmage = 6, "Wu Jen" = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Displacement"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { Warmage = 0, "Wu Jen" = 0 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Dominate Monster"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Dominate Person"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Dream"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Earthquake"
+source_book = "phb"
+class_levels = { Warmage = 7, "Wu Jen" = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Elemental Swarm"
+source_book = "phb"
+class_levels = { Warmage = 9 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Ethereal Jaunt"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Etherealness"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Evard's Black Tentacles"
+source_book = "phb"
+class_levels = { Warmage = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Fabricate"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Feeblemind"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+class_levels = { Warmage = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Fire Seeds"
+source_book = "phb"
+class_levels = { Warmage = 6, "Wu Jen" = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Fire Shield"
+source_book = "phb"
+class_levels = { Warmage = 3, "Wu Jen" = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Fire Storm"
+source_book = "phb"
+class_levels = { Warmage = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Fire Trap"
+source_book = "phb"
+class_levels = { Warmage = 2, "Wu Jen" = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Fireball"
+source_book = "phb"
+class_levels = { Warmage = 3, "Wu Jen" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Flame Arrow"
+source_book = "phb"
+class_levels = { Warmage = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Flame Strike"
+source_book = "phb"
+class_levels = { Warmage = 5 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Flaming Sphere"
+source_book = "phb"
+class_levels = { Warmage = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Flare"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Flesh to Stone"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Freedom"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Gaseous Form"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Globe of Invulnerability"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Good Hope"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Greater Scrying"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Greater Shout"
+source_book = "phb"
+class_levels = { Warmage = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Greater Teleport"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Gust of Wind"
+source_book = "phb"
+class_levels = { Warmage = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Hold Person"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Hold Portal"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+class_levels = { Warmage = 8, "Wu Jen" = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Hypnotic Pattern"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Hypnotism"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Ice Storm"
+source_book = "phb"
+class_levels = { Warmage = 3, "Wu Jen" = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Illusory Script"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Implosion"
+source_book = "phb"
+class_levels = { Warmage = 9 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Imprisonment"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Incendiary Cloud"
+source_book = "phb"
+class_levels = { Warmage = 8, "Wu Jen" = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Ironwood"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Jump"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Keen Edge"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Lesser Globe of Invulnerability"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Light"
+source_book = "phb"
+class_levels = { Warmage = 0, "Wu Jen" = 0 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Lightning Bolt"
+source_book = "phb"
+class_levels = { Warmage = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Limited Wish"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Mage Hand"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Chaos"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Law"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Magic Missile"
+source_book = "phb"
+class_levels = { Warmage = 1, "Wu Jen" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Major Image"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Mass Suggestion"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Melf's Acid Arrow"
+source_book = "phb"
+class_levels = { Warmage = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Meteor Swarm"
+source_book = "phb"
+class_levels = { Warmage = 9 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Mind Blank"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Minor Image"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Mordenkainen's Sword"
+source_book = "phb"
+class_levels = { Warmage = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Move Earth"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Nightmare"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Open/Close"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Otiluke's Freezing Sphere"
+source_book = "phb"
+class_levels = { Warmage = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Passwall"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Permanency"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Permanent Image"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Persistent Image"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Phantasmal Killer"
+source_book = "phb"
+class_levels = { Warmage = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Plant Growth"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+class_levels = { Warmage = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Polar Ray"
+source_book = "phb"
+class_levels = { Warmage = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Polymorph"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Polymorph Any Object"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Power Word Blind"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Power Word Kill"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Power Word Stun"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Prestidigitation"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Prismatic Sphere"
+source_book = "phb"
+class_levels = { Warmage = 9 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Prismatic Spray"
+source_book = "phb"
+class_levels = { Warmage = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Prismatic Wall"
+source_book = "phb"
+class_levels = { Warmage = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Programmed Image"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Protection from Arrows"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Pyrotechnics"
+source_book = "phb"
+class_levels = { Warmage = 2, "Wu Jen" = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Ray of Frost"
+source_book = "phb"
+class_levels = { Warmage = 0, "Wu Jen" = 0 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Repel Metal or Stone"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Repel Wood"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { "Wu Jen" = 0 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Rope Trick"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Rusting Grasp"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Scintillating Pattern"
+source_book = "phb"
+class_levels = { Warmage = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Scorching Ray"
+source_book = "phb"
+class_levels = { Warmage = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Shapechange"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Shatter"
+source_book = "phb"
+class_levels = { Warmage = 2 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Shield"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Shocking Grasp"
+source_book = "phb"
+class_levels = { Warmage = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Shout"
+source_book = "phb"
+class_levels = { Warmage = 4, "Wu Jen" = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Sleet Storm"
+source_book = "phb"
+class_levels = { Warmage = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Solid Fog"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Speak with Dead"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Statue"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Stinking Cloud"
+source_book = "phb"
+class_levels = { Warmage = 3, "Wu Jen" = 3 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Stone Shape"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Stone to Flesh"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster IV"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster IX"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster V"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster VI"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster VII"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Summon Monster VIII"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Sunbeam"
+source_book = "phb"
+class_levels = { Warmage = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Sunburst"
+source_book = "phb"
+class_levels = { Warmage = 8 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Symbol of Death"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Fear"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Insanity"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Pain"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Persuasion"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Sleep"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Stunning"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Symbol of Weakness"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Sympathy"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Telekinesis"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Teleport"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Teleport Object"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Teleportation Circle"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Tenser's Transformation"
+source_book = "phb"
+class_levels = { Warmage = 6 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Time Stop"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Transmute Metal to Wood"
+source_book = "phb"
+class_levels = { "Wu Jen" = 7 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+class_levels = { Warmage = 1, "Wu Jen" = 1 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Unseen Servant"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Veil"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Ventriloquism"
+source_book = "phb"
+class_levels = { "Wu Jen" = 1 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+class_levels = { Warmage = 9 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Wall of Fire"
+source_book = "phb"
+class_levels = { Warmage = 4, "Wu Jen" = 4 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Wall of Force"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Wall of Ice"
+source_book = "phb"
+class_levels = { "Wu Jen" = 4 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Wall of Iron"
+source_book = "phb"
+class_levels = { "Wu Jen" = 6 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { "Wu Jen" = 5 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Warp Wood"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+class_levels = { "Wu Jen" = 3 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Waves of Exhaustion"
+source_book = "phb"
+class_levels = { Warmage = 7 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Weird"
+source_book = "phb"
+class_levels = { Warmage = 9 }
+page = 90
+
+[[spell_list_extensions]]
+spell = "Whirlwind"
+source_book = "phb"
+class_levels = { "Wu Jen" = 8 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Whispering Wind"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Wish"
+source_book = "phb"
+class_levels = { "Wu Jen" = 9 }
+page = 91
+
+[[spell_list_extensions]]
+spell = "Wood Shape"
+source_book = "phb"
+class_levels = { "Wu Jen" = 2 }
+page = 91

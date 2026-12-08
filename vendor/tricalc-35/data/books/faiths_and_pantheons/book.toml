@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "faiths_and_pantheons"
+title = "Faiths and Pantheons"
+zh_title = "信仰与神系"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/faiths_and_pantheons/_faiths_and_pantheons.pcc"
+includes = [
+  "classes_a_h.toml",
+  "classes_o_w.toml",
+  "deities_feats_companions.toml",
+]

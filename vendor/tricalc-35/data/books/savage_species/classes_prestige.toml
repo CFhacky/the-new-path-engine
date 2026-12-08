@@ -1,0 +1,532 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Savage Species (WotC, Feb 2003) — Chapter 7: Prestige Classes (pp. 75–99)
+# Complete set of 10 playable monster-focused Prestige Classes verified against
+# Savage Species RAW tables and 3.5e adaptation guidelines.
+# ==============================================================================
+
+[[classes]]
+id = "Emancipated Spawn"
+name = "Emancipated Spawn"
+zh_name = "解放孽物"
+description = "3-level prestige class for intelligent undead created via Create Spawn whose master has been destroyed, granting +2/+4/+6 stacking Turn Resistance while awakening feats, class features, and skills possessed in mortal life."
+kind = "prestige"
+hit_die = 12
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Disguise",
+  "Hide",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+]
+page = 75
+requirements = [
+  { total_bab = { min = 3 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires an intelligent undead created via Create Spawn whose creator has been destroyed)." },
+  { level = 1, name = "Turn Resistance +2 & Recall Feats", summary = "Gain +2 turn resistance (stacks with inherent racial turn resistance) and regain access to all feats possessed in mortal life for which you still meet prerequisites (Ex)." },
+  { level = 2, name = "Turn Resistance +4 & Recall Class Features", summary = "Class turn resistance increases to +4; regain all extraordinary, supernatural, and spellcasting class features of one character class possessed in mortal life (Ex)." },
+  { level = 3, name = "Turn Resistance +6 & Rediscover", summary = "Class turn resistance increases to +6; all skills that were class skills for your recalled former class become class skills again, and you regain up to half your former ranks in one chosen skill per class level (Ex)." },
+]
+
+[[classes]]
+id = "Illithid Savant"
+name = "Illithid Savant"
+zh_name = "夺心魔学者"
+description = "10-level Mind Flayer scholar-predator absorbing permanent skills, feats, class features, and extraordinary/supernatural monster abilities directly from the brains of consumed victims."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 77
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Mind Flayer" }, { kind = "pattern", value = "%Mind Flayer%" }], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Mind Flayer race and having consumed the brain of a CR 9+ creature; treats all skills as class skills)." },
+  { level = 1, name = "Acquire Skill (1st) & Lore 1/day", summary = "Permanently absorb full ranks in 1 skill from a freshly consumed brain (capped by your max skill rank limit) and make Bardic Knowledge-style Lore checks (d20 + class level + Int mod) 1/day (Ex)." },
+  { level = 2, name = "Acquire Feat (1st) & Lore 2/day", summary = "Permanently absorb 1 feat from a freshly consumed brain (must meet prerequisites); Lore increases to 2/day (Ex)." },
+  { level = 3, name = "Acquire Class Feature (1st)", summary = "Permanently absorb 1 class feature (including spellcasting/sneak attack at up to your Savant level) from a freshly consumed brain (Ex)." },
+  { level = 4, name = "Acquire Skill (2nd) & Acquire Feat (2nd)", summary = "Absorb a 2nd permanent skill and a 2nd permanent feat from consumed brains (Ex)." },
+  { level = 5, name = "Acquire Special Attack or Quality (1st) & Lore 3/day", summary = "Permanently absorb 1 non-anatomy-dependent extraordinary, spell-like, or supernatural special attack or special quality from a consumed brain; Lore 3/day (Ex)." },
+  { level = 6, name = "Acquire Skill (3rd) & Acquire Feat (3rd)", summary = "Absorb a 3rd permanent skill and a 3rd permanent feat from consumed brains (Ex)." },
+  { level = 7, name = "Acquire Class Feature (2nd)", summary = "Absorb a 2nd permanent class feature from a consumed brain (Ex)." },
+  { level = 8, name = "Acquire Skill (4th) & Acquire Feat (4th)", summary = "Absorb a 4th permanent skill and a 4th permanent feat from consumed brains (Ex)." },
+  { level = 9, name = "Acquire Special Attack or Quality (2nd) & Lore 4/day", summary = "Absorb a 2nd permanent special attack or special quality from a consumed brain; Lore 4/day (Ex)." },
+  { level = 10, name = "Acquire Class Feature (3rd) & Acquire Special Attack or Quality (3rd)", summary = "Absorb a 3rd permanent class feature and a 3rd permanent special attack or special quality from consumed brains (Ex)." },
+]
+
+[[classes]]
+id = "Master of Flies"
+name = "Master of Flies"
+zh_name = "蝇群之主"
+description = "10-level nongood vermin-shifter dissolving into buzzing swarms of spiders, centipedes, locusts, and creeping doom while charming, awakening, and teleporting across living insect swarms."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Climb",
+  "Control Shape",
+  "Disguise",
+  "Escape Artist",
+  "Handle Animal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Move Silently",
+  "Survival",
+  "Swim",
+]
+page = 80
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Escape Artist", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Change" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires innate ability to change form via Alternate Form, Wild Shape, or Shapechanger subtype)." },
+  { level = 1, name = "Summon Swarm", summary = "Use summon swarm (vermin only: spiders, centipedes, or flying beetles) 1/day per class level at CL = character level (Sp)." },
+  { level = 2, name = "Swarm Shape (1/day)", summary = "Wild Shape-like transformation into a vermin swarm of your own size (15 ft. land / 45 ft. fly [poor]) 1/day (+1/day at 3rd, 4th, 6th, 7th, and 9th level, up to 6/day) (Su)." },
+  { level = 3, name = "Pied Piper & Swarm Shape (2/day)", summary = "1/day per class level, charm up to character level HD of vermin within 10 ft./class level (Will DC 14 + Cha mod negates, Concentration) (Su); Swarm Shape 2/day." },
+  { level = 4, name = "Swarm Shape (3/day)", summary = "Swarm Shape increases to 3/day." },
+  { level = 5, name = "Insect Plague & Swarm Shape (Insect Plague)", summary = "Use insect plague 1/day per class level (CL = class level) (Sp), and assume an insect plague swarm up to 1 size category larger via Swarm Shape (Su)." },
+  { level = 6, name = "Swarm Shape (4/day)", summary = "Swarm Shape increases to 4/day." },
+  { level = 7, name = "Flyblown & Swarm Shape (5/day)", summary = "Shift into and out of Swarm Shape as a free action (Su); Swarm Shape 5/day." },
+  { level = 8, name = "Creeping Doom & Swarm Shape (Creeping Doom)", summary = "Use creeping doom 1/day per class level (CL = class level) (Sp), and assume a creeping doom swarm up to 2 size categories larger via Swarm Shape (Su)." },
+  { level = 9, name = "Awaken Vermin & Swarm Shape (6/day)", summary = "1/week awaken humanlike sentience in a vermin as awaken with zero XP cost (Sp); Swarm Shape 6/day." },
+  { level = 10, name = "Swarm Leap", summary = "1/day step into any living vermin swarm at least your size and emerge from another living vermin swarm at any distance on the same plane, as transport via plants (Su)." },
+]
+
+[[classes]]
+id = "Scaled Horror"
+name = "Scaled Horror"
+zh_name = "鳞甲怖兽"
+description = "10-level aquatic or reptilian ambush predator combining accelerated 1st–4th-level Ranger divine spellcasting with Improved Grab, Keen Scent, underwater Freedom of Movement, Spring Attack, Silent/Still Spell, and Damage Reduction 4/-."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Hide",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 83
+requirements = [
+  { total_bab = { min = 5 } },
+  { race_matches = { specs = [
+    { kind = "subtype", value = "Aquatic" },
+    { kind = "subtype", value = "Reptilian" },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Hide", is_type = false, min_ranks = 5 },
+    { name = "Move Silently", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry also requires Swim 5 ranks or +8 racial Swim bonus)." },
+  { level = 1, name = "Improved Grab, Keen Scent & Spells", summary = "Gain Improved Grab with natural weapons vs. same-size or smaller foes (Ex), Keen Scent (notice creatures 180 ft. underwater and blood up to 1 mile) (Ex), and 1st–4th Wisdom-based Ranger divine spellcasting (CL = class level)." },
+  { level = 2, name = "Freedom of Movement", summary = "Continuous freedom of movement while underwater (Ex)." },
+  { level = 4, name = "Damage Reduction 2/-", summary = "Thickened scales grant DR 2/- (increasing to DR 4/- at 10th level) (Ex)." },
+  { level = 5, name = "Spring Attack", summary = "Gain Spring Attack (usable on land and while swimming) as a bonus feat even without meeting prerequisites." },
+  { level = 7, name = "Silent Spell", summary = "Gain Silent Spell as a bonus feat." },
+  { level = 8, name = "Still Spell", summary = "Gain Still Spell as a bonus feat." },
+  { level = 10, name = "Damage Reduction 4/-", summary = "Damage reduction increases to DR 4/- (Ex)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+save_dc_ability = "WIS"
+list_access = [
+  { at_level = 1, list = "Ranger", divine_unless_on = [], target_class = "Scaled Horror", max_spell_level = 4, power = "divine" },
+]
+
+[[classes]]
+id = "Siren"
+name = "Siren"
+zh_name = "塞壬妖歌者"
+description = "10-level monster vocalist layering crushing despair, nightmares, feeblemind, enfeeblement, petrification, and phantasmal death directly onto an innate mind-affecting sonic song while gaining up to +5 inherent Charisma."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Diplomacy",
+  "Disguise",
+  "Intimidate",
+  "Listen",
+  "TYPE.Perform",
+  "Spot",
+  "Swim",
+]
+page = 85
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 6 },
+    { name = "Intimidate", is_type = false, min_ranks = 6 },
+    { name = "Perform", is_type = true, min_ranks = 8 },
+  ], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires an innate sonic, mind-affecting special attack such as Harpy Captivating Song)." },
+  { level = 1, name = "Reverberation", summary = "Gain Reverberation (+2 save DC on your innate sonic attack) as a bonus feat." },
+  { level = 2, name = "Song of Despair", summary = "Overlay crushing despair (Will DC 10 + class level + Cha mod) onto your innate sonic attack 1/day per class level (Sp)." },
+  { level = 3, name = "Charisma Bonus +2", summary = "Gain a +2 inherent bonus to Charisma (increasing to +4 at 6th level and +5 at 8th level) (Ex)." },
+  { level = 4, name = "Song of Nightmare", summary = "Inflict nightmare (Will DC 10 + class level + Cha mod) on victims affected by your sonic song (Sp)." },
+  { level = 5, name = "Song of Idiocy", summary = "Overlay feeblemind (Will DC 10 + class level + Cha mod) onto a target within range of your sonic song 3/day (Sp)." },
+  { level = 6, name = "Charisma Bonus +4", summary = "Inherent Charisma bonus increases to +4 (Ex)." },
+  { level = 7, name = "Song of Weakness", summary = "Drain 1d6+4 Strength (as ray of enfeeblement, Fort DC 10 + class level + Cha mod negates) via your sonic song 3/day (Sp)." },
+  { level = 8, name = "Charisma Bonus +5", summary = "Inherent Charisma bonus reaches +5 (Ex)." },
+  { level = 9, name = "Song of Stone", summary = "Petrify a listener as flesh to stone (Fort DC 10 + class level + Cha mod negates) 1/day via your sonic song (Sp)." },
+  { level = 10, name = "Song of Death", summary = "Slay listeners via phantasmal killer / weird-like lethal resonance (Will then Fort DC 10 + class level + Cha mod) 1/day (Sp)." },
+]
+
+[[classes]]
+id = "Slaad Brooder"
+name = "Slaad Brooder"
+zh_name = "史拉育母"
+description = "10-level full-BAB Chaotic slaad progenitor mastering parasitic egg-pellet implantation, spell-imbued pellets, rapid chest-bursting incubation, multi-egg gestation, corporeal instability, and spawn domination."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Hide",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Spot",
+]
+page = 88
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Improved Multiattack" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Slaad race)." },
+  { level = 1, name = "Implant & Improved Grab", summary = "Gain (or enhance +2 DC on) red slaad egg-pellet implantation on natural attacks and Improved Grab (Ex)." },
+  { level = 2, name = "Imbue Pellet", summary = "Infuse one of your innate spell-like abilities into an implanted egg pellet to trigger inside the host (Sp)." },
+  { level = 3, name = "Deep Implant", summary = "Implanted egg pellets resist removal (+4 DC on Heal checks and caster level checks for remove disease) (Ex)." },
+  { level = 4, name = "Rapid Hatching", summary = "Halve the gestation period of implanted slaad eggs (down to hours/rounds at higher levels) (Ex)." },
+  { level = 5, name = "Chaos Focus", summary = "+2 bonus to save DCs of all Chaotic spells, spell-like abilities, and implantation saves (Ex)." },
+  { level = 6, name = "Multiple Implant", summary = "Implant two egg pellets simultaneously with a single natural attack or grapple check (Ex)." },
+  { level = 7, name = "Color Choice", summary = "Choose whether hatched progeny emerge as red, blue, or green slaadi (up to your own caste) (Su)." },
+  { level = 8, name = "Heighten Chaos", summary = "Innate Chaotic spell-like abilities function at +2 effective spell level and caster level (Su)." },
+  { level = 9, name = "Corporeal Instability & Death Spawn", summary = "Touch inflicts chaos beast Corporeal Instability (Fort DC 10 + class level + Con mod), and upon your death 1d4 slaad tadpoles burst forth (Su)." },
+  { level = 10, name = "Dominate Spawn", summary = "Command and telepathically direct all slaadi hatched from your implanted eggs as dominate monster (Su)." },
+]
+
+[[classes]]
+id = "Survivor"
+name = "Survivor"
+zh_name = "幸存者"
+description = "5-level pure defensive prestige class for vulnerable or non-combatant creatures, trading all Base Attack Bonus progression (+0 BAB) for three good saves, Uncanny Dodge, Improved Evasion, and Damage Reduction 5/-."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "none"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "Escape Artist",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+page = 89
+requirements = []
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires highest base save bonus < character level and 1 month of secluded survival meditation)." },
+  { level = 1, name = "Uncanny Dodge", summary = "Retain your Dexterity bonus to AC even when caught flat-footed or struck by an invisible attacker (Ex)." },
+  { level = 2, name = "Evasion", summary = "Take no damage instead of half damage on successful Reflex saves against area attacks (Ex)." },
+  { level = 3, name = "Improved Uncanny Dodge", summary = "Can no longer be flanked except by a rogue at least 4 levels higher than your Survivor level (stacks with other Uncanny Dodge classes) (Ex)." },
+  { level = 4, name = "Improved Evasion", summary = "Take zero damage on passed Reflex saves and only half damage even on failed Reflex saves (Ex)." },
+  { level = 5, name = "Damage Reduction 5/-", summary = "Gain permanent Damage Reduction 5/- (Ex)." },
+]
+
+[[classes]]
+id = "Sybil"
+name = "Sybil"
+zh_name = "神谕狂巫"
+description = "10-level neutral oracle-monster tapping cosmic divinations through enigmatic Riddles (Conundrum, Mystery, Koan, Enigma, Apocrypha) that stun, confuse, feeblemind, or enlighten listeners."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Hide",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+page = 91
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 },
+    { name = "Sense Motive", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Empower Spell-Like Ability" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires an innate divination spell-like ability)." },
+  { level = 1, name = "Divine Insight", summary = "Add +1 per Sybil level to your Divine Insight score for prophetic communion and divination caster level checks (Su)." },
+  { level = 2, name = "Reclusive Insight", summary = "Seclusion sharpens oracular vision (+2 insight on Sense Motive, Spot, and Listen; social detachment penalty when dwelling in crowds) (Ex)." },
+  { level = 3, name = "Riddle: Conundrum", summary = "Pose a mind-tangling riddle (Will DC 10 + class level + Int or Cha mod) that dazes comprehending foes within 30 ft. for 1d4 rounds (Su)." },
+  { level = 4, name = "Lesser Geas & Mysterious Lore", summary = "Use lesser geas 1/day (Sp) and make Bardic Knowledge-like Mysterious Lore checks (class level + Int mod) (Ex)." },
+  { level = 5, name = "Riddle: Mystery", summary = "Pose a deeper cosmic riddle inflicting confusion for 1 round/level on failed Will save (Su)." },
+  { level = 6, name = "Riddle: Koan", summary = "Utter a paradoxical koan stunning targets for 1d4 rounds on a failed Will save (or granting allies +2 insight on saves) (Su)." },
+  { level = 7, name = "Geas/Quest", summary = "Use geas/quest 1/week to bind supplicants seeking your prophecies (Sp)." },
+  { level = 8, name = "Riddle: Enigma", summary = "Utter an inscrutable enigma that acts as maze or feeblemind against one listener failing a Will save (Su)." },
+  { level = 9, name = "Commune & Legend Lore", summary = "Use commune and legend lore 1/day as innate spell-like abilities with zero XP/material cost (Sp)." },
+  { level = 10, name = "Riddle: Apocrypha", summary = "Speak forbidden cosmic apocrypha 1/day: enemies within 30 ft. must pass Will save or become permanently insane (as insanity) while allies gain foresight (Su)." },
+]
+
+[[classes]]
+id = "Waverider"
+name = "Waverider"
+zh_name = "驭浪骑手"
+description = "10-level full-BAB marine outrider bonding with an intelligent aquatic mount to execute breaching leaps, deep-sea dives, wave-skimming charges, and full-attack aquatic archery."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Handle Animal",
+  "Jump",
+  "Knowledge (Nature)",
+  "Ride",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 93
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Mounted Archery" },
+    { kind = "name", value = "Mounted Combat" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with trident, net, javelin, and harpoon; light armor and shields (requires Aquatic Fey, Humanoid, Monstrous Humanoid, or Outsider)." },
+  { level = 1, name = "Waverider Mount, Trident Charge & Mounted Weapon Bonus +1", summary = "Call a bonded aquatic mount (hippocampus, porpoise, shark, or whale gaining bonus HD/NA/Str/Int as Paladin mount); deal double damage on a mounted trident charge (+1/level mounted weapon bonus on trident/javelin/harpoon checks) (Ex)." },
+  { level = 2, name = "Ride Bonus +2", summary = "Gain +2 competence bonus on Ride checks with aquatic mounts (+4 at 5th, +6 at 7th, +8 at 9th) (Ex)." },
+  { level = 3, name = "Breach", summary = "Direct mount to leap clear of the water (horizontal/vertical Jump +10) without provoking AoOs during a charge (Ex)." },
+  { level = 4, name = "Sound", summary = "Plunge rapidly into crushing ocean depths with immunity to water-pressure damage for both rider and mount (Ex)." },
+  { level = 5, name = "Improved Mounted Archery & Ride Bonus +4", summary = "Eliminate ranged attack penalties when mount takes a double move and halve penalty (-2) when mount runs/swims 4x speed; Ride +4 (Ex)." },
+  { level = 6, name = "Full Mounted Attack", summary = "Make a full melee attack even when your aquatic mount moves more than 5 ft. (up to its single Swim speed) (Ex)." },
+  { level = 7, name = "Skim & Ride Bonus +6", summary = "Mount can skim across the surface of water at double Swim speed (water walk at speed); Ride +6 (Su)." },
+  { level = 9, name = "Wavedancing & Ride Bonus +8", summary = "Mount gains +4 dodge AC and freedom of movement in choppy surf, currents, or maelstroms; Ride +8 (Ex)." },
+  { level = 10, name = "Call of the Deeps", summary = "1/day summon 1d4+1 aquatic creatures (or an elder water elemental / baleen whale) as summon nature's ally VIII to aid you and your mount for 10 minutes (Sp)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Trident", "Net", "Javelin"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Yuan-Ti Cultist"
+name = "Yuan-ti Cultist"
+zh_name = "蛇人邪教徒"
+description = "10-level evil Merrshaulkian serpent-priest advancing full 10/10 divine spellcasting while ascending the Inner Circle, spitting venom, brewing tainted-one/broodguard elixirs, and metamorphosing into a higher Yuan-ti caste."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Diplomacy",
+  "Disguise",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "Move Silently",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+]
+page = 96
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 10 },
+    { name = "Perform", is_type = true, min_ranks = 1 },
+  ], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Yuan-ti Pureblood/Halfblood/Abomination race and patron Merrshaulk)." },
+  { level = 1, name = "Outer Circle & Spit Poison", summary = "Learn the alchemical venom rite to transform humanoids into Tainted Ones, and spit bite venom up to 30 ft. as a ranged touch attack (Ex)." },
+  { level = 2, name = "Suffering Domain & Sticks to Snakes", summary = "Gain the Suffering domain (+1 domain spell/level and Pain Touch 1/day) and use sticks to snakes 1/day (Sp)." },
+  { level = 3, name = "Third Circle & Snake Darts", summary = "Brew Broodguard transformation elixirs; fire two venomous miniature vipers from your fingertips 1/day (Sp)." },
+  { level = 4, name = "Psionics: Chant of Pain", summary = "Droning serpent chant inflicts 2d6 nonlethal/pain damage and -2 attack/check penalties within 30 ft. (Will DC 10 + class level + Cha mod) (Sp)." },
+  { level = 5, name = "Second Circle", summary = "Gain +2 authority bonus on Diplomacy, Intimidate, and Bluff checks with all yuan-ti and reptilian servitors (Ex)." },
+  { level = 6, name = "Psionics: Chant of Agony", summary = "Upgrade Chant of Pain to nauseate enemies failing Will save for 1d4 rounds while concentrating (Sp)." },
+  { level = 7, name = "First Circle & Unhallow", summary = "Use unhallow 1/week with zero material cost at serpent shrines (Sp)." },
+  { level = 8, name = "Command Reptiles", summary = "Rebuke or command animals and magical beasts with the Reptilian subtype (or snakes/lizards) as an evil Cleric of your character level (Su)." },
+  { level = 9, name = "Inner Circle", summary = "Ascend to Merrshaulk's Inner Circle (+4 sacred/profane bonus on saves vs. mind-affecting effects and +2 CL on Poison/Transmutation spells) (Ex)." },
+  { level = 10, name = "Metamorphosis", summary = "Undergo sacred apotheosis into the next higher Yuan-ti caste (Pureblood -> Halfblood, Halfblood -> Abomination, or Abomination gains +4 Str, +4 Con, +4 Wis, +2 NA) without extra Level Adjustment (Ex)." },
+]

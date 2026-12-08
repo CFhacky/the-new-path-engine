@@ -1,0 +1,1638 @@
+format = "gladius.module"
+
+[[races]]
+id = "Phantom Fungus"
+name = "Phantom Fungus"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Plant"
+ability_adjustments = { STR = 4, CON = 6, INT = -8, CHA = -2 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.207", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.207", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.207", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.207", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Greater Invisibility (Su)" }, source = { source = "Monster Manual, p.207", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Plant Traits" }, source = { source = "Monster Manual, p.207", reason = "Racial trait" } },
+]
+summary = "CR 3 · 2d8 HD · Size M · Speed 20 ft. · Space/Reach 5 ft./5 ft. · Natural armor +4 · Bite 1d6 · SQ: Constant greater invisibility (not negated by invisibility purge; visible 1 min after death), low-light vision, plant traits · Racial skills: +5 Move Silently · Usually N."
+page = 207
+
+[[races]]
+id = "Phase Spider"
+name = "Phase Spider"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.207", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.207", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.207", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.207", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft." }, source = { source = "Monster Manual, p.207", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ethereal Jaunt (Su)" }, source = { source = "Monster Manual, p.207", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.207", reason = "Racial trait" } },
+]
+summary = "CR 5 · 5d10 HD · Size L · Speed 40 ft., climb 20 ft. · Space/Reach 10 ft./5 ft. · Natural armor +3 · Bite 1d6 + poison (Fort DC 17, 1d8 Con/1d8 Con) · SQ: Ethereal jaunt (free action to Material, move action to Ethereal; CL 15th), darkvision 60 ft., low-light vision · Racial skills: +8 Climb (take 10) · Usually N."
+page = 207
+
+[[races]]
+id = "Phasm"
+name = "Phasm"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.208", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.208", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.208", reason = "Resilient (+4 racial bonus on Fortitude saves)" } } }, source = { source = "Monster Manual, p.208", reason = "Resilient (+4 racial bonus on Fortitude saves)" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.208", reason = "Resilient (+4 racial bonus on Reflex saves)" } } }, source = { source = "Monster Manual, p.208", reason = "Resilient (+4 racial bonus on Reflex saves)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Su)" }, source = { source = "Monster Manual, p.208", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Amorphous (Ex)" }, source = { source = "Monster Manual, p.208", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resilient (Ex)" }, source = { source = "Monster Manual, p.208", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy (100 ft.)" }, source = { source = "Monster Manual, p.208", reason = "Racial trait" } },
+]
+summary = "CR 7 · 15d8 HD · Size M · Speed 30 ft. · Space/Reach 5 ft./5 ft. · Natural armor +5 · 2 slams 1d3 · SA: Alternate form (Large or smaller, CL 15th) · SQ: Amorphous (immune to poison, sleep, paralysis, polymorph, stunning, crits, flanking), darkvision 60 ft., scent, tremorsense 60 ft., telepathy 100 ft., +4 racial Fort/Ref · Languages: Common, telepathy · Usually CN."
+page = 208
+
+[[races]]
+id = "Purple Worm"
+name = "Purple Worm"
+branch_axis = "base"
+size = "G"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 24, DEX = -4, CON = 14, INT = -9, WIS = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.211", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.211", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.211", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.211", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft." }, source = { source = "Monster Manual, p.211", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 10 ft." }, source = { source = "Monster Manual, p.211", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.211", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swallow Whole (Ex)" }, source = { source = "Monster Manual, p.211", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.211", reason = "Racial trait" } },
+]
+summary = "CR 12 · 16d10 HD · Size G · Speed 20 ft., burrow 20 ft., swim 10 ft. · Space/Reach 20 ft./15 ft. · Natural armor +15 · Bite 2d8 + sting 2d6 (poison Fort DC 25, 1d6 Str/2d6 Str) · SA: Improved grab, swallow whole (2d8+12 bludgeoning + 8 acid, AC 17, 25 hp) · SQ: Darkvision 60 ft., low-light vision, tremorsense 60 ft. · Racial skills: +8 Swim · Always N."
+page = 211
+
+[[races]]
+id = "Rast"
+name = "Rast"
+branch_axis = "base"
+size = "M"
+speed_feet = 5
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, INT = -8, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.213", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.213", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Paralyzing Gaze (Su)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Drain (Ex)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight (Su)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+]
+summary = "CR 5 · 4d8 HD · Size M · Speed 5 ft., fly 60 ft. (good) · Space/Reach 5 ft./5 ft. · Natural armor +4 · 4 claws 1d4 and bite 1d8 · SA: Paralyzing gaze (30 ft., Fort DC 13, 1d6 rounds), improved grab, blood drain (1 Con/round) · SQ: Darkvision 60 ft., flight (Su), immunity to fire, vulnerability to cold · Usually N."
+page = 213
+
+[[races]]
+id = "Ravid"
+name = "Ravid"
+branch_axis = "base"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, CON = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.213", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.213", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "mm", entity_type = "feat", key = "multiattack" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.213", reason = "Ravid racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (perfect)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Positive Energy Lash (Su)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Animate Objects (Su)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flight (Su)" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.213", reason = "Racial trait" } },
+]
+summary = "CR 5 · 3d8 HD · Size M · Speed 20 ft., fly 60 ft. (perfect) · Space/Reach 5 ft./5 ft. · Natural armor +15 · Tail slap 1d6 (+2d10 positive energy vs undead) and claw 1d4 · SA: Positive energy lash, animate objects (1/round within 20 ft., CL 20th) · SQ: Darkvision 60 ft., flight (Su), immunity to fire · Bonus feat: Multiattack · Always N."
+page = 213
+
+[[races]]
+id = "Remorhaz"
+name = "Remorhaz"
+branch_axis = "base"
+size = "H"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.214", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.214", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.214", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.214", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft." }, source = { source = "Monster Manual, p.214", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.214", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swallow Whole (Ex)" }, source = { source = "Monster Manual, p.214", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat (Ex)" }, source = { source = "Monster Manual, p.214", reason = "Racial trait" } },
+]
+summary = "CR 7 · 7d10 HD · Size H · Speed 30 ft., burrow 20 ft. · Space/Reach 15 ft./10 ft. · Natural armor +11 · Bite 2d8 · SA: Improved grab, swallow whole (2d8+12 bludgeoning + 8d6 fire, AC 15, 25 hp) · SQ: Heat (8d6 fire on contact; melts weapons Fort DC 18), darkvision 60 ft., low-light vision, tremorsense 60 ft. · Racial skills: +4 Listen · Always N."
+page = 214
+
+[[races]]
+id = "Roc"
+name = "Roc"
+branch_axis = "base"
+size = "G"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = 24, DEX = 4, CON = 14, INT = -8, WIS = 2 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.215", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.215", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.215", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.215", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 80 ft. (average)" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+]
+summary = "CR 9 · 18d8 HD · Size G · Speed 20 ft., fly 80 ft. (average) · Space/Reach 20 ft./15 ft. · Natural armor +9 · 2 talons 2d6 and bite 2d8 · SQ: Low-light vision · Racial skills: +4 Spot · Always N."
+page = 215
+
+[[races]]
+id = "Roper"
+name = "Roper"
+branch_axis = "base"
+size = "L"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 2, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.215", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.215", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Strands (Ex)" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drag (Ex)" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weakness (Ex)" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Electricity" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 10" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Fire" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance 30" }, source = { source = "Monster Manual, p.215", reason = "Racial trait" } },
+]
+summary = "CR 12 · 10d10 HD · Size L · Speed 10 ft. · Space/Reach 10 ft./10 ft. · Natural armor +14 · 6 strands (50 ft. ranged touch) and bite 2d6 · SA: Drag, weakness (2d8 Str, Fort DC 18) · SQ: SR 30, immunity to electricity, cold resistance 10, vulnerability to fire, darkvision 60 ft., low-light vision · Racial skills: +8 Hide in stony/icy areas · Languages: Terran, Undercommon · Usually CE."
+page = 215
+
+[[races]]
+id = "Rust Monster"
+name = "Rust Monster"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.216", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.216", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rust (Ex)" }, source = { source = "Monster Manual, p.216", reason = "Racial trait" } },
+]
+summary = "CR 3 · 5d8 HD · Size M · Speed 40 ft. · Space/Reach 5 ft./5 ft. · Natural armor +5 · Antennae touch (rust) and bite 1d3 · SA: Rust (Reflex DC 17 for magic metal; metal weapons hitting it corrode) · SQ: Darkvision 60 ft., scent · Always N."
+page = 216
+
+[[races]]
+id = "Salamander (Noble)"
+name = "Noble Salamander"
+species_family = "Salamander"
+branch_axis = "subrace"
+counts_as = ["Salamander"]
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.218", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.218", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Blacksmithing)", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.218", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.218", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "mm", entity_type = "feat", key = "multiattack" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.218", reason = "Noble Salamander racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat (Ex)" }, source = { source = "Monster Manual, p.218", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.218", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constrict (Ex)" }, source = { source = "Monster Manual, p.218", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.218", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.218", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.218", reason = "Racial trait" } },
+]
+summary = "CR 10 · 15d8 HD · Size L · Speed 20 ft. · Space/Reach 10 ft./10 ft. · Natural armor +8 · +3 longspear (2d6+12 plus 1d8 fire) and tail slap 2d8 + 1d8 fire · SA: Heat (1d8 fire), improved grab, constrict (2d8+9 + 1d8 fire, multiple foes), SLAs (CL 15th: 3/day burning hands, fireball, flaming sphere, wall of fire; 1/day dispel magic, summon monster VII [Huge fire elemental]) · SQ: DR 15/magic, darkvision 60 ft., immunity to fire, vulnerability to cold · Bonus feat: Multiattack · Racial skills: +4 Craft (blacksmithing) · Languages: Common, Ignan · Usually CE."
+page = 218
+
+[[races]]
+id = "Sea Cat"
+name = "Sea Cat"
+branch_axis = "base"
+size = "L"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -8, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.220", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.220", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.220", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.220", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 40 ft." }, source = { source = "Monster Manual, p.220", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rend (Ex)" }, source = { source = "Monster Manual, p.220", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hold Breath (Ex)" }, source = { source = "Monster Manual, p.220", reason = "Racial trait" } },
+]
+summary = "CR 4 · 6d10 HD · Size L · Speed 10 ft., swim 40 ft. · Space/Reach 10 ft./5 ft. · Natural armor +8 · 2 claws 1d6 and bite 1d8 · SA: Rend (2d6+6) · SQ: Hold breath (6x Con rounds), darkvision 60 ft., low-light vision, scent · Racial skills: +8 Swim (take 10, run in straight line) · Always N."
+page = 220
+
+[[races]]
+id = "Shadow"
+name = "Shadow"
+branch_axis = "base"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monster Manual, p.221", reason = "Incorporeal deflection bonus (Cha +1)" } } }, source = { source = "Monster Manual, p.221", reason = "Incorporeal deflection bonus (Cha +1)" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good)" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Strength Damage (Su)" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal Traits" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+]
+summary = "CR 3 · 3d12 HD · Size M · Fly 40 ft. (good) · Space/Reach 5 ft./5 ft. · Deflection AC +1 (Cha) · Incorporeal touch (1d6 Str damage) · SA: Strength damage (1d6 Str; 0 Str kills), create spawn · SQ: Darkvision 60 ft., incorporeal traits, undead traits (Str —, Con —), +2 turn resistance · Racial skills: +2 Listen, +4 Search, +2 Spot (+4 Hide in shadows, -4 in bright light) · Always CE."
+page = 221
+
+[[races]]
+id = "Shadow (Greater)"
+name = "Greater Shadow"
+species_family = "Shadow"
+branch_axis = "advanced_variant"
+counts_as = ["Shadow"]
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monster Manual, p.221", reason = "Incorporeal deflection bonus (Cha +2)" } } }, source = { source = "Monster Manual, p.221", reason = "Incorporeal deflection bonus (Cha +2)" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.221", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good)" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Strength Damage (Su)" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal Traits" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.221", reason = "Racial trait" } },
+]
+summary = "CR 8 · 9d12 HD · Size M · Fly 40 ft. (good) · Space/Reach 5 ft./5 ft. · Deflection AC +2 (Cha) · Incorporeal touch (1d8 Str damage) · SA: Strength damage (1d8 Str; 0 Str kills), create spawn · SQ: Darkvision 60 ft., incorporeal traits, undead traits (Str —, Con —), +2 turn resistance · Racial skills: +2 Listen, +4 Search, +2 Spot (+4 Hide in shadows, -4 in bright light) · Always CE."
+page = 221
+
+[[races]]
+id = "Shield Guardian"
+name = "Shield Guardian"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 12, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.223", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.223", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5" }, source = { source = "Monster Manual, p.223", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Find Master (Su)" }, source = { source = "Monster Manual, p.223", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Guard (Ex)" }, source = { source = "Monster Manual, p.223", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shield Other (Sp)" }, source = { source = "Monster Manual, p.223", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Storing (Sp)" }, source = { source = "Monster Manual, p.223", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Construct Traits" }, source = { source = "Monster Manual, p.223", reason = "Racial trait" } },
+]
+summary = "CR 8 · 15d10 HD · Size L · Speed 30 ft. · Space/Reach 10 ft./10 ft. · Natural armor +15 · 2 slams 1d8 · SQ: Fast healing 5, find master, guard (-2 attack penalty vs amulet wearer), shield other, spell storing (up to 4th-level spell), darkvision 60 ft., low-light vision, construct traits (mindless; Con —, Int —) · Always N."
+page = 223
+
+[[races]]
+id = "Shocker Lizard"
+name = "Shocker Lizard"
+branch_axis = "base"
+size = "S"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { DEX = 4, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.224", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.224", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.224", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft." }, source = { source = "Monster Manual, p.224", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 20 ft." }, source = { source = "Monster Manual, p.224", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stunning Shock (Su)" }, source = { source = "Monster Manual, p.224", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lethal Shock (Su)" }, source = { source = "Monster Manual, p.224", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electricity Sense (Ex)" }, source = { source = "Monster Manual, p.224", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Electricity" }, source = { source = "Monster Manual, p.224", reason = "Racial trait" } },
+]
+summary = "CR 2 · 2d10 HD · Size S · Speed 40 ft., climb 20 ft., swim 20 ft. · Space/Reach 5 ft./5 ft. · Natural armor +3 · Bite 1d4 · SA: Stunning shock (2d8 nonlethal, Ref DC 12 half), lethal shock (2d8/lizard up to 12d8 electricity) · SQ: Immunity to electricity, electricity sense (100 ft.), darkvision 60 ft., low-light vision · Racial skills: +4 Hide, +2 Listen, +2 Spot, +8 Climb/Swim (uses Dex for Climb/Jump) · Usually N."
+page = 224
+
+[[races]]
+id = "Skeleton (Human Warrior)"
+name = "Human Warrior Skeleton"
+species_family = "Human"
+branch_axis = "prebaked_template"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 2, DEX = 2, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.225", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.225", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.225", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.225", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.225", reason = "Racial trait" } },
+]
+summary = "CR 1/3 · 1d12 HD · Size M · Speed 30 ft. · Natural armor +2 · Attacks: Scimitar 1d6+1 or 2 claws 1d4+1 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 225
+
+[[races]]
+id = "Skeleton (Wolf)"
+name = "Wolf Skeleton"
+species_family = "Wolf"
+branch_axis = "prebaked_template"
+counts_as = ["Wolf"]
+size = "M"
+speed_feet = 50
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 2, DEX = 6, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.225", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.225", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.225", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.225", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.225", reason = "Racial trait" } },
+]
+summary = "CR 1 · 2d12 HD · Size M · Speed 50 ft. · Natural armor +2 · Attacks: Bite 1d6+1 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 225
+
+[[races]]
+id = "Skeleton (Owlbear)"
+name = "Owlbear Skeleton"
+species_family = "Owlbear"
+branch_axis = "prebaked_template"
+counts_as = ["Owlbear"]
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 10, DEX = 4, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.225", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.225", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.225", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.225", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.225", reason = "Racial trait" } },
+]
+summary = "CR 2 · 5d12 HD · Size L · Speed 30 ft. · Natural armor +2 · Attacks: 2 claws 1d6+5 and bite 1d8+2 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 225
+
+[[races]]
+id = "Skeleton (Troll)"
+name = "Troll Skeleton"
+species_family = "Troll"
+branch_axis = "prebaked_template"
+counts_as = ["Troll"]
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 12, DEX = 6, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.226", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.226", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+]
+summary = "CR 3 · 6d12 HD · Size L · Speed 30 ft. · Natural armor +2 · Attacks: 2 claws 1d6+6 and bite 1d6+3 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 226
+
+[[races]]
+id = "Skeleton (Chimera)"
+name = "Chimera Skeleton"
+species_family = "Chimera"
+branch_axis = "prebaked_template"
+counts_as = ["Chimera"]
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 8, DEX = 4, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.226", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.226", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+]
+summary = "CR 4 · 9d12 HD · Size L · Speed 30 ft. · Natural armor +2 · Attacks: Bite 2d6+4, bite 1d8+2, gore 1d8+2, 2 claws 1d6+2 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 226
+
+[[races]]
+id = "Skeleton (Ettin)"
+name = "Ettin Skeleton"
+species_family = "Ettin"
+branch_axis = "prebaked_template"
+counts_as = ["Ettin"]
+size = "L"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 12, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.226", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.226", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+]
+summary = "CR 5 · 10d12 HD · Size L · Speed 40 ft. · Natural armor +2 · Attacks: 2 morningstars 2d6+6 (or 2 claws 1d6+6) or 2 javelins 1d8+6 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 226
+
+[[races]]
+id = "Skeleton (Advanced Megaraptor)"
+name = "Advanced Megaraptor Skeleton"
+species_family = "Dinosaur"
+branch_axis = "prebaked_template"
+counts_as = ["Dinosaur"]
+size = "H"
+speed_feet = 60
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 10, DEX = 6, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.226", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.226", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+]
+summary = "CR 6 · 12d12 HD · Size H · Speed 60 ft. · Natural armor +3 · Attacks: Talons 2d8+5, 2 claws 1d8+2, bite 2d6+2 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 226
+
+[[races]]
+id = "Skeleton (Cloud Giant)"
+name = "Cloud Giant Skeleton"
+species_family = "Giant"
+branch_axis = "prebaked_template"
+counts_as = ["Giant"]
+size = "H"
+speed_feet = 50
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 24, DEX = 4, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.226", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.226", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+]
+summary = "CR 7 · 17d12 HD · Size H · Speed 50 ft. · Natural armor +3 · Attacks: Gargantuan morningstar 4d6+18 or 2 claws 1d8+12 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE."
+page = 226
+
+[[races]]
+id = "Skeleton (Young Adult Red Dragon)"
+name = "Young Adult Red Dragon Skeleton"
+species_family = "Dragon"
+branch_axis = "prebaked_template"
+counts_as = ["Dragon"]
+size = "H"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Fire", "Mindless"]
+ability_adjustments = { STR = 20, DEX = 2, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.226", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.226", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.226", reason = "Skeleton bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.226", reason = "Racial trait" } },
+]
+summary = "CR 8 · 19d12 HD · Size H · Speed 40 ft. · Natural armor +3 · Attacks: Bite 2d8+10, 2 claws 2d6+5, 2 wings 1d8+5, tail slap 2d6+15 · DR 5/bludgeoning · Immune to cold, undead traits (mindless; Con —, Int —) · Bonus feat: Improved Initiative · Always NE. · Immune to fire."
+page = 226
+
+[[races]]
+id = "Slaad (Red)"
+name = "Red Slaad"
+species_family = "Slaad"
+branch_axis = "subrace"
+counts_as = ["Slaad"]
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = -4, WIS = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.228", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.228", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce (Ex)" }, source = { source = "Monster Manual, p.229", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Implant (Ex)" }, source = { source = "Monster Manual, p.229", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stunning Croak (Su)" }, source = { source = "Monster Manual, p.229", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Slaad (Sp)" }, source = { source = "Monster Manual, p.229", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5" }, source = { source = "Monster Manual, p.229", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5, Cold 5, Electricity 5, Fire 5, Sonic 5" }, source = { source = "Monster Manual, p.229", reason = "Racial trait" } },
+]
+summary = "CR 7 · 7d8 HD · Size L · Speed 30 ft. · Space/Reach 10 ft./10 ft. · Natural armor +8 · 2 claws 1d4 and bite 2d8 · SA: Pounce, implant (Fort DC 16, hatches blue slaad or green slaad in arcane caster), stunning croak (1/day, 20 ft., Fort DC 16, stunned 1d3 rounds), summon slaad (1/day, 40% 1 red slaad) · SQ: Fast healing 5, resistance to acid/cold/electricity/fire/sonic 5, darkvision 60 ft. · Languages: Slaad · Usually CN."
+page = 228
+
+[[races]]
+id = "Slaad (Blue)"
+name = "Blue Slaad"
+species_family = "Slaad"
+branch_axis = "subrace"
+counts_as = ["Slaad"]
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 8, INT = -4, WIS = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.229", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.229", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Slaad Fever (Su)" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Slaad (Sp)" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5, Cold 5, Electricity 5, Fire 5, Sonic 5" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+]
+summary = "CR 8 · 8d8 HD · Size L · Speed 30 ft. · Space/Reach 10 ft./10 ft. · Natural armor +8 · 4 claws 2d6 and bite 2d8 · SA: Slaad fever (bite, Fort DC 18, 1d3 Dex & 1d3 Cha; Cha 0 transforms into red/green slaad), SLAs (CL 8th: at will hold person, passwall, telekinesis; 1/day chaos hammer), summon slaad (1/day, 40% 1 blue slaad) · SQ: Fast healing 5, resistance to acid/cold/electricity/fire/sonic 5, darkvision 60 ft. · Languages: Slaad · Usually CN."
+page = 229
+
+[[races]]
+id = "Slaad (Green)"
+name = "Green Slaad"
+species_family = "Slaad"
+branch_axis = "subrace"
+counts_as = ["Slaad"]
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.230", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.230", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Change Shape (Su)" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Slaad (Sp)" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5, Cold 5, Electricity 5, Fire 5, Sonic 5" }, source = { source = "Monster Manual, p.230", reason = "Racial trait" } },
+]
+summary = "CR 9 · 9d8 HD · Size L · Speed 30 ft. · Space/Reach 10 ft./10 ft. · Natural armor +8 · 2 claws 1d6 and bite 2d8 · SA: SLAs (CL 9th: at will chaos hammer, detect magic, detect thoughts, fear, protection from law, see invisibility, shatter; 3/day deeper darkness, dispel law, fireball), summon slaad (2/day, 40% 1 green slaad) · SQ: Change shape (Medium/Large humanoid), fast healing 5, resistance to acid/cold/electricity/fire/sonic 5, darkvision 60 ft. · Languages: Slaad, Common · Usually CN."
+page = 230
+
+[[races]]
+id = "Slaad (Gray)"
+name = "Gray Slaad"
+species_family = "Slaad"
+branch_axis = "subrace"
+counts_as = ["Slaad"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 10, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/lawful"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.231", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.231", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Change Shape (Su)" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Slaad (Sp)" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Sonic" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5, Cold 5, Electricity 5, Fire 5" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+]
+summary = "CR 10 · 10d8 HD · Size M · Speed 30 ft. · Space/Reach 5 ft./5 ft. · Natural armor +8 · 2 claws 2d4 and bite 2d8 · SA: SLAs (CL 10th: at will chaos hammer, deeper darkness, detect magic, identify, invisibility, lightning bolt, magic circle against law, see invisibility, shatter; 3/day animate objects, dispel law, fly; 1/day power word stun), summon slaad (2/day) · SQ: DR 10/lawful, change shape (humanoid), fast healing 5, immunity to sonic, resistance to acid/cold/electricity/fire 5, darkvision 60 ft. · Languages: Slaad, Common · Usually CN."
+page = 231
+
+[[races]]
+id = "Slaad (Death)"
+name = "Death Slaad"
+species_family = "Slaad"
+branch_axis = "subrace"
+counts_as = ["Slaad"]
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 12, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/lawful"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.231", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.231", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stun (Ex)" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Change Shape (Su)" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Summon Slaad (Sp)" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Sonic" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Acid 5, Cold 5, Electricity 5, Fire 5" }, source = { source = "Monster Manual, p.231", reason = "Racial trait" } },
+]
+summary = "CR 13 · 15d8 HD · Size M · Speed 30 ft. · Space/Reach 5 ft./5 ft. · Natural armor +12 · 2 claws 3d6 and bite 2d10 · SA: Stun (3/day, Fort DC 21, 1 round), SLAs (CL 15th: at will animate objects, chaos hammer, deeper darkness, detect magic, dispel law, fear, finger of death, fireball, fly, identify, invisibility, magic circle against law, see invisibility, shatter; 3/day circle of death, cloak of chaos, word of chaos; 1/day implosion, power word blind), summon slaad (2/day) · SQ: DR 10/lawful, change shape, fast healing 5, immunity to sonic, resistance to acid/cold/electricity/fire 5, darkvision 60 ft. · Languages: Slaad, Common · Always NE (or CE)."
+page = 231
+
+[[races]]
+id = "Spectre"
+name = "Spectre"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monster Manual, p.232", reason = "Incorporeal deflection bonus (Cha +2)" } } }, source = { source = "Monster Manual, p.232", reason = "Incorporeal deflection bonus (Cha +2)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 80 ft. (perfect)" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Energy Drain (Su)" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Unnatural Aura (Su)" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sunlight Powerlessness (Ex)" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal Traits" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.232", reason = "Racial trait" } },
+]
+summary = "CR 7 · 7d12 HD · Size M · Speed 40 ft., fly 80 ft. (perfect) · Space/Reach 5 ft./5 ft. · Deflection AC +2 (Cha) · Incorporeal touch 1d8 + energy drain · SA: Energy drain (2 negative levels, Fort DC 15), create spawn · SQ: Darkvision 60 ft., +2 turn resistance, unnatural aura (30 ft.), sunlight powerlessness, incorporeal traits, undead traits (Str —, Con —) · Always LE."
+page = 232
+
+[[races]]
+id = "Sphinx (Hieracosphinx)"
+name = "Hieracosphinx"
+species_family = "Sphinx"
+branch_axis = "subrace"
+counts_as = ["Sphinx"]
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 4, CON = 4, INT = -4, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.234", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.234", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.234", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.234", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 90 ft. (poor)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce (Ex)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rake (Ex)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+]
+summary = "CR 5 · 9d10 HD · Size L · Speed 30 ft., fly 90 ft. (poor) · Space/Reach 10 ft./5 ft. · Natural armor +8 · Bite 1d10 and 2 claws 1d6 · SA: Pounce, rake (2 claws +13 melee, 1d6+2) · SQ: Darkvision 60 ft., low-light vision · Racial skills: +4 Spot · Languages: Sphinx, Common, Draconic · Usually CE · MM1 RAW Level Adjustment is dash (unplayable)."
+page = 234
+
+[[races]]
+id = "Spider Eater"
+name = "Spider Eater"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 2, CON = 10, INT = -8, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.234", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.234", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.234", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.234", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.234", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.234", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Implant (Ex)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Freedom of Movement (Su)" }, source = { source = "Monster Manual, p.234", reason = "Racial trait" } },
+]
+summary = "CR 5 · 4d10 HD · Size L · Speed 30 ft., fly 60 ft. (good) · Space/Reach 10 ft./5 ft. · Natural armor +4 · Sting 1d8 + poison and bite 1d8 · SA: Implant, poison (Fort DC 17, secondary paralysis 1d8+5 weeks) · SQ: Continuous freedom of movement (CL 12th, excludes rider), darkvision 60 ft., low-light vision, scent · Racial skills: +4 Listen, +4 Spot · Always N."
+page = 234
+
+[[races]]
+id = "Stirge"
+name = "Stirge"
+branch_axis = "base"
+size = "T"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -8, DEX = 8, INT = -9, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.236", reason = "Stirge racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (average)" }, source = { source = "Monster Manual, p.236", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Attach (Ex)" }, source = { source = "Monster Manual, p.236", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Drain (Ex)" }, source = { source = "Monster Manual, p.236", reason = "Racial trait" } },
+]
+summary = "CR 1/2 · 1d10 HD · Size T · Speed 10 ft., fly 40 ft. (average) · Space/Reach 2-1/2 ft./0 ft. · Touch (attach) · SA: Attach (+12 racial grapple bonus), blood drain (1d4 Con/round, max 4 Con) · SQ: Darkvision 60 ft., low-light vision · Bonus feat: Weapon Finesse · Always N."
+page = 236
+
+[[races]]
+id = "Swarm (Bat)"
+name = "Bat Swarm"
+species_family = "Swarm"
+branch_axis = "subrace"
+counts_as = ["Swarm"]
+size = "D"
+speed_feet = 5
+creature_type = "Animal"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 4, INT = -8, WIS = 4, CHA = -6 }
+vision = ["Blindsense (20 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.237", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.237", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.237", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.237", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good)" }, source = { source = "Monster Manual, p.237", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Monster Manual, p.237", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wounding (Ex)" }, source = { source = "Monster Manual, p.237", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Monster Manual, p.237", reason = "Racial trait" } },
+]
+summary = "CR 2 · 3d8 HD · Size D (Swarm) · Speed 5 ft., fly 40 ft. (good) · Space/Reach 10 ft./0 ft. · Swarm 1d6 + wounding · SA: Distraction (Fort DC 11), wounding (1 hp/round bleed) · SQ: Blindsense 20 ft., low-light vision, swarm traits (half damage from slashing/piercing) · Racial skills: +4 Listen, +4 Spot · Always N."
+page = 237
+
+[[races]]
+id = "Swarm (Centipede)"
+name = "Centipede Swarm"
+species_family = "Swarm"
+branch_axis = "subrace"
+counts_as = ["Swarm"]
+size = "D"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Swarm", "Mindless"]
+ability_adjustments = { STR = -9, DEX = 8, CON = -2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.238", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.238", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.238", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.238", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.238", reason = "Centipede Swarm racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft." }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vermin Traits" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+]
+summary = "CR 4 · 9d8 HD · Size D (Swarm) · Speed 20 ft., climb 20 ft. · Space/Reach 10 ft./0 ft. · Swarm 2d6 + poison · SA: Distraction (Fort DC 13), poison (Fort DC 13, 1d4 Dex/1d4 Dex) · SQ: Darkvision 60 ft., tremorsense 60 ft., swarm traits (immune to weapon damage), vermin traits (mindless; Int —) · Bonus feat: Weapon Finesse · Racial skills: +8 Climb (uses Dex, take 10), +4 Spot · Always N."
+page = 238
+
+[[races]]
+id = "Swarm (Hellwasp)"
+name = "Hellwasp Swarm"
+species_family = "Swarm"
+branch_axis = "subrace"
+counts_as = ["Swarm"]
+size = "D"
+speed_feet = 5
+creature_type = "Magical Beast"
+subtypes = ["Swarm", "Extraplanar", "Evil"]
+ability_adjustments = { STR = -9, DEX = 12, CON = 4, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (good)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Inhabit (Ex)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hive Mind (Ex)" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Fire 10" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Monster Manual, p.238", reason = "Racial trait" } },
+]
+summary = "CR 8 · 12d10 HD · Size D (Swarm) · Speed 5 ft., fly 40 ft. (good) · Space/Reach 10 ft./0 ft. · Swarm 3d6 + poison · SA: Distraction (Fort DC 18), inhabit, poison (Fort DC 18, 1d6 Dex/1d6 Dex) · SQ: DR 10/magic, fire resistance 10, hive mind (Int 6 at >=12 hp), swarm traits (immune to weapon damage), darkvision 60 ft., low-light vision, evil/magic natural attacks · Always LE."
+page = 238
+
+[[races]]
+id = "Swarm (Locust)"
+name = "Locust Swarm"
+species_family = "Swarm"
+branch_axis = "subrace"
+counts_as = ["Swarm"]
+size = "D"
+speed_feet = 10
+creature_type = "Vermin"
+subtypes = ["Swarm", "Mindless"]
+ability_adjustments = { STR = -9, DEX = 8, CON = -2, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 30 ft. (poor)" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vermin Traits" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+]
+summary = "CR 3 · 6d8 HD · Size D (Swarm) · Speed 10 ft., fly 30 ft. (poor) · Space/Reach 10 ft./0 ft. · Swarm 2d6 · SA: Distraction (Fort DC 12) · SQ: Darkvision 60 ft., swarm traits (immune to weapon damage), vermin traits (mindless; Int —) · Racial skills: +4 Listen, +4 Spot · Always N."
+page = 239
+
+[[races]]
+id = "Swarm (Rat)"
+name = "Rat Swarm"
+species_family = "Swarm"
+branch_axis = "subrace"
+counts_as = ["Swarm"]
+size = "T"
+speed_feet = 15
+creature_type = "Animal"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 4, INT = -8, WIS = 2, CHA = -8 }
+vision = ["Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.239", reason = "Rat Swarm racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 15 ft." }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Disease (Ex)" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+]
+summary = "CR 2 · 4d8 HD · Size T (Swarm) · Speed 15 ft., climb 15 ft. · Space/Reach 10 ft./0 ft. · Swarm 1d6 + disease · SA: Disease (filth fever, Fort DC 12), distraction (Fort DC 12) · SQ: Low-light vision, scent, swarm traits (half damage from slashing/piercing) · Bonus feat: Weapon Finesse · Racial skills: +4 Hide/Move Silently, +8 Balance/Climb/Swim (uses Dex for Climb/Swim, take 10) · Always N."
+page = 239
+
+[[races]]
+id = "Swarm (Spider)"
+name = "Spider Swarm"
+species_family = "Swarm"
+branch_axis = "subrace"
+counts_as = ["Swarm"]
+size = "D"
+speed_feet = 20
+creature_type = "Vermin"
+subtypes = ["Swarm", "Mindless"]
+ability_adjustments = { STR = -9, DEX = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.239", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft." }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vermin Traits" }, source = { source = "Monster Manual, p.239", reason = "Racial trait" } },
+]
+summary = "CR 1 · 2d8 HD · Size D (Swarm) · Speed 20 ft., climb 20 ft. · Space/Reach 10 ft./0 ft. · Swarm 1d6 + poison · SA: Distraction (Fort DC 11), poison (Fort DC 11, 1d3 Str/1d3 Str) · SQ: Darkvision 60 ft., tremorsense 60 ft., swarm traits (immune to weapon damage), vermin traits (mindless; Int —) · Racial skills: +4 Hide/Spot, +8 Climb (uses Dex, take 10) · Always N."
+page = 239
+
+[[races]]
+id = "Tarrasque"
+name = "Tarrasque"
+branch_axis = "base"
+size = "C"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 34, DEX = 6, CON = 24, INT = -8, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 48
+racial_hit_die = 10
+damage_reduction = ["15/epic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.240", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.240", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.240", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.240", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.240", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.240", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Augmented Critical (Ex)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Frightful Presence (Su)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swallow Whole (Ex)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Carapace (Ex)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Regeneration 40 (Ex)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rush (Ex)" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance 32" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire, Poison, Disease, Energy Drain, Ability Damage" }, source = { source = "Monster Manual, p.240", reason = "Racial trait" } },
+]
+summary = "CR 20 · 48d10 HD · Size C · Speed 20 ft. (rush 150 ft. 1/min) · Space/Reach 30 ft./20 ft. · Natural armor +30 · Bite 4d8 (18-20/x3), 2 horns 1d10, 2 claws 1d12, tail slap 3d8 · SA: Augmented critical, frightful presence (60 ft., Will DC 36), improved grab, swallow whole (2d8+17 bludgeoning + 2d6 acid, AC 25, 50 hp) · SQ: Carapace (30% reflect rays/lines/cones/magic missile), DR 15/epic, regeneration 40, SR 32, immunity to fire/poison/disease/energy drain/ability damage, darkvision 60 ft., low-light vision, scent, natural weapons count as epic · Racial skills: +8 Listen, +8 Spot · Always N."
+page = 240
+
+[[races]]
+id = "Tendriculos"
+name = "Tendriculos"
+branch_axis = "base"
+size = "H"
+speed_feet = 20
+creature_type = "Plant"
+ability_adjustments = { STR = 18, DEX = -2, CON = 12, INT = -8, WIS = -2, CHA = -8 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.241", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.241", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.241", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swallow Whole (Ex)" }, source = { source = "Monster Manual, p.241", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Paralysis (Ex)" }, source = { source = "Monster Manual, p.241", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Regeneration 10 (Ex)" }, source = { source = "Monster Manual, p.241", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Plant Traits" }, source = { source = "Monster Manual, p.241", reason = "Racial trait" } },
+]
+summary = "CR 6 · 9d8 HD · Size H · Speed 20 ft. · Space/Reach 15 ft./15 ft. · Natural armor +9 · Bite 2d8 and 2 tendrils 1d6 · SA: Improved grab, swallow whole, paralysis (Fort DC 20, 3d6 rounds, 2d6 acid/round) · SQ: Regeneration 10 (bludgeoning and acid deal normal damage), low-light vision, plant traits · Always N."
+page = 241
+
+[[races]]
+id = "Thoqqua"
+name = "Thoqqua"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar", "Fire"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.242", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.242", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft." }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat (Ex)" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burn (Ex)" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Fire" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Cold" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Elemental Traits" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+]
+summary = "CR 2 · 3d8 HD · Size M · Speed 30 ft., burrow 20 ft. · Space/Reach 5 ft./5 ft. · Natural armor +7 · Slam 1d6 + 2d6 fire · SA: Burn (Reflex DC 12, 1d4 rounds) · SQ: Heat (2d6 fire), darkvision 60 ft., tremorsense 60 ft., immunity to fire, vulnerability to cold, elemental traits · Usually N."
+page = 242
+
+[[races]]
+id = "Titan"
+name = "Titan"
+branch_axis = "base"
+size = "H"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar"]
+ability_adjustments = { STR = 32, DEX = 2, CON = 28, INT = 10, WIS = 18, CHA = 14 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["15/lawful"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.242", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.242", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Oversized Weapon (Ex)" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell-Like Abilities" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance 32" }, source = { source = "Monster Manual, p.242", reason = "Racial trait" } },
+]
+summary = "CR 21 · 20d8 HD · Size H · Speed 60 ft. (40 ft. in half-plate) · Space/Reach 15 ft./15 ft. · Natural armor +19 · Gargantuan +3 adamantine warhammer (4d6+27/x3) or 2 slams 1d8+16 · SA: Oversized weapon, SLAs (CL 20th: at will chain lightning, charm monster, cure critical wounds, fire storm, greater dispel magic, hold monster, invisibility, invisibility purge, levitate, persistent image, polymorph; 3/day etherealness, word of chaos, summon nature's ally IX; 1/day gate, maze, meteor swarm, plus alignment SLAs) · SQ: DR 15/lawful, SR 32, darkvision 60 ft., chaotic-aligned attacks · Languages: Abyssal, Celestial, Common, Draconic, Giant · Always Chaotic."
+page = 242
+
+[[tiered_species]]
+species_id = "tojanida"
+species_family = "Tojanida"
+chassis = "age_tier"
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Water"]
+counts_as = ["Tojanida"]
+speed_feet = 10
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)"]
+page = 243
+source_book = "Monster Manual"
+base_effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "All-around vision" } } }, source = { source = "{source}", reason = "All-around vision" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "All-around vision" } } }, source = { source = "{source}", reason = "All-around vision" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "Racial skill bonus" } } }, source = { source = "{source}", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 90 ft." }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ink Cloud (Ex)" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "All-Around Vision (Ex)" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Acid and Cold" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Electricity 10 and Fire 10" }, source = { source = "{source}", reason = "Racial trait" } },
+]
+tiers = [
+  { id = "Tojanida (Juvenile)", name = "Juvenile Tojanida", tier_label = "Juvenile", size = "S", racial_hd = 3, natural_armor = 10, ability_adjustments = { STR = 4, DEX = 2, CON = 4, WIS = 2, CHA = -2 }, summary = "CR 3 · 3d8 HD · Size S · Speed 10 ft., swim 90 ft. · Space/Reach 5 ft./5 ft. · Natural armor +10 · Bite 2d6 and 2 claws 1d4 · SA: Improved grab, ink cloud (30-ft. sphere/stream, Ref DC 13) · SQ: All-around vision (+4 Search/Spot, cannot be flanked), darkvision 60 ft., immunity to acid/cold, electricity/fire resistance 10 · Racial skills: +8 Swim · Languages: Aquan · Always N." },
+  { id = "Tojanida (Adult)", name = "Adult Tojanida", tier_label = "Adult", size = "M", racial_hd = 7, natural_armor = 12, ability_adjustments = { STR = 6, DEX = 2, CON = 4, WIS = 2, CHA = -2 }, summary = "CR 5 · 7d8 HD · Size M · Speed 10 ft., swim 90 ft. · Space/Reach 5 ft./5 ft. · Natural armor +12 · Bite 2d8 and 2 claws 1d6 · SA: Improved grab, ink cloud (30-ft. sphere/stream, Ref DC 15) · SQ: All-around vision (+4 Search/Spot, cannot be flanked), darkvision 60 ft., immunity to acid/cold, electricity/fire resistance 10 · Racial skills: +8 Swim · Languages: Aquan · Always N." },
+  { id = "Tojanida (Elder)", name = "Elder Tojanida", tier_label = "Elder", size = "L", racial_hd = 15, natural_armor = 14, ability_adjustments = { STR = 12, DEX = 2, CON = 8, WIS = 2, CHA = -2 }, summary = "CR 9 · 15d8 HD · Size L · Speed 10 ft., swim 90 ft. · Space/Reach 10 ft./5 ft. · Natural armor +14 · Bite 4d6 and 2 claws 1d8 · SA: Improved grab, ink cloud (30-ft. sphere/stream, Ref DC 21) · SQ: All-around vision (+4 Search/Spot, cannot be flanked), darkvision 60 ft., immunity to acid/cold, electricity/fire resistance 10 · Racial skills: +8 Swim · Languages: Aquan · Always N." },
+]
+
+[[races]]
+id = "Umber Hulk"
+name = "Umber Hulk"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, INT = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.248", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.248", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft." }, source = { source = "Monster Manual, p.248", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Confusing Gaze (Su)" }, source = { source = "Monster Manual, p.248", reason = "Racial trait" } },
+]
+summary = "CR 7 · 8d8 HD · Size L · Speed 20 ft., burrow 20 ft. · Space/Reach 10 ft./10 ft. · Natural armor +8 · 2 claws 2d4 and bite 2d8 · SA: Confusing gaze (30 ft., Will DC 15) · SQ: Darkvision 60 ft., tremorsense 60 ft. · Languages: Terran · Usually CE."
+page = 248
+
+[[races]]
+id = "Umber Hulk (Truly Horrid)"
+name = "Truly Horrid Umber Hulk"
+species_family = "Umber Hulk"
+branch_axis = "advanced_variant"
+counts_as = ["Umber Hulk"]
+size = "H"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 24, DEX = 2, CON = 14, INT = -2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.248", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.248", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft." }, source = { source = "Monster Manual, p.248", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Confusing Gaze (Su)" }, source = { source = "Monster Manual, p.248", reason = "Racial trait" } },
+]
+summary = "CR 13 · 20d8 HD · Size H · Speed 20 ft., burrow 20 ft. · Space/Reach 15 ft./15 ft. · Natural armor +12 · 2 claws 2d8 and bite 4d6 · SA: Confusing gaze (30 ft., Will DC 22) · SQ: Darkvision 60 ft., tremorsense 60 ft. · Languages: Terran · Always CE."
+page = 248
+
+[[races]]
+id = "Vampire Spawn"
+name = "Vampire Spawn"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.253", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.253", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.253", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire Spawn racial bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire Spawn racial bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "lightning_reflexes" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.253", reason = "Vampire Spawn racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Drain (Ex)" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Domination (Su)" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Energy Drain (Su)" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 2" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gaseous Form (Su)" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spider Climb (Ex)" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Cold 10 and Electricity 10" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vampire Weaknesses" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.253", reason = "Racial trait" } },
+]
+summary = "CR 4 · 4d12 HD · Size M · Speed 30 ft. · Space/Reach 5 ft./5 ft. · Natural armor +3 · Slam 1d6 + energy drain · SA: Blood drain (1d4 Con/round), domination (30 ft., Will DC 14), energy drain (1 negative level, Fort DC 14) · SQ: DR 5/silver, fast healing 2, gaseous form, spider climb, +2 turn resistance, cold/electricity resistance 10, darkvision 60 ft., vampire weaknesses, undead traits (Con —) · Bonus feats: Alertness, Improved Initiative, Lightning Reflexes · Racial skills: +4 Bluff, Hide, Listen, Move Silently, Search, Sense Motive, Spot · Languages: Common · Always Evil."
+page = 253
+
+[[races]]
+id = "Vargouille"
+name = "Vargouille"
+branch_axis = "base"
+size = "S"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { DEX = 2, CON = 2, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.254", reason = "Vargouille racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 30 ft. (good)" }, source = { source = "Monster Manual, p.254", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shriek (Su)" }, source = { source = "Monster Manual, p.254", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Kiss (Su)" }, source = { source = "Monster Manual, p.254", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.254", reason = "Racial trait" } },
+]
+summary = "CR 2 · 1d8 HD · Size S · Fly 30 ft. (good) · Space/Reach 5 ft./5 ft. · Bite 1d4 + poison · SA: Shriek (60 ft., Fort DC 12, paralysis 2d4 rounds), kiss (Fort DC 15, transforms into vargouille within 24 hours), poison (Fort DC 12, bite wounds resist healing) · SQ: Darkvision 60 ft., evil-aligned natural weapons · Bonus feat: Weapon Finesse · Languages: Infernal · Usually NE."
+page = 254
+
+[[races]]
+id = "Wight"
+name = "Wight"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.255", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.255", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.255", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.255", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.255", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Energy Drain (Su)" }, source = { source = "Monster Manual, p.255", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.255", reason = "Racial trait" } },
+]
+summary = "CR 3 · 4d12 HD · Size M · Speed 30 ft. · Space/Reach 5 ft./5 ft. · Natural armor +4 · Slam 1d4 + energy drain · SA: Create spawn, energy drain (1 negative level, Fort DC 14) · SQ: Darkvision 60 ft., undead traits (Con —) · Racial skills: +8 Move Silently · Languages: Common · Always LE."
+page = 255
+
+[[races]]
+id = "Will-o'-Wisp"
+name = "Will-o'-Wisp"
+branch_axis = "base"
+size = "S"
+speed_feet = 0
+creature_type = "Aberration"
+subtypes = ["Air"]
+ability_adjustments = { STR = -9, DEX = 18, INT = 4, WIS = 6, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monster Manual, p.255", reason = "Natural deflection bonus to AC" } } }, source = { source = "Monster Manual, p.255", reason = "Natural deflection bonus to AC" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon_finesse" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.255", reason = "Will-o'-Wisp racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (perfect)" }, source = { source = "Monster Manual, p.255", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic (Ex)" }, source = { source = "Monster Manual, p.255", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Invisibility (Ex)" }, source = { source = "Monster Manual, p.255", reason = "Racial trait" } },
+]
+summary = "CR 6 · 9d8 HD · Size S · Fly 50 ft. (perfect) · Space/Reach 5 ft./5 ft. · Deflection AC +9 · Shock 2d8 electricity · SQ: Immunity to magic (except magic missile and maze), natural invisibility, darkvision 60 ft. · Bonus feat: Weapon Finesse · Languages: Auran, Common · Usually CE."
+page = 255
+
+[[races]]
+id = "Wraith"
+name = "Wraith"
+branch_axis = "base"
+size = "M"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monster Manual, p.257", reason = "Incorporeal deflection bonus (Cha +2)" } } }, source = { source = "Monster Manual, p.257", reason = "Incorporeal deflection bonus (Cha +2)" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.257", reason = "Wraith racial bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.257", reason = "Wraith racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good)" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constitution Drain (Su)" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Unnatural Aura (Su)" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Daylight Powerlessness (Ex)" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal Traits" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.257", reason = "Racial trait" } },
+]
+summary = "CR 5 · 5d12 HD · Size M · Fly 60 ft. (good) · Space/Reach 5 ft./5 ft. · Deflection AC +2 (Cha) · Incorporeal touch 1d4 + 1d6 Con drain · SA: Constitution drain (1d6 Con, Fort DC 14), create spawn · SQ: Darkvision 60 ft., +2 turn resistance, unnatural aura (30 ft.), daylight powerlessness, incorporeal traits, undead traits (Str —, Con —) · Bonus feats: Alertness, Improved Initiative · Languages: Common, Infernal · Always LE."
+page = 257
+
+[[races]]
+id = "Wraith (Dread)"
+name = "Dread Wraith"
+species_family = "Wraith"
+branch_axis = "advanced_variant"
+counts_as = ["Wraith"]
+size = "L"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 18, INT = 6, WIS = 8, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Lifesense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monster Manual, p.258", reason = "Incorporeal deflection bonus (Cha +7)" } } }, source = { source = "Monster Manual, p.258", reason = "Incorporeal deflection bonus (Cha +7)" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.258", reason = "Dread Wraith racial bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved_initiative" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.258", reason = "Dread Wraith racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good)" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lifesense (Su)" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Constitution Drain (Su)" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Create Spawn (Su)" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Unnatural Aura (Su)" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Daylight Powerlessness (Ex)" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal Traits" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.258", reason = "Racial trait" } },
+]
+summary = "CR 11 · 16d12 HD · Size L · Fly 60 ft. (good) · Space/Reach 10 ft./10 ft. · Deflection AC +7 (Cha) · Incorporeal touch 2d6 + 1d8 Con drain · SA: Constitution drain (1d8 Con, Fort DC 25), create spawn (wraiths) · SQ: Lifesense 60 ft., darkvision 60 ft., unnatural aura (30 ft.), daylight powerlessness, incorporeal traits, undead traits (Str —, Con —) · Bonus feats: Alertness, Improved Initiative · Languages: Common, Infernal · Always LE."
+page = 258
+
+[[races]]
+id = "Wyvern"
+name = "Wyvern"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Dragon"
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.259", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.259", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.259", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.259", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "mm", entity_type = "feat", key = "multiattack" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.259", reason = "Wyvern racial bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (poor)" }, source = { source = "Monster Manual, p.259", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab (Ex)" }, source = { source = "Monster Manual, p.259", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison (Ex)" }, source = { source = "Monster Manual, p.259", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Sleep and Paralysis" }, source = { source = "Monster Manual, p.259", reason = "Racial trait" } },
+]
+summary = "CR 6 · 7d12 HD · Size L · Speed 20 ft., fly 60 ft. (poor) · Space/Reach 10 ft./5 ft. · Natural armor +8 · Sting 1d6 + poison, bite 2d8, 2 wings 1d8, 2 talons 2d6 · SA: Improved grab, poison (Fort DC 17 [19 w/ Ability Focus], 2d6 Con/2d6 Con) · SQ: Darkvision 60 ft., low-light vision, scent, immunity to sleep/paralysis · Bonus feat: Multiattack · Racial skills: +3 Spot · Languages: Draconic · Usually N."
+page = 259
+
+[[tiered_species]]
+species_id = "xorn"
+species_family = "Xorn"
+chassis = "age_tier"
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar"]
+counts_as = ["Xorn"]
+speed_feet = 20
+racial_hit_die = 8
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+page = 260
+source_book = "Monster Manual"
+base_effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "All-around vision" } } }, source = { source = "{source}", reason = "All-around vision" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "{source}", reason = "All-around vision" } } }, source = { source = "{source}", reason = "All-around vision" } },
+]
+scoped_effects = [
+  { min_tier = 1, effect = { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "cleave" }, ignore_prerequisites = true }, source = { source = "{source}", reason = "{name} racial bonus feat" } } },
+]
+post_effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft." }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "All-Around Vision (Ex)" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Glide (Ex)" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold and Fire" }, source = { source = "{source}", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance to Electricity 10" }, source = { source = "{source}", reason = "Racial trait" } },
+]
+tiers = [
+  { id = "Xorn (Minor)", name = "Minor Xorn", tier_label = "Minor", size = "S", racial_hd = 3, natural_armor = 12, damage_reduction = ["5/bludgeoning"], ability_adjustments = { STR = 4, CON = 4 }, summary = "CR 3 · 3d8 HD · Size S · Speed 20 ft., burrow 20 ft. · Space/Reach 5 ft./5 ft. · Natural armor +12 · Bite 2d8 and 3 claws 1d3 · SQ: All-around vision (+4 Search/Spot, cannot be flanked), DR 5/bludgeoning, earth glide, darkvision 60 ft., tremorsense 60 ft., immunity to cold/fire, electricity resistance 10 · Languages: Common, Terran · Usually N." },
+  { id = "Xorn (Average)", name = "Average Xorn", tier_label = "Average", size = "M", racial_hd = 7, natural_armor = 14, damage_reduction = ["5/bludgeoning"], ability_adjustments = { STR = 6, CON = 4 }, summary = "CR 6 · 7d8 HD · Size M · Speed 20 ft., burrow 20 ft. · Space/Reach 5 ft./5 ft. · Natural armor +14 · Bite 4d6 and 3 claws 1d4 · SQ: All-around vision (+4 Search/Spot, cannot be flanked), DR 5/bludgeoning, earth glide, darkvision 60 ft., tremorsense 60 ft., immunity to cold/fire, electricity resistance 10 · Bonus feat: Cleave · Languages: Common, Terran · Usually N." },
+  { id = "Xorn (Elder)", name = "Elder Xorn", tier_label = "Elder", size = "L", racial_hd = 15, natural_armor = 16, damage_reduction = ["5/bludgeoning"], ability_adjustments = { STR = 14, CON = 8 }, summary = "CR 8 · 15d8 HD · Size L · Speed 20 ft., burrow 20 ft. · Space/Reach 10 ft./10 ft. · Natural armor +16 · Bite 4d8 and 3 claws 1d6 · SQ: All-around vision (+4 Search/Spot, cannot be flanked), DR 5/bludgeoning, earth glide, darkvision 60 ft., tremorsense 60 ft., immunity to cold/fire, electricity resistance 10 · Bonus feat: Cleave · Languages: Common, Terran · Usually N." },
+]
+
+[[races]]
+id = "Yrthak"
+name = "Yrthak"
+branch_axis = "base"
+size = "H"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = -4, WIS = 2 }
+vision = ["Blindsight (120 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.261", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.261", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual, p.261", reason = "Racial skill bonus" } } }, source = { source = "Monster Manual, p.261", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (average)" }, source = { source = "Monster Manual, p.261", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sonic Lance (Su)" }, source = { source = "Monster Manual, p.261", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Explosion (Su)" }, source = { source = "Monster Manual, p.261", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Gaze Attacks, Visual Effects, Illusions, and Sonic Attacks" }, source = { source = "Monster Manual, p.261", reason = "Racial trait" } },
+]
+summary = "CR 9 · 12d10 HD · Size H · Speed 20 ft., fly 60 ft. (average) · Space/Reach 15 ft./10 ft. · Natural armor +8 · Bite 2d8 and 2 claws 1d6; or sonic lance 6d6 sonic (60 ft. ranged touch) · SA: Sonic lance, explosion (10-ft. radius, 2d6 piercing, Ref DC 19 half) · SQ: Blindsight 120 ft. (blind), immunity to gaze attacks, visual effects, illusions, and sonic attacks · Racial skills: +4 Listen · Usually N."
+page = 261
+
+[[races]]
+id = "Zombie (Kobold)"
+name = "Kobold Zombie"
+species_family = "Kobold"
+branch_axis = "prebaked_template"
+counts_as = ["Kobold"]
+size = "S"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.266", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.266", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.266", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.266", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.266", reason = "Racial trait" } },
+]
+summary = "CR 1/2 · 2d12 HD · Size S · Speed 30 ft. · Natural armor +2 · Attacks: Slam 1d4-1 or spear 1d6-1 or light crossbow 1d8 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 266
+
+[[races]]
+id = "Zombie (Human Commoner)"
+name = "Human Commoner Zombie"
+species_family = "Human"
+branch_axis = "prebaked_template"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 2, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.266", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.266", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.266", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.266", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.266", reason = "Racial trait" } },
+]
+summary = "CR 1/2 · 2d12 HD · Size M · Speed 30 ft. · Natural armor +2 · Attacks: Slam 1d6+1 or club 1d6+1 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 266
+
+[[races]]
+id = "Zombie (Troglodyte)"
+name = "Troglodyte Zombie"
+species_family = "Troglodyte"
+branch_axis = "prebaked_template"
+counts_as = ["Troglodyte"]
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 2, DEX = -4, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.266", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.266", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.266", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.266", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.266", reason = "Racial trait" } },
+]
+summary = "CR 1 · 4d12 HD · Size M · Speed 30 ft. · Natural armor +8 · Attacks: Slam 1d6+1 (or greatclub 1d10+1) and bite 1d4; or javelin 1d6+1 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 266
+
+[[races]]
+id = "Zombie (Bugbear)"
+name = "Bugbear Zombie"
+species_family = "Bugbear"
+branch_axis = "prebaked_template"
+counts_as = ["Bugbear", "Goblinoid"]
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 6, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.267", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.267", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.267", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+]
+summary = "CR 2 · 6d12 HD · Size M · Speed 30 ft. · Natural armor +5 · Attacks: Slam 1d6+4 or morningstar 1d8+4 or javelin 1d6+3 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 267
+
+[[races]]
+id = "Zombie (Ogre)"
+name = "Ogre Zombie"
+species_family = "Ogre"
+branch_axis = "prebaked_template"
+counts_as = ["Ogre"]
+size = "L"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 12, DEX = -4, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.267", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.267", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.267", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+]
+summary = "CR 3 · 8d12 HD · Size L · Speed 40 ft. · Natural armor +8 · Attacks: Slam 1d8+9 or greatclub 2d8+9 or javelin 1d8+6 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 267
+
+[[races]]
+id = "Zombie (Minotaur)"
+name = "Minotaur Zombie"
+species_family = "Minotaur"
+branch_axis = "prebaked_template"
+counts_as = ["Minotaur"]
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 10, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.267", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.267", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.267", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+]
+summary = "CR 4 · 12d12 HD · Size L · Speed 30 ft. · Natural armor +8 · Attacks: Greataxe 3d6+7 and gore 1d8+2; or slam 1d8+7 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 267
+
+[[races]]
+id = "Zombie (Wyvern)"
+name = "Wyvern Zombie"
+species_family = "Wyvern"
+branch_axis = "prebaked_template"
+counts_as = ["Wyvern"]
+size = "L"
+speed_feet = 20
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 10, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.267", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.267", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.267", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (clumsy)" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+]
+summary = "CR 4 · 14d12 HD · Size L · Speed 20 ft., fly 60 ft. (clumsy) · Natural armor +12 · Attacks: Slam 2d6+5 or talons 2d6+5 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 267
+
+[[races]]
+id = "Zombie (Gray Render)"
+name = "Gray Render Zombie"
+species_family = "Gray Render"
+branch_axis = "prebaked_template"
+counts_as = ["Gray Render"]
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 14, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual, p.267", reason = "Natural armor" } } }, source = { source = "Monster Manual, p.267", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "toughness" }, ignore_prerequisites = true }, source = { source = "Monster Manual, p.267", reason = "Zombie bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Single Actions Only" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Undead Traits" }, source = { source = "Monster Manual, p.267", reason = "Racial trait" } },
+]
+summary = "CR 6 · 20d12 HD · Size L · Speed 30 ft. · Natural armor +8 · Attacks: Slam 1d8+7 or bite 2d6+10 · DR 5/slashing · SQ: Single actions only, undead traits (mindless; Con —, Int —) · Bonus feat: Toughness · Always NE."
+page = 267

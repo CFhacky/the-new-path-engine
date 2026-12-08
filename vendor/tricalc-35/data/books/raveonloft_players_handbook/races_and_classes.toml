@@ -1,0 +1,310 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Ravenloft Player's Handbook (Sword & Sorcery Studios, 2003)
+#   - Section 1: Playable & Setting Races (3: Caliban, Half-Vistani, Vistani)
+#   - Section 2: Ravenloft Base Class Modifications (6, Chapter 2 pp. 43–53)
+#   - Section 3: Ravenloft Prestige Classes (2: Monster Hunter, Specialty Hunter)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable & Setting Races (3, pp. 37, 41, 238)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Caliban"
+name = "Caliban"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { STR = 2, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "declare_variable", name = "OutcastRating", initial = { numerator = 5, denominator = 1 } }, source = { source = "RPH p.37", reason = "Caliban base Outcast Rating" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Outcast Rating 5 (Ex: -5 Circumstance Penalty on Bluff, Diplomacy, Gather Information, and Perform vs. Outsiders; +5 on Intimidate)" }, source = { source = "RPH p.37", reason = "Caliban Outcast Rating" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Twisted Birth (Ex: Humanoid [Human] Warped in the Womb by Curses, Witchcraft, or Dark Taint)" }, source = { source = "RPH p.37", reason = "Caliban heritage" } },
+]
+summary = "Medium Humanoid (Human) deformed in the womb by curses, dark magic, or ambient evil; +2 Str, -2 Int, -2 Cha (min Int 3); speed 30 ft.; Darkvision 60 ft.; base Outcast Rating 5 (-5 circumstance on Bluff, Diplomacy, Gather Information, and Perform with non-calibans, +5 circumstance on Intimidate; reducible by half via Disguise). Automatic language: local domain language; Bonus languages: Abyssal, Draconic, Giant, Gnoll, Goblin, or neighboring domain tongues. Favored Class: Barbarian."
+page = 37
+
+[[races]]
+id = "Half-Vistani"
+name = "Half-Vistani"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Vistani"]
+ability_adjustments = { WIS = 2, CHA = -2 }
+favored_class = "Any"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "declare_variable", name = "OutcastRating", initial = { numerator = 2, denominator = 1 } }, source = { source = "RPH p.41", reason = "Half-Vistani base Outcast Rating" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Half-Vistani wanderer's instinct" } } }, source = { source = "RPH p.41", reason = "Half-Vistani Survival bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Diluted Blood (Ex: Counts as Both Human and Vistani for Effects, Spells, Items, and Prerequisites)" }, source = { source = "RPH p.41", reason = "Half-Vistani Diluted Blood" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Moon Madness (Ex: Will DC 12 During the 3 Nights of the Full Moon If Sedentary or Suffer -2 Penalty on Wis/Cha Checks and Restless Lunacy)" }, source = { source = "RPH p.41", reason = "Half-Vistani Moon Madness" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vistani Tribal Heritage (Ex: Choose Boem, Canjar, Corvara, Equaar, Kamii, Naiat, or Vatraska Bloodline Skill Affinity)" }, source = { source = "RPH p.41", reason = "Half-Vistani Tribal Heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Outcast Rating 2 (Ex: -2 Circumstance on Friendly Social Checks vs. Giorgio; +2 on Intimidate)" }, source = { source = "RPH p.41", reason = "Half-Vistani Outcast Rating" } },
+]
+summary = "Medium Humanoid (Human, Vistani) giomorgo born to one Vistana and one giorgio parent; +2 Wis, -2 Cha; speed 30 ft.; +2 racial bonus on Survival checks; Outcast Rating 2. Diluted Blood (counts as both human and Vistani), Moon Madness (must travel or pass Will DC 12 during the 3 nights of the full moon to avoid restless lunacy), and Vistani Tribal Heritage (choose ancestral tribe—Boem, Canjar, Corvara, Equaar, Kamii, Naiat, or Vatraska—making its signature skill an enduring class skill with a +2 racial bonus). Favored Class: Highest-level class (as Human)."
+page = 41
+
+[[races]]
+id = "Vistani"
+name = "Vistani"
+species_family = "Human"
+branch_axis = "subrace"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human", "Vistani"]
+ability_adjustments = { WIS = 4, CHA = 2 }
+favored_class = "Any"
+playability = "non_playable"
+effects = [
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "raveonloft_players_handbook", entity_type = "feat", key = "Voice of Wrath" }, ignore_prerequisites = true }, source = { source = "RPH p.238", reason = "Vistani automatic bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evil Eye (Su: 1/day Males or 3/day at +2 Save DC Females; Gaze/Curse as Bestow Curse, Daze, or Fear)" }, source = { source = "RPH p.238", reason = "Vistani Evil Eye" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mist Navigation (Su: Safely Guide Caravans Through the Mists via Vistani Mistways)" }, source = { source = "RPH p.238", reason = "Vistani Mist Navigation" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vistani Sight (Su: Tarokka Divination & Second Sight Gifted to Female Raunies and Seers)" }, source = { source = "RPH p.238", reason = "Vistani Sight" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Static Burn (Ex: Gradually Lose All Supernatural Vistani Powers If Settled in One Place)" }, source = { source = "RPH p.238", reason = "Vistani Static Burn" } },
+]
+summary = "Medium Humanoid (Human, Vistani) NPC nomad race of the Mists (CR +1/2; LA —); +4 Wis, +2 Cha; speed 30 ft.; +1 extra skill point per level (+4 at 1st) and 1 bonus feat at 1st level (as Human) plus Voice of Wrath as an automatic racial bonus feat. Possesses Evil Eye (Su, 1/day males, 3/day and +2 DC females), Mist Navigation (Su), Vistani Sight (Su, female seers), Patterna/Tralaks secret tongue, and Static Burn (loses supernatural Vistani gifts if sedentary or cursed into a Darkling). Favored Class: Any."
+page = 238
+
+# ------------------------------------------------------------------------------
+# Section 2: Ravenloft Base Class Modifications (6, Chapter 2 pp. 43–53)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "rph:variant:barbarian_ravenloft"
+name = "Barbarian (Ravenloft)"
+target_class = "Barbarian"
+kind = "class_variant"
+add_class_skills = ["Escape Artist", "Knowledge (Folklore)", "TYPE.Profession"]
+replaces = ["Swim class skill"]
+grants = [
+  { level = 1, name = "Frontier & Outcast Skill Adaptation", summary = "Adds Escape Artist, Knowledge (Folklore), and Profession as Barbarian class skills in place of Swim, reflecting domains such as Vorostokov, Verbrek, Forlorn, and the Wildlands." },
+]
+summary = "Ravenloft core Barbarian adaptation (RPH p.44): adds Escape Artist, Knowledge (Folklore), and Profession as class skills in place of Swim."
+page = 44
+
+[[variants]]
+id = "rph:variant:cleric_ravenloft"
+name = "Cleric (Ravenloft)"
+target_class = "Cleric"
+kind = "class_variant"
+add_class_skills = ["Knowledge (Folklore)", "Knowledge (Ravenloft)"]
+grants = [
+  { level = 1, name = "Mists-Bound Faith & Planar Isolation", summary = "Adds Knowledge (Folklore) and Knowledge (Ravenloft) as Cleric class skills; deities never manifest directly in the Land of Mists, planar/communion divinations contact inscrutable forces through the Mists, and evil/necromantic miracles risk Dark Powers checks." },
+]
+summary = "Ravenloft core Cleric adaptation (RPH p.45): adds Knowledge (Folklore) and Knowledge (Ravenloft) and subjects divine magic to Ravenloft's planar isolation and Dark Powers."
+page = 45
+
+[[variants]]
+id = "rph:variant:druid_ravenloft"
+name = "Druid (Ravenloft)"
+target_class = "Druid"
+kind = "class_variant"
+add_class_skills = ["Hide", "Knowledge (Folklore)", "Move Silently"]
+replaces = ["Diplomacy class skill"]
+grants = [
+  { level = 1, name = "Haunted Wilderness Stealth", summary = "Adds Hide, Move Silently, and Knowledge (Folklore) as Druid class skills in place of Diplomacy; animal companions and summoned nature's allies reflect the grim fauna of the Dread Realms." },
+]
+summary = "Ravenloft core Druid adaptation (RPH p.46): adds Hide, Move Silently, and Knowledge (Folklore) in place of Diplomacy."
+page = 46
+
+[[variants]]
+id = "rph:variant:fighter_ravenloft"
+name = "Fighter (Ravenloft)"
+target_class = "Fighter"
+kind = "class_variant"
+add_class_skills = ["Knowledge (Ravenloft)", "TYPE.Profession"]
+replaces = ["Swim class skill"]
+grants = [
+  { level = 1, name = "Militia & Renaissance Arms Training", summary = "Replaces Swim with Profession and Knowledge (Ravenloft) military/domain lore; Fighters native to Cultural Level 9 (Renaissance) domains such as Lamordia, Dementlieu, Mordent, Borca, and Richemulot frequently select Exotic Weapon Proficiency (Firearms)." },
+]
+summary = "Ravenloft core Fighter adaptation (RPH p.47): replaces Swim with Profession and Knowledge (Ravenloft) and integrates Renaissance firearm training."
+page = 47
+
+[[variants]]
+id = "rph:variant:paladin_ravenloft"
+name = "Paladin (Ravenloft)"
+target_class = "Paladin"
+kind = "class_variant"
+add_class_skills = ["Knowledge (Folklore)", "Knowledge (Ravenloft)"]
+replaces = ["Detect Evil (altered)", "Special Mount (altered)"]
+grants = [
+  { level = 1, name = "Beacon in the Mists & Altered Detect Evil", summary = "Sp: Detect evil senses only supernatural evil (undead, evil outsiders, evil clerics, cursed items, and creatures that have failed Dark Powers checks) rather than ordinary evil mortals; however, Darklords within their own domains automatically sense a Paladin's righteous presence." },
+  { level = 5, name = "Dread Steed", summary = "Su: A Paladin's called Special Mount cannot leave the Land of Mists once summoned and acquires the Dread Companion template unless continually guided by the Paladin's virtue." },
+]
+summary = "Ravenloft core Paladin adaptation (RPH p.48): alters Detect Evil to perceive only supernatural/tainted evil while alerting the local Darklord, and subjects Special Mounts to the Mists."
+page = 48
+
+[[variants]]
+id = "rph:variant:wizard_ravenloft"
+name = "Wizard (Ravenloft)"
+target_class = "Wizard"
+kind = "class_variant"
+add_class_skills = ["Hypnosis"]
+replaces = ["Summon Familiar (altered)"]
+grants = [
+  { level = 1, name = "Dread Familiar & Realm Magic", summary = "Any familiar summoned within the Domains of Dread gains the Dread Companion template (becoming an evil reflection of its master's unspoken id), and planar/conjuration/necromancy spells follow Ravenloft Realm Magic alterations." },
+]
+summary = "Ravenloft core Wizard/Sorcerer adaptation (RPH p.52): familiars summoned in the Land of Mists acquire the Dread Companion template and arcane magic obeys Realm Magic rules."
+page = 52
+
+# ------------------------------------------------------------------------------
+# Section 3: Ravenloft Prestige Classes (2, pp. 54–59)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Monster Hunter"
+name = "Monster Hunter"
+zh_name = "猎魔人"
+description = "5-level scholar-investigator of the night who studies specific supernatural predators of the Mists, prepares 1st–5th-level Intelligence-based arcane warding spells, crafts single-use talismans, and hardens mind and spirit against fear and enchantment."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Craft (Alchemy)",
+  "Decipher Script",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Folklore)",
+  "Knowledge (Local)",
+  "Knowledge (Monster Lore)",
+  "Knowledge (Nature)",
+  "Knowledge (Ravenloft)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+page = 54
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Gather Information", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 },
+    { name = "Sense Motive", is_type = false, min_ranks = 5 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "MonsterHunterLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "RPH p.54", reason = "Monster Hunter level tracker" } },
+  { phase = "class", action = { action = "modify_variable", names = ["MonsterHunterLVL"], expression = "ClassLevel_monster_hunter", source = { source = "RPH p.54", reason = "Monster Hunter level" } }, source = { source = "RPH p.54", reason = "Monster Hunter level" } },
+]
+features = [
+  { level = 1, anchor = "mh_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and with light and medium armor (no shields). Special Req: Must have survived a hostile encounter with a supernatural monster." },
+  { level = 1, anchor = "mh_spells", name = "Spells", summary = "Prepare and cast Intelligence-based arcane spells from the Monster Hunter spellbook list (1st–3rd level over 5 Monster Hunter levels; progresses up to 5th-level spells at 6th–10th effective caster level when advanced by Specialty Hunter)." },
+  { level = 1, anchor = "studied_foe_1", name = "Studied Foe (+1, 1st)", summary = "Ex: Select a specific supernatural monster subtype (such as Lycanthrope [Werewolf/Wererat/Werebear/Werefox], Intelligent Corporeal Undead [Vampire/Ghoul/Ancient Dead], Incorporeal Undead [Ghost], Extraplanar [Demon/Devil], or Spellcaster [Hag/Sorcerer/Fey]); gain +1 insight bonus on Sense Motive checks, attack rolls, and saving throws against that foe (+1 new foe or +1 existing bonus at 3rd and 5th level)." },
+  { level = 2, anchor = "monster_knowledge", name = "Monster Knowledge", summary = "Ex: Make a specialized lore check (1d20 + Monster Hunter level + Int mod) to identify supernatural creatures' powers, vulnerabilities, and lair signs, stacking with relevant Knowledge (Monster Lore) research." },
+  { level = 3, anchor = "craft_talisman", name = "Craft Talisman", summary = "Item Creation: Brew or carve single-use/use-activated protective talismans holding any Monster Hunter spell up to 3rd level (base price 50 gp x spell level x caster level, crafted as potions/fetishes usable by any bearer)." },
+  { level = 3, anchor = "studied_foe_2", name = "Studied Foe (2nd)", summary = "Ex: Select an additional Studied Foe (+1) or increase an existing Studied Foe bonus by +1." },
+  { level = 4, anchor = "hunters_confidence", name = "Hunter's Confidence", summary = "Ex: Gain a +2 morale bonus on all saving throws against fear (including Ravenloft Fear checks) and enchantment effects." },
+  { level = 5, anchor = "studied_foe_3", name = "Studied Foe (3rd)", summary = "Ex: Select a third Studied Foe (+1) or increase an existing Studied Foe bonus by +1." },
+  { level = 5, anchor = "slippery_mind", name = "Slippery Mind", summary = "Ex: If affected by an enchantment spell or effect and failing the saving throw, attempt a second saving throw 1 round later at the same DC." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 1, 0] },
+  { level = 3, slots = [0, 1, 1] },
+  { level = 4, slots = [0, 2, 1, 0] },
+  { level = 5, slots = [0, 2, 1, 1] },
+  { level = 6, slots = [0, 2, 1, 1, 0] },
+  { level = 7, slots = [0, 2, 2, 1, 1] },
+  { level = 8, slots = [0, 2, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 3, 2, 2, 2, 1] },
+]
+
+[[classes]]
+id = "Specialty Hunter"
+name = "Specialty Hunter"
+zh_name = "专精猎魔人"
+description = "5-level advanced Monster Hunter specialist who dedicates body and soul to eradicating one dread category—Beast Hunter, Demon Hunter, Ghost Hunter, Vampire Hunter, or Witch Hunter—while advancing Monster Hunter arcane spellcasting to 5th-level spells."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Craft (Alchemy)",
+  "Decipher Script",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Folklore)",
+  "Knowledge (Local)",
+  "Knowledge (Monster Lore)",
+  "Knowledge (Nature)",
+  "Knowledge (Ravenloft)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+page = 57
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Monster Hunter", min_level = 3 } }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 },
+    { name = "Sense Motive", is_type = false, min_ranks = 10 },
+  ], min_count = 3 } },
+]
+advancement = [
+  { level = 1, scope = "arcane_prepared" },
+  { level = 2, scope = "arcane_prepared" },
+  { level = 3, scope = "arcane_prepared" },
+  { level = 4, scope = "arcane_prepared" },
+  { level = 5, scope = "arcane_prepared" },
+]
+features = [
+  { level = 1, anchor = "sh_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light and medium armor. Special Req: 10 ranks in the Knowledge skill matching your chosen Specialty Path." },
+  { level = 1, anchor = "sh_spells", name = "Spells per Day", summary = "At each Specialty Hunter level, gain +1 effective level of Monster Hunter for spells per day, caster level, and unlocking 4th- and 5th-level Monster Hunter spells." },
+  { level = 1, anchor = "sh_path_1", name = "Hunter Specialty Path (1st)", summary = "Choose one Specialty Path: Beast Hunter (Lycanthrope Resistant: +Specialty Hunter level on saves vs. lycanthropy), Demon Hunter (Scent Infernal Su within max[30, 10 + 5 x lvl] ft.), Ghost Hunter (Turn Incorporeal Undead 3 + Cha/day at Cleric level = Monster Hunter + Specialty Hunter), Vampire Hunter (Turn Corporeal Undead 3 + Cha/day at Cleric level = Monster Hunter + Specialty Hunter), or Witch Hunter (Scent Arcane Su within max[30, 10 + 5 x lvl] ft.); also stack Specialty Hunter levels with Monster Hunter for Studied Foe progression." },
+  { level = 2, anchor = "sh_path_2", name = "Hunter Specialty Gift (2nd)", summary = "Gain your path's 2nd-level gift: Beast Hunter gains Courage as a bonus feat; Demon Hunter gains Censure Demons (Su: rebuke/banish fiends as turning); Ghost Hunter gains Ghostsight as a bonus feat; Vampire Hunter gains Drain Resistant (Su: Fortitude save negates initial energy drain); Witch Hunter gains Hexbreaker (Su: dispel curses/hexes 1/day as break enchantment)." },
+  { level = 3, anchor = "sh_improved_critical", name = "Improved Critical (Studied Foe)", summary = "Ex: Double the threat range of any weapon you wield when attacking creatures of your chosen Specialty Hunter category (even against undead normally immune to critical hits, enabling weapon burst effects)." },
+  { level = 5, anchor = "smite_enemy", name = "Smite Enemy 1/day", summary = "Su: 1/day make a normal attack against a creature of your Specialty Hunter category adding your Intelligence bonus (min +0) to the attack roll and +Specialty Hunter level (or total Monster Hunter + Specialty Hunter level) bonus damage." },
+]

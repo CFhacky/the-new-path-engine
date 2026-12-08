@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "dm358"
+title = "Dragon Magazine 358"
+zh_title = "龙杂志第358期"
+publisher = "Paizo Publishing (Official Licensed)"
+edition = "3.5e"
+tier = "dragon_magazine"
+stage = "rewritten"
+bahamut_pcc = "data/35e/paizo/dragon_magazine/358/dm358.pcc"
+includes = [
+  "feats_and_forge.toml",
+  "spells_and_items.toml",
+]

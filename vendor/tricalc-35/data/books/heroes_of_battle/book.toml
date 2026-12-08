@@ -1,0 +1,9 @@
+format = "gladius.book"
+id = "heroes_of_battle"
+title = "Heroes of Battle"
+zh_title = "战阵英雄"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+includes = ["classes_prestige.toml"]

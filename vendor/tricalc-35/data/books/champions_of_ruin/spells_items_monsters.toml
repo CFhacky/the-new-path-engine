@@ -1,0 +1,610 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Champions of Ruin — Races, Monster Progression, Spells, Items & Monsters
+# Semantic authority: D&D 3.5e Champions of Ruin (WotC, May 2005) RAW prose.
+# Spells reprinted in Spell Compendium (Air Breathing, Bonefiddle, Love's Lament,
+# Slashing Darkness, Symphonic Nightmare, Undersong) and node spells authored in
+# Underdark (Locate Node, Node Door, Node Genesis, Node Lock) are omitted here
+# to preserve canonical single-source provenance.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races & Monster Progression (pp. 11–17)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Extaminaar"
+name = "Extaminaar"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Extaminaar"]
+favored_class = "Rogue"
+vision = ["Low-Light Vision"]
+playable = true
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Champions of Ruin p.14", reason = "Extaminaar" } } }, source = { source = "Champions of Ruin p.14", reason = "Extaminaar" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Champions of Ruin p.14", reason = "Extaminaar" } } }, source = { source = "Champions of Ruin p.14", reason = "Extaminaar" } },
+]
+summary = "Serpent-tainted humanoid descendants of yuan-ti infiltrators: Medium Humanoid (Extaminaar), 30 ft., Low-Light Vision, +2 racial bonus on saves against poison, +4 racial Swim and +2 racial Escape Artist, SLA speak with animals (snakes only) at will and charm animal (snakes only) 3/day (CL = character level); Favored Class: Rogue, LA +0."
+page = 14
+
+[[races]]
+id = "Krinth"
+name = "Krinth"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Krinth"]
+ability_adjustments = { CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "Champions of Ruin p.16", reason = "Krinth" } } }, source = { source = "Champions of Ruin p.16", reason = "Krinth" } },
+]
+summary = "Shadow-forged humanoid shock troops of Netherese Shade enclaves: +2 Con, -2 Cha, Darkvision 60 ft., +1 racial bonus on all Will saves (+2 total vs. [Shadow] spells/SLAs, +4 racial vs. fear, immune to shaken), +2 circumstance bonus on Hide in shadowy illumination; Favored Class: Fighter, LA +0."
+page = 16
+
+[[classes]]
+id = "Draegloth Progression"
+name = "Draegloth Monster Class"
+kind = "monster_progression"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 8
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+description = "10-level monster class progression allowing a half-fiend/drow draegloth to advance from 1st-level Medium fledgling to full 6-HD Large Outsider with LA +4 integrated across levels (Champions of Ruin pp. 11–13)."
+page = 11
+features = [
+  { level = 1, name = "Draegloth Base Body", summary = "1st Outsider HD (d8), +2 Con, Darkvision 60 ft., +1 natural armor, 2 claws (1d4), dancing lights 1/day, immune to sleep, +2 racial save vs. enchantment." },
+  { level = 2, name = "Drow-Fiend Resilience", summary = "Energy resistance 5 (acid, cold, electricity, fire); darkness 1/day, faerie fire 1/day (no HD gained)." },
+  { level = 3, name = "Fangs & Hide", summary = "2nd Outsider HD, +2 Dex, bite secondary natural attack (1d6), +2 natural armor." },
+  { level = 4, name = "Abyssal Might I", summary = "3rd Outsider HD, +2 Str, darkness 2/day, desecrate 1/day." },
+  { level = 5, name = "Four-Armed Coordination", summary = "+2 Str, +2 Int, Multiweapon Fighting as bonus feat (no HD gained)." },
+  { level = 6, name = "Venomless Blood", summary = "4th Outsider HD, immunity to poison, darkness 3/day." },
+  { level = 7, name = "Savage Claws", summary = "+2 Str, +2 Con, +3 natural armor, claws increase to 1d6 (no HD gained)." },
+  { level = 8, name = "Large Size", summary = "5th Outsider HD, size increases to Large (10-ft. space/reach, bite 1d8), energy resistance 10 (acid, cold, electricity, fire)." },
+  { level = 9, name = "Abyssal Might II", summary = "+2 Str, +2 Con, +4 natural armor, darkness 4/day (no HD gained)." },
+  { level = 10, name = "True Draegloth", summary = "6th Outsider HD, +2 Str, +2 Cha, +5 natural armor, unholy blight 1/day." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Champions of Ruin Spells (25 unique, pp. 28–37)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Anathema"
+name = "Anathema"
+school = "Enchantment"
+subschool = "Compulsion"
+class_levels = { Cleric = 9, Druid = 9 }
+summary = "1-round cast, Unlimited range, one lower-level worshiper or divine caster of your own faith, Permanent, no save/SR No: permanently sever target's divine link to your shared patron (strips all divine spells and class features until lifted by higher-CL atonement or changing deities)."
+page = 28
+
+[[spells]]
+id = "Arrowsplit"
+name = "Arrowsplit"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Assassin = 3, "Justice of Weald and Woe" = 3, Ranger = 3 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round: projectile splits in mid-flight into 1d4+1 identical masterwork missiles striking the same target (roll separate attack for each)."
+page = 28
+
+[[spells]]
+id = "Battle Line"
+name = "Battle Line"
+school = "Abjuration"
+class_levels = {}
+summary = "Initiate of Gruumsh 2nd-level spell (Close, up to 2 contiguous 5-ft. squares/CL max 10, 1 round/CL): creatures crossing the visible unholy line must pass Will save or become shaken (24-hr immunity on save)."
+page = 28
+
+[[spells]]
+id = "Bedevil"
+name = "Bedevil"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "1-round cast, same plane, 1 creature, 1 day/CL (D), no save, SR Yes: mischievous fiendish spirit harries victim (-1 penalty on ability checks, skill checks, and Will saves, plus +5% stacking arcane spell failure; suppressed by protection from evil, destroyed by dispel evil)."
+page = 29
+
+[[spells]]
+id = "Bloodfreeze Arrow"
+name = "Bloodfreeze Arrow"
+school = "Transmutation"
+class_levels = { Assassin = 4, "Justice of Weald and Woe" = 4, Ranger = 4 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round: deals +2d6 cold damage and paralyzes target (Fortitude negates paralysis; new save each round at start of caster's turn)."
+page = 29
+
+[[spells]]
+id = "Bloodspear"
+name = "Bloodspear"
+school = "Transmutation"
+class_levels = {}
+summary = "Initiate of Gruumsh 3rd-level spell (Touch, spear touched, 1 round/CL): grants touched spear the wounding weapon special ability while held by you (ends 1 round after leaving your hand)."
+page = 29
+
+[[spells]]
+id = "Brilliant Energy Arrow"
+name = "Brilliant Energy Arrow"
+school = "Transmutation"
+class_levels = { Assassin = 2, "Justice of Weald and Woe" = 2, Ranger = 2 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round: transforms missile head into brilliant energy (ignores armor and shield AC bonuses; cannot harm undead, constructs, or objects)."
+page = 29
+
+[[spells]]
+id = "Control Darkness and Shadow"
+name = "Control Darkness and Shadow"
+school = "Transmutation"
+descriptors = ["Darkness", "Shadow"]
+class_levels = { Bard = 2, Sorcerer = 3, Wizard = 3 }
+summary = "Close, one 5-ft. cube/CL, Concentration + 1 round/CL: switch 1/round (free action) between Deepen (+4 Hide and concealment; total concealment in magical darkness), Lighten (suppresses concealment/hiding/shadow jump), or Move Shadow (silent image-like shadow shapes)."
+page = 29
+
+[[spells]]
+id = "Darkflame Arrow"
+name = "Darkflame Arrow"
+school = "Evocation"
+class_levels = { Assassin = 3, "Justice of Weald and Woe" = 3, Ranger = 3 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round: deals +2d6 black flame damage on hit and 2d6 more at the start of your turn for 2 subsequent rounds (ignores fire resistance and fire immunity; SR Yes)."
+page = 30
+
+[[spells]]
+id = "Doublestrike Arrow"
+name = "Doublestrike Arrow"
+school = "Transmutation"
+class_levels = { "Justice of Weald and Woe" = 4, Ranger = 4 }
+summary = "Swift action, Touch, 1 arrow or bolt fired this round: projectile swerves after resolving against first target to attack a second distinct target within 30 ft. at the same attack bonus."
+page = 30
+
+[[spells]]
+id = "Enrage Animals"
+name = "Enrage Animals"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "Close, up to (2d4 + CL) HD of ordinary animals within 30 ft., 1 min/CL: drives animals hostile so they attack the nearest creature (no save for normal animals; Will negates for dire or attack-trained animals)."
+page = 31
+
+[[spells]]
+id = "Mantle of the Slime Lord"
+name = "Mantle of the Slime Lord"
+school = "Abjuration"
+class_levels = {}
+summary = "Initiate of Ghaunadaur 7th-level spell (Personal, 10 min/CL [D]): mindless oozes ignore you unless attacked; grants immunity to poison, sleep, paralysis, polymorph, and stun, plus 75% fortification against critical hits and sneak attacks."
+page = 31
+
+[[spells]]
+id = "Mark of the Unfaithful"
+name = "Mark of the Unfaithful"
+school = "Evocation"
+class_levels = { Cleric = 7, Druid = 7 }
+summary = "1-round cast, Unlimited range, 1 creature, Permanent, no save, SR Yes: brands target as an enemy of your faith (worshipers feel natural hostility and gain +6 circumstance on Sense Motive vs. target; divine casters of your faith detect mark on sight)."
+page = 31
+
+[[spells]]
+id = "Necrotic Skull Bomb"
+name = "Necrotic Skull Bomb"
+school = "Necromancy"
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "Swift action, Close, 20-ft.-radius spread, Fortitude negates, SR Yes: hurled skull inflicts 1d4 temporary negative levels (lasting CL hours, max 15, never becoming permanent) on living creatures and grants undead 1d4x5 temporary HP for 1 hour."
+page = 32
+
+[[spells]]
+id = "Pocket Cave"
+name = "Pocket Cave"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = {}
+summary = "Initiate of Gruumsh 5th-level spell (Close rock/earth surface, up to two 10-ft. cubes/CL, 1 hour/CL [D]): creates hidden extradimensional cavern supplied with fresh air, water, and edible fungus accessible only to designated creatures."
+page = 33
+
+[[spells]]
+id = "Ravage"
+name = "Ravage"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7 }
+summary = "Medium, 10-ft.-radius 40-ft.-high cylinder, Instantaneous, Fortitude negates, SR Yes: deals 1d6 vile damage per 2 CL (max 10d6) to all living creatures in area (healable only inside consecrate/hallow)."
+page = 33
+
+[[spells]]
+id = "Remorseless Charm"
+name = "Remorseless Charm"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Bard = 5, Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "Close (triggered via 1,000 gp decadent artwork), Permanent until broken, Will negates, SR Yes: suppresses subject's moral inhibitions and conscience so even good creatures commit evil acts without remorse."
+page = 34
+
+[[spells]]
+id = "Scourge of Force"
+name = "Scourge of Force"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "Close, 1 force tendril + 1 per 3 CL (max 4 tendrils, targets within 30 ft.), Instantaneous, SR Yes: make a melee touch attack at highest BAB for each tendril dealing 1d8 + 1/2 CL (max +5) force damage."
+page = 34
+
+[[spells]]
+id = "Serpent Arrow"
+name = "Serpent Arrow"
+school = "Transmutation"
+class_levels = { "Justice of Weald and Woe" = 3, Sorcerer = 4, Wizard = 4 }
+summary = "Close, up to 8 wooden arrows/darts/twigs, up to 10 min/CL: missiles turn into Tiny vipers when fired/hurled, biting on hit for 1 damage + poison (Fort DC 11, 1d6 Con/1d6 Con) and continuing to fight for duration."
+page = 34
+
+[[spells]]
+id = "Shadow Arrow"
+name = "Shadow Arrow"
+school = "Necromancy"
+class_levels = { Assassin = 4, "Justice of Weald and Woe" = 4, Ranger = 4 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round, SR Yes: resolve shot as a ranged touch attack that deals 1d6 Strength damage instead of normal weapon damage."
+page = 34
+
+[[spells]]
+id = "Shadow Trap"
+name = "Shadow Trap"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Shadow"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "10-min cast, Touch object, 1 hour/CL (D): wards an object's shadow so disturbing it summons a greater shadow for CL rounds to attack the nearest living creature."
+page = 34
+
+[[spells]]
+id = "Slime Hurl"
+name = "Slime Hurl"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = {}
+summary = "Initiate of Ghaunadaur 5th-level spell (Close, Instantaneous, SR No): hurl 3 globs of green slime as ranged touch attacks at highest BAB; each hit coats target in permanent Dungeon Master's Guide green slime."
+page = 35
+
+[[spells]]
+id = "Spellslayer Arrow"
+name = "Spellslayer Arrow"
+school = "Transmutation"
+class_levels = { Assassin = 2, "Justice of Weald and Woe" = 2, Ranger = 2 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round, SR Yes: deals normal damage plus +1d4 extra damage per ongoing spell currently active on the target."
+page = 35
+
+[[spells]]
+id = "Unholy Beast"
+name = "Unholy Beast"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Druid = 4 }
+summary = "Close, 1 animal up to 1 HD/CL, 1 round/CL, Fortitude negates, SR Yes: mutates animal into dominated evil minion (+2 Str, +2 Dex, +2 Con, +2 natural armor, natural attacks deal damage as 1 size larger)."
+page = 36
+
+[[spells]]
+id = "Whip of Thorns"
+name = "Whip of Thorns"
+school = "Transmutation"
+class_levels = { Druid = 2 }
+summary = "Personal, 1 round/CL or until discharged: creates proficient 15-ft. thorn whip dealing 1d8+1 lethal damage; on hit vs. Large or smaller foe, may release to entangle (Escape Artist vs. spell DC or Str DC 20, dealing 1d4 damage)."
+page = 36
+
+[[spells]]
+id = "Woodwisp Arrow"
+name = "Woodwisp Arrow"
+school = "Transmutation"
+class_levels = { Assassin = 1, Druid = 1, "Justice of Weald and Woe" = 1, Ranger = 1 }
+summary = "Swift action, Touch, 1 masterwork arrow or bolt fired this round: passes harmlessly through wood, ignoring wooden shield AC bonuses and reducing wooden cover to concealment."
+page = 36
+
+# ------------------------------------------------------------------------------
+# Section 3: Justice of Weald and Woe Spell List Extensions (p. 50)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Camouflage"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Detect Snares and Pits"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Faerie Fire"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Hide from Animals"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Jump"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Longstrider"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+class_levels = { "Justice of Weald and Woe" = 1 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Barkskin"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Fog Cloud"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Snare"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Speak with Plants"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Tree Shape"
+class_levels = { "Justice of Weald and Woe" = 2 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Darkvision"
+class_levels = { "Justice of Weald and Woe" = 3 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Meld into Stone"
+class_levels = { "Justice of Weald and Woe" = 3 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Spike Growth"
+class_levels = { "Justice of Weald and Woe" = 3 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+class_levels = { "Justice of Weald and Woe" = 3 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Wind Wall"
+class_levels = { "Justice of Weald and Woe" = 3 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+class_levels = { "Justice of Weald and Woe" = 4 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Poison"
+class_levels = { "Justice of Weald and Woe" = 4 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Scrying"
+class_levels = { "Justice of Weald and Woe" = 4 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Spike Stones"
+class_levels = { "Justice of Weald and Woe" = 4 }
+page = 50
+
+[[spell_list_extensions]]
+spell = "Tree Stride"
+class_levels = { "Justice of Weald and Woe" = 4 }
+page = 50
+
+# ------------------------------------------------------------------------------
+# Section 4: Armor, Shield & Weapon Special Abilities (pp. 40–42)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Gnashing"
+name = "Gnashing"
+plus = 1
+item_types = ["Armor"]
+summary = "+1 armor property: jagged enchanted teeth deal 1d6 piercing/slashing damage automatically on any successful grapple check involving the wearer."
+page = 40
+
+[[equipment_modifiers]]
+id = "Hideous"
+name = "Hideous"
+cost_gp = 3750.0
+item_types = ["Armor", "Shield"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Champions of Ruin p.40", reason = "Hideous" } } }, source = { source = "Champions of Ruin p.40", reason = "Hideous" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = -2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Champions of Ruin p.40", reason = "Hideous" } } }, source = { source = "Champions of Ruin p.40", reason = "Hideous" } },
+]
+summary = "+3,750 gp armor/shield property: horrific visage grants +5 competence bonus on Intimidate checks and imposes -2 penalty on Diplomacy checks vs. good/neutral creatures."
+page = 40
+
+[[equipment_modifiers]]
+id = "Hideous (Improved)"
+name = "Hideous, Improved"
+cost_gp = 15000.0
+item_types = ["Armor", "Shield"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "Champions of Ruin p.40", reason = "Hideous (Improved)" } } }, source = { source = "Champions of Ruin p.40", reason = "Hideous (Improved)" } },
+]
+summary = "+15,000 gp armor/shield property: grants +10 competence bonus on Intimidate checks (-2 Diplomacy vs. non-evil)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Hideous (Greater)"
+name = "Hideous, Greater"
+cost_gp = 33750.0
+item_types = ["Armor", "Shield"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "Champions of Ruin p.40", reason = "Hideous (Greater)" } } }, source = { source = "Champions of Ruin p.40", reason = "Hideous (Greater)" } },
+]
+summary = "+33,750 gp armor/shield property: grants +15 competence bonus on Intimidate checks (-2 Diplomacy vs. non-evil)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Ocular"
+name = "Ocular"
+plus = 2
+item_types = ["Armor", "Shield"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Champions of Ruin p.40", reason = "Ocular" } } }, source = { source = "Champions of Ruin p.40", reason = "Ocular" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Champions of Ruin p.40", reason = "Ocular" } } }, source = { source = "Champions of Ruin p.40", reason = "Ocular" } },
+]
+summary = "+2 armor/shield property: living eyes grant +4 competence on Search and Spot checks and prevent the wearer from being flanked (suppressed if blinded)."
+page = 40
+
+[[equipment_modifiers]]
+id = "Wary"
+name = "Wary"
+cost_gp = 5000.0
+item_types = ["Armor", "Shield"]
+summary = "+5,000 gp armor/shield property: wearer's effective rogue/barbarian level is +4 higher for resisting flanking against Improved Uncanny Dodge."
+page = 40
+
+[[equipment_modifiers]]
+id = "Doomstrike"
+name = "Doomstrike"
+plus = 1
+item_types = ["Weapon", "Melee"]
+summary = "+1 melee weapon property: whenever you destroy an opponent's weapon or shield via sunder, immediately make a bonus melee attack against that opponent at the same attack bonus (requires Improved Sunder to trigger)."
+page = 42
+
+[[equipment_modifiers]]
+id = "Ravenous"
+name = "Ravenous"
+plus = 2
+item_types = ["Weapon", "Melee"]
+summary = "+2 melee weapon property: after dealing damage to a living creature in a round, every subsequent hit with this weapon against that creature in the same round deals +2d6 extra damage."
+page = 42
+
+[[equipment_modifiers]]
+id = "Splitting"
+name = "Splitting"
+plus = 3
+item_types = ["Weapon", "Ranged"]
+summary = "+3 ranged weapon/ammunition property (requires Precise Shot to activate): every arrow or bolt fired magically splits in mid-flight into 2 identical missiles attacking the same target (roll 2 separate attack rolls)."
+page = 42
+
+# ------------------------------------------------------------------------------
+# Section 5: Specific Magic Items (pp. 41–44)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Hellsteel"
+name = "Hellsteel"
+cost_gp = 16650.0
+weight_lb = 50.0
+armor_bonus = 11
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Magic", "Armor", "Heavy", "Specific"]
+proficiency = "Full Plate"
+summary = "+3 baatorian green-tinted full plate: grants fire resistance 5 and 1/day fire shield (chill shield or warm shield, CL 10th)."
+page = 41
+
+[[equipment]]
+id = "Flensing Gauntlet"
+name = "Flensing Gauntlet"
+cost_gp = 15305.0
+weight_lb = 1.0
+type_tags = ["Magic", "Weapon", "Melee", "Light", "Simple", "Piercing", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "Gauntlet (Spiked)"
+summary = "+1 spiked gauntlet: living creature hit must pass Fortitude DC 16 or have strips of skin flensed away for +1d6 damage plus 1d4 Con damage and 1d4 Cha damage (half bonus HP damage and no ability damage on save)."
+page = 42
+
+[[equipment]]
+id = "Camellia of the Black Lady"
+name = "Camellia of the Black Lady"
+cost_gp = 7000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+summary = "Single-use obsidian hair-flower: designate 1 target; when within 20 ft., target must pass Will DC 19 (DC 21 if worshiper of Selune) or suffer simultaneous dominate person + remorseless charm for 9 days, followed by poison (Fort DC 19/21, 1d10 Con/1d10 Con)."
+page = 43
+
+[[equipment]]
+id = "Sanguine Nostrum"
+name = "Sanguine Nostrum"
+cost_gp = 5000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+summary = "Crimson alchemical powder: sprinkle onto the heart of an intelligent foe slain within 1 minute and consume it to gain moment of prescience (CL = slain victim's HD, max 25)."
+page = 44
+
+# ------------------------------------------------------------------------------
+# Section 6: Champions of Ruin Monster Representative (Chapter 5, p. 142)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Vaath"
+name = "Vaath"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+summary = "Sadistic armored worm-beast native to Carceri and evil Wildspace/Faerun lairs: Large Aberration, 7d8 HD, CR 4, +8 natural armor, bite (1d8+4 plus Improved Grab) and burrowing flesh-boring mouthparts that deal 1d4 Con drain per round while pinned."
+page = 142

@@ -1,0 +1,442 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Wizards of the Coast — Manual of the Planes (3.0e, Sept 2001)
+# Chapter 9: Planar Monsters A–M (22 Entries, pp. 159–182)
+#
+# Preserves authentic 3.0e RAW rules:
+#   - 3.0e Outsider typing on Githyanki (3.0e) and Githzerai (3.0e)
+#   - 3.0e Medium-Size 2-RHD Bariaur (3.0e) (vs. Large 0-RHD in BoED)
+#   - 3.0e Construct zero bonus HP & `/+1` DR on Inevitables
+#   - 3.0e non-square Face/Reach and `/+1..+3` Damage Reduction
+# ==============================================================================
+
+[[races]]
+id = "Astral Dreadnought"
+name = "Astral Dreadnought"
+size = "G"
+speed_feet = 0
+creature_type = "Outsider"
+ability_adjustments = { STR = 32, DEX = -2, CON = 30, INT = -4, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.159", reason = "Astral Dreadnought natural armor" } } }, source = { source = "Manual of the Planes p.159", reason = "Astral Dreadnought natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Antimagic Cone (Su: 150 ft.), Sever Silver Cord (Ex), Improved Grab, Swallow Whole (Demiplane Belly) & Rend (4d8+24)" }, source = { source = "Manual of the Planes p.160", reason = "Astral Dreadnought traits" } },
+]
+summary = "3.0e Gargantuan Outsider (MoP p. 159; CR 17, LA —). 20d8+300 HD (390 hp); Fly 90 ft. (poor) on Astral Plane; AC 26 (+19 natural); DR —; SR 28. Bite (4d6+16, 19-20/x2; Improved Grab, Swallow Whole into inescapable internal pocket demiplane, and Sever Silver Cord on critical hit) and 2 pincer claws (2d8+8 plus 4d8+24 Rend); 150-ft. cyclopean Antimagic Cone."
+page = 159
+
+[[races]]
+id = "Bariaur (3.0e)"
+name = "Bariaur (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Good"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, WIS = 2, CHA = -2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.161", reason = "Bariaur natural armor" } } }, source = { source = "Manual of the Planes p.161", reason = "Bariaur natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Manual of the Planes p.162", reason = "Bariaur keen senses" } } }, source = { source = "Manual of the Planes p.162", reason = "Bariaur keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Manual of the Planes p.162", reason = "Bariaur keen senses" } } }, source = { source = "Manual of the Planes p.162", reason = "Bariaur keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Quadruped Carrying Capacity, Powerful Horn Charge (2d6+3) & Spell Resistance (11 + Class Level)" }, source = { source = "Manual of the Planes p.162", reason = "3.0e Bariaur racial traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Chaotic, Good) (MoP p. 161; CR 2; 2d8+2 RHD + LA +1 = ECL 3; distinct from Large 0-RHD BoED Bariaur). Quadrupedal Ysgardian ram-taur with Str +4, Dex +2, Con +2, Wis +2, Cha -2, +2 natural armor, SR 11 + class level, +2 Listen/Spot, and 2d6+1.5xStr horn charge."
+page = 161
+
+[[races]]
+id = "Demon (Armanite)"
+name = "Demon, Armanite"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 8, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.166", reason = "Armanite natural armor" } } }, source = { source = "Manual of the Planes p.166", reason = "Armanite natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cavalry Charge, Tanar'ri Immunities (Electricity/Poison), Acid/Cold/Fire Resistance 20 & Telepathy 100 ft." }, source = { source = "Manual of the Planes p.166", reason = "Armanite demon traits" } },
+]
+summary = "3.0e Large Outsider (Chaotic, Evil) (MoP p. 166; CR 7, LA —). 8d8+32 HD (68 hp); 3.0e Face/Reach 5 ft. by 10 ft./5 ft.; DR 10/+1; SR 16. Heavy plate-barded Abyssal centaur demon cavalry armed with serrated heavy lance and composite longbow, Darkness at will, and Summon Tanar'ri (30% another armanite)."
+page = 166
+
+[[races]]
+id = "Demon (Goristro)"
+name = "Demon, Goristro"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 24, DEX = 2, CON = 18, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See Invisibility"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["30/+3"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.167", reason = "Goristro natural armor" } } }, source = { source = "Manual of the Planes p.167", reason = "Goristro natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stamp (Su: 20-ft. Shockwave 6d6 + Prone), Siege Slam (x2 vs. Structures), Fear, Levitate & Spider Climb" }, source = { source = "Manual of the Planes p.167", reason = "Goristro siege demon traits" } },
+]
+summary = "3.0e Huge Outsider (Chaotic, Evil) (MoP p. 167; CR 14, LA —). 20d8+180 HD (270 hp); 3.0e Face/Reach 10 ft. by 10 ft./15 ft.; DR 30/+3; SR 23. Towering bison-headed Abyssal living siege engine with 2 slams (3d6+12; double damage to fortifications), Stamp shockwave, Fear/Levitate/Spider Climb at will, Electricity/Poison Immunity, and Acid/Cold/Fire Resistance 20."
+page = 167
+
+[[races]]
+id = "Demon (Uridezu)"
+name = "Demon, Uridezu"
+size = "S"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.168", reason = "Uridezu natural armor" } } }, source = { source = "Manual of the Planes p.168", reason = "Uridezu natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Paralyzing Touch (Su: Tail Sting 1d4 Rounds), Prehensile Tail, Summon Dire Rats & Tanar'ri Traits" }, source = { source = "Manual of the Planes p.168", reason = "Uridezu rat-demon traits" } },
+]
+summary = "3.0e Small Outsider (Chaotic, Evil) (MoP p. 168; CR 3, LA —). 3d8+3 HD (16 hp); Climb 20 ft.; DR 5/+1; SR 12. Abyssal rat-demon errand-runner with weapon/claw attacks, prehensile paralyzing tail sting (Fort DC 12), Unholy Blight 1/day, Summon Dire Rats, Electricity/Poison Immunity, and Acid/Cold/Fire Resistance 20."
+page = 168
+
+[[races]]
+id = "Devil (Narzugon) (3.0e)"
+name = "Devil, Narzugon (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 8, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["15/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.169", reason = "Narzugon natural armor" } } }, source = { source = "Manual of the Planes p.169", reason = "Narzugon natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Baleful Gaze (Su: 2d6 Fire/Unholy), Baatezu Immunities (Fire/Poison) & Mounted Nightmare Tactics" }, source = { source = "Manual of the Planes p.169", reason = "3.0e Narzugon traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil, Lawful) (MoP p. 169; CR 5, LA —; 8d8+32 HD [68 hp] & DR 15/+2 vs. 13d8 CR 9 DR 10/good and silver in 3.5e Fiendish Codex II). Faceless iron-armored Baatorian elite cavalry lancer with Baleful Gaze (30 ft., Ref DC 16), Suggestion/Order's Wrath/Animate Dead, Fire/Poison Immunity, Acid/Cold Resistance 20, and SR 17."
+page = 169
+
+[[races]]
+id = "Devil (Spinagon)"
+name = "Devil, Spinagon (Spined Devil)"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Lawful"]
+ability_adjustments = { DEX = 4, CON = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.169", reason = "Spinagon natural armor" } } }, source = { source = "Manual of the Planes p.169", reason = "Spinagon natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spikes (Ex: Volley 1d3 Flaming Spines 1d4 + 1d4 Fire), Fly 120 ft. (Average) & Baatezu Traits" }, source = { source = "Manual of the Planes p.169", reason = "Spinagon traits" } },
+]
+summary = "3.0e Small Outsider (Evil, Lawful) (MoP p. 169; CR 3, LA —). 3d8+3 HD (16 hp); Fly 120 ft. (average); DR 5/+1; SR 14. Winged Baatezu scout and messenger hurling volleys of 1d3 barbed flaming spines (1d4 piercing + 1d4 fire + catch fire; max 24/day), Change Self/Produce Flame/Scare at will, Fire/Poison Immunity, and Acid/Cold Resistance 20."
+page = 169
+
+[[races]]
+id = "Eladrin (Firre) (3.0e)"
+name = "Eladrin, Firre (3.0e)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Good"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.163", reason = "3.0e Firre natural armor" } } }, source = { source = "Manual of the Planes p.163", reason = "3.0e Firre natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiery Gaze (Su: 60 ft. Blindness + 2d6 Fire), Continuous Bardic Song, Cleric 12th Casting & Pillar of Fire Form" }, source = { source = "Manual of the Planes p.163", reason = "3.0e Firre traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Chaotic, Good) (MoP p. 163; CR 10, LA —; DR 20/+2 vs. 10/cold iron or evil in BoED). 8d8+24 HD; transforms into a 50-ft.-fly-speed pillar of flame; 60-ft. Gaze (2d6 fire + permanent blindness, Fort DC 18), +4 flaming burst greatsword, 12th-level Cleric spellcasting, Fire/Electricity/Petrification Immunity, Cold Resistance 20, and SR 22."
+page = 163
+
+[[races]]
+id = "Energon (Xag-Ya) (3.0e)"
+name = "Energon, Xag-Ya (3.0e)"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "Manual of the Planes p.170", reason = "Xag-Ya deflection AC" } } }, source = { source = "Manual of the Planes p.170", reason = "Xag-Ya deflection AC" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Positive Energy Ray/Touch (1d8+5 Healing Living / Overhealing Explosion; Harming Undead), Turn Undead & Death Explosion (4d8)" }, source = { source = "Manual of the Planes p.170", reason = "Xag-Ya positive energy traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Incorporeal) (MoP p. 170; CR 4, LA —). 5d8+5 HD (27 hp); Fly 40 ft. (good). Incandescent Positive Energy Plane sphere firing 30-ft. positive energy tendrils (1d8+5 damage to undead; living creatures bloat with temporary HP and explode above 2x max HP as Positive Energy Plane), Turn Undead as 5th-level Cleric, immune to acid/cold/electricity/fire/sonic, explodes on death (20-ft. 4d8 positive energy)."
+page = 170
+
+[[races]]
+id = "Energon (Xeg-Yi)"
+name = "Energon, Xeg-Yi"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "Manual of the Planes p.170", reason = "Xeg-Yi deflection AC" } } }, source = { source = "Manual of the Planes p.170", reason = "Xeg-Yi deflection AC" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Negative Energy Ray/Touch (1d8+5 Negative Energy; Healing Undead), Rebuke Undead & Death Implosion (4d8)" }, source = { source = "Manual of the Planes p.170", reason = "Xeg-Yi negative energy traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Incorporeal) (MoP p. 170; CR 4, LA —). 5d8+5 HD (27 hp); Fly 40 ft. (good). Light-devouring Negative Energy Plane sphere firing 30-ft. negative energy tendrils (1d8+5 damage to living creatures and destroys unattended objects; heals undead), Rebuke Undead as 5th-level Cleric, immune to acid/cold/electricity/fire/sonic, implodes on death (20-ft. 4d8 negative energy)."
+page = 170
+
+[[races]]
+id = "Ephemera (Dusk Beast)"
+name = "Ephemera, Dusk Beast"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.171", reason = "Dusk Beast natural armor" } } }, source = { source = "Manual of the Planes p.171", reason = "Dusk Beast natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Blend (Su: 9/10ths Concealment), Evasion (Ex), Cold Immunity & Two-Headed Bite/Claw Pounce" }, source = { source = "Manual of the Planes p.171", reason = "Dusk Beast shadow traits" } },
+]
+summary = "3.0e Medium-Size Outsider (MoP p. 171; CR 3, LA —). 4d8+8 HD (26 hp); Speed 50 ft., Climb 30 ft. Two-headed reptilian Plane of Shadow pack hunter with 2 bites + 2 claws, Shadow Blend (9/10ths concealment in non-daylight), Cold Immunity, Evasion, and +8 racial Hide/Move Silently."
+page = 171
+
+[[races]]
+id = "Ephemera (Ecalypse)"
+name = "Ephemera, Ecalypse"
+size = "L"
+speed_feet = 60
+creature_type = "Outsider"
+ability_adjustments = { STR = 10, DEX = 6, CON = 6, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.172", reason = "Ecalypse natural armor" } } }, source = { source = "Manual of the Planes p.172", reason = "Ecalypse natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trample (2d8+7), Shadow Blend (Su), DisplacementBlur, Cold Immunity & Plane Shift (Shadow/Material)" }, source = { source = "Manual of the Planes p.172", reason = "Ecalypse shadow steed traits" } },
+]
+summary = "3.0e Large Outsider (MoP p. 172; CR 9, LA —). 10d8+30 HD (75 hp); Speed 60 ft.; 3.0e Face/Reach 5 ft. by 10 ft./5 ft. Six-legged shadow-stuff charger prized as a planar mount, possessing 4 hooves + bite, Trample (2d8+7, Ref DC 20), Shadow Blend, Cold Immunity, and Plane Shift (rider included) between the Material Plane and Plane of Shadow."
+page = 172
+
+[[races]]
+id = "Ephemera (Umbral Banyan)"
+name = "Ephemera, Umbral Banyan"
+size = "H"
+speed_feet = 10
+creature_type = "Plant"
+ability_adjustments = { STR = 18, DEX = -2, CON = 12, INT = -4, WIS = 4, CHA = 2 }
+vision = ["Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["15/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.173", reason = "Umbral Banyan natural armor" } } }, source = { source = "Manual of the Planes p.173", reason = "Umbral Banyan natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Plane Shift Ambush (Su), Improved Grab, Strength Drain Roots (1d4 Str/Round), Cold Immunity & Plant Traits" }, source = { source = "Manual of the Planes p.173", reason = "Umbral Banyan traits" } },
+]
+summary = "3.0e Huge Plant (MoP p. 173; CR 9, LA —). 15d8+90 HD (157 hp); DR 15/+1 (piercing/bludgeoning half damage to trunk). Predatory Plane of Shadow banyan tree that shifts between Shadow and Material forests to ensnare victims with 4 aerial root-tendrils (Improved Grab + 1d4 Strength drain/round) before dragging grappled prey back to the Plane of Shadow."
+page = 173
+
+[[races]]
+id = "Genie (Dao)"
+name = "Genie, Dao"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 14, DEX = 2, CON = 8, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.174", reason = "Dao natural armor" } } }, source = { source = "Manual of the Planes p.174", reason = "Dao natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Mastery (Ex), Earth Glide (Ex), Plane Shift, Gaseous Form, Passwall, Wall of Stone & Limited Wish 1/day" }, source = { source = "Manual of the Planes p.174", reason = "Dao earth genie traits" } },
+]
+summary = "3.0e Large Outsider (Earth) (MoP p. 174; CR 7, LA —). 8d8+32 HD (68 hp); Burrow 30 ft., Fly 30 ft. (perfect); 3.0e Face/Reach 5 ft. by 5 ft./10 ft. Cruel Elemental Plane of Earth genie merchant-slaver with Earth Mastery, Earth Glide, Change Self/Detect Magic/Gaseous Form/Invisibility/Mislead/Passwall/Spectral Hand, Wall of Stone 1/day, Plane Shift, and Limited Wish 1/day (for non-genies)."
+page = 174
+
+[[races]]
+id = "Genie (Marid)"
+name = "Genie, Marid"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Water"]
+ability_adjustments = { STR = 16, DEX = 6, CON = 6, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.175", reason = "Marid natural armor" } } }, source = { source = "Manual of the Planes p.175", reason = "Marid natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Mastery (Ex), Vortex (Su), Drench (Ex), Water Jet (60-ft. Line 10d6), Polymorph & Wish 1/year" }, source = { source = "Manual of the Planes p.175", reason = "Marid water genie traits" } },
+]
+summary = "3.0e Large Outsider (Chaotic, Water) (MoP p. 175; CR 9, LA —). 11d8+33 HD (82 hp); Swim 60 ft.; 3.0e Face/Reach 5 ft. by 5 ft./10 ft. Imperious Elemental Plane of Water padishah genie with Water Mastery, Vortex whirlpool, 60-ft. high-pressure Water Jet (10d6 + blindness), Control Water/Create Water/Liquid Form/Polymorph Self/See Invisibility/Solid Fog at will, Plane Shift, and Wish 1/year."
+page = 175
+
+[[races]]
+id = "Githyanki (3.0e)"
+name = "Githyanki (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil"]
+ability_adjustments = { DEX = 2, CON = 2, WIS = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (5 + Class Level), 3.0e Psionics (Mage Hand, Clairaudience/Clairvoyance, Dimension Door, Telekinesis, Plane Shift) & Red Dragon Pact" }, source = { source = "Manual of the Planes p.176", reason = "3.0e Outsider Githyanki traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Evil) (MoP p. 176; LA +2; Outsider type with martial weapon proficiencies in 3.0e vs. Humanoid [Extraplanar] in 3.5e MM). Astral citadel raiders with Dex +2, Con +2, Wis -2, Darkvision 60 ft., SR 5 + class level, and level-gated 3.0e Psionics (3/day Mage Hand [1+], Clairaudience/Clairvoyance & Dimension Door [3+], Telekinesis [6+]; 1/day Plane Shift [9+]). Favored Class: Fighter."
+page = 176
+
+[[races]]
+id = "Githzerai (3.0e)"
+name = "Githzerai (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic"]
+ability_adjustments = { DEX = 6, INT = -2, WIS = 2 }
+favored_class = "Monk"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Armor", source = { source = "Manual of the Planes p.177", reason = "Githzerai Inertial Armor" } } }, source = { source = "Manual of the Planes p.177", reason = "Githzerai Inertial Armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (5 + Class Level) & 3.0e Psionics (Daze, Feather Fall, Shatter, Plane Shift)" }, source = { source = "Manual of the Planes p.177", reason = "3.0e Outsider Githzerai traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Chaotic) (MoP p. 177; LA +2; Outsider type in 3.0e vs. Humanoid [Extraplanar] in 3.5e MM). Limbo monastery ascetics with Dex +6, Int -2, Wis +2, Darkvision 60 ft., Inertial Armor (+4 armor bonus while conscious), SR 5 + class level, and level-gated 3.0e Psionics (3/day Daze, Feather Fall, Shatter; 1/day Plane Shift at 9th+). Favored Class: Monk."
+page = 177
+
+[[races]]
+id = "Guardinal (Leonal) (3.0e)"
+name = "Guardinal, Leonal (3.0e)"
+size = "M"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Good"]
+ability_adjustments = { STR = 16, DEX = 6, CON = 10, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["20/+2"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.164", reason = "Leonal natural armor" } } }, source = { source = "Manual of the Planes p.164", reason = "Leonal natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Roar 3/day (Su: 60-ft. Holy Word + 2d6 Sonic), Pounce, Improved Grab, Rake (1d6+8), Lay on Hands & Protective Aura" }, source = { source = "Manual of the Planes p.164", reason = "3.0e Leonal traits" } },
+]
+summary = "3.0e Medium-Size Outsider (Good) (MoP p. 164; CR 12, LA —; DR 20/+2 vs. 10/evil and silver in 3.5e MM). 12d8+60 HD (114 hp); SR 28. Lion-headed sovereign of the Elysian Guardinals with Roar 3/day (Holy Word + 2d6 sonic), Pounce/Improved Grab/2 Rakes, Lay on Hands (full HP/day), double-strength Magic Circle/Minor Globe Protective Aura, Electricity/Petrification Immunity, and Cold/Sonic Resistance 20."
+page = 164
+
+[[races]]
+id = "Inevitable (Kolyarut) (3.0e)"
+name = "Inevitable, Kolyarut (3.0e)"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Lawful"]
+ability_adjustments = { STR = 4, DEX = 2, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 10
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.178", reason = "Kolyarut natural armor" } } }, source = { source = "Manual of the Planes p.178", reason = "Kolyarut natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Enervation Ray (Su: 1d4 Negative Levels), Vampiric Touch (5d6), Fast Healing 5 (Ex) & Construct Traits" }, source = { source = "Manual of the Planes p.178", reason = "3.0e Kolyarut oath-enforcer traits" } },
+]
+summary = "3.0e Medium-Size Construct (Lawful) (MoP p. 178; CR 12, LA —; 13d10 HD [71 hp, zero 3.0e Construct bonus HP] & DR 10/+1 vs. Regeneration/DR 10/chaotic in 3.5e MM). Mechanus oath-breaker hunter with SR 22, Fast Healing 5, at-will Enervation ray (200 ft.) and Vampiric Touch, Discern Lies/Disguise Self/Fear/Hold Person/Invisibility/Locate Creature at will, and Geas/Mark of Justice."
+page = 178
+
+[[races]]
+id = "Inevitable (Marut) (3.0e)"
+name = "Inevitable, Marut (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Lawful"]
+ability_adjustments = { STR = 24, DEX = 2, INT = 2, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 10
+damage_reduction = ["15/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.180", reason = "Marut natural armor" } } }, source = { source = "Manual of the Planes p.180", reason = "Marut natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fists of Thunder and Lightning (Su: +3d6 Sonic + Deafness / +3d6 Electricity + Blindness), Fast Healing 10 & Construct Traits" }, source = { source = "Manual of the Planes p.180", reason = "3.0e Marut death-enforcer traits" } },
+]
+summary = "3.0e Large Construct (Lawful) (MoP p. 180; CR 15, LA —; 15d10 HD [82 hp, zero 3.0e Construct bonus HP] & DR 15/+1 vs. DR 15/chaotic in 3.5e MM). Onyx-and-gold Mechanus death-enforcer hunting liches and immortality-cheaters with SR 25, Fast Healing 10, Fists of Thunder and Lightning (2d6+12 plus 3d6 sonic/deafness and 3d6 electricity/blindness), Chain Lightning/Circle of Death/Earthquake/Plane Shift."
+page = 180
+
+[[races]]
+id = "Inevitable (Zelekhut) (3.0e)"
+name = "Inevitable, Zelekhut (3.0e)"
+size = "L"
+speed_feet = 50
+creature_type = "Construct"
+subtypes = ["Lawful"]
+ability_adjustments = { STR = 10, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+damage_reduction = ["10/+1"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.181", reason = "Zelekhut natural armor" } } }, source = { source = "Manual of the Planes p.181", reason = "Zelekhut natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shocking Spiked Chains (2d6+5 + 1d6 Electricity), Fly 60 ft. (Average), Fast Healing 5 & Construct Traits" }, source = { source = "Manual of the Planes p.181", reason = "3.0e Zelekhut justice-enforcer traits" } },
+]
+summary = "3.0e Large Construct (Lawful) (MoP p. 181; CR 9, LA —; 8d10 HD [44 hp, zero 3.0e Construct bonus HP] & DR 10/+1 vs. playable LA +7 / DR 10/chaotic in 3.5e MM). Golden-winged clockwork centaur bounty-hunter of Mechanus with SR 20, Fast Healing 5, dual integrated electricity spiked chains, Clairaudience/Clairvoyance/Dimensional Anchor/Fear/Hold Monster/True Seeing at will, and Lesser Geas."
+page = 181
+
+[[races]]
+id = "Mercane (3.0e)"
+name = "Mercane (3.0e)"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Lawful"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = 10, WIS = 6, CHA = 4 }
+favored_class = "Wizard"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 7
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Manual of the Planes p.181", reason = "Mercane natural armor" } } }, source = { source = "Manual of the Planes p.181", reason = "Mercane natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telepathy 100 ft. (Su), Spell Resistance 25 & Planar Merchant SLAs (Secret Chest, Dimension Door, Plane Shift, Polymorph Self)" }, source = { source = "Manual of the Planes p.182", reason = "3.0e Mercane traits" } },
+]
+summary = "3.0e Large Outsider (Lawful) (MoP p. 181; CR 5; 7d8+21 RHD + LA +7; 3.0e Face/Reach 5 ft. by 5 ft./10 ft. & Pick Pocket +4 vs. 10x10/10 Sleight of Hand in ELH). 12-ft.-tall blue-skinned planar magic-item broker with SR 25, Telepathy 100 ft., 3/day Dimension Door & Invisibility, and 1/day Leomund's Secret Chest, Otiluke's Telekinetic Sphere, Plane Shift, and Polymorph Self (CL 14th)."
+page = 181

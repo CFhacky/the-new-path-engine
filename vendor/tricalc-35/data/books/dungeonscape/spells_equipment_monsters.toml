@@ -1,0 +1,960 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dungeonscape — Shadowcaster Mysteries, Trapsmith Spell List Extensions,
+# Dungeon Equipment & Magic Items, Monsters, and Creature Templates
+# ==============================================================================
+
+# ==============================================================================
+# Section 1: Shadowcaster Mysteries (9 Mysteries across 3 Paths, pp. 17–20)
+#   - Apprentice Path: Night's Long Fingers (1–3)
+#   - Initiate Path: Darkened Alleys (4–6)
+#   - Master Path: Shadowscape (7–9)
+# ==============================================================================
+
+[[mysteries]]
+id = "Quicker than the Eye"
+name = "Quicker than the Eye"
+path = "Night's Long Fingers"
+grade = "apprentice"
+level = 1
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 minute/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Gain a competence bonus on Sleight of Hand checks (+5 at CL 1st, +10 at CL 5th, +15 at CL 10th) and perform Sleight of Hand checks at Close range via tendrils of shadow."
+page = 19
+
+[[mysteries]]
+id = "Trail of Haze"
+name = "Trail of Haze"
+path = "Night's Long Fingers"
+grade = "apprentice"
+level = 2
+school = "Illusion"
+subschool = "Phantasm"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Touch"
+duration = "10 minutes/level (D)"
+saving_throw = "Will negates"
+spell_resistance = false
+summary = "Touched creature emits an invisible-to-others trail of shadowy mist visible only to you, letting you track its exact path effortlessly."
+page = 20
+
+[[mysteries]]
+id = "Umbral Fist"
+name = "Umbral Fist"
+path = "Night's Long Fingers"
+grade = "apprentice"
+level = 3
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Personal"
+duration = "1 round/level (D)"
+saving_throw = "None"
+spell_resistance = false
+summary = "Once per round as a standard action, project shadow force to attempt a bull rush, disarm, grapple/pin, sunder, or trip at Close range using caster level + Int/Cha modifier in place of BAB + Str/Dex."
+page = 20
+
+[[mysteries]]
+id = "Fearful Gloom"
+name = "Fearful Gloom"
+path = "Darkened Alleys"
+grade = "initiate"
+level = 4
+school = "Necromancy"
+descriptors = ["Darkness", "Fear", "Mind-Affecting"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close"
+duration = "1 round/level (D)"
+saving_throw = "Will partial"
+spell_resistance = true
+summary = "30-ft.-radius emanation of shadowy gloom forces creatures entering or starting within to pass a Will save or become frightened for 1d4 rounds (panicked if <= 4 HD; shaken for 1 round on a passed save)."
+page = 18
+
+[[mysteries]]
+id = "Sickening Shadow"
+name = "Sickening Shadow"
+path = "Darkened Alleys"
+grade = "initiate"
+level = 5
+school = "Necromancy"
+descriptors = ["Darkness"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close"
+duration = "1 round/level (D)"
+saving_throw = "Fortitude partial"
+spell_resistance = true
+summary = "30-ft.-radius emanation of shadowy miasma sickens living creatures inside and forces a Fortitude save or also nauseates them for 1 round upon entry."
+page = 19
+
+[[mysteries]]
+id = "Deadly Shade"
+name = "Deadly Shade"
+path = "Darkened Alleys"
+grade = "initiate"
+level = 6
+school = "Necromancy"
+descriptors = ["Darkness"]
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Close"
+duration = "1 round/level (D)"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "30-ft.-radius emanation of shadow either amplifies (+2 damage per die) or dampens (-2 damage per die, min 1/die) all hit point damage dealt to creatures inside (chosen at casting)."
+page = 17
+
+[[mysteries]]
+id = "Grasping Shadows"
+name = "Grasping Shadows"
+path = "Shadowscape"
+grade = "master"
+level = 7
+school = "Conjuration"
+subschool = "Creation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Medium"
+duration = "1 round/level"
+saving_throw = "Will partial"
+spell_resistance = false
+summary = "20-ft.-radius spread of writhing shadow tendrils grapples creatures (as Evard's black tentacles using CL + 8 grapple bonus) and blinds grappled victims who fail a Will save."
+page = 18
+
+[[mysteries]]
+id = "Menagerie of Darkness"
+name = "Menagerie of Darkness"
+path = "Shadowscape"
+grade = "master"
+level = 8
+school = "Transmutation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "30 ft."
+duration = "10 minutes/level"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "30-ft.-radius emanation centered on you temporarily applies the Shadow Creature template to animals and vermin (up to 2 HD/CL total) and places them under your mental command."
+page = 19
+
+[[mysteries]]
+id = "Black Labyrinth"
+name = "Black Labyrinth"
+path = "Shadowscape"
+grade = "master"
+level = 9
+school = "Conjuration"
+subschool = "Creation"
+classes = ["Shadowcaster"]
+casting_time = "1 standard action"
+range = "Long"
+duration = "1 day per 2 levels (D)"
+saving_throw = "Will partial"
+spell_resistance = false
+summary = "1-mile-radius spread overlays the Plane of Shadow onto the Material Plane, twisting passages, imposing direction/movement confusion, reducing illumination, and forcing Will saves to navigate or target accurately."
+page = 17
+
+# ==============================================================================
+# Section 2: Trapsmith Spell List Extensions (20 PHB Spells, p. 54)
+#   - 1st Level (9): Arcane Sight, Cat's Grace, Clairaudience/Clairvoyance,
+#     Dispel Magic, Fox's Cunning, Gaseous Form, Haste, Knock, Protection from Energy
+#   - 2nd Level (6): Arcane Eye, Dimension Door, Lesser Globe of Invulnerability,
+#     Otiluke's Resilient Sphere, Stone Shape, Stoneskin
+#   - 3rd Level (5): Bigby's Interposing Hand, Break Enchantment, Fabricate,
+#     Greater Dispel Magic, Wall of Stone
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Arcane Sight"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Gaseous Form"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { Trapsmith = 1 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Arcane Eye"
+source_book = "phb"
+class_levels = { Trapsmith = 2 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { Trapsmith = 2 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Lesser Globe of Invulnerability"
+source_book = "phb"
+class_levels = { Trapsmith = 2 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Otiluke's Resilient Sphere"
+source_book = "phb"
+class_levels = { Trapsmith = 2 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Stone Shape"
+source_book = "phb"
+class_levels = { Trapsmith = 2 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { Trapsmith = 2 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Bigby's Interposing Hand"
+source_book = "phb"
+class_levels = { Trapsmith = 3 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { Trapsmith = 3 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Fabricate"
+source_book = "phb"
+class_levels = { Trapsmith = 3 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+class_levels = { Trapsmith = 3 }
+page = 54
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+class_levels = { Trapsmith = 3 }
+page = 54
+
+# ==============================================================================
+# Section 3: Weapon/Armor Mundane Modifications & Magic Special Abilities (8)
+#   - Mundane Modifications (pp. 33–34): Hilt Hollow, Oil Chamber, Sanctified, Wand Chamber
+#   - Magic Armor/Weapon Abilities (p. 39): Durable, Restful, Swarmguard, Swarmstrike
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Hilt Hollow"
+name = "Hilt Hollow"
+cost_gp = 200.0
+type_tags = ["Weapon"]
+item_types = ["Weapon"]
+summary = "Hidden compartment built into a weapon's hilt or grip (Search DC 25 to notice; holds 1 Diminutive or Fine item such as a potion vial, ring, or gem; retrieving is a move action)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Oil Chamber"
+name = "Oil Chamber"
+cost_gp = 1000.0
+type_tags = ["Weapon", "Armor", "Shield"]
+item_types = ["Weapon", "Armor", "Shield"]
+summary = "Internal reservoir built into a weapon, suit of armor, or shield holding 1 dose of magical oil or alchemical weapon coating; swift action coats the item without provoking AoOs (full-round action to refill)."
+page = 33
+
+[[equipment_modifiers]]
+id = "Sanctified"
+name = "Sanctified"
+cost_gp = 50.0
+type_tags = ["Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+summary = "Deeply etched and consecrated holy symbol integrated into armor or a shield, allowing it to serve as a divine focus for spellcasting and turning undead while worn/wielded."
+page = 34
+
+[[equipment_modifiers]]
+id = "Wand Chamber"
+name = "Wand Chamber"
+cost_gp = 100.0
+type_tags = ["Weapon", "Shield"]
+item_types = ["Weapon", "Shield"]
+summary = "Cylindrical slot inside a weapon handle (requiring >= 6-in. grip) or shield rim holding 1 wand; while wielding the weapon or shield, the loaded wand counts as held and ready for activation without dropping gear."
+page = 34
+
+[[equipment_modifiers]]
+id = "Durable"
+name = "Durable"
+cost_gp = 500.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Moderate abjuration, CL 7th (metal armor only; +500 gp flat cost). Grants the armor complete immunity to rust, dissolution, acid damage, and green slime (does not protect wearer)."
+page = 39
+
+[[equipment_modifiers]]
+id = "Restful"
+name = "Restful"
+cost_gp = 500.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Faint enchantment, CL 5th (+500 gp flat cost). Wearer can sleep in medium or heavy armor without becoming fatigued the next day."
+page = 39
+
+[[equipment_modifiers]]
+id = "Swarmguard"
+name = "Swarmguard"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+damage_reduction = ["5/-"]
+summary = "Moderate abjuration, CL 7th (+1 bonus). Grants DR 5/— against swarm attacks and adds a bonus equal to the armor's enhancement bonus on Fortitude saves against swarm distraction/nausea."
+page = 39
+
+[[equipment_modifiers]]
+id = "Swarmstrike"
+name = "Swarmstrike"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Ammunition"]
+summary = "Moderate abjuration, CL 7th (+1 bonus; melee weapons, arrows, or bolts). Against creatures with the Swarm subtype, weapon enhancement bonus increases by +2 and weapon deals full lethal damage regardless of damage type or component creature size."
+page = 39
+
+# ==============================================================================
+# Section 4: Mundane Dungeon Gear, Alchemical Items & Wondrous Items (39)
+#   - Mundane Gear (pp. 30–34): 25 items
+#   - Alchemical Items (pp. 35–37): 8 items
+#   - Wondrous Items (pp. 39–41): 6 items
+# ==============================================================================
+
+[[equipment]]
+id = "Collapsible Pole"
+name = "Collapsible Pole"
+cost_gp = 20.0
+weight_lb = 8.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Six-section telescoping wooden pole extending from 2 ft. to 4, 6, 8, 10, or 12 ft. (move action to extend/collapse 1 step, full-round action for full length; supports up to 150 lb.)."
+page = 30
+
+[[equipment]]
+id = "Drill (Wood)"
+name = "Drill (Wood)"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Hand auger boring a 1-inch spyhole through 1 inch of wood per round (max hardness 5)."
+page = 31
+
+[[equipment]]
+id = "Drill (Iron)"
+name = "Drill (Iron)"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Hardened hand drill boring a 1-inch hole through wood (1 in./round) or stone/soft metal up to hardness 8 (1 in./minute)."
+page = 31
+
+[[equipment]]
+id = "Drill (Adamantine)"
+name = "Drill (Adamantine)"
+cost_gp = 200.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+material = "Adamantine"
+slot = "none"
+summary = "Adamantine-bit hand drill boring a 1-inch hole through materials with hardness < 20 (wood 1 in./round, stone or metal 1 in./minute)."
+page = 31
+
+[[equipment]]
+id = "Finder's Chalk"
+name = "Finder's Chalk"
+cost_gp = 5.0
+weight_lb = 0.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Stick of red alchemical chalk covering up to a 10-ft. square; marks fade from normal sight after 1 minute (Search DC 30 without a Finder's Glass)."
+page = 31
+
+[[equipment]]
+id = "Finder's Glass"
+name = "Finder's Glass"
+cost_gp = 400.0
+weight_lb = 0.5
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "3-inch copper-framed red lens (handheld or mounted on a bullseye lantern) granting a +30 alchemical bonus on Search checks to spot or read Finder's Chalk marks."
+page = 31
+
+[[equipment]]
+id = "Flotation Bladder"
+name = "Flotation Bladder"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Paired inflatable oiled-leather bladders worn under the arms (+4 circumstance bonus on Swim checks to rise or stay afloat; -4 penalty on Swim checks to dive)."
+page = 31
+
+[[equipment]]
+id = "Flour Pouch"
+name = "Flour Pouch"
+cost_gp = 0.1
+weight_lb = 0.5
+type_tags = ["Goods", "SplashWeapon"]
+slot = "none"
+summary = "Burlap flour packet thrown as a ranged touch splash weapon (10-ft. increment) to coat invisible creatures in a 5-ft. square, reducing total concealment miss chance to 20% for 1d6 rounds."
+page = 32
+
+[[equipment]]
+id = "Grappling Hook (Mithral)"
+name = "Grappling Hook (Mithral)"
+cost_gp = 1000.0
+weight_lb = 2.0
+type_tags = ["Goods", "AdventuringGear"]
+material = "Mithral"
+slot = "none"
+summary = "Lightweight mithral grappling hook granting a +2 circumstance bonus on Use Rope checks to secure it."
+page = 32
+
+[[equipment]]
+id = "Grappling Ladder"
+name = "Grappling Ladder"
+cost_gp = 40.0
+weight_lb = 8.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "50-ft. rope ladder permanently fitted with a grappling hook (-2 penalty on Use Rope check to seat; Climb DC 5 once anchored)."
+page = 32
+
+[[equipment]]
+id = "Hacksaw (Common)"
+name = "Hacksaw (Common)"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Metal-cutting hand saw dealing 2 damage/round (ignoring hardness <= 10) to unattended bars, chains, or locks; blade wears out after dealing 20 damage."
+page = 32
+
+[[equipment]]
+id = "Hacksaw (Superior)"
+name = "Hacksaw (Superior)"
+cost_gp = 20.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Tempered metal-cutting saw dealing 3 damage/round (ignoring hardness <= 10) to unattended bars, chains, or locks; blade lasts for 40 damage."
+page = 32
+
+[[equipment]]
+id = "Hacksaw (Adamantine)"
+name = "Hacksaw (Adamantine)"
+cost_gp = 600.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+material = "Adamantine"
+slot = "none"
+summary = "Adamantine-toothed saw dealing 5 damage/round (ignoring hardness < 20) to unattended bars, chains, or locks without wearing out."
+page = 32
+
+[[equipment]]
+id = "Lard"
+name = "Lard"
+cost_gp = 0.2
+weight_lb = 10.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "10-lb. tub of animal fat (5 applications; 1 full-round action coats a Medium creature for +2 circumstance bonus on Escape Artist checks and grapple checks to escape for 10 minutes)."
+page = 32
+
+[[equipment]]
+id = "Listening Cone (Dungeonscape)"
+name = "Listening Cone (Dungeonscape)"
+cost_gp = 0.8
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Hollow horn pressed against a door sets the door's Listen DC increase to +2 instead of +5."
+page = 32
+
+[[equipment]]
+id = "Magnet"
+name = "Magnet"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Handheld horseshoe lodestone capable of lifting ferrous metal objects weighing up to 5 lb. (attachable to string or pole)."
+page = 32
+
+[[equipment]]
+id = "Manacles (Adamantine)"
+name = "Manacles (Adamantine)"
+cost_gp = 2000.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools"]
+material = "Adamantine"
+slot = "none"
+summary = "Adamantine restraints (hardness 20, 40 HP, Break DC 36, Escape Artist DC 32)."
+page = 32
+
+[[equipment]]
+id = "Periscope (Hand)"
+name = "Periscope (Hand)"
+cost_gp = 50.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "2-ft. angled mirror tube allowing Spot checks around corners, over walls, or through spyholes without exposing the viewer (-4 Spot penalty)."
+page = 32
+
+[[equipment]]
+id = "Rope, Silk and Mithral (50 ft.)"
+name = "Rope, Silk and Mithral (50 ft.)"
+cost_gp = 650.0
+weight_lb = 4.0
+type_tags = ["Goods", "AdventuringGear"]
+material = "Mithral"
+slot = "none"
+summary = "50-ft. mithral-woven silk rope (hardness 5, 8 HP, Break DC 28; +2 circumstance bonus on Use Rope checks)."
+page = 32
+
+[[equipment]]
+id = "Rubber Ball"
+name = "Rubber Ball"
+cost_gp = 3.0
+weight_lb = 0.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Vulcanized sap ball bounced down corridors to test for illusory floors, pits, pressure plates (>1 lb. unaffected), or invisible barriers."
+page = 33
+
+[[equipment]]
+id = "Rubbing Kit"
+name = "Rubbing Kit"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Charcoal blocks and thin parchment sheets allowing exact copies of carved runes or reliefs in 1 minute without risking direct reading triggers."
+page = 33
+
+[[equipment]]
+id = "Spike (Iron)"
+name = "Spike (Iron)"
+cost_gp = 0.1
+weight_lb = 1.0
+type_tags = ["Goods", "AdventuringGear"]
+material = "Steel"
+slot = "none"
+summary = "Heavy iron spike driven into doors (+5 Break DC per spike, max +15), stone seams, or foes (usable with the Hammer and Piton feat)."
+page = 33
+
+[[equipment]]
+id = "Twine (50 ft.)"
+name = "Twine (50 ft.)"
+cost_gp = 0.1
+weight_lb = 0.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "50-ft. roll of thin cordage (1 HP, Break DC 12) used for tripwires, retrieval lines, and improvised triggers."
+page = 33
+
+[[equipment]]
+id = "Wand Bracer"
+name = "Wand Bracer"
+cost_gp = 300.0
+weight_lb = 5.0
+type_tags = ["Goods", "Arms"]
+slot = "arms"
+summary = "Spring-loaded forearm bracer holding up to 5 wands (cannot be worn with magic bracers in the same arms slot); swift action ejects 1 chosen wand directly into an empty hand."
+page = 33
+
+# --- Alchemical Items (8) — Dungeonscape pp. 35–37 ---
+
+[[equipment]]
+id = "Acid Neutralizer"
+name = "Acid Neutralizer"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alkaline lump (Craft [Alchemy] DC 20): renders up to a 5-ft. cube of nonmagical acid harmless in 1 round, or rubs onto a creature/object as a standard action to end ongoing acid damage."
+page = 35
+
+[[equipment]]
+id = "Bottled Air"
+name = "Bottled Air"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Pressurized glass flask (Craft [Alchemy] DC 25) containing 5 rounds of breathable air for a Medium creature when inhaled underwater, underground, or inside inhaled-gas clouds."
+page = 35
+
+[[equipment]]
+id = "Firmament Stone"
+name = "Firmament Stone"
+cost_gp = 110.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical"]
+slot = "none"
+summary = "Sun-charged alchemical pebble (Craft [Alchemy] DC 25): glows white underground while daylight shines on the surface above and dims to gray at surface nightfall, tracking surface day/night cycles."
+page = 36
+
+[[equipment]]
+id = "Ghostwall Shellac"
+name = "Ghostwall Shellac"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical coating (Craft [Alchemy] DC 25): mixed with water and painted over a 5-ft. by 10-ft. wall section in 1 minute, blocking incorporeal creatures from passing through that surface for 4d6 hours."
+page = 36
+
+[[equipment]]
+id = "Lava Stone"
+name = "Lava Stone"
+cost_gp = 24.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Alchemical thermal stone (Craft [Alchemy] DC 25): cracked to radiate gentle campfire warmth for 1 hour, or shattered as a splash weapon dealing 1d6 fire damage (1 point splash) for 2 rounds."
+page = 36
+
+[[equipment]]
+id = "Lava Stone (Greater)"
+name = "Lava Stone (Greater)"
+cost_gp = 144.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Potent thermal stone (Craft [Alchemy] DC 30): warms a 20-ft. camp radius for 8 hours, boils water, or shatters as a splash weapon dealing 2d6 fire damage (1d4 splash) for 2 rounds."
+page = 36
+
+[[equipment]]
+id = "Lockslick"
+name = "Lockslick"
+cost_gp = 180.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Can of alchemical lubricant (Craft [Alchemy] DC 25; 10 applications): standard action squirts into a lock or mechanical joint, granting a +4 alchemical bonus on Open Lock and Disable Device checks for 1 hour."
+page = 36
+
+[[equipment]]
+id = "Trollbane"
+name = "Trollbane"
+cost_gp = 90.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Gnome alchemical weapon coating (Craft [Alchemy] DC 25): standard action coats 1 slashing/piercing melee weapon or 5 projectiles; next hit forces Fortitude DC 20 or suppresses target's regeneration for 1 round (allowing lethal damage from that attack)."
+page = 37
+
+# --- Wondrous Items (7) — Dungeonscape pp. 39–41 ---
+
+[[equipment]]
+id = "Blankets of Security (Set of 5)"
+name = "Blankets of Security (Set of 5)"
+cost_gp = 2200.0
+weight_lb = 15.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint abjuration, CL 3rd (set of 5 linked wool blankets). Speaking a single command word (free action within 100 ft.) causes all blankets in the set to glow, vibrate, and hum, instantly waking every sleeper beneath them (even through magical sleep)."
+page = 39
+
+[[equipment]]
+id = "Blanket of Security"
+name = "Blanket of Security"
+cost_gp = 440.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint abjuration, CL 3rd. One additional linked wool blanket added to an existing set of Blankets of Security."
+page = 39
+
+[[equipment]]
+id = "Boots of Sidestepping (Dungeonscape)"
+name = "Boots of Sidestepping (Dungeonscape)"
+cost_gp = 3000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Faint transmutation, CL 3rd (Dungeonscape p. 40 printing, distinct from MIC Boots of Sidestepping). Whenever entitled to a Reflex save against a spell, SLA, or Su effect, spend an immediate action to move 5 ft. without provoking AoOs before rolling; leaving the effect's area avoids it completely."
+page = 40
+
+[[equipment]]
+id = "Clasp of Safeguarding"
+name = "Clasp of Safeguarding"
+cost_gp = 1500.0
+weight_lb = 0.3
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Faint abjuration, CL 5th. Clips onto one worn magic item; if you roll a natural 1 on a saving throw that would expose your attended items to damage/destruction, the clasp burns out to shield that item completely."
+page = 40
+
+[[equipment]]
+id = "Dancing Lantern"
+name = "Dancing Lantern"
+cost_gp = 2000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint transmutation, CL 5th. Mithral oil-free bullseye lantern activated by command words to shine continual flame and fly 90 ft. (perfect) within 1,000 ft. on free-action verbal direction (Tiny object, AC 12, hardness 10, 30 HP)."
+page = 40
+
+[[equipment]]
+id = "Dancing Lantern (Intelligent)"
+name = "Dancing Lantern (Intelligent)"
+cost_gp = 10300.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint transmutation, CL 5th. Intelligent Dancing Lantern (Int 10, Wis 14, Cha 10, Spot/Listen +12, darkvision 60 ft., speech, Ego 5) that autonomously tracks threats and directs its light cone in combat."
+page = 40
+
+[[equipment]]
+id = "Grasping Hook"
+name = "Grasping Hook"
+cost_gp = 500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+material = "Mithral"
+slot = "none"
+summary = "Faint transmutation, CL 3rd. Dragon-claw mithral grappling hook; free-action command word when thrown animates its claws to latch onto the nearest secure anchor (+6 competence on Use Rope, Str 25, supports up to 1,600 lb.)."
+page = 41
+
+# ==============================================================================
+# Section 5: Dungeonscape Monsters (2) — Ch. 6, pp. 105–107
+# ==============================================================================
+
+[[races]]
+id = "Ascomoid"
+name = "Ascomoid"
+size = "M"
+speed_feet = 50
+creature_type = "Plant"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6 }
+vision = ["Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Dungeonscape p.105", reason = "Natural armor" } } }, source = { source = "Dungeonscape p.105", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rolling Attack / Trample (Ex)" }, source = { source = "Dungeonscape p.105", reason = "Ascomoid special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spore Jet (Ex)" }, source = { source = "Dungeonscape p.105", reason = "Ascomoid special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spore Cloud (Ex)" }, source = { source = "Dungeonscape p.105", reason = "Ascomoid special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Plant Traits" }, source = { source = "Dungeonscape p.105", reason = "Racial trait" } },
+]
+summary = "CR 4 · 6d8+18 HD (45 hp) · Medium Plant (Mindless; Int —) · Speed 50 ft. (rolls; immune to trip/prone) · AC 16 (+2 Dex, +4 natural) · Slam/Roll 1d8+6 · SA: Rolling Attack, Spore Jet (ranged touch acid + infection), Spore Cloud (nausea/acid spores when pierced/slashed) · SQ: DR 5/piercing or slashing, low-light vision, tremorsense 60 ft., plant traits."
+page = 105
+
+[[races]]
+id = "Rot Grub Swarm"
+name = "Rot Grub Swarm"
+size = "D"
+speed_feet = 10
+creature_type = "Vermin"
+subtypes = ["Swarm", "Mindless"]
+ability_adjustments = { STR = -8, DEX = 4, CHA = -9 }
+vision = ["Blindsight (30 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.106", reason = "Racial Climb bonus" } } }, source = { source = "Dungeonscape p.106", reason = "Racial Climb bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 10 ft." }, source = { source = "Dungeonscape p.106", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Infestation / Burrow to Heart (Ex)" }, source = { source = "Dungeonscape p.106", reason = "Rot Grub Swarm special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Distraction (Ex)" }, source = { source = "Dungeonscape p.106", reason = "Swarm special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Traits" }, source = { source = "Dungeonscape p.106", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vermin Traits" }, source = { source = "Dungeonscape p.106", reason = "Racial trait" } },
+]
+summary = "CR 6 · 12d8 HD (54 hp) · Diminutive Vermin (Swarm, Mindless; Int —) · Speed 10 ft., climb 10 ft. · Space/Reach 10 ft./0 ft. · Swarm 3d6 + infestation · SA: Distraction (Fort DC 16), Infestation (grubs burrow toward heart dealing Con damage/death in 1d4+1 rounds unless burned out with fire [2d6 dmg] or cured via remove disease/heal) · SQ: Blindsight 30 ft., darkvision 60 ft., immune to weapon damage, swarm traits, vermin traits."
+page = 106
+
+# ==============================================================================
+# Section 6: Dungeonscape Creature Templates (5) — Ch. 6, pp. 111–116
+# ==============================================================================
+
+[[templates]]
+id = "Acidborn Monster"
+name = "Acidborn Monster"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { CON = 4 }
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Aquatic" }], min_count = 1 } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Plant" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Dungeonscape p.111", reason = "Acidborn natural armor improvement" } } }, source = { source = "Dungeonscape p.111", reason = "Acidborn natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Acidic Natural Attacks (+1d6 Acid)" }, source = { source = "Dungeonscape p.111", reason = "Acidborn special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Breathe Acid (Ex)" }, source = { source = "Dungeonscape p.111", reason = "Acidborn special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid" }, source = { source = "Dungeonscape p.111", reason = "Acidborn immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Poison" }, source = { source = "Dungeonscape p.111", reason = "Acidborn immunity" } },
+]
+summary = "Inherited template for corporeal aquatic Animals (type becomes Magical Beast), Magical Beasts, Plants, or Vermin. Gains +2 natural armor, Con +4, +1d6 acid damage on natural attacks, Breathe Acid (breathes acid instead of water), immunity to acid and poison, and dissolves into an acid pool when slain. CR +1; Level Adjustment: non-playable."
+page = 111
+
+[[templates]]
+id = "Dungeonbred Monster"
+name = "Dungeonbred Monster"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 0
+ability_adjustments = { STR = 4, CON = 4 }
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { size_at_least = { size = "L" } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "endurance" }, ignore_prerequisites = true }, source = { source = "Dungeonscape p.112", reason = "Dungeonbred bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Size Reduced One Category (Retains Base Natural Weapon Dice via Bonus Improved Natural Attack)" }, source = { source = "Dungeonscape p.112", reason = "Dungeonbred size reduction" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Easy Maintenance (Ex)" }, source = { source = "Dungeonscape p.112", reason = "Dungeonbred special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Hardy (+2 Saves vs. Disease and Poison) (Ex)" }, source = { source = "Dungeonscape p.112", reason = "Dungeonbred special quality" } },
+]
+summary = "Inherited template for Large or larger living corporeal Aberrations, Animals, Magical Beasts, or Vermin. Reduces physical size by 1 category (apply standard size ability/AC changes alongside template's +4 Str, +4 Con), grants bonus Endurance and Improved Natural Attack for all natural weapons, Easy Maintenance (food/water as 1 size smaller), and Hardy (+2 racial saves vs. disease/poison). CR +0; Level Adjustment: non-playable."
+page = 112
+
+[[templates]]
+id = "Guardian Monster"
+name = "Guardian Monster"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { WIS = 4, CHA = -2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { stat = { stat = "INT", max = 3 } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.113", reason = "Guardian Monster racial Listen bonus" } } }, source = { source = "Dungeonscape p.113", reason = "Guardian Monster Listen" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.113", reason = "Guardian Monster racial Spot bonus" } } }, source = { source = "Dungeonscape p.113", reason = "Guardian Monster Spot" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind-fight" }, ignore_prerequisites = true }, source = { source = "Dungeonscape p.113", reason = "Guardian Monster bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Illuminated Eyes (60-ft. Radius) (Ex)" }, source = { source = "Dungeonscape p.113", reason = "Guardian Monster special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Sleepless & Immunity to Sleep" }, source = { source = "Dungeonscape p.113", reason = "Guardian Monster special quality" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "+2 Racial Saves vs. Mind-Affecting" }, source = { source = "Dungeonscape p.113", reason = "Guardian Monster special quality" } },
+]
+summary = "Template for corporeal Aberrations, Animals (type becomes Magical Beast), Magical Beasts, or Vermin with Int <= 3. Gains blindsense 60 ft., darkvision 120 ft., low-light vision, Wis +4, Cha -2, stacking +6 racial Listen/Spot, bonus Blind-Fight feat, Illuminated Eyes (60-ft. light), sleep immunity, and +2 racial saves vs. mind-affecting effects. CR +1; Level Adjustment: non-playable."
+page = 113
+
+[[templates]]
+id = "Sentry Ooze"
+name = "Sentry Ooze"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { DEX = 6, WIS = 10, CHA = 10 }
+stat_minimums = { INT = 2 }
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Ooze" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.114", reason = "Sentry Ooze racial skill bonus" } } }, source = { source = "Dungeonscape p.114", reason = "Sentry Ooze Climb" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.114", reason = "Sentry Ooze racial skill bonus" } } }, source = { source = "Dungeonscape p.114", reason = "Sentry Ooze Listen" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.114", reason = "Sentry Ooze racial skill bonus" } } }, source = { source = "Dungeonscape p.114", reason = "Sentry Ooze Move Silently" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Dungeonscape p.114", reason = "Sentry Ooze racial skill bonus" } } }, source = { source = "Dungeonscape p.114", reason = "Sentry Ooze Spot" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Animal Intelligence (Int 2; Loses Mindless Immunity; +4 Racial Will vs. Mind-Affecting)" }, source = { source = "Dungeonscape p.114", reason = "Sentry Ooze special quality" } },
+]
+summary = "Inherited template for living corporeal mindless Oozes. Sets Intelligence to 2 (gaining skills and feats for HD; loses mindless immunity, gaining +4 racial Will save bonus vs. mind-affecting effects), Dex +6, Wis +10, Cha +10, +4 racial bonus on Climb/Listen/Move Silently/Spot, retains base blindsight, and obeys creator/chemical ward markers. CR +2; Level Adjustment: non-playable."
+page = 114
+
+[[templates]]
+id = "Hivenest Monster"
+name = "Hivenest Monster"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { size_at_least = { size = "L" } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Construct" },
+    { kind = "creature_type", value = "Plant" },
+    { kind = "creature_type", value = "Undead" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Hivenest Attack (Natural Hits Inflict Base Swarm Damage & Rider Effects) (Ex)" }, source = { source = "Dungeonscape p.115", reason = "Hivenest special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Hivenest Distraction (Adjacent Foes Save vs. Nausea) (Ex)" }, source = { source = "Dungeonscape p.115", reason = "Hivenest special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Hive Death (Releases Resident Vermin Swarm at 0 HP) (Ex)" }, source = { source = "Dungeonscape p.115", reason = "Hivenest special quality" } },
+]
+summary = "Acquired template fusing a Large or larger corporeal Construct, Plant, or Undead host with a Fine or Diminutive Vermin Swarm. Gains Hivenest Attack (natural weapon hits also deal swarm damage + poison/acid/disease at end of turn), Hivenest Distraction (adjacent foes at start of turn pass swarm Distraction Fort save or nauseated 1 round), swarm sensory modes and racial Listen/Spot bonuses, and Hive Death (releases full swarm upon destruction). Encounter CR equals combined host + swarm (minimum CR +1); Level Adjustment: non-playable."
+page = 115

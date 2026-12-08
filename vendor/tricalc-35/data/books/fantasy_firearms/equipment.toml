@@ -1,0 +1,365 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Fantasy Firearms (Skortched Urf' Studios, 2007, by Eric Karnes)
+# Module 2: Black-Powder Firearms, Ammunition, Siege Engines, Firearm Modifiers,
+#           Specific Magic Firearms, and Enchanted Rounds (23 Items + 2 Mods)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - PCGen .lst Small/Medium/Large size-cloned rows (e.g., `Pistol (Small)`,
+#     `Pistol (Large)`, `Handcannon (Small)`) are condensed into single canonical
+#     Medium-baseline 3.5e weapon entries with Small/Large dice noted in `summary`.
+#   - `Pistol (Fantasy Firearms)` and `Musket (Fantasy Firearms)` are disambiguated
+#     against DMG's Renaissance `Pistol` and `Musket` so `bahamut_inclusive.toml`
+#     loads cleanly without ID collisions.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Mundane Firearms & Gunpowder Melee Weapons (5)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Pistol (Fantasy Firearms)"
+name = "Pistol"
+cost_gp = 150.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Projectile", "Bludgeoning", "Piercing", "Pistol"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Pistol"
+material = "Steel"
+summary = "Single-shot black-powder handgun (Medium 2d4 B&P [Small 1d6, Large 2d6], 20/x3, 20-ft. range increment; reloading requires a full-round action that provokes AoOs, or a move action with Quick Load)."
+page = 6
+
+[[equipment]]
+id = "Double-Barrel Pistol"
+name = "Double-Barrel Pistol"
+cost_gp = 150.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Projectile", "Bludgeoning", "Piercing", "Pistol"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Pistol"
+material = "Steel"
+summary = "Twin-barreled black-powder handgun (Medium 2d4 B&P per barrel [Small 1d6, Large 2d6], 20/x3, 20-ft. range increment; holds 2 independent charges so each barrel can be fired before reloading, with each barrel requiring a full-round action to reload)."
+page = 6
+
+[[equipment]]
+id = "Musket (Fantasy Firearms)"
+name = "Musket"
+cost_gp = 150.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Projectile", "Bludgeoning", "Piercing", "Musket"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Musket"
+material = "Steel"
+summary = "Long-barreled black-powder shoulder arm (Medium 2d6 B&P [Small 2d4, Large 2d8], 20/x3, 20-ft. range increment; can be fired one-handed at a -4 penalty; full-round action reload, or move action with Quick Load)."
+page = 6
+
+[[equipment]]
+id = "Double-Barrel Musket"
+name = "Double-Barrel Musket"
+cost_gp = 150.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Projectile", "Bludgeoning", "Piercing", "Musket"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Musket"
+material = "Steel"
+summary = "Twin-barreled black-powder shoulder arm (Medium 2d6 B&P per barrel [Small 2d4, Large 2d8], 20/x3, 20-ft. range increment; holds 2 independent charges, can be fired one-handed at a -4 penalty, and reloads each barrel as a full-round action)."
+page = 6
+
+[[equipment]]
+id = "Dwarven Thunderhammer"
+name = "Dwarven Thunderhammer"
+cost_gp = 200.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Exotic", "Melee", "OneHanded", "Bludgeoning", "Firearm", "Dwarf"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Dwarven Thunderhammer"
+material = "Steel"
+summary = "Heavy dwarven warhammer fitted with an internal black-powder priming chamber and impact pressure trigger (1d8 bludgeoning, 20/x3; when primed with a Gunpowder Load, discharges an explosive blast into the struck target on melee impact before requiring repriming)."
+page = 7
+
+# ------------------------------------------------------------------------------
+# Section 2: Mundane Firearm Ammunition & Charges (5)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Musket Ball (5)"
+name = "Ammunition: Musket Ball (5)"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Ammunition", "Firearm", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Five standard lead firearm balls with measured black-powder charges, usable in pistols or muskets."
+page = 7
+
+[[equipment]]
+id = "Flechette (5)"
+name = "Ammunition: Flechette (5)"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Ammunition", "Firearm", "MusketAmmunition"]
+slot = "none"
+summary = "Five fin-stabilized armor-piercing metal darts bundled for firing from a musket."
+page = 7
+
+[[equipment]]
+id = "Quickshot Musket Ball (5)"
+name = "Ammunition: Quickshot Musket Ball (5)"
+cost_gp = 100.0
+weight_lb = 0.5
+type_tags = ["Ammunition", "Firearm", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Five alchemically treated pre-measured paper cartridges combining powder and ball to speed firearm reloading in pistols or muskets."
+page = 7
+
+[[equipment]]
+id = "Thunderball"
+name = "Ammunition: Thunderball"
+cost_gp = 50.0
+weight_lb = 0.5
+type_tags = ["Ammunition", "Firearm", "Alchemical", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Single volatile concussive firearm round usable in a pistol or musket that detonates with a deafening thunderclap on impact."
+page = 7
+
+[[equipment]]
+id = "Gunpowder Load (Dwarven Thunderhammer)"
+name = "Gunpowder Load (Dwarven Thunderhammer)"
+cost_gp = 0.1
+weight_lb = 0.1
+type_tags = ["Ammunition", "Firearm", "DwarvenThunderhammer"]
+slot = "none"
+summary = "Measured 1-sp black-powder priming charge for loading the impact chamber of a Dwarven Thunderhammer."
+page = 7
+
+# ------------------------------------------------------------------------------
+# Section 3: Black-Powder Siege Engines & Siege Ammunition (5)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Siege Engine: Cannon"
+name = "Siege Engine: Cannon"
+cost_gp = 1500.0
+weight_lb = 1500.0
+type_tags = ["Weapon", "Exotic", "Ranged", "SiegeEngine", "Firearm", "Bludgeoning", "Piercing"]
+damage = "6d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "none"
+proficiency = "WEAPON|Cannon"
+material = "Steel"
+summary = "Heavy cast-iron field cannon (6d8 bludgeoning/piercing, 250-ft. range increment; requires Crew 7 and Cannon Load ammunition)."
+page = 8
+
+[[equipment]]
+id = "Siege Engine: Ship's Cannon"
+name = "Siege Engine: Ship's Cannon"
+cost_gp = 2000.0
+weight_lb = 1200.0
+type_tags = ["Weapon", "Exotic", "Ranged", "SiegeEngine", "Firearm", "Bludgeoning", "Piercing", "ShipGear"]
+damage = "4d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "none"
+proficiency = "WEAPON|Cannon"
+material = "Steel"
+summary = "Naval carriage-mounted ship's cannon (4d8 bludgeoning/piercing, 200-ft. range increment; requires Crew 5 and Cannon Load ammunition)."
+page = 8
+
+[[equipment]]
+id = "Siege Engine: Dragon Ballista"
+name = "Siege Engine: Dragon Ballista"
+cost_gp = 750.0
+weight_lb = 400.0
+type_tags = ["Weapon", "Exotic", "Ranged", "SiegeEngine", "Piercing"]
+damage = "3d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "none"
+proficiency = "WEAPON|Cannon"
+material = "Wood"
+summary = "Compact powder-assisted or torsion dragon ballista (3d8 piercing, 200-ft. range increment; operable by Crew 1 using Dragon Ballista Shot)."
+page = 8
+
+[[equipment]]
+id = "Cannon Load"
+name = "Cannon Load"
+cost_gp = 10.0
+weight_lb = 15.0
+type_tags = ["Ammunition", "SiegeEngine", "Firearm"]
+slot = "none"
+summary = "Single heavy iron/stone cannonball with black-powder charge for a Cannon or Ship's Cannon."
+page = 8
+
+[[equipment]]
+id = "Dragon Ballista Shot"
+name = "Dragon Ballista Shot"
+cost_gp = 1.0
+weight_lb = 5.0
+type_tags = ["Ammunition", "SiegeEngine"]
+slot = "none"
+summary = "Single heavy iron-tipped projectile for a Dragon Ballista."
+page = 8
+
+# ------------------------------------------------------------------------------
+# Section 4: Specific Magic Firearms & Enchanted Ammunition (8)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Handcannon"
+name = "Handcannon"
+cost_gp = 4712.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Pistol", "Bludgeoning", "Piercing", "Magic", "Specific", "Charged"]
+damage = "6d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Pistol (Fantasy Firearms)"
+proficiency = "WEAPON|Pistol"
+material = "Steel"
+summary = "Moderate Conjuration (CL 11th): +3 pistol with 5 charges whose fired bullets expand midair into full stone cannonballs dealing 6d8 damage with a 250-ft. range increment; after 5 shots are fired, it permanently becomes a normal nonmagical pistol."
+page = 11
+
+[[equipment]]
+id = "Hellfire Pistol"
+name = "Hellfire Pistol"
+cost_gp = 32450.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Pistol", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Pistol (Fantasy Firearms)"
+proficiency = "WEAPON|Pistol"
+material = "Steel"
+summary = "+2 everloaded pistol (never requires reloading and supports full iterative attacks) that deals pure fire damage in place of normal bludgeoning/piercing damage (Medium 2d4 fire [Small 1d6, Large 2d6], 20/x3, 20-ft. range increment)."
+page = 11
+
+[[equipment]]
+id = "Forceshot Pistol"
+name = "Forceshot Pistol"
+cost_gp = 18315.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Pistol", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Pistol (Fantasy Firearms)"
+proficiency = "WEAPON|Pistol"
+material = "Wood"
+summary = "Moderate Evocation (CL 9th): Pure white-wood hammerless +1 everloaded pistol that fires ranged touch attacks dealing 1d6 force damage (20/x3, 20-ft. range increment; never needs reloading)."
+page = 11
+
+[[equipment]]
+id = "Iceshot Pistol"
+name = "Iceshot Pistol"
+cost_gp = 50315.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Pistol", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Pistol (Fantasy Firearms)"
+proficiency = "WEAPON|Pistol"
+material = "Steel"
+summary = "+3 everloaded pistol dealing cold damage instead of normal damage (Medium 2d4 cold [Small 1d6, Large 2d6]); on a critical hit, also entangles the target in ice for 2d6 rounds (DC 25 Str check or 30 bludgeoning damage breaks the ice early)."
+page = 11
+
+[[equipment]]
+id = "Medusa Rounds"
+name = "Medusa Rounds"
+cost_gp = 2315.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Firearm", "Magic", "Consumable", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Stone-gray magic firearm bullet (pistol or musket): any creature struck must succeed on a DC 21 Will save or be turned to solid stone as the flesh to stone spell."
+page = 12
+
+[[equipment]]
+id = "Seeker Rounds"
+name = "Seeker Rounds"
+cost_gp = 815.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Firearm", "Magic", "Consumable", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Undersized bone-white magic firearm bullet (pistol or musket): when fired, automatically hits its target provided the shooter can see the target."
+page = 12
+
+[[equipment]]
+id = "Spellshot Rounds"
+name = "Spellshot Rounds"
+cost_gp = 1030.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Firearm", "Magic", "Consumable", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Spell-storing firearm bullet (pistol or musket): a spellcaster may store any touch-range spell inside the round; on a hit, delivers the stored spell alongside normal firearm damage (the expended spell slot cannot be recovered until after the bullet is fired)."
+page = 12
+
+[[equipment]]
+id = "Tangleshot Rounds"
+name = "Tangleshot Rounds"
+cost_gp = 635.0
+weight_lb = 0.2
+type_tags = ["Ammunition", "Firearm", "Magic", "Consumable", "PistolAmmunition", "MusketAmmunition"]
+slot = "none"
+summary = "Sticky magic firearm bullet (pistol or musket): on a hit, deals normal damage and envelops the target in thick spider webbing, entangling and immobilizing it (1 round + DC 25 Str or DC 30 Escape Artist check breaks free)."
+page = 12
+
+# ------------------------------------------------------------------------------
+# Section 5: Mundane & Magical Firearm Modifiers (2)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Rifling"
+name = "Rifling"
+cost_gp = 450.0
+type_tags = ["MasterworkQuality", "Weapon", "Firearm"]
+item_types = ["Masterwork", "Rifling"]
+summary = "Precision spiral barrel grooves including masterwork firearm quality (+450 gp): grants +1 masterwork enhancement bonus on attack rolls and doubles the firearm's range increment."
+page = 9
+
+[[equipment_modifiers]]
+id = "Weapon ~ Everloaded"
+name = "Everloaded"
+plus = 2
+type_tags = ["Magic", "Weapon", "Firearm"]
+item_types = ["Enhancement", "Weapon"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Weapon"] }], min_count = 1 } }]
+summary = "Magical firearm never needs to be loaded with powder or ammunition and can be fired up to the wielder's full number of iterative attacks each round (+2 bonus)."
+page = 11

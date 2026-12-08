@@ -1,0 +1,929 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Weapons of Legacy — Chapter 3: Items of Legacy & Chapter 5: Monsters/Conversions
+# Chapter 3 Items of Legacy (48), Nonlegacy Base & Encounter Items (5),
+# Chapter 5 Converted Legacy Items (2), Monsters of Legacy (2) & Template (1)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 3 — Canonical Items of Legacy (48 Items, pp. 28–176)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bloodcrier's Hammer"
+name = "Bloodcrier's Hammer"
+cost_gp = 2324.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Warhammer"
+base_item = "Warhammer"
+page = 28
+summary = "Item of Legacy (nonlegacy base: Large +1 warhammer; Wielder Reqs: BAB +2, Knowledge [History] 2 ranks, Speak Language [Dwarven]). Black-iron dwarven warhammer drawing power from the earth across Least/Lesser/Greater rituals (and sample epic progression on p. 221) up to a +5 thundering/earth-shattering warhammer with tremorsense, stone-sundering, and earthquake capabilities."
+
+[[equipment]]
+id = "Bones of Li-Peng"
+name = "Bones of Li-Peng"
+cost_gp = 2302.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Monk", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Nunchaku"
+base_item = "Nunchaku"
+page = 32
+summary = "Item of Legacy (nonlegacy base: +1 nunchaku; Wielder Reqs: nonchaotic, Wis 13, BAB +2, Balance 6 ranks). Relic nunchaku fashioned from a master monk's arm-bones; awakens across Least/Lesser/Greater rituals to boost monk AC, speed, slow fall, ki/ghost-touch strikes, and spiritual stunning blows."
+
+[[equipment]]
+id = "Bow of the Black Archer"
+name = "Bow of the Black Archer"
+cost_gp = 2375.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Longbow"
+page = 36
+summary = "Item of Legacy (nonlegacy base: +1 longbow; Wielder Reqs: non-drow, BAB +3, Hide 2 ranks, Move Silently 2 ranks, Favored Enemy [Elves] +2). Shevarash-linked bow awakening across Least/Lesser/Greater rituals with darkvision, darkness-piercing sight, elf/drow-bane enhancements, and spell-resisting anti-drow volleys."
+
+[[equipment]]
+id = "Bright Evening Star"
+name = "Bright Evening Star"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Ring", "Magic", "Legacy", "Specific"]
+slot = "special"
+page = 40
+summary = "Item of Legacy (nonlegacy base: elven ring casting command-word light at will, CL 2nd). Awakens across Least/Lesser/Greater rituals with deflection protection, daylight, searing light, blindness-purging radiance, and sunbeam/sunburst bursts."
+
+[[equipment]]
+id = "Bullybasher's Gauntlets"
+name = "Bullybasher's Gauntlets"
+cost_gp = 4604.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Bludgeoning", "Gauntlet", "Magic", "Legacy", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+proficiency = "Gauntlet"
+base_item = "Gauntlet"
+page = 43
+summary = "Item of Legacy (nonlegacy base: pair of +1 gauntlets; Wielder Reqs: BAB +2, Knowledge [Local] 2 ranks, Improved Unarmed Strike). Brawling gauntlets awakening across Least/Lesser/Greater rituals with improved unarmed/grapple/bull rush bonuses, enlarge person/righteous might stature, and giant-toppling blows."
+
+[[equipment]]
+id = "Caladbolg"
+name = "Caladbolg"
+cost_gp = 2310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+page = 47
+summary = "Item of Legacy (nonlegacy base: +1 short sword; Wielder Reqs: BAB +3, Perform [any] 1 rank, Power Attack). Mythic short sword that cuts through nearly anything; awakens across Least/Lesser/Greater rituals to bypass object hardness and DR, sunder effortlessly, and unleash sweeping force-cleaves."
+
+[[equipment]]
+id = "Caput Mortuum"
+name = "Caput Mortuum"
+cost_gp = 2318.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "2d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Scythe"
+base_item = "Scythe"
+page = 50
+summary = "Item of Legacy (nonlegacy base: +1 scythe; Wielder Reqs: nongood, ability to cast divine death knell, turn or rebuke undead). Wee Jas death-cult scythe awakening across Least/Lesser/Greater rituals with spectral hand/enervation/slay living necromancy, rebuke empowerment, and soul-reaping critical strikes."
+
+[[equipment]]
+id = "Celdoriath's Clarion"
+name = "Celdoriath's Clarion"
+cost_gp = 2500.0
+weight_lb = 3.0
+type_tags = ["Wondrous", "Instrument", "Magic", "Legacy", "Specific"]
+slot = "none"
+page = 53
+summary = "Item of Legacy (nonlegacy base: masterwork magical trumpet granting +5 competence on Perform checks made with it; Wielder Reqs: Survival 2 ranks). Elven war-horn awakening across Least/Lesser/Greater rituals with bless/knock/shout blasts, anti-Underdark/drow rallying wards, and celestial summoning (including ghaele eladrin aid)."
+
+[[equipment]]
+id = "Coral's Bite"
+name = "Coral's Bite"
+cost_gp = 2315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Ranged", "Martial", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Trident"
+base_item = "Trident"
+page = 57
+summary = "Item of Legacy (nonlegacy base: +1 trident; Wielder Reqs: Swim 4 ranks, Speak Language [Aquan]). Implement of aquatic champions awakening across Least/Lesser/Greater rituals with swim speed, water breathing, underwater freedom of movement, returning throws, and horrid-wilting/dehydrating wounds."
+
+[[equipment]]
+id = "Crimson Ruination"
+name = "Crimson Ruination"
+cost_gp = 2350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 61
+summary = "Item of Legacy (nonlegacy base: +1 greatsword; Wielder Reqs: nonchaotic, BAB +3). Ultimate bane of red dragons; awakens across Least/Lesser/Greater rituals with fire resistance escalating to fire immunity, frightful presence immunity, dragon-bane/frost enhancements, and red-wyrm-slaying smites."
+
+[[equipment]]
+id = "Desert Wind (Legacy)"
+name = "Desert Wind (Legacy)"
+cost_gp = 2315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Scimitar"
+base_item = "Scimitar"
+page = 64
+summary = "Item of Legacy (nonlegacy base: +1 scimitar; Wielder Reqs: Weapon Focus [Scimitar]; distinct from Tome of Battle's Desert Wind Nine Swords blade). Scimitar of fire and desert wind awakening across Least/Lesser/Greater rituals with endure elements, flaming/flaming burst strikes, gust of wind/wind walk mobility, and scorching sandstorms."
+
+[[equipment]]
+id = "Devious"
+name = "Devious"
+cost_gp = 2308.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "Kukri"
+base_item = "Kukri"
+page = 67
+summary = "Item of Legacy (nonlegacy base: +1 kukri; paired counterpart to Vicious). Trickster's twin kukri awakening across Least/Lesser/Greater rituals with Bluff/feint bonuses, invisibility/displacement guile, and dual-wielding synergy when wielded alongside Vicious."
+
+[[equipment]]
+id = "Vicious"
+name = "Vicious"
+cost_gp = 2308.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "Kukri"
+base_item = "Kukri"
+page = 67
+summary = "Item of Legacy (nonlegacy base: +1 kukri; paired counterpart to Devious). Savagery-focused twin kukri awakening across Least/Lesser/Greater rituals with keen/wounding/vicious strikes, rending two-weapon follow-ups, and synergistic bonuses when paired with Devious."
+
+[[equipment]]
+id = "Divine Spark"
+name = "Divine Spark"
+cost_gp = 1050.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "HolySymbol", "Magic", "Legacy", "Specific"]
+slot = "neck"
+base_item = "Symbol of Resistance +1"
+page = 72
+summary = "Item of Legacy (nonlegacy base: silver symbol of resistance +1 granting +1 resistance on saves). Open-minded divine focus awakening across Least/Lesser/Greater rituals with scaling save resistance, empowered turn undead, extra domain/divine spell versatility, and protective sacred radiance."
+
+[[equipment]]
+id = "Durindana"
+name = "Durindana"
+cost_gp = 2315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 75
+summary = "Item of Legacy (nonlegacy base: +1 longsword; Wielder Reqs: divine spellcasting capability). Blade of saints awakening across Least/Lesser/Greater rituals with bless weapon, holy/evil-outsider-bane strikes, magic circle against evil, cure critical wounds/heal, and righteous banishment."
+
+[[equipment]]
+id = "Dymondheart"
+name = "Dymondheart"
+cost_gp = 2315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Nonmetal", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 78
+summary = "Item of Legacy (nonlegacy base: living nonmetal +1 longsword usable by druids; Wielder Reqs: Knowledge [Nature] ranks, Speak Language [Elven]). Weapon of druid lords awakening across Least/Lesser/Greater rituals with barkskin, entangle, plant/fey communion, oaken resilience, and sylvan wrath."
+
+[[equipment]]
+id = "Exordius"
+name = "Exordius"
+cost_gp = 2315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 80
+summary = "Item of Legacy (nonlegacy base: +1 longsword). Formerly evil sword redeemed by purity; awakens across Least/Lesser/Greater rituals with protection from evil, daylight, atonement/redemptive wards, holy enhancement, and anti-fiend smiting."
+
+[[equipment]]
+id = "Fiendkiller's Flail"
+name = "Fiendkiller's Flail"
+cost_gp = 4330.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Cold Iron", "Magic", "Legacy", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Flail"
+base_item = "Flail"
+material = "Cold Iron"
+page = 83
+summary = "Item of Legacy (nonlegacy base: Large +1 cold iron flail; Wielder Reqs: Weapon Focus [Flail], Speak Language [Abyssal]). Devil-forged fiend-slayer awakening across Least/Lesser/Greater rituals with evil-outsider-bane, dimensional anchor, fire/acid resistance, and holy/axiomatic demon-crushing strikes."
+
+[[equipment]]
+id = "Flamecaster's Bolt"
+name = "Flamecaster's Bolt"
+cost_gp = 2335.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Simple", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Light Crossbow"
+base_item = "Light Crossbow"
+page = 86
+summary = "Item of Legacy (nonlegacy base: +1 light crossbow). Fiery arcane crossbow awakening across Least/Lesser/Greater rituals with flaming/flaming burst bolts, scorching ray/fireball discharges, and ranged arcane spell-channeling."
+
+[[equipment]]
+id = "Flay"
+name = "Flay"
+cost_gp = 2301.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Whip"
+base_item = "Whip"
+page = 90
+summary = "Item of Legacy (nonlegacy base: +1 whip). Snakelike whip awakening across Least/Lesser/Greater rituals to deal lethal damage even to armored targets, inject venom, constrict/entangle foes on trip or grapple, and animate with serpentine strikes."
+
+[[equipment]]
+id = "Frostburn's Wrath"
+name = "Frostburn's Wrath"
+cost_gp = 2640.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 93
+summary = "Item of Legacy (nonlegacy base: masterwork/+1 quarterstaff). Winter-channeling staff awakening across Least/Lesser/Greater rituals with cold resistance/immunity, frost/icy burst weapon ends, sleet storm/ice storm, and cone of cold/freezing sphere blasts."
+
+[[equipment]]
+id = "Full Moon's Trick"
+name = "Full Moon's Trick"
+cost_gp = 2330.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Silver", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+material = "Alchemical Silver"
+page = 96
+summary = "Item of Legacy (nonlegacy base: Small +1 alchemical silver short sword). Blade prized both by and against shapechangers; awakens across Least/Lesser/Greater rituals with shapechanger-bane, moonbeam/forced true-form revelation, scent/low-light vision, and polymorph/hybrid-form mastery."
+
+[[equipment]]
+id = "Ghostfolly's Gloves"
+name = "Ghostfolly's Gloves"
+cost_gp = 2035.0
+weight_lb = 0.5
+type_tags = ["Wondrous", "Gloves", "Magic", "Legacy", "Specific"]
+slot = "hands"
+base_item = "Gloves of Protection +1"
+page = 99
+summary = "Item of Legacy (nonlegacy base: gloves of protection +1 granting +1 deflection AC). Master burglar's heist gloves awakening across Least/Lesser/Greater rituals with Disable Device/Open Lock/Sleight of Hand competence bonuses, knock, invisibility, spider climb, and etherealness/ghost-touch larceny."
+
+[[equipment]]
+id = "Guurgal"
+name = "Guurgal"
+cost_gp = 4304.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Simple", "Piercing", "Cold Iron", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+material = "Cold Iron"
+page = 103
+summary = "Item of Legacy (nonlegacy base: +1 cold iron spear). Implement of orc warlords awakening across Least/Lesser/Greater rituals with returning throws, bull's strength/rage surges, intimidating battle roars, and devastating impaling criticals."
+
+[[equipment]]
+id = "Hammer of Witches"
+name = "Hammer of Witches"
+cost_gp = 2312.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Warhammer"
+base_item = "Warhammer"
+page = 106
+summary = "Item of Legacy (nonlegacy base: +1 warhammer). Dedicated mage-slayer warhammer awakening across Least/Lesser/Greater rituals with detect magic, magebane enhancement, targeted dispel magic/greater dispel magic on hit, spell resistance, and arcane spell-disruption."
+
+[[equipment]]
+id = "Infiltrator"
+name = "Infiltrator"
+cost_gp = 2100.0
+weight_lb = 12.5
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Legacy", "Specific"]
+slot = "body"
+base_item = "Chain Shirt"
+material = "Mithral"
+page = 109
+summary = "Item of Legacy (nonlegacy base: +1 mithral chain shirt; Wielder Reqs: Gather Information, Listen, and Sense Motive ranks). Espionage armor awakening across Least/Lesser/Greater rituals with glamered/disguise self shifting, shadow/silent moves stealth, nondetection, glibness, and mind blank/mislead cover."
+
+[[equipment]]
+id = "Lorestealer"
+name = "Lorestealer"
+cost_gp = 2308.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Ranged", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Throwing Axe"
+base_item = "Throwing Axe"
+page = 112
+summary = "Item of Legacy (nonlegacy base: +1 throwing axe). Noncaster's scroll-drinking axe: chopping a magic scroll absorbs its spell so the wielder can unleash it without spellcasting or Use Magic Device, scaling maximum absorbed spell level across Least/Lesser/Greater tiers alongside read magic and returning."
+
+[[equipment]]
+id = "Mau-Jehe"
+name = "Mau-Jehe"
+cost_gp = 2310.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Psionic", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+page = 114
+summary = "Item of Legacy (nonlegacy base: +1 short sword). Solidified psionic mind blade (a soulknife wielder can bond and manifest Mau-Jehe directly as their mind blade); awakens across Least/Lesser/Greater rituals with psychokinetic/collision enhancements, psychic strike boosts, and psionic blade projection."
+
+[[equipment]]
+id = "Merikel"
+name = "Merikel"
+cost_gp = 2350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 117
+summary = "Item of Legacy (nonlegacy base: +1 greatsword; Wielder Reqs: divine spellcasting capability). Dual-legacy greatsword of temptation or redemption: awakens along either an exalted/redemptive path (holy, healing, protective auras) or a corrupt/temptation path (unholy, life-draining, profane might)."
+
+[[equipment]]
+id = "Mindsplinter"
+name = "Mindsplinter"
+cost_gp = 2308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+page = 120
+summary = "Item of Legacy (nonlegacy base: +1 morningstar; Wielder Reqs: nongood, Speak Language [Draconic]). Screaming spiked basher awakening across Least/Lesser/Greater rituals with thundering sonic bursts, daze/confusion/mind-fog mental trauma, and ear-shattering shrieks."
+
+[[equipment]]
+id = "Notched Spear"
+name = "Notched Spear"
+cost_gp = 2305.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Simple", "Reach", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longspear"
+base_item = "Longspear"
+page = 124
+summary = "Item of Legacy (nonlegacy base: +1 longspear; Wielder Reqs: Swim ranks, Speak Language [Aquan]). Spear of triton legend usable underwater without slashing/bludgeoning/reach penalties; awakens across Least/Lesser/Greater rituals with aquatic summoning, current mastery, and storm-charged thrusts."
+
+[[equipment]]
+id = "Planeshifter's Knife"
+name = "Planeshifter's Knife"
+cost_gp = 2302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Simple", "Piercing", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 126
+summary = "Item of Legacy (nonlegacy base: +1 dagger). Extraplanar traveler's blade that cuts planar seams; awakens across Least/Lesser/Greater rituals with planar survival/attunement, blink, dimension door, dismissal, and plane shift slits."
+
+[[equipment]]
+id = "Quickspur's Ally"
+name = "Quickspur's Ally"
+cost_gp = 1170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Legacy", "Specific"]
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+material = "Steel"
+page = 129
+summary = "Item of Legacy (nonlegacy base: +1 heavy steel shield). Shield of mounted knights awakening across Least/Lesser/Greater rituals with Ride competence bonuses, shared shield AC and arrow deflection for both rider and mount, phantom steed/mount speed boosts, and unstoppable cavalry charges."
+
+[[equipment]]
+id = "Rod of Trimeg"
+name = "Rod of Trimeg"
+cost_gp = 2000.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Rod", "Masterwork", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 133
+summary = "Item of Legacy (nonlegacy base: masterwork quarterstaff). Traveler's boon awakening across Least/Lesser/Greater rituals with endure elements, tireless overland speed, find the path/know direction wayfinding, dimension door, and teleport."
+
+[[equipment]]
+id = "Scales of Balance"
+name = "Scales of Balance"
+cost_gp = 920.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Masterwork", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 136
+summary = "Item of Legacy (nonlegacy base: masterwork quarterstaff). Twin-ended staff fusing positive and negative energy; awakens across Least/Lesser/Greater rituals with cure/inflict channeling on opposite ends, death ward, undead equilibrium, and balanced positive/negative bursts."
+
+[[equipment]]
+id = "Scarab of Aradros"
+name = "Scarab of Aradros"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Amulet", "Magic", "Legacy", "Specific"]
+slot = "neck"
+base_item = "Scarab of Resistance +1"
+page = 139
+summary = "Item of Legacy (nonlegacy base: scarab of resistance +1 granting +1 resistance on saves). Defender of arcanists awakening across Least/Lesser/Greater rituals with scaling resistance saves, mage armor/shield, globe of invulnerability, and spell turning/absorption."
+
+[[equipment]]
+id = "Shishi-O"
+name = "Shishi-O"
+cost_gp = 2535.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Bastard Sword"
+base_item = "Bastard Sword"
+page = 141
+summary = "Item of Legacy (nonlegacy base: +1 katana [bastard sword]). 'King of Beasts' blade awakening across Least/Lesser/Greater rituals with speak with animals, lion's roar fear cone, keen/feline agility bonuses, and full Pounce on a charge."
+
+[[equipment]]
+id = "Simple Bow"
+name = "Simple Bow"
+cost_gp = 2375.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Piercing", "Psionic", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Longbow"
+page = 144
+summary = "Item of Legacy (nonlegacy base: +1 longbow; Wielder Reqs: psionic power point reserve, Zen Archery). Contemplative psionic bow awakening across Least/Lesser/Greater rituals with seeking/distance precision, clairsentient sight, true seeing, and mind-guided shots."
+
+[[equipment]]
+id = "Skull Lash"
+name = "Skull Lash"
+cost_gp = 2315.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Heavy Flail"
+base_item = "Heavy Flail"
+page = 147
+summary = "Item of Legacy (nonlegacy base: +1 heavy flail). Mutable heavy flail strung with interchangeable monster skulls; swapping trophy skulls alters its active Least/Lesser/Greater legacy abilities across fear, energy, and necromantic effects."
+
+[[equipment]]
+id = "Sling of the Dire Wind"
+name = "Sling of the Dire Wind"
+cost_gp = 2300.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Ranged", "Simple", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Sling"
+base_item = "Sling"
+page = 150
+summary = "Item of Legacy (nonlegacy base: +1 sling). Halfling wind-sling awakening across Least/Lesser/Greater rituals to hurl bullets with boulder-sized impact dice and knockback alongside gust of wind, wind wall, air walk, and control winds/whirlwind."
+
+[[equipment]]
+id = "Staff of the Torrent Moons"
+name = "Staff of the Torrent Moons"
+cost_gp = 2720.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Monk", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Lajatang"
+base_item = "Lajatang"
+page = 154
+summary = "Item of Legacy (nonlegacy base: masterwork/+1 lajatang). Crescent-bladed water staff awakening across Least/Lesser/Greater rituals with water walk, flowing tidal dodge/trip bonuses, control water, and crashing torrent strikes."
+
+[[equipment]]
+id = "Stalker's Bow"
+name = "Stalker's Bow"
+cost_gp = 2375.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Shortbow"
+base_item = "Composite Shortbow"
+page = 158
+summary = "Item of Legacy (nonlegacy base: +1 composite shortbow). Bow of stealth and hunting awakening across Least/Lesser/Greater rituals with Hide/Move Silently/Survival bonuses, pass without trace, extended sneak/skirmish range, and greater invisibility ambushes."
+
+[[equipment]]
+id = "Steadfast"
+name = "Steadfast"
+cost_gp = 2315.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Scimitar"
+base_item = "Scimitar"
+page = 160
+summary = "Item of Legacy (nonlegacy base: Small +1 scimitar). Small champion's blade of movement and stability; awakens across Least/Lesser/Greater rituals with stability bonuses vs. bull rush/trip, freedom of movement, defending/speed enhancements, and unyielding footwork."
+
+[[equipment]]
+id = "Stormchaser's Cudgel"
+name = "Stormchaser's Cudgel"
+cost_gp = 2310.0
+weight_lb = 16.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Legacy", "Specific"]
+damage = "2d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatclub"
+base_item = "Greatclub"
+page = 163
+summary = "Item of Legacy (nonlegacy base: Large +1 greatclub). Tempest-infused greatclub awakening across Least/Lesser/Greater rituals with electricity/sonic resistance, shock/shocking burst/thundering enhancements, call lightning/chain lightning, and storm flight."
+
+[[equipment]]
+id = "Thanifex"
+name = "Thanifex"
+cost_gp = 2325.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Magic", "Legacy", "Specific"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatspear"
+base_item = "Greatspear"
+page = 166
+summary = "Item of Legacy (nonlegacy base: +1 greatspear). Profane reach spear of undeath awakening across Least/Lesser/Greater rituals with unholy/enervating strikes, animate dead/create undead command, negative energy bursts, and lich-forged necrotic power."
+
+[[equipment]]
+id = "Treebrother"
+name = "Treebrother"
+cost_gp = 1100.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Staff", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Staff of Light"
+page = 169
+summary = "Item of Legacy (nonlegacy base: staff of light — unpolished oak quarterstaff, 50 charges, command-word light CL 5th and +1 CL on barkskin). Forest warder's staff awakening across Least/Lesser/Greater rituals with shillelagh, plant growth, tree stride, wall of thorns, and animate plants/shambler."
+
+[[equipment]]
+id = "Ur"
+name = "Ur"
+cost_gp = 2306.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Handaxe"
+base_item = "Handaxe"
+page = 173
+summary = "Item of Legacy (nonlegacy base: +1 handaxe). Primeval handaxe of animal spirits awakening across Least/Lesser/Greater rituals with scent, endurance/diehard ferocity, animal physical enhancements, and primal nature's ally spirit summons."
+
+[[equipment]]
+id = "Wargird's Armor"
+name = "Wargird's Armor"
+cost_gp = 1350.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Legacy", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+material = "Steel"
+page = 176
+summary = "Item of Legacy (nonlegacy base: +1 breastplate; Wielder Reqs: BAB +4, Craft [Armorsmithing] 4 ranks, Armor Proficiency [Medium]). Flawless officer's breastplate awakening across Least/Lesser/Greater rituals up to +5 fortification breastplate granting damage reduction and all-around battlefield defense."
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 3 Nonlegacy Base & Encounter Magic Items (5 Items)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Amulet of Death's Calling"
+name = "Amulet of Death's Calling"
+cost_gp = 2160.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Amulet", "Magic"]
+slot = "neck"
+page = 80
+summary = "Skull-motif pale alabaster gong amulet on a blackened steel chain (Aedwar's Tomb); wearer can cast death knell 1/day (Faint necromancy; CL 3rd)."
+
+[[equipment]]
+id = "Gloves of Protection +1"
+name = "Gloves of Protection +1"
+cost_gp = 2035.0
+weight_lb = 0.5
+type_tags = ["Wondrous", "Gloves", "Magic"]
+slot = "hands"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "weapons_of_legacy", reason = "Gloves of Protection +1" } } }, source = { source = "weapons_of_legacy", reason = "Gloves of Protection +1" } },
+]
+page = 99
+summary = "Supple magical gloves granting a +1 deflection bonus to AC (nonlegacy base item of Ghostfolly's Gloves)."
+
+[[equipment]]
+id = "Scarab of Resistance +1"
+name = "Scarab of Resistance +1"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Amulet", "Magic"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "CHECKS.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "weapons_of_legacy", reason = "Scarab of Resistance +1" } } }, source = { source = "weapons_of_legacy", reason = "Scarab of Resistance +1" } },
+]
+page = 139
+summary = "Beetle-shaped neck medallion granting a +1 resistance bonus on all saving throws (nonlegacy base item of Scarab of Aradros)."
+
+[[equipment]]
+id = "Staff of Light"
+name = "Staff of Light"
+cost_gp = 1100.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Staff", "Magic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 169
+summary = "Stout oak staff (50 charges) that creates firefly illumination as light on command (CL 5th) and increases the wielder's caster level by +1 when casting barkskin (nonlegacy base item of Treebrother)."
+
+[[equipment]]
+id = "Symbol of Resistance +1"
+name = "Symbol of Resistance +1"
+cost_gp = 1050.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "HolySymbol", "Magic"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "CHECKS.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "weapons_of_legacy", reason = "Symbol of Resistance +1" } } }, source = { source = "weapons_of_legacy", reason = "Symbol of Resistance +1" } },
+]
+page = 72
+summary = "Silver divine holy symbol granting a +1 resistance bonus on all saving throws while worn or displayed (nonlegacy base item of Divine Spark)."
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 5 — Converted Standard Items of Legacy (Tables 5-1 & 5-2)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Legacy Holy Avenger"
+name = "Legacy Holy Avenger"
+cost_gp = 4330.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Cold Iron", "Magic", "Legacy", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+material = "Cold Iron"
+page = 216
+summary = "Item of Legacy conversion of the DMG Holy Avenger (Table 5-1; nonlegacy base: +1 cold iron longsword). Scales across levels 5–20 for paladins from 1/day dispel magic up to a +5 holy cold iron longsword granting SR 5 + character level in a 5-ft. aura, break enchantment, self-heal, and greater dispel magic."
+
+[[equipment]]
+id = "Legacy Staff of Power"
+name = "Legacy Staff of Power"
+cost_gp = 2600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Staff", "Magic", "Legacy", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 217
+summary = "Item of Legacy conversion of the DMG Staff of Power (Table 5-2; nonlegacy base: masterwork/+1 quarterstaff). Scales across levels 5–20 for arcanists into a +2/+2 quarterstaff granting +2 luck to AC and saves, magic missile/levitate/continual flame, fireball/lightning bolt/cone of cold/wall of force/globe of invulnerability, double melee damage surges, and retributive strike."
+
+# ------------------------------------------------------------------------------
+# Section 4: Chapter 5 — Monsters of Legacy & Template (pp. 210–215)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Monster of Legacy"
+name = "Monster of Legacy"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+summary = "Acquired template for any Aberration, Dragon, Elemental, Giant, Magical Beast, Monstrous Humanoid, Ooze, Outsider, or Undead with Int >= 3, >= 5 HD, >= 1 Su/Sp ability, and a defining mythic event (p. 215). Creature acts as both legacy item and wielder, unlocking Founding Legacies menu powers by HD without gp/ritual costs (+1 CR for >=2 least abilities, +2 CR for >=2 lesser, +3 CR for >=2 greater; not playable as PC or cohort)."
+page = 215
+
+[[races]]
+id = "Shuluth"
+name = "Shuluth"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 9, WIS = 7, CHA = 7 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "weapons_of_legacy", reason = "Shuluth natural armor" } } }, source = { source = "weapons_of_legacy", reason = "Shuluth natural armor" } },
+]
+summary = "Medium aberration Monster of Legacy (unique 8d8 HD illithid/mind flayer of legacy, CR 9; SR 25). Retains mind blast (60-ft. cone stun), improved grab, extract, telepathy 100 ft., and psionics, augmented by Menu A/B legacy omen and abilities including deflection AC, mirror image, and see invisibility."
+page = 212
+
+[[races]]
+id = "Vhuuksssh the Destroyer"
+name = "Vhuuksssh the Destroyer"
+size = "L"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Water"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 11, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "weapons_of_legacy", reason = "Vhuuksssh natural armor" } } }, source = { source = "weapons_of_legacy", reason = "Vhuuksssh natural armor" } },
+]
+summary = "Large elemental (Water, Extraplanar) Monster of Legacy (unique 12d8 HD rebel water elemental, swim 90 ft., CR 9; DR 5/—). Combines water mastery, drench, and vortex with legacy elemental abilities including acid arrow, fireball, and lightning bolt."
+page = 214

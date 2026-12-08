@@ -1,0 +1,749 @@
+format = "gladius.module"
+
+# Complete Mage — Chapter 2: Feats (pp. 37–48)
+# Includes all 25 Reserve feats (eligible as Wizard bonus feats per CM p.37),
+# 10 Heritage feats (Fey & Fiendish), 5 Tactical feats, 1 Metamagic feat,
+# and 24 General feats (65 canonical feats total; zero choice-split .lst rows).
+
+# ==============================================================================
+# Reserve Feats (25)
+# ==============================================================================
+
+[[feats]]
+id = "Acidic Splatter"
+name = "Acidic Splatter"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Acid] spell): 1 std ranged touch attack up to 5 ft./spell level dealing 1d6 acid damage per level of highest uncast [Acid] spell. Secondary: +1 competence bonus to CL for [Acid] spells."
+page = 37
+
+[[feats]]
+id = "Aquatic Breath"
+name = "Aquatic Breath"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ [Water] spell): Continuously breathe both water and air without activation while holding a 3rd+ [Water] spell available. Secondary: +1 competence bonus to CL for [Water] spells."
+page = 39
+
+[[feats]]
+id = "Blade of Force"
+name = "Blade of Force"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ [Force] spell): 1 swift touch imbues a melee weapon or 1 projectile until end of next turn; next attack deals +1 damage/spell level and ignores incorporeal miss chance. Secondary: +1 competence bonus to CL for [Force] spells."
+page = 40
+
+[[feats]]
+id = "Borne Aloft"
+name = "Borne Aloft"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 5 }, { spell_type = "Divine", min_level = 5 }], count = 1 } },
+]
+summary = "Su (Reserve: 5th+ [Air] spell): 1 move action (1/round, no heavy armor/load) to fly up to 30 ft. with perfect maneuverability; must end solidly supported or fall. Secondary: +1 competence bonus to CL for [Air] spells."
+page = 40
+
+[[feats]]
+id = "Clap of Thunder"
+name = "Clap of Thunder"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ [Sonic] spell): 1 std melee touch deals 1d6 sonic damage/spell level and deafens target for 1 round (Fort DC 10 + spell level + casting stat mod negates deafness). Secondary: +1 competence bonus to CL for [Sonic] spells."
+page = 40
+
+[[feats]]
+id = "Clutch of Earth"
+name = "Clutch of Earth"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Earth] spell): 1 std, 30 ft., reduces land/burrow/climb speed of a grounded foe by 5 ft./spell level (min 5 ft.) for 1 round (Fort negates and grants 24-hr immunity). Secondary: +1 competence bonus to CL for [Earth] spells."
+page = 40
+
+[[feats]]
+id = "Dimensional Jaunt"
+name = "Dimensional Jaunt"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+summary = "Sp (Reserve: 4th+ Teleportation spell): 1 std teleport self (plus gear up to heavy load and familiar) up to 5 ft./spell level to a visible location. Secondary: +1 competence bonus to CL for Teleportation spells."
+page = 41
+
+[[feats]]
+id = "Dimensional Reach"
+name = "Dimensional Reach"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Sp (Reserve: 3rd+ Conjuration [Summoning] spell): 1 std teleport an unattended visible object weighing <= 2 lb./spell level from up to 5 ft./spell level into your hand. Secondary: +1 competence bonus to CL for Summoning spells."
+page = 41
+
+[[feats]]
+id = "Drowning Glance"
+name = "Drowning Glance"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+summary = "Su (Reserve: 4th+ [Water] spell): 1 std, 30 ft., air-breathing living target is exhausted 1 round, or fatigued 1 round on Fort save (24-hr immunity after 1 use). Secondary: +1 competence bonus to CL for [Water] spells."
+page = 41
+
+[[feats]]
+id = "Face-Changer"
+name = "Face-Changer"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Sp (Reserve: 3rd+ Illusion [Glamer] spell): 1 full-round action alters appearance as disguise self for 1 minute/spell level. Secondary: +1 competence bonus to CL for Glamer spells."
+page = 42
+
+[[feats]]
+id = "Fiery Burst"
+name = "Fiery Burst"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Fire] spell): 1 std, 30 ft., 5-ft.-radius burst deals 1d6 fire damage/spell level (Ref DC 10 + spell level + casting stat mod half). Secondary: +1 competence bonus to CL for [Fire] spells."
+page = 43
+
+[[feats]]
+id = "Hurricane Breath"
+name = "Hurricane Breath"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Air] spell): 1 std, 30 ft., ranged wind bull rush (1d20 + spell level vs. target Str check) pushing foe back 5 ft. (+5 ft. per 5 points beat). Secondary: +1 competence bonus to CL for [Air] spells."
+page = 44
+
+[[feats]]
+id = "Invisible Needle"
+name = "Invisible Needle"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ [Force] spell): 1 std regular ranged attack up to 5 ft./spell level dealing 1d4 force damage/spell level (strikes incorporeal targets). Secondary: +1 competence bonus to CL for [Force] spells."
+page = 44
+
+[[feats]]
+id = "Magic Disruption"
+name = "Magic Disruption"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ Abjuration spell): Immediate action, 30 ft., forces a casting foe to pass Concentration DC 15 + spell level or suffer -2 save DC and -2 CL (min 1) on that spell. Secondary: +1 competence bonus to CL for Abjuration spells."
+page = 44
+
+[[feats]]
+id = "Magic Sensitive"
+name = "Magic Sensitive"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Sp (Reserve: 3rd+ Divination spell): 1 std to activate/concentrate on detect magic out to 5 ft./spell level. Secondary: +1 competence bonus to CL for Divination spells."
+page = 44
+
+[[feats]]
+id = "Minor Shapeshift"
+name = "Minor Shapeshift"
+feat_types = ["Reserve", "Wizard"]
+summary = "Su (Reserve: 4th+ Polymorph spell): Swift action grants for spell level rounds one of: Might (+2 melee dmg), Mobility (+2 competence Balance/Climb/Jump/Swim), Savagery (1d6 Medium primary claw), Speed (+5 ft. enhancement to existing mode), or Vigor (temp HP = HD). Secondary: +1 competence bonus to CL for Polymorph spells."
+page = 45
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+]
+
+[[feats]]
+id = "Mystic Backlash"
+name = "Mystic Backlash"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 5 }, { spell_type = "Divine", min_level = 5 }], count = 1 } },
+]
+summary = "Su (Reserve: 5th+ Abjuration spell): 1 std melee touch (no AoO) curses target for spell level rounds (Will reduces to 1 round); target takes damage = spell level each time it finishes casting a spell. Secondary: +1 competence bonus to CL for Abjuration spells."
+page = 45
+
+[[feats]]
+id = "Shadow Veil"
+name = "Shadow Veil"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Darkness] spell): 1 std, 30 ft., target failing Will save treats all creatures/objects as having concealment (20% miss) and takes -5 Spot for 1 round. Secondary: +1 competence bonus to CL for [Darkness] spells."
+page = 47
+
+[[feats]]
+id = "Sickening Grasp"
+name = "Sickening Grasp"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ Necromancy spell): 1 std melee touch sickens living target for spell level rounds (Fort reduces to 1 round). Secondary: +1 competence bonus to CL for Necromancy spells."
+page = 47
+
+[[feats]]
+id = "Storm Bolt"
+name = "Storm Bolt"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ [Electricity] spell; Errata 2007-02): 1 std 20-ft. line deals 1d6 electricity damage/spell level (Ref DC 10 + spell level + casting stat mod half). Secondary: +1 competence bonus to CL for [Electricity] spells."
+page = 47
+
+[[feats]]
+id = "Summon Elemental"
+name = "Summon Elemental"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+summary = "Sp (Reserve: 4th+ Summoning spell): 1 full round summons an air/earth/fire/water elemental within 30 ft. for 1 round/spell level (Small at 4th+, Medium at 6th+, Large at 8th+; max 1 active, vanishes if >30 ft. away at end of turn). Secondary: +1 competence bonus to CL for Summoning spells."
+page = 47
+
+[[feats]]
+id = "Sunlight Eyes"
+name = "Sunlight Eyes"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Light] spell): Swift action grants clear vision through natural and magical darkness out to 10 ft./spell level for 1 round. Secondary: +1 competence bonus to CL for [Light] spells."
+page = 48
+
+[[feats]]
+id = "Touch of Distraction"
+name = "Touch of Distraction"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ Enchantment spell): 1 std, 30 ft. [Mind-Affecting, Compulsion], imposes -2 on target's next attack roll or Reflex save within spell level rounds (Will negates). Secondary: +1 competence bonus to CL for Enchantment spells."
+page = 48
+
+[[feats]]
+id = "Wind-Guided Arrows"
+name = "Wind-Guided Arrows"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Su (Reserve: 3rd+ [Air] spell): Immediate action applies +2 bonus or -2 penalty to an in-flight thrown/projectile weapon attack roll when you and target are within 10 ft./spell level. Secondary: +1 competence bonus to CL for [Air] spells."
+page = 48
+
+[[feats]]
+id = "Winter's Blast"
+name = "Winter's Blast"
+feat_types = ["Reserve", "Wizard"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "Su (Reserve: 2nd+ [Cold] spell): 1 std 15-ft. cone deals 1d4 cold damage/spell level (Ref DC 10 + spell level + casting stat mod half). Secondary: +1 competence bonus to CL for [Cold] spells."
+page = 48
+
+# ==============================================================================
+# Metamagic Feat (1)
+# ==============================================================================
+
+[[feats]]
+id = "Retributive Spell"
+name = "Retributive Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Cast a creature-targeted melee/ranged spell in advance (+1 spell slot level; max 1 stored for up to 24 hours); when an adjacent or visible attacker deals melee damage to you, trigger the stored spell against that attacker as an immediate action."
+page = 47
+
+# ==============================================================================
+# Tactical Feats (5)
+# ==============================================================================
+
+[[feats]]
+id = "Battlecaster Defense"
+name = "Battlecaster Defense"
+feat_types = ["Tactical"]
+requirements = [
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+]
+summary = "Grants 3 tactical maneuvers: Defensive Targeting (defensively cast touch spell grants +2 on touch attacks vs. same foe next round), Practiced Defense (2 consecutive rounds of defensive casting grant +10 Concentration on 3rd round), Safe Retreat (after defensive casting, movement next turn provokes no AoO from foes that threatened you)."
+page = 39
+
+[[feats]]
+id = "Battlecaster Offense"
+name = "Battlecaster Offense"
+feat_types = ["Tactical"]
+requirements = [
+  { total_bab = { min = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+    { special_ability = { prefixes = ["Warmage Edge"], min_count = 1 } },
+  ] },
+]
+summary = "Grants 2 tactical maneuvers: Spell and Sword (dealing spell damage to a foe grants +1 on your first melee attack vs. that foe next round) and Sword and Spell (hitting a foe in melee grants +1 save DC on your first spell against that foe next round)."
+page = 40
+
+[[feats]]
+id = "Energy Gestalt"
+name = "Energy Gestalt"
+feat_types = ["Tactical"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Evocation)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "Grants 3 consecutive-round two-energy maneuvers: Acrid Fumes ([Acid] then [Fire] nauseates living targets 1 round, Fort = 2nd spell DC reduces to sickened, poison effect), Brittle Blast ([Cold] then [Sonic] deals +50% sonic damage to objects/constructs), Improved Conduction ([Cold] then [Electricity] slows targets 1 round, Fort reduces to fatigued)."
+page = 42
+
+[[feats]]
+id = "Metamagic Vigor"
+name = "Metamagic Vigor"
+feat_types = ["Tactical"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 2 } },
+]
+summary = "Grants 2 consecutive-round metamagic maneuvers (mutually exclusive): Metamagic Intensity (casting 2 spells with the same metamagic feat in consecutive rounds grants +1 CL to the 2nd) and Metamagic Versatility (casting 2 spells with different metamagic feats in consecutive rounds grants +1 save DC to the 2nd)."
+page = 45
+
+[[feats]]
+id = "Residual Magic"
+name = "Residual Magic"
+feat_types = ["Tactical", "General"]
+summary = "Grants 2 consecutive-round maneuvers: Enduring Potency (cast a spell from a slot, then activate the same spell from a scroll or wand next round using your own CL and save DC) and Lingering Metamagic (cast a metamagic-modified spell, then cast the same spell unmodified next round with 1 of those metamagic feats applied free)."
+page = 46
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "ResidualMagicFreeMetamagicEcho", expression = "1" }, source = { source = "cm_w9", rule_id = "35e:cm_w9:feat:residual_magic:residualmagicfreemetamagicecho", reason = "Complete Mage p. 46" } },
+]
+
+[[feats]]
+id = "Fey Heritage"
+name = "Fey Heritage"
+feat_types = ["General", "Heritage", "Fey"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+]
+summary = "Gain a +3 bonus on Will saving throws against enchantment spells and effects."
+page = 43
+
+[[feats]]
+id = "Fey Legacy"
+name = "Fey Legacy"
+feat_types = ["General", "Heritage", "Fey"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 9 } },
+]
+summary = "Gain confusion, dimension door, and summon nature's ally V as 1/day spell-like abilities (CL = character level; Cha-based save DCs)."
+page = 43
+
+[[feats]]
+id = "Fey Power"
+name = "Fey Power"
+feat_types = ["General", "Heritage", "Fey"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "+1 caster level and +1 save DC on Enchantment spells and Warlock invocations."
+page = 43
+
+[[feats]]
+id = "Fey Presence"
+name = "Fey Presence"
+feat_types = ["General", "Heritage", "Fey"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 6 } },
+]
+summary = "Gain charm monster, deep slumber, and disguise self as 1/day spell-like abilities (CL = character level; Cha-based save DCs)."
+page = 43
+
+[[feats]]
+id = "Fey Skin"
+name = "Fey Skin"
+feat_types = ["General", "Heritage", "Fey"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain DR (1 + number of Fey Heritage feats you possess)/cold iron; stacks with DR/cold iron from other sources."
+page = 43
+
+[[feats]]
+id = "Fiendish Heritage"
+name = "Fiendish Heritage"
+feat_types = ["General", "Heritage", "Fiendish"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "NG", "CG"] } } },
+]
+summary = "+4 bonus on Fortitude saves against poison and +1 bonus on saving throws against spells or effects created by good creatures."
+page = 43
+
+[[feats]]
+id = "Fiendish Legacy"
+name = "Fiendish Legacy"
+feat_types = ["General", "Heritage", "Fiendish"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "NG", "CG"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fiendish Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 9 } },
+]
+summary = "Gain teleport (self + 50 lb. only), summon monster V (fiendish creatures only), and unholy blight as 1/day spell-like abilities (CL = character level; Cha-based save DCs)."
+page = 43
+
+[[feats]]
+id = "Fiendish Power"
+name = "Fiendish Power"
+feat_types = ["General", "Heritage", "Fiendish"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "NG", "CG"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fiendish Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "+1 caster level and +1 save DC on [Evil] spells and Warlock invocations."
+page = 43
+
+[[feats]]
+id = "Fiendish Presence"
+name = "Fiendish Presence"
+feat_types = ["General", "Heritage", "Fiendish"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "NG", "CG"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fiendish Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 6 } },
+]
+summary = "Gain cause fear, detect thoughts, and suggestion as 1/day spell-like abilities (CL = character level; Cha-based save DCs)."
+page = 43
+
+[[feats]]
+id = "Fiendish Resistance"
+name = "Fiendish Resistance"
+feat_types = ["General", "Heritage", "Fiendish"]
+requirements = [
+  { not = { alignment = { allowed = ["LG", "NG", "CG"] } } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fiendish Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain acid resistance and fire resistance equal to 3 x number of Fiendish Heritage feats you possess (stacks with existing acid/fire resistance)."
+page = 43
+
+# ==============================================================================
+# General Feats (24)
+# ==============================================================================
+
+[[feats]]
+id = "Alacritous Cogitation"
+name = "Alacritous Cogitation"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { has_spell_type = { spell_type = "Arcane" } },
+  { casting_type_is = { prepared = true } },
+]
+summary = "Errata 2007-02: Leave 1 prepared arcane spell slot open to spontaneously cast 1/day any arcane spell you know of equal/lower level with normal casting time <= 1 round (1-std spells become 1 full-round action; Wizard bonus feat eligible)."
+page = 37
+
+[[feats]]
+id = "Captivating Melody"
+name = "Captivating Melody"
+feat_types = ["General"]
+summary = "Swift action: expend 1 Bardic Music use and pass Perform DC (15 + spell level) to grant +2 save DC to your next Enchantment or Illusion spell cast before end of turn."
+page = 40
+requirements = [
+  { has_spell_type = { spell_type = "Arcane" } },
+  { any = [{ special_ability = { prefixes = ["Bardic Music"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } }] },
+]
+
+[[feats]]
+id = "Cloudy Conjuration"
+name = "Cloudy Conjuration"
+feat_types = ["General", "Wizard"]
+summary = "When casting a Conjuration spell, manifest a 5-ft.-radius sickening smoke cloud (concealment, living creatures inside sickened, no save, poison immunity negates; your conjured creatures immune) in/adjacent to your or target's space for 1 round."
+page = 40
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Dazzling Illusion"
+name = "Dazzling Illusion"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Illusion)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "When casting an Illusion spell, dazzle all sighted enemies within 30 ft. for 1 round (no save)."
+page = 41
+
+[[feats]]
+id = "Defending Spirit"
+name = "Defending Spirit"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Watchful Spirit"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wu Jen", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "+1 daily Watchful Spirit use; using Watchful Spirit to reroll initiative grants a +2 dodge bonus to AC for the encounter."
+page = 41
+
+[[feats]]
+id = "Delay Potion"
+name = "Delay Potion"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "Drink a potion and postpone its effect for up to Con mod hours (min 1 hour), activating it later as a swift action (max 1 delayed potion at a time)."
+page = 41
+
+[[feats]]
+id = "Elemental Adept"
+name = "Elemental Adept"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Elemental Mastery"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wu Jen", min_level = 6 } }], min_count = 1 } },
+  ] },
+]
+summary = "Choose 1 known Wu Jen spell of your mastered element; spontaneously convert any prepared Wu Jen spell of equal or higher level to cast it (reselectable on level-up)."
+page = 42
+
+[[feats]]
+id = "Energy Abjuration"
+name = "Energy Abjuration"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Abjuration)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "When casting an Abjuration spell, gain energy resistance (1 + spell level) x 5 against the next single instance of energy damage taken before the spell expires."
+page = 42
+
+[[feats]]
+id = "Favored Magic Foe"
+name = "Favored Magic Foe"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { any = [
+    { skill_ranks = { specs = [
+      { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 },
+      { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 6 },
+      { name = "Knowledge (Local)", is_type = false, min_ranks = 6 },
+      { name = "Knowledge (Nature)", is_type = false, min_ranks = 6 },
+      { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 },
+      { name = "Knowledge (The Planes)", is_type = false, min_ranks = 6 },
+    ], min_count = 1 } },
+    { special_ability = { prefixes = ["Favored Enemy"], min_count = 1 } },
+  ] },
+]
+summary = "Choose 1 creature type matching your Favored Enemy or 6+ Knowledge ranks: gain +1 on CL checks to overcome SR of that creature type, and foes of that type take -1 on saves against your spells and SLAs (repeatable for different types)."
+page = 42
+
+[[feats]]
+id = "Fearsome Necromancy"
+name = "Fearsome Necromancy"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Necromancy)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Any foe required to make a saving throw against a Necromancy spell you cast becomes shaken for 1 round regardless of save result ([Mind-Affecting, Fear], does not stack with other fear)."
+page = 42
+
+[[feats]]
+id = "Hasty Spirit"
+name = "Hasty Spirit"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Watchful Spirit"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wu Jen", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "+1 daily Watchful Spirit use; in any encounter where you expend Watchful Spirit, take 1 extra move action on one turn during that encounter."
+page = 44
+
+[[feats]]
+id = "Insightful Divination"
+name = "Insightful Divination"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Divination)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Casting a Divination spell grants a +(1 + spell level) insight bonus on your next initiative check or saving throw within 24 hours (discharged on first check/save)."
+page = 44
+
+[[feats]]
+id = "Magic Device Attunement"
+name = "Magic Device Attunement"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Use Magic Device", is_type = false, min_ranks = 1 }], min_count = 1 } },
+]
+summary = "After activating an item via Use Magic Device, attune to it (free action; max 1 attuned item) to reactivate it for 24 hours without further UMD checks."
+page = 44
+
+[[feats]]
+id = "Master of Undeath"
+name = "Master of Undeath"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+summary = "Designate up to 1 newly created undead at a time to not count against your controlled undead HD pool for CL days (turns hostile when duration expires unless controlled by other means)."
+page = 44
+
+[[feats]]
+id = "Melodic Casting"
+name = "Melodic Casting"
+feat_types = ["General"]
+summary = "Substitute Perform checks whenever a Concentration check is required for spells/SLAs, and cast spells or activate command-word/spell-trigger/spell-completion items while maintaining Bardic Music."
+page = 44
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { any = [{ special_ability = { prefixes = ["Bardic Music"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } }] },
+]
+
+[[feats]]
+id = "Metamagic School Focus"
+name = "Metamagic School Focus"
+feat_types = ["General", "Wizard"]
+repeatable = true
+summary = "Choose 1 school in which you have Spell Focus or Wizard specialization: 3/day (or up to 3 prepared spells at a time) reduce by 1 level the slot cost of a metamagic feat applied to a spell of that school (Wizard bonus feat eligible; repeatable for different schools)."
+page = 45
+choice = { category = "SCHOOLS", types = ["ALL"] }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Metamagic Spell Trigger"
+name = "Metamagic Spell Trigger"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 15 }, { name = "Use Magic Device", is_type = false, min_ranks = 15 }], min_count = 1 } },
+]
+summary = "Apply 1 known metamagic feat to a spell-trigger item (wand or staff) by expending extra charges equal to the metamagic slot adjustment (adjusted spell level cannot exceed 9th)."
+page = 45
+
+[[feats]]
+id = "Piercing Evocation"
+name = "Piercing Evocation"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Evocation)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "When casting an energy-damage Evocation spell, convert up to 10 points of its energy damage into untyped magical damage that bypasses energy resistance."
+page = 46
+
+[[feats]]
+id = "Ranged Recall"
+name = "Ranged Recall"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }, { kind = "name", value = "Weapon Focus (Ray)" }, { kind = "name", value = "Weapon Focus (Ranged Spell)" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "3/day swift action when a spell or SLA ranged attack misses a target within 30 ft.: reroll the missed attack roll at a -5 penalty."
+page = 46
+
+[[feats]]
+id = "Rapid Metamagic"
+name = "Rapid Metamagic"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { casting_type_is = { prepared = false } },
+]
+summary = "Spontaneous spells modified by metamagic feats use their normal casting time instead of increasing to a full-round action (enabling Quicken Spell on spontaneous spells)."
+page = 46
+
+[[feats]]
+id = "Somatic Weaponry"
+name = "Somatic Weaponry"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 5 }], min_count = 2 } },
+]
+summary = "Perform somatic spell components using a wielded weapon or held item rather than requiring a free hand (does not allow somatic components while grappling)."
+page = 47
+
+[[feats]]
+id = "Toughening Transmutation"
+name = "Toughening Transmutation"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Transmutation)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "When casting a Transmutation spell, grant yourself or one creature affected by the spell DR 5/magic (or +5 to existing DR/magic) for 1 round."
+page = 48
+
+[[feats]]
+id = "Unsettling Enchantment"
+name = "Unsettling Enchantment"
+feat_types = ["General", "Wizard"]
+requirements = [
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Enchantment)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Any foe required to save against an Enchantment spell you cast takes -2 on attack rolls and -2 to AC for 1 round regardless of save result ([Mind-Affecting])."
+page = 48
+
+[[feats]]
+id = "Vengeful Spirit"
+name = "Vengeful Spirit"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Watchful Spirit"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wu Jen", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "+1 daily Watchful Spirit use; in an encounter where you expend Watchful Spirit, the first foe to deal damage to you takes untyped retaliatory damage equal to half the damage dealt."
+page = 48

@@ -1,0 +1,485 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Rings, Rods & Staves (pp. 191–205)
+# Preserves authentic 3.0e RAW names, prices, and mechanics:
+# - 3.0e-exclusive rings (`Minor/Major Ring of Elemental Resistance`, `Ring of Free Action`)
+#   and skill/spell rings (`Ring of Jumping (3.0e)` +30 Jump for 2,000 gp, `Ring of
+#   Climbing/Swimming (3.0e)` +10 for 2,000/2,300 gp, `Ring of Spell Storing (3.0e)`
+#   storing up to 10 spell levels for 90,000 gp, `Ring of Regeneration (3.0e)` healing
+#   1 hp/level/hour).
+# - 3.0e Rods (`Immovable Rod (3.0e)` 7,500 gp, `Rod of Cancellation (3.0e)` Will DC 19,
+#   `Rod of Thunder and Lightning (3.0e)` 23,000 gp, `Rod of Flailing (3.0e)` 40,000 gp,
+#   `Rod of Alertness (3.0e)` 72,000 gp; no Metamagic Rods in core 3.0e DMG).
+# - 3.0e Staves (`Staff of Woodlands`, `Staff of Charming (3.0e)`, `Staff of Fire (3.0e)`,
+#   `Staff of Frost (3.0e)`, `Staff of Healing (3.0e)`, `Staff of Life (3.0e)`, `Staff of
+#   Passage (3.0e)`, `Staff of Power (3.0e)`, `Staff of Size Alteration (3.0e)` — using
+#   fixed staff save DCs and caster levels rather than 3.5e wielder DC/CL scaling).
+# ==============================================================================
+
+# --- 3.0e-Exclusive & Renamed Rings (11) ---
+
+[[equipment]]
+id = "Minor Ring of Elemental Resistance (Acid)"
+name = "Minor Ring of Elemental Resistance (Acid)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (Minor Ring of Energy Resistance in 3.5e; 16,000 gp vs. 12,000 gp): Absorbs the first 15 points of acid damage per round (vs. 10 points per attack in 3.5e)."
+
+[[equipment]]
+id = "Minor Ring of Elemental Resistance (Cold)"
+name = "Minor Ring of Elemental Resistance (Cold)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (16,000 gp): Absorbs the first 15 points of cold damage per round."
+
+[[equipment]]
+id = "Minor Ring of Elemental Resistance (Electricity)"
+name = "Minor Ring of Elemental Resistance (Electricity)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (16,000 gp): Absorbs the first 15 points of electrical damage per round."
+
+[[equipment]]
+id = "Minor Ring of Elemental Resistance (Fire)"
+name = "Minor Ring of Elemental Resistance (Fire)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (16,000 gp): Absorbs the first 15 points of fire damage per round."
+
+[[equipment]]
+id = "Minor Ring of Elemental Resistance (Sonic)"
+name = "Minor Ring of Elemental Resistance (Sonic)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (16,000 gp): Absorbs the first 15 points of sonic damage per round."
+
+[[equipment]]
+id = "Major Ring of Elemental Resistance (Acid)"
+name = "Major Ring of Elemental Resistance (Acid)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (Major/Greater Ring of Energy Resistance in 3.5e; 28,000 gp): Absorbs the first 30 points of acid damage per round (vs. 20 points/attack at 28,000 gp in 3.5e)."
+
+[[equipment]]
+id = "Major Ring of Elemental Resistance (Cold)"
+name = "Major Ring of Elemental Resistance (Cold)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (28,000 gp): Absorbs the first 30 points of cold damage per round."
+
+[[equipment]]
+id = "Major Ring of Elemental Resistance (Electricity)"
+name = "Major Ring of Elemental Resistance (Electricity)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (28,000 gp): Absorbs the first 30 points of electrical damage per round."
+
+[[equipment]]
+id = "Major Ring of Elemental Resistance (Fire)"
+name = "Major Ring of Elemental Resistance (Fire)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (28,000 gp): Absorbs the first 30 points of fire damage per round."
+
+[[equipment]]
+id = "Major Ring of Elemental Resistance (Sonic)"
+name = "Major Ring of Elemental Resistance (Sonic)"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Renamed Ring (28,000 gp): Absorbs the first 30 points of sonic damage per round."
+
+[[equipment]]
+id = "Ring of Free Action"
+name = "Ring of Free Action"
+cost_gp = 40000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Table 8–18 Name (Ring of Freedom of Movement in 3.5e; 40,000 gp): Wearer acts continually as if under the Freedom of Movement spell."
+
+# --- Materially Distinct 3.0e Rings ---
+
+[[equipment]]
+id = "Ring of Climbing (3.0e)"
+name = "Ring of Climbing (3.0e)"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 192
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.192", reason = "Ring of Climbing (3.0e)" } } }, source = { source = "DMG 3.0e p.192", reason = "Ring of Climbing (3.0e)" } },
+]
+summary = "3.0e Printing (2,000 gp for +10 vs. 2,500 gp for +5 / 10,000 gp Improved in 3.5e): Continually grants a +10 competence bonus on Climb checks."
+
+[[equipment]]
+id = "Ring of Jumping (3.0e)"
+name = "Ring of Jumping (3.0e)"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.193", reason = "Ring of Jumping (3.0e)" } } }, source = { source = "DMG 3.0e p.193", reason = "Ring of Jumping (3.0e)" } },
+]
+summary = "3.0e Printing (2,000 gp for +30 vs. 2,500 gp for +5 in 3.5e!): Continually grants a +30 competence bonus on Jump checks AND removes maximum jumping distance limits based on height."
+
+[[equipment]]
+id = "Ring of Warmth (3.0e)"
+name = "Ring of Warmth (3.0e)"
+cost_gp = 2100.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 195
+summary = "3.0e Printing (2,100 gp): Continually protects wearer as 3.0e Endure Elements (cold), absorbing the first 5 points of cold damage per round and preventing frostbite/hypothermia."
+
+[[equipment]]
+id = "Ring of Swimming (3.0e)"
+name = "Ring of Swimming (3.0e)"
+cost_gp = 2300.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 194
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.194", reason = "Ring of Swimming (3.0e)" } } }, source = { source = "DMG 3.0e p.194", reason = "Ring of Swimming (3.0e)" } },
+]
+summary = "3.0e Printing (2,300 gp for +10 vs. 2,500 gp for +5 / 10,000 gp Improved in 3.5e): Continually grants a +10 competence bonus on Swim checks."
+
+[[equipment]]
+id = "Ring of Force Shield (3.0e)"
+name = "Ring of Force Shield (3.0e)"
+cost_gp = 8500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Printing (8,500 gp): Free action creates or dismisses a weightless Wall of Force large shield (+2 AC, 0 ACP, 0% ASF)."
+
+[[equipment]]
+id = "Ring of Animal Friendship (3.0e)"
+name = "Ring of Animal Friendship (3.0e)"
+cost_gp = 9500.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 192
+summary = "3.0e Printing (9,500 gp vs. 10,800 gp in 3.5e): Allows wearer to cast the 3.0e Animal Friendship spell (winning permanent animal companions up to 12 HD total) on command."
+
+[[equipment]]
+id = "Ring of Chameleon Power (3.0e)"
+name = "Ring of Chameleon Power (3.0e)"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 192
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.192", reason = "Ring of Chameleon Power (3.0e)" } } }, source = { source = "DMG 3.0e p.192", reason = "Ring of Chameleon Power (3.0e)" } },
+]
+summary = "3.0e Printing (12,000 gp for +15 Hide vs. 12,700 gp for +10 Hide in 3.5e): Free action blends with surroundings for a +15 competence bonus on Hide checks; standard action casts Change Self at will."
+
+[[equipment]]
+id = "Ring of Invisibility (3.0e)"
+name = "Ring of Invisibility (3.0e)"
+cost_gp = 20000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Printing (20,000 gp): Activates 3.0e Invisibility on command (lasting 30 minutes per activation at CL 3rd rather than 3 minutes in 3.5e)."
+
+[[equipment]]
+id = "Ring of Blinking (3.0e)"
+name = "Ring of Blinking (3.0e)"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 192
+summary = "3.0e Printing (30,000 gp vs. 27,000 gp in 3.5e): On command, wearer blinks as the Blink spell."
+
+[[equipment]]
+id = "Ring of Regeneration (3.0e)"
+name = "Ring of Regeneration (3.0e)"
+cost_gp = 90000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 193
+summary = "3.0e Printing (90,000 gp): Heals 1 point of living damage per wearer's level every hour (e.g., 15 hp/hour at level 15, vs. flat 1 hp/hour in 3.5e!), eliminates subdual damage, and regrows lost limbs/organs worn while injured."
+
+[[equipment]]
+id = "Ring of Spell Storing (3.0e)"
+name = "Ring of Spell Storing (3.0e)"
+cost_gp = 90000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 194
+summary = "3.0e Printing (90,000 gp single tier vs. 3.5e Minor 18k / Standard 50k / Major 200k): Stores up to 10 levels of spells (arcane or divine) that the wearer can cast on command."
+
+[[equipment]]
+id = "Ring of Spell Turning (3.0e)"
+name = "Ring of Spell Turning (3.0e)"
+cost_gp = 150000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Magic", "Ring"]
+page = 194
+summary = "3.0e Printing (150,000 gp vs. 98,280 gp in 3.5e): Up to 3/day on command, automatically reflects the next 9 levels of spells cast at the wearer as Spell Turning."
+
+# --- Materially Distinct 3.0e Rods (DMG 3.0e pp. 196–200) ---
+
+[[equipment]]
+id = "Immovable Rod (3.0e)"
+name = "Immovable Rod (3.0e)"
+cost_gp = 7500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 196
+summary = "3.0e Printing (7,500 gp vs. 5,000 gp in 3.5e): Pressing the button (move-equivalent action) fixes the iron bar in midair, supporting up to 8,000 lb. (DC 30 Strength check moves it 10 ft.)."
+
+[[equipment]]
+id = "Rod of Cancellation (3.0e)"
+name = "Rod of Cancellation (3.0e)"
+cost_gp = 11000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 197
+summary = "3.0e Printing (11,000 gp): Melee touch attack permanently drains a magic item of all properties unless the item succeeds on a Will save (DC 19 in 3.0e vs. DC 23 in 3.5e), rendering the rod brittle and useless."
+
+[[equipment]]
+id = "Rod of Thunder and Lightning (3.0e)"
+name = "Rod of Thunder and Lightning (3.0e)"
+cost_gp = 23000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "Light Mace"
+page = 199
+summary = "3.0e Printing (23,000 gp vs. 33,000 gp in 3.5e): +2 light mace with 5 storm powers: Thunder (+2d6 sonic/stun), Lightning (9d6 bolt 1/day), Thunderclap (2d6 deafen 1/day), Shout (1/day), and Thunder and Lightning (1/week)."
+
+[[equipment]]
+id = "Rod of Negation (3.0e)"
+name = "Rod of Negation (3.0e)"
+cost_gp = 35000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 198
+summary = "3.0e Printing (35,000 gp vs. 37,000 gp in 3.5e): Fires a pale gray ray 3/day suppressing a magic item's functions for 2d4 rounds (ranged touch, CL 15th Dispel Magic check)."
+
+[[equipment]]
+id = "Rod of Flailing (3.0e)"
+name = "Rod of Flailing (3.0e)"
+cost_gp = 40000.0
+weight_lb = 20.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Melee", "Exotic", "Double", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+proficiency = "Dire Flail"
+page = 197
+summary = "3.0e Printing (40,000 gp vs. 50,000 gp in 3.5e): Transforms on command into a +3/+3 dire flail; 1/day free action grants +4 deflection bonus to AC and +4 resistance bonus on saves for 10 minutes."
+
+[[equipment]]
+id = "Rod of Absorption (3.0e)"
+name = "Rod of Absorption (3.0e)"
+cost_gp = 50000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Rod"]
+page = 196
+summary = "3.0e Printing (50,000 gp): Absorbs up to 50 total spell levels of single-target or ray spells aimed at the wielder, storing those levels so a caster can cast prepared/known spells without expending daily slots."
+
+[[equipment]]
+id = "Rod of Alertness (3.0e)"
+name = "Rod of Alertness (3.0e)"
+cost_gp = 72000.0
+weight_lb = 6.0
+slot = "weapon"
+type_tags = ["Magic", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+proficiency = "Light Mace"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "INITIATIVE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "DMG 3.0e p.197", reason = "Rod of Alertness (3.0e)" } } }, source = { source = "DMG 3.0e p.197", reason = "Rod of Alertness (3.0e)" } },
+]
+page = 197
+summary = "3.0e Printing (72,000 gp vs. 85,000 gp in 3.5e): +1 light mace granting +1 insight bonus on initiative, Detect Evil/Good/Chaos/Law/Magic, Discern Lies, Light, See Invisibility, Prayer (+1), and 1/day Animate Objects (8 Small objects)."
+
+# --- 3.0e Staves (DMG 3.0e pp. 203–205; 50 charges, fixed 3.0e staff DCs & CLs) ---
+
+[[equipment]]
+id = "Staff of Woodlands"
+name = "Staff of Woodlands"
+cost_gp = 91000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Staff", "Weapon", "Melee", "Simple", "Double", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+proficiency = "Quarterstaff"
+page = 205
+summary = "3.0e Table 8–24 Staff (91,000 gp vs. 101,250 gp Staff of the Woodlands in 3.5e): +2/+2 quarterstaff; Pass without Trace (0 charges); Animal Friendship & Barkskin (1 charge); Wall of Thorns & Summon Nature's Ally VI (2 charges); Animate Plants (3 charges); fixed CL 13th."
+
+[[equipment]]
+id = "Staff of Charming (3.0e)"
+name = "Staff of Charming (3.0e)"
+cost_gp = 12000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing (12,000 gp vs. 16,500 gp in 3.5e): Casts Charm Person (1 charge, Will DC 11) and Charm Monster (2 charges, Will DC 16) at fixed staff DC and CL 8th."
+
+[[equipment]]
+id = "Staff of Fire (3.0e)"
+name = "Staff of Fire (3.0e)"
+cost_gp = 29000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing (29,000 gp vs. 17,750 gp in 3.5e): Casts Burning Hands (1 charge, Ref DC 11), Fireball (1 charge, 8d6, Ref DC 14), and Wall of Fire (2 charges, Ref DC 16) at fixed CL 8th."
+
+[[equipment]]
+id = "Staff of Size Alteration (3.0e)"
+name = "Staff of Size Alteration (3.0e)"
+cost_gp = 29000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 205
+summary = "3.0e Printing (29,000 gp vs. 26,150 gp in 3.5e): Casts 3.0e Enlarge (1 chg), Reduce (1 chg), Shrink Item (2 chg), Polymorph Self (3 chg), and Polymorph Other (3 chg, Fort DC 16) — before 3.5e replaced Polymorph with Mass Enlarge/Reduce Person!"
+
+[[equipment]]
+id = "Staff of Healing (3.0e)"
+name = "Staff of Healing (3.0e)"
+cost_gp = 33000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing (33,000 gp vs. 27,750 gp in 3.5e): Casts Lesser Restoration (1 chg), Cure Serious Wounds (1 chg), Remove Blindness/Deafness (2 chg), and Remove Disease (3 chg) at fixed CL 8th."
+
+[[equipment]]
+id = "Staff of Frost (3.0e)"
+name = "Staff of Frost (3.0e)"
+cost_gp = 70000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing (70,000 gp vs. 56,250 gp in 3.5e): Casts Ice Storm (1 chg), Wall of Ice (1 chg), and Cone of Cold (2 chg, 10d6, Ref DC 17) at fixed CL 10th."
+
+[[equipment]]
+id = "Staff of Defense (3.0e)"
+name = "Staff of Defense (3.0e)"
+cost_gp = 58250.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing: Casts 3.0e Shield (+7 cover bonus to AC vs. one direction! 1 chg), Shield of Faith (1 chg), Shield Other (1 chg), and Shield of Law (3 chg) at fixed CL 15th."
+
+[[equipment]]
+id = "Staff of Earth and Stone (3.0e)"
+name = "Staff of Earth and Stone (3.0e)"
+cost_gp = 80500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing (80,500 gp vs. 85,800 gp in 3.5e): Casts Move Earth (1 chg) and Passwall (1 chg) at fixed CL 11th."
+
+[[equipment]]
+id = "Staff of Life (3.0e)"
+name = "Staff of Life (3.0e)"
+cost_gp = 130000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 204
+summary = "3.0e Printing (130,000 gp vs. 155,750 gp in 3.5e): Casts 3.0e Heal (1 chg, restores ALL hit points rather than 10 hp/lvl!) and Raise Dead (5 chg, no material component) at CL 13th."
+
+[[equipment]]
+id = "Staff of Passage (3.0e)"
+name = "Staff of Passage (3.0e)"
+cost_gp = 170500.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Staff"]
+page = 205
+summary = "3.0e Printing (170,500 gp vs. 206,900 gp in 3.5e): Casts Dimension Door (1 chg), Passwall (1 chg), Phase Door (2 chg), Greater Planar Ally (2 chg), and Astral Projection (2 chg) at CL 17th."
+
+[[equipment]]
+id = "Staff of Power (3.0e)"
+name = "Staff of Power (3.0e)"
+cost_gp = 200000.0
+weight_lb = 5.0
+slot = "weapon"
+type_tags = ["Magic", "Staff", "Weapon", "Melee", "Simple", "Double", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+proficiency = "Quarterstaff"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } } }, source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } } }, source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } } }, source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } } }, source = { source = "DMG 3.0e p.205", reason = "Staff of Power (3.0e)" } },
+]
+page = 205
+summary = "3.0e Printing (200,000 gp vs. 211,000 gp in 3.5e): +2/+2 quarterstaff (may expend 1 charge on hit for double damage) granting +2 luck AC/saves; casts Magic Missile, Ray of Enfeeblement, Continual Flame, Levitate, Lightning Bolt, Fireball, Cone of Cold, Hold Monster, Wall of Force, and Globe of Invulnerability; capable of retributive strike."

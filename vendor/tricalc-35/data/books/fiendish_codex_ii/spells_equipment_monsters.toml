@@ -1,0 +1,1114 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Fiendish Codex II: Tyrants of the Nine Hells —
+# Domains, Archduke Patrons, Spells, Infernal Materials/Equipment & Devils
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Archduke Levistus is canonically defined in frostburn/spells_and_equipment.toml
+#     (id = "Levistus") and omitted from [[deities]] here.
+#   - Wrack is canonically defined in complete_divine / spell_compendium and
+#     omitted from [[spells]] here.
+#   - Core Monster Manual devils (Lemure, Imp, Barbazu, Kyton, Erinyes,
+#     Hellcat, Osyluth, Hamatula, Cornugon, Gelugon, Pit Fiend) are canonically
+#     defined in mm and omitted here.
+#   - Hellforged item templates are canonically defined in
+#     dungeon_masters_guide_2.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Diabolic Domain (p. 100) & Archduke Patrons (9, pp. 142–157)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Diabolic"
+name = "Diabolic"
+granted_power = "1/day as an immediate action, add your cleric class level as a bonus on a single Bluff, Diplomacy, Intimidate, or Sense Motive check."
+spells = { "1" = "Protection from Good", "2" = "Devil's Eye", "3" = "Devil's Ego", "4" = "Hellfire", "5" = "Lesser Planar Binding", "6" = "Planar Binding", "7" = "Hellfire Storm", "8" = "Demand", "9" = "Investiture of the Pit Fiend" }
+page = 100
+
+[[deities]]
+id = "Asmodeus"
+name = "Asmodeus"
+alignment = "LE"
+domains = ["Diabolic", "Evil", "Law"]
+favored_weapon = "Heavy Mace"
+pantheon = "Nine Hells"
+page = 156
+
+[[deities]]
+id = "Baalzebul"
+name = "Baalzebul"
+alignment = "LE"
+domains = ["Diabolic", "Evil", "Law", "Strength", "Trickery"]
+favored_weapon = "Morningstar"
+pantheon = "Nine Hells"
+page = 152
+
+[[deities]]
+id = "Bel"
+name = "Bel"
+alignment = "LE"
+domains = ["Destruction", "Evil", "Law", "Strength", "War"]
+favored_weapon = "Greatsword"
+pantheon = "Nine Hells"
+page = 142
+
+[[deities]]
+id = "Belial"
+name = "Belial"
+alignment = "LE"
+domains = ["Evil", "Knowledge", "Law", "Trickery"]
+favored_weapon = "Ranseur"
+pantheon = "Nine Hells"
+page = 147
+
+[[deities]]
+id = "Dispater"
+name = "Dispater"
+alignment = "LE"
+domains = ["Destruction", "Evil", "Law", "War"]
+favored_weapon = "Heavy Mace"
+pantheon = "Nine Hells"
+page = 144
+
+[[deities]]
+id = "Fierna"
+name = "Fierna"
+alignment = "LE"
+domains = ["Evil", "Fire", "Law", "Trickery"]
+favored_weapon = "Ranseur"
+pantheon = "Nine Hells"
+page = 148
+
+[[deities]]
+id = "Glasya"
+name = "Glasya"
+alignment = "LE"
+domains = ["Diabolic", "Domination", "Evil", "Law", "Trickery"]
+favored_weapon = "Scourge"
+pantheon = "Nine Hells"
+page = 150
+
+[[deities]]
+id = "Mammon"
+name = "Mammon"
+alignment = "LE"
+domains = ["Evil", "Greed", "Knowledge", "Law", "Trickery"]
+favored_weapon = "Heavy Mace"
+pantheon = "Nine Hells"
+page = 146
+
+[[deities]]
+id = "Mephistopheles"
+name = "Mephistopheles"
+alignment = "LE"
+domains = ["Cold", "Diabolic", "Evil", "Law", "Trickery", "War"]
+favored_weapon = "Ranseur"
+pantheon = "Nine Hells"
+page = 154
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 3 Spells (22 FC2-Exclusive Spells, pp. 100–106)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Bind to Hell"
+name = "Bind to Hell"
+school = "Conjuration"
+subschool = "Teleportation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5 }
+summary = "V, S (worshipers of Levistus only); 1 hour; Touch (1 weapon); 1 day/level; None, SR No. Names a specific creature at casting; if the blessed weapon reduces that target to -10 HP or lower, its soul is instantly transported to Stygia's Hall of the Vanquished as a frozen effigy (blocking resurrection magic until freed from the hall)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "touch", duration = "1 day/level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Denounce"
+name = "Denounce"
+school = "Enchantment"
+descriptors = ["Mind-Affecting"]
+class_levels = { Cleric = 2, Paladin = 2 }
+summary = "V, S; 1 std; Close (1 non-good outsider); 1 min/level (D); Will negates, SR Yes. Imposes a -4 insight penalty on attack rolls, saving throws, and checks ([Good] outsiders immune; subject may spend a full-round action without AoO on its turn to retry the Will save)."
+page = 100
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 min./level (D)", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Devil's Ego"
+name = "Devil's Ego"
+school = "Transmutation"
+descriptors = ["Evil"]
+domains = ["Diabolic"]
+summary = "V, S; 1 swift (Diabolic 3); Personal; 1 min/level; None, SR No. Gain a +4 profane bonus to Charisma (increases Cha-based save DCs and skills without granting extra bonus spells) and change creature type to Outsider for the duration."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 min./level", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Devil's Eye"
+name = "Devil's Eye"
+school = "Transmutation"
+class_levels = { Blackguard = 2, Cleric = 3, Sorcerer = 3, Wizard = 3 }
+domains = ["Diabolic"]
+summary = "V, S; 1 std (Diabolic 2); Personal; 1 min/level (D); None, SR No. Gain baatezu visual acuity, seeing clearly through both normal darkness and magical darkness out to 30 ft."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 min./level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Hellfire"
+name = "Hellfire"
+school = "Evocation"
+descriptors = ["Evil"]
+domains = ["Diabolic"]
+summary = "V, S; 1 std (Diabolic 4); Close (10-ft.-radius spread); Instantaneous; None, SR No. Detonates Baatorian hellfire dealing 1d8 untyped hellfire damage per 2 CL (max 5d8), completely ignoring fire resistance and fire immunity."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Hellfire Storm"
+name = "Hellfire Storm"
+school = "Evocation"
+descriptors = ["Evil"]
+domains = ["Diabolic"]
+summary = "V, S; 1 std (Diabolic 7); Medium (20-ft.-radius spread); Instantaneous; None, SR No. Detonates a roaring storm of Baatorian hellfire dealing 1d8 untyped hellfire damage per CL (max 10d8), ignoring fire resistance and fire immunity."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Investiture of the Amnizu"
+name = "Investiture of the Amnizu"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 3, Cleric = 4, Sorcerer = 4, Spellthief = 4, Wizard = 4 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Subject gains immunity to Intelligence damage/drain, standard-action melee touch dealing 1d4 Int damage (1 use per 2 CL), and stacking fire resist 5 (vulnerable to evil outsider bane; fatigued 1 min when ended)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Barbed Devil"
+name = "Investiture of the Barbed Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 4, Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Initiate grapples without AoOs (+4 profane grapple if possessing Improved Grapple/improved grab), impale foes on successful grapple checks (1d8 <=Tiny, 2d8 S, 3d8 M, 4d8 L, 5d8 H, 6d8 G, 7d8 C), and gain stacking fire resist 10 (evil outsider bane applies; fatigued 1 min after)."
+page = 101
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Bearded Devil"
+name = "Investiture of the Bearded Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 2, Cleric = 3, Sorcerer = 3, Spellthief = 3, Wizard = 3 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Sprouts a thrashing barbazu beard: hitting an adjacent foe with >=1 melee attack in a round automatically deals +2d8 beard damage; grants stacking fire resist 5 (evil outsider bane applies; fatigued 1 min after)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Chain Devil"
+name = "Investiture of the Chain Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 2, Cleric = 3, Sorcerer = 3, Spellthief = 3, Wizard = 3 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Increases subject's reach by +5 ft., grants +1 extra attack of opportunity per round, and grants stacking fire resist 5 (evil outsider bane applies; fatigued 1 min after)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Erinyes"
+name = "Investiture of the Erinyes"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 3, Cleric = 4, Sorcerer = 4, Spellthief = 4, Wizard = 4 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). 1 use per 3 CL, beckon 1 visible creature (Will vs. spell DC negates; mind-affecting compulsion forces target to spend its next turn moving adjacent and taking no other action); grants stacking fire resist 5 (evil outsider bane applies; fatigued 1 min after)."
+page = 102
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Harvester Devil"
+name = "Investiture of the Harvester Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 3, Cleric = 4, Sorcerer = 4, Spellthief = 4, Wizard = 4 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Melee hits inflict a bleeding infernal wound dealing 1d6 damage/round (nonstacking; stopped by DC 20 Heal check, cure spell, or heal spell); grants stacking fire resist 5 (evil outsider bane applies; fatigued 1 min after)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Hellfire Engine"
+name = "Investiture of the Hellfire Engine"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Transforms flesh into living cold iron (as iron body, unarmed/natural attacks count as cold iron), grants a 30-ft. cone breath weapon every 1d4 rds dealing 8d10 untyped hellfire damage (Ref vs. spell DC halves), and grants stacking fire resist 20 (evil outsider bane applies; fatigued 1 min after)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Horned Devil"
+name = "Investiture of the Horned Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Cleric = 8, Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). First melee hit each round against a living foe forces Will vs. spell DC or stuns the foe for 1 round; grants stacking fire resist 10 (evil outsider bane applies; fatigued 1 min after)."
+page = 103
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Ice Devil"
+name = "Investiture of the Ice Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Melee hits deal +1d6 cold damage and force living foes to pass Will vs. spell DC or be slowed for 3 rounds; grants cold resist 10 and stacking fire resist 10 (evil outsider bane applies; fatigued 1 min after)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Malebranche"
+name = "Investiture of the Malebranche"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 4, Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Sprouts blackened horns dealing bonus charge damage by size (+1d6 S, +2d6 M, +3d6 L, +4d6 H, +6d6 G, +8d6 C) and grants stacking fire resist 10 (evil outsider bane applies; fatigued 1 min after)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Narzugon"
+name = "Investiture of the Narzugon"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 4, Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Standard-action baleful gaze targets 1 non-baatezu within 20 ft. (Will vs. spell DC or immobilized 1 round as hold monster; 24-hr immunity on pass) and grants stacking fire resist 10 (evil outsider bane applies; fatigued 1 min after)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Orthon"
+name = "Investiture of the Orthon"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 4, Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Immediate action erects a 1-rd 20-ft. dimensional lock aura; continuous sonic shield (as fire shield dealing sonic damage and halving/evading acid damage) plus stacking fire resist 10 (evil outsider bane applies; fatigued 1 min after)."
+page = 104
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Pit Fiend"
+name = "Investiture of the Pit Fiend"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Cleric = 9, Sorcerer = 9, Wizard = 9 }
+domains = ["Diabolic"]
+summary = "V, S, M (brimstone); 1 std (Diabolic 9); Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants fly 60 ft. (average), poison immunity, stacking fire resist 20, and per-round aspect choice: Tyranny (2 primary claws 2d6 + 2 secondary wings 2d6 at -2 using BAB = character level/HD), Pestilence (std 10-ft. burst 2 Str dmg, Fort negates), or Terror (std 10-ft. burst frightened 2 rds, Will negates; fatigued 1 min after)."
+page = 105
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Spined Devil"
+name = "Investiture of the Spined Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 1, Cleric = 2, Sorcerer = 2, Spellthief = 2, Wizard = 2 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Standard action fires up to 3 spines (60-ft. range, no increment, targets <=30 ft. apart; 1d6 + Str each, max 15 spines per casting) and grants stacking fire resist 5 (evil outsider bane applies; fatigued 1 min after)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Investiture of the Steel Devil"
+name = "Investiture of the Steel Devil"
+school = "Transmutation"
+descriptors = ["Evil", "Investiture"]
+class_levels = { Blackguard = 3, Cleric = 4, Sorcerer = 4, Spellthief = 4, Wizard = 4 }
+summary = "V, S, M (brimstone); 1 std; Close (1 living creature); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants +3 profane bonus on attack rolls and AC (+1 per adjacent ally also under investiture of the steel devil) and stacking fire resist 5 (evil outsider bane applies; fatigued 1 min after)."
+page = 106
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Righteous Exile"
+name = "Righteous Exile"
+school = "Abjuration"
+descriptors = ["Good"]
+class_levels = { Cleric = 9 }
+summary = "V; 1 full round; 20-ft.-radius burst centered on you; Instantaneous; Will partial, SR Yes. Deals 20d6 holy damage to all evil creatures in the burst, and banishes evil outsiders back to their home planes unless they pass a Will save (DC = spell DC - target HD + CL)."
+page = 106
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "full_round", range = "fixed", fixed_range_feet = 20, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Spell List Extensions (4 Diabolic Domain Spells, p. 100)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+domains = ["Diabolic"]
+page = 100
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Binding"
+source_book = "phb"
+domains = ["Diabolic"]
+page = 100
+
+[[spell_list_extensions]]
+spell = "Planar Binding"
+source_book = "phb"
+domains = ["Diabolic"]
+page = 100
+
+[[spell_list_extensions]]
+spell = "Demand"
+source_book = "phb"
+domains = ["Diabolic"]
+page = 100
+
+# ------------------------------------------------------------------------------
+# Section 4: Special Material, Infernal Armaments & Artifacts (pp. 99, 128, 144, 156)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Baatorian Green Steel"
+name = "Baatorian Green Steel"
+cost_gp = 1000.0
+type_tags = ["BaseMaterial", "SpecialMaterial", "Weapon"]
+item_types = ["Metal", "Weapon"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.DAMAGE", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Fiendish Codex II p.99", reason = "Baatorian Green Steel razor edge" } } }, source = { source = "Fiendish Codex II p.99", reason = "Baatorian Green Steel" } },
+]
+summary = "Nonmagical green-flecked Baatorian steel alloy smelted from Avernian ore and Phlegethos magma (+1,000 gp; hardness 12, 30 HP/in.): slashing and piercing weapons forged from it gain a +1 enhancement bonus on damage rolls (and deal +2d6 instead of +1d6 cold damage with Mark of Stygia)."
+page = 99
+
+[[equipment]]
+id = "Hellspear"
+name = "Hellspear"
+cost_gp = 60.0
+weight_lb = 9.0
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Hellspear"
+type_tags = ["Weapon", "Melee", "Exotic", "Piercing", "Slashing", "Reach"]
+summary = "Orthon-forged bladed polearm (1d10 Medium / 2d6 Large, x3): threatens both reach squares and adjacent squares like a spiked chain."
+page = 128
+
+[[equipment]]
+id = "Hellfire Crossbow"
+name = "Hellfire Crossbow"
+cost_gp = 2500.0
+weight_lb = 12.0
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Hellfire Crossbow"
+type_tags = ["Weapon", "Ranged", "Exotic", "Infernal"]
+summary = "Brass-and-bone drawstringless Orthon crossbow (usable only by devils): move action focuses infernal energy to fire a ranged touch bolt of pure hellfire dealing 2d6 untyped hellfire damage (19–20/x2; ignores fire resistance and immunity)."
+page = 128
+
+[[equipment]]
+id = "Iron Rod of Dispater (Lesser)"
+name = "Iron Rod of Dispater (Lesser)"
+cost_gp = 0.0
+weight_lb = 8.0
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+type_tags = ["Magic", "Artifact", "MinorArtifact", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning"]
+summary = "Minor Artifact carried by the Aspect of Dispater (CL 20th): functions as a +3 heavy mace whose touch rusts ferrous metal weapons and armor (as rusting grasp)."
+page = 144
+
+[[equipment]]
+id = "Ruby Rod of Asmodeus (Lesser)"
+name = "Ruby Rod of Asmodeus (Lesser)"
+cost_gp = 0.0
+weight_lb = 8.0
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+type_tags = ["Magic", "Artifact", "MinorArtifact", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning"]
+summary = "Minor Artifact wielded by the Aspect of Asmodeus (CL 20th): functions as a +4 unholy heavy mace capable of unleashing elemental blasts (acid, cold, or electricity) and erecting protective force wards."
+page = 156
+
+[[equipment]]
+id = "Ruby Rod of Asmodeus"
+name = "Ruby Rod of Asmodeus"
+cost_gp = 0.0
+weight_lb = 8.0
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Heavy Mace"
+type_tags = ["Magic", "Artifact", "MajorArtifact", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning"]
+summary = "Major Artifact of the Overlord of Baator (CL 20th): scepter of office functioning as a +6 unholy heavy mace that projects devastating lines/cones of acid, frost, or lightning and invokes wall of force, heal, or antimagic shell."
+page = 156
+
+# ------------------------------------------------------------------------------
+# Section 5: Chapter 4 Devils & Constructs (22, pp. 109–139) +
+#            Chapter 5 Aspects of the Lords of the Nine (10, pp. 142–157)
+# ------------------------------------------------------------------------------
+
+# --- Playable Devils (6 Entries with Explicit FC2 Level Adjustments) ---
+
+[[races]]
+id = "Devil (White Abishai)"
+name = "Abishai, White"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = -2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playable = true
+playability = "playable"
+level_adjustment = 6
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.109", reason = "White Abishai natural armor" } } }, source = { source = "Fiendish Codex II p.109", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (poor), SR 17, Regeneration 3 (good), Wrath of Tiamat (Cold), Infernal Wound & Baatezu Traits (Immune Fire/Poison/Cold)" }, source = { source = "Fiendish Codex II p.109", reason = "White Abishai traits" } },
+]
+summary = "CR 6 · 6d8+12 RHD (39 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft., fly 40 ft. (poor) · Str +4, Dex +2, Con +4, Int -2 · NA +6 · 2 claws + bite + sting (poison) · SQ: DR 5/good, SR 17, regeneration 3 (good), immune fire/cold/poison, acid resist 10, Wrath of Tiamat, SLAs; LA +6."
+page = 109
+
+[[races]]
+id = "Devil (Black Abishai)"
+name = "Abishai, Black"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playable = true
+playability = "playable"
+level_adjustment = 6
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.110", reason = "Black Abishai natural armor" } } }, source = { source = "Fiendish Codex II p.110", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (average), SR 18, Regeneration 4 (good), Wrath of Tiamat (Acid) & Baatezu Traits (Immune Fire/Poison/Acid)" }, source = { source = "Fiendish Codex II p.110", reason = "Black Abishai traits" } },
+]
+summary = "CR 7 · 6d8+12 RHD (45 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft., fly 40 ft. (average) · Str +2, Dex +8, Con +4, Int +2, Wis +2, Cha +4 · NA +7 · 2 claws + bite + sting (poison) · SQ: DR 10/good, SR 18, regeneration 4 (good), immune fire/acid/poison, cold resist 10, Wrath of Tiamat, SLAs; LA +6."
+page = 110
+
+[[races]]
+id = "Devil (Green Abishai)"
+name = "Abishai, Green"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playable = true
+playability = "playable"
+level_adjustment = 7
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.111", reason = "Green Abishai natural armor" } } }, source = { source = "Fiendish Codex II p.111", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (average), SR 21, Regeneration 5 (good), Wrath of Tiamat (Acid) & Baatezu Traits (Immune Fire/Poison/Acid)" }, source = { source = "Fiendish Codex II p.111", reason = "Green Abishai traits" } },
+]
+summary = "CR 9 · 9d8+27 RHD (67 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft., fly 50 ft. (average) · Str +4, Dex +6, Con +4, Wis +2, Cha +2 · NA +9 · 2 claws + bite + sting (poison) · SQ: DR 10/good and magic, SR 21, regeneration 5 (good), immune fire/acid/poison, cold resist 10, Wrath of Tiamat, SLAs; LA +7."
+page = 111
+
+[[races]]
+id = "Devil (Blue Abishai)"
+name = "Abishai, Blue"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playable = true
+playability = "playable"
+level_adjustment = 8
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/good and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.111", reason = "Blue Abishai natural armor" } } }, source = { source = "Fiendish Codex II p.111", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (average), SR 23, Regeneration 6 (good), Wrath of Tiamat (Electricity) & Baatezu Traits (Immune Fire/Poison/Electricity)" }, source = { source = "Fiendish Codex II p.111", reason = "Blue Abishai traits" } },
+]
+summary = "CR 10 · 12d8+36 RHD (90 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft., fly 50 ft. (average) · Str +6, Dex +6, Con +6, Int +2, Wis +4, Cha +4 · NA +11 · 2 claws + bite + sting (poison) · SQ: DR 10/good and magic, SR 23, regeneration 6 (good), immune fire/electricity/poison, acid/cold resist 10, Wrath of Tiamat, SLAs; LA +8."
+page = 111
+
+[[races]]
+id = "Devil (Red Abishai)"
+name = "Abishai, Red"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 10, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playable = true
+playability = "playable"
+level_adjustment = 8
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/good and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.112", reason = "Red Abishai natural armor" } } }, source = { source = "Fiendish Codex II p.112", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good), SR 25, Regeneration 8 (good), Wrath of Tiamat (Fire) & Baatezu Traits (Immune Fire/Poison)" }, source = { source = "Fiendish Codex II p.112", reason = "Red Abishai traits" } },
+]
+summary = "CR 12 · 15d8+75 RHD (142 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft., fly 60 ft. (good) · Str +8, Dex +4, Con +10, Int +4, Wis +4, Cha +6 · NA +13 · 2 claws + bite + sting (poison) · SQ: DR 10/good and magic, SR 25, regeneration 8 (good), immune fire/poison, acid/cold resist 10, Wrath of Tiamat, SLAs; LA +8."
+page = 112
+
+[[races]]
+id = "Devil (Assassin)"
+name = "Assassin Devil (Dogai)"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 18, CON = 6, INT = 6, WIS = 12, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playable = true
+playability = "playable"
+level_adjustment = 6
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.114", reason = "Assassin Devil natural armor" } } }, source = { source = "Fiendish Codex II p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sneak Attack +5d6, Hide in Plain Sight, Shadow Form (Gaseous), SR 23 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.114", reason = "Dogai traits" } },
+]
+summary = "CR 11 · 14d8+42 RHD (105 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 40 ft. · Str +8, Dex +18, Con +6, Int +6, Wis +12, Cha +6 · NA +7 · Sneak Attack +5d6, Hide in Plain Sight, Shadow Form, at-will fog cloud/greater teleport/invisibility · SQ: DR 10/good, SR 23, baatezu traits; LA +6."
+page = 114
+
+# --- Non-Playable Chapter 4 Devils & Infernal Constructs (16 Entries) ---
+
+[[races]]
+id = "Devil (Amnizu)"
+name = "Amnizu"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { DEX = 2, CON = 2, INT = 6, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.112", reason = "Amnizu natural armor" } } }, source = { source = "Fiendish Codex II p.112", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (poor), Stupefying Touch (2d4 Int dmg), Quickened Fireball 3/day, Regeneration 5 (good), SR 20 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.112", reason = "Amnizu traits" } },
+]
+summary = "CR 7 · 9d8+9 RHD (49 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 20 ft., fly 40 ft. (poor) · NA +9 · Stupefying Touch (2d4 Int damage, Will halves), 3/day quickened fireball · SQ: DR 5/good, SR 20, regeneration 5 (good), baatezu traits, summon baatezu."
+page = 112
+
+[[races]]
+id = "Swarm (Ayperobos)"
+name = "Ayperobos Swarm"
+size = "D"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful", "Swarm"]
+ability_adjustments = { STR = -8, DEX = 6, CON = 2, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Attack (4d6 + Distraction + Attach/Drag), SR 22, Swarm Traits & Baatezu Traits" }, source = { source = "Fiendish Codex II p.115", reason = "Ayperobos Swarm traits" } },
+]
+summary = "CR 12 · 16d8+16 RHD (88 hp) · Diminutive Outsider (Baatezu, Evil, Extraplanar, Lawful, Swarm) · Walk 30 ft., climb 30 ft. · Swarm 4d6 plus Distraction and collective grapple/pin · SQ: DR 10/good, SR 22, immune weapon damage (Diminutive swarm), baatezu traits."
+page = 115
+
+[[races]]
+id = "Devil (Harvester)"
+name = "Harvester Devil (Falxugon)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 8, CON = 4, INT = 6, WIS = 8, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.117", reason = "Falxugon natural armor" } } }, source = { source = "Fiendish Codex II p.117", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Refuge of the Damned (Su), Infernal Debt, Infernal Wound, SR 19 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.117", reason = "Falxugon traits" } },
+]
+summary = "CR 7 · 9d8+18 RHD (58 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft. · NA +8 · Dagger/claws with Infernal Wound; Refuge of the Damned (attackers must pass Will save or redirect/forfeit attack unless falxugon attacks first) · SQ: DR 5/good, SR 19, baatezu traits."
+page = 117
+
+[[races]]
+id = "Hellfire Engine"
+name = "Hellfire Engine"
+size = "H"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 28, DEX = 4, INT = 16, WIS = 16, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 44
+racial_hit_die = 10
+damage_reduction = ["15/adamantine and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 27, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.119", reason = "Hellfire Engine cold-iron plating" } } }, source = { source = "Fiendish Codex II p.119", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Iron Slams (+6d6 Hellfire), Breath Weapon (40-ft. Cone 12d10 Hellfire), Death Throes, Construct Traits, Fire Immunity & Cold Vulnerability" }, source = { source = "Fiendish Codex II p.119", reason = "Hellfire Engine traits" } },
+]
+summary = "CR 19 · 44d10+40 RHD (282 hp) · Huge Construct (Evil, Extraplanar, Lawful; intelligent cold-iron Blood War juggernaut) · Walk 40 ft. · NA +27 · 2 cold-iron slams (+6d6 untyped hellfire) and 40-ft. cone breath weapon (12d10 hellfire) · SQ: DR 15/adamantine and good, SR 29, immune fire, resist acid/electricity/sonic 10, cold vulnerability, construct traits."
+page = 119
+
+[[races]]
+id = "Devil (Kalabon)"
+name = "Kalabon"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 4, INT = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.120", reason = "Kalabon tumorous hide" } } }, source = { source = "Fiendish Codex II p.120", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Colony Meld (Merge up to 32 Kalabons into Larger Horrors), Stench & Acid/Fire/Poison Resistance" }, source = { source = "Fiendish Codex II p.120", reason = "Kalabon traits" } },
+]
+summary = "CR 1/2 · 1d8+2 RHD (6 hp) · Small Outsider (Evil, Extraplanar, Lawful; spawned from the Hag Countess's flesh on Malbolge) · Walk 20 ft. · NA +2 · Bite + acid spittle; Colony Meld merges multiple kalabons into Medium, Large, or Huge amalgamations."
+page = 120
+
+[[races]]
+id = "Devil (Legion)"
+name = "Legion Devil (Merregon)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 6, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.122", reason = "Merregon natural armor" } } }, source = { source = "Fiendish Codex II p.122", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Legion's Mind (Shared HP Pool & Highest Save within 60 ft.), Legion's Strength (+4 Attack Adjacent),Legion's Teleport & Baatezu Traits" }, source = { source = "Fiendish Codex II p.122", reason = "Merregon traits" } },
+]
+summary = "CR 3 · 3d8+3 RHD (16 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft. · NA +3 · Greatsword/longbow; Legion's Mind pools HP and uses highest base saves among merregons within 60 ft., plus +4 melee attack per adjacent merregon · SQ: Baatezu traits."
+page = 122
+
+[[races]]
+id = "Devil (Malebranche)"
+name = "Malebranche"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 20, DEX = -2, CON = 14, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["10/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.124", reason = "Malebranche natural armor" } } }, source = { source = "Fiendish Codex II p.124", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (poor), Powerful Charge (Gore 4d6+15), Fear Aura, Regeneration 8 (good/silver), SR 24 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.124", reason = "Malebranche traits" } },
+]
+summary = "CR 14 · 14d8+98 RHD (161 hp) · Huge Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 40 ft., fly 60 ft. (poor) · NA +16 · Huge ranseur + gore (Powerful Charge) + claws · SQ: DR 10/good and silver, SR 24, regeneration 8 (good/silver), fear aura, baatezu traits."
+page = 124
+
+[[races]]
+id = "Devil (Narzugon)"
+name = "Narzugon"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 10, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["10/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.125", reason = "Narzugon natural armor" } } }, source = { source = "Fiendish Codex II p.125", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Baleful Gaze (20 ft. Immobilize as Hold Monster), Mounted Lance Mastery, SR 23 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.125", reason = "Narzugon traits" } },
+]
+summary = "CR 11 · 13d8+78 RHD (136 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful; nightmare-riding infernal lancer) · Walk 30 ft. (20 ft. in full plate) · NA +12 · Lance + Baleful Gaze (20 ft. hold monster 1 rd, Will negates) · SQ: DR 10/good and silver, SR 23, baatezu traits."
+page = 125
+
+[[races]]
+id = "Devil (Nupperibo)"
+name = "Nupperibo"
+size = "M"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { INT = -10, WIS = -4, CHA = -6 }
+vision = ["Blindsight (30 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.127", reason = "Nupperibo blubbery hide" } } }, source = { source = "Fiendish Codex II p.127", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mindless (Int —), Regeneration 2 (good/silver), Blind & Baatezu Immunities" }, source = { source = "Fiendish Codex II p.127", reason = "Nupperibo traits" } },
+]
+summary = "CR 1 · 2d8+2 RHD (11 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful; mindless demoted devil fodder) · Walk 20 ft. · NA +3 · 2 slams · SQ: DR 5/good or silver, regeneration 2 (good or silver), blindsight 30 ft. (blind beyond), mindless, immune fire and poison."
+page = 127
+
+[[races]]
+id = "Devil (Orthon)"
+name = "Orthon"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 16, INT = -2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["10/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.128", reason = "Orthon iron-bolted hide" } } }, source = { source = "Fiendish Codex II p.128", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dimensional Interference (20-ft. Dimensional Lock), Sonic Shield, Maggot Burst, Hellspear/Hellfire Crossbow Mastery, SR 25 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.128", reason = "Orthon traits" } },
+]
+summary = "CR 13 · 18d8+144 RHD (243 hp) · Large Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft. · NA +14 · Hellspear (2d6+9) and Hellfire Crossbow (2d6 ranged touch hellfire) · SQ: Dimensional Interference (20-ft. dimensional lock), Sonic Shield, DR 10/good and silver, SR 25, baatezu traits."
+page = 128
+
+[[races]]
+id = "Devil (Paeliryon)"
+name = "Paeliryon"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 12, CON = 14, INT = 12, WIS = 10, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["15/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.130", reason = "Paeliryon natural armor" } } }, source = { source = "Fiendish Codex II p.130", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (poor), Belittle (Su), Deformities/Withering Fingernails, Scent of Corruption, Meteor Swarm SLA, SR 29 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.130", reason = "Paeliryon traits" } },
+]
+summary = "CR 17 · 18d8+126 RHD (207 hp) · Huge Outsider (Baatezu, Evil, Extraplanar, Lawful; spymaster devil) · Walk 40 ft., fly 40 ft. (poor) · NA +17 · Razor fingernails (deformity/curse) + Belittle + high-level SLAs (meteor swarm, mind blank, charm monster) · SQ: DR 15/good and silver, SR 29, baatezu traits."
+page = 130
+
+[[races]]
+id = "Devil (Pain)"
+name = "Pain Devil (Excruciarch)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 6, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.132", reason = "Excruciarch natural armor" } } }, source = { source = "Fiendish Codex II p.132", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Master of Pain (Spiked Chain Agony/Sicken), Sadism, Wave of Pain, SR 18 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.132", reason = "Excruciarch traits" } },
+]
+summary = "CR 7 · 7d8+21 RHD (52 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft. · NA +8 · Spiked chain + Touch of Pain / Wave of Pain (sickens and penalizes foes while empowering the excruciarch) · SQ: DR 5/good, SR 18, baatezu traits."
+page = 132
+
+[[races]]
+id = "Devil (Pleasure)"
+name = "Pleasure Devil (Brachina)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 16, CON = 10, INT = 8, WIS = 10, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.133", reason = "Brachina natural armor" } } }, source = { source = "Fiendish Codex II p.133", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (good), Beguile (Su), Corrupting Kiss (Wis Drain), Polymorph Self, SR 23 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.133", reason = "Brachina traits" } },
+]
+summary = "CR 11 · 12d8+60 RHD (114 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft., fly 60 ft. (good) · NA +8 · Beguile, Corrupting Kiss (Wis drain + obsession), alternate form, charm/suggestion SLAs · SQ: DR 10/good and silver, SR 23, baatezu traits."
+page = 133
+
+[[races]]
+id = "Devil (Spined)"
+name = "Spined Devil (Spinagon)"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { DEX = 10, CON = 2, INT = -2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.136", reason = "Spinagon natural armor" } } }, source = { source = "Fiendish Codex II p.136", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 120 ft. (average), Spine Volley (Up to 3 Flaming Spines 1d6 + 1d4 Fire), Regeneration 2 (good/silver), SR 14 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.136", reason = "Spinagon traits" } },
+]
+summary = "CR 3 · 3d8+3 RHD (16 hp) · Small Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 20 ft., fly 120 ft. (average) · NA +4 · 2 claws + Spine Volley (up to 3 ranged spines/round, 1d6 + 1d4 fire) · SQ: DR 5/good or silver, SR 14, regeneration 2 (good or silver), baatezu traits."
+page = 136
+
+[[races]]
+id = "Devil (Steel)"
+name = "Steel Devil (Bueroza)"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 12, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.137", reason = "Bueroza steel-plated hide" } } }, source = { source = "Fiendish Codex II p.137", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Phalanx Fighting (+AC/Attack per Adjacent Bueroza), Shield Ally, SR 17 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.137", reason = "Bueroza traits" } },
+]
+summary = "CR 6 · 4d8+24 RHD (42 hp) · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful) · Walk 30 ft. · NA +11 · Longsword + heavy steel shield; disciplined phalanx synergy boosts attack and AC alongside adjacent steel devils · SQ: DR 5/good or silver, SR 17, baatezu traits."
+page = 137
+
+[[races]]
+id = "Devil (Xerfilstyx)"
+name = "Xerfilstyx"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Aquatic", "Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 4, CON = 12, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["15/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.138", reason = "Xerfilstyx natural armor" } } }, source = { source = "Fiendish Codex II p.138", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 60 ft., Breath of Styx (Boiling Blood & Memory Loss / Feeblemind), Steal Memories, Regeneration 5 (good/silver), SR 27 & Baatezu Traits" }, source = { source = "Fiendish Codex II p.138", reason = "Xerfilstyx traits" } },
+]
+summary = "CR 15 · 15d8+90 RHD (157 hp) · Large Outsider (Aquatic, Baatezu, Evil, Extraplanar, Lawful; Styx-dwelling slug-fiend) · Walk 20 ft., swim 60 ft. · NA +15 ·Claws + gore + Breath of Styx (cone of scalding blood/Styx water inflicting damage and amnesia/spell loss) · SQ: DR 15/good and silver, SR 27, regeneration 5, amphibious, baatezu traits."
+page = 138
+
+# --- Chapter 5: Aspects of the Lords of the Nine (10 Entries, pp. 142–157) ---
+
+[[races]]
+id = "Aspect of Bel"
+name = "Aspect of Bel"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 22, DEX = 10, CON = 18, INT = 12, WIS = 12, CHA = 14 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.142", reason = "Aspect of Bel natural armor" } } }, source = { source = "Fiendish Codex II p.142", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (average), Flaming Cold-Iron Greatsword, Fear Aura, Regeneration 10, SR 32 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.142", reason = "Aspect of Bel traits" } },
+]
+summary = "CR 20 · 20d8+180 RHD · Large Outsider (Baatezu, Evil, Extraplanar, Lawful; Warlord of Avernus) · Walk 40 ft., fly 60 ft. (average) · NA +20 · Wields a massive hellfire greatsword + bite + tail · SQ: DR 15/epic, good, and silver, SR 32, regeneration 10, tactical command SLAs, baatezu traits."
+page = 142
+
+[[races]]
+id = "Aspect of Dispater"
+name = "Aspect of Dispater"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 14, CON = 16, INT = 18, WIS = 18, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.144", reason = "Aspect of Dispater natural armor" } } }, source = { source = "Fiendish Codex II p.144", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lesser Iron Rod (Rusting Grasp), Uncanny Dodge (Cannot Be Flanked), Iron Prison SLAs, Regeneration 10, SR 33 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.144", reason = "Aspect of Dispater traits" } },
+]
+summary = "CR 21 · 21d8+168 RHD · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful; Iron Lord of Dis) · Walk 40 ft. · NA +18 · Wields Lesser Iron Rod of Dispater (rusting touch) · SQ: DR 15/epic, good, and silver, SR 33, regeneration 10, immune flanking/flat-footed, wall of iron/iron body SLAs."
+page = 144
+
+[[races]]
+id = "Aspect of Mammon"
+name = "Aspect of Mammon"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 20, DEX = 8, CON = 18, INT = 16, WIS = 14, CHA = 18 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.146", reason = "Aspect of Mammon natural armor" } } }, source = { source = "Fiendish Codex II p.146", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Serpent Coils (Constrict), Touch of Avarice, Pity/Dread Aura, Regeneration 10, SR 33 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.146", reason = "Aspect of Mammon traits" } },
+]
+summary = "CR 21 · 21d8+189 RHD · Huge Outsider (Baatezu, Evil, Extraplanar, Lawful; Serpent Lord of Minauros) · Walk 40 ft., swim 40 ft. · NA +19 · Spear + venomous bite + tail constrict + Touch of Avarice · SQ: DR 15/epic, good, and silver, SR 33, regeneration 10, baatezu traits."
+page = 146
+
+[[races]]
+id = "Aspect of Belial"
+name = "Aspect of Belial"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 16, DEX = 16, CON = 16, INT = 16, WIS = 16, CHA = 20 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.147", reason = "Aspect of Belial natural armor" } } }, source = { source = "Fiendish Codex II p.147", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flaming Ranseur, Beguiling Gaze, Hellfire/Charm SLAs, Regeneration 10, SR 33 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.147", reason = "Aspect of Belial traits" } },
+]
+summary = "CR 21 · 21d8+168 RHD · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful; Co-Lord of Phlegethos) · Walk 40 ft., fly 60 ft. (good) · NA +17 · Ranseur + Beguiling Gaze + seductive/hellfire SLAs · SQ: DR 15/epic, good, and silver, SR 33, regeneration 10, baatezu traits."
+page = 147
+
+[[races]]
+id = "Aspect of Fierna"
+name = "Aspect of Fierna"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 16, CON = 14, INT = 14, WIS = 12, CHA = 22 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.148", reason = "Aspect of Fierna natural armor" } } }, source = { source = "Fiendish Codex II p.148", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shroud of Phlegethos Flame, Fire/Hellfire Mastery SLAs, Regeneration 10, SR 31 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.148", reason = "Aspect of Fierna traits" } },
+]
+summary = "CR 19 · 19d8+133 RHD · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful; Mistress of Phlegethos) · Walk 40 ft. · NA +15 · Fiery touch/blades, fire shroud, and high-DC fire/enchantment SLAs · SQ: DR 15/epic, good, and silver, SR 31, regeneration 10, baatezu traits."
+page = 148
+
+[[races]]
+id = "Aspect of Levistus"
+name = "Aspect of Levistus"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 22, CON = 16, INT = 16, WIS = 14, CHA = 18 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.149", reason = "Aspect of Levistus natural armor" } } }, source = { source = "Fiendish Codex II p.149", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Frostbrand Rapier Duelist, Stygian Chill Aura, Cold Immunity, Regeneration 10, SR 33 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.149", reason = "Aspect of Levistus traits" } },
+]
+summary = "CR 21 · 21d8+168 RHD · Medium Outsider (Baatezu, Evil, Extraplanar, Lawful; Frozen Prince of Stygia) · Walk 40 ft. · NA +16 · Rapier duelist with parry/riposte, Stygian cold aura, and ice SLAs · SQ: DR 15/epic, good, and silver, SR 33, immune cold/fire/poison, regeneration 10."
+page = 149
+
+[[races]]
+id = "Aspect of Glasya"
+name = "Aspect of Glasya"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 16, DEX = 18, CON = 16, INT = 18, WIS = 16, CHA = 22 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.150", reason = "Aspect of Glasya natural armor" } } }, source = { source = "Fiendish Codex II p.150", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 80 ft. (good), Scourge of Malbolge, Tumorous Corrosion, Regeneration 10, SR 34 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.150", reason = "Aspect of Glasya traits" } },
+]
+summary = "CR 22 · 22d8+176 RHD · Large Outsider (Baatezu, Evil, Extraplanar, Lawful; Princess of Malbolge) · Walk 40 ft., fly 80 ft. (good) · NA +18 · Magical scourge + flesh-warping/domination SLAs · SQ: DR 15/epic, good, and silver, SR 34, regeneration 10, baatezu traits."
+page = 150
+
+[[races]]
+id = "Aspect of Baalzebul"
+name = "Aspect of Baalzebul"
+size = "H"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 22, DEX = 8, CON = 18, INT = 18, WIS = 16, CHA = 20 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 21, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.152", reason = "Aspect of Baalzebul natural armor" } } }, source = { source = "Fiendish Codex II p.152", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cloak of Flies, Corrupting Slime, Breath of Filth, Insect Plague/Creeping Doom SLAs, Regeneration 12, SR 35 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.152", reason = "Aspect of Baalzebul traits" } },
+]
+summary = "CR 23 · 23d8+207 RHD · Huge Outsider (Baatezu, Evil, Extraplanar, Lawful; Slug Lord of Flies, Ruler of Maladomini) · Walk 30 ft. · NA +21 · Acidic slams + bite + Breath of Filth + Cloak of Flies · SQ: DR 15/epic, good, and silver, SR 35, regeneration 12, baatezu traits."
+page = 152
+
+[[races]]
+id = "Aspect of Mephistopheles (FC2)"
+name = "Aspect of Mephistopheles"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 20, DEX = 16, CON = 16, INT = 20, WIS = 18, CHA = 22 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 21, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.154", reason = "Aspect of Mephistopheles natural armor" } } }, source = { source = "Fiendish Codex II p.154", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 80 ft. (good), Hellfire Ranseur, Hellfire Shroud & Hellfire Storm Mastery, Regeneration 12, SR 36 & Archdevil Traits" }, source = { source = "Fiendish Codex II p.154", reason = "Aspect of Mephistopheles traits" } },
+]
+summary = "CR 24 · 24d8+192 RHD · Large Outsider (Baatezu, Evil, Extraplanar, Lawful; Master of Hellfire, Lord of Cania) · Walk 40 ft., fly 80 ft. (good) · NA +21 · Hellfire ranseur + Hellfire Shroud + at-will hellfire storm and cold/hellfire SLAs · SQ: DR 15/epic, good, and silver, SR 36, regeneration 12, immune cold/fire/poison."
+page = 154
+
+[[races]]
+id = "Aspect of Asmodeus (FC2)"
+name = "Aspect of Asmodeus"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Baatezu", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 22, DEX = 16, CON = 22, INT = 22, WIS = 22, CHA = 26 }
+vision = ["Darkvision (60 ft.)", "See in Darkness"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 8
+damage_reduction = ["20/epic, good, and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 24, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiendish Codex II p.156", reason = "Aspect of Asmodeus natural armor" } } }, source = { source = "Fiendish Codex II p.156", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lesser Ruby Rod of Asmodeus, Gaze of Submission, Supreme Diabolic SLAs & Cleric Casting, Regeneration 15, SR 39 & Overlord Traits" }, source = { source = "Fiendish Codex II p.156", reason = "Aspect of Asmodeus traits" } },
+]
+summary = "CR 27 · 27d8+297 RHD · Large Outsider (Baatezu, Evil, Extraplanar, Lawful; Overlord of the Nine Hells, Lord of Nessus) · Walk 40 ft. · NA +24 · Wields Lesser Ruby Rod of Asmodeus + Gaze of Submission + supreme SLAs and divine spellcasting · SQ: DR 20/epic, good, and silver, SR 39, regeneration 15, baatezu traits."
+page = 156

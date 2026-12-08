@@ -1,0 +1,1396 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Tome of Magic — Chapter 1: Pact Magic (pp. 7–89)
+# Base Class (Binder), 5 Prestige Classes, 32 Vestiges, 19 Pact Feats,
+# 1 Pact Vancian Spell (Vestigewrack), 37 Pact Magic Items, and 4 Races/Monsters
+# ==============================================================================
+
+# ==============================================================================
+# Base & Prestige Classes (6)
+# ==============================================================================
+
+[[classes]]
+id = "Binder"
+name = "Binder"
+zh_name = "契灵师"
+description = "Pact magic practitioner who binds up to four extraplanar vestiges simultaneously via 24-hour soul pacts, gaining scaling supernatural abilities, Pact Augmentations, and Soul Guardian mental/necromantic immunities without arcane spell failure."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Decipher Script", "Diplomacy", "Gather Information", "Intimidate", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)", "TYPE.Profession", "Sense Motive"]
+page = 9
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SoulBindingEffectiveLevel", expression = "ClassLevel_binder" }, source = { source = "tom_minmax", rule_id = "35e:tom_minmax:binder:soulbindingeffectivelevel", reason = "Effective Binder level for Soul Binding" } },
+  { phase = "class", action = { action = "define_variable", name = "BinderMaxVestigesBound", expression = "if(ClassLevel_binder>=20,4,if(ClassLevel_binder>=14,3,if(ClassLevel_binder>=8,2,1)))" }, source = { source = "tom_minmax", rule_id = "35e:tom_minmax:binder:bindermaxvestigesbound", reason = "Maximum number of vestiges bound simultaneously" } },
+  { phase = "class", action = { action = "define_variable", name = "PactAugmentationCount", expression = "if(ClassLevel_binder>=20,5,if(ClassLevel_binder>=16,4,if(ClassLevel_binder>=10,3,if(ClassLevel_binder>=5,2,if(ClassLevel_binder>=2,1,0)))))" }, source = { source = "tom_minmax", rule_id = "35e:tom_minmax:binder:pactaugmentationcount", reason = "Number of Pact Augmentation abilities active" } },
+]
+feat_pools = [
+  { id = "binder_bonus_feat", name = "Binder Bonus Feat", levels = [4, 11, 18], allowed_types = ["Pact"], allowed_feats = ["Armor Proficiency (Medium)", "Armor Proficiency (Heavy)", "Diligent", "Investigator", "Martial Weapon Proficiency", "Negotiator", "Persuasive", "Shield Proficiency"] },
+]
+features = [
+  { level = 1, name = "Soul Binding (1 vestige, max 1st level)", summary = "Make pacts with vestiges using a binding check (1d20 + effective Binder level + CHA).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "binder_proficiencies" },
+  { level = 2, name = "Pact Augmentation (1 ability), Suppress Sign", summary = "Suppress the physical sign of a good pact at will; choose 1 Pact Augmentation (+5 HP, energy resist 5, +1 save/hit/dmg/AC, or DR 1/-).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "pact_augmentation_1" },
+  { level = 3, name = "Soul Binding (max 2nd level)", summary = "Can bind vestiges up to 2nd level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Bonus Feat", summary = "Gain a bonus Binder feat (Improved Binding, Expel Vestige, Sudden Ability Focus, etc.).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "binder_bonus_feat_4" },
+  { level = 5, name = "Pact Augmentation (2 abilities), Soul Binding (max 3rd level)", summary = "Choose 2 Pact Augmentations; bind vestiges up to 3rd level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Soul Guardian (immune to fear)", summary = "Gain immunity to fear effects while bound to a vestige.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "soul_guardian_fear" },
+  { level = 7, name = "Soul Binding (max 4th level)", summary = "Can bind vestiges up to 4th level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Soul Binding (2 vestiges)", summary = "Can remain bound to up to 2 vestiges simultaneously.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Soul Guardian (slippery mind)", summary = "Reroll a failed Will save against an enchantment effect 1 round later while bound to a vestige.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "soul_guardian_slippery_mind" },
+  { level = 10, name = "Pact Augmentation (3 abilities), Soul Binding (max 5th level)", summary = "Choose 3 Pact Augmentations; bind vestiges up to 5th level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 11, name = "Bonus Feat", summary = "Gain a bonus Binder feat.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "binder_bonus_feat_11" },
+  { level = 12, name = "Soul Binding (max 6th level)", summary = "Can bind vestiges up to 6th level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "Soul Guardian (immune to energy drain)", summary = "Gain immunity to energy drain and negative levels while bound to a vestige.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "soul_guardian_energy_drain" },
+  { level = 14, name = "Soul Binding (3 vestiges)", summary = "Can remain bound to up to 3 vestiges simultaneously.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 15, name = "Soul Binding (max 7th level)", summary = "Can bind vestiges up to 7th level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 16, name = "Pact Augmentation (4 abilities)", summary = "Choose 4 Pact Augmentations.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 17, name = "Soul Binding (max 8th level)", summary = "Can bind vestiges up to 8th level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 18, name = "Bonus Feat", summary = "Gain a bonus Binder feat.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "binder_bonus_feat_18" },
+  { level = 19, name = "Soul Guardian (mind blank)", summary = "Protected by constant Mind Blank while bound to a vestige.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "soul_guardian_mind_blank" },
+  { level = 20, name = "Pact Augmentation (5 abilities), Soul Binding (4 vestiges)", summary = "Choose 5 Pact Augmentations and bind up to 4 vestiges simultaneously.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Soul Binding", values = { max_vestiges = "if(CLASSLEVEL>=20,4,if(CLASSLEVEL>=14,3,if(CLASSLEVEL>=8,2,1)))" } },
+  { at_level = 2, name = "Pact Augmentation", values = { augmentations = "if(CLASSLEVEL>=20,5,if(CLASSLEVEL>=16,4,if(CLASSLEVEL>=10,3,if(CLASSLEVEL>=5,2,1))))" } },
+]
+[classes.magic.pact_binding]
+max_vestige_level_by_level = { 1 = 1, 2 = 1, 3 = 2, 4 = 2, 5 = 3, 6 = 3, 7 = 4, 8 = 4, 9 = 4, 10 = 5, 11 = 5, 12 = 6, 13 = 6, 14 = 6, 15 = 7, 16 = 7, 17 = 8, 18 = 8, 19 = 8, 20 = 8 }
+simultaneous_vestiges_by_level = { 1 = 1, 2 = 1, 3 = 1, 4 = 1, 5 = 1, 6 = 1, 7 = 1, 8 = 2, 9 = 2, 10 = 2, 11 = 2, 12 = 2, 13 = 2, 14 = 3, 15 = 3, 16 = 3, 17 = 3, 18 = 3, 19 = 3, 20 = 4 }
+pact_augmentations_by_level = { 1 = 0, 2 = 1, 3 = 1, 4 = 1, 5 = 2, 6 = 2, 7 = 2, 8 = 2, 9 = 2, 10 = 3, 11 = 3, 12 = 3, 13 = 3, 14 = 3, 15 = 3, 16 = 4, 17 = 4, 18 = 4, 19 = 4, 20 = 5 }
+soul_guardian_immunities = { 6 = ["fear"], 7 = ["fear"], 8 = ["fear"], 9 = ["fear", "slippery_mind"], 10 = ["fear", "slippery_mind"], 11 = ["fear", "slippery_mind"], 12 = ["fear", "slippery_mind"], 13 = ["fear", "slippery_mind", "energy_drain", "negative_levels"], 14 = ["fear", "slippery_mind", "energy_drain", "negative_levels"], 15 = ["fear", "slippery_mind", "energy_drain", "negative_levels"], 16 = ["fear", "slippery_mind", "energy_drain", "negative_levels"], 17 = ["fear", "slippery_mind", "energy_drain", "negative_levels"], 18 = ["fear", "slippery_mind", "energy_drain", "negative_levels"], 19 = ["fear", "slippery_mind", "energy_drain", "negative_levels", "mind_affecting"], 20 = ["fear", "slippery_mind", "energy_drain", "negative_levels", "mind_affecting"] }
+
+[[classes]]
+id = "Anima Mage"
+name = "Anima Mage"
+zh_name = "魂灵法师"
+description = "Dual-progression prestige class combining 10/10 arcane spellcasting and 10/10 soul binding while exploiting bound vestiges for bonus spell slots, zero-level metamagic, and immediate-action casting."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Decipher Script", "Diplomacy", "Intimidate", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Religion)", "Knowledge (The Planes)"]
+page = 50
+requirements = [
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["SoulBindingEffectiveLevel"], expression = "ClassLevel_anima_20mage", source = { source = "Tome of Magic, p.50", reason = "Anima Mage advances Soul Binding level" } }, source = { source = "Tome of Magic, p.50", reason = "Anima Mage advances Soul Binding level" } },
+  { phase = "class", action = { action = "define_variable", name = "VestigeMetamagicUses", expression = "if(ClassLevel_anima_20mage>=9,3,if(ClassLevel_anima_20mage>=7,2,if(ClassLevel_anima_20mage>=5,1,0)))" }, source = { source = "tom_minmax", rule_id = "35e:tom_minmax:anima_mage:vestigemetamagicuses", reason = "Vestige Metamagic daily free metamagic uses" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Advances both Soul Binding and Arcane spellcasting.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Exploit Vestige, Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Forgo one bound vestige's abilities to gain an extra spell slot of your highest arcane spell level.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Vestigeagig (+1 initiative), Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Gain +1 bonus on initiative checks while bound to a vestige.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Continues dual Soul Binding and Arcane progression.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Vestige Metamagic 1/day, Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Suspend a bound vestige for 5 rounds to apply any metamagic feat you know to a spell without increasing its level or casting time (1/day).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Vestigeagig (+2 initiative), Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Initiative bonus while bound increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Vestige Metamagic 2/day, Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Vestige Metamagic uses increase to 2/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Continues dual Soul Binding and Arcane progression.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Vestige Metamagic 3/day, Vestigeagig (+3 initiative), Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Vestige Metamagic 3/day; initiative bonus increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Vestige Casting, Soul Binding +1, +1 Arcane Spellcaster Level", summary = "Cast any arcane spell as an immediate action 1/day by suspending a bound vestige for 5 rounds.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 5, name = "Vestige Metamagic", values = { daily_uses = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=7,2,1))" } },
+]
+
+[[classes]]
+id = "Knight of the Sacred Seal"
+name = "Knight of the Sacred Seal"
+zh_name = "圣印骑士"
+description = "Martial pact champion dedicated to a single patron vestige, combining full BAB, full Soul Binding progression, aligned weapon strikes, protective insight auras, and native outsider apotheosis."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Ride",
+  "Sense Motive",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN", "LE", "NE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { variable = { name = "SoulBindingEffectiveLevel", min = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["SoulBindingEffectiveLevel"], expression = "ClassLevel_knight_20of_20the_20sacred_20seal", source = { source = "Tome of Magic, p.55", reason = "Knight of the Sacred Seal advances Soul Binding level" } }, source = { source = "Tome of Magic, p.55", reason = "Knight of the Sacred Seal advances Soul Binding level" } },
+]
+page = 54
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gain proficiency with all simple and martial weapons, all armor, and all shields except tower shields." },
+  { level = 1, name = "Soul Binding", summary = "Stack Knight of the Sacred Seal levels with Binder levels for binding checks, vestige ability scaling, max vestige level, and simultaneous vestiges bound (5/5)." },
+  { level = 1, name = "Aligned Strike", summary = "Natural and wielded weapons count as aligned matching own moral/ethical alignment (or 1 chosen alignment if True Neutral) to overcome DR (Ex)." },
+  { level = 1, name = "Patron Vestige", summary = "Designate 1 previously bound vestige as patron: never risk a poor pact with it; supernatural class features require maintaining an active pact with the patron vestige (Su). Paladins may freely multiclass with this class." },
+  { level = 2, name = "Vestige's Protection", summary = "Swift action (5-round cooldown): gain insight bonus equal to Cha bonus (min +1) to AC and Reflex saves for 1 round (Su)." },
+  { level = 3, name = "Vestige's Protection Aura", summary = "Vestige's Protection also applies to all designated adjacent allies (Su)." },
+  { level = 4, name = "Vestige's Power", summary = "Swift action (5-round cooldown): gain +2 Str, +2 Con, +10 ft. base land speed, and +4 bonus on Will saves for 1 round (Su)." },
+  { level = 5, name = "Apotheosis", summary = "Creature type becomes Outsider (Native) and gain DR 10/magic (Su)." },
+  { level = 5, name = "Vestige's Surge", summary = "1/day immediately reuse a patron vestige ability, Vestige's Protection, or Vestige's Power without waiting 5 rounds (Su)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Scion of Dantalion"
+name = "Scion of Dantalion"
+zh_name = "丹塔利昂后裔"
+description = "Imperial heir bound effortlessly to the Star Emperor Dantalion, wielding accelerated telepathy, swift awe, mind-dazing thought projection, blinding starlight glare, and move-action thought travel."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Speak Language",
+]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "name", value = "Half-Elf" }, { kind = "name", value = "Half-Orc" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { variable = { name = "SoulBindingEffectiveLevel", min = 10 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["SoulBindingEffectiveLevel"], expression = "ClassLevel_scion_20of_20dantalion", source = { source = "Tome of Magic, p.59", reason = "Scion of Dantalion advances Soul Binding level" } }, source = { source = "Tome of Magic, p.59", reason = "Scion of Dantalion advances Soul Binding level" } },
+]
+page = 58
+features = [
+  { level = 1, name = "Soul Binding", summary = "Stack Scion of Dantalion levels with Binder levels for binding checks, vestige ability scaling, max vestige level, and simultaneous vestiges bound (5/5)." },
+  { level = 1, name = "Favored of Dantalion", summary = "Automatically succeed on binding checks with Dantalion and freely suppress or display his sign (adding 1 chimeric torso face per class level) (Ex)." },
+  { level = 1, name = "Scholarship of Dantalion", summary = "1/day per class level, reroll a just-made Knowledge check and abide by the second result (Su)." },
+  { level = 2, name = "Improved Read Thoughts", summary = "Gain surface thoughts on the 1st round of concentration when using Dantalion's read thoughts (5-round cooldown) (Su)." },
+  { level = 2, name = "Swift Awe of Dantalion", summary = "Activate Awe of Dantalion as a swift action instead of a move action (5-round cooldown) (Su)." },
+  { level = 3, name = "Overwhelming Thoughts", summary = "Standard action against a target whose thoughts you are reading: Will save (DC 10 + 1/2 effective Binder level + Cha mod) or dazed 1d4 rounds while maintaining thought reading as a move action (Su)." },
+  { level = 4, name = "Dantalion's Glare", summary = "Standard action while displaying Dantalion's sign: 30-ft. cone of starlight blinds creatures for 1d4 rounds (Fort DC 10 + 1/2 effective Binder level + Cha mod negates) (Su)." },
+  { level = 4, name = "Improved Thought Travel", summary = "Use Dantalion's thought travel ability as a move action instead of a standard action (Su)." },
+  { level = 5, name = "Read Multiple Thoughts", summary = "Target up to Cha mod creatures (min 2) simultaneously within 5 ft./effective Binder level when using Dantalion's read thoughts (Su)." },
+]
+
+[[classes]]
+id = "Tenebrous Apostate"
+name = "Tenebrous Apostate"
+zh_name = "暗影叛教者"
+description = "Nihilistic divine-pact theurge eternally bound to Tenebrous, advancing divine spellcasting and Soul Binding 4/5 while channeling destructive/healing void energy, incorporeal shadow form, and cones of pure void."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { variable = { name = "SoulBindingEffectiveLevel", min = 7 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_variable", names = ["SoulBindingEffectiveLevel"], expression = "max(ClassLevel_tenebrous_20apostate-1,0)", source = { source = "Tome of Magic, p.63", reason = "Tenebrous Apostate advances Soul Binding at levels 2-5" } }, source = { source = "Tome of Magic, p.63", reason = "Tenebrous Apostate advances Soul Binding at levels 2-5" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tenebrous Apostate", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Dodge", source = { source = "Tome of Magic, p.64", reason = "Visage of the Dead" } } }, source = { source = "Tome of Magic, p.64", reason = "Visage of the Dead" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tenebrous Apostate", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Tome of Magic, p.64", reason = "Visage of the Dead" } } }, source = { source = "Tome of Magic, p.64", reason = "Visage of the Dead" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tenebrous Apostate", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Circumstance", source = { source = "Tome of Magic, p.64", reason = "Visage of the Dead" } } }, source = { source = "Tome of Magic, p.64", reason = "Visage of the Dead" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+page = 63
+features = [
+  { level = 1, name = "Eternal Bondage", summary = "Permanently bound to Tenebrous without needing daily summoning rituals (may still roll daily binding check to negate influence; cannot replace Tenebrous with another vestige) (Ex)." },
+  { level = 1, name = "Tenebrous's Rebuke", summary = "Expend a Tenebrous turn attempt to deal 1d6 damage/effective turning level to all undead within 30 ft. (Will DC 10 + turning level + Cha mod half), or expend a rebuke attempt to heal undead within 30 ft. for 1d6/turning level (Su)." },
+  { level = 2, name = "Soul Binding", summary = "Advance effective Binder level for Soul Binding at levels 2nd through 5th (4/5)." },
+  { level = 2, name = "Spellcasting", summary = "Advance spells per day, caster level, and spells known in a previous divine spellcasting class at levels 2nd through 5th (4/5)." },
+  { level = 2, name = "Visage of the Dead", summary = "Gain +1 dodge bonus to AC, +1 circumstance bonus on Escape Artist and Intimidate checks, and mindless undead treat you as undead unless attacked or commanded (Su)." },
+  { level = 3, name = "Destroy/Empower Undead", summary = "Standard action: expend 2 turn or rebuke attempts simultaneously to deal or heal double Tenebrous's Rebuke dice against mindless undead within 30 ft. (Su)." },
+  { level = 4, name = "Umbral Body", summary = "1/day become incorporeal darkness (as umbral body mystery) for up to 2 rounds/class level (dismissible as swift action; 5-round cooldown afterward) (Su)." },
+  { level = 5, name = "Blast of the Void", summary = "1/day expend a turn or rebuke attempt to unleash a 30-ft. cone dealing 1d8 damage/effective turning level to all living creatures (Su)." },
+]
+
+[[classes]]
+id = "Witch Slayer"
+name = "Witch Slayer"
+zh_name = "猎巫者"
+description = "Full-BAB inquisitorial hunter of binders and possessed creatures, armed with Smite Spirit Sharer, Mettle, possession-sensing auras, Slippery Mind, and swift-action Momentary Disjunction."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 2 } },
+]
+page = 67
+features = [
+  { level = 1, name = "Smite Spirit Sharer", summary = "1/day per class level, add Cha bonus (if positive) to melee attack roll and +class level damage against a vestige-bound binder or possessed creature (Su). Paladins may freely multiclass with this class." },
+  { level = 2, name = "Mettle", summary = "Successful Fortitude or Will saves against effects with partial/reduced save outcomes negate the effect completely (Su)." },
+  { level = 3, name = "Locate Possession", summary = "Concentrate 1 full round to sense possessing minds in a 60-ft. cone, and a 2nd full round to pinpoint possessed hosts (possessors with HD > character level get Will DC 10 + class level + Cha mod to resist for 24 hours) (Su)." },
+  { level = 4, name = "Slippery Mind", summary = "Attempt a second saving throw 1 round later if affected by an enchantment spell or effect (Ex)." },
+  { level = 5, name = "Momentary Disjunction", summary = "Swift action (5-round cooldown): target within 30 ft. must pass Will save (DC 20 + Cha mod) or lose all spellcasting, spell-like, and supernatural abilities for 1 round as if in an antimagic field (Su)." },
+]
+
+# ==============================================================================
+# Vestiges (32 — 1st through 8th Level, pp. 18–49)
+# ==============================================================================
+
+# --- 1st-Level Vestiges (5) ---
+
+[[vestiges]]
+id = "Amon"
+name = "Amon, The Void Before the Altar"
+level = 1
+binding_dc = 20
+special_requirement = "Cannot bind Amon while already bound to Chupoclops, Eurynome, Karsus, or Leraje."
+sign = "Curling ram's horns grow from your temples."
+influence = "Surly and irritable; must resist even beneficial spells cast by worshipers of deities of fire, law, or the sun."
+granted_abilities = ["Darkvision 60 ft.", "Fire Breath", "Ram Attack"]
+summary = "Grants darkvision 60 ft., a curling horn gore natural attack (1d6 + 1.5x Str, +1d8 on a charge), and a 10-ft./level line of fire breath (max 50 ft.) dealing 1d6/effective Binder level fire damage (Reflex half, 5-round cooldown)."
+page = 20
+
+[[vestiges]]
+id = "Aym"
+name = "Aym, Queen Avarice"
+level = 1
+binding_dc = 15
+sign = "Three-pointed star brand appears on your left palm or forehead."
+influence = "Stingy and greedy over party wealth, yet compelled to give at least one coin to every dwarf met within 10 rounds of learning their name."
+granted_abilities = ["Dwarven Step", "Halo of Fire", "Improved Sunder", "Medium Armor Proficiency", "Resistance to Fire 10", "Ruinous Attack"]
+summary = "Grants medium armor proficiency, full movement speed in medium/heavy armor, fire resistance 10, at-will 1d6 melee fire shield, Improved Sunder, and double melee damage to objects (counting as adamantine vs. DR at EBL 10+)."
+page = 24
+
+[[vestiges]]
+id = "Leraje"
+name = "Leraje, The Green Herald"
+level = 1
+binding_dc = 15
+special_requirement = "Break an elf-crafted arrow on the seal; cannot bind Leraje while bound to Amon."
+sign = "Skin becomes sallow, sickly, and pockmarked."
+influence = "Quiet and unassuming; cannot attack any elf or creature of elven blood."
+granted_abilities = ["Hide Bonus", "Low-Light Vision", "Precise Shot", "Ricochet", "Weapon Proficiency (Bows)"]
+summary = "Grants +4 competence bonus on Hide checks, low-light vision (or enhanced range), proficiency with composite/regular shortbows and longbows (+1 attack if already proficient), Precise Shot, and standard-action Ricochet ranged attacks hitting two adjacent foes."
+page = 38
+
+[[vestiges]]
+id = "Naberius"
+name = "Naberius, The Grinning Hound"
+level = 1
+binding_dc = 15
+special_requirement = "Must possess at least 4 ranks in Bluff, any Knowledge skill, or any Profession skill."
+sign = "Voice deepens into a gravelly, houndlike growl."
+influence = "Delights in cleverness and speechmaking; must deliver a speech whenever presented with a stage, podium, or talking stick."
+granted_abilities = ["Disguise Self", "Faster Ability Healing", "Naberius's Skills", "Persuasive Words", "Silver Tongue"]
+summary = "Grants at-will disguise self, healing 1 point of ability damage per round and 1 point of ability drain per hour, untrained use of Cha-mod trained-only skills, command (5-round cooldown), and taking 10 or zero-penalty rushed Diplomacy and Bluff checks."
+page = 41
+
+[[vestiges]]
+id = "Ronove"
+name = "Ronove, The Iron Maiden"
+level = 1
+binding_dc = 15
+special_requirement = "Seal must be drawn in soil beneath the open sky."
+sign = "Facial flesh freezes into a fixed smile (good pact) or frown (poor pact)."
+influence = "Constantly driven to prove competence and forbidden from consuming food, beverages, or potions while bound."
+granted_abilities = ["Cold Iron and Magic Attacks", "Far Hand", "Feather Fall", "Ronove's Fists", "Sprint"]
+summary = "Grants +10 ft. enhancement to land speed, continuous feather fall, monk-like Improved Unarmed Strike scaling with effective Binder level, magic (and cold iron at EBL 7+) melee/natural DR bypass, and swift-action telekinetic Far Hand."
+page = 44
+
+# --- 2nd-Level Vestiges (4) ---
+
+[[vestiges]]
+id = "Dahlver-Nar"
+name = "Dahlver-Nar, The Tortured One"
+level = 2
+binding_dc = 17
+special_requirement = "Spill a drop of your own blood in the center of the seal."
+sign = "Several teeth sprout through your scalp."
+influence = "Oscillates between apathy and obsession; cannot perform tasks requiring more than 1 round of concentration."
+granted_abilities = ["Mad Soul", "Maddening Moan", "Natural Armor", "Shield Self"]
+summary = "Grants natural armor bonus equal to 1/2 Con mod, immunity to Wisdom damage/drain, madness, insanity, and confusion, a 30-ft. Maddening Moan dazing foes for 1 round (Will negates, 5-round cooldown), and Shield Self splitting damage 50/50 with a creature in close range (Will negates)."
+page = 27
+
+[[vestiges]]
+id = "Haagenti"
+name = "Haagenti, Mother of Minotaurs"
+level = 2
+binding_dc = 17
+special_requirement = "Must be Large or larger, or able to speak Giant."
+sign = "Posture hunches with exaggerated, coarse-haired bulk."
+influence = "Ashamed of grace or beauty and defers to minotaurs over allies unless attacked."
+granted_abilities = ["Confusing Touch", "Immunity to Transformation", "Shield Proficiency", "Weapon Proficiency (Axes)"]
+summary = "Grants proficiency with battleaxe, greataxe, handaxe, throwing axe, and all shields (including tower shields), immunity to polymorph/petrification/transmutation form changes, and a melee touch attack confusing targets for rounds equal to 1/2 EBL (Will negates, 5-round cooldown)."
+page = 33
+
+[[vestiges]]
+id = "Malphas"
+name = "Malphas, The Turnfeather"
+level = 2
+binding_dc = 15
+sign = "Teeth and tongue turn pitch black."
+influence = "Infatuated by any kind gesture and compelled to coat weapons with poison whenever available."
+granted_abilities = ["Bird's Eye Viewing", "Invisibility", "Poison Use", "Sudden Strike"]
+summary = "Grants an at-will scouting dove/raven sensory link, safe Poison Use, +1d6 Sudden Strike (+1d6 per 4 EBL), and invisibility lasting 1 round/EBL (action improves from full-round to standard at 5th, move at 10th, swift at 15th; 5-round cooldown after ending)."
+page = 39
+
+[[vestiges]]
+id = "Savnok"
+name = "Savnok, The Instigator"
+level = 2
+binding_dc = 20
+special_requirement = "Snap an arrow or crossbow bolt at the start of the ritual."
+sign = "A broken arrowhead rests visibly beneath your skin."
+influence = "Stubbornly refuses to remove any worn armor, shield, or AC-boosting item."
+granted_abilities = ["Call Armor", "Heavy Armor Proficiency", "Move Ally", "Savnok's Armor"]
+summary = "Grants Heavy Armor Proficiency, full-round summoning of masterwork full plate upgrading up to +4 heavy fortification full plate by EBL 20, DR 1/piercing (+1 per 4 EBL; magic and piercing at EBL 13+), and 5-round-cooldown Move Ally position-swapping."
+page = 46
+
+# --- 3rd-Level Vestiges (4) ---
+
+[[vestiges]]
+id = "Andromalius"
+name = "Andromalius, The Repentant Rogue"
+level = 3
+binding_dc = 20
+special_requirement = "Hold two dice and a coin during the ritual, which vanish until the pact ends."
+sign = "Hands sprout extra digits (24 fingers total)."
+influence = "Impish prankster who refuses to steal items, utter falsehoods to allies, or let observed crimes go unpunished."
+granted_abilities = ["Jester's Mirth", "Locate Item", "See the Unseen", "Sense Trickery", "Sneak Attack"]
+summary = "Grants at-will see invisibility, +4 bonus on Sense Motive, Appraise, Sleight of Hand, and Spot vs. disguises, continuous locate object within 100 ft., +2d6 Sneak Attack (+1d6 per 5 EBL above 5th), and 5-round-cooldown Tasha's hideous laughter."
+page = 23
+
+[[vestiges]]
+id = "Focalor"
+name = "Focalor, Prince of Tears"
+level = 3
+binding_dc = 20
+special_requirement = "Seal must be surrounded by water or drawn with salt/tears."
+sign = "Eyes weep tears continuously regardless of mood."
+influence = "Melancholy and compelled to utter a brief lament over every creature slain."
+granted_abilities = ["Aura of Sadness", "Focalor's Breath", "Lightning Strike", "Water Breathing"]
+summary = "Grants continuous water breathing, an adjacent Aura of Sadness imposing -2 on foes' attacks, saves, and skill checks, at-will single-target 3d6 (+1d6 per 3 EBL above 5th) Lightning Strike (Reflex half), and a 5-round-cooldown blinding breath cone/water cloud."
+page = 31
+
+[[vestiges]]
+id = "Karsus"
+name = "Karsus, Hubris in the Blood"
+level = 3
+binding_dc = 25
+special_requirement = "Cannot bind Karsus while bound to Amon; must recite the ritual with imperious authority."
+sign = "Minor cuts bleed disproportionately whenever activating magic."
+influence = "Haughty and refuses to make Diplomacy checks when Bluff or Intimidate can be used instead."
+granted_abilities = ["Heavy Magic", "Karsus's Senses", "Karsus's Touch", "Karsus's Will"]
+summary = "Grants continuous detect magic, +2 bonus on saves DCs of magic items you activate, automatic spell-trigger activation (wands/staffs) as a Wizard of your effective Binder level, and a melee touch targeted dispel magic (5-round cooldown)."
+page = 37
+
+[[vestiges]]
+id = "Paimon"
+name = "Paimon, The Dancer"
+level = 3
+binding_dc = 20
+sign = "One side of your mouth stretches wider than the other."
+influence = "Bold and lascivious; must dance whenever hearing music."
+granted_abilities = ["Dance of Death", "Paimon's Blades", "Paimon's Dexterity", "Paimon's Skills", "Uncanny Dodge", "Whirlwind Attack"]
+summary = "Grants +4 Dexterity, +4 bonus on Tumble and Perform (dance) checks (usable untrained), rapier and short sword proficiency plus Weapon Finesse with both, Uncanny Dodge, Whirlwind Attack, and 5-round-cooldown Dance of Death moving up to speed while attacking each passed foe once."
+page = 43
+
+# --- 4th-Level Vestiges (5) ---
+
+[[vestiges]]
+id = "Agares"
+name = "Agares, Truth Betrayed"
+level = 4
+binding_dc = 22
+special_requirement = "Draw the seal in earth or unworked stone."
+sign = "Cough small clouds of ash and dust when speaking."
+influence = "Speaks only unvarnished, literal truth and never attempts Bluff checks."
+granted_abilities = ["Earth and Air Mastery", "Earthshaking Step", "Elemental Companion", "Fear Immunity", "True Speech"]
+summary = "Grants fear immunity, universal spoken/understood Truespeech-like tongues, +1 attack/damage against grounded foes (-4 vs. airborne), a summoned earth elemental companion scaling from Small to Huge with EBL, and 5-round-cooldown 10-ft. knockdown Earthshaking Step."
+page = 19
+
+[[vestiges]]
+id = "Andras"
+name = "Andras, The Gray Knight"
+level = 4
+binding_dc = 22
+sign = "Two vestigial gray-feathered owl wings sprout from your shoulders."
+influence = "Emotionally detached; must drop weapons and withdraw from any combat lasting more than 10 rounds."
+granted_abilities = ["Mount", "Saddle Sure", "Smite Good or Evil", "Sow Discord", "Sure Blows", "Weapon Proficiency"]
+summary = "Grants proficiency with greatsword, lance, longsword, and rapier, Improved Critical with wielded weapons, +8 Ride bonus, a summoned heavy warhorse mount with saddle, 5-round-cooldown Smite Good or Evil (+Cha attack, +EBL damage), and 5-round-cooldown Sow Discord compelling an enemy to strike its ally."
+page = 22
+
+[[vestiges]]
+id = "Buer"
+name = "Buer, Grandmother Huntress"
+level = 4
+binding_dc = 20
+special_requirement = "Seal must be drawn outdoors."
+sign = "Feet transform into cloven goat hooves (boots reshape harmlessly)."
+influence = "Occasional momentary memory lapses and refuses to make the first attack against any animal or magical beast."
+granted_abilities = ["Buer's Grandmotherly Care", "Buer's Knowledge", "Delay Diseases and Poisons", "Fast Healing", "Healing Gift", "Track"]
+summary = "Grants personal disease/poison immunity and a 30-ft. aura delaying poison/disease on allies, fast healing 1 (2 at EBL 13+), +4 Heal and Knowledge (nature) plus Track, and touch healing of 1d8+5 (at-will 1 hp or 5-round cooldown full cure)."
+page = 26
+
+[[vestiges]]
+id = "Eurynome"
+name = "Eurynome, Mother of the Material"
+level = 4
+binding_dc = 21
+special_requirement = "Cannot bind Eurynome while bound to Amon."
+sign = "Tiny mossy, stony horns crown your brow."
+influence = "Distrusts humanoids' motives while treating animals with gentle kinship."
+granted_abilities = ["Animal Friend", "Damage Reduction", "Eurynome's Maul", "Poison Blood", "Water Walk"]
+summary = "Grants DR 2/lawful, continuous water walk, peaceful wild empathy/attitude with animals, acidic/poisonous blood splashing melee attackers for 1d6 damage, and a summoned Large +1/+2/+3 warhammer wieldable one- or two-handed without size penalty."
+page = 30
+
+[[vestiges]]
+id = "Tenebrous"
+name = "Tenebrous, The Shadow That Was"
+level = 4
+binding_dc = 21
+special_requirement = "Perform the ritual between sunset and sunrise in shadowy illumination or darkness."
+sign = "Body casts a chill, detached shadow at odd angles to light sources."
+influence = "Bleakly nihilistic and never performs acts of self-sacrifice."
+granted_abilities = ["Deeper Darkness", "See in Darkness", "Touch of the Void", "Turn/Rebuke Undead", "Vessel of Emptiness"]
+summary = "Grants perfect vision in magical/natural darkness, controllable deeper darkness aura, Flicker-like 50% miss chance reaction 1/day (+1 per 4 EBL above 7th), Turn or Rebuke Undead at effective Cleric level = EBL (once every 5 rounds!), and 5-round-cooldown cold/untyped Touch of the Void (+1d8 per 4 EBL)."
+page = 47
+
+# --- 5th-Level Vestiges (5) ---
+
+[[vestiges]]
+id = "Acererak"
+name = "Acererak, The Devourer"
+level = 5
+binding_dc = 25
+special_requirement = "Place a gem worth at least 100 gp inside the seal during the ritual (not consumed)."
+sign = "A faceted gem replaces one of your teeth."
+influence = "Hungers for arcane/undead lore and personal autonomy; never willingly submits to charm or compulsion."
+granted_abilities = ["Detect Undead", "Hide from Undead", "Lich's Energy Immunity", "Paralyzing Touch", "Speak with Dead", "Undead Healing"]
+summary = "Grants immunity to cold and electricity, negative-energy healing as undead, continuous detect undead, at-will speak with dead, 5-round-cooldown hide from undead, and 5-round-cooldown Paralyzing Touch (Fort negates paralysis for up to EBL rounds)."
+page = 18
+
+[[vestiges]]
+id = "Balam"
+name = "Balam, The Bitter Angel"
+level = 5
+binding_dc = 25
+special_requirement = "Inflict 1 point of slashing damage upon yourself as a blood offering during the ritual."
+sign = "Voice sounds eerily hollow and eyes never blink."
+influence = "Humorless and refuses to enter any temple or consecrated shrine without first defacing a holy icon."
+granted_abilities = ["Balam's Cunning", "Icy Glare", "Prescience", "Weapon Finesse"]
+summary = "Grants Weapon Finesse, +1 insight bonus per 4 EBL on AC, Reflex saves, and initiative, at-will 2d6 cold gaze attack within 30 ft. (Will negates), and 5-round-cooldown Prescience rerolling any d20 attack, save, or skill check before results are announced."
+page = 25
+
+[[vestiges]]
+id = "Dantalion"
+name = "Dantalion, The Star Emperor"
+level = 5
+binding_dc = 25
+sign = "A chimeric vestigial face appears on your torso, opening starry eyes and mouth when abilities activate."
+influence = "Regal and aloof; insists on leading group decisions and refuses subordinate roles."
+granted_abilities = ["Awe of Dantalion", "Dantalion Knows", "Read Thoughts", "Thought Travel"]
+summary = "Grants +8 bonus on all Knowledge checks, at-will surface Read Thoughts (Will negates), move-action Awe of Dantalion preventing foes from attacking you for 1 round (5-round cooldown), and standard-action line-of-sight Thought Travel dimension door up to 5 ft./EBL (5-round cooldown)."
+page = 28
+
+[[vestiges]]
+id = "Geryon"
+name = "Geryon, The Deposed Lord"
+level = 5
+binding_dc = 25
+special_requirement = "Must have at least 4 ranks in Knowledge (The Planes) or researched Baatorian lore."
+sign = "Four extra eyes circle your head beneath your hair."
+influence = "Fiercely loyal to trusted companions and utterly merciless toward traitors."
+granted_abilities = ["Acidic Gaze", "All-Around Vision", "See in Darkness", "Swift Flight"]
+summary = "Grants +4 Search and Spot with immunity to flanking, perfect vision in magical darkness, at-will 2d6 acid gaze within 30 ft. (Ref negates), and swift-action 1-round flight at your land speed (5-round cooldown)."
+page = 32
+
+[[vestiges]]
+id = "Otiax"
+name = "Otiax, The Key to the Gate"
+level = 5
+binding_dc = 25
+sign = "Shadowy vents at your wrists and collarbones exhale wisps of mist."
+influence = "Compelled to unlock every locked door, chest, fetter, or cage encountered unless allies physically restrain you."
+granted_abilities = ["Air Mastery", "Combat Reflexes", "Concealing Mist", "Open/Close", "Unlock"]
+summary = "Grants Combat Reflexes, continuous 20% Concealing Mist, Air Mastery (+1 attack/damage vs. airborne foes) plus two 10-ft.-reach slam air-buffets (1d4+Str), at-will ranged open/close, and at-will touch knock."
+page = 42
+
+# --- 6th-Level Vestiges (5) ---
+
+[[vestiges]]
+id = "Chupoclops"
+name = "Chupoclops, Harbinger of Forever"
+level = 6
+binding_dc = 25
+special_requirement = "Cannot bind Chupoclops while bound to Amon; maintain complete silence after speaking his title."
+sign = "One eye turns milky, dead white."
+influence = "Fatalistic pessimist who cannot voluntarily use Aid Another."
+granted_abilities = ["Aura of Despair", "Ethereal Watcher", "Ghost Touch", "Pounce", "Soulsense", "Poison Bite"]
+summary = "Grants 10-ft. lifesense/soulsense, ghost touch on all melee/natural attacks, Pounce on charges, a primary bite natural attack (1d8/1d6 + poison 1d4 Str/1d4 Str), a 10-ft. -2 Aura of Despair, and 5-round-cooldown Ethereal Watcher jaunt while remaining motionless."
+page = 26
+
+[[vestiges]]
+id = "Haures"
+name = "Haures, The Dreaming Duke"
+level = 6
+binding_dc = 25
+sign = "Fingers bend backward at unnatural joints when relaxed."
+influence = "Nocturnal eccentric who converses aloud with imaginary phantoms."
+granted_abilities = ["Accessible Mind", "Incorporeal Movement", "Major Image", "Phantasmal Killer"]
+summary = "Grants mind blank mental immunity, move-action Incorporeal Movement while moving, at-will major image (1 active illusion), and 5-round-cooldown phantasmal killer."
+page = 35
+
+[[vestiges]]
+id = "Ipos"
+name = "Ipos, Prince of Fools"
+level = 6
+binding_dc = 26
+special_requirement = "Scratch the seal using a cold iron blade or rod."
+sign = "Fingernails elongate into blackened, iron-hard talons."
+influence = "Cruelly inquisitive and refuses to share planar knowledge without extracting a favor or payment."
+granted_abilities = ["Cold Iron Claws", "Energy Resistance 15", "Planar Attenuation", "Rend", "True Seeing"]
+summary = "Grants two cold-iron magic claw attacks (1d6+Str) with Rend (2d6 + 1.5x Str), Planar Attenuation immunity to hostile planar traits, Aura of Blindness/Fearless Sight or continuous true seeing (5-round pulse), and energy resistance 15 to acid, cold, electricity, fire, or sonic."
+page = 36
+
+[[vestiges]]
+id = "Shax"
+name = "Shax, Warden of the Winds"
+level = 6
+binding_dc = 26
+special_requirement = "Burn bird feathers and fish scales in the center of the seal."
+sign = "Skin turns pale, bloated bluish-white like a drowned corpse."
+influence = "Fiercely possessive of personal belongings; never lends or gives away equipment."
+granted_abilities = ["Freedom of Movement", "Immunity to Electricity", "Shax's Storm", "Storm Strike", "Swim"]
+summary = "Grants electricity immunity, Swim speed equal to land speed, continuous freedom of movement, melee +1d6 electricity + 1d6 sonic Storm Strike, and 5-round-cooldown gust of wind/cyclone blast."
+page = 47
+
+[[vestiges]]
+id = "Zagan"
+name = "Zagan, Duke of Disappointment"
+level = 6
+binding_dc = 25
+special_requirement = "Cannot bind Zagan while bound to Haagenti."
+sign = "Faint serpentine scales and a musky reptilian odor cling to your skin."
+influence = "Contrarian who taunts foes and challenges authority figures."
+granted_abilities = ["Aversion", "Constrict", "Grapple Bonus", "Improved Grab", "Scent", "Snake Bane"]
+summary = "Grants Scent, Improved Grapple (+4 additional grapple bonus at EBL 16+), Constrict (1d8 + 1.5x Str), reptilian/serpent bane (+2 attack, +2d6 damage), and 5-round-cooldown Aversion compelling a foe within 30 ft. to stay 20+ ft. away (Will negates)."
+page = 48
+
+# --- 7th-Level Vestiges (2) ---
+
+[[vestiges]]
+id = "Eligor"
+name = "Eligor, Dragon's Slayer"
+level = 7
+binding_dc = 30
+sign = "Patches of multicolored dragon scales cover your hands and neck."
+influence = "Brooding loner who prioritizes attacking dragons and dragonblood foes above all other targets."
+granted_abilities = ["Chromatic Strike", "Eligor's Resilience", "Eligor's Strength", "Heavy Armor Proficiency", "Ride Bonus", "Spirited Charge"]
+summary = "Grants Heavy Armor Proficiency, +4 Strength, +5 natural armor, +8 Ride with Spirited Charge, and swift-action Chromatic Strike adding +2d6 acid, cold, electricity, or fire damage to melee attacks."
+page = 29
+
+[[vestiges]]
+id = "Marchosias"
+name = "Marchosias, King of Killers"
+level = 7
+binding_dc = 30
+special_requirement = "Seal must be illuminated by open firelight."
+sign = "Eyes glow like orange embers and wisps of smoke curl from your skin."
+influence = "Strict assassin's honor: never betrays an employer or breaks a sworn contract."
+granted_abilities = ["Death Attack", "Fiery Retribution", "Resistance to Fire and Cold 10", "Silent and Sure", "Smoke Form"]
+summary = "Grants +16 competence bonus on Hide and Move Silently, cold and fire resistance 10, Assassin-style Death Attack (3-round study, Fort negates death/paralysis), 2d6 fire retribution vs. melee attackers, and 5-round-cooldown gaseous Smoke Form with Sneak Attack delivery."
+page = 40
+
+# --- 8th-Level Vestiges (2) ---
+
+[[vestiges]]
+id = "Halphax"
+name = "Halphax, Angel in the Angle"
+level = 8
+binding_dc = 32
+special_requirement = "Scatter iron filings around the perimeter of the seal."
+sign = "Tiny iron splinters work their way harmlessly out of your skin."
+influence = "Compulsively critiques structural flaws in fortifications and refuses to damage buildings or walls."
+granted_abilities = ["Cornerstone's Mien", "Damage Reduction 10/adamantine", "Imprison", "Iron Wall", "Secure Shelter"]
+summary = "Grants DR 10/adamantine, +8 Knowledge (architecture and engineering), at-will Leomund's secure shelter, 5-round-cooldown wall of iron, and 5-round-cooldown melee touch imprisonment (Will negates; 1 active prisoner at a time)."
+page = 34
+
+[[vestiges]]
+id = "Orthos"
+name = "Orthos, Sovereign of the Howling Dark"
+level = 8
+binding_dc = 35
+special_requirement = "Illuminate the seal with a lit torch or lantern, which Orthos extinguishes upon manifestation."
+sign = "A phantom breeze perpetually rustles your hair and garments."
+influence = "Speaks only in eerie whispers or thunderous roars, never normal conversational volume."
+granted_abilities = ["Blindsight 30 ft.", "Displacement", "Whirlwind Breath", "Whispering Wind"]
+summary = "Grants blindsight 30 ft., continuous 50% displacement miss chance (suppressible), at-will whispering wind, and 5-round-cooldown 60-ft. cone Whirlwind Breath dealing 1d6/EBL piercing/bludgeoning wind damage plus knockdown and pushback (Fort/Ref partial)."
+page = 42
+
+# ==============================================================================
+# Pact Magic Feats (19 — Chapter 1, pp. 72–75)
+# ==============================================================================
+
+[[feats]]
+id = "Bind Vestige"
+name = "Bind Vestige"
+feat_types = ["General"]
+requirements = [
+  { not = { variable = { name = "SoulBindingEffectiveLevel", min = 1 } } },
+]
+summary = "Non-binder only: bind one 1st-level vestige for 24 hours as a 1st-level Binder, gaining a single specified granted ability from the Bind Vestige table."
+page = 72
+
+[[feats]]
+id = "Defense Against the Supernatural"
+name = "Defense Against the Supernatural"
+feat_types = ["General", "Pact"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Gain a +1 insight bonus on saving throws against supernatural abilities."
+page = 73
+
+[[feats]]
+id = "Empower Supernatural Ability"
+name = "Empower Supernatural Ability"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { character_level = { min = 6 } },
+]
+summary = "1/day increase all variable numeric effects of one supernatural ability by +50% (requires possessing a supernatural ability; taking multiple times grants extra daily uses)."
+page = 73
+
+[[feats]]
+id = "Enlarge Supernatural Ability"
+name = "Enlarge Supernatural Ability"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { character_level = { min = 4 } },
+]
+summary = "1/day double the range (or double cone/line/emanation dimensions if non-touch) of one supernatural ability."
+page = 73
+
+[[feats]]
+id = "Expel Vestige"
+name = "Expel Vestige"
+feat_types = ["General", "Pact"]
+summary = "1/day perform a binding check against a currently bound vestige's DC to expel it early and bind a replacement vestige (-10 penalty on the replacement binding check for 24 hours)."
+page = 73
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Extend Supernatural Ability"
+name = "Extend Supernatural Ability"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { character_level = { min = 4 } },
+]
+summary = "1/day double the duration of one non-instantaneous, non-permanent supernatural ability."
+page = 73
+
+[[feats]]
+id = "Favored Vestige"
+name = "Favored Vestige"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { variable = { name = "SoulBindingEffectiveLevel", min = 1 } },
+]
+summary = "Choose one vestige: treat your effective Binder level as +1 higher when resolving abilities granted by that vestige."
+page = 74
+
+[[feats]]
+id = "Favored Vestige Focus"
+name = "Favored Vestige Focus"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored Vestige" }], excluded = [], min_count = 1 } },
+]
+summary = "Add +1 to the saving throw DCs of all abilities granted by one chosen Favored Vestige."
+page = 74
+
+[[feats]]
+id = "Ignore Special Requirements"
+name = "Ignore Special Requirements"
+feat_types = ["General", "Pact"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { variable = { name = "SoulBindingEffectiveLevel", min = 1 } },
+]
+summary = "Ignore all special ritual requirements (such as time of day, race/skill gates, or conflicting vestige bans) when summoning vestiges."
+page = 74
+
+[[feats]]
+id = "Improved Bind Vestige"
+name = "Improved Bind Vestige"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Bind Vestige" }], excluded = [], min_count = 1 } },
+  { not = { variable = { name = "SoulBindingEffectiveLevel", min = 1 } } },
+]
+summary = "Bind one vestige of up to 3rd level (as a 5th-level Binder) via Bind Vestige, gaining the single granted ability listed for that vestige."
+page = 73
+
+[[feats]]
+id = "Improved Binding"
+name = "Improved Binding"
+feat_types = ["General", "Pact"]
+summary = "Treat your effective Binder level as 2 higher specifically for determining the highest-level vestige you can bind."
+page = 74
+requirements = [
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify_variable", names = ["SoulBindingEffectiveLevel"], expression = "2", source = { source = "Tome of Magic, p.74", reason = "Improved Binding +2 effective Binder level for max vestige qualification" } }, source = { source = "Tome of Magic, p.74", reason = "Improved Binding +2 effective Binder level for max vestige qualification" } },
+]
+
+[[feats]]
+id = "Practiced Binder"
+name = "Practiced Binder"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Bind Vestige" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Gain a second vestige-granted ability (per the Practiced Binder table) when binding a vestige via Bind Vestige."
+page = 74
+
+[[feats]]
+id = "Rapid Pact Making"
+name = "Rapid Pact Making"
+feat_types = ["General", "Pact"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { variable = { name = "SoulBindingEffectiveLevel", min = 1 } },
+]
+summary = "1/day draw a vestige's seal and complete the binding ritual as a full-round action (without provoking AoOs) instead of taking 1 minute."
+page = 74
+
+[[feats]]
+id = "Rapid Recovery"
+name = "Rapid Recovery"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored Vestige" }], excluded = [], min_count = 1 } },
+]
+summary = "Recharge 5-round-cooldown abilities of one chosen Favored Vestige in 4 rounds instead of 5 rounds."
+page = 74
+
+[[feats]]
+id = "Skilled Pact Making"
+name = "Skilled Pact Making"
+feat_types = ["General", "Pact"]
+requirements = [
+  { base_save = { save = "Will", min = 4 } },
+  { variable = { name = "SoulBindingEffectiveLevel", min = 1 } },
+]
+summary = "Gain a +4 bonus on all binding checks made to seal pacts with vestiges."
+page = 74
+
+[[feats]]
+id = "Sudden Ability Focus"
+name = "Sudden Ability Focus"
+feat_types = ["General", "Pact"]
+repeatable = true
+summary = "1/day add +2 to the saving throw DC of any single supernatural attack you activate."
+page = 74
+
+[[feats]]
+id = "Supernatural Crusader"
+name = "Supernatural Crusader"
+feat_types = ["General", "Pact"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Gain +1 insight bonus on attack and weapon damage rolls against any creature that has used a supernatural attack against you earlier in the same encounter."
+page = 75
+
+[[feats]]
+id = "Supernatural Opportunist"
+name = "Supernatural Opportunist"
+feat_types = ["General", "Pact"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Supernatural Crusader" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 4 } },
+]
+summary = "Foes activating a supernatural ability within your threatened area provoke an attack of opportunity from you."
+page = 75
+
+[[feats]]
+id = "Widen Supernatural Ability"
+name = "Widen Supernatural Ability"
+feat_types = ["General", "Pact"]
+repeatable = true
+requirements = [
+  { character_level = { min = 8 } },
+]
+summary = "1/day increase the burst, emanation, line, or spread area of one supernatural ability by +100%."
+page = 75
+
+# ==============================================================================
+# Pact Vancian Spell (1 — p. 54)
+# ==============================================================================
+
+[[spells]]
+id = "Vestigewrack"
+name = "Vestigewrack"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 2, Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F (300 gp sacrificial dagger/kukri); 1 std; 20-ft.-radius emanation; 1 round/level (D); Fortitude/Will negates, SR Yes. Inflicts -2 on attacks, damage, skills, and saves on up to 1 incorporeal creature/level (and 1d4 rounds after leaving), while granting corporeal pact users +2 on binding checks in the area."
+page = 54
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, xp_cost = 0, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 round/level (D)", instantaneous = false, discharged = false, ranged_touch = false, hit_point_damage = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+# ==============================================================================
+# Pact Magic Items (37 — pp. 76–79)
+# ==============================================================================
+
+[[equipment]]
+id = "Chime of Suppression"
+name = "Chime of Suppression"
+cost_gp = 3800.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 76
+summary = "Strike chime (standard action): suppresses vestige abilities and spirit possession on creatures within 30 ft. with effective Binder level or HD <= 10 for 1d4 rounds (Will DC 15 negates). Moderate abjuration; CL 7th."
+
+[[equipment]]
+id = "Implements of Binding"
+name = "Implements of Binding"
+cost_gp = 1530.0
+weight_lb = 10.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 76
+summary = "Silvered ritual kit (knife, chalks, incense, iron bowl) granting a +2 circumstance bonus on binding checks when used during the full 1-minute ritual. Faint conjuration; CL 3rd."
+
+[[equipment]]
+id = "Soul Lens"
+name = "Soul Lens"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 76
+summary = "Crystal lens held during a binding ritual: reroll a failed binding check 1/day and keep the second result. Moderate divination; CL 9th."
+
+[[equipment]]
+id = "Seal of the Spirit"
+name = "Seal of the Spirit"
+cost_gp = 6000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Single-use/activated engraved wafer imprinted with one specific vestige's seal, allowing any user to bind that vestige once for 24 hours as an item-CL Binder. Moderate conjuration; CL varies."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Acererak)"
+name = "Teeth of Dahlver-Nar (Acererak)"
+cost_gp = 10800.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Acererak's sign): grants continuous hide from undead (Will DC 17) as Acererak's vestige power without Soul Binding."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Agares)"
+name = "Teeth of Dahlver-Nar (Agares)"
+cost_gp = 43200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Agares's sign): grants Earthshaking Step (10-ft. knockdown tremor, Ref DC 16, 5-round cooldown) as Agares."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Amon)"
+name = "Teeth of Dahlver-Nar (Amon)"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Amon's ram horns): grants darkvision 60 ft. while implanted."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Andras)"
+name = "Teeth of Dahlver-Nar (Andras)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Andras's owl wings): grants Sow Discord (Will DC 16, 5-round cooldown) compelling a foe to attack an adjacent ally."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Andromalius)"
+name = "Teeth of Dahlver-Nar (Andromalius)"
+cost_gp = 43000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Andromalius's 24 digits): grants continuous see invisibility and Sense Trickery (+4 Sense Motive/Spot vs. illusion and disguise)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Aym)"
+name = "Teeth of Dahlver-Nar (Aym)"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Aym's star brand): grants Dwarven Step (normal speed in medium/heavy armor) and Ruinous Attack (double melee damage vs. objects)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Balam)"
+name = "Teeth of Dahlver-Nar (Balam)"
+cost_gp = 43200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Balam's unblinking gaze): grants Prescience (reroll 1 d20 check every 5 rounds)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Buer)"
+name = "Teeth of Dahlver-Nar (Buer)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Buer's hooves): grants immunity to poison and disease plus 30-ft. aura delaying poison and disease on allies."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Chupoclops)"
+name = "Teeth of Dahlver-Nar (Chupoclops)"
+cost_gp = 32760.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Chupoclops's dead white eye): grants ghost touch on all melee and natural attacks."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Dahlver-Nar)"
+name = "Teeth of Dahlver-Nar (Dahlver-Nar)"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays scalp teeth): grants Shield Self damage-sharing link with one creature within 30 ft. (Will DC 14 negates)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Dantalion)"
+name = "Teeth of Dahlver-Nar (Dantalion)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays Dantalion's torso face): grants at-will Read Thoughts (Will DC 17 negates)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Eligor)"
+name = "Teeth of Dahlver-Nar (Eligor)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays dragon scales): grants +4 natural armor bonus to AC as Eligor's Resilience."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Eurynome)"
+name = "Teeth of Dahlver-Nar (Eurynome)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays mossy horns): grants continuous water walk."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Focalor)"
+name = "Teeth of Dahlver-Nar (Focalor)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays weeping eyes): grants continuous water breathing."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Geryon)"
+name = "Teeth of Dahlver-Nar (Geryon)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays four extra eyes): grants All-Around Vision (+4 Search and Spot; cannot be flanked)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Haagenti)"
+name = "Teeth of Dahlver-Nar (Haagenti)"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays hunched bulk): grants Immunity to Transformation (polymorph, petrification, and involuntary form changes)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Halphax)"
+name = "Teeth of Dahlver-Nar (Halphax)"
+cost_gp = 55000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays iron splinters): grants DR 10/adamantine."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Haures)"
+name = "Teeth of Dahlver-Nar (Haures)"
+cost_gp = 30240.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays backward-bending fingers): grants Accessible Mind (mind blank immunity)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Ipos)"
+name = "Teeth of Dahlver-Nar (Ipos)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays iron talons): grants two 1d6 cold-iron claw attacks and Rend (2d6 + 1.5x Str)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Karsus)"
+name = "Teeth of Dahlver-Nar (Karsus)"
+cost_gp = 16200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 77
+summary = "Set inside mouth (displays bleeding cuts): grants Heavy Magic (+2 to save DCs of magic items you activate)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Leraje)"
+name = "Teeth of Dahlver-Nar (Leraje)"
+cost_gp = 21600.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays sallow pockmarked skin): grants Ricochet ranged attacks hitting two adjacent targets."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Malphas)"
+name = "Teeth of Dahlver-Nar (Malphas)"
+cost_gp = 10080.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays black teeth and tongue): grants Bird's Eye Viewing scouting dove/raven."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Marchosias)"
+name = "Teeth of Dahlver-Nar (Marchosias)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays ember eyes): grants Smoke Form gaseous transformation (5-round cooldown)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Naberius)"
+name = "Teeth of Dahlver-Nar (Naberius)"
+cost_gp = 10800.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays gravelly voice): grants Silver Tongue (take 10 and zero-penalty rushed Bluff/Diplomacy checks)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Orthos)"
+name = "Teeth of Dahlver-Nar (Orthos)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays phantom breeze): grants at-will whispering wind."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Otiax)"
+name = "Teeth of Dahlver-Nar (Otiax)"
+cost_gp = 10800.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays misty vents): grants Concealing Mist (continuous 20% concealment)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Paimon)"
+name = "Teeth of Dahlver-Nar (Paimon)"
+cost_gp = 16000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays stretched grin): grants Dance of Death tumbling multi-target strike (5-round cooldown)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Ronove)"
+name = "Teeth of Dahlver-Nar (Ronove)"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays frozen smile): grants Sprint (+10 ft. enhancement to base land speed) and continuous feather fall."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Savnok)"
+name = "Teeth of Dahlver-Nar (Savnok)"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays subcutaneous arrowhead): grants Move Ally position swap within 15 ft. (5-round cooldown)."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Shax)"
+name = "Teeth of Dahlver-Nar (Shax)"
+cost_gp = 10080.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays drowned-blue skin): grants continuous freedom of movement."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Tenebrous)"
+name = "Teeth of Dahlver-Nar (Tenebrous)"
+cost_gp = 5400.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays detached shadow): grants Deeper Darkness controllable illumination aura and See in Darkness."
+
+[[equipment]]
+id = "Teeth of Dahlver-Nar (Zagan)"
+name = "Teeth of Dahlver-Nar (Zagan)"
+cost_gp = 16200.0
+weight_lb = 0.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 78
+summary = "Set inside mouth (displays scaly patches): grants Constrict (1d8 + 1.5x Str) and Improved Grapple."
+
+[[equipment]]
+id = "Vestige Phylactery"
+name = "Vestige Phylactery"
+cost_gp = 15000.0
+weight_lb = 5.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Pact"]
+page = 79
+summary = "Ornate reliquary box storing one pre-bound vestige indefinitely until opened by the binder to swap into an active soul binding slot as a standard action. Strong conjuration; CL 12th."
+
+# ==============================================================================
+# Pact Magic Races & Monsters (4 — pp. 80–89)
+# ==============================================================================
+
+[[races]]
+id = "Karsite"
+name = "Karsite"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { CON = 2, CHA = 2 }
+favored_class = "Binder"
+playability = "playable"
+level_adjustment = 2
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Spellcasting Inability (Ex)" }, source = { source = "Tome of Magic, p.84", reason = "Karsite cannot cast arcane or divine spells" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Draining Attacks (Su)" }, source = { source = "Tome of Magic, p.84", reason = "Karsite melee hit suppresses magic item 1 round (Will DC 10 + 1/2 HD + Cha mod)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Healing (Su)" }, source = { source = "Tome of Magic, p.84", reason = "Heal 2 hp per spell level when SR blocks a spell" } },
+]
+summary = "Medium Humanoid (Human) descended from Karsus. +2 Con, +2 Cha; DR 5/magic; SR 10 + class levels; Spell Healing (heals 2 hp/spell level when SR negates a spell); Magic Draining Attacks (melee hit suppresses target's magic item 1 round, Will DC 10 + 1/2 HD + Cha mod); proficient with light/medium armor and martial weapons; cannot cast arcane or divine spells (can use Pact, Shadow, Truename, or Psionics). Favored class: Binder; LA +2."
+page = 84
+
+[[races]]
+id = "Deathshead"
+name = "Deathshead"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 6, INT = 6, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.80", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.80", reason = "Natural armor" } },
+]
+summary = "Medium Undead (CR 7; climb 20 ft., fly 30 ft. good). Severed giant head animated via dark Shax pacts, walking on prehensile hair. Attacks: bite (1d8+3) and 2 hair slams; dominate person (Sp), fearsome cackle, SR 18, DR 5/bludgeoning and magic, undead traits."
+page = 80
+
+[[races]]
+id = "Murder of Crows"
+name = "Murder of Crows"
+size = "T"
+speed_feet = 10
+creature_type = "Magical Beast"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 6, INT = -6, WIS = 4, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+summary = "Tiny Magical Beast (Swarm) linked to Malphas (CR 2; fly 40 ft. average; Space/Reach 10 ft./0 ft.). Swarm attack (1d6 plus blinding eye-peck, Ref DC 15 negates blindness) and distraction (Fort DC 13). Half damage from slashing and piercing weapons; swarm traits."
+page = 86
+
+[[races]]
+id = "Tooth Beast"
+name = "Tooth Beast"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 2, CON = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Tome of Magic, p.88", reason = "Natural armor" } } }, source = { source = "Tome of Magic, p.88", reason = "Natural armor" } },
+]
+summary = "Large Magical Beast spawned from Dahlver-Nar's madness (CR 5; Space/Reach 10 ft./5 ft.). Eyeless beast armored in rows of snapping teeth: bite (2d6+5) and 2 claws (1d6+2), Tooth Skin (deals 1d6 piercing damage to melee/grapple attackers), blindsight 60 ft., immunity to sight/gaze effects, DR 5/bludgeoning."
+page = 88

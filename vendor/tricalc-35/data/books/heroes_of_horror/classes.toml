@@ -1,0 +1,560 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Heroes of Horror — Base & Prestige Classes (Ch. 5, pp. 82–118)
+# ==============================================================================
+
+# --- Base Classes (2) ---
+
+[[classes]]
+id = "Archivist"
+name = "Archivist"
+zh_name = "秘卷学者"
+description = "Scholarly 9-level prepared divine spellcaster recording Cleric and any divine scroll spells into a prayerbook (Int-based eligibility/save DCs, Wis-based bonus slots), wielding Dark Knowledge monster-lore tactics, Lore Mastery, Still Mind, and bonus feats."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "TYPE.Craft", "Decipher Script", "Diplomacy", "Gather Information", "Heal", "TYPE.Knowledge", "TYPE.Profession", "Search", "Spellcraft"]
+page = 82
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Decipher Script", expression = "if(ClassLevel_archivist>=2,2,0)", source = { source = "heroes_of_horror", reason = "Lore Mastery +2 Decipher Script" } }, source = { source = "heroes_of_horror", reason = "Lore Mastery +2 Decipher Script" } },
+  { phase = "class", action = { action = "define_variable", name = "DarkKnowledgeUses", expression = "3+floor(ClassLevel_archivist/3)" }, source = { source = "hoh_archivist", rule_id = "35e:hoh_archivist:archivist:darkknowledgeuses", reason = "Dark Knowledge daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "ArchivistLoreMasteryBonus", expression = "if(ClassLevel_archivist>=17,6,if(ClassLevel_archivist>=9,4,if(ClassLevel_archivist>=2,2,0)))" }, source = { source = "hoh_archivist", rule_id = "35e:hoh_archivist:archivist:archivistloremasterybonus", reason = "Lore Mastery bonus" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Decipher Script", expression = "if(ClassLevel_archivist>=2,2,0)", source = { source = "hoh_archivist", rule_id = "35e:hoh_archivist:archivist:skill.decipher_script", reason = "Lore Mastery +2 Decipher Script" } }, source = { source = "hoh_archivist", rule_id = "35e:hoh_archivist:archivist:skill.decipher_script", reason = "Lore Mastery +2 Decipher Script" } },
+]
+feat_pools = [
+  { id = "archivist_bonus_feat", name = "Archivist Bonus Feat", levels = [10, 20], allowed_types = ["Metamagic", "ItemCreation"] },
+]
+features = [
+  { level = 1, anchor = "dark_knowledge_tactics", name = "Dark Knowledge (Tactics) 3/day", summary = "Ex: Move action (3/day + 1/day per 3 levels) rolls DC 15 Knowledge against aberrations (Dungeoneering), elementals/outsiders (The Planes), magical beasts (Arcana), or undead (Religion) within 60 ft. for 1 min: allies gain +1 attack (+2 at check 25+, +3 at check 35+)." },
+  { level = 1, name = "Dark Knowledge (Tactics) 3/day, Prayerbook, Scribe Scroll", summary = "Dark Knowledge (Ex) 3/day: Knowledge check (DC 15) grants allies +1 to +3 bonus on attack rolls against aberrations, elementals, magical beasts, outsiders, or undead. Prepares divine spells from a prayerbook and gains Scribe Scroll.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "archivist_proficiencies" },
+  { level = 1, anchor = "prayerbook_casting", name = "Prayerbook & Divine Spellcasting", summary = "Prepares divine spells from a prayerbook (starts with all 0-level Cleric spells + 3 + Int mod 1st-level Cleric spells; gains 2 free Cleric spells per new level and can transcribe any divine scroll). Minimum Int = 10 + spell level and save DC = 10 + spell level + Int mod; bonus daily slots use Wisdom." },
+  { level = 1, anchor = "scribe_scroll", name = "Scribe Scroll", summary = "Gain Scribe Scroll as a bonus feat at 1st level." },
+  { level = 2, name = "Lore Mastery", summary = "Gains +2 bonus on Decipher Script checks and +2 bonus on a chosen Knowledge skill.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "lore_mastery_2" },
+  { level = 3, name = "Dark Knowledge 4/day", summary = "Dark Knowledge uses increase to 4/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Still Mind", summary = "+2 bonus on saving throws against enchantment spells and effects.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "still_mind" },
+  { level = 5, name = "Dark Knowledge (Puissance)", summary = "Dark Knowledge can grant allies within 60 ft +1 to +3 on saving throws against target creature's abilities.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "dark_knowledge_puissance" },
+  { level = 6, name = "Dark Knowledge 5/day", summary = "Dark Knowledge uses increase to 5/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Lore Mastery", summary = "Gains +2 bonus on an additional Knowledge skill.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "lore_mastery_7" },
+  { level = 8, name = "Dark Knowledge (Foe)", summary = "Dark Knowledge can add +1d6 to +3d6 bonus weapon damage against target creature types.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "dark_knowledge_foe" },
+  { level = 9, name = "Dark Knowledge 6/day", summary = "Dark Knowledge uses increase to 6/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Bonus Feat", summary = "Select a metamagic, item creation, or Knowledge-related bonus feat.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "bonus_feat_10" },
+  { level = 11, name = "Dark Knowledge (Dread Secret)", summary = "Dark Knowledge can daze a target creature for 1 round (DC 25 provides stun on high check margins).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "dark_knowledge_dread_secret" },
+  { level = 12, name = "Dark Knowledge 7/day", summary = "Dark Knowledge uses increase to 7/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 13, name = "Lore Mastery", summary = "Gains +2 bonus on an additional Knowledge skill.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "lore_mastery_13" },
+  { level = 14, name = "Dark Knowledge (Foreknowledge)", summary = "Dark Knowledge grants allies +1 to +3 insight bonus to AC against target creatures.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "dark_knowledge_foreknowledge" },
+  { level = 15, name = "Dark Knowledge 8/day", summary = "Dark Knowledge uses increase to 8/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 17, name = "Lore Mastery", summary = "Gains +2 bonus on an additional Knowledge skill.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "lore_mastery_17" },
+  { level = 18, name = "Dark Knowledge 9/day", summary = "Dark Knowledge uses increase to 9/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 20, name = "Bonus Feat", summary = "Select a metamagic, item creation, or Knowledge-related bonus feat.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "bonus_feat_20" },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 2] },
+  { level = 2, slots = [4, 3] },
+  { level = 3, slots = [4, 3, 2] },
+  { level = 4, slots = [4, 4, 3] },
+  { level = 5, slots = [4, 4, 3, 2] },
+  { level = 6, slots = [4, 5, 4, 3] },
+  { level = 7, slots = [4, 5, 4, 3, 2] },
+  { level = 8, slots = [4, 5, 5, 4, 3] },
+  { level = 9, slots = [4, 5, 5, 4, 3, 2] },
+  { level = 10, slots = [4, 5, 5, 5, 4, 3] },
+  { level = 11, slots = [4, 5, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [4, 5, 5, 5, 5, 4, 3] },
+  { level = 13, slots = [4, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 14, slots = [4, 5, 5, 5, 5, 5, 4, 3] },
+  { level = 15, slots = [4, 5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 16, slots = [4, 5, 5, 5, 5, 5, 5, 4, 3] },
+  { level = 17, slots = [4, 5, 5, 5, 5, 5, 5, 4, 3, 2] },
+  { level = 18, slots = [4, 5, 5, 5, 5, 5, 5, 5, 4, 3] },
+  { level = 19, slots = [4, 5, 5, 5, 5, 5, 5, 5, 4, 4] },
+  { level = 20, slots = [4, 5, 5, 5, 5, 5, 5, 5, 5, 5] },
+]
+[classes.magic]
+save_dc_ability = "INT"
+bonus_feats = [
+  { level = 1, feat = "Scribe Scroll" },
+]
+list_access = [
+  { at_level = 1, list = "Cleric", divine_unless_on = [] },
+  { at_level = 1, list = "Druid", divine_unless_on = [] },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Dark Knowledge", values = { tactics_bonus = "1" }, daily_uses = "3+floor(CLASSLEVEL/3)", classification = { kind = "extraordinary", source = "Heroes of Horror p.83" } },
+  { at_level = 2, name = "Lore Mastery", values = { bonus = "if(CLASSLEVEL>=17,6,if(CLASSLEVEL>=9,4,2))", knowledge_choices = "1+if(CLASSLEVEL>=7,1,0)+if(CLASSLEVEL>=13,1,0)+if(CLASSLEVEL>=17,1,0)" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.84" } },
+  { at_level = 4, name = "Still Mind", values = { enchantment_save_bonus = "2" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.84" } },
+]
+
+[[classes]]
+id = "Dread Necromancer"
+name = "Dread Necromancer"
+zh_name = "怖死灵师"
+description = "Fixed-list Cha-based spontaneous 9-level arcane necromancer casting in light armor and wielding Charnel Touch, Rebuke Undead, Negative Energy Burst, Undead Mastery, fiendish/undead familiars, Lich Body DR, and 20th-level Lich Transformation."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Decipher Script", "Disguise", "Hide", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "TYPE.Profession", "Spellcraft"]
+page = 84
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+]
+features = [
+  { level = 1, anchor = "charnel_touch", name = "Charnel Touch", summary = "Su: At-will melee touch (max 1/round) deals 1d8 + 1 per 4 class levels negative energy damage to living foes, or heals undead for 1 + 1 per 4 class levels HP (deliverable via Spectral Hand)." },
+  { level = 1, name = "Charnel Touch; Rebuke Undead; Light Armor; One Martial Weapon", summary = "", anchor = "dn_proficiencies" },
+  { level = 1, anchor = "rebuke_undead", name = "Rebuke Undead", summary = "Su: Rebuke or command undead (3 + Cha mod)/day as an evil Cleric of equal class level." },
+  { level = 1, anchor = "dn_spells", name = "Spontaneous Necromantic Spellcasting", summary = "Spontaneously casts Cha-based arcane spells (1st–9th level, no cantrips), automatically knowing every spell on the Dread Necromancer list upon unlocking each spell level." },
+  { level = 2, name = "Lich Body DR 2 / bludgeoning and magic", summary = "", anchor = "lich_body_2" },
+  { level = 3, name = "Negative Energy Burst 1/day", summary = "", anchor = "negative_energy_burst" },
+  { level = 4, name = "Advanced Learning; Mental Bastion +2", summary = "", anchor = "advanced_learning_4" },
+  { level = 4, anchor = "mental_bastion_4", name = "Mental Bastion +2", summary = "Ex: +2 bonus on saving throws against sleep, stunning, paralysis, poison, and disease (+4 at L14)." },
+  { level = 5, name = "Fear Aura", summary = "", anchor = "fear_aura" },
+  { level = 6, name = "Scabrous Touch 1/day", summary = "", anchor = "scabrous_touch" },
+  { level = 7, name = "Lich Body DR 4; Improved Familiar", summary = "", anchor = "summon_familiar" },
+  { level = 8, name = "Advanced Learning; Negative Energy Burst 2/day; Undead Mastery", summary = "", anchor = "undead_mastery" },
+  { level = 9, name = "Negative Energy Resistance +4", summary = "", anchor = "negative_energy_resistance" },
+  { level = 10, name = "Light Fortification 25%", summary = "", anchor = "light_fortification" },
+  { level = 11, name = "Lich Body DR 6; Scabrous Touch 2/day", summary = "" },
+  { level = 12, name = "Advanced Learning; Enervating Touch", summary = "", anchor = "enervating_touch" },
+  { level = 13, name = "Negative Energy Burst 3/day", summary = "" },
+  { level = 14, name = "Mental Bastion +4", summary = "" },
+  { level = 15, name = "Lich Body DR 8", summary = "" },
+  { level = 16, name = "Advanced Learning; Scabrous Touch 3/day", summary = "" },
+  { level = 17, name = "Enervating Touch improved; Fortification 50%", summary = "" },
+  { level = 18, name = "Negative Energy Burst 4/day", summary = "" },
+  { level = 19, name = "Craft Wondrous Item", summary = "", anchor = "craft_wondrous_item" },
+  { level = 20, name = "Advanced Learning; Humanoid Lich Transformation", summary = "", anchor = "lich_transformation" },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 3] },
+  { level = 2, slots = [0, 4] },
+  { level = 3, slots = [0, 5] },
+  { level = 4, slots = [0, 6, 3] },
+  { level = 5, slots = [0, 6, 4] },
+  { level = 6, slots = [0, 6, 5, 3] },
+  { level = 7, slots = [0, 6, 6, 4] },
+  { level = 8, slots = [0, 6, 6, 5, 3] },
+  { level = 9, slots = [0, 6, 6, 6, 4] },
+  { level = 10, slots = [0, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [0, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [0, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [0, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [0, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [0, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [0, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [0, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [0, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [0, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [0, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+[classes.magic]
+knows_entire_list = true
+first_spell_level = 1
+turning_from_level = 1
+turning_mode = "rebuke"
+advanced_learning = { levels = [4, 8, 12, 16, 20], lists = ["Cleric", "Wizard"], schools = ["Necromancy"] }
+armored_casting = { light_from_level = 1, medium_from_level = 21, light_shield = false }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+bonus_feats = [
+  { level = 19, feat = "Craft Wondrous Item" },
+]
+feature_values = [
+  { at_level = 1, name = "Charnel Touch", values = { damage_d8 = "1", damage_flat = "floor(CLASSLEVEL/4)", undead_healing = "1+floor(CLASSLEVEL/4)", range_feet = "0", per_round = "1", dice = "1", flat = "floor(CLASSLEVEL/4)" }, resolution = { kind = "vitality", energy = "negative", self_only = false, touch = true, dice_sides = 8, save = "none", points = false, cap_half = false }, classification = { kind = "supernatural", source = "Heroes of Horror p.86" } },
+  { at_level = 2, name = "Lich Body", values = { damage_reduction = "if(CLASSLEVEL>=15,8,if(CLASSLEVEL>=11,6,if(CLASSLEVEL>=7,4,2)))" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.86" } },
+  { at_level = 3, name = "Negative Energy Burst", values = { damage_d4 = "CLASSLEVEL", radius_feet = "5", will_dc = "10+floor(CLASSLEVEL/2)+CHA", dice = "CLASSLEVEL", flat = "0", save_dc = "10+floor(CLASSLEVEL/2)+CHA" }, daily_uses = "1+floor((CLASSLEVEL-3)/5)", resolution = { kind = "vitality", energy = "negative", self_only = false, touch = false, radius_feet = 5, dice_sides = 4, save = "will", points = false, cap_half = false }, classification = { kind = "supernatural", source = "Heroes of Horror p.86" } },
+  { at_level = 4, name = "Mental Bastion", values = { sleep_stun_poison_paralysis_disease_save_bonus = "if(CLASSLEVEL>=14,4,2)" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.86" } },
+  { at_level = 5, name = "Fear Aura", values = { will_dc = "10+floor(CLASSLEVEL/2)+CHA", radius_feet = "5", successful_save_immunity_hours = "24" }, resolution = { kind = "fear_aura", radius_feet = 5 }, classification = { kind = "supernatural", source = "Heroes of Horror p.86" } },
+  { at_level = 6, name = "Scabrous Touch", values = { initial_fortitude_dc = "10+floor(CLASSLEVEL/2)+CHA" }, daily_uses = "1+floor((CLASSLEVEL-6)/5)", classification = { kind = "supernatural", source = "Heroes of Horror p.86" } },
+  { at_level = 8, name = "Undead Mastery", values = { created_str_enhancement = "4", created_dex_enhancement = "4", created_hp_per_hd = "2", animate_dead_control_hd = "(4+max(CHA,0))*CLASSLEVEL", control_undead_hd = "(2+max(CHA,0))*CLASSLEVEL" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.87" } },
+  { at_level = 9, name = "Negative Energy Resistance", values = { save_bonus = "4" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.87" } },
+  { at_level = 10, name = "Fortification", values = { percent = "if(CLASSLEVEL>=17,50,25)" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.87" } },
+  { at_level = 12, name = "Enervating Touch", values = { negative_levels_per_touch = "2", removal_save_dc = "10+floor(CLASSLEVEL/2)+CHA" }, daily_uses = "if(CLASSLEVEL>=17,CLASSLEVEL,floor(CLASSLEVEL/2))", classification = { kind = "supernatural", source = "Heroes of Horror p.87" } },
+  { at_level = 20, name = "Lich Transformation", values = { rerolled_hit_die = "12", constitution_score_removed = "1", phylactery_gp = "0", phylactery_xp = "0" }, classification = { kind = "extraordinary", source = "Heroes of Horror p.87" } },
+]
+diseases = [
+  { name = "Blinding Sickness", dc = 16, damage = { STR = 4 }, blindness = true, drain = false },
+  { name = "Cackle Fever", dc = 16, damage = { WIS = 6 }, blindness = false, drain = false },
+  { name = "Filth Fever", dc = 12, damage = { DEX = 3, CON = 3 }, blindness = false, drain = false },
+  { name = "Mindfire", dc = 12, damage = { INT = 4 }, blindness = false, drain = false },
+  { name = "Red Ache", dc = 15, damage = { STR = 6 }, blindness = false, drain = false },
+  { name = "Shakes", dc = 13, damage = { DEX = 8 }, blindness = false, drain = false },
+  { name = "Slimy Doom", dc = 14, damage = { CON = 4 }, blindness = false, drain = true },
+]
+
+[[classes]]
+id = "Corrupt Avenger"
+name = "Corrupt Avenger"
+zh_name = "腐化复仇者"
+description = "10-level full-BAB d12 non-evil warrior channeling personal physical Corruption into Sworn Foe battle frenzy, Tainted Strikes, Charisma save protection, Frightful/Unnerving Fury, and 4-level light-armored prepared arcane spellcasting."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Diplomacy",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { total_bab = { min = 6 } },
+]
+page = 88
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Armored Casting (Light)", summary = "Gains no new weapon/armor proficiencies; casts Corrupt Avenger arcane spells in light armor without arcane spell failure (fallen ex-Paladins/ex-Rangers/ex-Druids/ex-Monks may trade lost features for Scarred Healing, Fiendish Summoning, and Undead Companion)." },
+  { level = 1, name = "Corrupt Avenger Spellcasting", summary = "Prepares 1st–4th level Corrupt Avenger and Corrupt spells from a spellbook (2 free spells at L1 and +2 per level; eligibility/bonus slots use 10 + Corruption score, save DC = 10 + spell level + Cha mod)." },
+  { level = 1, name = "Sworn Foe (+2) & Detect Sworn Foe", summary = "Ex/Sp: Select a specific monster species or organization: +2 Bluff/Listen/Sense Motive/Spot/Survival (+4 at L4, +6 at L7, +8 at L10), Detect Sworn Foe at will (as Detect Evil), and enter +2 Str/+2 Con frenzy for Corruption rounds upon facing Sworn Foe (Fortitude DC 15 + rounds afterward or +1 Corruption)." },
+  { level = 1, name = "Taint Suppression", summary = "Outward physical Corruption symptoms are replaced with internal corruption unless inside a tainted area (fading 1d4 days after leaving)." },
+  { level = 2, name = "Tainted Strike 1/day", summary = "Ex: Add 1/2 class level damage to one melee attack against a taint-susceptible creature (2/day at L6, 3/day at L10)." },
+  { level = 3, name = "Grim Resolve", summary = "Ex: Add Charisma bonus (if positive) to all saving throws (does not stack with Divine Grace or similar Cha-to-save bonuses)." },
+  { level = 4, name = "Sworn Foe (+4)", summary = "Skill bonus against Sworn Foe increases to +4." },
+  { level = 5, name = "Frightful Fury", summary = "Ex: Entering Sworn Foe fury forces enemies within 30 ft. to pass Will save (DC 10 + class level + Cha mod) or become shaken." },
+  { level = 6, name = "Tainted Strike 2/day", summary = "Tainted Strike usable twice per day." },
+  { level = 7, name = "Sworn Foe (+6)", summary = "Skill bonus against Sworn Foe increases to +6." },
+  { level = 9, name = "Unnerving Fury", summary = "Ex: Opponents within 30 ft. failing their Will save against Sworn Foe fury become unnerved (-4 penalty on attacks, saves, skill checks, and ability checks)." },
+  { level = 10, name = "Sworn Foe (+8) & Tainted Strike 3/day", summary = "Skill bonus against Sworn Foe reaches +8; Tainted Strike usable 3/day." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+save_dc_ability = "CHA"
+armored_casting = { light_from_level = 1, medium_from_level = 21, light_shield = false }
+entry_states = ["Moderate or greater physical Corruption; traumatic loss motivating a Sworn Foe"]
+
+[[classes]]
+id = "Death Delver"
+name = "Death Delver"
+zh_name = "探死者"
+description = "10-level death-obsessed survivor wielding 4-level Wis-based prepared divine spellcasting, Rebuke Undead, swift Deathsense, fear immunity, supernatural Death Ward, Cheat Death, and Nine Lives."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Gather Information",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Profession",
+  "Search",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { base_save = { save = "Will", min = 2 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Heal", is_type = false, min_ranks = 2 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 3 } },
+]
+page = 92
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Death Delver Divine Spellcasting", summary = "Prepares 1st–4th level Death Delver divine spells via 1 hour of nightly contemplation (Wis-based eligibility, bonus slots, and save DCs; 0-slot levels grant Wis bonus slots only)." },
+  { level = 1, name = "Deathsense & Rebuke Undead", summary = "Ex Deathsense: activate Deathwatch at will as a swift action. Su Rebuke Undead: rebuke/command undead (3 + Cha mod)/day, stacking with existing Rebuke Undead class levels." },
+  { level = 2, name = "Deadened Soul & Spontaneous Casting", summary = "Ex: Immunity to all fear effects; spontaneously convert prepared Death Delver spells into Cure spells (good), Inflict spells (evil), or permanently chosen Cure/Inflict (neutral)." },
+  { level = 3, name = "Death Ward 1/day", summary = "Su: Standard action bestows Death Ward for 1 hour/Death Delver level (2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Diehard", summary = "Gain Diehard as a bonus feat without needing its prerequisites." },
+  { level = 5, name = "Fear Aura 1/day", summary = "Su: 1/day project a 30-ft.-radius aura for class level rounds forcing enemies to pass Will save (DC 10 + class level + Cha mod) or suffer Fear." },
+  { level = 6, name = "Death Ward 2/day", summary = "Supernatural Death Ward usable twice per day." },
+  { level = 7, name = "Cheat Death", summary = "Ex: Automatically succeed on Fortitude saves against coup de grace death and massive damage trauma (still take normal HP damage)." },
+  { level = 8, name = "Mantle of Life", summary = "Su: Full-round action grants self and all allies within 60 ft. a +4 bonus on Will saves for 1 min/class level." },
+  { level = 9, name = "Death Ward 3/day", summary = "Supernatural Death Ward usable three times per day." },
+  { level = 10, name = "Nine Lives", summary = "Ex: Gain 9 non-replenishing bonus lives; whenever an attack, spell, or effect would kill you or reduce you to -10 HP or lower, expend 1 life to instead stabilize at -9 HP." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+prepared_entire_list = true
+turning_from_level = 1
+turning_mode = "rebuke"
+bonus_feats = [
+  { level = 4, feat = "Diehard" },
+]
+entry_states = ["Survived at least one near-death experience (dropped below 0 HP and lived)"]
+
+[[classes]]
+id = "Dread Witch"
+name = "Dread Witch"
+zh_name = "怖惧女巫"
+description = "5-level terror-master prestige class advancing spellcasting (4/5), boosting [Fear] save DCs, absorbing fear into bonus caster levels or free spell slots, and piercing fear immunity via Greater Master of Terror."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+page = 98
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Master of Terror & Unnatural Will", summary = "Ex: +1 save DC on all [Fear] spells (stacks with Spell Focus), add Bane and Doom to arcane spell list as 2nd-level spells, +2/class level bonus on Intimidate checks, and gain Unnatural Will as a bonus feat ignoring prerequisites." },
+  { level = 2, name = "Absorb Fear & Spells per Day (+1)", summary = "Su: Exposure to shaken/frightened/panicked effects (even if saved) grants +1/+2/+3 CL for up to Cha mod rounds OR 1 free 0th/1st/2nd-level spell cast within Cha mod rounds; +1 level of existing spellcasting class at L2–L5." },
+  { level = 3, name = "Fearful Empowerment 1/day", summary = "Su: 1/day (2/day at L5) add [Fear] descriptor to any spell with a visual manifestation, forcing targets to pass Will save (DC 10 + class level + Cha mod + Master of Terror) or be shaken 1d4 rounds." },
+  { level = 4, name = "Greater Master of Terror & Delay Fear", summary = "Ex/Su: [Fear] spell DC bonus rises to +2 and pierces fear immunity of any creature whose HD do not exceed your CL + 3; delay imposed fear onset up to Cha mod minutes, and 2/day delay own failed fear save by Cha mod rounds." },
+  { level = 5, name = "Horrific Aura, Reflective Fear & Fearful Empowerment 2/day", summary = "Su: 10-ft. shaken aura vs. <=6 HD (Will DC 10 + class level + Cha mod) or Cha mod/day melee touch panicking any HD (1d4+1 rds, shaken 1 rd on save, pierces fear immunity); any fear effect you save against reflects back onto its source." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Unnatural Will" },
+]
+entry_spells_any = ["Cause Fear", "Scare"]
+entry_states = ["Ability to cast both Cause Fear and Scare; failed at least one saving throw against a fear effect"]
+
+[[classes]]
+id = "Fiend-Blooded"
+name = "Fiend-Blooded"
+zh_name = "邪魔血脉"
+description = "10-level nongood humanoid spontaneous arcane prestige class advancing spellcasting (9/10), awakening fiendish ability boosts, cross-list Enchantment/Illusion/Necromancy/[Fire] spells known, energy resistances, Smiting Spell, and DR 10/magic."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blood Calls to Blood" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Eschew Materials" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+page = 102
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Fiendish Companion, Fiendish Heritage (+1 Natural Armor) & Spells per Day", summary = "Familiar may gain Fiendish template without shifting alignment (class levels stack for familiar); gain +1 natural armor; +1 existing arcane spellcasting level at L1–L9." },
+  { level = 2, name = "Fiendish Sorcery (1st Spell)", summary = "Add 1 Enchantment, Illusion, Necromancy, or [Fire] spell (from any arcane or divine list, up to max castable level) to spells known (repeats at L4, L6, L8, L10)." },
+  { level = 3, name = "Fiendish Heritage (+1 Cha) & Blood of Fiends (Poison)", summary = "Ex: Gain +1 Charisma, +1 on saves vs. poison, and reduce HP/ability damage from poison by 1 point." },
+  { level = 4, name = "Smiting Spell 1/day & Fiendish Sorcery (2nd Spell)", summary = "Su: Free action 1/day (2/day at L8) adds (Fiend-Blooded level + Cha mod) HP damage to a damaging spell; learn 2nd Fiendish Sorcery spell." },
+  { level = 5, name = "Fiendish Heritage (+1 Int)", summary = "Ex: Gain +1 Intelligence." },
+  { level = 6, name = "Blood of Fiends (Cold/Fire Resistance 5) & Fiendish Sorcery (3rd Spell)", summary = "Ex: Gain resistance to cold 5 and fire 5; learn 3rd Fiendish Sorcery spell." },
+  { level = 7, name = "Fiendish Heritage (+1 Dex)", summary = "Ex: Gain +1 Dexterity." },
+  { level = 8, name = "Smiting Spell 2/day & Fiendish Sorcery (4th Spell)", summary = "Smiting Spell usable 2/day; learn 4th Fiendish Sorcery spell." },
+  { level = 9, name = "Fiendish Heritage (+1 Con) & Blood of Fiends (Acid/Electricity Resistance 5)", summary = "Ex: Gain +1 Constitution and resistance to acid 5 and electricity 5." },
+  { level = 10, name = "Fiendish Exaltation & Fiendish Sorcery (5th Spell)", summary = "Ex: Gain +2 Strength, +1 Dexterity, +1 Constitution, +1 Intelligence, complete poison immunity, and DR 10/magic; learn 5th Fiendish Sorcery spell." },
+]
+[classes.magic]
+entry_states = ["Humanoid race (cannot already be Half-Fiend); casts 2nd-level arcane spells without preparation"]
+
+[[classes]]
+id = "Purifier of the Hallowed Doctrine"
+name = "Purifier of the Hallowed Doctrine"
+zh_name = "圣洁教义净魂师"
+description = "10-level sacred anti-taint crusader advancing divine spellcasting at odd levels (5/10), stacking Turn Undead and Lay on Hands, smiting/turning/curing Taint, maximizing offensive spells against tainted foes, and raising a Shield of Purity."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "TN"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Pure Soul" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Cleric", min_level = 1 } },
+      { kind = "class", value = { class_id = "Paladin", min_level = 4 } },
+    ], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 9, scope = "divine" },
+]
+page = 106
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Detect Taint, Aura of Purity, Turn Undead & Spells per Day (+1 Divine)", summary = "Use Detect Taint at will (Sp); radiate Aura of Purity (tainted creatures recognize you on DC 20 - class level Spot); stack class levels with Cleric/Paladin for Turn Undead; +1 divine spellcasting level at odd levels (1, 3, 5, 7, 9)." },
+  { level = 2, name = "Lay on Hands", summary = "Su: Heal class level x Cha bonus HP/day as a Paladin (stacks with Paladin levels)." },
+  { level = 3, name = "Smite Taint 1/day", summary = "Su: Smite tainted creatures (+Cha to attack, +class level damage; existing Smite Evil uses may also target taint; 2/day at L6, 3/day at L9)." },
+  { level = 4, name = "Aura of Sanctity (+2)", summary = "Su: Allies within 10 ft. gain +2 sacred bonus on saves against acquiring taint (+4 at L10)." },
+  { level = 5, name = "Turn Tainted", summary = "Su: Spend Turn Undead to turn any tainted creature as if it were an undead of (HD + 4)." },
+  { level = 6, name = "Purify Soul (1 pt) & Smite Taint 2/day", summary = "Su: Spend 1 Turn Undead attempt via touch to remove 1 point of Corruption or Depravity within current taint tier (2 pts at L8, 3 pts at L10; Fortitude/Will DC 10 + class level + Cha mod if unwilling; innately tainted monsters immune)." },
+  { level = 7, name = "Cleansing Flame 3/day", summary = "Su: 3/day spontaneously Maximize any offensive spell against tainted creatures at +0 spell slot adjustment (non-tainted targets take normal unmaximized effect)." },
+  { level = 8, name = "Shield of Purity & Purify Soul (2 pts)", summary = "Su: Spend 1 Turn Undead attempt to create a 10-ft.-radius barrier for Cha mod rounds (min 1) barring tainted creatures from entering and granting +6 sacred save bonus against distant tainted attacks." },
+  { level = 9, name = "Smite Taint 3/day", summary = "Smite Taint usable 3/day." },
+  { level = 10, name = "Aura of Sanctity (+4) & Purify Soul (3 pts)", summary = "Aura of Sanctity rises to +4; Purify Soul removes 3 points of Corruption or Depravity per touch." },
+]
+
+[[classes]]
+id = "Tainted Scholar"
+name = "Tainted Scholar"
+zh_name = "秽染学者"
+description = "10-level forbidden-lore arcanist advancing full arcane spellcasting (10/10), replacing key spellcasting ability scores with Depravity (bonus slots) and Corruption (save DCs), empowering spells with blood, and unlocking five Forbidden Secrets."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Spellcraft",
+]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 112
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Tainted Spellcasting, Blood Component, Taint Suppression & Spells per Day (+1 Arcane)", summary = "Su: +1 arcane spellcasting/invocation level at L1–L10; spell eligibility/bonus slots use (10 + Depravity) and save DCs = (10 + spell level + 1/2 Corruption); all arcane spells gain [Evil] and force Will save (DC 10 + spell level) or +1 Depravity; free-action 1 DR-bypassing self-damage grants +1 CL and covers <=1 gp material components; suppress external Corruption outside tainted areas; must pass Will DC (10 + Depravity) to multiclass out before L10." },
+  { level = 2, name = "Forbidden Secret (1st)", summary = "Learn 1 unique Secret whose threshold <= (class level + Depravity): Blooded Metamagic, Stanch, Death Knell (1/day Sp), Clarity of True Madness, Wholesome Corruption, Bloodseeking Spell (+1d6 dmg for 3 self-HP), Thicker Than Water (DR 1/piercing and slashing), Tainted Knowledge (bonus Tainted feat), Forbidden Arcana (+1 1st slot), or Greater Forbidden Arcana (+1 2nd slot)." },
+  { level = 3, name = "Lore", summary = "Ex: Roll lore checks (1d20 + class level + Int mod, or + Depravity score on horrific/tainted/forbidden topics) as Bardic Knowledge." },
+  { level = 4, name = "Forbidden Secret (2nd)", summary = "Learn a second distinct Secret." },
+  { level = 5, name = "Outre Lore 1/day", summary = "Sp: Use Contact Other Plane 1/day (if Int/Cha drops, pass Will DC [spell Int DC + 10] or gain +1 Depravity)." },
+  { level = 6, name = "Forbidden Secret (3rd)", summary = "Learn a third distinct Secret." },
+  { level = 7, name = "Aberrant Lore", summary = "Full-round concentration detects taint tier of creature/site within 60 ft.; 1-hour study identifies magic item/location properties (as Identify) or grants a vision of past horrific tainting events." },
+  { level = 8, name = "Forbidden Secret (4th)", summary = "Learn a fourth distinct Secret." },
+  { level = 9, name = "Heretical Lore 1/day", summary = "1/day petition planar fiends for an XP-free Limited Wish, gaining +1d3 Corruption, +1d3 Depravity, and an evil Geas/Quest obligation." },
+  { level = 10, name = "Forbidden Secret (5th)", summary = "Learn a fifth distinct Secret; may freely advance in other classes without Will save." },
+]
+[classes.magic]
+entry_states = ["Moderate or greater Depravity; ability to cast 1st-level arcane spells or use least invocations"]

@@ -1,0 +1,163 @@
+format = "gladius.module"
+
+# ==============================================================================
+# City of the Spider Queen (WotC 2002) — Appendix 1 Magic Items & Artifacts
+#
+# Cross-Book Canonical 3.5e Deduplication Notes (Omitted Reprints):
+#   - `Drow Poison` -> `dmg/magic_arms.toml` (`id = "Drow poison"`)
+#   - `Drow House Insignia` -> `races_of_faerun/spells_and_equipment.toml`
+#   - `Piwafwi (Lesser)` -> `races_of_faerun/spells_and_equipment.toml`
+#     (`id = "Lesser Piwafwi"`)
+#   - `Piwafwi (Greater)` -> `magic_item_compendium/items_wondrous_e_m.toml`
+#     (`id = "Greater Piwafwi"`)
+#   - `Ring of Silent Spells (Lesser)` -> `magic_item_compendium/items_rings_rods_staffs_sets.toml`
+#     (`id = "Ring of Silent Spells"`, covering spells of 3rd level or lower)
+#   - `Robe of Gentle Repose` -> `oriental_adventures/skills_feats_spells_items_monsters.toml`
+#   - `Spectral Dagger` -> `magic_item_compendium/items_armor_weapons_crystals.toml`
+# ==============================================================================
+
+[[equipment]]
+id = "Amulet of Dark Blessing"
+name = "Amulet of Dark Blessing"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "neck"
+summary = "Moderate necromancy, CL 12th. Iridescent black Underdark gemstone amulet (drow counterpart to an amulet of Laeral's tears) that bestows 24 temporary hit points on the wearer and crumbles to dust once those temporary hit points are expended."
+page = 129
+
+[[equipment]]
+id = "Claw of the Revenancer"
+name = "Claw of the Revenancer"
+cost_gp = 0.0
+weight_lb = 1.0
+armor_bonus = 5
+type_tags = ["Magic", "Artifact", "Wondrous", "Weapon", "Simple", "Melee", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "hands"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "AC.NaturalArmor", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "City of the Spider Queen, p.129", reason = "Claw of the Revenancer" } } }, source = { source = "City of the Spider Queen, p.129", reason = "Claw of the Revenancer natural armor" } },
+]
+summary = "Strong abjuration/necromancy, CL 20th (Minor Artifact of Kiaransalee). Silver-ringed gauntlet-bracelet counting as 1 ring, 1 glove, and 1 bracer (leaving the other ring/glove/bracer free); bestows 1 persistent negative level on non-Kiaransalee wearers. Grants +5 armor AC and +5 enhancement to natural armor, attacks proficiently as a +1 slashing claw (1d6, 19–20/x2 + 1d6 negative energy), and via spell trigger (create greater undead) animates a touched corpse into a loyal Revenant 3/day or a Silveraith 1/tenday."
+page = 129
+
+[[equipment]]
+id = "Death Spear (Lesser)"
+name = "Death Spear, Lesser"
+cost_gp = 18308.0
+weight_lb = 9.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Reach", "SetVsCharge", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longspear"
+summary = "Moderate necromancy, CL 7th (10 charges when created). +1 longspear wreathed in negative energy dealing +1d6 negative energy damage on every hit, plus expending 1 charge on a hit to deliver an enervation effect (retains +1 and +1d6 negative energy when charges are depleted)."
+page = 129
+
+[[equipment]]
+id = "Death Spear (Greater)"
+name = "Death Spear, Greater"
+cost_gp = 72308.0
+weight_lb = 9.0
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Piercing", "Reach", "SetVsCharge", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Longspear"
+summary = "Strong necromancy, CL 17th (10 charges when created). +1 longspear wreathed in negative energy dealing +1d6 negative energy damage on every hit, plus expending 1 charge on a hit to deliver an energy drain effect (retains +1 and +1d6 negative energy when charges are depleted)."
+page = 129
+
+[[equipment]]
+id = "Eyes of the Spider"
+name = "Eyes of the Spider"
+cost_gp = 108000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "City of the Spider Queen, p.129", reason = "Eyes of the Spider all-around vision" } } }, source = { source = "City of the Spider Queen, p.129", reason = "Eyes of the Spider vision" } },
+]
+summary = "Moderate divination/necromancy, CL 11th. Jagged 8-ruby silver headpiece covering the left eye and barring hats/helmets or paired goggles; pierces the left eye socket for 2d6 damage on donning and fuses until death. Grants continuous divine true seeing (120 ft.), all-around vision (cannot be flanked, +4 Search and Spot), immunity to mind-affecting effects, and 3/day 30-ft. corrupting gaze (2d10 damage + 1d4 Cha drain, Fort DC 19)."
+page = 129
+
+[[equipment]]
+id = "Fang Scarab"
+name = "Fang Scarab"
+cost_gp = 3500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Insight", source = { source = "City of the Spider Queen, p.129", reason = "Fang Scarab whispers of Lolth" } } }, source = { source = "City of the Spider Queen, p.129", reason = "Fang Scarab attack bonus" } },
+]
+summary = "Faint divination/transmutation, CL 5th. Crystal-fang spiderweb medallion designed for monstrous spiders, granting a +1 insight bonus on attack rolls via Lolth's whispers (inactive during Lolth's Silence). A nonspider activating it via Use Magic Device (DC 25) permanently fuses it to the throat until death, gaining the +1 insight attack bonus and initiating Fang of Lolth metamorphosis."
+page = 129
+
+[[equipment]]
+id = "Fire Elemental Gem"
+name = "Fire Elemental Gem"
+cost_gp = 2250.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable", "Gem"]
+slot = "none"
+summary = "Moderate conjuration, CL 5th–17th (2,250 gp standard Large; scaled Underdark drow variants summon Small, Medium, Large, Huge, Greater, or Elder fire elementals). Red-orange faceted gem that, when crushed or smashed as a standard action, summons a loyal fire elemental as summon monster."
+page = 130
+
+[[equipment]]
+id = "Hand of Kiaransalee's Glory"
+name = "Hand of Kiaransalee's Glory"
+cost_gp = 19000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Moderate necromancy, CL 9th. Mummified drow hand worn on the neck bearing five silver rings that cast deeper darkness, see invisibility, ray of enfeeblement, chill touch, and spectral hand 1/day each; replacing one of the silver rings with another magic ring confers that magic ring's benefit in exchange for sacrificing one daily spell."
+page = 130
+
+[[equipment]]
+id = "Ring of See Invisibility"
+name = "Ring of See Invisibility"
+cost_gp = 20000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint divination, CL 3rd. Grants continuous see invisibility out to 130 feet, revealing invisible, astral, and ethereal creatures and objects."
+page = 130
+
+[[equipment]]
+id = "Ring of Silent Spells (Standard)"
+name = "Ring of Silent Spells (Standard)"
+cost_gp = 29520.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate illusion, CL 11th (greater tier above the <=3rd-level Ring of Silent Spells in Magic Item Compendium). Plain silver ring that creates silence centered on the wearer 1/day; while active, the wearer can cast up to three spells of 6th level or lower without verbal components as Silent Spell with no slot-level increase."
+page = 130
+
+[[equipment]]
+id = "Ring of Silent Spells (Greater)"
+name = "Ring of Silent Spells, Greater"
+cost_gp = 60840.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Strong illusion, CL 17th. Archmage's silver ring that creates silence centered on the wearer 1/day; while active, the wearer can cast up to three spells of any level (up to 9th) without verbal components as Silent Spell with no slot-level increase."
+page = 130
+
+[[equipment]]
+id = "Rod of the Twisted Weave"
+name = "Rod of the Twisted Weave"
+cost_gp = 60000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Strong abjuration/necromancy, CL 18th. Pointed black scepter crowned with pale-green glowing twisted Weave strands; absorbs single-target spells and rays like a rod of absorption (50 spell levels), but instead of storing energy, immediately lashes the spell's caster with 1d6 negative energy damage per absorbed spell level (Will half; death ward negates; heals undead casters)."
+page = 130

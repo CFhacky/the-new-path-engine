@@ -1,0 +1,260 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Three: Base Classes (3, pp. 55–65)
+# ==============================================================================
+
+[[classes]]
+id = "Imagist"
+name = "Imagist"
+description = "Non-evil spontaneous 9-level divine spellcaster (d4 HD, 1/2 BAB, good Will, 2+Int skills, Cha-based in standard 6-stat D&D) with innate Sanctuary, a 3rd-level Cohort, Inspired Smite Evil, and bonus feats."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+]
+feat_pools = [
+  { id = "ImagistBonusFeat", name = "Imagist Bonus Feat", levels = [6, 12, 18], allowed_types = ["Metamagic"], allowed_feats = ["Animal Affinity", "Combat Casting", "Dodge", "Leadership", "Negotiator", "Persuasive", "Satisfied Glow", "Spell Focus"] },
+]
+page = 55
+features = [
+  { level = 1, anchor = "imagist_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with dagger, quarterstaff, sling, light armor, and bucklers; divine spellcasting suffers no arcane spell failure." },
+  { level = 1, anchor = "imagist_spells", name = "Spontaneous Divine Spellcasting", summary = "Spontaneously cast known 0th–9th level Imagist divine spells (Cha-based in standard 6-ability rules, or optional Appearance)." },
+  { level = 1, anchor = "imagist_sanctuary", name = "Sanctuary", summary = "Sp: Use sanctuary 1/day (rises to 2/day at 4th level, 3/day at 7th level, and at will at 10th level; CL 1st)." },
+  { level = 3, anchor = "imagist_cohort", name = "Cohort", summary = "Ex: Gain a loyal cohort calculated as the Leadership feat without followers." },
+  { level = 4, name = "Sanctuary 2/day", summary = "Sp: Innate sanctuary usable twice per day." },
+  { level = 5, anchor = "inspired_smite_evil", name = "Inspired Smite Evil 1/day", summary = "Su: Standard action grants an ally within 30 ft. Smite Evil on their next melee attack (+Cha mod to attack, +Imagist level to damage against evil foes; 2/day at 10th, 3/day at 15th, 4/day at 20th)." },
+  { level = 6, name = "Bonus Feat (6th)", summary = "Select one bonus Metamagic feat or Animal Affinity, Combat Casting, Dodge, Leadership, Negotiator, Persuasive, Satisfied Glow, or Spell Focus." },
+  { level = 7, name = "Sanctuary 3/day", summary = "Sp: Innate sanctuary usable three times per day." },
+  { level = 10, name = "Sanctuary at Will & Inspired Smite Evil 2/day", summary = "Sp/Su: Use sanctuary at will; Inspired Smite Evil usable 2/day." },
+  { level = 12, name = "Bonus Feat (12th)", summary = "Select an additional Imagist bonus feat." },
+  { level = 15, name = "Inspired Smite Evil 3/day", summary = "Su: Inspired Smite Evil usable 3/day." },
+  { level = 18, name = "Bonus Feat (18th)", summary = "Select an additional Imagist bonus feat." },
+  { level = 20, name = "Inspired Smite Evil 4/day", summary = "Su: Inspired Smite Evil usable 4/day." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Dagger", "Quarterstaff", "Sling"], armor = ["light"], shields = ["buckler"] },
+]
+
+[[classes]]
+id = "Kundala"
+name = "Kundala"
+description = "Lawful ascetic martial artist (d8 HD, 3/4 BAB, good Fort/Will, 4+Int skills) combining Monk-style unarmed strikes, unarmored Wis AC, Flurry of Blows, Wis-to-saves, somatic self-mastery, and 4-level Wis divine spellcasting."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+]
+page = 59
+features = [
+  { level = 1, anchor = "kundala_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with club, light/heavy crossbow, dagger, handaxe, javelin, kama, nunchaku, quarterstaff, sai, shuriken, siangham, sling, and unarmed strike; not proficient with armor or shields." },
+  { level = 1, anchor = "kundala_unarmed", name = "Unarmed Strike, AC Bonus & Flurry of Blows", summary = "Ex: Gain Improved Unarmed Strike and Stunning Fist as bonus feats; Medium unarmed strike deals 1d6 (1d8 at 4th, 1d10 at 8th, 2d6 at 12th, 2d8 at 16th, 2d10 at 20th); add Wisdom bonus to AC when unarmored/unencumbered; Flurry of Blows as Monk." },
+  { level = 1, anchor = "kundala_code", name = "Ascetic Code of Conduct", summary = "Must maintain lawful alignment and disciplined monastic code." },
+  { level = 2, anchor = "blessings_of_the_wise", name = "Blessings of the Wise", summary = "Su: Add Wisdom bonus (if positive) to all saving throws." },
+  { level = 3, anchor = "body_control", name = "Body Control", summary = "Ex: Conscious control over autonomic metabolism and respiration (+2 bonus on Fortitude saves against temperature extremes and suffocation)." },
+  { level = 4, anchor = "kundala_spells", name = "Divine Spellcasting", summary = "Spontaneously cast 1st–4th level Kundala divine spells (Wis-based; CL = 1/2 Kundala level; buffs/cures accessed at their lower Kundala level apply to self only, while casting 1 level higher allows normal touch targeting)." },
+  { level = 5, anchor = "purity_of_body", name = "Purity of Body", summary = "Ex: Immunity to all nonmagical diseases." },
+  { level = 7, anchor = "wholeness_of_body", name = "Wholeness of Body", summary = "Su: Heal own wounds up to 2 x Kundala level hit points per day." },
+  { level = 8, anchor = "body_manipulation", name = "Body Manipulation 1/day", summary = "Su: Temporarily shift up to 4 points among Strength, Dexterity, and Constitution (2/day at 12th, 3/day at 16th, 4/day at 20th)." },
+  { level = 10, anchor = "kundala_alternate_form", name = "Alternate Form 1/day", summary = "Su: Alter physical traits and appearance as disguise/alter self 1/day (3/day at 15th, at will at 20th, gaining Shapechanger subtype at 20th)." },
+  { level = 12, name = "Body Manipulation 2/day", summary = "Su: Body Manipulation usable 2/day." },
+  { level = 13, anchor = "diamond_body", name = "Diamond Body", summary = "Su: Immunity to poisons of all kinds." },
+  { level = 15, name = "Alternate Form 3/day", summary = "Su: Alternate Form usable 3/day." },
+  { level = 16, name = "Body Manipulation 3/day", summary = "Su: Body Manipulation usable 3/day." },
+  { level = 20, name = "Body Manipulation 4/day & Alternate Form at Will", summary = "Su: Body Manipulation usable 4/day; Alternate Form usable at will (gains Shapechanger subtype)." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "spontaneous"
+power = "divine"
+slots = [
+  { level = 4, slots = [0, 0] },
+  { level = 5, slots = [0, 0] },
+  { level = 6, slots = [0, 1] },
+  { level = 7, slots = [0, 1] },
+  { level = 8, slots = [0, 1, 0] },
+  { level = 9, slots = [0, 1, 0] },
+  { level = 10, slots = [0, 1, 1] },
+  { level = 11, slots = [0, 1, 1] },
+  { level = 12, slots = [0, 1, 1, 0] },
+  { level = 13, slots = [0, 1, 1, 1] },
+  { level = 14, slots = [0, 2, 1, 1, 0] },
+  { level = 15, slots = [0, 2, 1, 1, 1] },
+  { level = 16, slots = [0, 2, 2, 1, 1] },
+  { level = 17, slots = [0, 2, 2, 2, 1] },
+  { level = 18, slots = [0, 2, 2, 2, 1] },
+  { level = 19, slots = [0, 3, 3, 3, 2] },
+  { level = 20, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+first_spell_level = 4
+caster_level_formula = "floor(CLASSLEVEL/2)"
+bonus_feats = [
+  { level = 1, feat = "Improved Unarmed Strike" },
+  { level = 1, feat = "Stunning Fist" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Crossbow (Light)", "Crossbow (Heavy)", "Dagger", "Handaxe", "Javelin", "Kama", "Nunchaku", "Quarterstaff", "Sai", "Shuriken", "Siangham", "Sling", "Unarmed Strike"], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Tantrist"
+name = "Tantrist"
+description = "Prepared 9-level arcane spellbook caster (d4 HD, 1/2 BAB, good Fortitude, 4+Int skills) drawing from the Sorcerer/Wizard list via Constitution eligibility, Intelligence save DCs, two Tantric domains, Evocation focus, and bonus feats."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Listen",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+feat_pools = [
+  { id = "TantristBonusFeat", name = "Tantrist Bonus Feat", levels = [5, 10, 15, 20], allowed_types = ["Metamagic", "Sexual"], allowed_feats = ["Greater Spell Focus", "Greater Spell Penetration", "Spell Focus", "Spell Penetration"] },
+]
+page = 62
+features = [
+  { level = 1, anchor = "tantrist_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any armor or shields." },
+  { level = 1, anchor = "tantrist_spells", name = "Arcane Spellbook & Tantric Domains", summary = "Prepare and cast 0th–9th level Sorcerer/Wizard arcane spells from a spellbook (Con-based maximum spell level, Int-based save DCs); gain access to two domains from Body, Knowledge, Perversion, and Pleasure (BoEF), plus 1 domain spell slot per spell level." },
+  { level = 1, anchor = "tantrist_evocation", name = "Evocation Affinity & Ritual Code", summary = "+2 bonus on Spellcraft checks to learn Evocation spells and +2 bonus to Evocation spell save DCs; must adhere to Tantric ritual code." },
+  { level = 5, name = "Bonus Feat (5th)", summary = "Select one Metamagic feat, ritual feat, Spell Focus, Greater Spell Focus, Spell Penetration, or Greater Spell Penetration." },
+  { level = 10, name = "Bonus Feat (10th)", summary = "Select an additional Tantrist bonus feat." },
+  { level = 15, name = "Bonus Feat (15th)", summary = "Select an additional Tantrist bonus feat." },
+  { level = 20, name = "Bonus Feat (20th)", summary = "Select an additional Tantrist bonus feat." },
+]
+[classes.casting]
+ability = "CON"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+save_dc_ability = "INT"
+list_access = [
+  { at_level = 1, list = "Wizard", divine_unless_on = [], target_class = "Tantrist", power = "arcane" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]

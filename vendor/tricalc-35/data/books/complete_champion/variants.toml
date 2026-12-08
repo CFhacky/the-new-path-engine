@@ -1,0 +1,435 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Champion — Chapter 2: Alternative Class Features (pp. 46–53)
+# Verified against D&D 3.5e RAW and Official 2007-09 Complete Champion Errata.
+# ==============================================================================
+
+# --- Barbarian ACFs (p. 46) ---
+
+[[variants]]
+id = "cc:variant:spiritual_totem_lion"
+name = "Spiritual Totem (Lion Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement"]
+grants = [
+  { level = 1, name = "Lion Spiritual Totem (Pounce)", summary = "Gain the Pounce ability (make a full attack at the end of a charge) (Su)." },
+]
+summary = "Spirit Lion Totem Barbarian: trades 1st-level Fast Movement for Pounce (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:spiritual_totem_bear"
+name = "Spiritual Totem (Bear Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement"]
+grants = [
+  { level = 1, name = "Bear Spiritual Totem (Improved Grab)", summary = "Gain the Improved Grab ability (attempt free grapple check on hit without provoking AoO) (Su)." },
+]
+summary = "Spirit Bear Totem Barbarian: trades 1st-level Fast Movement for Improved Grab (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:spiritual_totem_eagle"
+name = "Spiritual Totem (Eagle Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement"]
+grants = [
+  { level = 1, name = "Eagle Spiritual Totem", summary = "+4 bonus on Search and Spot checks (Su)." },
+]
+summary = "Spirit Eagle Totem Barbarian: trades 1st-level Fast Movement for +4 Search and Spot (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:spiritual_totem_fox"
+name = "Spiritual Totem (Fox Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement"]
+grants = [
+  { level = 1, name = "Fox Spiritual Totem", summary = "+4 bonus on Hide and Move Silently checks (Su)." },
+]
+summary = "Spirit Fox Totem Barbarian: trades 1st-level Fast Movement for +4 Hide and Move Silently (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:spiritual_totem_wolf"
+name = "Spiritual Totem (Wolf Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement"]
+grants = [
+  { level = 1, name = "Wolf Spiritual Totem", summary = "Gain an extra +2 bonus on attack rolls when flanking an opponent (+4 total flanking bonus) (Su)." },
+]
+summary = "Spirit Wolf Totem Barbarian: trades 1st-level Fast Movement for an extra +2 flanking attack bonus (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:view_the_spirit_world"
+name = "View the Spirit World"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Improved Uncanny Dodge"]
+grants = [
+  { level = 5, name = "View the Spirit World 1/day", summary = "1/day for floor(Barbarian level / 2) rounds, gain darkvision 60 ft., see invisible creatures, and +2 on Search and Spot checks (Su)." },
+]
+summary = "Trades 5th-level Improved Uncanny Dodge for 1/day spirit-sight (darkvision 60 ft., see invisibility, +2 Search/Spot for 1/2 level rounds) (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:totem_manifestation_lion"
+name = "Totem Manifestation (Lion Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Damage Reduction 1/—", "Damage Reduction 2/—", "Damage Reduction 3/—", "Damage Reduction 4/—", "Damage Reduction 5/—"]
+grants = [
+  { level = 7, name = "Lion Totem Manifestation (Roar 1/day)", summary = "30-ft.-radius roar forces Will save (DC 10 + 1/2 Barbarian level + Str mod) or shaken for Barbarian level rounds (+1/day at 10th, 13th, 16th, 19th) (Su)." },
+  { level = 10, name = "Lion Totem Manifestation (Roar 2/day)", summary = "Roar usable 2/day (Su)." },
+  { level = 13, name = "Lion Totem Manifestation (Roar 3/day)", summary = "Roar usable 3/day (Su)." },
+  { level = 16, name = "Lion Totem Manifestation (Roar 4/day)", summary = "Roar usable 4/day (Su)." },
+  { level = 19, name = "Lion Totem Manifestation (Roar 5/day)", summary = "Roar usable 5/day (Su)." },
+]
+summary = "Trades Barbarian Damage Reduction progression (7th–19th) for a 30-ft. terrifying roar (1/day to 5/day) (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:totem_manifestation_bear"
+name = "Totem Manifestation (Bear Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Damage Reduction 1/—", "Damage Reduction 2/—", "Damage Reduction 3/—", "Damage Reduction 4/—", "Damage Reduction 5/—"]
+grants = [
+  { level = 7, name = "Bear Totem Manifestation", summary = "Gain +1 hit point per Barbarian level (Su)." },
+]
+summary = "Trades Barbarian Damage Reduction progression for +1 HP per Barbarian level (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:totem_manifestation_eagle"
+name = "Totem Manifestation (Eagle Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Damage Reduction 1/—", "Damage Reduction 2/—", "Damage Reduction 3/—", "Damage Reduction 4/—", "Damage Reduction 5/—"]
+grants = [
+  { level = 7, name = "Eagle Totem Manifestation", summary = "Gain low-light vision; if also holding Eagle Spiritual Totem, Search and Spot bonuses increase by +1 at 10th, 13th, 16th, and 19th levels (Su)." },
+]
+summary = "Trades Barbarian Damage Reduction progression for low-light vision and scaling Eagle Spiritual Totem Search/Spot bonuses (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:totem_manifestation_fox"
+name = "Totem Manifestation (Fox Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Damage Reduction 1/—", "Damage Reduction 2/—", "Damage Reduction 3/—", "Damage Reduction 4/—", "Damage Reduction 5/—"]
+grants = [
+  { level = 7, name = "Fox Totem Manifestation (+1 Dodge AC)", summary = "+1 dodge bonus to AC (+1 additional at 10th, 13th, 16th, and 19th levels up to +5; lost whenever denied Dex to AC) (Su)." },
+]
+summary = "Trades Barbarian Damage Reduction progression for a +1 to +5 dodge bonus to AC (Su)."
+page = 46
+
+[[variants]]
+id = "cc:variant:totem_manifestation_wolf"
+name = "Totem Manifestation (Wolf Totem)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Damage Reduction 1/—", "Damage Reduction 2/—", "Damage Reduction 3/—", "Damage Reduction 4/—", "Damage Reduction 5/—"]
+grants = [
+  { level = 7, name = "Wolf Totem Manifestation", summary = "Gain Track as a bonus feat and a +2 sacred bonus on Survival checks (Su)." },
+]
+summary = "Trades Barbarian Damage Reduction progression for Track bonus feat and +2 sacred Survival bonus (Su)."
+page = 46
+
+# --- Bard ACFs (p. 47) ---
+
+[[variants]]
+id = "cc:variant:healing_hymn"
+name = "Healing Hymn"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Fascinate"]
+grants = [
+  { level = 1, name = "Healing Hymn", summary = "Spend 1 Bardic Music use (Perform 3+ ranks): allies who see/hear gain +1 sacred (or profane if evil) bonus per Perform rank on conjuration (healing) spells cast (not from items) while performing + 5 rounds; or perform 1 min. before sleep so party heals 2 HP/level overnight (Sp)." },
+]
+summary = "Trades Fascinate for Bardic Music that adds +Perform ranks to allies' healing spells and doubles natural overnight healing (Sp)."
+page = 47
+
+[[variants]]
+id = "cc:variant:hymn_of_fortification"
+name = "Hymn of Fortification"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Inspire Competence"]
+grants = [
+  { level = 3, name = "Hymn of Fortification", summary = "Spend 1 Bardic Music use (Perform [oratory or sing] 6+ ranks): ward self or 1 ally within 30 ft. who can see/hear you as protection from evil while concentrating (max 2 min.) (Sp)." },
+]
+summary = "Trades 3rd-level Inspire Competence for Bardic Music granting protection from evil for up to 2 minutes of concentration (Sp)."
+page = 47
+
+# --- Cleric ACFs (pp. 47, 53) ---
+
+[[variants]]
+id = "cc:variant:pool_of_healing"
+name = "Pool of Healing"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["4th-Level Cleric Spell Slot"]
+grants = [
+  { level = 7, name = "Pool of Healing", summary = "Permanently sacrifice one 4th-level Cleric spell slot for a daily positive-energy pool of 5 x (1 + divine CL) HP; standard action (Errata) touch heals living targets or melee touch attack damages undead/negative-energy creatures (Sp)." },
+]
+summary = "Permanently sacrifices one 4th-level Cleric spell slot at 7th+ level for a Lay-on-Hands-style daily healing/undead-harming pool of 5 x (1 + divine CL) HP (Sp)."
+page = 47
+
+[[variants]]
+id = "cc:variant:domain_devotion_exchange"
+name = "Domain Devotion Feat Exchange"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Aura, Two Domains & Spontaneous Casting"]
+grants = [
+  { level = 1, name = "Bonus Domain Devotion Feat", summary = "Permanently give up 1 (or both) Cleric domains (both granted power and domain spell access) to gain the corresponding [Domain] Devotion feat as a bonus feat." },
+]
+summary = "Cleric rule allowing permanent sacrifice of 1 or 2 Cleric domains in exchange for their matching [Domain] Devotion feats."
+page = 53
+
+# --- Fighter ACFs (p. 48) ---
+
+[[variants]]
+id = "cc:variant:resolute"
+name = "Resolute"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 2, name = "Resolute", summary = "Immediate action: halve your BAB until the end of your next action and add the reduction as a bonus on your Will save (Su)." },
+]
+summary = "Trades a Fighter Bonus Feat (2nd+ level) for an immediate action converting half of BAB into a Will save bonus for 1 round (Su)."
+page = 48
+
+[[variants]]
+id = "cc:variant:aligned_strike"
+name = "Aligned Strike"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat (Weapon Specialization eligible)"]
+grants = [
+  { level = 4, name = "Aligned Strike", summary = "Free action: align wielded melee, thrown, or projectile weapon with one non-neutral component of your alignment to overcome DR until ended/switched or released (Su)." },
+]
+summary = "Trades a Fighter Bonus Feat (4th+ level) to align wielded weapons with your moral/ethical alignment as a free action for overcoming DR (Su)."
+page = 48
+
+[[variants]]
+id = "cc:variant:armor_of_god"
+name = "Armor of God"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Bonus Feat (Greater Weapon Focus eligible)"]
+grants = [
+  { level = 8, name = "Armor of God", summary = "Immediate action: reduce base Will save to +0 until the start of your next turn and add the amount reduced to AC (Su)." },
+]
+summary = "Trades a Fighter Bonus Feat (8th+ level) for an immediate action converting base Will save into an equal AC bonus until next turn (Su)."
+page = 48
+
+# --- Monk ACFs (p. 48) ---
+
+[[variants]]
+id = "cc:variant:prayerful_meditation"
+name = "Prayerful Meditation"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Still Mind"]
+grants = [
+  { level = 3, name = "Prayerful Meditation", summary = "+2 bonus on saving throws against spells and effects from chaotic creatures and creatures of opposed moral (good/evil) alignment (Su)." },
+]
+summary = "Trades 3rd-level Still Mind for +2 on saves vs spells/effects from chaotic and morally opposed creatures (Su)."
+page = 48
+
+[[variants]]
+id = "cc:variant:holy_strike"
+name = "Holy Strike"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Ki Strike (Magic)"]
+grants = [
+  { level = 4, name = "Holy Strike", summary = "Unarmed strikes and special monk melee weapons count as good-aligned (or evil-aligned if evil) for DR and deal +1d6 damage against evil (or good, if evil) creatures (Su)." },
+]
+summary = "Trades 4th-level Ki Strike (Magic) for good/evil-aligned monk attacks that deal +1d6 bonus damage vs morally opposed foes (Su)."
+page = 48
+
+# --- Paladin ACFs (p. 49) ---
+
+[[variants]]
+id = "cc:variant:holy_warrior_paladin"
+name = "Holy Warrior"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Turn Undead & Divine Spellcasting"]
+grants = [
+  { level = 4, name = "Holy Warrior Bonus Feat (4th)", summary = "Retains Turn Undead; loses Paladin spellcasting and spell-list item use to gain a bonus feat at 4th, 8th, 11th, and 14th levels from any [Divine] feat, Cleave, Extra Smiting, Extra Turning, Great Cleave, Improved Smiting, Mounted Archery, Mounted Combat, Power Attack, Ride-By Attack, Skill Focus (Ride), Spirited Charge, or Trample (Ex)." },
+  { level = 8, name = "Holy Warrior Bonus Feat (8th)", summary = "Second Holy Warrior bonus feat (Ex)." },
+  { level = 11, name = "Holy Warrior Bonus Feat (11th)", summary = "Third Holy Warrior bonus feat (Ex)." },
+  { level = 14, name = "Holy Warrior Bonus Feat (14th)", summary = "Fourth Holy Warrior bonus feat (Ex)." },
+]
+summary = "Non-spellcasting Paladin ACF trading Paladin spellcasting for 4 bonus Divine/Mounted/Smite feats at levels 4, 8, 11, and 14 (Ex)."
+page = 49
+
+[[variants]]
+id = "cc:variant:underdark_knight"
+name = "Underdark Knight"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Special Mount & Smite Evil 2/day"]
+grants = [
+  { level = 5, name = "Underdark Knight (Subterranean Stride & Senses)", summary = "Retains Smite Evil 2/day; replaces Special Mount. While underground: +10 ft. base speed, +2 circumstance on Balance/Climb/Jump, and low-light vision (or darkvision 60 ft. if already low-light; +30 ft. if already darkvision)." },
+  { level = 7, name = "Underdark Knight (Spike Stones 1/day)", summary = "While underground, cast spike stones 1/day as SLA (CL = Paladin level)." },
+  { level = 12, name = "Underdark Knight (Earth Glide)", summary = "While underground, glide through nonmetal earth and stone at base speed (Ex; suffocates if ending turn inside stone)." },
+  { level = 15, name = "Underdark Knight (Earth Dimension Door)", summary = "While underground, cast dimension door 1/day per 5 Paladin levels (CL = Paladin level; must start and end touching stone/earth)." },
+]
+summary = "Trades 5th-level Special Mount for underground speed/skill/vision buffs (5th), spike stones 1/day (7th), Earth Glide (12th), and earth-bound dimension door (15th)."
+page = 49
+
+# --- Ranger ACFs (p. 50) ---
+
+[[variants]]
+id = "cc:variant:champion_of_the_wild"
+name = "Champion of the Wild"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Animal Companion & Divine Spellcasting"]
+grants = [
+  { level = 4, name = "Champion of the Wild Bonus Feat (4th)", summary = "Retains Animal Companion; loses Ranger spellcasting and spell-list item use to gain a bonus feat at 4th, 8th, 11th, and 14th levels from Blind-Fight, Combat Expertise, Eyes in the Back of Your Head, Improved Disarm, Improved Favored Enemy, Improved Feint, Improved Trip, plus Archery or Two-Weapon Combat Style feats." },
+  { level = 8, name = "Champion of the Wild Bonus Feat (8th)", summary = "Second Champion of the Wild bonus feat." },
+  { level = 11, name = "Champion of the Wild Bonus Feat (11th)", summary = "Third Champion of the Wild bonus feat." },
+  { level = 14, name = "Champion of the Wild Bonus Feat (14th)", summary = "Fourth Champion of the Wild bonus feat." },
+]
+summary = "Non-spellcasting Ranger ACF trading Ranger spellcasting for 4 combat/style bonus feats at levels 4, 8, 11, and 14."
+page = 50
+
+[[variants]]
+id = "cc:variant:spiritual_connection"
+name = "Spiritual Connection"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Wild Empathy"]
+grants = [
+  { level = 1, name = "Spiritual Connection 3/day", summary = "Use speak with animals and speak with plants as SLAs in any combination up to 3/day (CL = character level per Errata) (Sp)." },
+]
+summary = "Trades 1st-level Wild Empathy for 3/day speak with animals / speak with plants SLAs (Sp)."
+page = 50
+
+[[variants]]
+id = "cc:variant:spiritual_guide"
+name = "Spiritual Guide"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Animal Companion & Divine Spellcasting"]
+grants = [
+  { level = 4, name = "Spiritual Guide", summary = "Retains Divine Spellcasting; replaces Animal Companion. In natural/underground wilderness outside settlements larger than a hamlet, gain +floor(Ranger level / 4) divine bonus on Handle Animal, Knowledge (Nature), Listen, Search, Spot, and Survival, plus commune with nature 1/day (CL = Ranger level) and added to Ranger spell list." },
+]
+summary = "Trades 4th-level Animal Companion for a wilderness spirit granting +1/4 level divine bonus on 6 nature/perception skills and 1/day commune with nature."
+page = 50
+
+# --- Rogue ACFs (p. 51) ---
+
+[[variants]]
+id = "cc:variant:antiquarian"
+name = "Antiquarian"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Trapfinding"]
+grants = [
+  { level = 1, name = "Antiquarian", summary = "Add Wis mod on Appraise checks for divine/religious items (Ex); 1/day Knowledge (Religion) check (DC 10 + item CL) identifies a divine/religious magic item as identify without material component (CL = Rogue level) (Sp)." },
+]
+summary = "Trades 1st-level Trapfinding for +Wis mod to Appraise divine relics and 1/day componentless identify on religious magic items."
+page = 51
+
+[[variants]]
+id = "cc:variant:deaths_ruin"
+name = "Death's Ruin"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Sneak Attack +2d6 & Trap Sense +1", "Trap Sense +2", "Sneak Attack +5d6 & Trap Sense +3", "Trap Sense +4", "Sneak Attack +8d6 & Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 3, name = "Death's Ruin", summary = "Retains full Sneak Attack progression; replaces all Trap Sense bonuses. Sneak Attack undead creatures rolling floor(Sneak Attack dice / 2) bonus d6s (Su)." },
+]
+summary = "Trades Rogue Trap Sense (+1 through +6) to Sneak Attack undead for half normal Sneak Attack dice (rounded down) (Su)."
+page = 51
+
+[[variants]]
+id = "cc:variant:friends_evasion"
+name = "Friend's Evasion"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Special Ability"]
+grants = [
+  { level = 10, name = "Friend's Evasion", summary = "Rogue Special Ability choice (replaces Improved Evasion eligibility): every ally adjacent to you gains Evasion (Ex)." },
+]
+summary = "Rogue Special Ability option replacing Improved Evasion eligibility to grant Evasion to all adjacent allies (Ex)."
+page = 51
+
+[[variants]]
+id = "cc:variant:holy_stalker"
+name = "Holy Stalker"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Special Ability"]
+grants = [
+  { level = 10, name = "Holy Stalker", summary = "Non-evil Rogue Special Ability choice (replaces Crippling Strike eligibility): on hits against undead that would qualify for Sneak Attack, deal +2 positive energy damage per normal Sneak Attack die (Su)." },
+]
+summary = "Non-evil Rogue Special Ability option replacing Crippling Strike eligibility to deal +2 positive energy damage per Sneak Attack die vs undead (Su)."
+page = 51
+
+# --- Sorcerer ACFs (pp. 51–52) ---
+
+[[variants]]
+id = "cc:variant:divine_companion"
+name = "Divine Companion"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["Summon Familiar & Spontaneous Arcane Casting"]
+grants = [
+  { level = 1, name = "Divine Companion", summary = "Retains Spontaneous Arcane Casting; replaces Summon Familiar. 100 gp ritual binds an intangible spirit storing up to arcane CL spell levels from targeted spells cast into it (resets after daily rest): standard action Healing heals self Nd6 HP, or swift action Shielding grants +N deflection AC and +N resistance saves for arcane CL rounds (Su)." },
+]
+summary = "Trades Sorcerer Familiar for an intangible spirit reservoir storing up to CL spell levels to release as Nd6 self-healing or +N deflection AC/resistance saves (Su)."
+page = 51
+
+[[variants]]
+id = "cc:variant:domain_access"
+name = "Domain Access"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["Known Spell Exchange"]
+grants = [
+  { level = 5, name = "Domain Access", summary = "Learn 1 fewer 1st- and 2nd-level Sorcerer spell at 5th level and 1 fewer spell of each newly accessed level thereafter: gain 1 Cleric domain's granted power and cast 1 domain spell of each accessible spell level per day." },
+]
+summary = "Trades 1 known spell per spell level starting at Sorcerer 5 for 1 Cleric domain's granted power and 1/day casting of each accessible spell in that domain."
+page = 52
+
+# --- Wizard ACFs (p. 52 + 2007-09 Errata) ---
+
+[[variants]]
+id = "cc:variant:domain_granted_power"
+name = "Domain Granted Power"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 5, name = "Domain Granted Power", summary = "Replaces Wizard Bonus Feat at 5th, 10th, 15th, or 20th level: gain 1 Cleric domain's granted power using Wizard level as Cleric level (Errata), without domain spells/slots (gains full domain if later entering a domain-granting class)." },
+]
+summary = "Trades a Wizard Bonus Feat (5th/10th/15th/20th) for 1 Cleric domain's granted power scaled to Wizard level (Errata)."
+page = 52
+
+[[variants]]
+id = "cc:variant:spontaneous_divination"
+name = "Spontaneous Divination"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["Bonus Feat"]
+grants = [
+  { level = 5, name = "Spontaneous Divination", summary = "Replaces Wizard Bonus Feat at 5th, 10th, 15th, or 20th level: spontaneously sacrifice any prepared spell of equal or higher level to cast any known divination spell from your spellbook (Errata)." },
+]
+summary = "Trades a Wizard Bonus Feat (5th/10th/15th/20th) to spontaneously convert prepared spells into known divination spells of equal or lower level (Errata)."
+page = 52

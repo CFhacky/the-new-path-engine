@@ -1,0 +1,699 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Eberron Campaign Setting (2006-02 Errata) — Playable Races & Classes
+#   - Chapter 1: Playable Eberron Races (4: Changeling, Kalashtar, Shifter, Warforged)
+#   - Chapter 2 & Chapter 10: Base & NPC Classes (2: Artificer, Magewright)
+#   - Chapter 4: Prestige Classes (8: Dragonmark Heir, Eldeen Ranger,
+#     Exorcist of the Silver Flame, Extreme Explorer, Heir of Siberys,
+#     Master Inquisitive, Warforged Juggernaut, Weretouched Master)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Eberron Races (4, pp. 12–24)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Changeling"
+name = "Changeling"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Shapechanger"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.13", reason = "Changeling racial skill" } } }, source = { source = "ECS p.13", reason = "Changeling racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.13", reason = "Changeling racial skill" } } }, source = { source = "ECS p.13", reason = "Changeling racial skill" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.13", reason = "Changeling racial skill" } } }, source = { source = "ECS p.13", reason = "Changeling racial skill" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Minor Change Shape (Su)" }, source = { source = "ECS p.13", reason = "Changeling Minor Change Shape" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Linguist" }, source = { source = "ECS p.13", reason = "Changeling Natural Linguist" } },
+]
+summary = "Medium Humanoid (Shapechanger); speed 30 ft. +2 racial save bonus vs. sleep and charm effects; +2 racial bonus on Bluff, Intimidate, and Sense Motive; Natural Linguist (Speak Language is always a class skill); Minor Change Shape (Su: full-round at-will physical alteration of facial/bodily features within disguise self limits without affecting gear, granting +10 circumstance bonus on Disguise checks; reverts on death, revealed by true seeing). Favored Class: Rogue."
+page = 12
+
+[[races]]
+id = "Kalashtar"
+name = "Kalashtar"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Psionic"]
+favored_class = "Psion"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.17", reason = "Kalashtar social mastery" } } }, source = { source = "ECS p.17", reason = "Kalashtar social mastery" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.17", reason = "Kalashtar social mastery" } } }, source = { source = "ECS p.17", reason = "Kalashtar social mastery" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.17", reason = "Kalashtar social mastery" } } }, source = { source = "ECS p.17", reason = "Kalashtar social mastery" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic" }, source = { source = "ECS p.17", reason = "Kalashtar Naturally Psionic (+1 PP/level)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Ability: Mindlink 1/day" }, source = { source = "ECS p.17", reason = "Kalashtar Mindlink" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dreamless" }, source = { source = "ECS p.17", reason = "Kalashtar Dreamless" } },
+]
+summary = "Medium Humanoid (Psionic); speed 30 ft. Naturally Psionic (+1 bonus power point per character level regardless of class; Errata 2006-02); Psi-Like Ability (mindlink 1/day, ML = 1/2 HD min 1st); +2 racial save bonus vs. mind-affecting effects and possession; +2 racial bonus on Bluff, Diplomacy, and Intimidate (+2 Disguise to impersonate humans); Dreamless (sleeps without dreaming; immune to dream, nightmare, and dream-dependent effects). Favored Class: Psion."
+page = 16
+
+[[races]]
+id = "Shifter"
+name = "Shifter"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { DEX = 2, INT = -2, CHA = -2 }
+vision = ["Low-light"]
+favored_class = "Ranger"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Balance", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.19", reason = "Shifter athleticism" } } }, source = { source = "ECS p.19", reason = "Shifter athleticism" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.19", reason = "Shifter athleticism" } } }, source = { source = "ECS p.19", reason = "Shifter athleticism" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "ECS p.19", reason = "Shifter athleticism" } } }, source = { source = "ECS p.19", reason = "Shifter athleticism" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shifting (Su)" }, source = { source = "ECS p.19", reason = "Shifter Shifting" } },
+]
+summary = "Medium Humanoid (Shapechanger); +2 Dex, -2 Int, -2 Cha; speed 30 ft.; Low-light vision; +2 racial bonus on Balance, Climb, and Jump. Shifting (Su: free action 1/day [+1/day per 2 Shifter feats] for 3 + Con mod rounds [+1 round per Shifter feat]), manifesting 1 chosen Shifter trait: Beasthide (+2 Con, +2 natural armor), Cliffwalk (+2 Dex, climb 20 ft.), Longstride (+2 Dex, +10 ft. land speed), Longtooth (+2 Str, primary bite 1d6 + 1/4 levels or secondary at -5), Razorclaw (+2 Str, 2 primary claws 1d4 + 1/4 levels or off-hand claw at -2), or Wildhunt (+2 Con and Scent while shifting, plus +2 Survival even when not shifting). Favored Class: Ranger."
+page = 18
+
+[[races]]
+id = "Warforged"
+name = "Warforged"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Living Construct"]
+ability_adjustments = { CON = 2, WIS = -2, CHA = -2 }
+favored_class = "Fighter"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Armor", source = { source = "ECS p.23", reason = "Warforged Composite Plating" } } }, source = { source = "ECS p.23", reason = "Warforged Composite Plating" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Living Construct Subtype" }, source = { source = "ECS p.23", reason = "Warforged Living Construct traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Composite Plating (Ex)" }, source = { source = "ECS p.23", reason = "Warforged Composite Plating (+2 AC, 5% ASF)" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Fortification (Ex)" }, source = { source = "ECS p.24", reason = "Warforged Light Fortification (25%)" } },
+]
+summary = "Medium Construct (Living Construct); +2 Con, -2 Wis, -2 Cha; speed 30 ft. Composite Plating (+2 armor bonus to AC, 5% arcane spell failure, occupies body armor/robe slot and can be enchanted as armor), Light Fortification (25% critical hit/sneak attack negation), natural Slam attack (1d4 bludgeoning). Living Construct: has Con score, no darkvision/low-light, not immune to mind-affecting; immune to poison, sleep, paralysis, disease, nausea, fatigue, exhaustion, sickened, and energy drain; no natural healing, half healing from Conjuration (Healing) spells/supernatural healing, full healing from repair spells; disabled at 0 hp without strenuous self-damage, inert/stable from -1 to -9 hp; does not eat, sleep, or breathe. Favored Class: Fighter."
+page = 20
+
+# ------------------------------------------------------------------------------
+# Section 2: Base & NPC Classes (2: Artificer, Magewright)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Artificer"
+name = "Artificer"
+zh_name = "奇械师"
+description = "Magical item-maker and Living Construct specialist imbuing 1st–6th-level Intelligence-based infusions, emulating spell prerequisites via Use Magic Device (+2 effective CL), spending Craft Reserve XP, and gaining every core item creation feat plus metamagic item mastery."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Concentration", "TYPE.Craft", "Disable Device", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (The Planes)", "Open Lock", "TYPE.Profession", "Search", "Spellcraft", "Use Magic Device"]
+page = 29
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "ArtificerLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "ECS p.29", reason = "Artificer level tracker" } },
+  { phase = "class", action = { action = "modify_variable", names = ["ArtificerLVL"], expression = "ClassLevel_artificer", source = { source = "ECS p.29", reason = "Artificer level" } }, source = { source = "ECS p.29", reason = "Artificer level" } },
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "scribe_scroll" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 1st-level Scribe Scroll" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "brew_potion" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 2nd-level Brew Potion" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 3 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "craft_wondrous_item" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 3rd-level Craft Wondrous Item" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 5 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "craft_magic_arms_and_armor" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 5th-level Craft Magic Arms and Armor" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 7 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "craft_wand" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 7th-level Craft Wand" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 9 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "craft_rod" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 9th-level Craft Rod" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 12 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "craft_staff" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 12th-level Craft Staff" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Artificer", min_level = 14 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "forge_ring" }, ignore_prerequisites = true }, source = { source = "ECS p.32", reason = "Artificer 14th-level Forge Ring" } },
+  { phase = "class", action = { action = "define_variable", name = "ArtificerCraftReserve", expression = "20*ClassLevel_artificer" }, source = { source = "ecs_w4", rule_id = "35e:ecs_w4:class:artificer:artificercraftreserve", reason = "ArtificerCraftReserve" } },
+  { phase = "class", action = { action = "define_variable", name = "ArtificerItemCreationEffectiveLevel", expression = "ClassLevel_artificer+2" }, source = { source = "ecs_w4", rule_id = "35e:ecs_w4:class:artificer:artificeritemcreationeffectivelevel", reason = "ArtificerItemCreationEffectiveLevel" } },
+  { phase = "class", action = { action = "define_variable", name = "ArtificerMaxInfusionLevel", expression = "min(6,1+floor((ClassLevel_artificer+1)/3))" }, source = { source = "ecs_w4", rule_id = "35e:ecs_w4:class:artificer:artificermaxinfusionlevel", reason = "ArtificerMaxInfusionLevel" } },
+  { phase = "class", action = { action = "define_variable", name = "MetamagicSpellTriggerActive", expression = "if(ClassLevel_artificer>=6,1,0)" }, source = { source = "ecs_w4", rule_id = "35e:ecs_w4:class:artificer:metamagicspelltriggeractive", reason = "MetamagicSpellTriggerActive" } },
+  { phase = "class", action = { action = "define_variable", name = "MetamagicSpellCompletionActive", expression = "if(ClassLevel_artificer>=11,1,0)" }, source = { source = "ecs_w4", rule_id = "35e:ecs_w4:class:artificer:metamagicspellcompletionactive", reason = "MetamagicSpellCompletionActive" } },
+]
+feat_pools = [
+  { id = "artificer_bonus_feat", name = "Artificer Bonus Feat", levels = [4, 8, 12, 16, 20], allowed_types = ["Metamagic", "ItemCreation"], allowed_feats = [] },
+]
+features = [
+  { level = 1, name = "Artificer Knowledge, Artisan Bonus, Craft Reserve, Disable Trap, Item Creation, Scribe Scroll, Infusions", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 1: Artificer Knowledge, Artisan Bonus, Craft Reserve, Disable Trap, Item Creation, Scribe Scroll, Infusions; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication. Infusions use an INT-based preparation track with unknown spell power, granting neither arcane nor divine spell qualification.", anchor = "artificer_proficiencies" },
+  { level = 2, name = "Brew Potion", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 2: Brew Potion; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 3, name = "Craft Wondrous Item", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 3: Craft Wondrous Item; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 4, name = "Craft Homunculus, Bonus Feat", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 4: Craft Homunculus, Bonus Feat; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "craft_homunculus" },
+  { level = 5, name = "Craft Magic Arms and Armor, Retain Essence", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 5: Craft Magic Arms and Armor, Retain Essence; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "retain_essence" },
+  { level = 6, name = "Metamagic Spell Trigger", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 6: Metamagic Spell Trigger; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "metamagic_spell_trigger" },
+  { level = 7, name = "Craft Wand", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 7: Craft Wand; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 8, name = "Bonus Feat", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 8: Bonus Feat; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 9, name = "Craft Rod", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 9: Craft Rod; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 10, name = "Infusions and Craft Reserve Progression", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 10: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 11, name = "Metamagic Spell Completion", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 11: Metamagic Spell Completion; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "metamagic_spell_completion" },
+  { level = 12, name = "Craft Staff, Bonus Feat", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 12: Craft Staff, Bonus Feat; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 13, name = "Skill Mastery", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 13: Skill Mastery; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication.", anchor = "skill_mastery" },
+  { level = 14, name = "Forge Ring", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 14: Forge Ring; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 15, name = "Infusions and Craft Reserve Progression", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 15: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 16, name = "Bonus Feat", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 16: Bonus Feat; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 17, name = "Infusions and Craft Reserve Progression", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 17: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 18, name = "Infusions and Craft Reserve Progression", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 18: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 19, name = "Infusions and Craft Reserve Progression", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 19: Continues numerical class feature progression; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+  { level = 20, name = "Bonus Feat", summary = "Eberron Campaign Setting, Artificer p. 29; Ashbound p. 50; Extraordinary Artisan p. 53; Legendary Artisan p. 56. Level 20: Bonus Feat; see feature_values for level-scaled resources.", qualification = "implemented", execution = "partial", note = "Boundary: Form-dependent, item-economy and encounter-target effects require explicit table adjudication." },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "unknown"
+slots = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 3] },
+  { level = 3, slots = [0, 3, 1] },
+  { level = 4, slots = [0, 3, 2] },
+  { level = 5, slots = [0, 3, 3, 1] },
+  { level = 6, slots = [0, 3, 3, 2] },
+  { level = 7, slots = [0, 3, 3, 2] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 2] },
+  { level = 11, slots = [0, 3, 3, 3, 2, 1] },
+  { level = 12, slots = [0, 3, 3, 3, 2, 2] },
+  { level = 13, slots = [0, 3, 3, 3, 3, 2] },
+  { level = 14, slots = [0, 4, 3, 3, 3, 3, 1] },
+  { level = 15, slots = [0, 4, 4, 3, 3, 3, 2] },
+  { level = 16, slots = [0, 4, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [0, 4, 4, 4, 4, 3, 3] },
+  { level = 18, slots = [0, 4, 4, 4, 4, 4, 3] },
+  { level = 19, slots = [0, 4, 4, 4, 4, 4, 4] },
+  { level = 20, slots = [0, 4, 4, 4, 4, 4, 4] },
+]
+[classes.magic]
+knows_entire_list = true
+first_spell_level = 1
+armored_casting = { light_from_level = 1, medium_from_level = 1, light_shield = true }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "ArtificerCraftReserve", values = { value = "20*CLASSLEVEL" } },
+  { at_level = 1, name = "ArtificerItemCreationEffectiveLevel", values = { value = "CLASSLEVEL+2" } },
+  { at_level = 1, name = "ArtificerMaxInfusionLevel", values = { value = "min(6,1+floor((CLASSLEVEL+1)/3))" } },
+  { at_level = 1, name = "MetamagicSpellTriggerActive", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+  { at_level = 1, name = "MetamagicSpellCompletionActive", values = { value = "if(CLASSLEVEL>=11,1,0)" } },
+]
+
+[[classes]]
+id = "Magewright"
+name = "Magewright"
+zh_name = "魔匠"
+description = "NPC trade arcane spellcaster preparing 0th–5th-level utility and crafting spells via Intelligence, mastering core spells in memory without a spellbook through Spell Mastery."
+kind = "npc"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Handle Animal",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 256
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any armor or shields (armor and shields incur normal arcane spell failure)." },
+  { level = 1, name = "Spells", summary = "Prepares Intelligence-based arcane spells (0th–5th level) from the Magewright spell list (save DC 10 + spell level + Int mod)." },
+  { level = 1, name = "Spell Mastery", summary = "Master Int modifier Magewright spells at 1st level (and Int modifier + 1 cantrip at each new spell level: 4th, 8th, 12th, 16th, plus 20th) to prepare from memory without a spellbook; additional spells may be learned into a spellbook via Spellcraft." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [3, 1] },
+  { level = 3, slots = [3, 2] },
+  { level = 4, slots = [3, 2, 0] },
+  { level = 5, slots = [3, 2, 1] },
+  { level = 6, slots = [3, 2, 1] },
+  { level = 7, slots = [3, 3, 2] },
+  { level = 8, slots = [3, 3, 2, 0] },
+  { level = 9, slots = [3, 3, 2, 1] },
+  { level = 10, slots = [3, 3, 2, 1] },
+  { level = 11, slots = [3, 3, 3, 2] },
+  { level = 12, slots = [3, 3, 3, 2, 0] },
+  { level = 13, slots = [3, 3, 3, 2, 1] },
+  { level = 14, slots = [3, 3, 3, 2, 1] },
+  { level = 15, slots = [3, 3, 3, 3, 2] },
+  { level = 16, slots = [3, 3, 3, 3, 2, 0] },
+  { level = 17, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 18, slots = [3, 3, 3, 3, 2, 1] },
+  { level = 19, slots = [3, 3, 3, 3, 3, 2] },
+  { level = 20, slots = [3, 3, 3, 3, 3, 2] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Prestige Classes (8, pp. 73–87)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Dragonmark Heir"
+name = "Dragonmark Heir"
+zh_name = "龙纹继承人"
+description = "5-level scion of a dragonmarked mercantile house awakening Lesser and Greater Dragonmarks early while gaining extra daily dragonmark uses, house influence, and bonus action points."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Nobility and Royalty)",
+  "TYPE.Perform",
+  "Ride",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+]
+page = 73
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Human" },
+    { kind = "name", value = "Dwarf" },
+    { kind = "name", value = "Elf" },
+    { kind = "name", value = "Gnome" },
+    { kind = "name", value = "Half-Elf" },
+    { kind = "name", value = "Half-Orc" },
+    { kind = "name", value = "Halfling" },
+    { kind = "subtype", value = "Human" },
+    { kind = "subtype", value = "Dwarf" },
+    { kind = "subtype", value = "Elf" },
+    { kind = "subtype", value = "Gnome" },
+    { kind = "subtype", value = "Orc" },
+    { kind = "subtype", value = "Halfling" },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored in House" }], excluded = ["Aberrant Dragonmark"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Least Dragonmark" }, { kind = "type", value = "LeastDragonmark" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Heir of Siberys", min_level = 1 } }], min_count = 0 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Dragonmark Heirs gain no proficiency with any weapons, armor, or shields (also requires 7 ranks in any two skills at entry)." },
+  { level = 1, name = "Lesser Dragonmark", summary = "Gain Lesser Dragonmark for your house as a bonus feat without needing to meet its skill rank prerequisite; Dragonmark Heir levels add directly to caster level of all true dragonmark SLAs." },
+  { level = 1, name = "House Status", summary = "Add Dragonmark Heir class level on all Charisma-related checks when interacting with members of your own dragonmarked house." },
+  { level = 2, name = "Additional Action Points", summary = "Maximum action points per character level increases by +2." },
+  { level = 2, name = "Improved Least Dragonmark", summary = "Gain a second SLA from your house's Least Dragonmark list, or +1/day use of the Least Dragonmark SLA you already possess." },
+  { level = 3, name = "Improved Lesser Dragonmark", summary = "Gain a second SLA from your house's Lesser Dragonmark list, or +1/day use of the Lesser Dragonmark SLA you already possess." },
+  { level = 4, name = "Greater Dragonmark", summary = "Gain Greater Dragonmark for your house as a bonus feat without needing to meet its skill rank prerequisite." },
+  { level = 5, name = "Improved Greater Dragonmark", summary = "Use your Greater Dragonmark SLA one additional time per day." },
+]
+
+[[classes]]
+id = "Eldeen Ranger"
+name = "Eldeen Ranger"
+zh_name = "艾deen游侠"
+description = "5-level martial protector of the Eldeen Reaches sworn to one of the five druidic sects (Ashbound, Children of Winter, Gatekeepers, Greensingers, or Wardens of the Wood)."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+page = 74
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 6 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and shields (except tower shields). Entry requires Favored Enemy class feature and sect alignment (Ashbound: any; Children of Winter: nongood; Gatekeepers: nonevil; Greensingers: chaotic; Wardens of the Wood: nonevil)." },
+  { level = 1, name = "Sect Ability I", summary = "Choose one Eldeen sect: Ashbound (+2 saves vs. arcane spells), Children of Winter (+2 saves vs. poison), Gatekeepers (+2 saves vs. aberration Sp/Su/Psi abilities), Greensingers (+4 saves vs. fey SLAs), or Wardens of the Wood (+2 Knowledge [Nature] and Survival)." },
+  { level = 2, name = "Hated Foe", summary = "Spend 1 action point on an attack against a favored enemy (instead of rolling bonus dice) to deal double damage if the attack hits (Ex)." },
+  { level = 3, name = "Sect Ability II", summary = "Ashbound (fight without penalty while disabled/dying), Children of Winter (immune to disease, +2 saves vs. mind-affecting), Gatekeepers (darkvision 60 ft., or +30 ft. if already possessed), Greensingers (Unearthly Grace: +Cha bonus on all saves), or Wardens of the Wood (Improved Critical with 1 ranged/thrown weapon)." },
+  { level = 4, name = "Favored Enemy", summary = "Gain an additional Favored Enemy (and increase one favored enemy bonus by +2) as the Ranger class feature." },
+  { level = 5, name = "Sect Ability III", summary = "Ashbound (SR 20), Children of Winter (Contagion 3/day, Su), Gatekeepers (Slippery Mind extra save 1 round later vs. enchantment), Greensingers (DR 3/cold iron, Su), or Wardens of the Wood (Smite Evil 1/day: +Cha attack, +Eldeen Ranger lvl damage, Su)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Exorcist of the Silver Flame"
+name = "Exorcist of the Silver Flame"
+zh_name = "银焰驱魔师"
+description = "10-level 3/4-BAB crusader-exorcist of the Church of the Silver Flame advancing divine spellcasting (9/10), banishing evil outsiders via Flame of Censure, consecrating a signature weapon, and cloaking in Warding Flame."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "TYPE.Profession", "Sense Motive", "Spellcraft", "Diplomacy", "Heal"]
+page = 77
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "divine" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ExorcistSilverFlameWeaponOfGoodTier", expression = "if(ClassLevel_exorcist_20of_20the_20silver_20flame>=9,3,if(ClassLevel_exorcist_20of_20the_20silver_20flame>=5,2,if(ClassLevel_exorcist_20of_20the_20silver_20flame>=2,1,0)))" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:exorcist_of_the_silver_flame:exorcistsilverflameweaponofgoodtier", reason = "Eberron Campaign Setting p. 76" } },
+  { phase = "class", action = { action = "define_variable", name = "ExorcistSilverFlameResistFiendishLureBonus", expression = "if(ClassLevel_exorcist_20of_20the_20silver_20flame>=3,4,0)" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:exorcist_of_the_silver_flame:exorcistsilverflameresistfiendishlurebonus", reason = "Eberron Campaign Setting p. 76" } },
+  { phase = "class", action = { action = "define_variable", name = "ExorcistSilverFlameDetectThoughtsActive", expression = "if(ClassLevel_exorcist_20of_20the_20silver_20flame>=1,1,0)" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:exorcist_of_the_silver_flame:exorcistsilverflamedetectthoughtsactive", reason = "Eberron Campaign Setting p. 76" } },
+  { phase = "class", action = { action = "define_variable", name = "ExorcistSilverFlameWardingFlameSRBonus", expression = "if(ClassLevel_exorcist_20of_20the_20silver_20flame>=10,1,0)" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:exorcist_of_the_silver_flame:exorcistsilverflamewardingflamesrbonus", reason = "Eberron Campaign Setting p. 76" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Exorcist of the Silver Flame 1: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus", summary = "Eberron Campaign Setting p. 76, level 1: ExorcistSilverFlameWeaponOfGoodTier = if(1>=9,3,if(1>=5,2,if(1>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(1>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(1>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 2, name = "Exorcist of the Silver Flame 2: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 2: ExorcistSilverFlameWeaponOfGoodTier = if(2>=9,3,if(2>=5,2,if(2>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(2>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(2>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 3, name = "Exorcist of the Silver Flame 3: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 3: ExorcistSilverFlameWeaponOfGoodTier = if(3>=9,3,if(3>=5,2,if(3>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(3>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(3>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 4, name = "Exorcist of the Silver Flame 4: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 4: ExorcistSilverFlameWeaponOfGoodTier = if(4>=9,3,if(4>=5,2,if(4>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(4>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(4>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 5, name = "Exorcist of the Silver Flame 5: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 5: ExorcistSilverFlameWeaponOfGoodTier = if(5>=9,3,if(5>=5,2,if(5>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(5>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(5>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 6, name = "Exorcist of the Silver Flame 6: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 6: ExorcistSilverFlameWeaponOfGoodTier = if(6>=9,3,if(6>=5,2,if(6>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(6>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(6>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 7, name = "Exorcist of the Silver Flame 7: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 7: ExorcistSilverFlameWeaponOfGoodTier = if(7>=9,3,if(7>=5,2,if(7>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(7>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(7>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 8, name = "Exorcist of the Silver Flame 8: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 8: ExorcistSilverFlameWeaponOfGoodTier = if(8>=9,3,if(8>=5,2,if(8>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(8>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(8>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 9, name = "Exorcist of the Silver Flame 9: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 9: ExorcistSilverFlameWeaponOfGoodTier = if(9>=9,3,if(9>=5,2,if(9>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(9>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(9>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+  { level = 10, name = "Exorcist of the Silver Flame 10: Exorcist Silver Flame Weapon Of Good Tier, Exorcist Silver Flame Resist Fiendish Lure Bonus, Exorcist Silver Flame Detect Thoughts Active, Exorcist Silver Flame Warding Flame SRBonus / +1 divine", summary = "Eberron Campaign Setting p. 76, level 10: ExorcistSilverFlameWeaponOfGoodTier = if(10>=9,3,if(10>=5,2,if(10>=2,1,0))); ExorcistSilverFlameResistFiendishLureBonus = if(10>=3,4,0); ExorcistSilverFlameDetectThoughtsActive = if(10>=1,1,0); ExorcistSilverFlameWardingFlameSRBonus = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Silver Flame ordination, weapon-of-good targets, fiendish lure, thought detection and warding-flame resistance require explicit choices and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "ExorcistSilverFlameWeaponOfGoodTier", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=2,1,0)))" } },
+  { at_level = 1, name = "ExorcistSilverFlameResistFiendishLureBonus", values = { value = "if(CLASSLEVEL>=3,4,0)" } },
+  { at_level = 1, name = "ExorcistSilverFlameDetectThoughtsActive", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "ExorcistSilverFlameWardingFlameSRBonus", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Extreme Explorer"
+name = "Extreme Explorer"
+zh_name = "极限探险家"
+description = "5-level Xen'drik ruin-delver fueled by action points, gaining Trap Sense, Evasion, Dodge bonuses, free-action Extreme Hustle movement, and action-point retention on natural 8s."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Climb",
+  "Decipher Script",
+  "Disable Device",
+  "Escape Artist",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (History)",
+  "Listen",
+  "Open Lock",
+  "Ride",
+  "Search",
+  "Speak Language",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 79
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Action Boost" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "extreme_explorer_bonus_feat", name = "Extreme Explorer Bonus Feat", levels = [3, 5], allowed_types = [], allowed_feats = ["Action Surge", "Heroic Spirit", "Pursue", "Spontaneous Casting"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Additional Action Points", summary = "Maximum action points per character level increases by +2." },
+  { level = 1, name = "Trap Sense +1", summary = "+1 Reflex save and +1 dodge AC vs. traps (stacks with Trap Sense from other classes; +2 at 3rd, +3 at 5th)." },
+  { level = 2, name = "Dodge Bonus +1, Evasion & Extreme Hustle", summary = "+1 dodge AC in light/no armor without shield or medium/heavy load (+2 at 4th); Evasion in light/no armor; 1/round free action spend 1 action point to gain a move action." },
+  { level = 3, name = "Bonus Feat & Trap Sense +2", summary = "Select a bonus feat from Action Surge, Heroic Spirit, Pursue, or Spontaneous Casting; Trap Sense rises to +2." },
+  { level = 4, name = "Dodge Bonus +2 & Extreme Action", summary = "Dodge bonus rises to +2; whenever you spend 1 action point on a d20 roll, roll an 8 on the action point die, and succeed on the check, you retain that action point." },
+  { level = 5, name = "Bonus Feat & Trap Sense +3", summary = "Select a second Extreme Explorer bonus feat; Trap Sense rises to +3." },
+]
+
+[[classes]]
+id = "Heir of Siberys"
+name = "Heir of Siberys"
+zh_name = "希伯瑞斯继承人"
+description = "3-level high-level prestige class manifesting a previously unmarked scion's Siberys Dragonmark (CL 15th) while advancing existing spellcasting (or granting bonus feats) at 2nd and 3rd level."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 80
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Human" },
+    { kind = "name", value = "Dwarf" },
+    { kind = "name", value = "Elf" },
+    { kind = "name", value = "Gnome" },
+    { kind = "name", value = "Half-Elf" },
+    { kind = "name", value = "Half-Orc" },
+    { kind = "name", value = "Halfling" },
+    { kind = "subtype", value = "Human" },
+    { kind = "subtype", value = "Dwarf" },
+    { kind = "subtype", value = "Elf" },
+    { kind = "subtype", value = "Gnome" },
+    { kind = "subtype", value = "Orc" },
+    { kind = "subtype", value = "Halfling" },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Heroic Spirit" }], excluded = ["Aberrant Dragonmark", "Least Dragonmark", "Lesser Dragonmark", "Greater Dragonmark"], min_count = 1 } },
+]
+feat_pools = [
+  { id = "heir_of_siberys_bonus_feat", name = "Heir of Siberys Bonus Feat", levels = [1], allowed_types = [], allowed_feats = ["Action Boost", "Action Surge", "Favored in House", "Pursue", "Spontaneous Casting"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Class Skills", summary = "Gains no new weapon/armor proficiencies; every class skill from any prior class remains a class skill (entry requires 15 ranks in any two skills and zero prior Dragonmark feats; bars future Dragonmark Heir entry)." },
+  { level = 1, name = "Additional Action Points & Bonus Feat", summary = "Maximum action points per character level increases by +2; select 1 bonus feat from Action Boost, Action Surge, Favored in House, Pursue, or Spontaneous Casting." },
+  { level = 2, name = "Siberys Mark & +1 Spellcasting (or Bonus Feat)", summary = "Manifest your house's Siberys Dragonmark SLA 1/day (CL 15th, DC 10 + spell lvl + Cha mod: Detection moment of prescience; Finding discern location; Handling awaken or SNA VI; Healing mass heal; Hospitality refuge; Making true creation; Passage greater teleport; Scribing symbol of death; Sentinel mind blank; Shadow greater prying eyes or greater scrying; Storm storm of vengeance; Warding prismatic wall); also +1 level of existing spellcasting class (or any met bonus feat if noncaster)." },
+  { level = 3, name = "Improved Siberys Mark & +1 Spellcasting (or Bonus Feat)", summary = "Use your Siberys Dragonmark SLA 2/day; also +1 level of existing spellcasting class (or any met bonus feat if noncaster)." },
+]
+
+[[classes]]
+id = "Master Inquisitive"
+name = "Master Inquisitive"
+zh_name = "大侦探"
+description = "5-level detective and mystery-solver cultivating NPC underworld/civic contacts, bonus investigative feats, and truth-piercing divinations (Zone of Truth, Discern Lies, True Seeing)."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Bluff", "Decipher Script", "Gather Information", "Knowledge (Local)", "Listen", "Search", "Sense Motive", "Spot", "Appraise", "Diplomacy", "Disguise", "Forgery"]
+page = 82
+requirements = [
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 6 }, { name = "Search", is_type = false, min_ranks = 6 }, { name = "Sense Motive", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Investigate" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Urban Tracking" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MasterInquisitiveBonusFeats", expression = "floor(ClassLevel_master_20inquisitive/2)" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:master_inquisitive:masterinquisitivebonusfeats", reason = "Eberron Campaign Setting p. 83" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterInquisitiveContactCount", expression = "if(ClassLevel_master_20inquisitive>=3,2,if(ClassLevel_master_20inquisitive>=1,1,0))" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:master_inquisitive:masterinquisitivecontactcount", reason = "Eberron Campaign Setting p. 83" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterInquisitiveDiscernLiesActive", expression = "if(ClassLevel_master_20inquisitive>=3,1,0)" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:master_inquisitive:masterinquisitivediscernliesactive", reason = "Eberron Campaign Setting p. 83" } },
+  { phase = "class", action = { action = "define_variable", name = "MasterInquisitiveTrueSeeingDailyUses", expression = "if(ClassLevel_master_20inquisitive>=5,1,0)" }, source = { source = "ecs_w13", rule_id = "35e:ecs_w13:class:master_inquisitive:masterinquisitivetrueseeingdailyuses", reason = "Eberron Campaign Setting p. 83" } },
+]
+feat_pools = [
+  { id = "master_inquisitive_bonus_feat", name = "Master Inquisitive Bonus Feat", levels = [2, 4], allowed_types = [], allowed_feats = ["Alertness", "Deceitful", "Heroic Spirit", "Improved Initiative", "Iron Will", "Negotiator", "Persuasive", "Recognize Impostor", "Research", "Toughness", "Track", "Urban Tracking"] },
+]
+features = [
+  { level = 1, name = "Master Inquisitive 1: Master Inquisitive Bonus Feats, Master Inquisitive Contact Count, Master Inquisitive Discern Lies Active, Master Inquisitive True Seeing Daily Uses", summary = "Eberron Campaign Setting p. 83, level 1: MasterInquisitiveBonusFeats = floor(1/2); MasterInquisitiveContactCount = if(1>=3,2,if(1>=1,1,0)); MasterInquisitiveDiscernLiesActive = if(1>=3,1,0); MasterInquisitiveTrueSeeingDailyUses = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonus feat and contact identities, gathered clues, discern-lies applicability and true-seeing use expenditure require actual investigation and encounter evidence." },
+  { level = 2, name = "Master Inquisitive 2: Master Inquisitive Bonus Feats, Master Inquisitive Contact Count, Master Inquisitive Discern Lies Active, Master Inquisitive True Seeing Daily Uses", summary = "Eberron Campaign Setting p. 83, level 2: MasterInquisitiveBonusFeats = floor(2/2); MasterInquisitiveContactCount = if(2>=3,2,if(2>=1,1,0)); MasterInquisitiveDiscernLiesActive = if(2>=3,1,0); MasterInquisitiveTrueSeeingDailyUses = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonus feat and contact identities, gathered clues, discern-lies applicability and true-seeing use expenditure require actual investigation and encounter evidence." },
+  { level = 3, name = "Master Inquisitive 3: Master Inquisitive Bonus Feats, Master Inquisitive Contact Count, Master Inquisitive Discern Lies Active, Master Inquisitive True Seeing Daily Uses", summary = "Eberron Campaign Setting p. 83, level 3: MasterInquisitiveBonusFeats = floor(3/2); MasterInquisitiveContactCount = if(3>=3,2,if(3>=1,1,0)); MasterInquisitiveDiscernLiesActive = if(3>=3,1,0); MasterInquisitiveTrueSeeingDailyUses = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonus feat and contact identities, gathered clues, discern-lies applicability and true-seeing use expenditure require actual investigation and encounter evidence." },
+  { level = 4, name = "Master Inquisitive 4: Master Inquisitive Bonus Feats, Master Inquisitive Contact Count, Master Inquisitive Discern Lies Active, Master Inquisitive True Seeing Daily Uses", summary = "Eberron Campaign Setting p. 83, level 4: MasterInquisitiveBonusFeats = floor(4/2); MasterInquisitiveContactCount = if(4>=3,2,if(4>=1,1,0)); MasterInquisitiveDiscernLiesActive = if(4>=3,1,0); MasterInquisitiveTrueSeeingDailyUses = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonus feat and contact identities, gathered clues, discern-lies applicability and true-seeing use expenditure require actual investigation and encounter evidence." },
+  { level = 5, name = "Master Inquisitive 5: Master Inquisitive Bonus Feats, Master Inquisitive Contact Count, Master Inquisitive Discern Lies Active, Master Inquisitive True Seeing Daily Uses", summary = "Eberron Campaign Setting p. 83, level 5: MasterInquisitiveBonusFeats = floor(5/2); MasterInquisitiveContactCount = if(5>=3,2,if(5>=1,1,0)); MasterInquisitiveDiscernLiesActive = if(5>=3,1,0); MasterInquisitiveTrueSeeingDailyUses = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Bonus feat and contact identities, gathered clues, discern-lies applicability and true-seeing use expenditure require actual investigation and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "MasterInquisitiveBonusFeats", values = { value = "floor(CLASSLEVEL/2)" } },
+  { at_level = 1, name = "MasterInquisitiveContactCount", values = { value = "if(CLASSLEVEL>=3,2,if(CLASSLEVEL>=1,1,0))" } },
+  { at_level = 1, name = "MasterInquisitiveDiscernLiesActive", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "MasterInquisitiveTrueSeeingDailyUses", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Warforged Juggernaut"
+name = "Warforged Juggernaut"
+zh_name = "战俑主宰"
+description = "5-level d12 adamantine Warforged shock-charger embracing pure construct immunities (Construct Perfection I–IV and Healing Immunity) alongside devastating bull rushes and charges."
+kind = "prestige"
+hit_die = 12
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Survival",
+  "Swim",
+]
+page = 83
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Warforged" }], min_count = 1 } },
+  { total_bab = { min = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Adamantine Body" }, { kind = "name", value = "Improved Bull Rush" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "miniatures", entity_type = "feat", key = "powerful_charge" }, ignore_prerequisites = true }, source = { source = "ECS p.84", reason = "Warforged Juggernaut 1st-level Powerful Charge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warforged Juggernaut", min_level = 5 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "miniatures", entity_type = "feat", key = "greater_powerful_charge" }, ignore_prerequisites = true }, source = { source = "ECS p.84", reason = "Warforged Juggernaut 5th-level Greater Powerful Charge" } },
+]
+features = [
+  { level = 1, name = "Armor Spikes, Expert Bull Rush, Powerful Charge & Reserved", summary = "Grow proficient adamantine armor spikes (1d6 piercing, rising to 1d8 at 4th); add class level to Strength checks to bull rush, defend bull rush, or break doors; gain Powerful Charge as a bonus feat; Reserved imposes -class level on Bluff, Diplomacy, Gather Information, and Sense Motive." },
+  { level = 2, name = "Charge Bonus +1, Extended Charge & Construct Perfection I", summary = "+1 extra attack bonus on charges (+3 total; +2/+4 total at 4th), +5 ft. speed when charging, and immunity to nonlethal damage and critical hit/sneak attack extra damage." },
+  { level = 3, name = "Construct Perfection II, Healing Immunity & Superior Bull Rush", summary = "Gain immunity to all mind-affecting spells/abilities; become immune to Conjuration (Healing) spells and consumable spells/potions; successful bull rushes deal armor spike + Str mod damage (plus Powerful/Greater Powerful Charge damage on a charge)." },
+  { level = 4, name = "Armor Spikes 1d8, Charge Bonus +2 & Construct Perfection III", summary = "Armor spikes deal 1d8, extra charge attack bonus rises to +2 (+4 total), and gain immunity to death effects and necromancy effects." },
+  { level = 5, name = "Construct Perfection IV & Greater Powerful Charge", summary = "Gain immunity to ability damage and ability drain, and gain Greater Powerful Charge as a bonus feat." },
+]
+
+[[classes]]
+id = "Weretouched Master"
+name = "Weretouched Master"
+zh_name = "兽化宗师"
+description = "5-level Shifter prestige class awakening ancestral lycanthrope gifts (Bear, Boar, Rat, Tiger, Wolf, or Wolverine) through Weretouched I/II, bonus Shifter feats, Frightful Shifting, and Alternate Form."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Climb",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 85
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Shifter" }], min_count = 1 } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Shifter" }, { kind = "name", value = "Improved Natural Attack" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "weretouched_master_shifter_feat", name = "Weretouched Master Bonus Shifter Feat", levels = [2, 4], allowed_types = ["Shifter"], allowed_feats = ["Improved Natural Attack"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Weretouched I", summary = "Choose lycanthrope heritage (Bear, Boar, Rat, Tiger, Wolf, or Wolverine); while shifting gain: Bear/Tiger (+2 Str, 2 claws 1d4 + 1/4 lvls, +1 die step if Razorclaw/INA), Boar/Wolverine (+2 Con, gore/bite 1d6 + 1/4 lvls, +1 die step if Longtooth/INA), or Rat/Wolf (+2 Dex, bite 1d6 + 1/4 lvls, +1 die step if Longtooth/INA)." },
+  { level = 2, name = "Wild Empathy & Bonus Shifter Feat", summary = "Gain Wild Empathy (stacks with Druid/Ranger levels, +4 with ancestor animal kind) and a bonus Shifter feat." },
+  { level = 3, name = "Weretouched II", summary = "Gain Scent permanently, plus while shifting: Bear (Improved Grab on claw), Boar (+4 Will saves), Rat (climb 20 ft. [+10 ft. if Cliffwalk], Dex to Climb), Tiger (Pounce), Wolf (free Trip on bite), or Wolverine (involuntary +2 Str/+2 Con/-2 AC rage on taking damage, no fatigue)." },
+  { level = 4, name = "Bonus Shifter Feat & Frightful Shifting", summary = "Gain a second bonus Shifter feat; while shifting or in alternate form, attacking/charging shakes witnesses with fewer HD within 30 ft. for 5d6 rounds (Will DC 10 + class level + Cha mod negates, 24-hr immunity on save)." },
+  { level = 5, name = "Alternate Form (Errata 2006-02)", summary = "Errata 2006-02: Swift action spend 2 daily shifting uses to transform into Medium/Small animal form matching your 1st-level heritage (black bear, boar, dire rat, leopard [for tiger], wolf, or wolverine) as polymorph (retaining own HP; gear melds) for shifting duration (Su)." },
+]

@@ -1,0 +1,841 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Arcane Archer"
+name = "Arcane Archer"
+zh_name = "奥法射手"
+description = "10-level elven martial/arcane archer prestige class imbuing arrows with magical enhancement (+1 to +5) and spell delivery."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Craft", "Hide", "Listen", "Move Silently", "Ride", "Spot", "Survival", "Use Rope"]
+page = 176
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "name", value = "Half-Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Precise Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Longbow)" }, { kind = "name", value = "Weapon Focus (Shortbow)" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Enhance Arrow +1", summary = "Every nonmagical arrow fired gains a +1 enhancement bonus.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Imbue Arrow", summary = "Place an area spell upon an arrow and fire it; spell centers where the arrow lands.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Enhance Arrow +2", summary = "Nonmagical arrows fired gain a +2 enhancement bonus.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Seeker Arrow 1/day", summary = "Fire an arrow once per day that travels around corners and ignores cover/concealment.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Enhance Arrow +3", summary = "Nonmagical arrows fired gain a +3 enhancement bonus.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Phase Arrow 1/day", summary = "Fire an arrow once per day that passes through nonmagical barriers (ignores cover, concealment, armor, and shield).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Enhance Arrow +4", summary = "Nonmagical arrows fired gain a +4 enhancement bonus.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Hail of Arrows 1/day", summary = "Fire one arrow at each enemy within range (up to 1 target per Arcane Archer level).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Enhance Arrow +5", summary = "Nonmagical arrows fired gain a +5 enhancement bonus.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Arrow of Death 1/day", summary = "Craft an arrow of death that forces a DC 20 Fortitude save or slays the target instantly.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Enhance Arrow", values = { enhancement = "floor((CLASSLEVEL+1)/2)", enhancement_bonus = "1+floor((CLASSLEVEL-1)/2)" }, classification = { kind = "supernatural", source = "DMG p.176" } },
+  { at_level = 4, name = "Seeker Arrow", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG p.176" } },
+  { at_level = 6, name = "Phase Arrow", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG p.176" } },
+  { at_level = 8, name = "Hail of Arrows", values = { max_targets = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG p.176" } },
+  { at_level = 10, name = "Arrow of Death", values = { save_dc = "20", fort_dc = "20" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG p.176" } },
+]
+
+[[classes]]
+id = "Arcane Trickster"
+name = "Arcane Trickster"
+zh_name = "诡术师"
+description = "10-level Rogue/Arcane hybrid advancing full arcane spellcasting, Sneak Attack (+5d6), Ranged Legerdemain, and Impromptu Sneak Attack."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Gather Information", "Hide", "Jump", "Knowledge", "Listen", "Move Silently", "Open Lock", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot", "Swim", "Tumble", "Use Rope"]
+page = 177
+requirements = [
+  { not = { alignment = { allowed = ["LG", "LN", "LE"] } } },
+  { skill_ranks = { specs = [{ name = "Decipher Script", is_type = false, min_ranks = 7 }, { name = "Disable Device", is_type = false, min_ranks = 7 }, { name = "Escape Artist", is_type = false, min_ranks = 7 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { known_spell = { names = ["Mage Hand"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  { any = [{ variable = { name = "SneakAttackDice", min = 2 } }, { special_ability = { prefixes = ["Sneak Attack +2d6", "Sneak Attack +3d6", "Sneak Attack +4d6", "Sneak Attack +5d6", "Sneak Attack +6d6", "Sneak Attack +7d6", "Sneak Attack +8d6", "Sneak Attack +9d6", "Sneak Attack +10d6"], min_count = 1 } }, { class_requirement = { specs = [{ kind = "class", value = { class_id = "Rogue", min_level = 3 } }], min_count = 1 } }] },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Arcane Trickster Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor(ClassLevel_arcane_20trickster/2)", source = { source = "dmg", reason = "Arcane Trickster Sneak Attack (+1d6 every even level)" } }, source = { source = "dmg", reason = "Arcane Trickster Sneak Attack" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Ranged Legerdemain 1/day, +1 Arcane Spellcaster Level", summary = "Perform Disable Device, Open Lock, or Sleight of Hand at 30 ft (+5 DC) 1/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Sneak Attack +1d6, +1 Arcane Spellcaster Level", summary = "Sneak attack damage increases by +1d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Impromptu Sneak Attack 1/day, +1 Arcane Spellcaster Level", summary = "Declare one melee or ranged attack per day to be a sneak attack (target loses Dex bonus vs that attack).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Sneak Attack +2d6, +1 Arcane Spellcaster Level", summary = "Sneak attack damage increases by +2d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Ranged Legerdemain 2/day, +1 Arcane Spellcaster Level", summary = "Ranged Legerdemain uses increase to 2/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Sneak Attack +3d6, +1 Arcane Spellcaster Level", summary = "Sneak attack damage increases by +3d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Impromptu Sneak Attack 2/day, +1 Arcane Spellcaster Level", summary = "Impromptu Sneak Attack uses increase to 2/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Sneak Attack +4d6, +1 Arcane Spellcaster Level", summary = "Sneak attack damage increases by +4d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Ranged Legerdemain 3/day, +1 Arcane Spellcaster Level", summary = "Ranged Legerdemain uses increase to 3/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Sneak Attack +5d6, +1 Arcane Spellcaster Level", summary = "Sneak attack damage increases by +5d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Ranged Legerdemain", values = { range_feet = "30", dc_increase = "5" }, daily_uses = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=5,2,1))", classification = { kind = "extraordinary", source = "DMG p.177" } },
+  { at_level = 2, name = "Sneak Attack", values = { dice_d6 = "floor(CLASSLEVEL/2)", bonus_dice = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "DMG p.178" } },
+  { at_level = 3, name = "Impromptu Sneak Attack", values = { range_feet = "30" }, daily_uses = "if(CLASSLEVEL>=7,2,1)", classification = { kind = "extraordinary", source = "DMG p.178" } },
+]
+
+[[classes]]
+id = "Archmage"
+name = "Archmage"
+zh_name = "大法师"
+description = "5-level pinnacle arcane prestige class trading spell slots for High Arcana (Arcane Fire, Arcane Reach, Mastery of Counterspelling, Mastery of Elements, Mastery of Shaping, Spell Power, Spell-Like Ability)."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft (Alchemy)", "Knowledge", "Profession", "Search", "Spellcraft"]
+page = 178
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 15 }, { name = "Spellcraft", is_type = false, min_ranks = 15 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Spellcraft)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 7 }], count = 1 } },
+  { at_least = { n = 5, items = [{ spell_school = { specs = [{ school = "Abjuration", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Conjuration", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Divination", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Enchantment", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Evocation", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Illusion", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Necromancy", min_level = 5 }], count = 1 } }, { spell_school = { specs = [{ school = "Transmutation", min_level = 5 }], count = 1 } }] } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "High Arcana, +1 Arcane Spellcaster Level", summary = "Select one High Arcana ability (Arcane Fire, Arcane Reach, Mastery of Counterspelling, Mastery of Elements, Mastery of Shaping, or Spell Power) by permanently expending a spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "High Arcana, +1 Arcane Spellcaster Level", summary = "Select a second High Arcana ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "High Arcana, +1 Arcane Spellcaster Level", summary = "Select a third High Arcana ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "High Arcana, +1 Arcane Spellcaster Level", summary = "Select a fourth High Arcana ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "High Arcana, +1 Arcane Spellcaster Level", summary = "Select a fifth High Arcana ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "High Arcana", values = { selections = "CLASSLEVEL" } },
+]
+
+[[classes]]
+id = "Assassin"
+name = "Assassin"
+zh_name = "刺客"
+description = "10-level evil stealth killer with Death Attack, Poison Use, Sneak Attack (+5d6), Uncanny Dodge, Hide in Plain Sight, and spontaneous Intelligence-based 1st–4th-level arcane spells."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Intimidate", "Jump", "Listen", "Move Silently", "Open Lock", "Search", "Sense Motive", "Sleight of Hand", "Spot", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 180
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 4 }, { name = "Hide", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 3 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Assassin Sneak Attack dice" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor((ClassLevel_assassin+1)/2)", source = { source = "dmg", reason = "Assassin Sneak Attack (+1d6 at 1st and every odd level)" } }, source = { source = "dmg", reason = "Assassin Sneak Attack" } },
+  { phase = "class", action = { action = "declare_variable", name = "UncannyDodgeFlankingLevel", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Assassin Uncanny Dodge flanking threshold" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Assassin", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["UncannyDodgeFlankingLevel"], expression = "ClassLevel_assassin", source = { source = "dmg", reason = "Assassin Uncanny Dodge" } }, source = { source = "dmg", reason = "Assassin Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Assassin", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "ability", key = "assassin_~_uncanny_dodge" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Assassin 2nd-level Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Assassin", min_level = 2 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Uncanny Dodge" }, source = { source = "dmg", reason = "Assassin 2nd-level Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Assassin", min_level = 5 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "ability", key = "assassin_~_improved_uncanny_dodge" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Assassin 5th-level Improved Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Assassin", min_level = 5 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Improved Uncanny Dodge" }, source = { source = "dmg", reason = "Assassin 5th-level Improved Uncanny Dodge" } },
+]
+features = [
+  { level = 1, name = "Sneak Attack +1d6, Death Attack, Poison Use, Spells", summary = "Study victim 3 rounds to make a sneak attack that paralyzes or kills (Fort DC 10 + Assassin level + INT); never risk self-poisoning.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "+1 Save vs. Poison, Uncanny Dodge", summary = "Gains +1 save vs. poison and retains Dex bonus to AC when flat-footed.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Sneak Attack +2d6", summary = "Sneak attack increases to +2d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "+2 Save vs. Poison", summary = "Save bonus against poison increases to +2.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Improved Uncanny Dodge, Sneak Attack +3d6", summary = "Cannot be flanked; sneak attack increases to +3d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "+3 Save vs. Poison", summary = "Save bonus against poison increases to +3.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Sneak Attack +4d6", summary = "Sneak attack increases to +4d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "+4 Save vs. Poison, Hide in Plain Sight", summary = "Save bonus vs. poison +4; can use Hide even while observed within 10 ft of shadow.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Sneak Attack +5d6", summary = "Sneak attack increases to +5d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "+5 Save vs. Poison", summary = "Save bonus against poison increases to +5.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 3] },
+  { level = 3, slots = [0, 3, 2] },
+  { level = 4, slots = [0, 4, 3] },
+  { level = 5, slots = [0, 4, 3, 2] },
+  { level = 6, slots = [0, 4, 4, 3] },
+  { level = 7, slots = [0, 4, 4, 3, 2] },
+  { level = 8, slots = [0, 4, 4, 4, 3] },
+  { level = 9, slots = [0, 4, 4, 4, 3] },
+  { level = 10, slots = [0, 4, 4, 4, 4] },
+]
+[classes.magic]
+first_spell_level = 1
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Hand Crossbow", "Light Crossbow", "Heavy Crossbow", "Dagger", "Punching Dagger", "Dart", "Rapier", "Sap", "Shortbow", "Composite Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Death Attack", values = { save_dc = "10+CLASSLEVEL+INT", fort_dc = "10+CLASSLEVEL+INT" }, classification = { kind = "extraordinary", source = "DMG p.180" } },
+  { at_level = 2, name = "Save Bonus against Poison", values = { bonus = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "DMG p.180" } },
+  { at_level = 8, name = "Hide in Plain Sight", values = { shadow_radius_feet = "10" }, classification = { kind = "supernatural", source = "DMG p.181" } },
+  { at_level = 1, name = "Sneak Attack", values = { bonus_dice = "floor((CLASSLEVEL+1)/2)" } },
+]
+
+[[classes]]
+id = "Blackguard"
+name = "Blackguard"
+zh_name = "黑卫士"
+description = "10-level evil antipaladin prestige class with Dark Blessing, Smite Good, Aura of Despair, Command Undead, Sneak Attack, Fiendish Servant, Ex-Paladin fallen bonuses, and Wisdom-based prepared 1st–4th-level divine casting."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Handle Animal", "Heal", "Hide", "Intimidate", "Knowledge (Religion)", "Profession", "Ride"]
+page = 181
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cleave" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Blackguard", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "SAVE.Fortitude,Reflex,Will", expression = "max(CHA_MOD,0)", source = { source = "dmg", reason = "Blackguard Dark Blessing" } }, source = { source = "dmg", reason = "Blackguard Dark Blessing" } },
+  { phase = "class", action = { action = "define_variable", name = "FiendishServantLVL", expression = "if(ClassLevel_blackguard>=5,CharacterLevel,0)" }, source = { source = "dmg", reason = "Blackguard Fiendish Servant advances by character level from 5th class level" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ex Paladin", min_level = 9 } }], min_count = 1 } }, action = { action = "define_variable", name = "UndeadCompanionLVL", expression = "if(ClassLevel_blackguard>=5,CharacterLevel,0)" }, source = { source = "dmg", reason = "Blackguard Ex-Paladin 9+ Undead Companion advances by character level" } },
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Blackguard Sneak Attack dice" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Blackguard", min_level = 4 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor((ClassLevel_blackguard-1)/3)", source = { source = "dmg", reason = "Blackguard Sneak Attack (+1d6 at 4th, +2d6 at 7th, +3d6 at 10th)" } }, source = { source = "dmg", reason = "Blackguard Sneak Attack" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ex Paladin", min_level = 5 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "1", source = { source = "dmg", reason = "Blackguard Ex-Paladin 5+ Sneak Attack bonus (+1d6 at 1st)" } }, source = { source = "dmg", reason = "Blackguard Ex-Paladin bonus" } },
+]
+features = [
+  { level = 1, name = "Aura of Evil, Detect Good, Poison Use, Spells", summary = "Projects an aura of evil, detects good at will, and uses poison safely.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Dark Blessing, Smite Good 1/day", summary = "Adds CHA bonus to all saving throws; Smite Good 1/day (+CHA attack, +CL damage).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Command Undead, Aura of Despair", summary = "Rebukes/commands undead as a cleric of Blackguard level - 2; enemies within 10 ft take -2 on all saves.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Sneak Attack +1d6", summary = "Gains +1d6 sneak attack.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Fiendish Servant, Smite Good 2/day", summary = "Calls a fiendish servant; Smite Good 2/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "No new feature", summary = "Continues spellcasting and servant progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Sneak Attack +2d6", summary = "Sneak attack increases to +2d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "No new feature", summary = "Continues spellcasting and servant progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "No new feature", summary = "Continues spellcasting and servant progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Sneak Attack +3d6, Smite Good 3/day", summary = "Sneak attack +3d6; Smite Good 3/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+turning_from_level = 3
+turning_mode = "rebuke"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "Smite Good", values = { attack_bonus = "max(CHA,0)", damage_bonus = "CLASSLEVEL" }, daily_uses = "1+floor(CLASSLEVEL/5)", classification = { kind = "supernatural", source = "DMG p.182" } },
+  { at_level = 3, name = "Aura of Despair", values = { radius_feet = "10", save_penalty = "-2", enemy_save_penalty = "-2" }, classification = { kind = "supernatural", source = "DMG p.182" } },
+  { at_level = 2, name = "Dark Blessing", values = { save_bonus = "max(CHA,0)" } },
+  { at_level = 4, name = "Sneak Attack", values = { bonus_dice = "1+floor((CLASSLEVEL-4)/3)" } },
+]
+
+[[classes]]
+id = "Dragon Disciple"
+name = "Dragon Disciple"
+zh_name = "龙脉术士"
+description = "10-level d12 draconic apotheosis prestige class for spontaneous arcane casters granting 7 bonus spell slots, +4 natural armor, claws/bite, +8 Str/+2 Con/+2 Int/+2 Cha, breath weapon, blindsense, wings, and Dragon type."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Escape Artist", "Gather Information", "Knowledge", "Listen", "Profession", "Search", "Speak Language", "Spellcraft", "Spot"]
+page = 183
+requirements = [
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { not = { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } } },
+  { not = { template_count = { names = ["half-dragon"], min_count = 1 } } },
+  { all = [{ has_spell_type = { spell_type = "Arcane" } }, { casting_type_is = { prepared = false } }] },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "floor((ClassLevel_dragon_20disciple+2)/3)", bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "dmg", reason = "Dragon Disciple Natural Armor Increase" } }, source = { source = "dmg", reason = "Dragon Disciple Natural Armor Increase" } },
+]
+features = [
+  { level = 1, name = "Natural Armor +1, Bonus Spell", summary = "Natural armor increases by +1; gains one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Ability Boost (STR +2), Claws and Bite, Bonus Spell", summary = "STR +2, gains claw and bite natural attacks, and one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Breath Weapon (2d8)", summary = "Breath weapon 1/day dealing 2d8 energy damage based on dragon variety.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Ability Boost (STR +2), Natural Armor +2, Bonus Spell", summary = "Additional STR +2 (+4 total), natural armor +2, and one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Blindsense 30 ft., Bonus Spell", summary = "Blindsense 30 ft. and one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Ability Boost (CON +2), Bonus Spell", summary = "CON +2 and one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Breath Weapon (4d8), Natural Armor +3", summary = "Breath weapon increases to 4d8; natural armor +3.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Ability Boost (INT +2), Bonus Spell", summary = "INT +2 and one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Wings, Bonus Spell", summary = "Grows draconic wings (fly at land speed, average maneuverability) and one bonus spell slot.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Blindsense 60 ft., Dragon Apotheosis", summary = "Half-dragon apotheosis: STR +4 more, CHA +2, natural armor +4, breath weapon 6d8, immunity to sleep/paralysis and dragon energy type.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+choices = [
+  { key = "dragon_variety", label = "Draconic Ancestor", at_level = 1, options = [{ value = "Black", alignments = [], class_skills = [], breath = { energy = "acid", cone = false } }, { value = "Blue", alignments = [], class_skills = [], breath = { energy = "electricity", cone = false } }, { value = "Green", alignments = [], class_skills = [], breath = { energy = "acid", cone = true } }, { value = "Red", alignments = [], class_skills = [], breath = { energy = "fire", cone = true } }, { value = "White", alignments = [], class_skills = [], breath = { energy = "cold", cone = true } }, { value = "Brass", alignments = [], class_skills = [], breath = { energy = "fire", cone = false } }, { value = "Bronze", alignments = [], class_skills = [], breath = { energy = "electricity", cone = false } }, { value = "Copper", alignments = [], class_skills = [], breath = { energy = "acid", cone = false } }, { value = "Gold", alignments = [], class_skills = [], breath = { energy = "fire", cone = true } }, { value = "Silver", alignments = [], class_skills = [], breath = { energy = "cold", cone = true } }] },
+]
+feature_values = [
+  { at_level = 1, name = "Bonus Spells", values = { total_bonus_slots = "if(CLASSLEVEL>=9,7,if(CLASSLEVEL>=8,6,if(CLASSLEVEL>=6,5,if(CLASSLEVEL>=5,4,if(CLASSLEVEL>=4,3,if(CLASSLEVEL>=2,2,1))))))" }, classification = { kind = "extraordinary", source = "DMG p.184" } },
+  { at_level = 1, name = "Natural Armor Increase", values = { natural_armor = "floor((CLASSLEVEL+2)/3)", bonus = "if(CLASSLEVEL>=10,4,if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=4,2,1)))" }, classification = { kind = "extraordinary", source = "DMG p.184" } },
+  { at_level = 2, name = "Ability Boost", values = { str = "if(CLASSLEVEL>=10,8,if(CLASSLEVEL>=4,4,2))", con = "if(CLASSLEVEL>=6,2,0)", int = "if(CLASSLEVEL>=8,2,0)", cha = "if(CLASSLEVEL>=10,2,0)" }, classification = { kind = "extraordinary", source = "DMG p.184" } },
+  { at_level = 3, name = "Breath Weapon", values = { dice_d8 = "if(CLASSLEVEL>=10,6,if(CLASSLEVEL>=7,4,2))", save_dc = "10+CLASSLEVEL+CON", damage_d8 = "if(CLASSLEVEL>=10,6,if(CLASSLEVEL>=7,4,2))", reflex_dc = "10+CLASSLEVEL+CON" }, daily_uses = "1", classification = { kind = "supernatural", source = "DMG p.184" } },
+  { at_level = 5, name = "Blindsense", values = { range_feet = "if(CLASSLEVEL>=10,60,30)" }, classification = { kind = "extraordinary", source = "DMG p.184" } },
+]
+
+[[classes]]
+id = "Duelist"
+name = "Duelist"
+zh_name = "决斗者"
+description = "10-level agile unarmored fencer prestige class adding Intelligence to AC (Canny Defense), Improved Reaction (+2/+4), Enhanced Mobility, Grace, Precise Strike (+1d6/+2d6), Elaborate Parry, and Deflect Arrows."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Bluff", "Escape Artist", "Jump", "Listen", "Perform", "Sense Motive", "Spot", "Tumble"]
+page = 185
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 3 }, { name = "Tumble", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Duelist", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_formula", target = "INITIATIVE", expression = "if(ClassLevel_duelist>=8,4,2)", stack_key = "duelist_improved_reaction", source = { source = "dmg", reason = "Duelist Improved Reaction" } }, source = { source = "dmg", reason = "Duelist Improved Reaction" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Duelist", min_level = 9 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "deflect_arrows" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Duelist 9th-level Deflect Arrows bonus feat" } },
+]
+features = [
+  { level = 1, name = "Canny Defense", summary = "When unarmored and without a shield, adds INT bonus (up to Duelist level) to Dexterity bonus to AC while wielding a melee weapon.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Improved Reaction +2", summary = "+2 bonus on initiative checks.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Enhanced Mobility", summary = "+4 bonus to AC against attacks of opportunity provoked by moving out of or within a threatened area.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Grace", summary = "+2 competence bonus on all Reflex saving throws when wearing no armor and carrying no shield.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Precise Strike +1d6", summary = "+1d6 damage with a light or one-handed piercing weapon when the other hand is unoccupied.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Acrobatic Charge", summary = "Can charge in situations where others cannot (over difficult terrain or allies).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Elaborate Parry", summary = "When fighting defensively or using total defense, gains an additional +1 dodge bonus to AC per Duelist level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Improved Reaction +4", summary = "Initiative bonus increases to +4.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Deflect Arrows", summary = "Gains Deflect Arrows as a bonus feat when wielding a light or one-handed piercing weapon.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Precise Strike +2d6", summary = "Precise Strike damage increases to +2d6.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = [], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Canny Defense", values = { max_int_to_ac = "CLASSLEVEL", max_int_ac_bonus = "min(CLASSLEVEL,max(INT,0))" }, classification = { kind = "extraordinary", source = "DMG p.185" } },
+  { at_level = 2, name = "Improved Reaction", values = { initiative = "if(CLASSLEVEL>=8,4,2)", initiative_bonus = "if(CLASSLEVEL>=8,4,2)" }, classification = { kind = "extraordinary", source = "DMG p.186" } },
+  { at_level = 4, name = "Grace", values = { reflex_competence = "2" }, classification = { kind = "extraordinary", source = "DMG p.186" } },
+  { at_level = 5, name = "Precise Strike", values = { dice_d6 = "if(CLASSLEVEL>=10,2,1)", damage_d6 = "if(CLASSLEVEL>=10,2,1)" }, classification = { kind = "extraordinary", source = "DMG p.186" } },
+]
+
+[[classes]]
+id = "Dwarven Defender"
+name = "Dwarven Defender"
+zh_name = "矮人防御者"
+description = "10-level d12 lawful dwarven bulwark prestige class with Defensive Stance, AC Bonus (+1 to +4), Uncanny Dodge, Trap Sense, Damage Reduction 3/— (6th) and 6/— (10th), Improved Uncanny Dodge (6th), and Mobile Defense."
+kind = "prestige"
+hit_die = 12
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Craft", "Listen", "Sense Motive", "Spot"]
+page = 186
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { total_bab = { min = 7 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "floor((ClassLevel_dwarven_20defender+2)/3)", bonus_type = "Dodge", stack_key = "stack", source = { source = "dmg", reason = "Dwarven Defender AC Bonus" } }, source = { source = "dmg", reason = "Dwarven Defender AC Bonus" } },
+  { phase = "class", action = { action = "declare_variable", name = "UncannyDodgeFlankingLevel", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Dwarven Defender Uncanny Dodge flanking threshold" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["UncannyDodgeFlankingLevel"], expression = "ClassLevel_dwarven_20defender", source = { source = "dmg", reason = "Dwarven Defender Uncanny Dodge" } }, source = { source = "dmg", reason = "Dwarven Defender Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "ability", key = "dwarven_defender_~_uncanny_dodge" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Dwarven Defender 2nd-level Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 2 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Uncanny Dodge" }, source = { source = "dmg", reason = "Dwarven Defender 2nd-level Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 6 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "ability", key = "dwarven_defender_~_improved_uncanny_dodge" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Dwarven Defender 6th-level Improved Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 6 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Improved Uncanny Dodge" }, source = { source = "dmg", reason = "Dwarven Defender 6th-level Improved Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 6 } }], min_count = 1 } }, action = { action = "modify_formula", target = "DR.-", expression = "if(ClassLevel_dwarven_20defender>=10,6,3)", source = { source = "dmg", reason = "Dwarven Defender Damage Reduction (6th: 3/-, 10th: 6/-)" } }, source = { source = "dmg", reason = "Dwarven Defender Damage Reduction" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarven Defender", min_level = 6 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Damage Reduction" }, source = { source = "dmg", reason = "Dwarven Defender 6th-level Damage Reduction" } },
+]
+features = [
+  { level = 1, name = "Defensive Stance 1/day, AC Bonus +1", summary = "+1 dodge bonus to AC; Defensive Stance (+2 STR, +4 CON, +2 resistance on saves, +4 dodge AC while stationary) 1/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Uncanny Dodge", summary = "Retains Dex bonus to AC when flat-footed.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Defensive Stance 2/day", summary = "Defensive Stance 2/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "AC Bonus +2, Trap Sense +1", summary = "Dodge bonus to AC +2; Trap Sense +1.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Defensive Stance 3/day", summary = "Defensive Stance 3/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Damage Reduction 3/-, Improved Uncanny Dodge", summary = "Gains DR 3/- and Improved Uncanny Dodge.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "AC Bonus +3, Defensive Stance 4/day", summary = "Dodge bonus to AC +3; Defensive Stance 4/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Mobile Defense, Trap Sense +2", summary = "Can take one 5-foot step per round while maintaining Defensive Stance; Trap Sense +2.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Defensive Stance 5/day", summary = "Defensive Stance 5/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "AC Bonus +4, Damage Reduction 6/-", summary = "Dodge bonus to AC +4; Damage Reduction increases to 6/-.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+feature_values = [
+  { at_level = 1, name = "AC Bonus", values = { dodge_ac = "1+floor((CLASSLEVEL-1)/3)" }, classification = { kind = "extraordinary", source = "DMG p.186" } },
+  { at_level = 1, name = "Defensive Stance", values = { str = "2", con = "4", save_resistance = "2", dodge_ac = "4", str_bonus = "2", con_bonus = "4", save_bonus = "2", ac_dodge_bonus = "4" }, daily_uses = "floor((CLASSLEVEL+1)/2)", classification = { kind = "extraordinary", source = "DMG p.186" } },
+  { at_level = 4, name = "Trap Sense", values = { bonus = "floor(CLASSLEVEL/4)" }, classification = { kind = "extraordinary", source = "DMG p.187" } },
+  { at_level = 6, name = "Damage Reduction", values = { dr = "if(CLASSLEVEL>=10,6,3)", dr_dash = "if(CLASSLEVEL>=10,6,3)" }, classification = { kind = "extraordinary", source = "DMG p.187" } },
+]
+
+[[classes]]
+id = "Eldritch Knight"
+name = "Eldritch Knight"
+zh_name = "奥法骑士"
+description = "Full-BAB 10-level martial/arcane gish granting a 1st-level Fighter bonus feat and 9/10 arcane spellcasting progression."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Decipher Script", "Jump", "Knowledge (Arcana)", "Knowledge (Nobility and Royalty)", "Ride", "Sense Motive", "Spellcraft", "Swim"]
+page = 187
+requirements = [
+  { weapon_prof = { names = ["type.martial"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "eldritch_knight_bonus", name = "Eldritch Knight Bonus Feat", levels = [1], allowed_types = ["Fighter"] },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Bonus Feat", summary = "Gains one Fighter bonus feat.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "+1 Arcane Spellcaster Level", summary = "Advances existing arcane spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Bonus Combat Feat", values = { granted = "1" } },
+]
+
+[[classes]]
+id = "Hierophant"
+name = "Hierophant"
+zh_name = "大祭司"
+description = "5-level divine prestige class advancing divine caster level (+1/level, no spells/day or spells known) and granting one Hierophant Special Ability per level."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Heal", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Spellcraft"]
+page = 188
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 15 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 7 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Special Ability", summary = "Select one Hierophant special ability (Blast Infidel, Divine Reach, Faith Healing, Gift of the Divine, Mastery of Energy, Metamagic Feat, Power of Nature, or Spell Power); advances caster level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Special Ability", summary = "Select a second Hierophant special ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Special Ability", summary = "Select a third Hierophant special ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Special Ability", summary = "Select a fourth Hierophant special ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Special Ability", summary = "Select a fifth Hierophant special ability.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Divine Caster Level Bonus", values = { caster_level = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "DMG p.188" } },
+  { at_level = 1, name = "Special Ability", values = { selections = "CLASSLEVEL" } },
+]
+
+[[classes]]
+id = "Horizon Walker"
+name = "Horizon Walker"
+zh_name = "地平线行者"
+description = "10-level full-BAB planar explorer prestige class granting Terrain Mastery (1st–5th) across 8 terrestrial terrains and Planar Terrain Mastery (6th–10th) across 7 planar terrains."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Diplomacy", "Handle Animal", "Hide", "Knowledge (Geography)", "Listen", "Move Silently", "Profession", "Ride", "Speak Language", "Spot", "Survival"]
+page = 189
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Geography)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Terrain Mastery (1st)", summary = "Select one terrain mastery (Aquatic, Cavern, Desert, Forest, Hills, Marsh, Mountains, Plains, or Underground) for +1 insight on attack/damage vs native creatures and terrain benefits.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Terrain Mastery (2nd)", summary = "Select a second terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Terrain Mastery (3rd)", summary = "Select a third terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Terrain Mastery (4th)", summary = "Select a fourth terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Terrain Mastery (5th)", summary = "Select a fifth terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Planar Terrain Mastery (1st)", summary = "Select one planar terrain mastery (Aligned, Astral, Cavernous, Ethereal, Fiery, Cold, Shifting, or Weightless).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Planar Terrain Mastery (2nd)", summary = "Select a second planar terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Planar Terrain Mastery (3rd)", summary = "Select a third planar terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Planar Terrain Mastery (4th)", summary = "Select a fourth planar terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Planar Terrain Mastery (5th)", summary = "Select a fifth planar terrain mastery.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Terrain Mastery", values = { terrains_mastered = "min(5,CLASSLEVEL)" } },
+  { at_level = 6, name = "Planar Terrain Mastery", values = { planar_terrains_mastered = "max(0,CLASSLEVEL-5)" } },
+]
+
+[[classes]]
+id = "Loremaster"
+name = "Loremaster"
+zh_name = "博学士"
+description = "10-level divination/knowledge prestige scholar advancing full spellcasting alongside Lore, 5 Secrets from Table 6–10, Bonus Languages, and Greater/True Lore."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Concentration", "Craft (Alchemy)", "Decipher Script", "Gather Information", "Handle Animal", "Heal", "Knowledge", "Perform", "Profession", "Speak Language", "Spellcraft", "Use Magic Device"]
+page = 191
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Geography)", is_type = false, min_ranks = 10 }, { name = "Knowledge (History)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Local)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Nobility and Royalty)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 10 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Knowledge (Arcana))" }, { kind = "name", value = "Skill Focus (Knowledge (Architecture and Engineering))" }, { kind = "name", value = "Skill Focus (Knowledge (Dungeoneering))" }, { kind = "name", value = "Skill Focus (Knowledge (Geography))" }, { kind = "name", value = "Skill Focus (Knowledge (History))" }, { kind = "name", value = "Skill Focus (Knowledge (Local))" }, { kind = "name", value = "Skill Focus (Knowledge (Nature))" }, { kind = "name", value = "Skill Focus (Knowledge (Nobility and Royalty))" }, { kind = "name", value = "Skill Focus (Knowledge (Religion))" }, { kind = "name", value = "Skill Focus (Knowledge (The Planes))" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }, { kind = "type", value = "ItemCreation" }], excluded = [], min_count = 3 } },
+  { all = [{ spell_school = { specs = [{ school = "Divination", min_level = 0 }], count = 7 } }, { spell_school = { specs = [{ school = "Divination", min_level = 3 }], count = 1 } }] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Secret (1st), +1 Spellcaster Level", summary = "Select one Loremaster secret from Table 6-10 (ranks + INT determines maximum table row).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Lore, +1 Spellcaster Level", summary = "Gains Lore ability (functions like Bardic Knowledge: d20 + Loremaster level + INT).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Secret (2nd), +1 Spellcaster Level", summary = "Select a second Loremaster secret.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Bonus Language, +1 Spellcaster Level", summary = "Learns any one new language.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Secret (3rd), +1 Spellcaster Level", summary = "Select a third Loremaster secret.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Greater Lore, +1 Spellcaster Level", summary = "Can identify magic items as if casting Identify.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Secret (4th), +1 Spellcaster Level", summary = "Select a fourth Loremaster secret.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Bonus Language, +1 Spellcaster Level", summary = "Learns a second bonus language.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Secret (5th), +1 Spellcaster Level", summary = "Select a fifth Loremaster secret.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "True Lore, +1 Spellcaster Level", summary = "Once per day can use knowledge to gain the effect of Legend Lore or Analyze Dweomer.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Secret", values = { secrets_known = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 2, name = "Lore", values = { lore_bonus = "CLASSLEVEL+INT" } },
+]
+
+[[classes]]
+id = "Mystic Theurge"
+name = "Mystic Theurge"
+zh_name = "秘术师"
+description = "Dual-progression 10-level prestige class advancing both an existing Arcane and an existing Divine spellcasting class at every single level."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Decipher Script", "Knowledge (Arcana)", "Knowledge (Religion)", "Profession", "Sense Motive", "Spellcraft"]
+page = 192
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "arcane" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "arcane" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "arcane" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "arcane" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "arcane" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "arcane" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "arcane" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "arcane" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "arcane" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both an existing arcane spellcasting class and an existing divine spellcasting class by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "+1 Arcane and +1 Divine Spellcaster Level", summary = "Advances both arcane and divine spellcasting by +1 level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Dual Spellcasting Advancement", values = { arcane_levels_advanced = "CLASSLEVEL", divine_levels_advanced = "CLASSLEVEL" } },
+]
+
+[[classes]]
+id = "Red Wizard"
+name = "Red Wizard"
+zh_name = "红袍法师"
+description = "10-level Thayan specialist wizard prestige class advancing full arcane spellcasting alongside Enhanced Specialization, Specialist Defense (+1 to +4), Spell Power (+1 to +5 CL), a 5th-level bonus feat, Scribe Tattoo, and Circle Magic."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft", "Intimidate", "Knowledge", "Profession", "Spellcraft"]
+page = 193
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tattoo Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "red_wizard_bonus", name = "Red Wizard Bonus Feat", levels = [5], allowed_types = ["Metamagic", "ItemCreation", "Wizard"] }
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Red wizards gain no proficiency with any weapon or armor." },
+  { level = 1, name = "Spells per Day (+1 Existing Arcane Class)", summary = "Advances spells per day, spells known, and caster level in an existing arcane spellcasting class at every level (1–10)." },
+  { level = 1, name = "Enhanced Specialization", summary = "Must be a specialist wizard from Thay; sacrifice one additional school of magic (never Divination) as prohibited, but gain +1 specialist spell slot per spell level." },
+  { level = 1, name = "Specialist Defense +1", summary = "+1 bonus on saving throws against spells from your chosen specialist school (+2 at 3rd, +3 at 7th, +4 at 9th)." },
+  { level = 2, name = "Spell Power +1", summary = "+1 effective caster level for spells from your specialized school (+2 at 4th, +3 at 6th, +4 at 8th, +5 at 10th)." },
+  { level = 3, name = "Specialist Defense +2", summary = "Specialist Defense saving throw bonus rises to +2." },
+  { level = 4, name = "Spell Power +2", summary = "Specialist school caster level bonus rises to +2." },
+  { level = 5, name = "Bonus Feat & Circle Leader", summary = "Select a Metamagic, Item Creation, or Spell Mastery feat; lead circle magic with up to 5 participants (10 min/day max circle bonus)." },
+  { level = 6, name = "Spell Power +3", summary = "Specialist school caster level bonus rises to +3." },
+  { level = 7, name = "Scribe Tattoo & Specialist Defense +3", summary = "May bestow the Tattoo Focus feat upon novices via a 1-hour ritual; Specialist Defense rises to +3." },
+  { level = 8, name = "Spell Power +4", summary = "Specialist school caster level bonus rises to +4." },
+  { level = 9, name = "Specialist Defense +4", summary = "Specialist Defense saving throw bonus reaches +4." },
+  { level = 10, name = "Great Circle Leader & Spell Power +5", summary = "Lead circle magic with up to 9 participants; specialist school Spell Power reaches +5." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Specialist Defense", values = { save_bonus = "if(CLASSLEVEL>=9,4,if(CLASSLEVEL>=7,3,if(CLASSLEVEL>=3,2,1)))" }, classification = { kind = "extraordinary", source = "DMG p.194" } },
+  { at_level = 2, name = "Spell Power", values = { specialist_caster_level = "floor(CLASSLEVEL/2)" }, classification = { kind = "extraordinary", source = "DMG p.194" } },
+  { at_level = 5, name = "Circle Leader", values = { max_participants = "if(CLASSLEVEL>=10,9,5)" }, classification = { kind = "extraordinary", source = "DMG p.194" } },
+]
+
+[[classes]]
+id = "Shadowdancer"
+name = "Shadowdancer"
+zh_name = "影舞者"
+description = "10-level shadow-stepping rogue prestige class with Hide in Plain Sight, Evasion/Improved Evasion, Darkvision, Uncanny Dodge/Improved Uncanny Dodge, Shadow Illusion, Summon Shadow, Shadow Jump (up to 160 ft./day), Defensive Roll, and Slippery Mind."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Decipher Script", "Diplomacy", "Disguise", "Escape Artist", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Search", "Sleight of Hand", "Spot", "Tumble", "Use Rope"]
+page = 194
+requirements = [
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 10 }, { name = "Move Silently", is_type = false, min_ranks = 8 }, { name = "Perform (Dance)", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Reflexes" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mobility" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "UncannyDodgeFlankingLevel", initial = { numerator = 0, denominator = 1 } }, source = { source = "dmg", reason = "Shadowdancer Uncanny Dodge flanking threshold" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowdancer", min_level = 2 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["UncannyDodgeFlankingLevel"], expression = "ClassLevel_shadowdancer", source = { source = "dmg", reason = "Shadowdancer Uncanny Dodge" } }, source = { source = "dmg", reason = "Shadowdancer Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowdancer", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "ability", key = "shadowdancer_~_uncanny_dodge" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Shadowdancer 2nd-level Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowdancer", min_level = 2 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Uncanny Dodge" }, source = { source = "dmg", reason = "Shadowdancer 2nd-level Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowdancer", min_level = 3 } }], min_count = 1 } }, action = { action = "define_variable", name = "ShadowCompanionLVL", expression = "ClassLevel_shadowdancer" }, source = { source = "dmg", reason = "Shadowdancer Summon Shadow companion progression" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowdancer", min_level = 5 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "dmg", entity_type = "ability", key = "shadowdancer_~_improved_uncanny_dodge" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Shadowdancer 5th-level Improved Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Shadowdancer", min_level = 5 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Improved Uncanny Dodge" }, source = { source = "dmg", reason = "Shadowdancer 5th-level Improved Uncanny Dodge" } },
+]
+features = [
+  { level = 1, name = "Hide in Plain Sight", summary = "Can use the Hide skill even while being observed as long as within 10 ft of some sort of shadow.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Evasion, Darkvision, Uncanny Dodge", summary = "Gains Evasion, Darkvision 60 ft. (or +30 ft.), and Uncanny Dodge.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Shadow Illusion, Summon Shadow", summary = "Silent Image 1/day (Sp) and summons an undead shadow companion.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Shadow Jump (20 ft.)", summary = "Travel between shadows up to 20 ft/day as if by Dimension Door.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Defensive Roll, Improved Uncanny Dodge", summary = "Defensive Roll 1/day (Reflex save for half damage from a lethal blow) and Improved Uncanny Dodge.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Shadow Jump (40 ft.)", summary = "Shadow Jump distance increases to 40 ft/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Slippery Mind", summary = "May reroll a failed Will save against an enchantment effect 1 round later.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Shadow Jump (80 ft.)", summary = "Shadow Jump distance increases to 80 ft/day.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "No new feature", summary = "Shadow companion continues advancing.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Shadow Jump (160 ft.), Improved Evasion", summary = "Shadow Jump 160 ft/day and Improved Evasion.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Club", "Hand Crossbow", "Light Crossbow", "Heavy Crossbow", "Dagger", "Punching Dagger", "Dart", "Light Mace", "Heavy Mace", "Morningstar", "Quarterstaff", "Rapier", "Sap", "Shortbow", "Composite Shortbow", "Short Sword"], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 3, name = "Shadow Illusion", values = { caster_level = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "spell_like", source = "DMG p.195" } },
+  { at_level = 4, name = "Shadow Jump", values = { daily_feet = "if(CLASSLEVEL>=10,160,if(CLASSLEVEL>=8,80,if(CLASSLEVEL>=6,40,20)))", daily_distance_feet = "if(CLASSLEVEL>=10,160,if(CLASSLEVEL>=8,80,if(CLASSLEVEL>=6,40,20)))" }, classification = { kind = "supernatural", source = "DMG p.195" } },
+  { at_level = 5, name = "Defensive Roll", values = { uses = "1" }, daily_uses = "1", classification = { kind = "extraordinary", source = "DMG p.195" } },
+  { at_level = 1, name = "Hide in Plain Sight", values = { shadow_range_feet = "10" } },
+]
+
+[[classes]]
+id = "Thaumaturgist"
+name = "Thaumaturgist"
+zh_name = "奇术师"
+description = "5-level planar summoner prestige class advancing full spellcasting while granting Improved Ally, Augment Summoning, Extended Summoning, Contingent Conjuration, and Planar Cohort."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Sense Motive", "Speak Language", "Spellcraft"]
+page = 196
+requirements = [
+  { any = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Conjuration)" }], excluded = [], min_count = 1 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } }] },
+  { known_spell = { names = ["Lesser Planar Ally", "Planar Ally, Lesser", "Planar Ally (Lesser)"] } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Thaumaturgist", min_level = 2 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "augment_summoning" }, ignore_prerequisites = true }, source = { source = "dmg", reason = "Thaumaturgist 2nd-level Augment Summoning bonus feat" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Improved Ally, +1 Spellcaster Level", summary = "Planar allies require 50% of standard payment; +2 bonus on Diplomacy checks with called creatures.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Augment Summoning, +1 Spellcaster Level", summary = "Gains Augment Summoning as a bonus feat.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Extended Summoning, +1 Spellcaster Level", summary = "All Summon Monster / Summon Nature's Ally spells have doubled duration as if Extended.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Contingent Conjuration, +1 Spellcaster Level", summary = "Prepare one conjuration (summoning or calling) spell to trigger on a specified condition.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Planar Cohort, +1 Spellcaster Level", summary = "Use planar ally to call an outsider cohort.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Improved Ally", values = { diplomacy_bonus = "2" } },
+  { at_level = 3, name = "Extended Summoning", values = { duration_multiplier = "2" } },
+]
+

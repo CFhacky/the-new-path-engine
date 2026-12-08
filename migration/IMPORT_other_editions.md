@@ -1,0 +1,155 @@
+# Other editions import
+
+`scripts/importers/other_editions.py` is a plug-in converter (see `scripts/importers/__init__.py`) for the Codex families that had no coded source: D&D 3.5 creatures and magic items outside the SRD packs, Warhammer roleplay (WFRP 2e and the 40K roleplay lines), the Warhammer wargames, AD&D 2e, GURPS 3e and D&D 4e. It reads only vendored structured data, never prose, and uses no LLM translation. Every Codex row it is asked about either compiles to a rule in the `scripts/abilities.py` vocabulary, or gets a per-row gap that names the missing primitive or the missing source.
+
+The result is small, and the reasons are measurable. 19 Codex rows become executable: 15 magic items and 4 epic items. Structured public sources were found and vendored for about 2,500 more rows, but their effects are either written only in prose or need resolution primitives the engine does not have: d100 characteristic tests, per-location armour points, and natural attack records for non-SRD monsters.
+
+## Search (8 December 2026)
+
+Each candidate was checked on GitHub for real files and structured fields.
+
+| System | Candidate | Result |
+|---|---|---|
+| D&D 3.5 non-SRD books | ruoyichen2016/tricalculator `data/books` | **Vendored.** 565 TOML files across 115 WotC 3.0/3.5 books, PCGen-style records |
+| D&D 3.5 non-SRD books | PCGen `data/35e/wizards_of_the_coast/monster_manual_2` (3e and 3.5) | 2 playable races only (Razor Boar, Scorpionfolk). Not vendored |
+| D&D 3.5 non-SRD books | dndtools/dndtools | Django code only, no data dump. Not vendored |
+| D&D 3.5 non-SRD books | GitHub code search for MM2-MM4 statblocks ("Ormyrr", "Kopru", "Chain Golem" + "Hit Dice") | Nothing structured. Hits were flavour sites and Chinese fan wikis with no stats |
+| 40K roleplay | cec-software/deathwatch_foundryvtt `src/packs-source` | **Vendored.** 1,180 Foundry JSON documents |
+| 40K roleplay | tbouhon and aSemy dark-heresy Foundry, nachofunk RogueTrader, json-by-jason OnlyWar, jake-shasteen deathwatch | System code and sheets with no compendium data |
+| WFRP 2e | moo-man/WFRP2e-FoundryVTT `packs` | **Vendored.** 36 NeDB packs, 630 documents |
+| WFRP 2e | justanothermage, Cristianmam and Sylvan333 WFRP2E systems | Sheets and data models only, no content packs |
+| WH40K and WHFB wargames | BSData | The BSData organisation lists 0 public repositories on 8 December 2026. Mirrors such as micabit/https-github.com-BSData-wh40k are empty (size 0) |
+| D&D 4e | EndlesNights/dnd4eBeta | SRD weapons, equipment, classes and example powers. No monster pack. Not vendored |
+| AD&D 2e, GURPS 3e | Repository and code searches | Nothing structured (as in [EDITION_INTAKE.md](EDITION_INTAKE.md)) |
+
+## Vendored sources
+
+Each folder is a byte copy of the upstream path at a pinned commit. `UPSTREAM.json` holds the URL, the commit and a SHA-256 for every file, and the loaders refuse any file that no longer matches. `scripts/importers/other_editions_lib/vendor.py` re-creates a folder from a clean checkout. Licences were not a gate, on the owner's decision.
+
+| Folder | Upstream | Commit | Files | Format | Licence |
+|---|---|---|---:|---|---|
+| `vendor/tricalc-35/` | github.com/ruoyichen2016/tricalculator `data/books` | `85c1a2245389653aeab675fa6cc14c1b673110bd` (8 Dec 2026) | 569 | TOML (`[[equipment]]`, `[[equipment_modifiers]]`, `[[races]]`, `[[spells]]`, `[[feats]]` ...) | LGPL-2.1 code; its NOTICE puts game data under OGL 1.0a |
+| `vendor/deathwatch-foundry/` | github.com/cec-software/deathwatch_foundryvtt `src/packs-source` | `81de1d69600dc5d9d86517485fa8ef4da283ade9` (6 Dec 2026) | 1,180 | Foundry JSON, one document per file | None in the repository |
+| `vendor/wfrp2e-foundry/` | github.com/moo-man/WFRP2e-FoundryVTT `packs` | `e6de68dc1bc0938d6f0f33f4240754c79212e8ef` (17 Aug 2020) | 37 | Foundry NeDB lines | Apache-2.0 |
+
+A caution about tricalc. The repository is new: its first data landed in December 2026. Its headers claim "Verified against RAW & Official Errata", but the typed effects are sparse and the `summary` fields are paraphrases. The converter takes only typed `effects` and never the summary. A row binds only to a record in its own book's folder, so a same-named reprint from another book is not taken for it. Its receipt names the file, the commit and a record digest.
+
+## What converts
+
+A 3.5 `magic_item` or `epic_item` row converts when its record's typed modifiers are all ones the engine has. They become an `initial` rule of encounter-long `mod` effects, the same shape D35E feats and items use:
+
+| tricalc target | Engine stat |
+|---|---|
+| `COMBAT.AC` | ac |
+| `COMBAT.TOHIT` | accuracy |
+| `COMBAT.DAMAGE` | bonus |
+| `SAVE.ALL`, `SAVE.Fortitude,Reflex,Will`, single saves | fort, ref, will |
+
+The modifier must be `add`, with an integer value (denominator 1), phase `equipment`, and no extra condition field. A record that also carries damage reduction or spell resistance is refused, so no partial item is counted. The D35E magic-items record of the same name is used first when D35E converts it, through `d35e_import.compile_modifier`.
+
+A Codex row that names an item family takes every `+N` variant. The DMG ring rows, such as "Protection", also take `Ring of <name> +N`. All variants must compile, and the sheet picks one:
+
+    from scripts.importers import other_editions as oe
+    rule, receipt = oe.compile_item("Protection", bonus=3, book="Dungeon Master's Guide v3.5")
+    sheet["abilities"]["Ring of Protection +3"] = rule
+
+The converted rows are Cloak of Resistance (+1 to +5), Bracers of Armor (+1 to +8), Protection (ring, +1 to +10), Luck Blade, Robe of Stars, Stone of Good Luck and Bracers of Defenselessness from the DMG. From the Magic Item Compendium: Agility, Stamina, Parrying, Cat's-Eye Brooch, Cloak of Soulbound Resistance, Vest of the Archmagi and Runestaff of Power. Sword of the Diplomat comes from the Arms and Equipment Guide. From the Epic Level Handbook: Quarterstaff of Alacrity, Cloak of Epic Resistance (+6 to +10), Amulet of Epic Natural Armor (+6 to +10) and Bracers of Epic Armor (+11 to +15).
+
+The receipt's scope says what the rule leaves out. Only the record's typed modifiers are applied. Anything its source states only in prose, such as a vest's spell resistance, is not.
+
+## Verification
+
+`tests/test_import_other_editions.py`:
+
+- checks each vendor folder against its pinned URL, commit and file list, and loads every file through the digest check
+- unit-tests the modifier mapping and its refusals
+- tests family rows, bonus selection, binding to the row's own book, the plug-in contract and named gaps
+- compiles and validates every converted row and every `+N` variant: 46 rules from 19 rows
+- gives each of the 46 rules to both the evoker and the hobgoblin control sheets, and plays the hobgoblin's opening turn for three seeds on the Python reference and on the Rust kernel. Logs and states must be identical. That is 138 turns, all identical.
+
+## Coverage before and after
+
+`python scripts/corpus_coverage.py` on the checked-in registry, run on this branch before the converter existed and again after:
+
+| Family | Rows | Executable before | Executable after | Rows matched to a vendored record |
+|---|---:|---:|---:|---:|
+| 35 magic_item | 1,454 | 0 | 15 | 1,106 |
+| 35 epic_item | 153 | 0 | 4 | 73 |
+| 35 creature (not D35E) | 1,208 | 0 | 0 | 428 |
+| 35 epic_monster (not D35E) | 31 | 0 | 0 | 21 |
+| wh40krp_talent | 840 | 0 | 0 | 527 |
+| wh40krp_psychic | 420 | 0 | 0 | 125 |
+| wh40krp_gear | 587 | 0 | 0 | 91 |
+| wh40krp_adversary | 657 | 0 | 0 | 49 |
+| wh40krp_weapon | 657 | 0 | 0 | 46 |
+| wh40krp_armour | 145 | 0 | 0 | 3 |
+| wh40krp_forcefield | 13 | 0 | 0 | 0 |
+| wfrp_gear | 107 | 0 | 0 | 51 |
+| wfrp_creature | 265 | 0 | 0 | 0 |
+| wfrp_mutation | 505 | 0 | 0 | 0 |
+| wh40k_wargame | 136 | 0 | 0 | 0 |
+| whfb_wargame | 302 | 0 | 0 | 0 |
+| ad2e_monster / psionic / spell | 96 / 150 / 72 | 0 | 0 | 0 |
+| gurps3e_creature / item / spell | 853 / 783 / 766 | 0 | 0 | 0 |
+| dnd4e_creature | 64 | 0 | 0 | 0 |
+
+Total executable Codex rows rise by 19. In corpus_coverage, magic_item reads `missing_full_text 1439, other_editions_converted 15`, and epic_item reads `missing_full_text 149, other_editions_converted 4`. Every other family keeps its counts and now carries a per-row `gap`.
+
+## Gap reasons
+
+Each row is tagged with the first gap it hits (`python scripts/importers/other_editions.py` prints this table):
+
+| Rank | Gap | Rows | Examples |
+|---:|---|---:|---|
+| 1 | source: no structured public record (GitHub searched 2026-12-08), for AD&D 2e and GURPS 3e | 2,720 | Aasimar; Abrian; Eladrin, Bralani (Lesser) |
+| 2 | source: no structured public record (Foundry deathwatch, dark-heresy, rogue-trader systems searched) | 2,478 | Archimedes Noxt; Hullghast; The Transfigured |
+| 3 | source: no structured record (tricalc 3.5 books, D35E, PCGen rsrd) | 1,199 | Ancient Blue Dracolich; Draconic Fire Giant; Felldrake, Spiked |
+| 4 | source: no structured public record (Foundry WFRP 2e systems searched) | 826 | Johann Schmidt; Banshee; Bestigor |
+| 5 | needs primitive: d100 characteristic test modifier | 618 | Charm; Chrono; De-Tox |
+| 6 | source: effect only in summary prose | 602 | Staff of spheres; Staff of mighty force; Staff of walls |
+| 7 | source: natural attacks only in summary prose (tricalc race record) | 449 | Abyssal Drake; Dragonkin; Dragonnel |
+| 8 | source: no structured public record (BSData has no public repositories) | 438 | Lord Dante; Brother-Captain Tycho; Mephiston |
+| 9 | source: specific weapon (enhancement and powers only in summary prose) | 211 | Stormbrand; Souldrinker; Backstabber |
+| 10 | source: weapon or armor special ability (effect only in summary prose) | 196 | Negating; Acid warding; Cold warding |
+| 11 | needs primitive: Focus Power test and Psy Rating | 125 | Precognition; Blood Boil; Glimpse |
+| 12 | source: no structured public record (Foundry dnd4e has no monster pack) | 64 | Dagult Neverember; Soman Galt; Aboleth Opener |
+| 13 | skill modifier | 62 | Mantle of great stealth; Balance; Blueshine |
+| 14 | needs primitive: d100 characteristic profile (Toughness Bonus soak, wounds) | 49 | Lictor; Ork Boy; Broadside Battlesuit |
+| 15 | needs primitive: d100 WS/BS test with damage, Penetration and rate of fire | 46 | Laspistol; Lasgun; Autopistol |
+| 16 | needs primitive: d100 WS/BS test with Strength Bonus damage | 35 | Buckler; Dagger; Demilance (Cavalry Spear) |
+| 17 | ability score modifier | 26 | Warlord's breastplate; Boots of swiftness; Bracers of relentless might |
+| 18 | armor item (max Dex and check penalty) | 24 | Shapeshifter's armor; Armor of the celestial battalion; Armor of the abyssal horde |
+| 19 | source: no structured record in this book's tricalc folder | 19 | Chwidencha; Lizardfolk; Mongrelfolk |
+| 20 | needs primitive: per-location armour points | 19 | Leather Skullcap; Leather Jerkin; Leather Jack |
+| 21 | damage reduction | 14 | Exoskeleton Armor; Zombie Hide Armor; Shirt Of Angels |
+| 22 | speed modifier | 8 | Quickness; Boots Of Skating; Boots Of The Unending Journey |
+| 23 | initiative modifier | 5 | Roaring; Eager; Warning |
+| 24 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
+| 25 | source: special ability named only (effect in summary prose) | 3 | Vampire Hide Armor; Dagger Of Defiance; Rod Of Freedom |
+| 26 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
+| 27 | modifier target WEAPONPROF (weapon-specific bonus) | 2 | Amulet of Mighty Fists; Bracers of Archery, Greater |
+| 28 | hit point or miscellaneous modifier | 1 | Sword of the Mammoth |
+
+Many of the "no structured record" rows are Codex names damaged by OCR, such as "Back, Soit Cannot Bea" or "Ects, Immune To", which no source can match.
+
+## Vendored but not converted: what a converter would need
+
+**40K roleplay (`vendor/deathwatch-foundry/`).** The documents by type: 285 talents, 72 traits, 115 psychic powers, 111 weapons, 25 ammunition, 7 armours with 10 histories, 66 enemies and 17 hordes, 81 gear, 18 cybernetics and 20 implants, plus critical-effect tables, weapon qualities and upgrades, chapters and specialties. They match 841 Codex 40K roleplay rows by name.
+
+- Weapons are fully structured: `dmg` (such as `1d10+9`), `dmgType`, `penetration`, `range`, `rof`, `clip`, `reload` and `attachedQualities`.
+- Enemies carry `characteristics`, `wounds` and `skills`.
+- Talents carry `modifiers` lists, which are often empty.
+
+Executing any of these needs a d100 roll-under characteristic test (WS/BS, degrees of success), Penetration against per-location armour points, and a Toughness Bonus soak. The engine has a d20 attack against AC and a GURPS 3d6 `native_check`, and neither has the d100 distribution. A 40K-to-d20 conversion would be an owner ruling, like the 3.5-to-GURPS defense in [GM_RULINGS_REQUIRED.md](GM_RULINGS_REQUIRED.md). The converter therefore names the primitive and does not guess. Deathwatch covers only the Deathwatch line. The Dark Heresy, Rogue Trader, Black Crusade and Only War rows of other names have no structured public source.
+
+**WFRP 2e (`vendor/wfrp2e-foundry/`).** 47 weapons with `damage` such as `SB+1`, `qualities`, `twohanded` and `range`. Also 17 armours with `armorType` and locations, 114 talents, 131 skills and 181 spells across the lores. It matches 51 Codex `wfrp_gear` rows. It needs the same d100 test, damage relative to Strength Bonus, and per-location armour. It has no bestiary and no mutations, so `wfrp_creature` and `wfrp_mutation` stay without a source.
+
+**3.5 creatures (`vendor/tricalc-35/`, `[[races]]`).** Monster Manual II, III and IV, Fiend Folio, Libris Mortis, Draconomicon, Lords of Madness, the Books of Exalted Deeds and Vile Darkness and others carry structured size, type, subtypes, racial HD and hit die, ability adjustments, natural armor (`COMBAT.AC` NaturalArmor), DR and speed. They match 449 Codex creature and epic monster rows. A creature card like D35E's could derive BAB, hit points and saves from type and HD with 3.5 type tables. But it needs attack profiles, and those exist only in each record's `summary` prose. Only 44 tricalc records carry a structured `natural_attacks` list, and none of them is a Codex row. A converter that read the summaries would be translating prose. No public structured source for non-SRD 3.5 monster attacks was found.
+
+**3.5 items left in tricalc.** The typed effects cover few items. 602 matched items have no typed effect at all. 211 specific magic weapons carry structured damage dice, critical range and handedness, but their enhancement bonus and powers are only in the summary. Compiling the base weapon would drop the magic, so they are tagged rather than compiled. 196 weapon and armor special abilities (`[[equipment_modifiers]]`, such as Flaming) carry only their price-equivalent `plus`. 101 matched items stop first at a skill, ability score, speed or initiative modifier (table rows 13, 17, 22 and 23). When the engine gains those modifiers, the same mapping will re-test them. Some will then stop at a later gap, because each row is tagged only with its first.
+
+## For other converters
+
+- tricalc also holds the Spell Compendium (859 Codex spell rows match by name), Complete Arcane, Mage, Divine and Adventurer, Tome of Battle maneuvers, Expanded and Complete Psionic powers, Magic of Incarnum soulmelds and Tome of Magic. Spells carry a structured `profile` (casting time, range, duration, save, SR, components), but their damage and effects are in `summary` prose only. Feats sometimes carry typed `modify` effects (COMBAT.AC, SAVE.*, STAT.*) that the mapping above would read.
+- A tricalc row binds only within its own book folder. The `BOOKS` table in the module maps Codex book labels to folders; extend it rather than matching across books.
+- Every unconverted target family returns a gap, and other families return `None`, so this converter adds no noise to families it does not cover.

@@ -1,0 +1,317 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Armies of the Abyss (3.0e) — 3.0e Thaumaturge, Feats, Domains & Spells
+#   Note: The 31 Demon Prince deity records shared verbatim with the 3.5e
+#   compilation (`the_book_of_fiends`) are canonically authored once in
+#   `the_book_of_fiends/classes_and_deities.toml` so `bahamut_inclusive.toml`
+#   loads both books without duplicate deity collisions.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: 3.0e Thaumaturge Base Class (p. 6)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Thaumaturge (Armies of the Abyss)"
+name = "Thaumaturge (Armies of the Abyss)"
+zh_name = "邪魔秘术师 (深渊军团)"
+description = "3.0e printing of Green Ronin's 20-level Abyssal pact spellcaster (2 + Int skill points with Scry, simple weapon proficiency, Cha-based divine Cleric & Patron domain spellcasting, Soulbound, Summon Familiar, and Lesser/Moderate/Greater Corruption)."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Scry",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["CN", "NE", "CE"] } },
+]
+page = 6
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any armor or shields." },
+  { level = 1, name = "Demonic Patron, Domains & Spells", summary = "Prepare Charisma-based divine spells from the Cleric spell list plus two chosen domains of your Abyssal Demon Prince patron." },
+  { level = 1, name = "Soulbound", summary = "Upon death your soul travels irrevocably to your chosen Demon Prince's layer of the Abyss, and you always detect as evil." },
+  { level = 1, name = "Summon Familiar", summary = "Call a familiar in the same manner as a Sorcerer or Wizard." },
+  { level = 4, name = "Lesser Corruption", summary = "Acquire a minor physical or mental Abyssal mutation from your demonic pact." },
+  { level = 9, name = "Moderate Corruption", summary = "Acquire a moderate Abyssal mutation." },
+  { level = 14, name = "Greater Corruption", summary = "Acquire a major Abyssal mutation." },
+  { level = 20, name = "Abyssal Transformation", summary = "Become a native outsider bound to your Abyssal patron." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [3, 1] },
+  { level = 2, slots = [4, 2] },
+  { level = 3, slots = [4, 2, 1] },
+  { level = 4, slots = [5, 3, 2] },
+  { level = 5, slots = [5, 3, 2, 1] },
+  { level = 6, slots = [5, 3, 3, 2] },
+  { level = 7, slots = [6, 4, 3, 2, 1] },
+  { level = 8, slots = [6, 4, 3, 3, 2] },
+  { level = 9, slots = [6, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [6, 4, 4, 3, 3, 2] },
+  { level = 11, slots = [6, 5, 4, 4, 3, 2, 1] },
+  { level = 12, slots = [6, 5, 4, 4, 3, 3, 2] },
+  { level = 13, slots = [6, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 14, slots = [6, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 15, slots = [6, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 16, slots = [6, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 17, slots = [6, 5, 5, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 18, slots = [6, 5, 5, 5, 5, 4, 4, 3, 3, 2] },
+  { level = 19, slots = [6, 5, 5, 5, 5, 5, 4, 4, 3, 3] },
+  { level = 20, slots = [6, 5, 5, 5, 5, 5, 4, 4, 4, 4] },
+]
+[classes.magic]
+prepared_entire_list = true
+list_access = [
+  { at_level = 1, list = "Cleric", power = "divine", divine_unless_on = [] },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Thaumaturge Feats (4, p. 12)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Abyssal Familiar"
+name = "Abyssal Familiar"
+feat_types = ["General", "Thaumaturge"]
+requirements = [
+  { stat = { stat = "INT", min = 15 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Thaumaturge", min_level = 4 } },
+    { kind = "class", value = { class_id = "Thaumaturge (Armies of the Abyss)", min_level = 4 } },
+  ], min_count = 1 } },
+]
+summary = "Call an Abyssal creature (such as a quasit, dretch, or lesser demon) affiliated with dark powers to serve as your familiar."
+page = 12
+
+[[feats]]
+id = "Adept Summoner"
+name = "Adept Summoner"
+feat_types = ["General", "Thaumaturge"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Thaumaturge", min_level = 1 } },
+    { kind = "class", value = { class_id = "Thaumaturge (Armies of the Abyss)", min_level = 1 } },
+  ], min_count = 1 } },
+]
+summary = "Exert abnormal mental command over creatures conjured with summon monster spells at the cost of immediately acquiring a Lesser Corruption mutation."
+page = 12
+
+[[feats]]
+id = "Master Summoner"
+name = "Master Summoner"
+feat_types = ["General", "Thaumaturge"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Thaumaturge", min_level = 1 } },
+    { kind = "class", value = { class_id = "Thaumaturge (Armies of the Abyss)", min_level = 1 } },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Adept Summoner" }], excluded = [], min_count = 1 } },
+]
+summary = "Your summon monster spells have Medium range (100 ft. + 10 ft./level) instead of Close range, at the cost of suffering a severe Abyssal mutation."
+page = 12
+
+[[feats]]
+id = "Influence Chaos Warp"
+name = "Influence Chaos Warp"
+feat_types = ["General", "Thaumaturge"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Thaumaturge", min_level = 1 } },
+    { kind = "class", value = { class_id = "Thaumaturge (Armies of the Abyss)", min_level = 1 } },
+  ], min_count = 1 } },
+]
+summary = "Whenever you suffer an Abyssal Corruption, roll twice on the mutation table and choose which mutation manifests."
+page = 12
+
+# ------------------------------------------------------------------------------
+# Section 3: Abyssal Domains (10, pp. 59–62)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Catastrophe"
+name = "Catastrophe"
+granted_power = "Su: 1/day unleash a localized tremor or calamity, granting +2 on save DCs of area-devastation domain spells or knocking one adjacent foe prone on a failed Reflex save (DC 10 + 1/2 caster level + Cha/Wis mod)."
+spells = { "1" = "Doom", "2" = "Shatter", "3" = "Contagion", "4" = "Giant Vermin", "5" = "Insect Plague", "6" = "Control Weather", "7" = "Creeping Doom", "8" = "Earthquake", "9" = "Storm of Vengeance" }
+page = 59
+
+[[domains]]
+id = "Change"
+name = "Change"
+granted_power = "Cast all Transmutation spells that alter physical form at +1 caster level, and gain a +2 profane bonus on Fortitude saves against unwanted polymorph or petrification."
+spells = { "1" = "Enlarge Person", "2" = "Gaseous Form", "3" = "Stone Shape", "4" = "Reincarnate", "5" = "Baleful Polymorph", "6" = "Transmute Rock to Mud", "7" = "Transmute Metal to Wood", "8" = "Fleshy Blight", "9" = "Shapechange" }
+page = 59
+
+[[domains]]
+id = "Crippling"
+name = "Crippling"
+granted_power = "Su: 1/day on a successful melee attack or touch spell, reduce the target's base land speed by half for 1 round per caster level (Fortitude negates)."
+spells = { "1" = "Doom", "2" = "Hold Person", "3" = "Blindness/Deafness", "4" = "Enervation", "5" = "Feeblemind", "6" = "Harm", "7" = "Femurburst", "8" = "Power Word Blind", "9" = "Implosion" }
+page = 60
+
+[[domains]]
+id = "Disease"
+name = "Disease"
+granted_power = "Ex: Gain immunity to all nonmagical diseases and a +4 profane bonus on Fortitude saves against magical diseases (such as mummy rot and contagion)."
+spells = { "1" = "Itchy Hives", "2" = "Fit of Coughing", "3" = "Contagion", "4" = "Stinking Cloud", "5" = "Greater Contagion", "6" = "Eyebite", "7" = "Regenerate", "8" = "Symbol of Weakness", "9" = "Energy Drain" }
+page = 60
+
+[[domains]]
+id = "Eloquence"
+name = "Eloquence"
+granted_power = "Bluff and Diplomacy are class skills, and you gain a +2 profane bonus on Bluff and Diplomacy checks."
+spells = { "1" = "Charm Person", "2" = "Enthrall", "3" = "Charm Monster", "4" = "Crushing Despair", "5" = "Modify Memory", "6" = "Geas/Quest", "7" = "Symbol of Persuasion", "8" = "Mass Charm Monster", "9" = "Power Word Kill" }
+page = 60
+
+[[domains]]
+id = "Fear (Armies of the Abyss)"
+name = "Fear (Armies of the Abyss)"
+granted_power = "Intimidate is a class skill, and all [Fear] spells you cast gain a +1 profane bonus to their saving throw DCs."
+spells = { "1" = "Cause Fear", "2" = "Scare", "3" = "Crushing Despair", "4" = "Fear", "5" = "Eyebite", "6" = "Phantasmal Killer", "7" = "Symbol of Fear", "8" = "Weird", "9" = "Wail of the Banshee" }
+page = 61
+
+[[domains]]
+id = "Pain (Armies of the Abyss)"
+name = "Pain (Armies of the Abyss)"
+granted_power = "Su: 1/day wrack a struck melee target with agony, imposing a -2 penalty on attack rolls, skill checks, and ability checks for 1 round per caster level (Fortitude negates)."
+spells = { "1" = "Chill Touch", "2" = "Inflict Moderate Wounds", "3" = "Vampiric Touch", "4" = "Poison", "5" = "Slay Living", "6" = "Harm", "7" = "Destruction", "8" = "Symbol of Pain", "9" = "Horrid Wilting" }
+page = 61
+
+[[domains]]
+id = "Pleasure (Armies of the Abyss)"
+name = "Pleasure (Armies of the Abyss)"
+granted_power = "Perform and Diplomacy are class skills; 1/day add your Charisma modifier as a profane bonus on a saving throw against a mind-affecting compulsion."
+spells = { "1" = "Charm Person", "2" = "Hideous Laughter", "3" = "Ecstasy", "4" = "Phantasmal Lover", "5" = "Dream", "6" = "Heroes' Feast", "7" = "Regenerate", "8" = "Irresistible Dance", "9" = "Phantasmal Orgy" }
+page = 61
+
+[[domains]]
+id = "Prophecy (Armies of the Abyss)"
+name = "Prophecy (Armies of the Abyss)"
+granted_power = "Ex: Gain uncanny forewarning, granting a +2 insight bonus on Initiative checks and cast all Divination spells at +1 caster level."
+spells = { "1" = "True Strike", "2" = "Augury", "3" = "Dangerpeek", "4" = "Divination", "5" = "Scrying", "6" = "Contact Other Plane", "7" = "Greater Scrying", "8" = "Vision", "9" = "Foresight" }
+page = 62
+
+[[domains]]
+id = "Subterfuge"
+name = "Subterfuge"
+granted_power = "Disguise, Hide, and Move Silently are class skills."
+spells = { "1" = "Disguise Self", "2" = "Alter Self", "3" = "Displacement", "4" = "Greater Invisibility", "5" = "False Vision", "6" = "Mislead", "7" = "Mass Invisibility", "8" = "Sequester", "9" = "Mind Blank" }
+page = 62
+
+# ------------------------------------------------------------------------------
+# Section 4: Abyssal Spells (9, pp. 62–64)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Dangerpeek"
+name = "Dangerpeek"
+school = "Divination"
+class_levels = { Cleric = 4 }
+domains = ["Prophecy (Armies of the Abyss)"]
+summary = "V, S; 1 std; Personal; Instantaneous. Glimpses the immediate future behind a closed portal or around a corner, revealing creatures and hazards on the other side."
+page = 62
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "Instantaneous", instantaneous = true }
+
+[[spells]]
+id = "Ecstasy"
+name = "Ecstasy"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+domains = ["Pleasure (Armies of the Abyss)"]
+summary = "V, S; 1 std; Medium; 1 round/level; Will negates, SR Yes. Overwhelms one Large or smaller humanoid with rapturous euphoria, rendering the victim helplessly entranced."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Femurburst"
+name = "Femurburst"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Crippling"]
+summary = "V, S; 1 std; Medium; Instantaneous; Fortitude negates, SR Yes. Violently shatters the thighbone of one target creature, dealing severe damage and crippling its movement."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fit of Coughing"
+name = "Fit of Coughing"
+school = "Necromancy"
+domains = ["Disease"]
+summary = "V; 1 std; Medium; Permanent; Fortitude negates, SR Yes. Afflicts one living creature with racking bloody coughs that disrupt speech, verbal spellcasting, and stamina."
+page = 63
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Fleshy Blight"
+name = "Fleshy Blight"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+domains = ["Change"]
+summary = "V, S, M; 1 std; Medium; Permanent; Fortitude negates, SR Yes. Warps a target creature's flesh into grotesque, debilitating tumors and deformities."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Permanent", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Greater Contagion"
+name = "Greater Contagion"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5, Sorcerer = 6, Wizard = 6 }
+domains = ["Disease"]
+summary = "V, S; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Infects touched creature with a virulent Abyssal plague whose save DC is +4 higher and resists mundane healing."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Itchy Hives"
+name = "Itchy Hives"
+school = "Necromancy"
+class_levels = { Cleric = 2 }
+domains = ["Disease"]
+summary = "V, S; 1 std; Close; 1 hour/level; Fortitude negates, SR Yes. Covers one living target in maddeningly itching welts, imposing Dexterity and Concentration penalties."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantasmal Lover"
+name = "Phantasmal Lover"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+domains = ["Pleasure (Armies of the Abyss)"]
+summary = "V, S; 1 std; Close; 2 rounds + 10 minutes; Will disbelief, SR Yes. Conjures an irresistible illusory paramour in the mind of one conscious living creature, captivating and draining the victim."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "2 rounds + 10 minutes", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantasmal Orgy"
+name = "Phantasmal Orgy"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+domains = ["Pleasure (Armies of the Abyss)"]
+summary = "V, S; 1 std; Close (creatures within 30 ft. of each other); 2 rounds + 10 minutes; Will disbelief, SR Yes. Mass phantasmal revelry captivating and exhausting multiple conscious living targets."
+page = 64
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "2 rounds + 10 minutes", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }

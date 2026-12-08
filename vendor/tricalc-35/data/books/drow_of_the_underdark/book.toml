@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "drow_of_the_underdark"
+title = "Drow of the Underdark"
+zh_title = "幽暗地域卓尔精灵"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "Official D&D 3.5e Drow of the Underdark Errata & Vril Web Update (2007)"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/drow_of_the_underdark/_drow_of_the_underdark.pcc"
+includes = [
+  "classes_and_variants.toml",
+  "feats.toml",
+  "spells_equipment_monsters.toml",
+]

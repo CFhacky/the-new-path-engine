@@ -1,0 +1,375 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of the Dragon — Chapter 6 & Web Enhancement: Feats (27 Feats, pp. 98–105)
+#
+# Governance & Cross-Book Deduplication Notes:
+# - The 9 Complete Arcane Draconic feats reprinted in Chapter 6 (`Draconic Breath`,
+#   `Draconic Claw`, `Draconic Flight`, `Draconic Heritage`, `Draconic Legacy`,
+#   `Draconic Power`, `Draconic Presence`, `Draconic Resistance`, `Draconic Skin`)
+#   are authored in `complete_arcane/feats.toml` and omitted here to prevent
+#   cross-book duplicate IDs (RotD pp. 102–104 expands Draconic Heritage/Legacy
+#   across 36 true dragon varieties and grants the Dragonblood subtype).
+# - `Tail Sweep Knockdown` belongs to `draconomicon` (p. 74), not RotD.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# General, First-Level, Kobold, Metamagic, Wing & Item Creation Feats (15)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Accelerate Metamagic"
+name = "Accelerate Metamagic"
+feat_types = ["Metamagic"]
+repeatable = true
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { casting_type_is = { prepared = false } },
+  { spell_type = { specs = [{ spell_type = "ANY", min_level = 1 }], count = 1 } },
+]
+choice = { category = "FEAT", types = ["Metamagic"] }
+summary = "Choose 1 Metamagic feat you know: apply that metamagic feat to spontaneously cast spells without increasing their casting time (selectable multiple times for different metamagic feats)."
+page = 98
+
+[[feats]]
+id = "Dragon Breath"
+name = "Dragon Breath"
+feat_types = ["General"]
+requirements = [
+  { hit_dice = { min = 6 } },
+  { template_count = { names = [
+    "Half-Dragon (Black)", "Half-Dragon (Blue)", "Half-Dragon (Brass)", "Half-Dragon (Bronze)", "Half-Dragon (Copper)",
+    "Half-Dragon (Gold)", "Half-Dragon (Green)", "Half-Dragon (Red)", "Half-Dragon (Silver)", "Half-Dragon (White)",
+    "Half-Dragon (Amethyst)", "Half-Dragon (Battle)", "Half-Dragon (Brown)", "Half-Dragon (Chaos)", "Half-Dragon (Chiang Lung)",
+    "Half-Dragon (Crystal)", "Half-Dragon (Deep)", "Half-Dragon (Emerald)", "Half-Dragon (Ethereal)", "Half-Dragon (Force)",
+    "Half-Dragon (Howling)", "Half-Dragon (Li Lung)", "Half-Dragon (Lung Wang)", "Half-Dragon (Oceanus)", "Half-Dragon (Prismatic)",
+    "Half-Dragon (Pyroclastic)", "Half-Dragon (Radiant)", "Half-Dragon (Rust)", "Half-Dragon (Sand)", "Half-Dragon (Sapphire)",
+    "Half-Dragon (Shadow)", "Half-Dragon (Song)", "Half-Dragon (Styx)", "Half-Dragon (Tarterian)", "Half-Dragon (T'ien Lung)",
+    "Half-Dragon (Topaz)", "Half-Dragon (Tun Mi Lung)"
+  ], min_count = 1 } },
+]
+summary = "Req: Half-Dragon, 6 HD, breath weapon. Use your racial half-dragon breath weapon once every 1d4 rounds instead of 1/day."
+page = 98
+
+[[feats]]
+id = "Dragon Tail"
+name = "Dragon Tail"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "1st level only, Dragonblood subtype: Grow a muscular tail granting a secondary tail slap natural attack dealing bludgeoning damage by size (1d4 Small, 1d6 Medium, 1d8 Large, 2d6 Huge; +1/2 Str mod)."
+page = 98
+
+[[feats]]
+id = "Dragon Trainer"
+name = "Dragon Trainer"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+  { skill_ranks = { specs = [{ name = "Handle Animal", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Req: Dragonblood subtype, Handle Animal 4 ranks, Speak Language (Draconic). Use Handle Animal to handle and train dragons with Int <= 6 as animals, and handle, train, and rear Draconic-templated animals without the -4 Magical Beast penalty."
+page = 98
+
+[[feats]]
+id = "Dragon Wings"
+name = "Dragon Wings"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { character_level = { max = 1 } },
+    { all = [
+      { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonwrought" }], excluded = [], min_count = 1 } },
+      { character_level = { max = 3 } },
+    ] },
+  ] },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_dragon", reason = "Dragon Wings" } } }, source = { source = "races_of_the_dragon", reason = "Dragon Wings" } },
+]
+summary = "1st level only (or 3rd level with Dragonwrought), Dragonblood/Dragon: Sprout draconic wings granting +10 racial bonus on Jump checks and 30-ft. glide (average maneuverability, 20 ft. forward per 5 ft. descent, light load only; negates falling damage, or caps fall at 1d6 if unconscious/helpless)."
+page = 100
+
+[[feats]]
+id = "Dragonwrought"
+name = "Dragonwrought"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Kobold" }, { kind = "pattern", value = "%Kobold%" }], min_count = 1 } },
+]
+summary = "1st level only, Kobold: Your creature type becomes Dragon (losing the Dragonblood subtype while retaining Reptilian and kobold traits); gain immunity to magic sleep and paralysis, Darkvision 60 ft., Low-light vision, +2 racial bonus on the skill matching your chosen Draconic Heritage, and eligibility to take Dragon Wings at 3rd level."
+page = 100
+
+[[feats]]
+id = "Extraordinary Trapsmith"
+name = "Extraordinary Trapsmith"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Trapmaking)", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Reduce mechanical trap base price by 25% (or by 50% if you are a Kobold) when calculating raw material cost and crafting time."
+page = 100
+
+[[feats]]
+id = "Heavyweight Wings"
+name = "Heavyweight Wings"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Reinforced Wings" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 15, Reinforced Wings, wings with glide or fly speed. Fly or glide while wearing heavy armor or carrying a heavy load (speed reduced normally by armor/encumbrance)."
+page = 100
+
+[[feats]]
+id = "Improved Dragon Wings"
+name = "Improved Dragon Wings"
+feat_types = ["General"]
+requirements = [
+  { hit_dice = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragon Wings" }], excluded = [], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Dragonblood/Dragon, Dragon Wings, 6 HD. Gain fly 30 ft. (average, light load only) for up to Con mod consecutive rounds (min 1; up to 2x with fatigue, >10 min/day fatigues); at 12 HD fly effortlessly without duration limit and unlock piercing dive attacks (move >=30 ft., descend >=10 ft., double damage)."
+page = 100
+
+[[feats]]
+id = "Kobold Endurance"
+name = "Kobold Endurance"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kobold" }, { kind = "pattern", value = "%Kobold%" }], min_count = 1 } },
+]
+summary = "Req: Kobold. Gain +4 on Str and Con ability checks, +4 Swim vs. nonlethal fatigue, +4 Fort vs. hot/cold environments and suffocation, +4 grapple checks to escape a grapple/pin, and sleep in medium armor without fatigue; counts as Endurance for prerequisites and may replace bonus Endurance."
+page = 101
+
+[[feats]]
+id = "Kobold Foe Strike"
+name = "Kobold Foe Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kobold" }, { kind = "pattern", value = "%Kobold%" }], min_count = 1 } },
+]
+summary = "Req: Kobold. Deal +1d6 precision damage on melee hits against flanked or flat-footed Dwarves, Gnomes, and Fey (negated by critical/sneak immunity or any concealment; selectable as a Kobold Fighter bonus feat)."
+page = 101
+
+[[feats]]
+id = "Practical Metamagic"
+name = "Practical Metamagic"
+feat_types = ["General", "Metamagic"]
+repeatable = true
+summary = "Choose 1 Metamagic feat you know: when applying it to a spontaneously cast spell, reduce its spell slot level adjustment by 1, to a minimum of +1 level above the spell's base level (repeatable for different metamagic feats)."
+page = 101
+choice = { category = "FEAT", types = ["Metamagic"] }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Reinforced Wings"
+name = "Reinforced Wings"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+]
+summary = "Req: Str 13, wings with glide or fly speed. Fly or glide while wearing medium armor or carrying a medium load (speed reduced normally by encumbrance)."
+page = 101
+
+[[feats]]
+id = "Versatile Spellcaster"
+name = "Versatile Spellcaster"
+feat_types = ["General"]
+summary = "Expend two spell slots of the same level to cast any spell you know that is one spell level higher."
+page = 101
+spell_rule = "versatile"
+requirements = [
+  { all = [] },
+]
+
+[[feats]]
+id = "Wyrmgrafter"
+name = "Wyrmgrafter"
+feat_types = ["Item Creation"]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Heal", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+]
+summary = "Craft and apply Draconic Grafts to living creatures or yourself (1 day per 1,000 gp market price; costs 1/2 price in raw materials and 1/25 price in XP)."
+page = 101
+
+# ------------------------------------------------------------------------------
+# Breath Channeling Feats (5, pp. 101–102)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Entangling Exhalation"
+name = "Entangling Exhalation"
+feat_types = ["Breath"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Dragonblood/Dragon, breath weapon. Breathe an entangling mesh dealing half normal breath damage; any creature damaged by the breath is entangled for 1d4 rounds and takes 1d6 matching energy damage at the start of each of your turns."
+page = 101
+
+[[feats]]
+id = "Exhaled Barrier"
+name = "Exhaled Barrier"
+feat_types = ["Breath"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Dragonblood/Dragon, breath weapon. Shape your breath into an opaque 10-ft.-by-10-ft. energy wall starting at a corner of your space for 1d4 rounds; creatures in or passing through take normal breath damage (Ref DC 10 + 1/2 HD + Con mod half; 2d6 fire if non-damaging breath)."
+page = 101
+
+[[feats]]
+id = "Exhaled Immunity"
+name = "Exhaled Immunity"
+feat_types = ["Breath"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Dragonblood/Dragon, breath weapon. Expend a breath weapon use to grant 1 willing adjacent creature (not yourself) immunity to your breath weapon's energy type (or fire) for 1d4 rounds."
+page = 102
+
+[[feats]]
+id = "Extra Exhalation"
+name = "Extra Exhalation"
+feat_types = ["Breath"]
+repeatable = true
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Dragonblood/Dragon, breath weapon with daily use limit. Gain +1 daily use of your breath weapon (1d4-round wait between uses; repeatable)."
+page = 102
+
+[[feats]]
+id = "Furious Inhalation"
+name = "Furious Inhalation"
+feat_types = ["Breath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }, { kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Req: Dragonblood/Dragon, Con 13, rage or frenzy ability, bite attack, breath weapon. Free action when entering rage/frenzy channels 1 breath weapon use inward so your bite deals +2d6 matching energy damage (or fire) until your rage ends or you breathe again."
+page = 102
+
+# ------------------------------------------------------------------------------
+# RotD-Exclusive Draconic & Kobold Ritual Feats (5, pp. 43, 102–105 & Web Enh.)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Draconic Arcane Grace"
+name = "Draconic Arcane Grace"
+feat_types = ["Draconic"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sorcerer", min_level = 1 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Immediate action (usable after rolling a save, before the outcome is revealed): expend an arcane spell slot to gain an untyped bonus equal to the slot's level on all saving throws until the start of your next turn."
+page = 102
+
+[[feats]]
+id = "Draconic Persuasion"
+name = "Draconic Persuasion"
+feat_types = ["Draconic"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sorcerer", min_level = 1 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "After casting an arcane spell, gain a bonus equal to 1.5 x the spell's level on your next Bluff, Intimidate, or Perform check made before the end of the next round."
+page = 104
+
+[[feats]]
+id = "Draconic Toughness"
+name = "Draconic Toughness"
+feat_types = ["Draconic"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sorcerer", min_level = 1 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +2 hit points for each Draconic feat you possess (including this one and any Draconic feats taken later)."
+page = 105
+
+[[feats]]
+id = "Draconic Rite of Passage"
+name = "Draconic Rite of Passage"
+feat_types = ["Racial", "Draconic"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kobold" }, { kind = "pattern", value = "%Kobold%" }], min_count = 1 } },
+]
+summary = "Solitary Kobold rite (p. 43; 9 days fasting, DC 10 Concentration 24-hr trance, 100 gp gem sacrifice, permanent -1 HP; does not consume a normal feat slot by RAW): choose any 1st-level Sorcerer spell to cast 1/day as an SLA at CL = character level (recharged via 15-min Searching for the Dragon meditation)."
+page = 43
+
+[[feats]]
+id = "Draconic Reservoir"
+name = "Draconic Reservoir"
+feat_types = ["General", "Draconic"]
+requirements = [
+  { hit_dice = { min = 3 } },
+  { race_matches = { specs = [{ kind = "name", value = "Kobold" }, { kind = "pattern", value = "%Kobold%" }], min_count = 1 } },
+]
+summary = "Web Enhancement ('Kobolds: Playing to Their Strengths'): Req Kobold, 3 HD, completed Draconic Rite of Passage. Use your 1st-level Sorcerer SLA from Draconic Rite of Passage 3/day instead of 1/day (recharged by a single 15-min meditation; unlocks Greater Draconic Rite of Passage)."
+page = 43
+
+# ------------------------------------------------------------------------------
+# Tactical Feats (2, p. 105)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Spell Rehearsal"
+name = "Spell Rehearsal"
+feat_types = ["Tactical"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "ANY", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Caster level 1st. Unlocks 3 tactical maneuvers when casting the exact same spell consecutively (including from wands/scrolls, with no other standard actions between castings): Persistence (cumulative +1 save DC on 2nd+ consecutive casting), Refined Targeting (cumulative +2 enhancement on spell attack roll vs. same target), Persistent Targeting (+2 CL check vs. SR against same target)."
+page = 105
+
+[[feats]]
+id = "Wing Expert"
+name = "Wing Expert"
+feat_types = ["Tactical"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Flyby Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Flyby Attack, wings with glide or fly speed. Unlocks 3 tactical maneuvers: Wing Buffet (round after charging, foe makes DC 20 Reflex save or grants you +2 melee attack against it that turn), Wing Defense (round after total defense if grounded, flutter wings for 20% concealment), Wing Fan (round after flying/gliding >=30 ft., full-round 30-ft. gust of wind, causes fatigue)."
+page = 105

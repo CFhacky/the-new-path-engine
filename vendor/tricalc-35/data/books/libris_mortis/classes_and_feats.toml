@@ -1,0 +1,1209 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Libris Mortis: The Book of the Dead — Skills, Feats, Monster Classes & Prestige Classes
+#   - Craft Subskill (Ch. 5, p. 74; Knowledge [Psionics] omitted as owned by expanded_psionics_handbook)
+#   - Prestige Classes (Ch. 2, pp. 41–58; Master of Shrouds omitted as owned by complete_divine)
+#   - Undead Monster Progression Classes (Ch. 2, pp. 34–41)
+#   - Feats (Ch. 2, pp. 24–31; Empower Turning, Graft Flesh, Improved Toughness,
+#     Quicken Turning, and Sacred Vengeance omitted as owned by complete_divine /
+#     complete_warrior / lords_of_madness)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Skills (1)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Glassblowing)"
+name = "Craft (Glassblowing)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 74
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Classes (10, pp. 41–58)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Death's Chosen"
+name = "Death's Chosen"
+zh_name = "死神选民"
+description = "3-level nongood mortal bodyguard sworn to a sentient undead master of equal or higher HD, gaining full BAB, d10 HD, selective immunity to the master's spells and abilities, reduced sustenance/sleep needs, Endurance, and proximity morale bonuses."
+kind = "prestige"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Hide",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Search",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 1 }, { name = "Spot", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+page = 41
+features = [
+  { level = 1, anchor = "dc_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (entry requires acceptance by a sentient undead master with HD >= character's HD)." },
+  { level = 1, anchor = "shield_of_the_master", name = "Shield of the Master", summary = "Ex: Undead master may choose as a free action to exempt its Death's Chosen from any spell, Ex, Su, or Sp ability it uses (or continuously from passive auras such as despair)." },
+  { level = 1, anchor = "vigor_of_the_chosen", name = "Vigor of the Chosen", summary = "Ex: Needs only 1/10 normal food/water and 2 hours of sleep per night; gains Endurance as a bonus feat (or increases Endurance bonuses to +8 if already possessed) and +4 bonus on Fortitude saves vs. disease." },
+  { level = 2, anchor = "will_of_the_chosen", name = "Will of the Chosen", summary = "Ex: Gain +2 morale bonus on Will saves while within 60 ft. of undead master." },
+  { level = 3, anchor = "bravery_of_the_chosen", name = "Bravery of the Chosen & Unnatural Aura", summary = "Ex/Su: Gain +1 morale bonus on melee attack and damage rolls within 30 ft. of master (+2 if master is at or below half HP); animals refuse to approach within 30 ft. and panic if forced closer." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Endurance" },
+]
+
+[[classes]]
+id = "Dirgesinger"
+name = "Dirgesinger"
+zh_name = "挽歌咏者"
+description = "5-level nongood funereal bardic prestige class stacking Dirgesong uses with Bardic Music to debilitate foes, bolster undead against turning, inflict maddening grief and physical ability damage, and temporarily reanimate fallen corpses."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "Knowledge (History)",
+  "Knowledge (Religion)",
+  "Listen",
+  "TYPE.Perform",
+  "Sense Motive",
+  "Speak Language",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Perform", is_type = true, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Requiem" }], excluded = [], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+page = 42
+features = [
+  { level = 1, anchor = "dirge_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "dirgesong_sorrow", name = "Dirgesong & Song of Sorrow", summary = "Su: Dirgesinger levels stack with Bard levels for daily Bardic Music/Dirgesong uses. Song of Sorrow imposes -2 on Will saves, attack rolls, and weapon damage rolls on hearing enemies for performance + 5 rounds (Will DC 10 + Perform ranks negates, 24-hr immunity; mind-affecting)." },
+  { level = 2, anchor = "song_of_bolstering", name = "Song of Bolstering", summary = "Su: Undead within 30 ft. (including an undead Dirgesinger) gain turn resistance bonus equal to (Dirgesinger level + Bard level) during performance and for 10 rounds thereafter." },
+  { level = 3, anchor = "song_of_grief", name = "Song of Grief", summary = "Su: Confuses one hearing living creature within 60 ft. for performance + 5 rounds unless it passes Will save (DC 10 + Perform ranks; enchantment [compulsion], mind-affecting)." },
+  { level = 4, anchor = "song_of_horror", name = "Song of Horror", summary = "Su: Hearing enemies within 60 ft. must pass Will save (DC 10 + Perform ranks) or take 1d6 Str damage and 1d6 Dex damage (24-hr immunity per target whether save succeeds or fails)." },
+  { level = 5, anchor = "song_of_awakening", name = "Song of Awakening", summary = "Su: Perform check (DC 10 + target HD) animates one corpse dead <= 1 hour within 30 ft. (max HD <= character level) as a loyal undead retaining class features, Su, and Sp abilities for the duration of performance (max 1 active)." },
+]
+
+[[classes]]
+id = "Master of Radiance"
+name = "Master of Radiance"
+zh_name = "辉耀大师"
+description = "5-level nonevil solar divine prestige class advancing 4/5 divine spellcasting and Turn Undead while projecting a 30-ft. undead-weakening Radiant Aura (+2 CL on Light spells) that unlocks at-will Searing Light and Sunbeam."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Spellcraft",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+page = 44
+features = [
+  { level = 1, anchor = "mor_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (entry requires ability to cast Daylight as a divine spell)." },
+  { level = 1, anchor = "mor_turn_aura", name = "Turn Undead & Radiant Aura 1/day", summary = "Su: Class levels stack for Turn Undead. Free action 1/day (1 min; 5th-level [Light] effect) sheds 30-ft. bright / 60-ft. shadowy light, imposes -2 attack/damage/saves on undead in bright radius, and grants +2 CL on [Light] spells." },
+  { level = 2, anchor = "mor_searing_light", name = "Searing Light & Spells per Day (+1 Divine)", summary = "Sp: While Radiant Aura is active, cast Searing Light 1/round as a standard action (CL = highest divine CL + 2); advances existing divine spellcasting at levels 2–5." },
+  { level = 3, name = "Radiant Aura 2/day", summary = "Radiant Aura usable 2/day." },
+  { level = 5, anchor = "beam_of_sunlight", name = "Beam of Sunlight & Radiant Aura 3/day", summary = "Sp: Radiant Aura usable 3/day; while active, evoke one beam of Sunbeam 1/round as a full-round action (CL = highest divine CL + 2)." },
+]
+
+[[classes]]
+id = "Pale Master"
+name = "Pale Master"
+zh_name = "苍白大师"
+description = "10-level nongood arcane necromancer prestige class advancing 9/10 arcane spellcasting while acquiring undead-like anatomical immunities, Undead Armor Affinity, an Undead Graft arm (+4 inherent Str and lethal touch attacks), and an Undead Cohort."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Hide",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Knowledge (Religion))" }, { kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "STAT.STR", expression = "if(ClassLevel_pale_20master>=6,4,0)", bonus_type = "Inherent", source = { source = "libris_mortis", reason = "Pale Master Undead Graft +4 inherent Str" } }, source = { source = "libris_mortis", reason = "Pale Master Undead Graft +4 inherent Str" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+page = 47
+features = [
+  { level = 1, anchor = "pm_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with light and medium armor (no weapons or shields). Entry requires casting Command Undead and Vampiric Touch as arcane spells and spending 3+ days entombed with animate undead." },
+  { level = 2, anchor = "pm_animate_dead", name = "Animate Dead 1/day & Spells per Day (+1 Arcane)", summary = "Sp: Use Animate Dead 1/day with no material component (CL = highest arcane CL); advances existing arcane spellcasting at levels 2–10." },
+  { level = 3, anchor = "pm_darkvision", name = "Darkvision", summary = "Ex: Gain Darkvision 60 ft. (or extend existing Darkvision by +60 ft.)." },
+  { level = 4, anchor = "undead_armor_affinity_4", name = "Undead Armor Affinity 10%", summary = "Ex: Reduce arcane spell failure chance of Undead Armor by 10% (20% at 8th level)." },
+  { level = 5, anchor = "deathless_vigor", name = "Control Undead 1/day & Deathless Vigor", summary = "Sp/Ex: Melee touch 1/day controls one undead (HD <= highest arcane CL, no save) for 1 round/class level; gain +4 bonus on Fortitude saves except vs. effects that also work on objects." },
+  { level = 6, anchor = "undead_graft_6", name = "Undead Graft 1/day (Paralyzing Touch)", summary = "Su: Replace arm with undead graft granting +4 inherent Strength and touch attack 1/day (DC 10 + class level + Cha mod; 2/day at L8, 3/day at L10). Unlocks Paralyzing Touch (Fort or paralyzed 1d4+1 rounds; elves immune)." },
+  { level = 7, anchor = "tough_as_bone", name = "Tough as Bone & Weakening Touch", summary = "Ex/Su: Gain immunity to disease, nonlethal damage, and stunning; Undead Graft unlocks Weakening Touch (1d6 Str damage, no save; dies at 0 Str)." },
+  { level = 8, anchor = "undead_armor_affinity_8", name = "Undead Armor Affinity 20%, Undead Graft 2/day & Degenerative Touch", summary = "Undead Armor ASF reduction rises to 20%; Undead Graft usable 2/day and unlocks Degenerative Touch (1 negative level, no initial save)." },
+  { level = 9, anchor = "undead_cohort", name = "Undead Cohort & Destructive Touch", summary = "Gain a loyal undead cohort (as Undead Leadership, no followers); Undead Graft unlocks Destructive Touch (Fort negates or 1d6 Con drain)." },
+  { level = 10, anchor = "deathless_mastery", name = "Deathless Mastery, Undead Graft 3/day & Deathless Master's Touch", summary = "Ex/Su: Partially mummified body gains immunity to poison, sleep, paralysis, death effects, critical hits, ability drain, energy drain, and Str/Dex/Con damage. Undead Graft 3/day unlocks Deathless Master's Touch (living foe up to +1 size Fort or die and animate 1 rd later as free-cap controlled zombie)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Sacred Purifier"
+name = "Sacred Purifier"
+zh_name = "圣洁净者"
+description = "5-level good-aligned positive-energy divine prestige class advancing 4/5 divine spellcasting and Turn Undead while channeling Turn Undead attempts into Greater Turning, +2d6 Sacred Strikes, and 10d6 Positive Energy Bursts."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Search",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { base_save = { save = "Will", min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Extra Turning" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+page = 49
+features = [
+  { level = 1, anchor = "sp_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "sp_greater_turning", name = "Greater Turning 1/day & Turn Undead", summary = "Su: Class levels stack for Turn Undead; 1/day (+1/day if already possessed via Sun domain) perform Greater Turning to destroy undead that would be turned." },
+  { level = 2, name = "Spells per Day (+1 Divine)", summary = "Advances existing divine spellcasting class at levels 2–5." },
+  { level = 3, anchor = "sacred_strike", name = "Sacred Strike (+2d6)", summary = "Su: Free action on melee hit against an undead expends 1 Turn Undead attempt to deal +2d6 damage (max once per attack)." },
+  { level = 5, anchor = "positive_energy_burst", name = "Positive Energy Burst (10d6)", summary = "Su: Full-round action expends 2 Turn Undead attempts to deal 10d6 positive energy damage to all undead in a 30-ft.-radius burst centered on self (Reflex DC 10 + class level + Cha mod halves)." },
+]
+
+[[classes]]
+id = "True Necromancer"
+name = "True Necromancer"
+zh_name = "真死灵师"
+description = "14-level nongood theurgic master of death advancing both arcane (12/14) and divine (12/14) spellcasting plus Rebuke Undead, gaining up to +4 Necromantic Prowess caster/rebuking level bonus, continuous Desecrate aura, and high-tier necromantic SLAs."
+kind = "prestige"
+hit_die = 6
+max_level = 14
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Search",
+  "Spellcraft",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Necromancy)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Dread Necromancer", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "NecromanticProwessBonus", expression = "min(floor(ClassLevel_true_20necromancer/3),4)" }, source = { source = "libris_mortis", reason = "True Necromancer Necromantic Prowess bonus" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "arcane" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "arcane" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "arcane" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "arcane" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "arcane" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "arcane" },
+  { level = 10, scope = "divine" },
+  { level = 11, scope = "arcane" },
+  { level = 11, scope = "divine" },
+  { level = 12, scope = "arcane" },
+  { level = 12, scope = "divine" },
+  { level = 13, scope = "arcane" },
+  { level = 13, scope = "divine" },
+  { level = 14, scope = "arcane" },
+  { level = 14, scope = "divine" },
+]
+page = 50
+features = [
+  { level = 1, anchor = "tn_rebuke", name = "Rebuke Undead & Spells per Day (+1 Arcane)", summary = "Entry requires Death domain, Command Undead (arcane), and Summon Undead II (divine). Class levels stack for Rebuke Undead; advances arcane casting at L1, L3–6, L8–14 and divine casting at L2–5, L7–14." },
+  { level = 2, anchor = "tn_create_undead", name = "Create Undead 1/day & Spells per Day (+1 Divine)", summary = "Sp: Cast Create Undead 1/day (material component required; CL = character level + Necromantic Prowess; 2/day at L5)." },
+  { level = 3, anchor = "necromantic_prowess_1", name = "Necromantic Prowess +1", summary = "Ex: Gain +1 bonus to effective Cleric level for Rebuke Undead and +1 caster level on all Necromancy spells and SLAs (+2 at L6, +3 at L9, +4 at L12)." },
+  { level = 4, anchor = "zone_of_desecration", name = "Zone of Desecration", summary = "Su: Continuous 20-ft.-radius Desecrate aura affecting allied undead only." },
+  { level = 5, name = "Create Undead 2/day", summary = "Create Undead SLA increases to 2/day." },
+  { level = 6, name = "Necromantic Prowess +2 (+1 Arcane Only)", summary = "Necromantic Prowess increases to +2; advances arcane spellcasting only at 6th level." },
+  { level = 7, anchor = "major_desecration", name = "Major Desecration (+1 Divine Only)", summary = "Su: Zone of Desecration radius expands to 10 ft. per True Necromancer level; advances divine spellcasting only at 7th level." },
+  { level = 8, anchor = "tn_create_greater_undead", name = "Create Greater Undead 1/day", summary = "Sp: Cast Create Greater Undead 1/day (material component required; CL = character level + Necromantic Prowess; 2/day at L11)." },
+  { level = 9, name = "Necromantic Prowess +3", summary = "Necromantic Prowess bonus increases to +3." },
+  { level = 10, anchor = "tn_horrid_wilting", name = "Horrid Wilting 1/day", summary = "Sp: Use Horrid Wilting 1/day (CL = character level + Necromantic Prowess)." },
+  { level = 11, name = "Create Greater Undead 2/day", summary = "Create Greater Undead SLA increases to 2/day." },
+  { level = 12, name = "Necromantic Prowess +4", summary = "Necromantic Prowess bonus reaches +4." },
+  { level = 13, anchor = "tn_energy_drain", name = "Energy Drain 1/day", summary = "Sp: Use Energy Drain 1/day (CL = character level + Necromantic Prowess)." },
+  { level = 14, anchor = "tn_wail", name = "Wail of the Banshee 1/day", summary = "Sp: Use Wail of the Banshee 1/day (CL = character level + Necromantic Prowess)." },
+]
+
+[[classes]]
+id = "Ephemeral Exemplar"
+name = "Ephemeral Exemplar"
+zh_name = "幽渺典范"
+description = "3-level incorporeal undead prestige class adding class level to AC deflection bonus and turn resistance, empowering created spawn with +4 Dexterity, and granting Ghostly Grasp."
+kind = "prestige"
+hit_die = 12
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Hide",
+  "Listen",
+  "Search",
+  "Spot",
+]
+requirements = [
+  { total_bab = { min = 3 } },
+  { base_save = { save = "Will", min = 5 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Incorporeal" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "ClassLevel_ephemeral_20exemplar", bonus_type = "Deflection", source = { source = "libris_mortis", reason = "Ephemeral Exemplar Improved Deflection" } }, source = { source = "libris_mortis", reason = "Ephemeral Exemplar Improved Deflection" } },
+]
+page = 53
+features = [
+  { level = 1, anchor = "ee_improved_deflection", name = "Improved Deflection & Turn Resistance", summary = "Su/Ex: Add Ephemeral Exemplar class level to deflection bonus to AC and to turn resistance (gains no weapon/armor proficiencies)." },
+  { level = 2, anchor = "ee_enhanced_spawn", name = "Enhanced Spawn (+4 Dex)", summary = "Su: Any spawn created by the Ephemeral Exemplar gains +4 enhancement bonus to Dexterity while the exemplar remains undestroyed." },
+  { level = 3, anchor = "ee_ghostly_grasp", name = "Ghostly Grasp", summary = "Gain Ghostly Grasp as a bonus feat even without meeting its prerequisites." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Ghostly Grasp" },
+]
+
+[[classes]]
+id = "Lurking Terror"
+name = "Lurking Terror"
+zh_name = "潜伏怖魔"
+description = "3-level ambush undead prestige class boosting racial Ex/Su special attack save DCs by class level, extending Darkvision to 90 ft., and granting Hide in Plain Sight."
+kind = "prestige"
+hit_die = 12
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spot",
+]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { any = [
+    { skill_ranks = { specs = [{ name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 1 } },
+    { race_matches = { specs = [{ kind = "subtype", value = "Incorporeal" }], min_count = 1 } },
+  ] },
+]
+page = 54
+features = [
+  { level = 1, anchor = "deathly_power", name = "Deathly Power", summary = "Ex: Add Lurking Terror class level to save DCs of all racial Ex and Su special attacks from undead kind (excludes spells, SLAs, feats, and class features)." },
+  { level = 2, anchor = "lt_improved_darkvision", name = "Improved Darkvision (90 ft.)", summary = "Ex: Darkvision range increases to 90 ft. (or grants Darkvision 60 ft. if lacking Darkvision)." },
+  { level = 3, anchor = "lt_hips", name = "Hide in Plain Sight", summary = "Ex: Use Hide even while being observed whenever within cover or concealment." },
+]
+
+[[classes]]
+id = "Master Vampire"
+name = "Master Vampire"
+zh_name = "吸血鬼宗主"
+description = "3-level overlord prestige class for true Vampires advancing spellcasting at odd levels (2/3), expanding enslaved spawn capacity by Charisma modifier, gaining turn resistance per nearby spawn, and empowering vampire spawn."
+kind = "prestige"
+hit_die = 12
+max_level = 3
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Diplomacy",
+  "Hide",
+  "Intimidate",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+]
+page = 55
+features = [
+  { level = 1, anchor = "mv_more_spawn", name = "More Spawn, Turn Resistance & Spells per Day (+1 Existing)", summary = "Entry requires being a true Vampire (not spawn) controlling 2+ self-created vampires/spawn. Add Cha mod to HD for enslaved spawn cap (2x effective HD); gain +1 turn resistance per controlled spawn within 60 ft.; advance existing spellcasting at 1st and 3rd level." },
+  { level = 2, anchor = "mv_enhanced_spawn", name = "Enhanced Spawn (+2 Str/Dex)", summary = "Su: Vampires and vampire spawn created by the Master Vampire gain +2 enhancement to Str and Dex while enslaved." },
+  { level = 3, anchor = "masters_chosen", name = "Master's Chosen (+6 Str/Dex) & Spells per Day (+1 Existing)", summary = "Su: 1-hour blood/flesh ritual designates one self-created vampire or vampire spawn as Master's Chosen, granting it +6 enhancement to Str and Dex until released or master is destroyed." },
+]
+
+[[classes]]
+id = "Tomb Warden"
+name = "Tomb Warden"
+zh_name = "墓穴守卫"
+description = "3-level nonchaotic martial undead guardian sworn to defend a crypt or graveyard, gaining full BAB, martial weapons and heavy armor, Turn Immunity and omniscience over intruders inside its warded tomb, and daily Charisma insight bonuses."
+kind = "prestige"
+hit_die = 12
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Hide",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "LN", "TN", "LE", "NE"] } },
+  { total_bab = { min = 3 } },
+  { base_save = { save = "Will", min = 5 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }, { kind = "name", value = "Improved Toughness" }], excluded = [], min_count = 1 } },
+]
+page = 57
+features = [
+  { level = 1, anchor = "tw_proficiencies", name = "Weapon and Armor Proficiency & Turn Immunity", summary = "Proficient with all simple and martial weapons and light, medium, and heavy armor. Ex: Immune to turning and rebuking attempts (can still be bolstered) while inside protected tomb or graveyard." },
+  { level = 2, anchor = "tomb_sense", name = "Tomb Sense", summary = "Su: Automatically pinpoint the exact location of every intruder anywhere inside the protected tomb/graveyard regardless of line of effect." },
+  { level = 3, anchor = "power_of_the_dead", name = "Power of the Dead 1/day", summary = "Su: Free action 1/day while inside protected tomb grants +Cha mod (min +1) insight bonus on attack rolls, damage rolls, and saving throws for 10 minutes." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = [] },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Undead Monster Progression Classes (5, pp. 34–41)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Ghoul Monster Class"
+name = "Ghoul/Ghast (Monster Class)"
+zh_name = "食尸鬼/妖鬼怪物进阶职业"
+description = "8-level undead monster progression allowing a character to develop full Ghoul capabilities over levels 1–5 (2d12 RHD + LA +3) and optionally continue through levels 6–8 into a Ghast (4d12 RHD + LA +4)."
+kind = "monster_progression"
+hit_die = 12
+max_level = 8
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Hide", "Jump", "Move Silently", "Spot"]
+page = 35
+features = [
+  { level = 1, name = "Ghoul Body (1d12 HD)", summary = "Medium Undead, speed 30 ft., Darkvision 60 ft., +2 Dex, +2 Wis, +1 natural armor, bite (1d4), undead traits." },
+  { level = 2, name = "Claws & +2 Int (No HD)", summary = "Remains 1d12 HD; gain 2 claws (1d3), +2 Int, +2 natural armor." },
+  { level = 3, name = "Ghoul Fever & Multiattack (No HD)", summary = "Remains 1d12 HD; bite transmits Ghoul Fever (Fort DC 10 + 1/2 HD + Cha mod), gain Multiattack bonus feat and +2 Dex." },
+  { level = 4, name = "Paralysis (1d2 rds) & +2 Cha (No HD)", summary = "Remains 1d12 HD; bite and claws inflict paralysis for 1d2 rounds (Fort negates, elves immune), +2 Cha." },
+  { level = 5, name = "Full Ghoul (2d12 HD)", summary = "Advance to 2d12 HD; bite (1d6) and claws (1d3) paralyze for 1d4+1 rounds, +2 Str, +2 Wis, Turn Resistance +2 (completes Ghoul ECL 5)." },
+  { level = 6, name = "Ghast Progression (3d12 HD)", summary = "Optional Ghast tier: advance to 3d12 HD; +2 Str, +2 Dex, +3 natural armor." },
+  { level = 7, name = "Stench & Toughness (No HD)", summary = "Remains 3d12 HD; gain 10-ft. Stench aura (Fort DC 10 + 1/2 HD + Cha mod or sickened 1d6+4 min), Toughness bonus feat, +2 Int, +2 Cha." },
+  { level = 8, name = "Full Ghast (4d12 HD)", summary = "Advance to 4d12 HD; bite upgrades to 1d8 and claws to 1d4, +2 Str, +4 natural armor (completes Ghast ECL 8)." },
+]
+
+[[classes]]
+id = "Mohrg Monster Class"
+name = "Mohrg (Monster Class)"
+zh_name = "摩rg亡灵怪物进阶职业"
+description = "20-level undead monster progression acquiring the 14d12 RHD, +9 natural armor, Improved Grab, paralyzing clawed tongue, and Create Spawn (zombies) of a full Mohrg across ECL 1–20."
+kind = "monster_progression"
+hit_die = 12
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Hide", "Listen", "Move Silently", "Spot", "Swim"]
+page = 36
+features = [
+  { level = 1, name = "Mohrg Body (1d12 HD)", summary = "Medium Undead, speed 30 ft., Darkvision 60 ft., +2 Str, +1 natural armor, slam (1d4), undead traits." },
+  { level = 5, name = "Paralyzing Tongue (1d2 rds)", summary = "Gain secondary melee touch tongue attack inflicting paralysis (Fort DC 10 + 1/2 HD + Cha mod) and Improved Grab." },
+  { level = 12, name = "Create Spawn (Zombies)", summary = "Creatures slain by the Mohrg rise in 1d4 days as free-cap controlled zombies; paralysis duration upgrades toward 1d4 minutes." },
+  { level = 20, name = "Full Mohrg (14d12 HD)", summary = "Completes 14d12 RHD + LA +6 Mohrg progression (+10 Str, +8 Dex, +9 natural armor, slam 1d6+7, paralyzing tongue 1d4 min)." },
+]
+
+[[classes]]
+id = "Mummy Monster Class"
+name = "Mummy (Monster Class)"
+zh_name = "木乃伊怪物进阶职业"
+description = "13-level undead monster progression acquiring the 8d12 RHD, +10 natural armor, DR 5/-, Mummy Rot curse-disease, and paralyzing Despair gaze/aura of a full Mummy across ECL 1–13."
+kind = "monster_progression"
+hit_die = 12
+max_level = 13
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Hide", "Listen", "Move Silently", "Spot"]
+page = 37
+features = [
+  { level = 1, name = "Mummy Body (1d12 HD)", summary = "Medium Undead, speed 20 ft., Darkvision 60 ft., +2 Str, -4 Int (min 1), +2 natural armor, slam (1d4), Vulnerability to Fire, undead traits." },
+  { level = 5, name = "Damage Reduction & Mummy Rot", summary = "Gain DR 2/- (scaling to DR 5/- at 11th level) and supernatural Mummy Rot on slam hits." },
+  { level = 9, name = "Despair (Su)", summary = "Viewers within 30 ft. must pass Will save (DC 10 + 1/2 HD + Cha mod) or be paralyzed with fear for 1d4 rounds." },
+  { level = 13, name = "Full Mummy (8d12 HD)", summary = "Completes 8d12 RHD + LA +5 Mummy progression (+14 Str, -4 Int, +4 Wis, +4 Cha, +10 natural armor, DR 5/-, slam 1d6+10 plus Mummy Rot)." },
+]
+
+[[classes]]
+id = "Vampire Spawn Monster Class"
+name = "Vampire Spawn (Monster Class)"
+zh_name = "吸血鬼衍体怪物进阶职业"
+description = "8-level undead monster progression acquiring the 4d12 RHD, Fast Healing, Gaseous Form, Spider Climb, Domination gaze, Blood Drain, and Energy Drain of a Vampire Spawn across ECL 1–8."
+kind = "monster_progression"
+hit_die = 12
+max_level = 8
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft (Alchemy)", "Diplomacy", "Hide", "Jump", "Listen", "Move Silently", "Search", "Sense Motive", "Spot"]
+page = 38
+features = [
+  { level = 1, name = "Vampire Spawn Body (1d12 HD)", summary = "Medium Undead, speed 30 ft., Darkvision 60 ft., +2 Str, +2 Cha, +1 natural armor, slam (1d4), +2 racial bonus on Bluff/Hide/Listen/Move Silently/Search/Sense Motive/Spot, vampire weaknesses." },
+  { level = 3, name = "Blood Drain & Spider Climb", summary = "Drain blood from pinned foe for 1d4 Con drain (+5 temp HP); gain Spider Climb at will and Cold/Electricity Resistance 5." },
+  { level = 5, name = "Domination & Fast Healing", summary = "Gain standard-action Domination gaze (30 ft., CL 5th) and Fast Healing 1 (rising to 2 at 8th level) plus DR 5/silver." },
+  { level = 8, name = "Full Vampire Spawn (4d12 HD)", summary = "Completes 4d12 RHD + LA +4 Vampire Spawn progression (+6 Str, +4 Dex, +2 Int, +2 Wis, +4 Cha, +3 natural armor, Energy Drain 1 negative level, Gaseous Form, Turn Resistance +2, Cold/Electricity Resistance 10)." },
+]
+
+[[classes]]
+id = "Wight Monster Class"
+name = "Wight (Monster Class)"
+zh_name = "尸妖怪物进阶职业"
+description = "8-level undead monster progression acquiring the 4d12 RHD, +4 natural armor, +8 racial Move Silently, Energy Drain slam, and Create Spawn of a full Wight across ECL 1–8."
+kind = "monster_progression"
+hit_die = 12
+max_level = 8
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Hide", "Listen", "Move Silently", "Search", "Spot"]
+page = 40
+features = [
+  { level = 1, name = "Wight Body (1d12 HD)", summary = "Medium Undead, speed 30 ft., Darkvision 60 ft., +2 Dex, +1 natural armor, slam (1d4), +8 racial bonus on Move Silently checks, undead traits." },
+  { level = 4, name = "Energy Drain (1/round)", summary = "Slam bestows 1 negative level (1/day at L4, scaling to 1/round at L8; Fort DC 10 + 1/2 HD + Cha mod) granting 5 temporary HP." },
+  { level = 7, name = "Create Spawn", summary = "Humanoids slain by the Wight's Energy Drain rise as controlled wights in 1d4 rounds." },
+  { level = 8, name = "Full Wight (4d12 HD)", summary = "Completes 4d12 RHD + LA +4 Wight progression (+2 Str, +2 Dex, +2 Wis, +4 Cha, +4 natural armor, Alertness and Blind-Fight, slam 1d4+1 plus Energy Drain)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 4: Feats (53, pp. 24–31)
+# ------------------------------------------------------------------------------
+
+# --- Corpsecrafter Feat Tree (6) ---
+
+[[feats]]
+id = "Corpsecrafter"
+name = "Corpsecrafter"
+feat_types = ["General"]
+summary = "Every undead you raise or create with any Necromancy spell gains a +4 enhancement bonus to Strength and +2 hit points per Hit Die."
+page = 25
+
+[[feats]]
+id = "Bolster Resistance"
+name = "Bolster Resistance"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corpsecrafter" }], excluded = [], min_count = 1 } },
+]
+summary = "Every undead you raise or create with any Necromancy spell gains +4 turn resistance."
+page = 25
+
+[[feats]]
+id = "Deadly Chill"
+name = "Deadly Chill"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corpsecrafter" }], excluded = [], min_count = 1 } },
+]
+summary = "Every corporeal undead you raise or create with any Necromancy spell deals +1d6 cold damage with its natural weapons."
+page = 25
+
+[[feats]]
+id = "Destruction Retribution"
+name = "Destruction Retribution"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corpsecrafter" }], excluded = [], min_count = 1 } },
+]
+summary = "Every undead you raise or create with any Necromancy spell explodes in a 10-ft. spread upon destruction, dealing (1d6 + 1d6 per 2 HD) negative energy damage (Reflex DC 15 half; heals undead)."
+page = 26
+
+[[feats]]
+id = "Hardened Flesh"
+name = "Hardened Flesh"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corpsecrafter" }], excluded = [], min_count = 1 } },
+]
+summary = "Every undead you raise or create with any Necromancy spell gains a +2 natural armor bonus to AC."
+page = 27
+
+[[feats]]
+id = "Nimble Bones"
+name = "Nimble Bones"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corpsecrafter" }], excluded = [], min_count = 1 } },
+]
+summary = "Every undead you raise or create with any Necromancy spell gains +4 initiative and +10 ft. base land speed."
+page = 29
+
+# --- Tomb-Tainted Feat Tree (4) ---
+
+[[feats]]
+id = "Tomb-Tainted Soul"
+name = "Tomb-Tainted Soul"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+]
+summary = "Nongood living creature: healed by negative energy and harmed by positive energy as if you were an undead creature."
+page = 31
+
+[[feats]]
+id = "Tomb-Born Fortitude"
+name = "Tomb-Born Fortitude"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tomb-Tainted Soul" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain 25% resistance to critical hits and sneak attacks (light fortification) and immunity to death from massive damage."
+page = 30
+
+[[feats]]
+id = "Tomb-Born Resilience"
+name = "Tomb-Born Resilience"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tomb-Tainted Soul" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +2 bonus on saving throws against mind-affecting spells and abilities, poison, and disease."
+page = 30
+
+[[feats]]
+id = "Tomb-Born Vitality"
+name = "Tomb-Born Vitality"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Tomb-Tainted Soul" }], excluded = [], min_count = 1 } },
+]
+summary = "No longer need to sleep or eat, and gain immunity to magic sleep effects (spellcasters still require 8 hours of restful calm to prepare spells)."
+page = 31
+
+# --- Necrotic Cyst, General & Fighter Feats (14) ---
+
+[[feats]]
+id = "Daunting Presence"
+name = "Daunting Presence"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Standard action awes one visible intelligent opponent within 30 ft.: Will save (DC 10 + 1/2 character level + Cha mod) or shaken for 10 minutes (does not stack if already shaken)."
+page = 25
+
+[[feats]]
+id = "Enduring Life"
+name = "Enduring Life"
+feat_types = ["General"]
+summary = "Ignore all penalties and spell-slot losses from newly bestowed negative levels for a number of minutes equal to your Con bonus (if any), and gain +4 bonus on Fortitude saves to remove negative levels."
+page = 26
+
+[[feats]]
+id = "Ghost Scarred"
+name = "Ghost Scarred"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Gain +2 insight bonus on attack rolls and weapon damage rolls against incorporeal undead, plus +2 bonus on saving throws against spells and abilities of incorporeal undead."
+page = 27
+
+[[feats]]
+id = "Heighten Turning"
+name = "Heighten Turning"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Extra Turning" }], excluded = [], min_count = 1 } },
+]
+summary = "When turning or rebuking undead, shift up to your effective Cleric turning level from your turning damage roll as an equal bonus onto your turning check."
+page = 27
+
+[[feats]]
+id = "Lasting Life"
+name = "Lasting Life"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }, { kind = "name", value = "Enduring Life" }], excluded = [], min_count = 2 } },
+]
+summary = "Standard action (1/round): attempt a Will save (DC 10 + 1/2 attacker's HD + attacker's Cha mod) to immediately shed one negative level; may retry on subsequent rounds if failed."
+page = 28
+
+[[feats]]
+id = "Mother Cyst"
+name = "Mother Cyst"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Grow an internal undead mother cyst focus, adding all 10 Necrotic Cyst spells (levels 1–9) to your spell list and spells known (prepared casters prepare them without a spellbook as if via Spell Mastery)."
+page = 28
+
+[[feats]]
+id = "Necromantic Might"
+name = "Necromantic Might"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Necromantic Presence" }], excluded = [], min_count = 1 } },
+]
+summary = "Controlled undead within 60 ft. of you gain a +2 enhancement bonus on attack rolls and saving throws."
+page = 28
+
+[[feats]]
+id = "Necromantic Presence"
+name = "Necromantic Presence"
+feat_types = ["General"]
+summary = "Controlled undead within 60 ft. of you gain +4 turn resistance."
+page = 28
+
+[[feats]]
+id = "Necropotent"
+name = "Necropotent"
+feat_types = ["General", "Fighter"]
+repeatable = true
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Fighter", min_level = 4 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one weapon in which you have Weapon Specialization: gain +4 bonus on all damage rolls made with that weapon against undead."
+page = 29
+
+[[feats]]
+id = "Requiem"
+name = "Requiem"
+feat_types = ["General", "BardicMusic"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 8 }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Music"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Extend mind-affecting Bardic Music and Virtuoso performance effects to affect undead creatures at half normal duration."
+page = 29
+
+[[feats]]
+id = "Stitched Flesh Familiar"
+name = "Stitched Flesh Familiar"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Summon Familiar", "Familiar"], min_count = 1 } },
+    { class_requirement = { specs = [
+      { kind = "class", value = { class_id = "Sorcerer", min_level = 1 } },
+      { kind = "class", value = { class_id = "Wizard", min_level = 1 } },
+    ], min_count = 1 } },
+  ] },
+]
+summary = "Requires ability to acquire a new familiar and ability to cast 3+ Necromancy spells: acquire an Undead stitched flesh familiar (d12 HD, undead traits) that grants its master +4 HD capacity for controlling undead via Rebuke Undead and spells."
+page = 30
+
+[[feats]]
+id = "Undead Leadership"
+name = "Undead Leadership"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 6 } },
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Attract a cohort and followers as Leadership (+2 effective Leadership score for undead followers, -4 for living followers; undead cohort max ECL = your ECL - 2)."
+page = 31
+
+[[feats]]
+id = "Unquenchable Flame of Life"
+name = "Unquenchable Flame of Life"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "+2 Save vs. Undead Ex/Su Abilities" }, source = { source = "libris_mortis", reason = "Unquenchable Flame of Life" } },
+]
+summary = "Gain +2 bonus on all saving throws against extraordinary and supernatural abilities of undead creatures."
+page = 31
+
+[[feats]]
+id = "Vampire Hunter"
+name = "Vampire Hunter"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+summary = "Move action unfailingly detects whether any vampire or vampire spawn is within 30 ft., and you gain immunity to the dominating gaze of vampires and vampire spawn."
+page = 31
+
+# --- Metamagic Feats (6) ---
+
+[[feats]]
+id = "Energize Spell"
+name = "Energize Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+]
+summary = "Nonevil caster without Rebuke Undead (+1 spell slot level): infuse spell with positive energy to deal +50% damage to undead, but -50% damage to non-undead creatures and objects."
+page = 26
+
+[[feats]]
+id = "Enervate Spell"
+name = "Enervate Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 2, casting_only = false }
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+]
+summary = "Nongood caster without Turn Undead (+2 spell slot levels): infuse spell with negative energy to deal +50% damage to living creatures, but -50% damage to undead, constructs, and objects."
+page = 26
+
+[[feats]]
+id = "Fell Animate"
+name = "Fell Animate"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 3, casting_only = false }
+summary = "Damaging spell (+3 spell slot levels): living foes (HD <= 2x caster HD, up to 2x CL total per cast) slain outright by the spell rise at the start of your next action as controlled zombies (counts against Animate Dead control pool)."
+page = 26
+
+[[feats]]
+id = "Fell Drain"
+name = "Fell Drain"
+feat_types = ["Metamagic"]
+summary = "Damaging spell (+2 spell slot levels): any living creature dealt damage by the spell also gains 1 negative level that vanishes harmlessly after CL hours (max 15 hours) if the target survives."
+page = 27
+metamagic_cost = { slot_increase = 2, casting_only = false }
+
+[[feats]]
+id = "Fell Frighten"
+name = "Fell Frighten"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 2, casting_only = false }
+summary = "Damaging spell (+2 spell slot levels): any creature vulnerable to mind-affecting fear dealt damage by the spell also becomes shaken for 1 minute."
+page = 27
+
+[[feats]]
+id = "Fell Weaken"
+name = "Fell Weaken"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Damaging spell (+1 spell slot level): any living creature dealt damage by the spell also takes a nonstacking -4 penalty to Strength for 1 minute."
+page = 27
+
+# --- Divine Feats (5) ---
+
+[[feats]]
+id = "Divine Accuracy"
+name = "Divine Accuracy"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Spend 1 Turn or Rebuke Undead attempt to grant yourself and all allies within a 60-ft. burst one reroll per missed melee attack against incorporeal miss chance for 1 minute."
+page = 26
+
+[[feats]]
+id = "Profane Lifeleech"
+name = "Profane Lifeleech"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Dread Necromancer", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 2 Rebuke Undead attempts to deal 1d6 damage (cannot reduce below 0 HP) to all living creatures within a 30-ft. burst and heal yourself for the total HP drained (up to max HP)."
+page = 29
+
+[[feats]]
+id = "Profane Vigor"
+name = "Profane Vigor"
+feat_types = ["Divine"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { any = [
+    { special_ability = { prefixes = ["Rebuke Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Dread Necromancer", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Rebuke Undead attempt to heal one undead ally within 60 ft. for 2 HP per Cleric level (up to normal maximum HP)."
+page = 29
+
+[[feats]]
+id = "Sacred Vitality"
+name = "Sacred Vitality"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action: spend 1 Turn Undead attempt to gain immunity to ability damage, ability drain, and energy drain for 1 minute."
+page = 30
+
+[[feats]]
+id = "Spurn Death's Touch"
+name = "Spurn Death's Touch"
+feat_types = ["Divine"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Turn Undead", "Turn or Rebuke"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 4 } }], min_count = 1 } },
+  ] },
+]
+summary = "Standard action (no AoO): spend 1 Turn Undead attempt and touch an ally to heal 1d4 ability damage, remove paralysis, or remove 1 negative level inflicted by an undead creature."
+page = 30
+
+# --- Monstrous & Undead Feats (18) ---
+
+[[feats]]
+id = "Baleful Moan"
+name = "Baleful Moan"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Incorporeal" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Daunting Presence" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action emits a sonic mind-affecting fear moan in a 30-ft. spread; living creatures must pass Will save (DC 10 + 1/2 HD + Cha mod; 24-hr immunity on save) or be shaken for 1 minute."
+page = 24
+
+[[feats]]
+id = "Contagious Paralysis"
+name = "Contagious Paralysis"
+feat_types = ["Monstrous"]
+summary = "Prerequisite: Ex or Su paralysis special attack. Any creature touching a victim currently paralyzed by your special attack must immediately save against your paralysis at the same DC (24-hr immunity on save)."
+page = 25
+
+[[feats]]
+id = "Corrupted Wild Shape"
+name = "Corrupted Wild Shape"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { any = [
+    { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Druid", min_level = 5 } }], min_count = 1 } },
+  ] },
+]
+summary = "Use Wild Shape despite being Undead, assuming decayed undead forms that retain Con — and all Undead immunities."
+page = 25
+
+[[feats]]
+id = "Death Master"
+name = "Death Master"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Daunting Presence" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you score a melee critical hit against a living foe, that foe is automatically shaken for 1 minute (mind-affecting fear)."
+page = 26
+
+[[feats]]
+id = "Empowered Ability Damage"
+name = "Empowered Ability Damage"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Incorporeal" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 11 } },
+]
+summary = "Prerequisite: Su ability damage or ability drain attack. Increase all variable numeric effects of your ability damage/drain special attack by +50%."
+page = 26
+
+[[feats]]
+id = "Endure Sunlight"
+name = "Endure Sunlight"
+feat_types = ["Monstrous"]
+summary = "Prerequisite: Sunlight powerlessness or sunlight weakness. Ignore all harmful effects of sunlight for (1 + Cha mod, min 1) rounds upon exposure before suffering normal penalties."
+page = 26
+
+[[feats]]
+id = "Eviscerator"
+name = "Eviscerator"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Daunting Presence" }, { kind = "name", value = "Death Master" }], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Critical" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you score a melee critical hit against a living foe, all allies of that foe within 30 ft. become shaken for 1 minute (mind-affecting fear)."
+page = 26
+
+[[feats]]
+id = "Ghostly Grasp"
+name = "Ghostly Grasp"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { race_matches = { specs = [{ kind = "subtype", value = "Incorporeal" }], min_count = 1 } },
+]
+summary = "Wear, wield, and manipulate corporeal items and weapons normally even while incorporeal."
+page = 27
+
+[[feats]]
+id = "Improved Energy Drain"
+name = "Improved Energy Drain"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+]
+summary = "Prerequisite: Energy drain (Su) ability. Whenever you bestow a negative level on a creature, gain a +1 bonus on attack rolls, saving throws, ability checks, and skill checks for 1 hour."
+page = 27
+
+[[feats]]
+id = "Improved Paralysis"
+name = "Improved Paralysis"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+]
+summary = "Prerequisite: Paralysis special attack and Ability Focus (Paralysis). Add an additional +4 bonus to the save DC of your natural-attack paralysis."
+page = 27
+
+[[feats]]
+id = "Improved Turn Resistance"
+name = "Improved Turn Resistance"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+]
+summary = "Gain +4 turn resistance (stacks with existing turn resistance when resolving turn, rebuke, command, or bolster attempts)."
+page = 27
+
+[[feats]]
+id = "Life Drain"
+name = "Life Drain"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Prerequisite: Energy drain (Su) ability. Each negative level you bestow causes the victim to lose an extra +Cha mod HP, and you gain temporary HP equal to the total HP lost (5 + Cha mod) for 1 hour."
+page = 28
+
+[[feats]]
+id = "Lifebond"
+name = "Lifebond"
+feat_types = ["Monstrous"]
+repeatable = true
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 11 } },
+]
+summary = "Bond with one friendly living creature: gain +4 turn resistance and +2 on all saving throws while within 60 ft. of that creature (if it dies, lose bonuses and take -2 on saves for 24 hours)."
+page = 28
+
+[[feats]]
+id = "Lifesense"
+name = "Lifesense"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Prerequisite: Con — (nonliving). Living creatures emit visible life-light (60-ft. bright radius for Medium or smaller, doubling per size category above Medium up to 960 ft. for Colossal), illuminating themselves and surroundings."
+page = 28
+
+[[feats]]
+id = "Necrotic Reserve"
+name = "Necrotic Reserve"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+]
+summary = "Prerequisite: Su ability damage/drain or energy drain. On days you feed via ability/energy drain, falling to 0 or fewer HP leaves you weakened (half speed, 1 move or standard action/rd) instead of destroyed until you take strenuous action without healing or suffer further damage."
+page = 28
+
+[[feats]]
+id = "Positive Energy Resistance"
+name = "Positive Energy Resistance"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Undead" }], min_count = 1 } },
+]
+summary = "Gain resistance 10 against positive energy damage (such as Cure spells)."
+page = 29
+
+[[feats]]
+id = "Quicken Manifestation"
+name = "Quicken Manifestation"
+feat_types = ["Monstrous"]
+summary = "Prerequisite: Ability to manifest from the Ethereal Plane. Manifest from the Ethereal Plane onto the Material Plane as a free action 1/round (returning ethereal still takes a standard action)."
+page = 29
+
+[[feats]]
+id = "Spell Drain"
+name = "Spell Drain"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Energy Drain" }], excluded = [], min_count = 1 } },
+]
+summary = "Prerequisite: Energy drain (Su). When you bestow a negative level on a prepared spellcaster, retain any lost prepared spell in mind (up to Cha bonus spells, min 1) for up to 1 hour and cast it once using the victim's CL and save DC."
+page = 30

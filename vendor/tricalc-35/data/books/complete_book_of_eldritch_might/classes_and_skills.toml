@@ -1,0 +1,566 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Prestige-Prerequisite Craft & Knowledge Subskills (2)
+# ==============================================================================
+
+[[skills]]
+id = "Craft (Glassmaking)"
+name = "Craft (Glassmaking)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 36
+
+[[skills]]
+id = "Knowledge (Astronomy)"
+name = "Knowledge (Astronomy)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 40
+
+# ==============================================================================
+# Chapter One: Alternate Base Classes (2)
+# ==============================================================================
+
+[[classes]]
+id = "Bard (Eldritch Might)"
+name = "Bard (Eldritch Might)"
+zh_name = "吟游诗人 (奥秘威能)"
+description = "Monte Cook's alternate spellsong Bard casting verbal-only spellnotes (move action, 1st-level equivalent), spellchords (standard action, 3rd-level equivalent), and spellmelodies (1-round casting, 5th-level equivalent) with armored casting up to -3 ACP, Evasion, and note/chord/melody weaving."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+  "Tumble",
+  "Use Magic Device",
+]
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+]
+page = 5
+features = [
+  { level = 1, anchor = "cboem_bard_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons plus one choice of longbow, composite longbow, longsword, rapier, sap, short sword, shortbow, composite shortbow, or whip, and with light armor, medium armor, and shields; no arcane spellsong failure if total armor check penalty is -3 or better." },
+  { level = 1, anchor = "spellsongs", name = "Spellsongs (Spellnotes)", summary = "Spontaneously cast verbal-only arcane spellsongs (Cha-based; save DC 11 + Cha mod for notes, 13 + Cha mod for chords, 15 + Cha mod for melodies). 5 spellnote slots combine into 1 spellchord (or vice versa); 3 spellchord slots combine into 1 spellmelody (or vice versa); multiple bards can combine slots (+1 DC per 2 bards)." },
+  { level = 1, anchor = "cboem_bardic_knowledge", name = "Bardic Knowledge", summary = "Make a Bardic Knowledge check (1d20 + Bard level + Int mod; cannot take 10 or 20) to recall lore regarding local notables, legendary items, or noteworthy places." },
+  { level = 5, anchor = "weave_notes", name = "Weave Notes", summary = "Expend two spellnote slots to cast a single spellnote with one chosen enhancement: +50% duration and range, +2 save DC, or +50% damage." },
+  { level = 6, name = "Spellchords", summary = "Gain access to 3rd-level-equivalent spellchords (cast as a standard action; requires Cha 13+)." },
+  { level = 9, name = "Evasion", summary = "Take no damage instead of half damage on successful Reflex saves against area effects while wearing light or medium armor (Ex)." },
+  { level = 12, anchor = "weave_chords", name = "Weave Chords", summary = "Expend two spellchord slots to cast a single spellchord with one chosen enhancement: +50% duration and range, +2 save DC, or +50% damage." },
+  { level = 13, name = "Spellmelodies", summary = "Gain access to 5th-level-equivalent spellmelodies (1-round casting time; requires Cha 15+)." },
+  { level = 17, name = "Improved Evasion", summary = "Take no damage on a successful Reflex save against area attacks and only half damage on a failed save (Ex)." },
+  { level = 20, anchor = "weave_melodies", name = "Weave Melodies", summary = "Expend two spellmelody slots to cast a single spellmelody with one chosen enhancement: +50% duration and range, +2 save DC, or +50% damage." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 3] },
+  { level = 2, slots = [0, 4] },
+  { level = 3, slots = [0, 5] },
+  { level = 4, slots = [0, 6] },
+  { level = 5, slots = [0, 7] },
+  { level = 6, slots = [0, 8, 0, 0] },
+  { level = 7, slots = [0, 8, 0, 1] },
+  { level = 8, slots = [0, 8, 0, 2] },
+  { level = 9, slots = [0, 9, 0, 3] },
+  { level = 10, slots = [0, 9, 0, 4] },
+  { level = 11, slots = [0, 9, 0, 5] },
+  { level = 12, slots = [0, 10, 0, 6] },
+  { level = 13, slots = [0, 10, 0, 7, 0, 0] },
+  { level = 14, slots = [0, 10, 0, 7, 0, 1] },
+  { level = 15, slots = [0, 11, 0, 7, 0, 2] },
+  { level = 16, slots = [0, 11, 0, 8, 0, 3] },
+  { level = 17, slots = [0, 11, 0, 8, 0, 4] },
+  { level = 18, slots = [0, 12, 0, 8, 0, 5] },
+  { level = 19, slots = [0, 12, 0, 9, 0, 6] },
+  { level = 20, slots = [0, 12, 0, 9, 0, 7] },
+]
+known = [
+  { level = 1, slots = [0, 2] },
+  { level = 2, slots = [0, 2] },
+  { level = 3, slots = [0, 3] },
+  { level = 4, slots = [0, 3] },
+  { level = 5, slots = [0, 4] },
+  { level = 6, slots = [0, 4, 0, 1] },
+  { level = 7, slots = [0, 5, 0, 2] },
+  { level = 8, slots = [0, 5, 0, 2] },
+  { level = 9, slots = [0, 6, 0, 3] },
+  { level = 10, slots = [0, 6, 0, 3] },
+  { level = 11, slots = [0, 7, 0, 4] },
+  { level = 12, slots = [0, 7, 0, 4] },
+  { level = 13, slots = [0, 8, 0, 5, 0, 1] },
+  { level = 14, slots = [0, 8, 0, 5, 0, 2] },
+  { level = 15, slots = [0, 9, 0, 6, 0, 2] },
+  { level = 16, slots = [0, 9, 0, 6, 0, 3] },
+  { level = 17, slots = [0, 10, 0, 7, 0, 3] },
+  { level = 18, slots = [0, 10, 0, 7, 0, 4] },
+  { level = 19, slots = [0, 11, 0, 8, 0, 4] },
+  { level = 20, slots = [0, 11, 0, 8, 0, 5] },
+]
+[classes.magic]
+armored_casting = { light_from_level = 1, medium_from_level = 1, light_shield = true, heavy_shield_from_level = 1 }
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longbow", "Longsword", "Rapier", "Sap", "Short Sword", "Shortbow", "Whip"], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Sorcerer (Eldritch Might)"
+name = "Sorcerer (Eldritch Might)"
+zh_name = "术士 (奥秘威能)"
+description = "Monte Cook's revised d6 spontaneous arcane Sorcerer with 4 + Int skill points, expanded social class skills (Diplomacy and Gather Information), innate material-component-free casting (paying 1 XP per 25 gp for costly components), and Familiar."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Knowledge (Arcana)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 10
+features = [
+  { level = 1, anchor = "cboem_sorcerer_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons; not proficient with any armor or shields." },
+  { level = 1, anchor = "cboem_innate_components", name = "Innate Spellcasting (Eschew Material Components)", summary = "Casts spells from innate power without mundane material components; spells with costly material components cost 1 XP per 25 gp of market price (minimum 1 XP) instead of physical components (focuses are still required)." },
+  { level = 1, anchor = "cboem_sorcerer_familiar", name = "Summon Familiar", summary = "Obtain an arcane familiar whose abilities scale with Sorcerer (Eldritch Might) class level." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [5, 3] },
+  { level = 2, slots = [6, 4] },
+  { level = 3, slots = [6, 5] },
+  { level = 4, slots = [6, 6, 3] },
+  { level = 5, slots = [6, 6, 4] },
+  { level = 6, slots = [6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 4] },
+  { level = 8, slots = [6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 4] },
+  { level = 10, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 11, slots = [6, 6, 6, 6, 6, 4] },
+  { level = 12, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 13, slots = [6, 6, 6, 6, 6, 6, 4] },
+  { level = 14, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 15, slots = [6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 16, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 17, slots = [6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 18, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 19, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 4] },
+  { level = 20, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6] },
+]
+known = [
+  { level = 1, slots = [4, 2] },
+  { level = 2, slots = [5, 2] },
+  { level = 3, slots = [5, 3] },
+  { level = 4, slots = [6, 3, 1] },
+  { level = 5, slots = [6, 4, 2] },
+  { level = 6, slots = [7, 4, 2, 1] },
+  { level = 7, slots = [7, 5, 3, 2] },
+  { level = 8, slots = [8, 5, 3, 2, 1] },
+  { level = 9, slots = [8, 5, 4, 3, 2] },
+  { level = 10, slots = [9, 5, 4, 3, 2, 1] },
+  { level = 11, slots = [9, 5, 5, 4, 3, 2] },
+  { level = 12, slots = [9, 5, 5, 4, 3, 2, 1] },
+  { level = 13, slots = [9, 5, 5, 4, 4, 3, 2] },
+  { level = 14, slots = [9, 5, 5, 4, 4, 3, 2, 1] },
+  { level = 15, slots = [9, 5, 5, 4, 4, 4, 3, 2] },
+  { level = 16, slots = [9, 5, 5, 4, 4, 4, 3, 2, 1] },
+  { level = 17, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2] },
+  { level = 18, slots = [9, 5, 5, 4, 4, 4, 3, 3, 2, 1] },
+  { level = 19, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 2] },
+  { level = 20, slots = [9, 5, 5, 4, 4, 4, 3, 3, 3, 3] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+# ==============================================================================
+# Chapter Three: Prestige Classes (8)
+# ==============================================================================
+
+[[classes]]
+id = "Diplomancer"
+name = "Diplomancer"
+zh_name = "纵横惑心师"
+description = "10-level courtly arcane enchanter prestige class combining diplomatic mastery, Enchantment DC boosts, inherent Charisma gifts, Word Cunning, and arcane spellcasting progression."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "Decipher Script", "Diplomacy", "Gather Information", "Hide", "TYPE.Knowledge", "TYPE.Perform", "TYPE.Profession", "Sense Motive", "Speak Language", "Spellcraft"]
+page = 26
+requirements = [
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 10 }, { name = "Sense Motive", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Diplomacy)" }, { kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Enchantment)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Charm 1/day", summary = "Use charm person 1/day as a spell-like ability (CL equals Diplomancer level + arcane caster level) and +1 level of existing arcane spellcasting class." },
+  { level = 2, name = "Enchantment Affinity +1", summary = "+1 competence bonus to the saving throw DCs of all Enchantment spells cast (Ex) and +1 level of existing arcane spellcasting class." },
+  { level = 3, name = "Protection from Charm +2", summary = "+2 competence bonus on saving throws against Enchantment spells and effects (Ex)." },
+  { level = 4, name = "Charm 2/day & Glibness", summary = "Charm person usable 2/day; gain +2 competence bonus on Bluff and Diplomacy checks, and +1 level of existing arcane spellcasting class." },
+  { level = 5, name = "Enchantment Affinity +2", summary = "Competence bonus to Enchantment spell save DCs rises to +2." },
+  { level = 6, name = "Protection from Charm +4", summary = "Competence bonus on saves against Enchantment rises to +4, plus +1 level of existing arcane spellcasting class." },
+  { level = 7, name = "Charisma Gift +1", summary = "Gain a permanent +1 inherent bonus to Charisma (Su)." },
+  { level = 8, name = "Enchantment Affinity +3 & Charm 3/day", summary = "Enchantment save DC bonus rises to +3, charm person usable 3/day, and +1 level of existing arcane spellcasting class." },
+  { level = 9, name = "Word Cunning", summary = "Cast all [Language-Dependent] spells at +1 caster level and +1 insight bonus to save DC (Su)." },
+  { level = 10, name = "Charisma Gift +2 & Master Diplomancer", summary = "Inherent bonus to Charisma rises to +2 total, gain +4 competence bonus on Diplomacy checks, and +1 level of existing arcane spellcasting class." },
+]
+
+[[classes]]
+id = "Eldritch Warrior"
+name = "Eldritch Warrior"
+zh_name = "奥秘战士"
+description = "10-level full-BAB runic warrior prestige class empowering weapons, armor, and flesh with arcane runes and Rituals of Potency without traditional spell slots."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "TYPE.Craft", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (The Planes)", "Move Silently", "Ride", "Spellcraft"]
+page = 27
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Craft (Alchemy)", is_type = false, min_ranks = 3 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }, { name = "Spellcraft", is_type = false, min_ranks = 1 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Talent" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "WeaponFocus" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+feat_pools = [
+  { id = "eldritch_warrior_bonus_feat", name = "Eldritch Warrior Bonus Feat", levels = [3, 6, 9], allowed_types = ["Fighter", "Eldritch"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, all types of armor, and shields." },
+  { level = 1, name = "Ritual of Potency (1st)", summary = "Perform a day-long ritual granting one permanent supernatural benefit (+1 natural armor, +1 insight to attack with one weapon, +2 save vs. spells, or energy resistance 5)." },
+  { level = 2, name = "Enrune Armor", summary = "Spend 1 hour inscribing a rune on worn armor or shield: +1 enhancement bonus to AC and stores one 1st-level arcane spell usable 1/day with 0% ASF (Su)." },
+  { level = 3, name = "Bonus Feat", summary = "Gain a bonus Fighter or Eldritch feat for which prerequisites are met." },
+  { level = 4, name = "Ritual of Potency (2nd)", summary = "Perform a second Ritual of Potency for an additional permanent arcane combat augmentation." },
+  { level = 5, name = "Enrune Weapon", summary = "Spend 1 hour inscribing a rune on a melee or ranged weapon: +1 enhancement bonus to attack/damage and stores one 2nd-level arcane spell usable 1/day (Su)." },
+  { level = 6, name = "Bonus Feat", summary = "Gain a second bonus Fighter or Eldritch feat." },
+  { level = 7, name = "Ritual of Potency (3rd)", summary = "Perform a third Ritual of Potency." },
+  { level = 8, name = "Enrune Flesh", summary = "Undergo a week-long tattooing ritual to gain one permanent personal spell effect eligible for permanency (Su)." },
+  { level = 9, name = "Bonus Feat", summary = "Gain a third bonus Fighter or Eldritch feat." },
+  { level = 10, name = "Ritual of Potency (4th)", summary = "Perform a fourth Ritual of Potency." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Embermage"
+name = "Embermage"
+zh_name = "余烬法师"
+description = "10-level pyromantic caster prestige class whose blood literally burns with elemental fire, delivering Burning Touch, Fingers of Fire, searing blood backlash, and Internal Explosion alongside half-rate arcane casting."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft"]
+page = 29
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Penetration" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Evocation)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "+1 Existing Arcane Spellcasting Class", summary = "Advances spells per day/known and caster level in an existing arcane spellcasting class." },
+  { level = 2, name = "Burning Touch", summary = "1/day melee touch attack dealing 1d6 fire damage per Embermage level (Su)." },
+  { level = 3, name = "Burning Blood (Fire Resistance 10)", summary = "Gain fire resistance 10 (Ex) and +1 level of existing arcane spellcasting class." },
+  { level = 4, name = "Burning Touch 2/day", summary = "Burning Touch usable 2/day." },
+  { level = 5, name = "Fingers of Fire", summary = "Project short-range fiery rays from fingertips dealing 3d6 fire damage (Sp) and +1 level of existing arcane spellcasting class." },
+  { level = 6, name = "Burning Touch 3/day & Fire Resistance 20", summary = "Burning Touch usable 3/day; fire resistance rises to 20." },
+  { level = 7, name = "Burning Blood Backlash", summary = "Slashing or piercing melee attackers within 5 ft. are splashed by searing blood for 2d6 fire damage (Su); +1 level of existing arcane spellcasting class." },
+  { level = 8, name = "Burning Touch 4/day", summary = "Burning Touch usable 4/day." },
+  { level = 9, name = "Fire Immunity", summary = "Gain complete immunity to fire damage (Ex) and +1 level of existing arcane spellcasting class." },
+  { level = 10, name = "Internal Explosion", summary = "1/day unleash a 20-ft.-radius explosion of internal flame dealing 15d6 fire damage to surrounding foes without harming self (Sp)." },
+]
+
+[[classes]]
+id = "Graven One"
+name = "Graven One"
+zh_name = "刻纹秘师"
+description = "10-level rune-scarred arcane prestige class turning own skin into living stone-like parchment inscribed with Flesh Runes, daily Tattoos of Power, and animated Graven Images."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Knowledge (Arcana)", "TYPE.Profession", "Search", "Spellcraft"]
+page = 31
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 7 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Etch Object Rune" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Item Image" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scribe Scroll" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Erase", "Explosive Runes", "Sepia Snake Sigil"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Flesh Rune", summary = "Stonelike runed hide grants +1 natural armor (costing 4 permanent hp in initiation); inscribe 1 personal rune storing a known spell on own skin (Su) and +1 level of existing arcane class." },
+  { level = 2, name = "Tattoo of Power (1st)", summary = "Spend 10 minutes inscribing a 24-hour magical tattoo on self (chosen from Graven One pool gated by class level + Int mod) (Su)." },
+  { level = 3, name = "Tattoo of Power (2nd)", summary = "Unlock higher-tier Tattoos of Power and +1 level of existing arcane spellcasting class." },
+  { level = 4, name = "Graven Image (1st)", summary = "Animate an etched animal or magical beast tattoo from own flesh to fight as a loyal guardian (Sp)." },
+  { level = 5, name = "Tattoo of Power (3rd)", summary = "Maintain an additional or stronger Tattoo of Power and +1 level of existing arcane spellcasting class." },
+  { level = 6, name = "Graven Image (2nd)", summary = "Etch and animate a second or higher-HD Graven Image." },
+  { level = 7, name = "Tattoo of Power (4th)", summary = "Unlock advanced Tattoos of Power and +1 level of existing arcane spellcasting class." },
+  { level = 8, name = "Graven Image (3rd)", summary = "Etch and animate a third or stronger Graven Image." },
+  { level = 9, name = "Tattoo of Power (5th)", summary = "Master supreme Tattoos of Power and +1 level of existing arcane spellcasting class." },
+  { level = 10, name = "Graven Image (4th)", summary = "Animate up to four or apex Graven Images from runed flesh." },
+]
+
+[[classes]]
+id = "Knight of the Chord"
+name = "Knight of the Chord"
+zh_name = "和弦骑士"
+description = "10-level chaotic warrior-bard prestige class championing Jode's sonic order, casting spellsongs in heavier armor via Armor Song, infusing melee weapons via Imbue Vibration, and singing Singblade battle hymns."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "TYPE.Craft", "Diplomacy", "Gather Information", "Hide", "Jump", "TYPE.Knowledge", "Listen", "Move Silently", "TYPE.Perform", "Ride", "Sense Motive", "Speak Language"]
+page = 33
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }, { name = "Perform (Sing)", is_type = false, min_ranks = 9 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "WeaponFocus" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Armor Song (-5 ACP)", summary = "Gain heavy armor proficiency; cast spellsongs/arcane bard spells without failure if total armor check penalty is -5 or better (Su)." },
+  { level = 2, name = "Imbue Vibration", summary = "Perform a day-long song to attune a melee weapon with resonant sonic qualities (+1 luck/sonic combat trait) and +1 level of existing arcane/spellsong class." },
+  { level = 3, name = "Battle Dance", summary = "Gain +2 dodge bonus to AC and +2 competence bonus on Tumble/Perform checks when moving at least 10 ft. in combat (Ex)." },
+  { level = 4, name = "Armor Song (-7 ACP)", summary = "Cast spellsongs/bard spells in armor with total ACP of -7 or better without arcane spell failure, plus +1 level of existing arcane/spellsong class." },
+  { level = 5, name = "Sonic Protection", summary = "Gain sonic resistance 10 (Su)." },
+  { level = 6, name = "Greater Imbue Vibration", summary = "Imbue a second resonant sonic quality into attuned weapon and +1 level of existing arcane/spellsong class." },
+  { level = 7, name = "Singblade", summary = "1/day standard action song grants Cha bonus (min +1) as a luck bonus to attack rolls and AC for 1 round/class level (Su)." },
+  { level = 8, name = "Armor Song (Any Armor)", summary = "Ignore arcane spell failure for spellsongs in any armor, plus +1 level of existing arcane/spellsong class." },
+  { level = 9, name = "Song of Smiting", summary = "1/day channel a 30-ft. sonic smite cone dealing 1d8 sonic damage per class level (Fortitude half) (Su)." },
+  { level = 10, name = "Wear Chords", summary = "Sheathe self in resonant sonic armor granting +4 deflection AC and sonic immunity for 1 min/level 1/day, plus +1 level of existing arcane/spellsong class." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = [], armor = ["heavy"], shields = [] },
+]
+
+[[classes]]
+id = "Mirror Master"
+name = "Mirror Master"
+zh_name = "镜界大师"
+description = "10-level glass-and-reflection arcanist prestige class storing thoughts in mirrors, seeing invisible/ethereal foes with Mirrored Eyes, learning bonus reflection spells, and stepping through mirrors across planes."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Knowledge (Arcana)", "Knowledge (The Planes)", "TYPE.Profession", "Search", "Sense Motive", "Spellcraft", "Spot", "Survival"]
+page = 36
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Glassmaking)", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mirror Sight" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Mirror Thoughts", summary = "Store memories, spells, or messages inside an attuned mirror (Su) and +1 level of existing arcane spellcasting class." },
+  { level = 2, name = "Mirrored Eyes & Bonus Spells (1st-2nd)", summary = "Silvered eyes grant +2 bonus on Spot checks and saves against gaze attacks (Su); add 1st- and 2nd-level Mirror Master bonus spells to spellbook/spells known." },
+  { level = 3, name = "+1 Existing Arcane Spellcasting Class", summary = "Advances spells per day/known and caster level in an existing arcane spellcasting class." },
+  { level = 4, name = "Piercing Gaze & Bonus Spells (3rd-4th)", summary = "See invisible creatures/objects for 1 round/level per day (Su); add 3rd- and 4th-level Mirror Master bonus spells." },
+  { level = 5, name = "+1 Existing Arcane Spellcasting Class", summary = "Advances spells per day/known and caster level in an existing arcane spellcasting class." },
+  { level = 6, name = "Mirror Step (Dimension Door) & Bonus Spells (5th)", summary = "1/day step into one mirror and emerge from another within dimension door range (Sp); add 5th-level Mirror Master bonus spells." },
+  { level = 7, name = "+1 Existing Arcane Spellcasting Class", summary = "Advances spells per day/known and caster level in an existing arcane spellcasting class." },
+  { level = 8, name = "Mirror Step (Teleport) & Bonus Spells (6th)", summary = "Mirror Step functions up to teleport range between familiar mirrors (Sp); add 6th-level Mirror Master bonus spells." },
+  { level = 9, name = "+1 Existing Arcane Spellcasting Class", summary = "Advances spells per day/known and caster level in an existing arcane spellcasting class." },
+  { level = 10, name = "Mirror Step (Plane Shift) & Bonus Spells (7th)", summary = "Mirror Step can cross planar boundaries as plane shift via mirrors (Sp); add 7th-level Mirror Master bonus spells." },
+]
+
+[[classes]]
+id = "Song Mage"
+name = "Song Mage"
+zh_name = "歌咏法师"
+description = "10-level full-casting harmonic mage prestige class initiated in a Hall of Harmony, infusing verbal spells with Song Magic, sonic bursts, clarity, flight on Wings of Song, and Songshield."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Bluff", "Concentration", "Decipher Script", "Diplomacy", "Gather Information", "TYPE.Knowledge", "Listen", "TYPE.Perform", "Speak Language", "Spellcraft", "Spot"]
+page = 38
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }, { name = "Perform (Sing)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Talent" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Amplify Song" }, { kind = "name", value = "Intensify Song" }, { kind = "name", value = "Sustain Song" }, { kind = "name", value = "Vivify Song" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Song Magic 1/day", summary = "1/day (+1/day per 3 levels) empower a verbal-component spell with harmonic resonance (+2 save DC or +50% duration) (Su); +1 level of existing spellcasting class at every Song Mage level." },
+  { level = 2, name = "Noble Music", summary = "+2 competence bonus on Perform (Sing) and Diplomacy checks with creatures that hear your voice (Ex)." },
+  { level = 3, name = "Songburst", summary = "1/day add +2d6 sonic damage to any damage-dealing verbal spell (Su)." },
+  { level = 4, name = "Song Magic 2/day", summary = "Song Magic usable 2/day." },
+  { level = 5, name = "Clarity of Music", summary = "Cast verbal spells normally even within magical silence by succeeding on a Perform (Sing) check (DC 15 + silence caster level) (Su)." },
+  { level = 6, name = "Sonic Protection", summary = "Gain sonic resistance 15 (Su)." },
+  { level = 7, name = "Song Magic 3/day", summary = "Song Magic usable 3/day." },
+  { level = 8, name = "Noble Sanctuary", summary = "1/day sing a protective hymn functioning as sanctuary (DC 10 + class level + Cha mod) for 1 min/level (Sp)." },
+  { level = 9, name = "Wings of Song", summary = "Fly at 60 ft. (good maneuverability) for up to 10 min/day while singing (Su)." },
+  { level = 10, name = "Song Magic 4/day & Songshield", summary = "Song Magic usable 4/day; 1/day surround self in a harmonic barrier granting +6 deflection AC and immunity to sonic effects for 1 round/level (Su)." },
+]
+
+[[classes]]
+id = "Starlight Mage"
+name = "Starlight Mage"
+zh_name = "星光法师"
+description = "10-level elven astral-light prestige class harvesting Liquid and Solid Starlight, conjuring star-flecked shields and beams, scrying beneath the night sky, and advancing arcane casting 6/10."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Decipher Script", "Diplomacy", "Gather Information", "TYPE.Knowledge", "Search", "Spellcraft", "Spot"]
+page = 40
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Astronomy)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "SpellFocus" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Dancing Lights", "Glitterdust", "Temporal Venom"] } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Spell Appearance Change & Liquid Starlight", summary = "All spells manifest as dark star-filled fields and white starlight; distill vials of Liquid Starlight under a clear night sky (Su) and +1 level of existing spellcasting class." },
+  { level = 2, name = "Starlight Sight", summary = "Gain low-light vision x4 (triple normal human range; stacks with elven low-light vision) and darkvision 60 ft. under open night sky (Ex)." },
+  { level = 3, name = "Starlight Shield", summary = "Conjure a weightless heavy-shield-sized disk of star-flecked night sky (+2 shield AC, 0% ASF, 10 min/level, 1/day) (Sp) and +1 level of existing spellcasting class." },
+  { level = 4, name = "Starlight Beam", summary = "Fire a 60-ft. ranged touch ray of concentrated starlight dealing 1d8 radiant/arcane damage per 2 caster levels (blind 1 round on failed Fort save) 1/day (Sp)." },
+  { level = 5, name = "Solid Starlight", summary = "Crystallize Liquid Starlight into permanent Solid Starlight usable for weapons, armor, and wondrous items (Su); +1 level of existing spellcasting class." },
+  { level = 6, name = "Starlight Summoning", summary = "Creatures summoned at night gain celestial/starlight resilience (+2 morale on attacks/saves and cold resistance 10) (Su)." },
+  { level = 7, name = "Starlight Scrying", summary = "1/night scry upon any outdoor creature beneath the stars without a physical mirror focus (Sp); +1 level of existing spellcasting class." },
+  { level = 8, name = "Starlight Step", summary = "1/night teleport up to 100 ft./level from one patch of open starlight to another (Sp)." },
+  { level = 9, name = "+1 Existing Spellcasting Class", summary = "Advances spells per day/known and caster level in an existing spellcasting class." },
+  { level = 10, name = "Master of Starlight Magic", summary = "+1 caster level and +1 save DC on all spells cast beneath the night sky (Su); +1 level of existing spellcasting class." },
+]

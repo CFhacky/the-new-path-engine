@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "magic_of_incarnum"
+title = "Magic of Incarnum"
+zh_title = "魂能魔法"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/magic_of_incarnum/_magic_of_incarnum.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "races_and_monsters.toml",
+  "feats.toml",
+  "soulmelds.toml",
+  "spells_and_items.toml",
+]
