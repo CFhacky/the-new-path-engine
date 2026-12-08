@@ -23,7 +23,7 @@ The owner's words are quoted. No book text is involved, and no SHA-256 receipt c
 Owner ruling: "M6 as suggested, 10 none", on the Milestone 6 proposal's sixteen questions (personality, familiarity, skill level, opponent modelling). Answers 2, 12 and 13 fall away with the options not taken.
 
 * **Personality (1, 3, 4, 5).** Combat caution settings, not the personality engine. They live per fighter in the fight setup, like `reserve_save` and `adaptive`. Arik is neutral, as before. Overconfidence and Stubbornness lower Rilvyr's caution slightly. "Slightly" is one step (`caution: -1`): under the cautious ranking he no longer takes the guard stance only because he has not yet seen Arik idle. Half health and pressure still put him on guard. The reason is recorded as "press before seeing the opponent idle (lower caution)".
-* **Heal cut-off (6).** A third of maximum HP replaces the fixed 22. With Arik's 232 HP that is 77. This changes the Rust ranking too, so it ships with its Rust port. Until then, the Python ranking keeps 22.
+* **Heal cut-off (6).** A third of maximum HP replaces the fixed 22. With Arik's 232 HP that is 77. It shipped in the Python and Rust rankings together (#161). Arik may heal only at a quarter of his maximum (58), so the hold no longer fires for him.
 * **Combat Familiarity (7).** Once per bout, unchanged.
 * **What Rilvyr can see (8).** Opening eligibility no longer reads the opponent's sheet `contests`. When the opponent has no entry for the opening, the attempt spends the once-per-bout check without a roll, and the window chooses again.
 * **Familiarity (9, 10).** Knowledge of the specific opponent, set per fighter (`familiar`). It counts as already having inspected that opponent. Arik and Rilvyr have no prior contact, so the default is none.
@@ -32,7 +32,7 @@ Owner ruling: "M6 as suggested, 10 none", on the Milestone 6 proposal's sixteen 
 * **Training (15).** Rilvyr-only training evidence is enough.
 * **Int and Wis (16).** They do not feed choices yet.
 
-The paired comparisons are in `migration/owner_settings.py`. They run seeds 5000–5023 with values fixed before the run, compare the first differing decision on each seed with its recorded reasons, and give win rates with a 95% Wilson interval. The Rust ranking (`native/src/turn.rs`, `select`) has neither caution nor per-fighter tiers: a bout using them is refused as unsupported until they are ported. Familiarity needs no port, because the kernel already reads `assessed`.
+The paired comparisons are in `migration/owner_settings.py`. They run seeds 5000–5023 with values fixed before the run, compare the first differing decision on each seed with its recorded reasons, and give win rates with a 95% Wilson interval. The Rust ranking (`native/src/turn.rs`, `select`) applies caution and per-fighter tiers as the Python ranking does, and whole bouts using them replay identically on the kernel. Familiarity needs no port, because the kernel already reads `assessed`.
 
 ### Death Throes scene terms (7 December 2026)
 
