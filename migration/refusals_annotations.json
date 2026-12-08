@@ -59,6 +59,12 @@
    "reference": "fused_round.Defender flags all_out, is_mob, leader_down, no_head, no_neck, no_brain and critical_immune (fused_round.py:205-214, 241, 266, 652, 1016, 1142; roster.py:155) are carried and read by the kernel since the merged defender-flags/stance and narrow ports. Python reads them by truthiness; the reference writes only booleans, so only a non-boolean flag is refused. encounter_handoff.py:56 carries the injury fields between encounters."
   },
   {
+   "id": "dismiss-effect",
+   "match": "^dismiss\\ effect$",
+   "scope": "input guard",
+   "reference": "The dismiss effect runs on the kernel (roster.py Turn.dismiss: the caster's first active, present creature from the named rule on the same plane within range ends at the current round). combat_spells.compile_dismissal writes exactly op, rule and an integer range; any other shape is refused."
+  },
+  {
    "id": "stance",
    "match": "^stance$",
    "scope": "input guard",

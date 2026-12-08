@@ -6,14 +6,15 @@ levels) bounds where the caster may stand, and its verbal component makes
 the dismissal verbal. Dismissing is a standard action that does not provoke.
 It is manual: the automatic controller never chooses it.
 
-The Python roster is the reference. The kernel turn refuses the ``dismiss``
-effect by name until it is ported (``Kernel``), so the default kernel entry
-points fail closed instead of running it.
+The Python roster is the reference. The kernel turn ports the ``dismiss``
+effect: ``Kernel`` replays each Live scene on both, turn by turn, on the same
+retained dice, and checks each rejection's reason.
 
 ``Receipts`` re-derives the PH pins where the local extraction exists.
 """
 
 import copy
+import json
 import os
 import sys
 import unittest
@@ -172,14 +173,61 @@ except ImportError:  # pragma: no cover
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
 class Kernel(unittest.TestCase):
-    def test_the_kernel_refuses_the_dismissal_by_name(self):
-        """Replace with turn-by-turn parity when the kernel ports ``dismiss``."""
-        state = summoned(encounter())
-        state, _ = r.step(state, {})
-        state, _ = r.step(state, {})
+    """The kernel turn resolves the dismissal as the reference does: each
+    Live scene, stepped by both on the same retained dice, is identical
+    turn by turn, and each rejection carries the reference's reason."""
+
+    def replay(self, start, plans):
+        walk, dice = copy.deepcopy(start), []
+        for plan in plans:
+            walk, log = r.step(walk, plan)
+            dice += log["dice"]
+        taped = dict(copy.deepcopy(start), tape=[list(d) for d in dice], cursor=0)
+        python, native = copy.deepcopy(taped), copy.deepcopy(taped)
+        events = []
+        with bridge.native(kernel(), "replay"):
+            for plan in plans:
+                python, a = r.step(python, plan)
+                native, b = bridge.turn(native, plan)
+                self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
+                self.assertEqual(json.dumps(python, sort_keys=True), json.dumps(native, sort_keys=True))
+                events += a["events"]
+        return python, events
+
+    def test_dismissal_replays(self):
+        for seed in range(6):
+            with self.subTest(seed=seed):
+                plans = [dict(main="Summon Monster I")] + [{}] * 5 + [dict(main=DISMISS), {}, {}]
+                state, events = self.replay(encounter(seed), plans)
+                self.assertIn(dict(actor=0, dismissed="Rat"), events)
+                self.assertEqual(state["summons"]["Rat"]["state"], "dismissed")
+
+    def test_dismissal_without_provoking_replays(self):
+        for seed in range(6):
+            with self.subTest(seed=seed):
+                state = summoned(encounter(seed, rat_at=20, opportunity=True))
+                state, _ = r.step(state, {})
+                state, _ = r.step(state, {})
+                state["actors"][2]["position"] = [5, 0, 0]
+                state, events = self.replay(state, [dict(main=DISMISS)])
+                self.assertIn(dict(actor=0, dismissed="Rat"), events)
+                self.assertFalse(any("opportunity_attack" in e for e in events))
+
+    def test_rejections_match(self):
+        far = summoned(encounter(rat_at=60, hob_at=70))
+        far, _ = r.step(far, {})
+        far, _ = r.step(far, {})
+        expired = summoned(encounter())
+        for _ in range(8):
+            expired, _ = r.step(expired, {})
         with bridge.native(kernel(), "simulation"):
-            with self.assertRaisesRegex(bridge.Unsupported, "dismiss effect"):
-                bridge.turn(state, dict(main=DISMISS))
+            for state, reason in ((encounter(), "no active summons to dismiss"),
+                                  (far, "dismissal out of range"),
+                                  (expired, "no active summons to dismiss")):
+                frozen = copy.deepcopy(state)
+                with self.subTest(reason), self.assertRaisesRegex(ValueError, reason):
+                    bridge.turn(state, dict(main=DISMISS))
+                self.assertEqual(state, frozen)
 
 
 @unittest.skipUnless(summon_receipt.DEFAULT.exists(), "local PH extraction unavailable")
