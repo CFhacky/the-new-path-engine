@@ -69,7 +69,7 @@ def sheets(*names):
     return [characters.compile_files([CONTROLS / f"{n}.json"]) for n in names]
 
 
-def summoner(seed, extra_hobs=0, gap=30, hob_hp=1000, rats=2, second_rule=False):
+def summoner(seed, extra_hobs=0, gap=30, hob_hp=1000, rats=2, second_rule=False, rat_ids=None):
     """The evoker with ``rats`` declared dire rats against hobgoblins."""
     names = ["evoker"] + ["dire-rat"] * rats + ["hobgoblin-warrior"] * (1 + extra_hobs)
     reports = sheets(*names)
@@ -82,7 +82,7 @@ def summoner(seed, extra_hobs=0, gap=30, hob_hp=1000, rats=2, second_rule=False)
         evoker["card"]["policy"] = [SECOND] + list(evoker["card"]["policy"])
     actors = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30)]
     for k in range(rats):
-        actors.append(dict(id=f"Rat{k + 1}", team="a", position=[gap - 5, 5 * k, 0], summoned_by="Evoker"))
+        actors.append(dict(id=rat_ids[k] if rat_ids else f"Rat{k + 1}", team="a", position=[gap - 5, 5 * k, 0], summoned_by="Evoker"))
     for k in range(1 + extra_hobs):
         actors.append(dict(id=f"Hob{k + 1}", team="b", position=[gap, 5 * k, 0], speed=30,
                            standard=["Longsword"]))
@@ -143,8 +143,12 @@ class KernelSummonsRoster(unittest.TestCase):
     def native(self):
         return bridge.native(self.exe, "replay")
 
-    def parity(self, state, choose=lambda s: {}, limit=40):
-        """Step both resolvers on the reference's dice; every turn must match."""
+    def parity(self, state, choose=lambda s: {}, limit=40, **options):
+        """Step both resolvers on the reference's dice; every turn must match.
+
+        ``options`` go to bridge.turn (shared_sheets, ordered); each turn
+        feeds the kernel's own returned state into the next.
+        """
         state = taped(state, choose, limit)
         a, b, logs = copy.deepcopy(state), copy.deepcopy(state), []
         with self.native():
@@ -153,7 +157,7 @@ class KernelSummonsRoster(unittest.TestCase):
                     break
                 plan = choose(a)
                 a, la = r.step(a, plan)
-                b, lb = bridge.turn(b, plan)
+                b, lb = bridge.turn(b, plan, **options)
                 self.assertEqual(dumps(la), dumps(lb))
                 self.assertEqual(dumps(a), dumps(b))
                 logs.append(la)
@@ -178,6 +182,23 @@ class KernelSummonsRoster(unittest.TestCase):
         state["summons"] = dict(reversed(list(state["summons"].items())))
         final, events = self.parity(state, casting(), limit=24)
         self.assertEqual([e["summoning"] for e in events if "summoning" in e], ["Rat2", "Rat1"])
+
+    def test_unordered_turns_keep_the_summons_order(self):
+        # Actor order (Zed before Abe) is not sorted order. With
+        # ordered=False the state fed back must still carry roster's
+        # insertion order, or the next turn's key_order casts Abe first.
+        hob_first = 0
+        for seed in range(8):
+            state = summoner(seed, rat_ids=["Zed", "Abe"])
+            self.assertEqual(list(state["summons"]), ["Zed", "Abe"])
+            hob_first += acting(state) != "Evoker"
+            with self.subTest(seed=seed):
+                final, events = self.parity(state, casting(), limit=24, shared_sheets=True, ordered=False)
+                taken = [e["summoning"] for e in events if "summoning" in e]
+                self.assertEqual(taken, ["Zed", "Abe"][: len(taken)])
+                self.assertTrue(taken)
+                self.assertEqual(list(final["summons"]), ["Zed", "Abe"])
+        self.assertGreater(hob_first, 0)
 
     def test_the_first_summoning_rule_in_sheet_order(self):
         for seed in range(4):
@@ -212,6 +233,24 @@ class KernelSummonsRoster(unittest.TestCase):
             print(line, file=proc.stdin, flush=True)
             reply = json.loads(proc.stdout.readline())
             self.assertEqual(reply.get("unsupported"), "summoning rules without their sheet order")
+
+    def test_a_summon_nested_below_the_rule_is_refused_by_name(self):
+        # roster.Turn.summon looks for the summoning rule among the rules'
+        # top-level effects only, so a summon nested in a check finds none
+        # and the reference stops with a bare StopIteration. Whether such a
+        # rule should summon is not the reference's to say: the kernel keeps
+        # its named refusal until an owner ruling. (Without key_order the
+        # sheet has no single summoning rule and is refused as unordered.)
+        state = summoner(0, rats=1)
+        self.assertEqual(acting(state), "Evoker")
+        state["sheets"][0]["rules"][SUMMON]["effects"] = [
+            {"op": "check", "dc": -100, "effects": [{"op": "summon", "duration": 3}]}]
+        self.assertEqual(bridge._key_order(state)["summon_rules"][0], [])
+        with self.assertRaises(StopIteration):
+            r.step(copy.deepcopy(state), {"main": SUMMON})
+        with self.native(), self.assertRaises(bridge.Unsupported) as caught:
+            bridge.turn(copy.deepcopy(state), {"main": SUMMON})
+        self.assertIn("summoning without a summoning rule", str(caught.exception))
 
     # ------------------------------------------------------------ roster size
 

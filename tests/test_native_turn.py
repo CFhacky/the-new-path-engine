@@ -247,6 +247,12 @@ class KernelTurn(unittest.TestCase):
             # Without a tape the kernel rolls the reference's seeded dice
             # (test_native_seeded); a tape that is not a list is refused.
             (dict(state, tape={}), {}, "dice without a retained tape"),
+            # roster.start's shape: two or more creatures, one sheet, unit
+            # and order slot each, the order a permutation of them.
+            (dict(state, actors=state["actors"][:1], units=state["units"][:1],
+                  sheets=state["sheets"][:1], order=[0]), {}, "roster shape"),
+            (dict(state, order=[0, 0]), {}, "roster shape"),
+            (dict(state, order=[1]), {}, "roster shape"),
         ]
         with self.native():
             for s, plan, why in cases:

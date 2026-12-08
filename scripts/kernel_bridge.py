@@ -326,6 +326,15 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                     after[k] = state["sheets"]
                 elif k in texts:
                     after[k] = json.loads(texts[k])
+        # The summons mapping's order is data to roster (which pending
+        # creature a casting takes, arrivals, Concentration) and _key_order
+        # sends it back on the next turn: keep the caller's order, not the
+        # kernel's sorted echo. A turn never adds or removes a record.
+        if (isinstance(state, dict) and isinstance(state.get("summons"), dict)
+                and isinstance(after.get("summons"), dict)):
+            echoed = after["summons"]
+            after["summons"] = {k: echoed[k] for k in state["summons"] if k in echoed}
+            after["summons"].update((k, v) for k, v in echoed.items() if k not in after["summons"])
         for event in reply["log"].get("events") or ():
             if isinstance(event, dict):
                 _defense_like(event)
