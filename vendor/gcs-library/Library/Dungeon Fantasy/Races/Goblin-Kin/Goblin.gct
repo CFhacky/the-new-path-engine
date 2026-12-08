@@ -1,0 +1,572 @@
+{
+	"file_type": "template",
+	"version": 5,
+	"id": "BvOEMy1uWPavKCOPS",
+	"traits": [
+		{
+			"id": "Tmlbu8hliyoJPvaXS",
+			"name": "Goblin",
+			"reference": "DF3:10",
+			"ancestry": "Human",
+			"container_type": "ancestry",
+			"children": [
+				{
+					"id": "t9xzNhUZMPmAF-q3Z",
+					"name": "Appearance",
+					"reference": "B21",
+					"tags": [
+						"Advantage",
+						"Physical"
+					],
+					"modifiers": [
+						{
+							"id": "mEWd7TelR0LppwJMo",
+							"name": "Universal",
+							"cost_adj": "25%",
+							"disabled": true
+						},
+						{
+							"id": "m3ffWFZCv7QugUix7",
+							"name": "Off-the-Shelf Looks",
+							"cost_adj": "-50%",
+							"disabled": true
+						},
+						{
+							"id": "mposPAMxKnuRlW720",
+							"name": "Androgynous",
+							"disabled": true
+						},
+						{
+							"id": "mxFoYd2ioLkwreRUZ",
+							"name": "Impressive",
+							"disabled": true
+						},
+						{
+							"id": "mPfXAh-GTwQwW-wbd",
+							"name": "Attractive",
+							"cost_adj": "4",
+							"disabled": true
+						},
+						{
+							"id": "ms6BUSKC9T5lZ7U_9",
+							"name": "Average",
+							"disabled": true
+						},
+						{
+							"id": "mFRoF5Ej0slv4kjW3",
+							"name": "Horrific",
+							"cost_adj": "-24",
+							"disabled": true
+						},
+						{
+							"id": "mIUGnZN6n-VgcfHXO",
+							"name": "Monstrous",
+							"cost_adj": "-20",
+							"disabled": true
+						},
+						{
+							"id": "m5L7w8Dh96furzFXK",
+							"name": "Hideous",
+							"cost_adj": "-16",
+							"disabled": true
+						},
+						{
+							"id": "mxCNOYhSO24UwQjt3",
+							"name": "Ugly",
+							"cost_adj": "-8"
+						},
+						{
+							"id": "mAcfCllmSqEbFBxKJ",
+							"name": "Unattractive",
+							"cost_adj": "-4",
+							"disabled": true
+						},
+						{
+							"id": "mOSK51ouIEreKzacP",
+							"name": "Handsome",
+							"cost_adj": "12",
+							"disabled": true
+						},
+						{
+							"id": "m0AaY5YW8leTnK-0P",
+							"name": "Beautiful",
+							"cost_adj": "12",
+							"disabled": true
+						},
+						{
+							"id": "mrtJSlue04fyeuj1a",
+							"name": "Very Handsome",
+							"cost_adj": "16",
+							"disabled": true
+						},
+						{
+							"id": "m5nRSIhzM7UFaDq2H",
+							"name": "Very Beautiful",
+							"cost_adj": "16",
+							"disabled": true
+						},
+						{
+							"id": "mOjOSbsCzBBAwd9Ch",
+							"name": "Transcendent",
+							"cost_adj": "20",
+							"disabled": true
+						}
+					],
+					"calc": {
+						"points": -8
+					}
+				},
+				{
+					"id": "tsO2UNRtlSASYOEbW",
+					"name": "Cowardice",
+					"reference": "B129",
+					"tags": [
+						"Disadvantage",
+						"Mental"
+					],
+					"cr": 12,
+					"base_points": -10,
+					"calc": {
+						"points": -10
+					}
+				},
+				{
+					"id": "tWK2RqPnshp9QYI2O",
+					"name": "Decreased Intelligence",
+					"reference": "B15",
+					"tags": [
+						"Attribute",
+						"Disadvantage",
+						"Mental"
+					],
+					"points_per_level": -20,
+					"features": [
+						{
+							"type": "attribute_bonus",
+							"attribute": "iq",
+							"amount": -1,
+							"per_level": true
+						}
+					],
+					"can_level": true,
+					"levels": 1,
+					"calc": {
+						"points": -20,
+						"level": 1,
+						"current_level": 1
+					}
+				},
+				{
+					"id": "tLxs0JxbYWXAwptSL",
+					"name": "Extra Hit Points",
+					"reference": "B16",
+					"tags": [
+						"Advantage",
+						"Attribute",
+						"Physical"
+					],
+					"modifiers": [
+						{
+							"id": "mj-LN0XPp64o-Jfxn",
+							"name": "Size",
+							"cost_adj": "-10%",
+							"levels": 1,
+							"disabled": true
+						},
+						{
+							"id": "mIslIvZB-oIzF3iOr",
+							"name": "No Fine Manipulators",
+							"cost_adj": "-40%",
+							"disabled": true
+						}
+					],
+					"points_per_level": 2,
+					"features": [
+						{
+							"type": "attribute_bonus",
+							"attribute": "hp",
+							"amount": 1,
+							"per_level": true
+						}
+					],
+					"can_level": true,
+					"levels": 1,
+					"calc": {
+						"points": 2,
+						"level": 1,
+						"current_level": 1
+					}
+				},
+				{
+					"id": "tSdQKk7Ozx1oUOgDA",
+					"name": "Increased Health",
+					"reference": "B14",
+					"tags": [
+						"Advantage",
+						"Attribute",
+						"Physical"
+					],
+					"points_per_level": 10,
+					"features": [
+						{
+							"type": "attribute_bonus",
+							"attribute": "ht",
+							"amount": 1,
+							"per_level": true
+						}
+					],
+					"can_level": true,
+					"levels": 1,
+					"calc": {
+						"points": 10,
+						"level": 1,
+						"current_level": 1
+					}
+				},
+				{
+					"id": "tX3KxDhkIxQFo6H8Z",
+					"name": "Increased Perception",
+					"reference": "B16",
+					"tags": [
+						"Advantage",
+						"Attribute",
+						"Mental",
+						"Physical"
+					],
+					"points_per_level": 5,
+					"features": [
+						{
+							"type": "attribute_bonus",
+							"attribute": "per",
+							"amount": 1,
+							"per_level": true
+						}
+					],
+					"can_level": true,
+					"levels": 1,
+					"calc": {
+						"points": 5,
+						"level": 1,
+						"current_level": 1
+					}
+				},
+				{
+					"id": "tgbEbCdxcuw2NQpVA",
+					"name": "Increased Will",
+					"reference": "B16",
+					"tags": [
+						"Advantage",
+						"Attribute",
+						"Mental"
+					],
+					"points_per_level": 5,
+					"features": [
+						{
+							"type": "attribute_bonus",
+							"attribute": "will",
+							"amount": 1,
+							"per_level": true
+						}
+					],
+					"can_level": true,
+					"levels": 1,
+					"calc": {
+						"points": 5,
+						"level": 1,
+						"current_level": 1
+					}
+				},
+				{
+					"id": "tvH20iPVXMg_yDHTx",
+					"name": "Infravision",
+					"reference": "B60",
+					"tags": [
+						"Advantage",
+						"Exotic",
+						"Physical"
+					],
+					"modifiers": [
+						{
+							"id": "mSL7_d2CC3A3LF-6p",
+							"name": "No normal vision",
+							"reference": "B60",
+							"cost_adj": "-10",
+							"disabled": true
+						}
+					],
+					"base_points": 10,
+					"calc": {
+						"points": 10
+					}
+				},
+				{
+					"id": "ttrFVf2AiBV5wlyE5",
+					"name": "Rapid Healing",
+					"reference": "B79",
+					"tags": [
+						"Advantage",
+						"Physical"
+					],
+					"prereqs": {
+						"type": "prereq_list",
+						"all": true,
+						"prereqs": [
+							{
+								"type": "attribute_prereq",
+								"has": true,
+								"qualifier": {
+									"compare": "at_least",
+									"qualifier": 10
+								},
+								"which": "ht"
+							}
+						]
+					},
+					"base_points": 5,
+					"calc": {
+						"points": 5
+					}
+				},
+				{
+					"id": "tNe_RRcsIYGboIsXj",
+					"source": {
+						"library": "richardwilkes/gcs_master_library",
+						"path": "Basic Set/Basic Set Traits.adq",
+						"id": "tJTfFdHM7YI5IZR7I"
+					},
+					"name": "Resistant",
+					"reference": "B80,P71,MA47",
+					"tags": [
+						"Advantage",
+						"Physical"
+					],
+					"nameables": {
+						"Resistant To": {
+							"label": "Resistant To",
+							"tooltip": "Noxious items or substances that are not direct, physical attacks.",
+							"free_form": true,
+							"not_blank": true
+						}
+					},
+					"replacements": {
+						"Resistant To": "Metabolic Hazards"
+					},
+					"modifiers": [
+						{
+							"id": "MzYigtkejN15macQE",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Basic Set/Basic Set Traits.adq",
+								"id": "MGyIDWYhCz-5AW2gB"
+							},
+							"name": "Rarity",
+							"choice": {
+								"type": "count",
+								"qualifier": {
+									"compare": "is",
+									"qualifier": 1
+								}
+							},
+							"children": [
+								{
+									"id": "mmkfOouwdnvJdagHH",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "miasoV5-gol3CAou-"
+									},
+									"name": "Very Common",
+									"reference": "B81",
+									"local_notes": "Metabolic Hazards, etc.",
+									"cost_adj": "30",
+									"hide_notes": true
+								},
+								{
+									"id": "muQHR7aph2AgmeIW7",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "m3m13i8k5rmxUHN5m"
+									},
+									"name": "Common",
+									"reference": "B81",
+									"local_notes": "Poison, Sickness, etc.",
+									"cost_adj": "15",
+									"hide_notes": true,
+									"disabled": true
+								},
+								{
+									"id": "mIrLHbxE9MOAQ6_mY",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "mfbcooS3fbRASV2Gt"
+									},
+									"name": "Occasional",
+									"reference": "B81",
+									"local_notes": "Disease, Ingested Poison, etc.",
+									"cost_adj": "10",
+									"hide_notes": true,
+									"disabled": true
+								},
+								{
+									"id": "myOnp0X3jZcxErlwi",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "mwrT9N1v1hBCk-C4B"
+									},
+									"name": "Rare",
+									"reference": "B81",
+									"local_notes": "Acceleration, Altitude Sickness, Bends, Seasickness, Space Sickness, Nanomachines, etc.",
+									"cost_adj": "5",
+									"hide_notes": true,
+									"disabled": true
+								}
+							]
+						},
+						{
+							"id": "MrW3KyVecPy-F1eOX",
+							"source": {
+								"library": "richardwilkes/gcs_master_library",
+								"path": "Basic Set/Basic Set Traits.adq",
+								"id": "Mc2JdY_D7kro2JsLp"
+							},
+							"name": "Degree of Resistance",
+							"choice": {
+								"type": "count",
+								"qualifier": {
+									"compare": "is",
+									"qualifier": 1
+								}
+							},
+							"children": [
+								{
+									"id": "meUjaU7Rno0wPskqj",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "mZzoDVp-MnRjRY1o4"
+									},
+									"name": "Immunity",
+									"reference": "B81",
+									"cost_adj": "x1",
+									"show_in_title": true,
+									"disabled": true
+								},
+								{
+									"id": "mKh292YkXmLUMYHZW",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "mrAskBA4fL3noeEyO"
+									},
+									"name": "+8 to all HT rolls to resist",
+									"reference": "B81",
+									"cost_adj": "x0.5",
+									"features": [
+										{
+											"type": "conditional_modifier",
+											"situation": "to all HT rolls to resist @Resistant To@",
+											"amount": 8
+										}
+									],
+									"disabled": true
+								},
+								{
+									"id": "mAGKiPSV4DS7KI9Rk",
+									"source": {
+										"library": "richardwilkes/gcs_master_library",
+										"path": "Basic Set/Basic Set Traits.adq",
+										"id": "mM9ODq9EsPHF6Xd-3"
+									},
+									"name": "+3 to all HT rolls to resist",
+									"reference": "B81",
+									"cost_adj": "x1/3",
+									"features": [
+										{
+											"type": "conditional_modifier",
+											"situation": "to all HT rolls to resist @Resistant To@",
+											"amount": 3
+										}
+									]
+								}
+							]
+						}
+					],
+					"preconfigured": true,
+					"features": [
+						{
+							"type": "title_note",
+							"text": "@Resistant To@",
+							"before_built_in": true
+						}
+					],
+					"round_down": true,
+					"calc": {
+						"points": 10
+					}
+				},
+				{
+					"id": "t8wMpUe0r5ek6BWCN",
+					"name": "Social Stigma (Savage)",
+					"reference": "DF3:11",
+					"local_notes": "-2 reaction; -4 to skills; Denied entry to town on 6 or less",
+					"tags": [
+						"Disadvantage",
+						"Social"
+					],
+					"base_points": -10,
+					"calc": {
+						"points": -10
+					}
+				},
+				{
+					"id": "t2xzTiK-HjmBz0bd7",
+					"name": "Teeth, Sharp",
+					"reference": "B91",
+					"tags": [
+						"Exotic",
+						"Perk",
+						"Physical"
+					],
+					"base_points": 1,
+					"weapons": [
+						{
+							"id": "wgwgS7VqghXKjuwtT",
+							"sv": 1,
+							"damage": {
+								"type": "cut",
+								"st": "thr",
+								"base": "-1"
+							},
+							"usage": "Bite",
+							"reach": "C",
+							"defaults": [
+								{
+									"type": "skill",
+									"name": {
+										"compare": "is",
+										"qualifier": "Brawling"
+									}
+								},
+								{
+									"type": "dx"
+								}
+							],
+							"calc": {
+								"damage": "thr-1 cut"
+							}
+						}
+					],
+					"calc": {
+						"points": 1
+					}
+				}
+			],
+			"calc": {
+				"points": 0
+			}
+		}
+	]
+}

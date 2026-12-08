@@ -1,0 +1,32 @@
+2DA V2.0
+
+           LABEL          ReqType ReqParam1       ReqParam2 
+0          Concentration  SKILL   1               4         
+1          Tumble         SKILL   21              2         
+2          CombatCasting  FEAT    7               ****      
+3          Dodge          FEAT    10              ****      
+4          StillSpell     FEAT    37              ****      
+5          WeapFocRapier  FEATOR  104             ****      
+6          WeapFocLSw     FEATOR  106             ****      
+7          ScriptVar      VAR     PRC_ArcSpell1   0         
+8          Elf            RACE    1               ****      
+9          HalfElf        RACE    4               ****      
+10         DarksunElf     RACE    34              ****      
+11         DarksunHalfelf RACE    35              ****      
+12         Kagonesti      RACE    44              ****      
+13         Sylvanesti     RACE    45              ****      
+14         FrstlrdElf     RACE    107             ****      
+15         Aquatic_Elf    RACE    161             ****      
+16         Avariel        RACE    162             ****      
+17         Drow_female    RACE    163             ****      
+18         Drow_male      RACE    164             ****      
+19         SnowElf        RACE    165             ****      
+20         Sun_Elf        RACE    166             ****      
+21         Wild_Elf       RACE    167             ****      
+22         Wood_Elf       RACE    168             ****      
+23         Half_Drow      RACE    183             ****      
+24         Feyri          RACE    201             ****      
+25         Grey_Elf       RACE    169             ****      
+26         Base_Attack    BAB     5               ****      
+27         ScriptVar      VAR     PRC_AllowBlades 0         
+28         Perform        SKILL   11              3         

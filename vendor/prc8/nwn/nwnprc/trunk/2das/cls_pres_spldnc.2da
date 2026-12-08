@@ -1,0 +1,15 @@
+2DA V2.0
+
+           LABEL             ReqType ReqParam1            ReqParam2 
+0          Perform           SKILL   11                   6         
+1          Concentration     SKILL   1                    4         
+2          Tumble            SKILL   21                   4         
+3          CmbtCast          FEAT    7                    ****      
+4          Dodge             FEATOR  10                   ****      
+5          Mobility          FEAT    26                   ****      
+6          Endurance         FEAT    2568                 ****      
+7          MidnightDodge     FEATOR  8885                 ****      
+8          ExpeditiousDodge  FEATOR  5202                 ****      
+9          Desert_Wind_Dodge FEATOR  4179                 ****      
+10         ScriptVar         VAR     PRC_ArcSpell3        0         
+11         ScriptVar         VAR     PRC_AllowSpelldancer 0         
