@@ -1,6 +1,7 @@
 """Exercise the private connector over MCP with disposable source fixtures."""
 
 import asyncio
+from importlib.util import find_spec
 import json
 from pathlib import Path
 import socket
@@ -9,19 +10,16 @@ from threading import Thread
 import unittest
 from unittest.mock import patch
 
-import httpx
-import uvicorn
-from mcp import ClientSession
-from mcp.client.streamable_http import streamable_http_client
-
-from scripts.gm_hosted_private import authenticated, create_server, scoped_config
-
-
+@unittest.skipUnless(all(find_spec(package) for package in ("mcp", "uvicorn", "httpx")),
+                     "MCP transport dependencies required")
 class PrivateGM(unittest.TestCase):
     def test_hosted_tool_boundary(self):
         asyncio.run(self.exercise())
 
     async def exercise(self):
+        import uvicorn
+        from scripts.gm_hosted_private import authenticated, create_server, scoped_config
+
         page_id = "4" * 32
         source = {"url": "test://master", "locator": "appointment record"}
         model = {"scope": "Synthetic", "sources": {"record": source},
@@ -70,6 +68,10 @@ class PrivateGM(unittest.TestCase):
                 self.assertTrue(all(path.replace("-", "").endswith(page_id) for path in reads))
 
     async def call_tools(self, port, key):
+        import httpx
+        from mcp import ClientSession
+        from mcp.client.streamable_http import streamable_http_client
+
         endpoint = f"http://127.0.0.1:{port}/mcp"
         async with httpx.AsyncClient(trust_env=False) as client:
             for headers in ({}, {"Authorization": "Bearer wrong"}):
