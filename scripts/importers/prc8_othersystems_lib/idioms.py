@@ -7,6 +7,11 @@ raises Unsupported naming the missing primitive.
 from .trace import Dice, Loc, Obj, SaveHalf, Sym, Unk, is_num
 from .world import Adjusted
 
+try:
+    from .. import _skill_ids as skill_ids
+except ImportError:
+    import _skill_ids as skill_ids
+
 
 class Unsupported(ValueError):
     """A traced effect with no engine primitive. ``tag`` names it."""
@@ -50,8 +55,6 @@ VISUAL = {"EffectVisualEffect", "EffectBeam", "EffectIcon"}
 GAP_TAGS = {
     "EffectAbilityIncrease": "ability score modifier",
     "EffectAbilityDecrease": "ability score modifier",
-    "EffectSkillIncrease": "skill modifier",
-    "EffectSkillDecrease": "skill modifier",
     "EffectMovementSpeedIncrease": "speed modifier",
     "EffectMovementSpeedDecrease": "speed modifier",
     "EffectTemporaryHitpoints": "temporary hit points",
@@ -176,6 +179,15 @@ def mods_of(ctor, args):
             raise Unsupported("save modifier for save " + str(which))
         value = sign * integer(arg(1), "save modifier")
         return [(s, value) for s in stats]
+    if ctor in ("EffectSkillIncrease", "EffectSkillDecrease"):
+        # EffectSkillIncrease/Decrease(nSkill, nValue): a skills.2da row or
+        # SKILL_* constant, SKILL_ALL_SKILLS for every skill (_skill_ids).
+        sign = 1 if ctor.endswith("Increase") else -1
+        try:
+            name = skill_ids.prc8(_name(arg(0)))
+        except skill_ids.UnknownSkill as exc:
+            raise Unsupported(exc.tag) from None
+        return [(skill_ids.stat(name), sign * integer(arg(1), "skill modifier"))]
     if ctor == "EffectConcealment":
         miss = _name(arg(1))
         if miss not in (None, "MISS_CHANCE_TYPE_NORMAL"):

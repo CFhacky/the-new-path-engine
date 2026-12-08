@@ -10,6 +10,11 @@ Unsupported with the idiom or primitive it lacks.
 from . import interp
 from .interp import Dice, Loc, Obj, Saved, Scaled, Sym, U
 
+try:
+    from .. import _skill_ids as skill_ids
+except ImportError:
+    import _skill_ids as skill_ids
+
 
 class Unsupported(ValueError):
     def __init__(self, tag, detail=""):
@@ -263,6 +268,13 @@ def mod_effects(prim, rounds, *, group, target):
         if dname not in (None, "SAVING_THROW_TYPE_ALL", "SAVING_THROW_TYPE_NONE"):
             raise Unsupported("needs primitive: save bonus against a descriptor")
         stats = SAVE_STATS[wname]
+    elif stat == "skill":
+        which = prim.get("which")
+        try:
+            name = skill_ids.prc8(which.name if isinstance(which, Sym) else which)
+        except skill_ids.UnknownSkill as exc:
+            raise Unsupported(exc.tag) from None
+        stats = (skill_ids.stat(name),)
     else:
         stats = (stat,)
     if isinstance(value, bool) or not isinstance(value, int):

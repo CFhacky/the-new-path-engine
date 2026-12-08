@@ -372,10 +372,12 @@ class Modifiers(unittest.TestCase):
                          ("source: arcanum disagrees with SRD text", "combat.ac -2"))
         with self.assertRaises(d.Unsupported) as ctx:
             d.compile_condition("Shaken")
-        self.assertEqual(ctx.exception.tag, "skill modifier")
+        # Shaken's skill and check penalties are engine stats now; its arcanum
+        # record also lowers every ability score, which the engine does not model.
+        self.assertEqual(ctx.exception.tag, "ability score modifier")
         tags = {r["name"]: r.get("tag") for r in d.convert_conditions()}
         self.assertEqual(tags["Blinded"], "loses Dexterity bonus to AC")
-        self.assertEqual(sum(t is None for t in tags.values()), 7)
+        self.assertEqual(sum(t is None for t in tags.values()), 10)
 
     def test_condition_names_bind_to_engine_state(self):
         scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")
@@ -384,7 +386,7 @@ class Modifiers(unittest.TestCase):
         results = d.convert_conditions()
         self.assertEqual(len(results), 38)
         for x in results:
-            if x["status"] == "converted":
+            if x["status"] == "converted" and x["rule"] is None:
                 state = x["receipt"]["engine_state"]
                 self.assertIn('"' + state + '"', scripts, x["name"])
                 self.assertIn('"' + state + '"', kernel_src, x["name"])

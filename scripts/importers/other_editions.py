@@ -33,6 +33,12 @@ import re
 import sys
 import tomllib
 
+try:
+    from . import _skill_ids as skill_ids
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import _skill_ids as skill_ids
+
 NAME = "other_editions"
 ROOT = Path(__file__).resolve().parents[2]
 VENDOR = ROOT / "vendor"
@@ -158,7 +164,6 @@ TARGETS = {"COMBAT.AC": ["ac"], "COMBAT.TOHIT": ["accuracy"], "COMBAT.DAMAGE": [
 # two converters' ranked tables add up.
 TARGET_GAPS = (
     ("STAT.", "ability score modifier"),
-    ("SKILL.", "skill modifier"),
     ("MOVEADD.", "speed modifier"),
     ("MOVE.", "speed modifier"),
     ("COMBAT.INITIATIVE", "initiative modifier"),
@@ -192,6 +197,19 @@ def _stats(target):
         stats = [SAVES.get(n.strip().casefold()) for n in names]
         if all(stats):
             return stats
+    if target.startswith("SKILL."):
+        # PCGen-style skill names, which are D35E's skill labels
+        # (skill_check.SKILL_NAMES); a subskill such as "Craft (Alchemy)" or
+        # another edition's skill ("Perception") is refused by name.
+        stats = []
+        for label in target[len("SKILL."):].split(","):
+            if label.strip().upper() == "LIST" or label.strip().upper().startswith("TYPE"):
+                raise Unsupported("skill group by PCGen type", target)
+            try:
+                stats.append(skill_ids.stat(skill_ids.label(label)))
+            except skill_ids.UnknownSkill as exc:
+                raise Unsupported(exc.tag, target) from None
+        return stats
     for prefix, tag in TARGET_GAPS:
         if target.startswith(prefix):
             raise Unsupported(tag, target)
@@ -209,6 +227,10 @@ def item_effects(record, group):
             raise Unsupported(ACTION_GAPS.get(kind, "effect action " + str(kind)), action.get("name", ""))
         if entry.get("phase") != "equipment":
             raise Unsupported("effect phase " + str(entry.get("phase")))
+        if entry.get("condition"):
+            # An entry-level condition (a race match, ...) switches the
+            # modifier on only for some wearers.
+            raise Unsupported("conditional modifier", ", ".join(sorted(entry["condition"])))
         mod = action["modifier"]
         extra = set(mod) - {"target", "operation", "value", "bonus_type", "source"}
         if extra:

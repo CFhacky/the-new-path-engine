@@ -24,9 +24,10 @@ import re
 import sys
 
 try:
-    from . import pcgen_lst
+    from . import pcgen_lst, skill_check as skills
 except ImportError:
     import pcgen_lst
+    import skill_check as skills
 
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "d35e-community"
@@ -545,8 +546,9 @@ def duration_rounds_or_none(text, level):
         return None
 
 
-# D35E change targets -> engine modifier stats. Ability scores, skills, speed
-# and hit points have no engine modifier: they are reported.
+# D35E change targets -> engine modifier stats. Ability scores, speed and hit
+# points have no engine modifier: they are reported. Skills and ability checks
+# are resolved by change_stats.
 CHANGE_STATS = {
     ("attack", "attack"): ["accuracy"],
     ("attack", "mattack"): ["accuracy"],
@@ -570,11 +572,55 @@ CHANGE_GAPS = {
     ("misc", "turnUndead"): "turn undead",
     ("psionic", "powerPoints"): "power points",
     "ability": "ability score modifier",
-    "skills": "skill modifier",
-    "skill": "skill modifier",
     "speed": "speed modifier",
     "misc": "hit point or miscellaneous modifier",
 }
+
+
+# D35E skill groups (module/actor/entity.js:454-580, module/config.js:1074-1087):
+# "skills" is every skill; "<ability>Skills" the skills whose key ability is
+# that ability (template.json:608, skills.SKILL_ABILITY); perf, craft, prof
+# and know the Perform, Craft, Profession and Knowledge skills (the knowSkills
+# key set at entity.js:573).
+KNOW_SKILLS = ("kna", "kno", "kpl", "kre", "klo", "khi", "kge", "ken", "kdu", "kar", "kps")
+SKILL_GROUPS = {
+    "perfSkills": ["perform"],
+    "craftSkills": ["craft"],
+    "profSkills": ["profession"],
+    "knowSkills": [skills.D35E_SKILL_KEYS[k] for k in KNOW_SKILLS],
+}
+SKILL_GROUPS.update({
+    ability + "Skills": [name for name, of in skills.SKILL_ABILITY.items() if of == ability]
+    for ability in skills.ABILITIES
+})
+
+
+def change_stats(category, sub):
+    """Engine modifier stats of one D35E change target (category, subTarget).
+    Skills and ability checks: entity.js:454-598, 673-683."""
+    stats = CHANGE_STATS.get((category, sub))
+    if stats is not None:
+        return stats
+    if category == "skill":
+        if not sub:
+            raise Unsupported("source: skill change without a target")
+        key = sub[len("skill."):] if sub.startswith("skill.") else None
+        if key not in skills.D35E_SKILL_KEYS:
+            raise Unsupported("unknown skill", sub)
+        return ["skill." + skills.D35E_SKILL_KEYS[key]]
+    if category == "skills":
+        if sub == "skills":
+            return ["skill.*"]
+        if sub in SKILL_GROUPS:
+            return ["skill." + name for name in SKILL_GROUPS[sub]]
+        raise Unsupported("unknown skill", sub)
+    if category == "abilityChecks":
+        if sub == "allChecks":
+            return ["check.*"]
+        if sub.endswith("Checks") and sub[: -len("Checks")] in skills.ABILITIES:
+            return ["check." + sub[: -len("Checks")]]
+    raise Unsupported(CHANGE_GAPS.get((category, sub))
+                      or CHANGE_GAPS.get(category, "modifier " + category + "." + sub))
 
 
 @lru_cache(maxsize=1)
@@ -595,18 +641,37 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
         raise Unsupported("buff level formula")
     effects = []
     group = "d35e." + rule_key(name)
+    # One subtarget's changes of one bonus type consolidate first, the way
+    # D35E's _addDefaultChanges does (module/actor/entity.js:338-346): untyped,
+    # dodge and penalty values add; any other type keeps its highest bonus and
+    # its lowest penalty (Prayer lists "+1 attack, luck" twice: +1).
+    consolidated = {}
     for change in row["data"].get("changes") or []:
         formula, category, sub = change[0], change[1], change[2]
-        stats = CHANGE_STATS.get((category, sub))
-        if stats is None:
-            raise Unsupported(
-                CHANGE_GAPS.get((category, sub))
-                or CHANGE_GAPS.get(category, "modifier " + category + "." + sub)
-            )
+        kind = change[3] if len(change) > 3 and change[3] else "untyped"
+        stats = change_stats(category, sub)
         value = evaluate(formula, env)
         if not isinstance(value, int):
             raise Unsupported("dice modifier")
+        pos, neg = consolidated.setdefault((category, sub, kind), [stats, 0, 0])[1:]
+        if kind in ("untyped", "dodge", "penalty"):
+            pos, neg = pos + max(value, 0), neg + min(value, 0)
+        else:
+            pos, neg = max(pos, value), min(neg, value)
+        consolidated[(category, sub, kind)][1:] = [pos, neg]
+    for stats, pos, neg in consolidated.values():
+        value = pos + neg
+        if value == 0:
+            continue
         for stat in stats:
+            if stat.startswith(("skill.", "check.")):
+                # Different D35E subtargets add into one skill's changeBonus
+                # (entity.js:3058-3059): "skills" +2 and "skill.lis" +2 both
+                # apply, so a skill or check named twice keeps one summed mod.
+                same = [x for x in effects if x["stat"] == stat]
+                if same:
+                    same[0]["value"] += value
+                    continue
             effect = dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}")
             if rounds is None:
                 effect["until"] = "encounter"
@@ -978,9 +1043,17 @@ ARCANUM_STATS = {
     "saving_throw.fortitude": (["fort"], r"Fortitude"),
     "saving_throw.reflex": (["ref"], r"Reflex"),
     "saving_throw.will": (["will"], r"Will"),
+    # Skills and ability checks (abilities.MODS): every skill, every ability
+    # check, and the skills keyed to Strength or Dexterity
+    # (skill_check.SKILL_ABILITY, D35E template.json:608).
+    "skills.*.check": (["skill.*"], r"skill checks"),
+    "abilities.*.check": (["check.*"], r"ability checks"),
+    "skills.*.str_based.check": (
+        ["skill." + n for n, a in skills.SKILL_ABILITY.items() if a == "str"], r"Strength-(?: and \w+-)?based"),
+    "skills.*.dex_based.check": (
+        ["skill." + n for n, a in skills.SKILL_ABILITY.items() if a == "dex"], r"Dexterity-based"),
 }
 ARCANUM_GAPS = (
-    ("skills.", "skill modifier"),
     ("abilities.", "ability score modifier"),
     ("movement.", "speed modifier"),
     ("action_restriction", "action restriction"),
@@ -1003,10 +1076,23 @@ def arcanum_commit():
     return json.loads((ARCANUM / "UPSTREAM.json").read_text(encoding="utf8"))["commit"]
 
 
+def arcanum_stats(path):
+    """(stats, SRD wording) of an arcanum path, or None. "skills.<name>.check"
+    names one skill (skill_check.SKILL_NAMES)."""
+    if path in ARCANUM_STATS:
+        return ARCANUM_STATS[path]
+    parts = path.split(".")
+    if len(parts) == 3 and parts[0] == "skills" and parts[2] == "check" and parts[1] in skills.SKILL_NAMES:
+        return ["skill." + parts[1]], rf"\b{re.escape(skills.SKILL_NAMES[parts[1]])} checks"
+    return None
+
+
 def _arcanum_gap(op):
     path = op["path"]
-    if op["op"] not in ("Add",) and path in ARCANUM_STATS:
+    if op["op"] not in ("Add",) and arcanum_stats(path):
         return f"{op['op'].casefold()} of {path}"
+    if path.startswith("skills."):
+        return "unknown skill"
     for prefix, tag in ARCANUM_GAPS:
         if path.startswith(prefix):
             return tag
@@ -1028,7 +1114,7 @@ def compile_condition(name):
     effects = []
     group = "arcanum." + rule_key(name)
     for op in ops:
-        mapped = ARCANUM_STATS.get(op["path"]) if op["op"] == "Add" else None
+        mapped = arcanum_stats(op["path"]) if op["op"] == "Add" else None
         if mapped is None or type(op.get("value")) is not int:
             raise Unsupported(_arcanum_gap(op), f"{op['op']} {op['path']} {op.get('value')}")
         stats, words = mapped
@@ -1512,7 +1598,10 @@ def compile_entry(pack_name, name, **params):
         rule, receipt = compile_spell(name, pack_name=pack_name, **params)
         return rule, receipt, dict(level=receipt["spell_level"],
                                    concentration=receipt["concentration"])
-    if (entry.get("data") or {}).get("changes"):
+    if (entry.get("data") or {}).get("changes") or (
+            pack_name == "feats" and pcgen_changes("feats", name) is not None):
+        # A feat with no D35E changes compiles from PCGen's typed bonuses,
+        # the same route convert_feats takes (compile_modifier).
         rule, receipt = compile_modifier(pack_name, name, **params)
         return rule, receipt, None
     if entry.get("type") in ("attack", "weapon"):
@@ -1582,7 +1671,10 @@ def markdown(all_results):
         if pack_name == "conditions":
             missing = sorted(f"{r['name']} ({r['tag']})" for r in results
                              if r["status"] != "converted")
-            lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
+            bound = sorted(r["name"] for r in results if r["status"] == "converted" and not r["rule"])
+            modifiers = sorted(r["name"] for r in results if r["status"] == "converted" and r["rule"])
+            lines += ["", "Conditions bound to engine state: " + ", ".join(bound) + ".",
+                      "", "Conditions converted to encounter modifiers: " + (", ".join(modifiers) or "none") + ".",
                       "", "Conditions not executable, with the first arcanum operation the "
                       "engine lacks: " + "; ".join(missing) + "."]
         else:

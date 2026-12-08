@@ -34,8 +34,11 @@ import sys
 
 try:
     from . import d35e_import
+    from .importers import _skill_ids as skill_ids
 except ImportError:
     import d35e_import
+    sys.path.insert(0, str(Path(__file__).resolve().parent / "importers"))
+    import _skill_ids as skill_ids
 
 Unsupported = d35e_import.Unsupported
 
@@ -997,10 +1000,41 @@ DISPATCH_STAT = {"ToHitBonus2": "attack", "GetAC": "ac", "SaveThrowLevel": "save
 ENGINE_STATS = {"attack": ["accuracy"], "damage": ["bonus"], "ac": ["ac"],
                 "save": ["fort", "ref", "will"], "fort": ["fort"], "ref": ["ref"],
                 "will": ["will"]}
+# Skill and ability-check callbacks, read from their bodies like
+# BONUS_CALLBACKS. A SkillLevel handler with no key is every skill
+# (ConditionSpec.cs:209-228; skill_ids), AddSkillLevelHandler(SkillId.x, ...)
+# one skill (DispatcherExtensions.cs:232-248); an AbilityCheckModifier handler
+# with no key is every ability check. ``stat`` fixes the engine stat when the
+# body reads only one dispatcher key; ``const`` is a constant the body adds;
+# ``negative`` a body that always subtracts its value.
+SKILL_CALLBACKS = {
+    # SpellEffectCallbacks2.cs:4863-4900
+    "EmotionSkillBonus": dict(type=13, value="data1", negate={169, 172, 259},
+                              gates={172: CALM, 259: CALM, 260: CALM, 298: CALM, 299: CALM}),
+    # SpellEffectCallbacks.cs:2099-2135
+    "AbilityCheckModifierEmotion": dict(type=13, value="data1", negate={169, 172, 259},
+                                        gates={172: CALM, 259: CALM, 260: CALM}),
+    # SpellEffectCallbacks2.cs:482-493
+    "sub_100C5A30": dict(type=0, value="data1", negate={223}),
+    # SpellEffectCallbacks2.cs:4809-4816: Wisdom checks only.
+    "sub_100C9060": dict(type=34, value="data1", negative=True, stat="check.wis"),
+    # SpellEffectCallbacks2.cs:4821-4829: only while taking a double move.
+    "sub_100C8530": dict(type=0, value="data1", negative=True, always="applies only to a double move"),
+    # SpellEffectCallbacks.cs:1775-1782: outside combat only.
+    "GlibnessSkillLevel": dict(type=0, value="data1", always="applies outside combat only"),
+    # SpellEffectCallbacks2.cs:3767-3771
+    "PotionOfHidingSneaking": dict(type=21, value="const", const=10),
+    # SpellEffectCallbacks.cs:3370-3374
+    "PotionOfGlibnessSkillLevel": dict(type=0, value="const", const=30),
+    # SpellEffectCallbacks.cs:3506-3511
+    "PotionOfHeroismSkillBonus": dict(type=34, value="data1"),
+    # SpellEffectCallbacks2.cs:2285-2299: the sign comes from the condition argument.
+    "SkillLevelPrayer": dict(type=14, value="data1", always="sign set by a condition argument"),
+    # SpellEffectCallbacks.cs:1942-1952: spent on one check.
+    "GuidanceSkillLevel": dict(type=34, value="data1", always="bonus spent on one check"),
+}
 DISPATCH_GAPS = {
     "AbilityScoreLevel": "ability score modifier",
-    "SkillLevel": "skill modifier",
-    "AbilityCheckModifier": "ability check modifier",
     "GetMoveSpeed": "speed modifier",
     "GetMoveSpeedBase": "speed modifier",
     "GetDefenderConcealmentMissChance": "concealment",
@@ -1122,6 +1156,21 @@ def data_int(text):
     return None
 
 
+def skill_term(cb, data, stat):
+    """A bonus term of a skill or ability-check handler (SKILL_CALLBACKS), or
+    a (tag, detail) gap."""
+    short = cb.split(".")[-1]
+    table = SKILL_CALLBACKS.get(short)
+    if table is None:
+        return ("unmapped skill callback", short)
+    d1 = data_int(data[0]) if data else None
+    d2 = data_int(data[1]) if len(data) > 1 else None
+    value = table["const"] if table["value"] == "const" else d1
+    return dict(stat=table.get("stat", stat), type=table["type"], source="data1", value=value,
+                sign=-1 if table.get("negative") or d2 in table.get("negate", ()) else 1,
+                gate=table.get("always") or table.get("gates", {}).get(d2), callback=short, line=d2)
+
+
 def spec_analysis(name):
     """The engine reading of an sp-* ConditionSpec: bonus terms (stat, bonus
     type, value source, value) and the tagged parts the engine lacks."""
@@ -1147,9 +1196,22 @@ def spec_analysis(name):
                 gaps.append(("signal handler", key))
             continue
         if kind == "AddSkillLevelHandler":
-            gaps.append(("skill modifier", args[0]))
+            try:
+                stat = skill_ids.stat(skill_ids.opentemple(args[0].removeprefix("SkillId.")))
+            except skill_ids.UnknownSkill as exc:
+                gaps.append((exc.tag, args[0]))
+                continue
+            term = skill_term(args[1] if len(args) > 1 else "", args[2:], stat)
+            (terms if isinstance(term, dict) else gaps).append(term)
             continue
         dtype, key, cb, data = handler_parts(kind, args)
+        if dtype in ("SkillLevel", "AbilityCheckModifier"):
+            if key is not None:
+                gaps.append(("unmapped skill callback", f"{dtype} {key} {cb.split('.')[-1]}"))
+                continue
+            term = skill_term(cb, data, "skill.*" if dtype == "SkillLevel" else "check.*")
+            (terms if isinstance(term, dict) else gaps).append(term)
+            continue
         short = cb.split(".")[-1]
         if dtype == "BeginRound":
             if cb not in COUNTDOWNS:
@@ -1686,7 +1748,7 @@ def mod_terms(spec_name, action, level):
             omitted.append(f"unknown bonus type {term['type']} ({spec_name})")
             continue
         value = term["sign"] * cond_value(term, action, level)
-        for stat in ENGINE_STATS[term["stat"]]:
+        for stat in ENGINE_STATS.get(term["stat"], [term["stat"]]):
             per.setdefault(stat, []).append((term["type"], value))
     stats = {}
     for stat, items in per.items():
@@ -1704,6 +1766,12 @@ def mod_terms(spec_name, action, level):
     return stats, omitted, a
 
 
+def engine_order(stats):
+    """Engine stats in effect order: the combat stats, then skills and checks."""
+    fixed = ("accuracy", "bonus", "ac", "fort", "ref", "will")
+    return [s for s in fixed if s in stats] + sorted(s for s in stats if s.startswith(("skill.", "check.")))
+
+
 def buff_effects(conditions, level, rounds):
     effects, omitted, used = [], [], []
     for spec_name, action in conditions:
@@ -1718,8 +1786,8 @@ def buff_effects(conditions, level, rounds):
             raise Unsupported(tag[0], f"{spec_name}: {tag[1]}")
         omitted += more
         group = "opentemple." + rule_key(spec_name.removeprefix("sp-"))
-        for stat in ("accuracy", "bonus", "ac", "fort", "ref", "will"):
-            if stat in stats and stats[stat][0]:
+        for stat in engine_order(stats):
+            if stats[stat][0]:
                 effects.append(dict(op="mod", stat=stat, value=stats[stat][0],
                                     group=f"{group}.{stat}", until="end", turns=rounds))
     if not effects:
@@ -1810,8 +1878,7 @@ def compile_condition(name, *, level=1):
     group = "opentemple." + rule_key(name.removeprefix("sp-"))
     effects = [dict(op="mod", stat=stat, value=stats[stat][0], group=f"{group}.{stat}",
                     until="encounter")
-               for stat in ("accuracy", "bonus", "ac", "fort", "ref", "will")
-               if stat in stats and stats[stat][0]]
+               for stat in engine_order(stats) if stats[stat][0]]
     if not effects:
         raise Unsupported("bonus of zero")
     spec = specs()[name]

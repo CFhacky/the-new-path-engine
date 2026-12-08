@@ -595,10 +595,10 @@
    "status": "unmatched"
   },
   "spell|amplify": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 442,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|analyze dweomer": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -1807,10 +1807,10 @@
    "status": "unmatched"
   },
   "spell|camouflage": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 421,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|camouflage, mass": {
    "gap": "area buff of allies",
@@ -2503,7 +2503,7 @@
    "status": "unsupported"
   },
   "spell|crushing despair": {
-   "gap": "needs primitive: EffectSkillDecrease",
+   "gap": "needs primitive: area modifier",
    "kind": null,
    "row": 3433,
    "status": "unsupported"
@@ -4489,10 +4489,10 @@
    "status": "unmatched"
   },
   "spell|forestfold": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 17090,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|form of the threefold beast": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -4735,13 +4735,13 @@
    "status": "unmatched"
   },
   "spell|glibness": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 2081,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|glitterdust": {
-   "gap": "needs primitive: EffectSkillDecrease",
+   "gap": "needs primitive: EffectBlindness",
    "kind": null,
    "row": 3142,
    "status": "unsupported"
@@ -5161,13 +5161,13 @@
    "status": "unmatched"
   },
   "spell|heroism": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 3133,
-   "status": "unsupported"
+   "status": "covered_elsewhere"
   },
   "spell|heroism, greater": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "needs primitive: EffectImmunity",
    "kind": null,
    "row": 3134,
    "status": "unsupported"
@@ -5443,7 +5443,7 @@
    "status": "unsupported"
   },
   "spell|ice storm": {
-   "gap": "needs primitive: EffectSkillDecrease",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 368,
    "status": "unsupported"
@@ -5455,7 +5455,7 @@
    "status": "unmatched"
   },
   "spell|identify": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "unknown skill Lore",
    "kind": null,
    "row": 86,
    "status": "unsupported"
@@ -5683,7 +5683,7 @@
    "status": "unsupported"
   },
   "spell|insect plague": {
-   "gap": "needs primitive: EffectSkillDecrease",
+   "gap": "needs primitive: untyped magic damage",
    "kind": null,
    "row": 2756,
    "status": "unsupported"
@@ -5881,10 +5881,10 @@
    "status": "unmatched"
   },
   "spell|jump": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 2070,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|junglerazer": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -6031,7 +6031,7 @@
    "status": "unmatched"
   },
   "spell|legend lore": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "unknown skill Lore",
    "kind": null,
    "row": 376,
    "status": "unsupported"
@@ -7069,10 +7069,10 @@
    "status": "unmatched"
   },
   "spell|nondetection": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 2077,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|obedient avalanche": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -7081,10 +7081,10 @@
    "status": "unmatched"
   },
   "spell|obscure object": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 3660,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|obscuring mist": {
    "gap": "needs primitive: persistent area of effect",
@@ -7117,7 +7117,7 @@
    "status": "unmatched"
   },
   "spell|one with the land": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "unknown skill AnimalEmpathy",
    "kind": null,
    "row": 420,
    "status": "unsupported"
@@ -7669,7 +7669,7 @@
    "status": "unmatched"
   },
   "spell|prayer": {
-   "gap": "needs primitive: EffectSkillDecrease",
+   "gap": "needs primitive: area modifier",
    "kind": null,
    "row": 133,
    "status": "unsupported"
@@ -9649,7 +9649,7 @@
    "status": "unmatched"
   },
   "spell|spiderskin": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "needs primitive: save bonus against a descriptor",
    "kind": null,
    "row": 3184,
    "status": "unsupported"
@@ -10603,7 +10603,7 @@
    "status": "unmatched"
   },
   "spell|towering oak": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "needs primitive: EffectAbilityIncrease",
    "kind": null,
    "row": 3669,
    "status": "unsupported"
@@ -10843,10 +10843,10 @@
    "status": "unmatched"
   },
   "spell|undetectable alignment": {
-   "gap": "needs primitive: EffectSkillIncrease",
-   "kind": null,
+   "gap": null,
+   "kind": "debuff",
    "row": 3205,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|undying vigor of the dragonlords": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -10897,7 +10897,7 @@
    "status": "unmatched"
   },
   "spell|unicorn horn": {
-   "gap": "needs primitive: EffectSkillIncrease",
+   "gap": "unknown skill AnimalEmpathy",
    "kind": null,
    "row": 18781,
    "status": "unsupported"

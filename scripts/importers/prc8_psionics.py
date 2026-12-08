@@ -46,9 +46,11 @@ import sys
 
 if __package__:
     from .prc8_psionics_lib import interp, nwscript
+    from . import _skill_ids as skill_ids
 else:  # run as a script
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from prc8_psionics_lib import interp, nwscript
+    import _skill_ids as skill_ids
 
 NAME = "prc8_psionics"
 ROOT = Path(__file__).resolve().parents[2]
@@ -198,7 +200,6 @@ DAMAGE_BONUS = re.compile(r"DAMAGE_BONUS_(\d+)$")
 PRIMITIVE = {
     "Immunity": "condition immunity", "DamageImmunityIncrease": "damage immunity percentage",
     "DamageResistance": "energy resistance buff", "DamageReduction": "damage reduction buff",
-    "SkillIncrease": "skill modifier", "SkillDecrease": "skill modifier",
     "AbilityIncrease": "ability score modifier", "AbilityDecrease": "ability score modifier",
     "TemporaryHitpoints": "temporary hit points", "Stunned": "stun condition",
     "Dazed": "daze condition", "Knockdown": "knockdown (prone) on a failed save",
@@ -416,6 +417,11 @@ def _sym(x):
     return getattr(x, "name", repr(x))
 
 
+def _skill_arg(x):
+    """A skill argument as a SKILL_* constant name or a 2da row."""
+    return x if isinstance(x, int) else _sym(x)
+
+
 def _primitive(effect):
     return "needs primitive: " + PRIMITIVE.get(effect.name, "effect " + effect.name)
 
@@ -428,7 +434,7 @@ def compile_effects(record, variant, setup, attack, rule_name):
     names = [e.name for a in applied for e in a["effects"]]
     for a in applied:
         for e in a["effects"]:
-            if e.name not in ("Damage", "Heal", "SavingThrowIncrease") and e.name not in BUFF_STATS:
+            if e.name not in ("Damage", "Heal", "SavingThrowIncrease", "SkillIncrease", "SkillDecrease")                     and e.name not in BUFF_STATS:
                 raise Unsupported(_primitive(e))
     save, pr = path["save"], path["pr"]
     if path["condition"] and not set(names) <= {"Damage"}:
@@ -547,6 +553,16 @@ def compile_effects(record, variant, setup, attack, rule_name):
                          else [SAVES.get(which)])
                 if None in stats:
                     raise Unsupported("idiom: save selector " + which)
+            elif e.name in ("SkillIncrease", "SkillDecrease"):
+                # EffectSkillIncrease/Decrease(nSkill, nValue): skills.2da row
+                # or SKILL_* constant (_skill_ids.prc8).
+                try:
+                    stats = [skill_ids.stat(skill_ids.prc8(_skill_arg(e.args[0])))]
+                except skill_ids.UnknownSkill as exc:
+                    raise Unsupported(exc.tag) from None
+                value = e.args[1] if len(e.args) > 1 else None
+                if isinstance(value, int) and e.name == "SkillDecrease":
+                    value = -value
             elif e.name == "DamageIncrease":
                 m = DAMAGE_BONUS.match(_sym(e.args[0]))
                 if not m:

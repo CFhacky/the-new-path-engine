@@ -78,11 +78,14 @@ class Conversion(unittest.TestCase):
                               group="g.accuracy"))
         cases = {
             "STAT.STR": "ability score modifier",
-            "SKILL.Hide": "skill modifier",
+            "SKILL.Perform (Sing)": "unknown skill Perform (Sing)",
+            "SKILL.TYPE=Knowledge": "skill group by PCGen type",
             "COMBAT.INITIATIVE": "initiative modifier",
             "MOVEADD.Fly": "speed modifier",
             "COMBAT.TOHIT.Melee": "attack modifier limited to melee or ranged",
         }
+        self.assertEqual([(e["stat"], e["value"]) for e in oe.item_effects(record("SKILL.Move Silently"), "g")],
+                         [("skill.move_silently", 2)])
         for target, tag in cases.items():
             with self.assertRaises(oe.Unsupported) as ctx:
                 oe.item_effects(record(target), "g")
@@ -150,8 +153,13 @@ class Conversion(unittest.TestCase):
             (("wh40k", "wh40k_wargame", None, "Lord Dante"), "BSData"),
             (("gurps 3e", "gurps3e_creature", None, "Alligator"), "no structured public record"),
             (("35", "creature", "MM3", "Ambush Drake"), "natural attacks only in summary prose"),
-            (("35", "magic_item", "Magic Item Compendium", "Acrobat Boots"), "skill modifier"),
+            (("35", "magic_item", "Magic Item Compendium", "Anstruth Harp"),
+             "unknown skill Perform (String Instruments)"),
+            # The orc-only Bluff and Intimidate bonus is an entry-level condition.
+            (("35", "magic_item", "Magic Item Compendium", "Amulet Of Wordtwisting"), "conditional modifier"),
         ]
+        # Skill modifiers convert (skill.<name>, D35E's skill labels).
+        self.assertTrue(oe.codex_converted("35", "magic_item", "Magic Item Compendium", "Acrobat Boots"))
         for args, text in cases:
             self.assertFalse(oe.codex_converted(*args))
             self.assertIn(text, oe.codex_gap(*args), args)

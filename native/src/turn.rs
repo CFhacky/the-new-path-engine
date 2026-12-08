@@ -248,6 +248,38 @@ const MOD_STATS: &[&str] = &[
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible",
 ];
+/// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
+/// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's
+/// Truespeak and Martial Lore). "skill.*" is every skill, "check.<ability>"
+/// one ability check and "check.*" every ability check. A roll adds the named
+/// stat and the "*" stat (Turn::skill_mod, Turn::check_mod).
+const SKILL_NAMES: &[&str] = &[
+    "appraise", "autohypnosis", "balance", "bluff", "climb", "concentration", "craft", "decipher_script",
+    "diplomacy", "disable_device", "disguise", "escape_artist", "forgery", "gather_information",
+    "handle_animal", "heal", "hide", "intimidate", "jump", "knowledge_arcana", "knowledge_dungeoneering",
+    "knowledge_engineering", "knowledge_geography", "knowledge_history", "knowledge_local",
+    "knowledge_nature", "knowledge_nobility", "knowledge_planes", "knowledge_psionics", "knowledge_religion",
+    "listen", "martial_lore", "move_silently", "open_lock", "perform", "profession", "psicraft", "ride",
+    "search", "sense_motive", "sleight_of_hand", "speak_languages", "spellcraft", "spot", "survival", "swim",
+    "truespeak", "tumble", "use_magic_device", "use_psionic_device", "use_rope",
+];
+const CHECK_ABILITIES: &[&str] = &["str", "dex", "con", "int", "wis", "cha"];
+
+/// abilities.validate_effect's mod stat check: MOD_STATS read by the slice,
+/// a known skill or ability check, a ValueError for an unknown skill or
+/// ability name, and any other stat refused as unsupported.
+fn mod_stat(stat: &str) -> R<()> {
+    if MOD_STATS.contains(&stat) {
+        return Ok(());
+    }
+    if let Some(name) = stat.strip_prefix("skill.") {
+        return if name == "*" || SKILL_NAMES.contains(&name) { Ok(()) } else { reject("unknown modifier") };
+    }
+    if let Some(ability) = stat.strip_prefix("check.") {
+        return if ability == "*" || CHECK_ABILITIES.contains(&ability) { Ok(()) } else { reject("unknown modifier") };
+    }
+    unsupported(format!("modifier stat {stat}"))
+}
 /// Keys of an active form the slice reads (abilities.Turn.form).
 const FORM_KEYS: &[&str] = &[
     "recovery", "defense", "critical_immune", "dodge", "repeat", "spare_defense", "phase", "unbalanced",
@@ -2078,6 +2110,16 @@ impl Turn {
                 Some("profile") => {}
                 // Turn::energy refuses a shape it does not resolve when it fires.
                 Some("energy") => continue,
+                // abilities.validate_effect: an unknown skill or ability check
+                // is a ValueError when the sheet compiles; other stats are
+                // resolved, or refused, by Turn::effect.
+                Some("mod") => {
+                    let stat = e.get("stat").and_then(Value::as_str).unwrap_or("");
+                    if stat.starts_with("skill.") || stat.starts_with("check.") {
+                        mod_stat(stat)?;
+                    }
+                    continue;
+                }
                 Some("summon") => {
                     if e.keys().any(|k| k != "op" && k != "duration") {
                         return unsupported(format!("summon record on {name}"));
@@ -2207,10 +2249,7 @@ impl Turn {
             // Groups are read by name: ordinary invisibility (ended by an
             // attack, kept by preserve_concealment), outlining (faerie fire),
             // the stunned defender, haste and the pearl.
-            let stat = m["stat"].as_str().unwrap_or("");
-            if !MOD_STATS.contains(&stat) {
-                return unsupported(format!("modifier stat {stat}"));
-            }
+            mod_stat(m["stat"].as_str().unwrap_or(""))?;
         }
         // A grapple hold: the holder keeps its target, escape DC and pulse.
         if let Some(h) = u.get("holding") {
@@ -2564,6 +2603,14 @@ impl Turn {
             .map(|m| m["value"].as_i64().unwrap_or(0))
             .sum()
     }
+    /// abilities.Turn.skill_mod: modifiers to one skill and to every skill.
+    fn skill_mod(&self, k: usize, name: &str) -> i64 {
+        self.mod_sum(k, &format!("skill.{name}")) + self.mod_sum(k, "skill.*")
+    }
+    /// abilities.Turn.check_mod: modifiers to one ability check and to every check.
+    fn check_mod(&self, k: usize, ability: &str) -> i64 {
+        self.mod_sum(k, &format!("check.{ability}")) + self.mod_sum(k, "check.*")
+    }
     /// abilities.Turn.form: the active form's record, or {}.
     fn form(&self, k: usize) -> FormRef {
         FormRef {
@@ -2871,10 +2918,11 @@ impl Turn {
                 self.event(e);
                 continue;
             };
+            // (face, sheet bonus, skill.move_silently + skill.*)
             let move_silently = match ms_bonus {
                 Some(b) if !combat => {
                     let face = self.die(20)?;
-                    Some((face, b))
+                    Some((face, b, self.skill_mod(j, "move_silently")))
                 }
                 _ => None,
             };
@@ -2893,16 +2941,17 @@ impl Turn {
             // sensing.listen_dc.
             let (row, base) = match kind {
                 "combat" => ("in combat or speaking", 0),
-                "half" => ("moving at half speed", move_silently.map_or(0, |(f, b)| f + b)),
-                "full" => ("moving at full speed", move_silently.map_or(0, |(f, b)| f + b) - 4),
-                _ => ("running or charging", move_silently.map_or(0, |(f, b)| f + b) - 20),
+                "half" => ("moving at half speed", move_silently.map_or(0, |(f, b, m)| f + b + m)),
+                "full" => ("moving at full speed", move_silently.map_or(0, |(f, b, m)| f + b + m) - 4),
+                _ => ("running or charging", move_silently.map_or(0, |(f, b, m)| f + b + m) - 20),
             };
             let distance_mod = py_floordiv(self.dist(i, j), LISTEN_DISTANCE_STEP) as i64;
             let obstacle_mod: i64 =
                 obstacles.iter().map(|o| LISTEN_OBSTACLES.iter().find(|(t, _)| t == o).map_or(0, |(_, v)| *v)).sum();
             let dc = base + distance_mod + obstacle_mod;
             let face = self.die(20)?;
-            let total = face + bonus;
+            let skill_mod = self.skill_mod(i, "listen");
+            let total = face + bonus + skill_mod;
             let result = if total >= dc + PINPOINT_MARGIN {
                 "pinpointed"
             } else if total >= dc {
@@ -2917,7 +2966,13 @@ impl Turn {
                 ("distance_mod", json!(distance_mod)),
                 ("obstacle_mod", json!(obstacle_mod)),
                 ("dc", json!(dc)),
-                ("move_silently", move_silently.map_or(Value::Null, |(f, b)| json!({"face": f, "bonus": b, "total": f + b}))),
+                ("move_silently", move_silently.map_or(Value::Null, |(f, b, m)| {
+                    let mut ms = json!({"face": f, "bonus": b, "total": f + b + m});
+                    if m != 0 {
+                        ms["skill_mod"] = json!(m);
+                    }
+                    ms
+                })),
                 ("obstacles", json!(obstacles)),
                 ("roll", json!(face)),
                 ("bonus", json!(bonus)),
@@ -2925,6 +2980,9 @@ impl Turn {
                 ("result", json!(result)),
             ] {
                 e[k] = v;
+            }
+            if skill_mod != 0 {
+                e["skill_mod"] = json!(skill_mod);
             }
             self.event(e);
             if result == "not heard" {
@@ -3872,8 +3930,13 @@ impl Turn {
             let (level, bonus) = (spell["level"].as_i64().unwrap_or(0), spell["concentration"].as_i64().unwrap_or(0));
             for damage in self.watch[i].take().unwrap_or_default() {
                 let dc = 10 + damage + level;
-                let total = self.die(20)? + bonus;
-                self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": rule}));
+                let skill_mod = self.skill_mod(i, "concentration");
+                let total = self.die(20)? + bonus + skill_mod;
+                let mut e = json!({"actor": i, "concentration": total, "dc": dc, "interrupted": rule});
+                if skill_mod != 0 {
+                    e["skill_mod"] = json!(skill_mod);
+                }
+                self.event(e);
                 if total < dc {
                     self.s["summons"][key]["state"] = json!("failed");
                     self.event(json!({"actor": i, "summon_failed": key, "reason": "concentration"}));
@@ -4950,8 +5013,13 @@ impl Turn {
             return Ok(true);
         };
         let dc = 10 + damage + spell["level"].as_i64().unwrap_or(0);
-        let total = self.die(20)? + spell["concentration"].as_i64().unwrap_or(0);
-        self.event(json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name}));
+        let skill_mod = self.skill_mod(i, "concentration");
+        let total = self.die(20)? + spell["concentration"].as_i64().unwrap_or(0) + skill_mod;
+        let mut e = json!({"actor": i, "concentration": total, "dc": dc, "interrupted": name});
+        if skill_mod != 0 {
+            e["skill_mod"] = json!(skill_mod);
+        }
+        self.event(e);
         if total >= dc {
             return Ok(true);
         }
@@ -5979,8 +6047,14 @@ impl Turn {
                 let Some(dc) = self.s["units"][owner].get("holding").and_then(|h| h.get("escape")).cloned() else {
                     return unsupported("release without a hold");
                 };
-                let total = self.die(20)? + self.ability_mod(j, "str");
-                self.event(json!({"escape": total, "dc": dc}));
+                // A Strength check: check.str and check.* apply.
+                let check_mod = self.check_mod(j, "str");
+                let total = self.die(20)? + self.ability_mod(j, "str") + check_mod;
+                let mut event = json!({"escape": total, "dc": dc});
+                if check_mod != 0 {
+                    event["check_mod"] = json!(check_mod);
+                }
+                self.event(event);
                 if dc.as_i64().is_some_and(|dc| total >= dc) {
                     self.release(owner);
                 }
@@ -5996,13 +6070,17 @@ impl Turn {
                     return Ok(());
                 }
                 let strength = self.ability_mod(j, "str");
+                let mut plain = 0;
                 let defense = if op == "trip" {
                     let immune = self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
                         .is_some_and(|l| l.contains(&json!("trip")));
                     if immune {
                         return Ok(());
                     }
-                    strength.max(self.ability_mod(j, "dex"))
+                    // SRD Trip: the defender's better opposed Strength or
+                    // Dexterity check, each with its own check modifiers.
+                    plain = strength.max(self.ability_mod(j, "dex"));
+                    (strength + self.check_mod(j, "str")).max(self.ability_mod(j, "dex") + self.check_mod(j, "dex"))
                 } else {
                     let card = &self.sheets[j]["card"];
                     let defense = match card.get("grapple") {
@@ -6015,9 +6093,19 @@ impl Turn {
                     defense
                 };
                 let bonus = e["bonus"].as_i64().ok_or_else(|| Stop::Unsupported(format!("{op} bonus")))?;
-                let x = self.die(20)? + bonus;
+                // The trip attempt is the attacker's Strength check; a
+                // grapple check is not an ability check.
+                let check_mod = if op == "trip" { self.check_mod(i, "str") } else { 0 };
+                let x = self.die(20)? + bonus + check_mod;
                 let y = self.die(20)? + defense;
-                self.event(json!({"actor": i, "contest": op, "total": x, "opposed": y}));
+                let mut event = json!({"actor": i, "contest": op, "total": x, "opposed": y});
+                if check_mod != 0 {
+                    event["check_mod"] = json!(check_mod);
+                }
+                if op == "trip" && defense != plain {
+                    event["opposed_check_mod"] = json!(defense - plain);
+                }
+                self.event(event);
                 if x > y {
                     if op == "trip" {
                         self.s["units"][j]["prone"] = json!(true);
@@ -6312,9 +6400,7 @@ impl Turn {
                     self.s["units"][j]["mods"] = Value::Array(kept);
                 }
                 if op == "mod" {
-                    if !MOD_STATS.contains(&stat) {
-                        return unsupported(format!("modifier stat {stat}"));
-                    }
+                    mod_stat(stat)?;
                     let until = e.get("until").and_then(Value::as_str).unwrap_or("start").to_string();
                     let expiry = self.op(
                         "mod_expiry",
@@ -7193,7 +7279,9 @@ impl Turn {
                     || (!ranged && self.flanks(i, j))
             });
             if substituted {
-                dmg_total = (dmg_rolls.iter().sum::<i64>() + e["check_bonus"].as_i64().unwrap_or(0)) * scale;
+                // Insightful Strike: d20 + Concentration, with its modifiers.
+                let check = e["check_bonus"].as_i64().unwrap_or(0) + self.skill_mod(i, "concentration");
+                dmg_total = (dmg_rolls.iter().sum::<i64>() + check) * scale;
             } else {
                 if let Some(p) = sneak {
                     precision = self.roll_value(p)?;
@@ -7751,8 +7839,9 @@ impl Turn {
         let sheet = self.sheet_tumble(mover)?;
         let scene = self.s["actors"][mover].get("tumble").cloned();
         let bonus = scene.clone().or(sheet.clone()).and_then(|v| v.as_i64()).unwrap_or(0);
-        let total = face + bonus - self.tumbling.penalty;
-        self.event(json!({
+        let skill_mod = self.skill_mod(mover, "tumble");
+        let total = face + bonus + skill_mod - self.tumbling.penalty;
+        let mut event = json!({
             "surface": surface,
             "speed_penalty": self.tumbling.penalty,
             "actor": mover,
@@ -7767,7 +7856,11 @@ impl Turn {
             "sheet_bonus": sheet.unwrap_or(Value::Null),
             "bonus_source": if scene.is_some() { "scene" } else { "sheet" },
             "source": TUMBLE_SOURCE,
-        }));
+        });
+        if skill_mod != 0 {
+            event["skill_mod"] = json!(skill_mod);
+        }
+        self.event(event);
         Ok(total >= dc)
     }
 

@@ -60,7 +60,7 @@ These mappings are code that applies to every script. None of them is written fo
 - **Short delays run in order.** A `DelayCommand` shorter than one round only staggers the animation, so its call runs in order. Longer delays are refused, except for cleanup.
 - **Personal maneuvers target the initiator.** When `spells.2da` gives range `P`, `PRCGetSpellTargetObject()` is the initiator.
 - **Flags must be read back.** A flag the script sets but does not read itself is read by another script. The row is refused with that flag named.
-- **No partial conditions.** A condition is converted only when every part of it maps. The engine has no skill or ability-check modifiers, so shaken and dazzled are refused, not approximated.
+- **No partial conditions.** A condition is converted only when every part of it maps. `EffectSkillIncrease`/`EffectSkillDecrease` map to the engine's `skill.<name>` modifiers (`scripts/importers/_skill_ids.py`); shaken and dazzled are still refused as conditions, not approximated.
 
 ## What PRC8 says, taken as it stands
 
@@ -185,7 +185,7 @@ The 14 on-hit or event-script rows need a second converter, for the `tob_*_onhit
 | 55 | needs primitive: negative levels | 1 | Enervating Shadow Strike |
 | 56 | needs primitive: paralysis | 1 | Stone Vise |
 | 57 | needs primitive: shield bash | 1 | Shield Counter |
-| 58 | needs primitive: skill modifier | 1 | Hearing the Air |
+| 58 | needs primitive: vision grant | 1 | Hearing the Air |
 | 59 | source: calls DoTransposition | 1 | Clever Positioning |
 | 60 | source: script does not parse | 1 | Dazing Strike |
 | 61 | source: validity of Unknown | 1 | Stalker in the Night |

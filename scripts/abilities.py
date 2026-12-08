@@ -306,6 +306,46 @@ MODS = {
     "phase",
     "extra",
 }
+# Skill and ability-check modifiers: {op: "mod", stat: S, value: N} where S is
+# "skill.<name>", "skill.*" (every skill), "check.<ability>" or "check.*" (every
+# ability check). The names and each skill's key ability are D35E's
+# (Rughalt/D35E@54b36da4: module/config.js:765-815 keys, lang/en.json:227-271
+# and 889-892 labels, template.json:608 Actor.templates.common.skills
+# abilities; Speak Languages has none). A name is the casefolded label with
+# spaces and parentheses as "_". Truespeak and Martial Lore are the PRC8 skills
+# with no D35E key (vendor/prc8/nwn/nwnprc/trunk/2das/skills.2da rows 29 and
+# 31, tlk/prc8_consortium.tlk.xml). A roll adds the named stat and the "*"
+# stat, the way D35E adds every subtarget's consolidated change into one
+# changeBonus (module/actor/entity.js:3058-3059, 3100); skill changes never
+# reach ability checks and check changes never reach skills (entity.js:5740).
+# The mod op carries no bonus type: active modifiers sum (Turn.mod) and a
+# source replaces its own group. D35E's within-type highest-only rule
+# (entity.js:340-345) is not modelled.
+# The table itself is skill_check.D35E_SKILLS (a leaf module the converters
+# import without the engine).
+D35E_SKILLS = skill_check.D35E_SKILLS
+ABILITIES = skill_check.ABILITIES
+SKILL_NAMES = skill_check.SKILL_NAMES
+SKILL_ABILITY = skill_check.SKILL_ABILITY
+D35E_SKILL_KEYS = skill_check.D35E_SKILL_KEYS
+skill_name = skill_check.skill_name
+skill_of = skill_check.skill_of
+
+
+def modifier_stat(stat):
+    """Whether a mod op may name this stat."""
+    if stat in MODS:
+        return True
+    head, dot, tail = str(stat).partition(".")
+    if not dot:
+        return False
+    if head == "skill":
+        return tail == "*" or tail in SKILL_NAMES
+    if head == "check":
+        return tail == "*" or tail in ABILITIES
+    return False
+
+
 DICE = re.compile(r"([1-9][0-9]?)d([1-9][0-9]{0,3})([+-][0-9]{1,5})?")
 BUILTINS = {
     # Initial effects represent explicitly active conditions at initiative.
@@ -724,7 +764,7 @@ def validate_effect(e, pools, depth=0):
     if op == "remove":
         require(bool(e["group"]), "missing group")
     if op == "mod":
-        require(e["stat"] in MODS, "unknown modifier")
+        require(isinstance(e["stat"], str) and modifier_stat(e["stat"]), "unknown modifier")
         require(e.get("until", "start") in ("start", "end", "encounter"), "invalid expiry")
         integer(e.get("turns", 1), 1)
     if op in ("check", "opposed", "native_check"):
@@ -1741,6 +1781,14 @@ class Turn:
     def mod(self, i, k):
         return sum(m["value"] for m in self.u[i]["mods"] if m["stat"] == k)
 
+    def skill_mod(self, i, name):
+        """Active modifiers to one skill: its own and every skill's (MODS)."""
+        return self.mod(i, "skill." + name) + self.mod(i, "skill.*")
+
+    def check_mod(self, i, ability):
+        """Active modifiers to one ability check: its own and every check's."""
+        return self.mod(i, "check." + ability) + self.mod(i, "check.*")
+
     def disabled(self, i):
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
                 or self.d[i].nonlethal_condition() == "unconscious")
@@ -2325,9 +2373,13 @@ class Turn:
             return
         if op == "release":
             owner = u["held_by"]
-            total = f.roll_d20() + (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
+            # An escape is a Strength check: check.str and check.* apply.
+            check_mod = self.check_mod(j, "str")
+            total = (f.roll_d20() + (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
+                     + check_mod)
             dc = self.u[owner]["holding"]["escape"]
-            self.events.append(dict(escape=total, dc=dc))
+            event = dict(escape=total, dc=dc)
+            self.events.append(dict(event, check_mod=check_mod) if check_mod else event)
             if total >= dc:
                 self.release(owner)
             return
@@ -2342,13 +2394,25 @@ class Turn:
             if op == "trip":
                 if "trip" in self.c[j].get("effect_immunities", []):
                     return
-                defense = max(strength, (attrs.get("dex", 10) - 10) // 2)
+                # SRD Trip: an opposed Strength or Dexterity check, the
+                # defender's better, each with its own check modifiers.
+                plain = max(strength, (attrs.get("dex", 10) - 10) // 2)
+                defense = max(strength + self.check_mod(j, "str"),
+                              (attrs.get("dex", 10) - 10) // 2 + self.check_mod(j, "dex"))
             else:
                 defense = self.c[j].get("grapple", self.c[j]["bab"] + strength)
                 own["hold_until"] = own["turns"] + roll(e["recharge"]) + 1
-            x = f.roll_d20() + e["bonus"]
+            # The trip attempt is the attacker's Strength check; a grapple
+            # check is not an ability check.
+            check_mod = self.check_mod(i, "str") if op == "trip" else 0
+            x = f.roll_d20() + e["bonus"] + check_mod
             y = f.roll_d20() + defense
-            self.events.append(dict(actor=i, contest=op, total=x, opposed=y))
+            event = dict(actor=i, contest=op, total=x, opposed=y)
+            if check_mod:
+                event["check_mod"] = check_mod
+            if op == "trip" and defense != plain:
+                event["opposed_check_mod"] = defense - plain
+            self.events.append(event)
             if x > y:
                 if op == "hold":
                     own["holding"] = dict(target=j, escape=e["escape"], pulse=e["pulse"])
@@ -2622,18 +2686,19 @@ class Turn:
             if "nightmare" in e:
                 gate = e["nightmare"]
                 face = f.roll_d20()
-                success = face + gate["concentration"] >= ac
-                self.events.append(
-                    dict(
-                        actor=i,
-                        target=j,
-                        check="Nightmare Blade",
-                        face=face,
-                        bonus=gate["concentration"],
-                        dc=ac,
-                        success=success,
-                    )
+                # A Concentration check: skill.concentration and skill.* apply.
+                skill_mod = self.skill_mod(i, "concentration")
+                success = face + gate["concentration"] + skill_mod >= ac
+                event = dict(
+                    actor=i,
+                    target=j,
+                    check="Nightmare Blade",
+                    face=face,
+                    bonus=gate["concentration"],
+                    dc=ac,
+                    success=success,
                 )
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
                 if success:
                     focus_multiplier = gate["multiplier"]
                     if focus_multiplier == 1:
@@ -2738,7 +2803,9 @@ class Turn:
             def damage(total, dice):
                 nonlocal precision
                 if substituted:
-                    return (sum(dice) + e["check_bonus"]) * e.get("scale", 1), dice
+                    # Insightful Strike: d20 + Concentration, with its modifiers.
+                    check = e["check_bonus"] + self.skill_mod(i, "concentration")
+                    return (sum(dice) + check) * e.get("scale", 1), dice
                 if precision_applies():
                     precision = roll(e["precision"])
                 if e.get("best_pair"):

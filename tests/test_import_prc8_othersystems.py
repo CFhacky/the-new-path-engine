@@ -135,7 +135,6 @@ class Conversion(unittest.TestCase):
             ("mystery", "Life Fades"): "untyped damage on a touch attack",
             ("mystery", "Flesh Fails"): "ability score modifier",
             ("mystery", "Black Fire"): "persistent area effect",
-            ("utterance", "Universal Aptitude"): "skill modifier",
             ("soulmeld", "Behir Gorget"): "energy resistance",
         }
         for (family, name), tag in cases.items():
@@ -144,6 +143,13 @@ class Conversion(unittest.TestCase):
                     p.compile_entry(family, name, level=9, dc=16, attack=6, cost={"slot1": 1},
                                     essentia=1, concentration=9)
                 self.assertEqual(ctx.exception.tag, tag)
+
+    def test_skill_modifiers_convert(self):
+        """Universal Aptitude's EffectSkillIncrease(SKILL_ALL_SKILLS, 5) is a
+        skill.* modifier for the utterance's duration."""
+        rule, _ = p.compile_entry("utterance", "Universal Aptitude", level=9, dc=16, attack=6,
+                                  cost={"slot1": 1}, essentia=1, concentration=9)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"]], [("skill.*", 5)])
 
     def test_every_entry_converts_or_names_its_gap(self):
         total = 0

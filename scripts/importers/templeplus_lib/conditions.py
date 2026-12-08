@@ -25,6 +25,11 @@ import re
 
 from . import interp, sources
 
+try:
+    from .. import _skill_ids as skill_ids
+except ImportError:
+    import _skill_ids as skill_ids
+
 SAVES = ("fort", "ref", "will")
 # Python hook events that add to a bonus list the engine has a stat for.
 BONUS_EVENTS = {
@@ -37,6 +42,39 @@ BONUS_EVENTS = {
     ("ET_OnDealingDamage", "EK_NONE"): ("bonus",),
     ("ET_OnDealingDamage2", "EK_NONE"): ("bonus",),
 }
+# Ability-check hook keys (EK_STAT_*, ability + 1) -> engine ability.
+STAT_KEYS = {"EK_STAT_STRENGTH": "str", "EK_STAT_DEXTERITY": "dex", "EK_STAT_CONSTITUTION": "con",
+             "EK_STAT_INTELLIGENCE": "int", "EK_STAT_WISDOM": "wis", "EK_STAT_CHARISMA": "cha"}
+
+
+def skill_check_stats(event, key):
+    """Engine stats of a skill or ability-check hook, None for other events.
+    ET_OnGetSkillLevel with EK_NONE is every skill, EK_SKILL_<name> one
+    skill, ("skills", ids) the skills AddSkillBonus names (spell_utils.py:
+    805-812); ET_OnGetAbilityCheckModifier with EK_NONE every ability check
+    (AddAbilityCheckBonus, :833-834), EK_STAT_<ability> one."""
+    if event == "ET_OnGetSkillLevel":
+        if key == "EK_NONE":
+            return ("skill.*",)
+        if isinstance(key, tuple) and key[:1] == ("skills",):
+            names = key[1]
+        elif isinstance(key, str) and key.startswith("EK_SKILL_"):
+            names = (key[len("EK_SKILL_"):].casefold(),)
+        else:
+            raise Gap("idiom: skill hook key " + str(key))
+        try:
+            return tuple(skill_ids.stat(skill_ids.opentemple(n)) for n in names)
+        except skill_ids.UnknownSkill as exc:
+            raise Gap(exc.tag) from None
+    if event == "ET_OnGetAbilityCheckModifier":
+        if key == "EK_NONE":
+            return ("check.*",)
+        if key in STAT_KEYS:
+            return ("check." + STAT_KEYS[key],)
+        raise Gap("idiom: ability check hook key " + str(key))
+    return None
+
+
 # Hook events that only keep the condition's own bookkeeping.
 BOOKKEEPING_EVENTS = {
     "ET_OnGetTooltip", "ET_OnGetEffectTooltip", "ET_OnNewDay", "ET_OnConditionAddPre",
@@ -56,8 +94,6 @@ BOOKKEEPING_KEYS = {
 }
 # The missing primitive each unmapped event stands for.
 EVENT_GAPS = {
-    "ET_OnGetSkillLevel": "skill modifier",
-    "ET_OnGetAbilityCheckModifier": "ability check modifier",
     "ET_OnAbilityScoreLevel": "ability score modifier",
     "ET_OnGetMoveSpeed": "speed modifier",
     "ET_OnGetMoveSpeedBase": "speed modifier",
@@ -343,7 +379,9 @@ def _python_specs():
                         flag = kw.get("flagRequirement", values[2] if len(values) > 2 else 0)
                         if flag not in (None, 0):
                             spec["extra"].append("attack bonus for one attack type")
-                    if method in ("AddSkillBonus", "AddAbilityBonus", "AddAbilityPenalty") and len(values) > 2:
+                    if method == "AddSkillBonus" and len(values) > 2:
+                        key = ("skills", tuple(values[2:]))
+                    elif method in ("AddAbilityBonus", "AddAbilityPenalty") and len(values) > 2:
                         key = "subset"
                     spec["hooks"].append((event, key, ("helper", helper),
                                           tuple(values[:2]) if values else ()))
@@ -365,7 +403,7 @@ def _python_mods(spec):
             continue
         if kind == "helper" and fname in HELPER_BOOKKEEPING:
             continue
-        stats = BONUS_EVENTS.get((event, key))
+        stats = BONUS_EVENTS.get((event, key)) or skill_check_stats(event, key)
         if kind == "helper":
             if fname in HELPER_BONUS and stats:
                 value = params[0] if params and params[0] else ("arg", 2)

@@ -16,6 +16,11 @@ handlers below. The tables are documented in migration/IMPORT_prc8_tob.md.
 from dataclasses import dataclass, field
 import math
 
+try:
+    from .. import _skill_ids as skill_ids
+except ImportError:
+    import _skill_ids as skill_ids
+
 
 class Unsupported(ValueError):
     """A script idiom with no engine mapping. ``category`` groups the
@@ -156,7 +161,6 @@ PURE = {"IntToString", "FloatToString", "GetName", "DebugObject2Str", "GetString
 # Effect constructors with an engine mapping. Each returns a list of
 # (stat, value) modifier atoms, or a typed atom handled at application.
 GAP_EFFECTS = {
-    "EffectSkillIncrease": "skill modifier", "EffectSkillDecrease": "skill modifier",
     "EffectAbilityIncrease": "ability score modifier", "EffectAbilityDecrease": "ability score modifier",
     "EffectMovementSpeedIncrease": "speed modifier", "EffectMovementSpeedDecrease": "speed modifier",
     "EffectImmunity": "immunity grant", "EffectSpellImmunity": "immunity grant",
@@ -1200,6 +1204,15 @@ class Interpreter:
                 v.fail()
         if name in GAP_EFFECTS:
             raise Unsupported("needs primitive: " + GAP_EFFECTS[name], name)
+        if name in ("EffectSkillIncrease", "EffectSkillDecrease"):
+            # EffectSkillIncrease/Decrease(nSkill, nValue) (_skill_ids.prc8).
+            skill = args[0].name if isinstance(args[0], Const) else args[0]
+            n = _int(args[1], "skill modifier")
+            try:
+                stat = skill_ids.stat(skill_ids.prc8(skill))
+            except skill_ids.UnknownSkill as exc:
+                raise Unsupported(exc.tag) from None
+            return [self.mod(stat, n if name.endswith("Increase") else -n, target, seconds, mode)]
         if name in ("EffectAttackIncrease", "EffectAttackDecrease"):
             n = _int(args[0], "attack modifier")
             if len(args) > 1 and not (isinstance(args[1], Const) and args[1].name == "ATTACK_BONUS_MISC"):

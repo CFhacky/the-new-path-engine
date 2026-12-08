@@ -80,8 +80,7 @@ Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STA
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `check_unit` | `modifier stat {stat}` | 1 | no |
-| `base_effect` | `modifier stat {stat}` | 1 | no |
+| `mod_stat` | `modifier stat {stat}` | 1 | no |
 
 ### effect-ops
 
@@ -571,10 +570,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 249.
+Sites: 248.
 
 - M2 port: 1
 - M2 explicit refusal: 15
 - input guard: 220
-- per value: 6
+- per value: 5
 - reference failure: 7

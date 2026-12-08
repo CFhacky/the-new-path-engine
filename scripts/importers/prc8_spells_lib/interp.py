@@ -1509,6 +1509,18 @@ BUILTINS["EffectDamageIncrease"] = _mod("bonus", 1, 0, 1)
 BUILTINS["EffectDamageDecrease"] = _mod("bonus", -1, 0, 1)
 
 
+def _skill_mod(sign):
+    """EffectSkillIncrease/Decrease(nSkill, nValue): emit.mod_effects maps the
+    skill (a skills.2da row or SKILL_* constant) to an engine skill."""
+    def fn(run, a):
+        return Eff([dict(k="mod", stat="skill", sign=sign, value=_arg(a, 1), which=_arg(a, 0))])
+    return fn
+
+
+BUILTINS["EffectSkillIncrease"] = _skill_mod(1)
+BUILTINS["EffectSkillDecrease"] = _skill_mod(-1)
+
+
 @builtin(*APPLY)
 def _apply(run, a):
     dtype, eff, obj, dur = _arg(a, 0), _arg(a, 1), _arg(a, 2), _arg(a, 3, 0.0)
