@@ -113,6 +113,35 @@ value or receipt appeared before advancing. When the outcome of a write stays
 uncertain, the recorder stops and reports the blocked effect. Reconcile the
 reported Notion record before processing a later event.
 
+## Recover a pending debit across GM chats
+
+The private `record_campaign_change` writer owns the balance update and the Canon Change Log entry together. A chat may have a connected Notion workspace without access to that writer. In that case keep the debit pending in the session handoff and send the original request to the configured private writer when available. Continue any play that does not depend on the disputed balance. Never create a substitute Change Log row, adjust the balance, mark the effect applied, or generate another roll or ID to clear a pending item.
+
+Keep these identifiers with the played source and original dice receipt.
+
+| Part | How to use it |
+| --- | --- |
+| `event_id` | One key for the whole played action. The recorder queries the **Change** title for exact equality with `GM event · <event_id>`, including both spaces and the middle dot. A page titled with the bare ID does not match. |
+| `effect_id` | One stable key for each consequence inside the event. The recorder writes it in the receipt's consequence list, with kind, target page, property, and approved before/after values for a property change. Use the same key for that consequence on every retry. |
+| `confirmation` | SHA-256 digest from the preview of the exact normalized event. The receipt's **Summary** starts with `GM receipt <digest>` on its own line. Preserve the original payload and digest. |
+| `url` and `writes` | The writer returns the canonical event page URL. For a completed debit, its per-write result contains the expected `effect_id` with `state` equal to `applied`. `journaled` is used for consequences without a target property. |
+
+For example, a played survey might have event ID `U2:S005:survey` and effect ID `U2:S005:survey:seal`. A successful response from the writer's journal has this shape. The URL below is illustrative.
+
+```json
+{
+  "status": "recorded",
+  "event_id": "U2:S005:survey",
+  "url": "https://example.test/recorder-page",
+  "writes": [{"effect_id": "U2:S005:survey:seal", "state": "applied"}]
+}
+```
+
+1. **Read the original evidence.** Open the played source and the exact target page and property. Keep a dated opening balance as historical evidence. For the amount currently available, read the designated current balance. The original effect's before/after values describe that one transaction. Later activity may have changed the current balance again. A balance that looks right does not identify which transaction changed it.
+2. **Resume on the same private writer.** Submit the identical event and its original digest as `confirm`, using the existing writer journal. With `writer_waiting`, resume the outstanding `resume_event_id` from its own approved request before retrying the waiting event. With a timeout, `blocked`, `incomplete`, or `needs_reconciliation`, retain the writer's actual status, error and any per-effect states. Let the writer re-read its target and log on retry. An unknown outcome does not authorize a second charge.
+3. **Verify what finished.** For `recorded` or `already_recorded`, open the returned canonical URL and match the exact title, digest and consequence to the approved event. An `already_recorded` lookup can return just `event_id` and `url`. If the per-effect proof is missing, retrieve the original writer receipt or replay with the original confirmation on its journal. Leave the debit pending for close if that evidence remains unavailable. A search hit on a bare ID, two exact matches, a different digest, or a conflicting target requires reconciliation. Do not choose a row by its title fragment, timestamp or position in search results.
+4. **Hand off one reference.** In the existing session handoff or close, cite the same canonical URL, event ID and effect ID. Supply the original receipt and effects to `reconcile_session_close`. A reference carries the already-recorded change forward. It authorizes no new Change Log entry, balance update, or milestone entry for the same effect.
+
 ## Verify locally
 
 ```powershell
