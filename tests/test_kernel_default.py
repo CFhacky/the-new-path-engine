@@ -13,8 +13,8 @@ and ``examples/roster/replay.py``):
 - with the explicit rollback (``--python``, ``kernel=False`` or
   ``step=roster.step``) reproduces the Python reference, byte for byte where a
   committed artifact exists;
-- raises ``kernel_bridge.Unsupported`` where the kernel does not cover the
-  state (an invisible actor), never falling back.
+- lets a kernel ``kernel_bridge.Unsupported`` propagate, never falling back
+  to the Python roster.
 """
 
 import contextlib
@@ -69,8 +69,7 @@ def zoned_manifest(folder, name="zoned", invisible=False, field=False):
     if invisible:
         data["actors"][0]["invisible"] = True
     if field:
-        # A field ability (roster.Turn.begin_effects' scene zone) is not
-        # ported: the kernel refuses it by name when it fires.
+        # A field ability (roster.Turn.begin_effects' scene zone).
         data["actors"][0]["fields"] = {"pulse": {"half": [5, 5, 5], "rounds": 1, "tags": ["light"]}}
     path = Path(folder) / f"{name}.json"
     path.write_text(json.dumps(data), encoding="utf8")
@@ -214,11 +213,16 @@ class KernelDefault(unittest.TestCase):
                 kernel = r.run(hidden, 60, 0, True)
             self.assertKernel(seen)
             self.assertEqual(dumps(kernel), dumps(r.run(hidden, 60, 0, True, python=True)))
-            # An unported state refuses loudly instead of falling back.
-            unported = zoned_manifest(folder, "unported", field=True)
-            r.run(unported, 60, 0, True, python=True)
-            with mock.patch.object(r, "step", side_effect=AssertionError("Python fallback")),                     self.assertRaisesRegex(bridge.Unsupported, "field ability pulse"):
-                r.run(unported, 60, 0, True)
+            # A field ability lays its zone on the kernel too.
+            fielded = zoned_manifest(folder, "fielded", field=True)
+            with bridge.counting() as seen:
+                kernel = r.run(fielded, 60, 0, True)
+            self.assertKernel(seen)
+            self.assertEqual(dumps(kernel), dumps(r.run(fielded, 60, 0, True, python=True)))
+            # A kernel refusal propagates loudly; the Python roster never
+            # runs in its place.
+            with mock.patch.object(r, "step", side_effect=AssertionError("Python fallback")),                     mock.patch.object(bridge, "turn", side_effect=bridge.Unsupported("probe")),                     self.assertRaisesRegex(bridge.Unsupported, "probe"):
+                r.run(fielded, 60, 0, True)
 
     def test_pit(self):
         cards = pit.prepare("measured", "default")
