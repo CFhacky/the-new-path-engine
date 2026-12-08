@@ -242,7 +242,7 @@ class Rules(unittest.TestCase):
                 card = c.apply_armor({"resistance": {}}, e["rule"])
                 self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
             kinds[e["kind"]] += 1
-        self.assertEqual(kinds, Counter(weapon=2, armor=5))
+        self.assertEqual(kinds, Counter(weapon=2, armor=8))
 
     def test_prestige_progressions_give_level_values(self):
         rows = converted("class_progression")
@@ -340,7 +340,9 @@ class KernelParity(unittest.TestCase):
         evoker = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
         (_, shock), = [x for x in converted("weapon") if "riders" in x[1]["rule"]]
         (_, keen), = [x for x in converted("weapon") if "threat_multiplier" in x[1]["rule"]]
-        armors = converted("armor")
+        # Resistance patches; the skill patches (Shadow, Silent Moves, Slick)
+        # are played in tests/test_skill_sweep.py.
+        armors = [x for x in converted("armor") if "resistance" in x[1]["rule"]]
         tmp = [ROOT / "tests" / f"_rec_unit{k}.json" for k in range(2)]
         hits = Counter()
         try:

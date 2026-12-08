@@ -5,7 +5,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Adrenaline Control": {
   "sha256": "fbb93706f911fe6f788dcf0184c04faeca7c2544e7e7940df9dd7c61173d857f",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: AD&D 2e ability-score bonuses (the ability-score modifier derives D35E modifiers)"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Aging": {
   "sha256": "8bba794a594141431000aee9875c679d8ac27aca7b048afe9fa90023e71f56e7",
@@ -58,10 +58,6 @@
  "ad2e_psionic|Complete Psionics Handbook (2e)|Banishment": {
   "sha256": "f5d64b0bffcd3e3d9f489f58b38de82a1d971e0d00a8a1b6ad44f70a5f8d8714",
   "gap": "needs primitive: banishment"
- },
- "ad2e_psionic|Complete Psionics Handbook (2e)|Biofeedback": {
-  "sha256": "508b3469af09cec157e54c137baf0e9325336b6ed13eab14e964503873fbd8d7",
-  "gap": "needs primitive: damage reduction modifier"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Body Control": {
   "sha256": "89c96dd851a92b0b88dc9de63dbba37f04b3a2f1310311527470cce3936c5cf0",
@@ -221,7 +217,7 @@
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Enhanced Strength": {
   "sha256": "2efb84bd37428b2804dac5cd78de2768141d70edaef4f2a0f67eede849a1a7d8",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: AD&D 2e ability-score bonuses (the ability-score modifier derives D35E modifiers)"
  },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Enhancement": {
   "sha256": "f160c02381660f5f9572abbcefd76a54ddf091b9e1a2fa84560849254eeb3ccd",
@@ -1081,7 +1077,7 @@
  },
  "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Angel Blood": {
   "sha256": "98b8afedf82d779099d211ca2e6ba593534ee8ca4a49242bc5c13cd1933d8e9b",
-  "gap": "needs primitive: damage over time"
+  "gap": "needs primitive: an action and a DC 12 Dexterity check that end damage over time (the engine ends it only by a save at each tick)"
  },
  "dnd5e_item|Darkhold: Secrets of the Zhentarim (5e, 3pp)|Assassin’s Glass": {
   "sha256": "7ed978011853d1c863685994e708970496b140437bb8931163857232a62451d8",
@@ -1209,7 +1205,7 @@
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Chalice of Eternal Ambition": {
   "sha256": "825fa35784b8d5d21e4a621a1feae6de8a5f7027e614725e494881dd862e576c",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: ability score bonus capped at a maximum (the ability-score modifier has no cap)"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Cloak of Shadows": {
   "sha256": "ebe48ad5d5fb18aa784a0f56e43df5ce4c6bded3524ea61a1db5b373b917c429",
@@ -1221,11 +1217,11 @@
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Crown of Eternal Dominion": {
   "sha256": "2cbccc5fdf4fe488819117379772a5b892e64d1247dcd71a371957cb22e9904d",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: ability score bonus capped at a maximum (the ability-score modifier has no cap)"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Crown of the Demon Lord": {
   "sha256": "dbcb93a0aab716e806a6beb81e17711089fb71487a5af814f350389b6289db3f",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: ability score bonus capped at a maximum (the ability-score modifier has no cap)"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Demonhide Belt": {
   "sha256": "371339d0ce09445fabc4a58e9a36b6efaf68c3a36bfcfcf2ec3e3f53197056de",
@@ -1361,7 +1357,7 @@
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Amulet of Blood Pact": {
   "sha256": "8395aab7c36878db79e27abf2c40f9a7a48932b98956c14055ce052c0e489c9e",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: advantage or disadvantage"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Elixir": {
   "sha256": "9756b00d2af7f7ccbb748b83fe755d63d41c136e54cb93fffcaf46cb68caca67",
@@ -1393,7 +1389,7 @@
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Skull": {
   "sha256": "ddf2a2b613f4f76de77ee6774f97474a69837f3c1686558d205b0c4d677aecaa",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: ability score bonus capped at a maximum (the ability-score modifier has no cap)"
  },
  "dnd5e_item|Diabolical Designs (5e, 3pp)|Infernal Spyglass": {
   "sha256": "326cd2aacb9b329da0e2da96e31feadba2a8332872697fd9a9d3440724d9dc12",
@@ -2705,7 +2701,7 @@
  },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|Ring of Celestial Might": {
   "sha256": "42423e808992dacad4fed4c9e3e0e939e75bc8f3edf7d7dff22d2734b56acb0c",
-  "gap": "needs primitive: ability score increase"
+  "gap": "needs primitive: ability score bonus capped at a maximum (the ability-score modifier has no cap)"
  },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|Ring of Celestial Protection": {
   "sha256": "4d9612ab4f448eb6ede4814e1ceb5ce3c000ea5a81c419fc1374c25995e0cae1",
@@ -2721,7 +2717,7 @@
  },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Book of Infernal Empowerment": {
   "sha256": "d2617a11e26baba79c4cd1b99154a9e979f3a5149fadcf2662cd58124f9cbde4",
-  "gap": "needs primitive: ability score increase"
+  "gap": "source: permanent increase to the sheet's scores and their maximums (a sheet change, not a fight rule)"
  },
  "dnd5e_item|Treasures of Avernus (5e, 3pp)|The Infernal Testimonies of Anagost the Black": {
   "sha256": "a2bacf2a8928bccf8af21d41f09bb65cfc6ccd9a29a510b1e039a506328128a0",

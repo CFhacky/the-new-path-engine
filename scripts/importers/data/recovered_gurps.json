@@ -766,7 +766,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Juggling Gloves": {
   "sha256": "d3e9b020cf381a8d485df00d74d084d8770803721926cf013d37b80218f3b058",
   "page": "101",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Knowing Rose": {
   "sha256": "cc6fd4af40bcd39044111ea88b7af7d03bfc6e051a96d142660e9c8be5c0b086",
@@ -999,7 +999,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46",
   "page": "23",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu\u2019s Nightmare": {
   "sha256": "014fa4d2a86b91e4e2485915579e1a0d3c6689dea286477cc6c4544a1af2e02d",
@@ -1449,7 +1449,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stalker\u2019s Hat": {
   "sha256": "d3fa541fad3cc9261a604fa85ff13121c440028678b35aa0a670d6968f8c42d2",
   "page": "16",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Staminamulet": {
   "sha256": "42b37aa71f43a0afd9bf7a0d58d347ec3df2432d0ca52a12e3b13f7770dc79e4",
@@ -1469,7 +1469,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stealthy Greens": {
   "sha256": "9222b4ae49af374cfb68089a8c8bdee101b3e9068d424f9005d05335177a3fe5",
   "page": "16",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stomping Boots": {
   "sha256": "86e0a347841a5f9973f5c759d009140de00590047aecbecef479d9c88771e5e8",
@@ -1605,7 +1605,7 @@
  "gurps3e_item|GURPS Magic Items 2 (3e)|Thrombolli\u2019s Tamed Giant": {
   "sha256": "e4a3f5e829363c4aa70b8da9686df3c0446ab0109601b19817203994f1f0fd76",
   "page": "66",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Throne of Influence": {
   "sha256": "16fa2c436fdb7a40a974e250adeb0a03a892e75965eac204789922b918853737",
@@ -1966,7 +1966,7 @@
  "gurps3e_item|GURPS Magic Items 3 (3e)|Heddsmann's Axe": {
   "sha256": "797c098f3539027200385450f03e8ebf56960a2cdddf4f4a5b0be6e703f4151a",
   "page": "108",
-  "gap": "needs primitive: GURPS attribute or skill modifier"
+  "gap": "needs primitive: GURPS attribute or skill modifier (no approved conversion to the d20 ability-score or skill modifier)"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Hell Razor": {
   "sha256": "e7a857f58c09bcc4cd6ab9972235226ed28af52a727ea1535815dec97a897b12",
@@ -2533,7 +2533,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Bravery": {
   "sha256": "72375839c10b594f4649ee490aeb8814fdeba66e5b4c64ac9792185b16de2f7a",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by IQ-1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Breathe Air": {
@@ -2579,8 +2579,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Clumsiness": {
   "sha256": "a342cbc0ae7da5b54513001285e1d131ff4246bfd407f05deae32016cf1be4bd",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "DX"
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cold": {
   "sha256": "ef87020ae490cd0be9e5db73ccc9923200da276872610a627805785496ff2cf8",
@@ -2801,8 +2800,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Dexterity": {
   "sha256": "f88627eef4016e5d71666b741320334f839b787a65c4120f160ee3aed9471145",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "DX"
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Disintegrate": {
   "sha256": "185b389a063277a75ae99e7ed598f5741d0fb4b9198dcb3f4c0e78bb3fefb491",
@@ -2847,8 +2845,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Drunkenness": {
   "sha256": "8ff9b65e32953c2bd7c1eb00fcb0e43ed2a520aa4dc312b246bc7e6f385f894e",
   "page": "67",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "IQ"
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dye": {
   "sha256": "19bd49cecd9d80e6751f3e392f3fb3a8c3f773e894b96d79b1f30e21d685fc58",
@@ -2888,7 +2885,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Emotion Control": {
   "sha256": "da29f97b34bbbcace3e00e5e1c298e6b28015730f6a35ad99f97473f5d248aad",
   "page": "69",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enchant": {
@@ -2962,13 +2959,12 @@
  "gurps3e_spell|GURPS Magic (3e)|Fatigue": {
   "sha256": "fad3f083c9e199c0c48d19bc31b343ac9af6df0759ff4e0dae513c05ba5523e9",
   "page": "28",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "ST"
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fear": {
   "sha256": "d81b2c9b65847917fd3b3b281cf5e03fe4c7968b6a37fe3ab10a54a9ee2f8fd4",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ferment": {
@@ -3070,8 +3066,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Foolishness": {
   "sha256": "2c05d691298cf11c0843836d403143d79ba5e57154e9846e0126b2ac7992718f",
   "page": "67",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "IQ"
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Force Dome": {
   "sha256": "4ca095d867930167ad82af6ca26648deb8359196ec69ad30371a2a831766091f",
@@ -3392,7 +3387,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Itch": {
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb",
   "page": "26",
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
@@ -3591,19 +3586,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Mass Daze": {
   "sha256": "b9db86f507bcfebb957fa8f39185bbdf09d23d905d244eaa6d4bfa01262b5e45",
   "page": "67",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Sleep": {
   "sha256": "52b38fe114638ccfbfe81900971416072f07d46f7412e599df427d72b5396944",
   "page": "68",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Suggestion": {
   "sha256": "df63296dc3b0149c3f5f2c96e439a028db680a35aae8a9942af4cda55c6eb04e",
   "page": "69",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Measurement": {
@@ -3626,8 +3621,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Might": {
   "sha256": "1d1604f11467ac3d8a09b2cf0b9eeb1806252d69e249394cfb14dbb1267f0e6e",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "ST"
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
   "sha256": "db15e2d61dc8f3b87e605b5b3cc06b7d21cec869aefa8ef35962f2e91e22cb0d",
@@ -3730,7 +3724,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Panic": {
   "sha256": "05719f122d70402291810bedca24c316044b049a577792d78d8434f5c85ba168",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Paralyze Limb": {
@@ -4433,7 +4427,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Terror": {
   "sha256": "0942be730f90f07e20df222e5c07290662226e6067112073daf2117cfeeee05e",
   "page": "66",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Test Food": {
@@ -4489,8 +4483,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Vigor": {
   "sha256": "a14bbf7693e5ef3155fbd9ad2af9f3ed1aff83033bf269880a02c8b0eac4a636",
   "page": "27",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "HT"
+  "gap": "needs primitive: GURPS attribute modifier (HT; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Voices": {
   "sha256": "7c68802be51fb7c53f4c963c8f1b9e5bd07de136d0efcdceaee989b09b9b64ff",
@@ -4589,8 +4582,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Wisdom": {
   "sha256": "ade81cee59735a1411f095b09c067664b3d74fd0841ac0be7aea516d6ac591b7",
   "page": "69",
-  "gap": "needs primitive: GURPS attribute modifier",
-  "detail": "IQ"
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wish": {
   "sha256": "e3bcec15b0bc005d832ce7bd7002e51923c673638ceda2c23e492c120a154cd5",
@@ -4606,7 +4598,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Wither Plant": {
   "sha256": "5f2d51aa180c246ab408c54975f7a683f0949051e25cab8b7d1a6b8ed5152d0a",
   "page": "77",
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wizard Ear": {

@@ -6458,8 +6458,12 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Shadow": {
    "edition": "35",
    "fields_sha256": "2d533961018556e26a06d99e5c854a625c1b7d413aa4687747bb38897a9b67d5",
-   "gap": "needs primitive: Hide skill modifier",
-   "rule": null,
+   "kind": "armor",
+   "rule": {
+    "skills": {
+     "hide": 5
+    }
+   },
    "sha256": "9fde88f3ad8c1ceffb3d3b9756b6d51929231e38476cef25ec0476cd2326c55e"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Shock": {
@@ -6486,15 +6490,23 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Silent Moves": {
    "edition": "35",
    "fields_sha256": "e7317a64602fd35cdfcc0813a8cc55ecbf74b8017f96cd85df5b2163de508293",
-   "gap": "needs primitive: Move Silently skill modifier",
-   "rule": null,
+   "kind": "armor",
+   "rule": {
+    "skills": {
+     "move_silently": 5
+    }
+   },
    "sha256": "bd5ba7d6013c938ce611c0defcb0b3cb0a76310c4571f6f42c8a1b21aa388f07"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Slick": {
    "edition": "35",
    "fields_sha256": "93141003016fec16bd0258e0482fb3d265e4b42d4f28cd9f85f6ebc72433015b",
-   "gap": "needs primitive: Escape Artist skill modifier",
-   "rule": null,
+   "kind": "armor",
+   "rule": {
+    "skills": {
+     "escape_artist": 5
+    }
+   },
    "sha256": "d892d5241cff6229fb1238d565377a0a128167202605c0bab8f13fcfeb975657"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Sonic Resistance": {
