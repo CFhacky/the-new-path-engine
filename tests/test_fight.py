@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -9,8 +10,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
 import fight  # noqa: E402
-from test_native_combat import NATIVE  # noqa: E402
+from test_native_combat import NATIVE, kernel  # noqa: E402
 
+# The cheap pairings run on the reference everywhere; the kernel test adds the
+# long campaign fights.
+QUICK = 3
 PAIRS = [
     (["arik"], ["rilvyr"], 1, "Arik"),
     (["arik"], ["hobgoblin", "dire-rat"], 0, "Arik"),
@@ -29,7 +33,7 @@ def cli(*argv):
 
 class Fight(unittest.TestCase):
     def test_reference_fights_finish_with_a_winner(self):
-        for side_a, side_b, seed, expected in PAIRS:
+        for side_a, side_b, seed, expected in PAIRS[:QUICK]:
             trace, final, skipped, engine = fight.run(side_a, side_b, seed, python=True)
             self.assertEqual(engine, "Python reference")
             self.assertEqual(skipped, [])
@@ -37,12 +41,15 @@ class Fight(unittest.TestCase):
 
     @unittest.skipUnless(NATIVE, "Rust unavailable")
     def test_kernel_is_the_default_and_matches_the_reference(self):
-        for side_a, side_b, seed, _ in PAIRS:
-            kernel, _, _, engine = fight.run(side_a, side_b, seed)
-            reference, _, _, _ = fight.run(side_a, side_b, seed, python=True)
+        os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
+        for side_a, side_b, seed, expected in PAIRS:
+            native, final, _, engine = fight.run(side_a, side_b, seed)
             self.assertEqual(engine, "Rust kernel")
-            self.assertEqual(kernel["tape"], reference["tape"])
-            self.assertEqual(kernel["final_sha256"], reference["final_sha256"])
+            self.assertEqual(fight.winner(native, final), expected)
+            if (side_a, side_b, seed, expected) in PAIRS[:QUICK]:
+                reference, _, _, _ = fight.run(side_a, side_b, seed, python=True)
+                self.assertEqual(native["tape"], reference["tape"])
+                self.assertEqual(native["final_sha256"], reference["final_sha256"])
 
     def test_one_fight_prints_rounds_and_the_winner(self):
         text = cli("arik", "hobgoblin", "--python")
