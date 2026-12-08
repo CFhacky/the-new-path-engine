@@ -25,9 +25,12 @@ import sys
 
 try:
     from . import pcgen_lst, skill_check as skills
+    from .importers import _alignment as alignments
 except ImportError:
     import pcgen_lst
     import skill_check as skills
+    sys.path.append(str(Path(__file__).resolve().parent / "importers"))
+    import _alignment as alignments
 
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "d35e-community"
@@ -851,9 +854,13 @@ SPELL_PACKS = ("spells", "spell-like-abilities", "powers")
 
 
 def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  pack_name="spells"):
+                  pack_name="spells", summon_from=None):
     """Same contract as scripts/combat_spells.compile_spell, from the vendored
-    D35E record. Raises Unsupported with a primitive tag for gaps."""
+    D35E record. Raises Unsupported with a primitive tag for gaps.
+
+    ``summon_from`` names one of a summoning record's lower-level roll tables
+    (its ``data.summon`` rows): the rule then summons that table's count
+    formula of creatures (SUMMON_COUNT) instead of one from its own table."""
     entry = records(pack_name).get(rule_key(name))
     if entry is None:
         raise KeyError(f"no D35E {pack_name} entry {name}")
@@ -885,6 +892,11 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         # caster's next turn (roster Turn.summon / complete_summons).
         if attack is not None or dc is not None:
             raise ValueError("a summoning spell takes no attack bonus or save DC")
+        if "no control over its target" in (data.get("description") or {}).get("value", ""):
+            # Summon Swarm (packs/spells.db): "The caster has no control over
+            # its target or direction of travel"; the engine's summoned
+            # creature fights for its caster's side.
+            raise Unsupported("summon: the caster has no control over the summoned swarm")
         rounds = duration_rounds(data.get("spellDuration"), level)
         if rounds < 1:
             # Summon Monster II-IX (packs/spells.db:577-584) read
@@ -896,8 +908,23 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             raise Unsupported("source: summoning record lists no components")
         effects, extra = [dict(op="summon", duration=rounds)], {}
         scope = "one creature the encounter declares from the spell's own roll table"
+        lower = summon_tables(entry)[1]
+        if summon_from is not None:
+            formulas = dict(lower)
+            if summon_from not in formulas:
+                raise ValueError(f"{entry['name']} has no {summon_from} roll table")
+            count = formulas[summon_from]
+            if not count or not re.fullmatch(r"[1-9][0-9]?d[1-9][0-9]{0,3}([+-][0-9]{1,5})?|[1-9]",
+                                             count):
+                raise Unsupported("summon count " + (count or "blank"))
+            effects[0]["count"] = int(count) if count.isdigit() else count
+            scope = (f"{count} creatures of one kind the encounter declares"
+                     f" from the {summon_from} table")
+            lower = [(entry["name"], "1")] + [x for x in lower if x[0] != summon_from]
         omitted = [f"{formula or 'blank'} creatures from the {name} table"
-                   for name, formula in summon_tables(entry)[1]]
+                   for name, formula in lower]
+    elif summon_from is not None:
+        raise ValueError("summon_from needs a summoning spell")
     elif data["damage"]["parts"]:
         effects, extra, scope = damage_effects(entry, level, dc)
         uses_attack = any(e["op"] == "profile" for e in effects)
@@ -1166,6 +1193,7 @@ CONDITION_STATES = {
     "Unconscious": "unconscious",
     "Invisible": "invisible",
     "Grappling": "hold",
+    "Entangled": "entangled",
 }
 
 
@@ -1279,6 +1307,16 @@ def compile_condition(name):
                 raise Unsupported("source: arcanum disagrees with SRD text", f"{op['path']} {value}")
             stat = key + "_set" if op["op"] == "Set" else key
             effects.append(dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}",
+                                until="encounter"))
+            continue
+        if (op["op"], op["path"], op.get("value")) == ("Set", "action_restriction", "none") and (
+            re.search(r"can take no actions", text) and re.search(r"no penalty to AC", text)
+        ):
+            # arcanum sets "no actions" for Dazed, Petrified, Cowering,
+            # Stunned and Unconscious alike; only the journal's "no penalty
+            # to AC" (D35E conditions.db Dazed) makes it the engine's dazed
+            # modifier (abilities.py DAZED: no actions, defenses kept).
+            effects.append(dict(op="mod", stat="dazed", value=1, group=f"{group}.dazed",
                                 until="encounter"))
             continue
         mapped = arcanum_stats(op["path"]) if op["op"] == "Add" else None
@@ -1611,6 +1649,14 @@ def creature_card(name, *, defense, pack_name="bestiary"):
     else:
         gaps[why] += 1
         card["omitted"].append(why)
+    # data.details.alignment is the stat block's alignment line, as text
+    # ("Always chaotic evil"); one that names no single alignment ("None",
+    # "Any", "Usually evil (any)") leaves the card without one.
+    alignment = alignments.from_text(data.get("details", {}).get("alignment"))
+    if alignment:
+        card["alignment"] = alignment
+    else:
+        card["omitted"].append("alignment: the record names no single alignment")
     if resistance:
         card["resistance"] = resistance
     if immunities:

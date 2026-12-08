@@ -1268,9 +1268,9 @@ class Interpreter:
             n = _int(args[0], "concealment")
             if len(args) > 1:
                 raise Unsupported("needs primitive: concealment against one attack kind")
-            # The engine's phase is a percentage miss chance on attacks
-            # against the unit: NWN concealment exactly.
-            return [self.mod("phase", n, target, seconds, mode)]
+            # NWN concealment (prc_inc_effect.nss:414-418) is the engine's
+            # "concealment" modifier (abilities.CONCEALMENT_MOD).
+            return [self.mod("concealment", n, target, seconds, mode)]
         if name == "EffectInvisibility":
             kind = args[0].name if args and isinstance(args[0], Const) else None
             if target != "self":
@@ -1285,7 +1285,8 @@ class Interpreter:
             return [dict(self.mod(stat, v, target, seconds, mode), group="stun." + stat)
                     for stat, v in (("skip", 1), ("ac", -2))]
         if name == "EffectDazed":
-            return [dict(self.mod("skip", 1, target, seconds, mode), group="daze.skip")]
+            # nwscript EffectDazed: no actions, no AC change (abilities.py DAZED).
+            return [dict(self.mod("dazed", 1, target, seconds, mode), group="daze.dazed")]
         if name == "EffectHeal":
             if target != "self":
                 raise Unsupported("needs primitive: heal the opponent")

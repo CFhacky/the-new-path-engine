@@ -25,6 +25,14 @@ Two worlds are run. In the "enemy" world the spell's target is a hostile
 creature. In the "self" world (used for touch and personal spells, the same
 convention scripts/d35e_import.py uses for touch buffs) the target is the
 caster.
+
+A spell that lays an area of effect (EffectAreaOfEffect) is also run as its
+area's scripts (``area_locals`` given): OBJECT_SELF is the area, the
+entering creature (OnEnter) or the creature the heartbeat loop visits
+(GetFirstInPersistentObject) is the opaque enemy target, the area's creator
+is the caster, and GetLocalInt on the area reads what the spell script set
+on it (SetLocalInt on the area object, which the cast sees as an opaque
+handle).
 """
 
 import math
@@ -416,8 +424,14 @@ class Run:
     MAX_STEPS = 60000
     MAX_DEPTH = 24
 
-    def __init__(self, path, level, spell_id, world, label_ids):
+    def __init__(self, path, level, spell_id, world, label_ids, area_locals=None):
         self.funcs, self.globs, self.files = sources.program(path)
+        # An area script (None for a spell script): the locals its spell
+        # set on the area object.
+        self.area_locals = area_locals
+        # SetLocalInt calls on an opaque object (the area handle) by the
+        # spell script.
+        self.locals_set = {}
         self.level = level
         self.spell_id = spell_id
         self.world = world
@@ -851,7 +865,7 @@ class Run:
         if name.startswith(SYMBOLIC):
             return Sym(name)
         if name == "OBJECT_SELF":
-            return Obj("caster")
+            return Obj("caster") if self.area_locals is None else Obj("aoe object")
         if name == "OBJECT_INVALID":
             return Obj("none")
         if name in self.global_vals:
@@ -1286,9 +1300,43 @@ def _loc(run, a):
     return Loc("unknown")
 
 
-@builtin("GetItemPossessor", "GetMaster", "GetAreaOfEffectCreator", "PRCGetSpellCaster")
+@builtin("GetItemPossessor", "GetMaster", "PRCGetSpellCaster")
 def _owner(run, a):
     return U("object owner")
+
+
+@builtin("GetAreaOfEffectCreator")
+def _area_creator(run, a):
+    return U("object owner") if run.area_locals is None else Obj("caster")
+
+
+@builtin("GetEnteringObject")
+def _entering(run, a):
+    return U("call GetEnteringObject") if run.area_locals is None else Obj("target")
+
+
+@builtin("EffectAreaOfEffect")
+def _area_effect(run, a):
+    """The area's vfx_persistent.2da row (a constant name or a row number)
+    and any OnEnter, heartbeat and OnExit scripts the call names."""
+    args = tuple(v.name if isinstance(v, Sym) else v for v in a)
+    return Eff([dict(k="other", name="EffectAreaOfEffect", args=args)])
+
+
+@builtin("SetLocalInt")
+def _set_local(run, a):
+    o, name, value = _arg(a, 0), _arg(a, 1), _arg(a, 2)
+    if isinstance(o, Obj) and o.kind == "none" and isinstance(name, str):
+        run.locals_set[name] = value
+    return 0
+
+
+@builtin("GetLocalInt")
+def _get_local(run, a):
+    o, name = _arg(a, 0), _arg(a, 1)
+    if run.area_locals is not None and isinstance(o, Obj) and o.kind == "aoe object":
+        return run.area_locals.get(name, 0)
+    return 0
 
 
 @builtin(*FIRST_IN_SHAPE)
@@ -1304,7 +1352,7 @@ def _next(run, a):
 
 @builtin("GetFirstInPersistentObject")
 def _first_aoe(run, a):
-    return Obj("aoe")
+    return Obj("aoe") if run.area_locals is None else Obj("target")
 
 
 @builtin("GetNextInPersistentObject")
@@ -1509,6 +1557,19 @@ BUILTINS["EffectDamageIncrease"] = _mod("bonus", 1, 0, 1)
 BUILTINS["EffectDamageDecrease"] = _mod("bonus", -1, 0, 1)
 
 
+@builtin("EffectConcealment")
+def _concealment(run, a):
+    """EffectConcealment(nPercentage, nMissType=MISS_CHANCE_TYPE_NORMAL): a
+    miss chance on the holder (prc_inc_effect.nss:414-418), the engine's
+    "concealment" modifier (abilities.CONCEALMENT_MOD). A miss type other
+    than normal (vs ranged or vs melee) is kept for emit.mod_effects to refuse."""
+    prim = dict(k="mod", stat="concealment", sign=1, value=_arg(a, 0))
+    kind = _arg(a, 1)
+    if kind is not None and not (kind == 0 or (isinstance(kind, Sym) and kind.name == "MISS_CHANCE_TYPE_NORMAL")):
+        prim["miss_type"] = kind
+    return Eff([prim])
+
+
 def _skill_mod(sign):
     """EffectSkillIncrease/Decrease(nSkill, nValue): emit.mod_effects maps the
     skill (a skills.2da row or SKILL_* constant) to an engine skill."""
@@ -1642,7 +1703,7 @@ def _execute(run, a):
     return 0
 
 
-def execute(path, level, spell_id, world, label_ids):
-    run = Run(path, level, spell_id, world, label_ids)
+def execute(path, level, spell_id, world, label_ids, area_locals=None):
+    run = Run(path, level, spell_id, world, label_ids, area_locals)
     run.main()
     return run

@@ -160,8 +160,9 @@ def check(dc, modifier, *effects):
 # own save), so the save-gated forms below are only the one-modifier ones.
 
 def dazed(turns=1, save=None, dc=None, sr=None):
-    return mod("skip", 1, turns=turns, until="end", other=True, save=save, dc=dc,
-               group="daze.skip", sr=sr)
+    # No actions, defenses kept (abilities.py DAZED).
+    return mod("dazed", 1, turns=turns, until="end", other=True, save=save, dc=dc,
+               group="daze.dazed", sr=sr)
 
 
 def stunned(turns=1, save=None, dc=None, sr=None):

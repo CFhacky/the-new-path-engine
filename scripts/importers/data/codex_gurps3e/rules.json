@@ -113,7 +113,7 @@
   "sha256": "f0e94b673f865b08a9da56a61b29aa479e6f193fe88058fce50b137f40b05929"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Brawler's Gauntlets": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "8e3a4f903d16556b39427776177ceba089cde84c0050ebe8d276c846a5a005b6"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Bungee Sash": {
@@ -247,7 +247,7 @@
   "sha256": "d401a73b6d46dad1db4fb01f80964564066df0f68a172c2188a5a0b0809a3cc4"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "ac9092140aa1150fb582f4c33dcd0f0081308d41ae0ad661cbcc1f26b943e203"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Wand": {
@@ -343,7 +343,7 @@
   "sha256": "ebbc543008fcddbcaf25041316cd72a596035d526021309e5dfb9004249c9613"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Equestrian Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT, DX)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT, DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "64b6fb61801a06d45f3b7934d09b1a5392b2e75c9a605eb558e061b7c51d17cd"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Erindir's Endless Path": {
@@ -411,7 +411,7 @@
   "sha256": "e4402c00976f39d9e05bcee503b8fed422381e53fa91f2e5f08ee9fe03bc134b"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Gawain's Belt": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "f41968ec84942f5a4a36d7a82ff934306e7c98a49fa12315410e2c8531bdda7f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Gender Bender": {
@@ -567,7 +567,7 @@
   "sha256": "bfa23e79da37d7d707f93be793b3d7958519138aaa2233a8c4e036a0f43c9d15"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Kickboxer's Shirt": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "74d190965e6eb55b6467cbf38b72162f26f942f2a1f12ec4dfca7c5aefdd9268"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Knifeman's Sleeves": {
@@ -909,7 +909,7 @@
   "sha256": "e5d30625413dcdc3c7746113e54c77462bb9bfebd7254b6f96968cf1637462fc"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Pugilist's Gloves": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "df7d600b0e6fed95e0cbf4cc262258aafa31de1c7f43c835c1cb50afa2144f2f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Purge Stone": {
@@ -965,7 +965,7 @@
   "sha256": "77bfb0e103b209a816fdd40aeb5853c8d7f90772910f53f230b4caca53029b6d"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Satyr's Feet": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "91ee8d2d6532b42d1cb4ac34dbc8cf661325d604844dda633317dcd3cef45017"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Scabbard": {
@@ -1128,7 +1128,7 @@
   "sha256": "eb0e98cc348cf72d307764f6d208ea6b886c0d7ad57dd3a2d0fcf884b2d97d09"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Sun King's Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "71d802665d7bc5a4cc861d82dba149b6507e671bc33968b96f1770a95482ae1f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Sunlight Gems": {
@@ -1485,7 +1485,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Bearclaw Cesti": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "a4a89d31d7a19ef08966fda6c071f0fde02db85b437e532d7237b3b57705bec6"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Beast Calls": {
@@ -1683,7 +1683,7 @@
   "sha256": "5e29dd01ce54f37b2a26f0b77dbf37067ea014ea48fa5df4ca9c0e3180ab89ec"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Cruel Cesti": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "83c3263ca56801c8a819566fd084ce60fe2d8424de8d8ae0fc22629c30437434"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Curse-Foil": {
@@ -2188,7 +2188,7 @@
   "sha256": "99a0eef36909efd8535633d3fcbe051f37b8f45c9cfe79da54c4d3c1fb3f9f80"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Juggling Gloves": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "d3e9b020cf381a8d485df00d74d084d8770803721926cf013d37b80218f3b058"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Knowing Rose": {
@@ -2415,7 +2415,7 @@
   "sha256": "6f750925c682c8225393c05edde6d7f03deb750b7d23574aa5a7f1b7aafe7478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu’s Nightmare": {
@@ -2468,7 +2468,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Ogre’s Shoulders": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "62170c41e41fcef4a91e12f4a5ce08599d0e2729c92ff1c16da806ee41284478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|One-Stroke Axe": {
@@ -2863,7 +2863,7 @@
   "sha256": "193c06530dbb6325f9041ab2b7ec6344796ad3366ef983cb10fcfd263a393aa2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Strombolt’s Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "10aa0dc5f64a4ff15842a13f2b9f445edce3f105c6f3f3d094e6fbb89ee589d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sturdyfoot Ring": {
@@ -2917,7 +2917,7 @@
   "sha256": "cafaf993ebc6597be9485c17f7c2d77976c7c27737bf0dfd07e33a05410106c9"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Swashbuckler’s Cloak": {
-  "gap": "needs primitive: skill modifier",
+  "gap": "needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier)",
   "sha256": "ea9511dbd058290372066168672f69214be4a6f983f82a11895340cf49ba6b6b"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Switchblade": {
@@ -3334,7 +3334,7 @@
   "sha256": "45d9c8209d69b5927d774b25fc7dccf103caae10d44471105be86e4ab8c7067e"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Heddsmann's Axe": {
-  "gap": "needs primitive: GURPS attribute modifier (DX, ST)",
+  "gap": "needs primitive: GURPS attribute modifier (DX, ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "797c098f3539027200385450f03e8ebf56960a2cdddf4f4a5b0be6e703f4151a"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Hell Razor": {
@@ -3723,7 +3723,7 @@
   "sha256": "561f0c864b0045f1a4f97887b6c3304f08c58091134b8a765b533b83a5693bf8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Alter Terrain": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ab38685eff9182fa68603bb31d22f674e1dd9185e59a439100e98912ba9abc58"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Alter Voice": {
@@ -3743,7 +3743,7 @@
   "sha256": "1e1986e23fb073f201283633c343de3d4861a5da2abd47087f587dac747770e4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Astral Block": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "8b9b42e3f39e7dfc4c26355c11d1caf259f6275806786c62808dbe15850f29cb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Astral Vision": {
@@ -3759,11 +3759,11 @@
   "sha256": "cdaae25d2d7400b36f910245d37446e54b228cd674c88aacd8d073ff90c33201"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ball of Lightning": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: moving area steered by the caster (explodes on contact or command)",
   "sha256": "99511e9b265e932bf9046b75956cd19848ae3b64eb228c9e658e11b975a106fb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Beacon": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "35877adadc538550070e16105cf54b7d57c313a0727d67d191a151bf726de80e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Beast-Rouser": {
@@ -3775,7 +3775,7 @@
   "sha256": "6f7580f4da714509fcdd595a50f76b3b7ed4324a709ad6cfab28de909ace6be4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Blight": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7393627736a6ddea94f91f3087a4e9932da415713b22b47d65ecb870752d2207"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Blink Other": {
@@ -3902,7 +3902,7 @@
   "sha256": "c47fe603c8afd329087d7af351a53d72bf08132bb4c8603b53460df206b245e0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Conceal": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "fa281d12b2ab62eff61ce03221fdbfacd504e4d448585fade0740e93b3aa4dca"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Concussion": {
@@ -3910,7 +3910,7 @@
   "sha256": "b473e1caf69959a751e1c3d6dcfd504e8256b80003c3d04f8aa1000d5bd7eeef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Condense Steam": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "9fc46f84169f0d11f63b6d506069ee172cb5b69f4affc88550d7e394f82890ea"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Conduct Power/TL": {
@@ -3922,7 +3922,7 @@
   "sha256": "92841b01b3f89c83c7e8e94028a94807d9f4f62f449f303d77c259ca99093119"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Continual Sunlight": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "25ed4f9d906b3913108b04cc68256610ad3aa068b0405a5d5688bbed20b139b2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Contract Object": {
@@ -3938,7 +3938,7 @@
   "sha256": "5d7eafd8fc2562d4f600a7e94a2f92aa7292b643478d13eb7a3312848425fd41"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Cool": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "5f381d43a2361459f072fa1d5739f7738373711f7f795884fe295395af332b94"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Coolness": {
@@ -3974,7 +3974,7 @@
   "sha256": "de2c9e231259f4eff8599812a4efaaf7ea84ff55677eca2a4365f6bb4791c627"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Create Steam": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "8fba8dedb3f86dc0845a785581608de0128355322892556935be32920c776610"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Create Well": {
@@ -3998,7 +3998,7 @@
   "sha256": "2708022138d628d0177620e81af6a6531554c7458460c974755d7b0c2d4408f7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Current": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "455ec89b19037cdf77ff41024f99165be40b0abe04d1cadd729af5d182bd180a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dancing Shield": {
@@ -4026,11 +4026,11 @@
   "sha256": "c74642688a3d4c24a9c4189b54f4d382d7d7440fe3b9932fabccf0af2c5972c5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Devitalize Air": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "8bd8e7680d7ab3bf16a7f80959bc081159f3491d29a97a3c12ad8385ab20165d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Disorient": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "9bdb14a511a070bbf05cb740c84842abd0e04ee8ec7e3ce0cec939ca07e01fa0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Displace Spell": {
@@ -4142,7 +4142,7 @@
   "sha256": "3fcb35393c5848d48c1932c98c193a06466405bb05e2d9b1c1b49d656b6b1ee1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Essential Air": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "815a7905e0638db1bd89082080f4d3f5f87996e2a0c71d5f7b524cb5e0207b97"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Essential Earth": {
@@ -4166,7 +4166,7 @@
   "sha256": "8cf91e5f9942666e1abf904273a214fa83a65375753050f8b166ee5e140e8601"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|False Aura": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "edee9cf64360c2cc90ee9b523d72b4e29b7bc9af5803f22354dfcc4675a7a262"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|False Tracks": {
@@ -4190,7 +4190,7 @@
   "sha256": "fb19388247cb7d38e6601172bb6f3289a915a2b4121166c561c4681e0d44aaa0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Fire Cloud": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "377ac438d699974eaa4fd04966193cd82b74c189897347cec92b638b2f8279aa"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Flameturning": {
@@ -4210,11 +4210,11 @@
   "sha256": "2b503f65fd759fa01323fd31bc660976bdd4f3629d67448e02b8272b3da79392"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Foul Water": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "70a231ad616e016f46b613e53c72b6e146bd8534e0757bd7dd27cb86f74a00a6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Frailty": {
-  "gap": "needs primitive: GURPS attribute modifier (HT)",
+  "gap": "needs primitive: GURPS attribute modifier (HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "862d9879d49b04398a3b9de3d89954d398a341d7baf506bf166435f4505328e7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Freedom": {
@@ -4246,11 +4246,11 @@
   "sha256": "2b9bb45420668656642daee779b64d1a1f617577203967152a20f2e380dbf732"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Gloom": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "50cb470363a63fb8ec0bf329969f5810e33e53d0cdf070390a1f60cab579d1d0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Glow": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "2657529a26cdaa22c40024c1411e49d28a8e8cf58b96dc12ef6881ffcc8644fe"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Graceful Weapon": {
@@ -4258,7 +4258,7 @@
   "sha256": "65be0b6002d070d5b2f1fb52da81ad04dd673e92df7a7e0c044388994f98f394"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Grease": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "d88edd32ea9fc60eda5e4c8c8f335acf573948013f696ad7668674a079a7f4ca"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hair Growth": {
@@ -4350,7 +4350,7 @@
   "sha256": "1640942649e538088be36e737437883e7f5ea7d76ff7013c5f339a32a8033a96"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Inscribe": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "254f892da656661690c2e106cc3bb0279fb141554cc0df7ecc25e2775bf2c7f8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Insignificance": {
@@ -4362,7 +4362,7 @@
   "sha256": "161c5ef0d47a0261ed20cae4c99590382ae1e0376e740f4b043bd4e75007b0c8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Irradiate": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7c2b36a826cc62b7bbe34eb93c0b13364376809c3a7b174936e8694b151a4462"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Jump": {
@@ -4410,7 +4410,7 @@
   "sha256": "02043cb82c3f29a85be3bb5f5ced56723c21838959c90a69a1f93e5bea15d9ef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lure": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "e951c709b92a7a076fd5e3954d913206df75a9187bf88e312366d465a57bbdef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Control/TL": {
@@ -4510,7 +4510,7 @@
   "sha256": "636a0460a5c1a4c339bba94d3593dc44a593ef40a444338914c2b30d5aca923d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Phantom": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "4a83c37971fef7fb06b967844d2933932aada9b73a01bdd68dbe2490087367a0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Phase": {
@@ -4546,7 +4546,7 @@
   "sha256": "cf99abe94d5c0da285edca14ff420d656856d0d4ed0d0647506530781ad62352"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Pollen Cloud": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "e24f09fbcb7db1122beb0b81bd6b9822229fb17dedf45c76dba7001039de3af3"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Prepare Game": {
@@ -4574,7 +4574,7 @@
   "sha256": "2da48bcc803c8666e6b8568aff059e6b73ea71a3d0b888df04e7fb9663f9c5de"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Purify Earth": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "394cd65b7bb1a689f8c23835d26c53a02c37701b5dc7b65dbee35e9e5aaf4ab7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Purify Fuel/TL": {
@@ -4594,23 +4594,23 @@
   "sha256": "e08de428c54e6609bcf024ad6070ffc0b6d2d011d56aef6cc1a64c9d6b982ae0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rain of Acid": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "1d225351886b50af3f3cdc0244768b1d98a5e3ac0146afbc0c1837933dc96d7d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rain of Fire": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "5f65cf4425c2e9042fca57b6f417b4f7675f752a6a9e27a2d6357584d14ab2aa"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rain of Ice Daggers": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "f0b12ea3931633847045db2ed10f0a3d2d1dcfb271940fce924fe65602b5e160"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rain of Nuts": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "b0205d3f9b0762306b0f0d7adba2dce91f25b73806d4af7145284beaeeb65b72"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rain of Stones": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "867ef8f5e4043dd58edc2bcb14e6e2dcbef178ddd9d2f6b4465c70b088cf772a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rapid Journey": {
@@ -4682,15 +4682,15 @@
   "sha256": "f89104076a20c95cb9be32ef66ff5d8a6e36efc556015d15a3b4bd48697b7429"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel (Animal)": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "f3612efe63c392572ea1bfc85ae24ffa1ad21dd5fb3f3d312198169561f6c6bb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel Hybrids": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "a7133984fa5e9b915ff9ed04d9fd6d9c159b9aac9626eb30b25a0b8795639f17"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel Spirits": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7a73f8fc0cb4c5be37426f7abc548d859eab06c3987b5a1a1b4177166118c7c2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Acid": {
@@ -4762,7 +4762,7 @@
   "sha256": "431d87d00c04311aec76122b26be73e3fb5c79fd859c6f63e0b7386f6e326544"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sandstorm": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "4322dda921cd2f989add1596adc0ff1ba18dac4a873bc6d8d72560c33cd59b50"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Scents of the Past": {
@@ -4830,7 +4830,7 @@
   "sha256": "12e692cee9679d05f29b88351100f5387b2135bd755eb62f808b19d70761a09a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sense Observation": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "1a34e108c47a058da5b35ff24279109d84a5afc7ec542706e4d7530d05cecc04"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sensitize": {
@@ -4922,7 +4922,7 @@
   "sha256": "9bba6a7b979f45944d5fb4c838980bd774865b7824df1c571862eb85cc41b1c0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Smoke": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "2f9198bb6406a5fa590593f83cac159243a2277812d83c2052552cecfecced9a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Snow Jet": {
@@ -4946,11 +4946,11 @@
   "sha256": "c512b4f1f9674896f817d860968b14b786c9f96344e5c4eb67a6b2b10df80d37"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spark Cloud": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "83d74fa3f3401bc5ca8df316a0f7c15861a1224fadc52a83b114a7d61d056857"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spark Storm": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "80e85f6b904e24d50f501fced4869524cc1e1183eb0fa37b95e717fa642094d5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spectrum Vision": {
@@ -5028,7 +5028,7 @@
   "sha256": "17f7ea0e7707fcc447c9ea01448f0e5af9eedefb15049601793748e3b19e71ff"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Power": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "77e8f26732217446b7656b59cf2aaca0185985873498b4b4fa04c2e472a13106"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Spasm": {
@@ -5036,7 +5036,7 @@
   "sha256": "1ebae1137b5282d1020743ad3b683887f8c5d735e78adb8e4e952f2ceabca085"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Storm": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ffb8020d108d9f59179ea3f8cf379322e10034f28f08efb7d8c6c76503901566"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strengthen Will": {
@@ -5090,7 +5090,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sunlight": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "bb5be749dfec0ca3ef8bf5d9c53e0f8856aa79347dba3fbb3a3ca6b9668f9476"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Magic": {
@@ -5098,7 +5098,7 @@
   "sha256": "ca2aeab798ab19cb0e7850a3e9eebdb22641777486a5b62f5632a10d24322593"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Mana": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "e0634589308953ccad1fe9a959b3ec1978e7a20f3d13ed758a301d13b4049b7a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Spell": {
@@ -5142,11 +5142,11 @@
   "sha256": "ba950193317b02b2c1064b43276cf5544dfecc8ee267c2858b6d9984af3604fe"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Tide": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ce75c7fb4d781dc6ed603642f46d4aeea29645444e8167b5030b8a1d31666d6f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Time Out": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "b80c6de6ee7c917a3c2568c6b04b1b137e8ce0df7d32445c11252815f3c01f5f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Timeslip": {
@@ -5206,19 +5206,19 @@
   "sha256": "477cd20717a7e3434c95e1da75e0d8df9e74de2d901ce482c331c5326aaa0222"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Wall of Light": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7ce31f8c322f09957f70473ce3a002629dc1a4c39866bcca70dabb4e7b040cea"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Wall of Lightning": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7e85972b72957dd37d32307401779b091260b35e468323b909cfb3742f9b86d1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Wall of Wind": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "04910de198058d76dba7c234f48f4ad31d38c780e3f8f0bc5076da6fdbc75041"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Warm": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "66939d47444ee27807f7de13c7e4cab04eaa5a737d066916da0b88e6d8056fc6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Warmth": {
@@ -5230,7 +5230,7 @@
   "sha256": "0436b7bc179c6376c8a2ef10e569c8833e97f1f40253d0b02d365fb58b5165bc"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Waves": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "f438a87102ef86d41ba90b074adc6a6c550499759f9d3fe850f3eff0e49b47a5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Weaken Blood": {
@@ -5250,7 +5250,7 @@
   "sha256": "7d6d49d646cddeddf79094cba4e9b428262d3b7e720174a87eff4df1ef10a6d9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Whirlpool": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "98de5d09cd83966a6e244f80c65e1b6506e4e50ea355639981edfbb277c23f3f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Will Lock": {
@@ -5258,7 +5258,7 @@
   "sha256": "eff93f99e6755d165338855b947e036fa01953087a0921245356539396a50f9a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Wind": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "1073e3696561c8f53a07d02ba788350156f8d794a3423c975acb3efbbf4eed38"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Wizard Hand": {
@@ -5354,11 +5354,11 @@
   "sha256": "42b340dbb8dca7c6dec0d1c7e27753e2bd7eb9ac10aa08597514f07685f017ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Avoid": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ac5ccbbb44e439752eebefe8c178b4109ae998d9c06de68f9cdbb50ca980dac0"
  },
  "gurps3e_spell|GURPS Magic (3e)|Awaken": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7cbd24774699e943e814aa5cde284035f9581956f8be20f405fd8de211c9ea95"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bane": {
@@ -5410,7 +5410,7 @@
   "sha256": "900b5427262432498fcfaa4c0bcf8dd098283574a3f34d9b9c1aa882471d2aff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless Plants": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "9c09a372c9bf8d6482fc3e233c85bf263003d5f291f36c96a1119f863c569b79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Blink": {
@@ -5442,7 +5442,7 @@
   "sha256": "7a3162ec70f1bc7c1e9dfb8bd69635cbc33c53aa7028290dbe8fc90cc9596fa5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bravery": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "72375839c10b594f4649ee490aeb8814fdeba66e5b4c64ac9792185b16de2f7a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Breathe Air": {
@@ -5462,7 +5462,7 @@
   "sha256": "79de6b25b5d8f01185cf58333c1554737d18f0176e697c3378869cccb264dd5c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clean": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "bbd42fbfbe84d75ee6a27657af5bb44ec7ac823f606b6748c5ce135ca6dbd034"
  },
  "gurps3e_spell|GURPS Magic (3e)|Climbing": {
@@ -5470,11 +5470,11 @@
   "sha256": "71dd0f0938f56a0eb1a1397e60d9770147c296e06a0c5b0bb048bb9b37a6f084"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clouds": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "2ff0bea24f9e3ec9e47281b3abe2e4f124ea49d0fce17e61c15a7807e9281c91"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clumsiness": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "a342cbc0ae7da5b54513001285e1d131ff4246bfd407f05deae32016cf1be4bd"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cold": {
@@ -5490,7 +5490,7 @@
   "sha256": "6d6a11fbf172acac9150a13391b121bbd5506d65af6a23f723a94db6b152f662"
  },
  "gurps3e_spell|GURPS Magic (3e)|Complex Illusion": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "45f04cdc0f76d3c383d874e96011d99c615310e16df017e194c28ea6b6503845"
  },
  "gurps3e_spell|GURPS Magic (3e)|Conceal Magic": {
@@ -5530,7 +5530,7 @@
   "sha256": "2dc1f85a57ad9fa0723ce1b29eb11e1bf24269efce019ef0d7f89ce5b5824a49"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Air": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "22d122fc375c95475a390d43b2794c89fe5be5ad034b1707a86133425d662a4a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Animal": {
@@ -5550,7 +5550,7 @@
   "sha256": "5125cca6099f8c290ecb978d6a9b1fe02a56d10c9ee37c7d42e7bbeda827001d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Plant": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "1cfed2df7526df504540f1b747b445a5c260abea037d3a1eb2e7442024a8e21a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Servant": {
@@ -5590,7 +5590,7 @@
   "sha256": "f23ff68e7ff62def4bea764f513a43e3564ca5a7b3f8a893100fd1ec42307763"
  },
  "gurps3e_spell|GURPS Magic (3e)|Darkness": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "f200fa6010c2a2059b2cabd8c0da333f608a7c911af47270e2da32f294bbd832"
  },
  "gurps3e_spell|GURPS Magic (3e)|Daze": {
@@ -5618,15 +5618,15 @@
   "sha256": "6f7752b378ff71dbcc1216da652edd43e95f98cdb42787c9686d27ce447732bb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Delayed Message": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "7a06ba481f817a23afe3d182267a25e7dd432bd203c66b573339472c651208c6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Destroy Air": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "637ae88ef6ba83485f22725272fae11dd77a377b9488a6e309111644c16d7319"
  },
  "gurps3e_spell|GURPS Magic (3e)|Destroy Water": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "8d9b9e78d82b196fa04a0a2796a8497e2e833c216e24ae484112658116408be3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Detect Magic": {
@@ -5634,7 +5634,7 @@
   "sha256": "04d9b37fb5ddd35387a11c8b551cd07575ceb540ff7f4032cc770d8f908951f8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dexterity": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "f88627eef4016e5d71666b741320334f839b787a65c4120f160ee3aed9471145"
  },
  "gurps3e_spell|GURPS Magic (3e)|Disintegrate": {
@@ -5662,7 +5662,7 @@
   "sha256": "a533853afa9e082f10775330414135e2c4c8e5d0eaf978a66975602685d231a1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Drain Mana": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "98951eddb4b4171960090da7e5ce154b387c40278c249961172d73e3644b3d1b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Drunkenness": {
@@ -5690,11 +5690,11 @@
   "sha256": "f8742a1c9a197a5eed3733530a2757bee744504713d5c37ca9c17919440eac06"
  },
  "gurps3e_spell|GURPS Magic (3e)|Earthquake": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "5bdfe2e42eae5ded84fc6e5307a4c358ae8510c432b990fe7827226839bc60e5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Emotion Control": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "da29f97b34bbbcace3e00e5e1c298e6b28015730f6a35ad99f97473f5d248aad"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enchant": {
@@ -5710,7 +5710,7 @@
   "sha256": "d8efcba15c0380e34d5388966d6768ed2d4b39d5b83d27efda63d2964a8badd3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Essential Flame": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ba0b504b2d1afb5fc1ce214c823a7690e4f4d4153246e6e5767778dfee23345f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Essential Water": {
@@ -5746,11 +5746,11 @@
   "sha256": "a79da9ea7952bf543bf262494e62b225d07ed37f9d37391e950052189815b1c0"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fatigue": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "fad3f083c9e199c0c48d19bc31b343ac9af6df0759ff4e0dae513c05ba5523e9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fear": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "d81b2c9b65847917fd3b3b281cf5e03fe4c7968b6a37fe3ab10a54a9ee2f8fd4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ferment": {
@@ -5793,7 +5793,7 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Fireproof": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "f4e0b6543ee41451131f71672316144f0b448c00eed22f83d858a63f3e5f67db"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fish Control": {
@@ -5845,19 +5845,19 @@
   "sha256": "d8a8a23ae0097517038cf5a6174bcd6106caf0d80555d0ba0e96b9515d200c00"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fog": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ad8f1f853414902fff5ae98ad0a655e262398543a18dc8618c8d3981ef5088ed"
  },
  "gurps3e_spell|GURPS Magic (3e)|Foolishness": {
-  "gap": "needs primitive: GURPS attribute modifier (IQ)",
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)",
   "sha256": "2c05d691298cf11c0843836d403143d79ba5e57154e9846e0126b2ac7992718f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Force Dome": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "4ca095d867930167ad82af6ca26648deb8359196ec69ad30371a2a831766091f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Forest Warning": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "650f020ad87f8b3cfc9df9f8c79589301808aaf54ff0a5c57638f5bd65aabc79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Forgetfulness": {
@@ -5873,7 +5873,7 @@
   "sha256": "abc08eb074b7fc455f9390cc0d533923788f0c39d1e8150ba620289784cea1df"
  },
  "gurps3e_spell|GURPS Magic (3e)|Frost": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "220273eaba756fd00bd8d3e671bd6863a1b074716b11d2bb3fa4998c22ba7d34"
  },
  "gurps3e_spell|GURPS Magic (3e)|Frostbite": {
@@ -5881,7 +5881,7 @@
   "sha256": "faea374478c01a5bb0b572cce75fd30c6ba38bd31f9de0f994f133f91e2a4de6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Geyser": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "739b2c9e221431c3dcc7d971d8bf5d2aa8807c49c4e1c2411165ff2bb7aa36a7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Gift of Letters": {
@@ -5897,7 +5897,7 @@
   "sha256": "8c012128d2989932f7bbdae8e28171b502861366783421f511fcee813ee28f20"
  },
  "gurps3e_spell|GURPS Magic (3e)|Glue": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "5a9baa79be55af8327447e6d5f799fd095ffb7b10c66eb7b2163908650ac3cd2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Golem": {
@@ -5925,7 +5925,7 @@
   "sha256": "f6aa4f924310d14cc4012af04a549287d3fbad0f040e97c439718d270cb3f96d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hail": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "6f7f5eb1018c3e5fe29964b230958415e90dbcbb4ad2277f94c353eeab3dac14"
  },
  "gurps3e_spell|GURPS Magic (3e)|Halt Aging": {
@@ -5945,7 +5945,7 @@
   "sha256": "3eb4d7f1a96edc1dd38578896fbf79f9bab53a2f7be2f077c4d965a70ff32c4c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Heal Plant": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "0b659ce58f0068c775484584ad6584dc9a3215e6df97ac355212208f53a8e879"
  },
  "gurps3e_spell|GURPS Magic (3e)|Heat": {
@@ -6036,7 +6036,7 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Ice Slick": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "46466b994cb1190b755b67a49185f83839ff27c9c834a754ce0f669d14b18357"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ice Sphere": {
@@ -6095,7 +6095,7 @@
   "sha256": "3a9bb95122adae96b6f80bf6cfb4e5f4fb6299f59f75710f3556c00579e5dca5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Independence": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "526deb7c43383f179f379f23d8d55806ebf8f87b14188c5086a0a802368bd055"
  },
  "gurps3e_spell|GURPS Magic (3e)|Infravision": {
@@ -6131,7 +6131,7 @@
   "sha256": "f77e50d8f11ee5a8a887c49d4a256c5a01901458824d428236f90ad5388b8bb7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Itch": {
-  "gap": "needs primitive: GURPS attribute modifier (DX)",
+  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
@@ -6301,15 +6301,15 @@
   "sha256": "b7565cf874f88235ba8453fd5b2a52718302c1900f93764eab31fd5fcfc644d8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Daze": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "b9db86f507bcfebb957fa8f39185bbdf09d23d905d244eaa6d4bfa01262b5e45"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Sleep": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "52b38fe114638ccfbfe81900971416072f07d46f7412e599df427d72b5396944"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Suggestion": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "df63296dc3b0149c3f5f2c96e439a028db680a35aae8a9942af4cda55c6eb04e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Measurement": {
@@ -6317,7 +6317,7 @@
   "sha256": "ec33d1eaed44461a3221399026f2aa1eed6f9c567f3c69e42bbb258f2343b74e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Melt Ice": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "24f5e8e150af0143757e08ef23f4f90d9d8e5a3851e4fba1060a9947f303ffdc"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mental Stun": {
@@ -6325,7 +6325,7 @@
   "sha256": "59f9dd1b4d3577f310ad1ce22e4fde8acc25bb9129a940635fc98442573d967c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Might": {
-  "gap": "needs primitive: GURPS attribute modifier (ST)",
+  "gap": "needs primitive: GURPS attribute modifier (ST; no approved conversion to the d20 ability-score modifier)",
   "sha256": "1d1604f11467ac3d8a09b2cf0b9eeb1806252d69e249394cfb14dbb1267f0e6e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
@@ -6372,7 +6372,7 @@
   "sha256": "65815a6e7e5ba3f065f08fd822ef5f056431a070d920af62bd9953baf9faa3fe"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mystic Mist": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "3c0e462b28ae6e717d494dd69caee83ed2682e94d0c4166a6d0a6f68328db1f8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Name": {
@@ -6388,7 +6388,7 @@
   "sha256": "ccf4960e1a8ba44ff5dcc0598c4e815a0815e187d9d5beb8ba893d43afdc6d25"
  },
  "gurps3e_spell|GURPS Magic (3e)|Nightingale": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "32602e0f24a6d247837b1fe933809e24827865851ab2dbbad666263b5f0258ae"
  },
  "gurps3e_spell|GURPS Magic (3e)|Nightmare": {
@@ -6400,11 +6400,11 @@
   "sha256": "10482f8c6204db4b7ded03c55debd8ee37e5da3c117f87f61dd5238a0f371c41"
  },
  "gurps3e_spell|GURPS Magic (3e)|Noise": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "638952fe67e73408d5b7df8917c8a2e3f66fb28291340d15d97b0e4a0c194f97"
  },
  "gurps3e_spell|GURPS Magic (3e)|Odor": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "8f33c2dcfe4de105898706217cc9ac2140131d09de0813af590e88d4d75a72ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pain": {
@@ -6412,7 +6412,7 @@
   "sha256": "fb3b7228560230f397b28ac16729d30516e9a4bbc1efe6d8a1c65b4dd798a2a3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Panic": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "05719f122d70402291810bedca24c316044b049a577792d78d8434f5c85ba168"
  },
  "gurps3e_spell|GURPS Magic (3e)|Paralyze Limb": {
@@ -6436,7 +6436,7 @@
   "sha256": "e002cce5a70927ac9d3345706fcbf4c04167bc86898a064f3ac12e7bb4474f59"
  },
  "gurps3e_spell|GURPS Magic (3e)|Perfect Illusion": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "9f739f22fbf827d38fd14085f8de63b1fc6a699ee158f0b90651a488cfeac048"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pestilence": {
@@ -6444,7 +6444,7 @@
   "sha256": "eaab42d9667e4c1c2e675694064b85be29e3a6ccac12f0c7bd1549f7dc8a7465"
  },
  "gurps3e_spell|GURPS Magic (3e)|Phantom Flame": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ce3507348a586d36f4414216ce57ddf0c92541d8aae8412a6a07c4e4150fc042"
  },
  "gurps3e_spell|GURPS Magic (3e)|Planar Summons": {
@@ -6456,7 +6456,7 @@
   "sha256": "bccacc1f004ffdf692e57abdfbf552e02c4cefa051c4d8d2469df36cf0fe642b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Growth": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ee3343f83ac89fa0ebb964e9a349f05db6a57500f7cc449b07a3b628a589cc8f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Sense": {
@@ -6492,7 +6492,7 @@
   "sha256": "4454507135661ed3e1b6928eb80d29d7ba266372522146e07d822dfa56d507e1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Air": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "829072b793600196b478f782b363855b53701d4f16ef9147dbb6193cb357fd8b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Food": {
@@ -6512,7 +6512,7 @@
   "sha256": "37dd4e5e15900d4829f6a1970c708a0d82b535af7ccbe61d42d4e3d297a47d4e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rain": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "5fa72307126e95b9b8ca1895c88cd8f5670f1b17ef9c912fd8dba9c44a06b778"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rear Vision": {
@@ -6680,7 +6680,7 @@
   "sha256": "74b79c0247b591b5f407f87ca686da0f4b108e170c077301fb6bef533feba3bd"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Darkness": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "62fcbad2f15f1671ecb6e35d4435eb923305f9d5ba62441415b7e728ab827bd4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Earth": {
@@ -6688,7 +6688,7 @@
   "sha256": "69deb2e119335bf7d41a17e8b2ad9bf19876036ad3f513b7a6c45d9e0fbf7184"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Fire": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "b81bad5b5dc3103a73b6f2b3b32759d27bde5c32f0790250a731f9ec853efd23"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shape Plant": {
@@ -6752,11 +6752,11 @@
   "sha256": "a086f53231a956737094b1abd42bc3065e39629708749937776094d7e73917ce"
  },
  "gurps3e_spell|GURPS Magic (3e)|Silence": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "f9524aaeeb07595679329a53abeaa330c90c79fe8603f4281a5949ee15bb7e64"
  },
  "gurps3e_spell|GURPS Magic (3e)|Simple Illusion": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "468bb40f5c50bb903a353d8699b6aeb306f9e19c5ad23af1566206307fe22b99"
  },
  "gurps3e_spell|GURPS Magic (3e)|Skull-Spirit": {
@@ -6772,7 +6772,7 @@
   "sha256": "44b2c4669dc2d2ff41dfcbb915377b04b9a746aeea9d4438b8e8919c9cade236"
  },
  "gurps3e_spell|GURPS Magic (3e)|Snow": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "4cb9347875caa379bc1ccd62ba53803bcd49ca770fc956eb845d0c27615bb098"
  },
  "gurps3e_spell|GURPS Magic (3e)|Snow Shoes": {
@@ -6828,11 +6828,11 @@
   "sha256": "0b73596a71540497e5cdd069e8650d1950f68fec0d5b24f1e8c5f150e4d7a38f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stench": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "6b2f6a2ee6185badfdd371ffdb3f11ae39450b264b6732e563c22b3d8589f0ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sterilize": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "3b262c15294994b8f2325a671e29528f5e20c38c839a3c139ac16ecd5adedf33"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stiffen": {
@@ -6918,7 +6918,7 @@
   "sha256": "3a3cd3af0e286eb9e4291f02f46cb5a6a7f9266f9a657e844c02408ecfb6134e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Tangle Growth": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "cb4cc279260901da4f704721998e5cada700cd7661a14e2e0759995333fb5a2a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Tanglefoot": {
@@ -6934,7 +6934,7 @@
   "sha256": "ab9732b1b70acdeb70d2812ea4d3289570a227bf9afa7cb43024b5e72fa14b12"
  },
  "gurps3e_spell|GURPS Magic (3e)|Teleport Shield": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "58ee2642d75a157575e1b2097f6fd3211338f1aa29931495460587d37a276c7f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Tell Time": {
@@ -6942,7 +6942,7 @@
   "sha256": "38c29056f6ef249dff62cee3951848c496ebfe6f16c4d03d0099281e70ab9d2d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Terror": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "0942be730f90f07e20df222e5c07290662226e6067112073daf2117cfeeee05e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Test Food": {
@@ -6966,7 +6966,7 @@
   "sha256": "356bb500786d0dc9586917a1def51958d4a18251b39320f3786e075e826224cd"
  },
  "gurps3e_spell|GURPS Magic (3e)|Turn Zombie": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ee404e0935cda04b07633be30ee67fb2abaa3112c67ad4ff318eff65c8f69977"
  },
  "gurps3e_spell|GURPS Magic (3e)|Umbrella": {
@@ -6978,11 +6978,11 @@
   "sha256": "21549d424a6286d1f9ae04b893fe4f463e516d0ec0d7499c8f2c5b5409788eb1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Utter Dome": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "b46de85e6c839b294e9dfac067039a8b931bc1929eb5342900ad8ace30a3c357"
  },
  "gurps3e_spell|GURPS Magic (3e)|Vigor": {
-  "gap": "needs primitive: GURPS attribute modifier (HT)",
+  "gap": "needs primitive: GURPS attribute modifier (HT; no approved conversion to the d20 ability-score modifier)",
   "sha256": "a14bbf7693e5ef3155fbd9ad2af9f3ed1aff83033bf269880a02c8b0eac4a636"
  },
  "gurps3e_spell|GURPS Magic (3e)|Voices": {
@@ -7006,7 +7006,7 @@
   "sha256": "7c68a06162b05558c04b91f6b7a18145fa1a41b0c377231d8a05b40b41f0f967"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wall of Silence": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "165780f7fbd8ca5a7b5f2a4238d10ac74c3fda3860f1ec69b57d406ffd22e1b9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wallwalker": {
@@ -7018,7 +7018,7 @@
   "sha256": "fea28599d8e679144e618d943eb45d505091a7c8cc29217cc75c288643c32550"
  },
  "gurps3e_spell|GURPS Magic (3e)|Watchdog": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "56da72c5c27da2885f5b3433322bbb641f0b8c29ad4cba085de113cdc9592e10"
  },
  "gurps3e_spell|GURPS Magic (3e)|Water Jet": {
@@ -7038,15 +7038,15 @@
   "sha256": "6b66a3dbcf7dc1a863d67c0077e6b4b6d6af98de27bf42514d3ded9d6dc8512e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Weather Dome": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "0d1c0a90ba1793dd93ddf2268b0640340a261028979427269684e0d522ca86e8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Whirlwind": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "ff331da37b1bb3f0f0e5dc945e00978b4fcb1b224130a207552d66a817afe308"
  },
  "gurps3e_spell|GURPS Magic (3e)|Windstorm": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "bb0d383bd5871b274021fdf02972194baeab755ef0c51270e790621c34dc917a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Winged Knife": {
@@ -7054,7 +7054,7 @@
   "sha256": "21192e67a821c972bfc7a2e26978a7217afd45b1a19d4d5797c8c968b0dd1fef"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wisdom": {
-  "gap": "needs primitive: GURPS attribute modifier (IQ)",
+  "gap": "needs primitive: GURPS attribute modifier (IQ; no approved conversion to the d20 ability-score modifier)",
   "sha256": "ade81cee59735a1411f095b09c067664b3d74fd0841ac0be7aea516d6ac591b7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wish": {
@@ -7066,7 +7066,7 @@
   "sha256": "6313696b36d4e1b5ea2a63abc5188eb1d141cc5d420c3129cedaf4197b981ee6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wither Plant": {
-  "gap": "needs primitive: persistent area of effect",
+  "gap": "needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration)",
   "sha256": "5f2d51aa180c246ab408c54975f7a683f0949051e25cab8b7d1a6b8ed5152d0a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wizard Ear": {

@@ -26,7 +26,7 @@ AEG = "magic_item|Arms and Equipment Guide|"
 ELH = "epic_item|Epic Level Handbook|"
 
 CRIT = "needs primitive: critical-hit damage rider"
-ALIGN = "needs primitive: damage rider limited by target alignment"
+ALIGN = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
 TYPE = "needs primitive: damage rider limited by target type"
 RETALIATE = "needs primitive: damage to a creature that strikes the wearer"
 LINE = "needs primitive: line area"
@@ -50,6 +50,13 @@ def touch(dice, kind, uses=None, charges=None, ranged=None, time="main"):
     if ranged:
         e.update(ranged=True, max_range=ranged, accuracy="$ranged_touch_attack")
     return dict(uses=uses, charges=charges, time=time, effects=[e])
+
+
+def veil(chance, rounds, uses, name, time="main"):
+    """A miss chance on the wearer for ``rounds`` rounds (abilities.CONCEALMENT_MOD)."""
+    e = dict(op="mod", stat="concealment", value=chance, group=f"cx.{name}.concealment")
+    e.update(until="start", turns=1) if rounds == 1 else e.update(until="end", turns=rounds)
+    return dict(uses=uses, time=time, effects=[e])
 
 
 SPECS = {
@@ -146,6 +153,8 @@ SPECS = {
     MIC + "Magebane": dict(weapon=False, gap="needs primitive: modifier limited by target type"),
     MIC + "Psibane": dict(weapon=False, gap="needs primitive: modifier limited by target type"),
     MIC + "Sweeping": dict(weapon=False, gap="needs primitive: trip attempt on a hit"),
+    # The daze itself is abilities.py DAZED; the thrown pearl deals no damage.
+    MIC + "Pearl Of Brain Lock": dict(gap="needs primitive: ranged touch attack without damage"),
     MIC + "Withering": dict(weapon=False),
     MIC + "Gauntlet Of Gruumsh": dict(),
     MIC + "Talon Scepter": dict(),
@@ -199,6 +208,19 @@ SPECS = {
     DMG + "Python": dict(weapon=dict(enhancement=1), omit=["becomes a giant constrictor snake"]),
     DMG + "Viper": dict(omit=["poison for 10 minutes once per day (needs primitive: ability "
                               "damage)"]),
+    # Concealment (abilities.CONCEALMENT_MOD): the blur and displacement spells'
+    # 20% and 50% miss chances.
+    MIC + "Blurring": dict(powers={"Blurring": veil(20, 5, uses=3, time="swift", name="blurring")}),
+    MIC + "Blurring, Greater": dict(gap="needs primitive: an activated power with no daily limit"),
+    MIC + "Displacement": dict(powers={"Displacement": veil(50, 5, uses=1, time="swift",
+                                                            name="displacement")}),
+    MIC + "Torc Of Displacement": dict(
+        powers={"Displace": veil(20, 1, uses=3, time="swift", name="torc_of_displacement")},
+        omit=["2 and 3 charges for 30% and 40% (a power spends one charge)",
+              "activation outside the wearer's turn (immediate action; swift here)"]),
+    DMG + "Cloak of Displacement, Major": dict(
+        powers={"Displacement": veil(50, 15, uses=1, name="cloak_of_displacement_major")},
+        omit=["dividing the 15 rounds a day into shorter activations"]),
     # ---------------------------------------------------------------- AEG
     AEG + "Corrosive": dict(property=dict(riders=[("acid", "1d6")])),
     AEG + "Energy Aura": dict(property=dict(riders=[("$kind", "1d6")])),

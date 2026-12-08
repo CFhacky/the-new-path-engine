@@ -86,7 +86,7 @@ GAP_RULES = [
     (r"checks?\b|ranks?\b|class skill", "needs primitive: skill modifier"),
     (r"fighting defensively|total defense", "needs primitive: fighting defensively or total defense"),
     (r"full attack|full-round action", "needs primitive: full-attack-only option"),
-    (r"\b(holy|unholy|axiomatic|anarchic|chaotic|lawful)\b|alignment", "needs primitive: damage against an alignment"),
+    (r"\b(holy|unholy|axiomatic|anarchic|chaotic|lawful)\b|alignment", "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"),
     (r"times per day|per day|additional (use|time)s?|extra .{0,20}per day", "needs primitive: extra daily uses of a class ability"),
     (r"language|speak|literate|knowledge|lore|follower|cohort|leadership|gold|gp\b|appraise",
      "out of combat: no fight effect"),

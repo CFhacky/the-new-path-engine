@@ -263,13 +263,17 @@ class KernelParity(unittest.TestCase):
             weapon = entry["activation"] == "attack"
             base = hob_sheet if weapon else evoker_sheet
             report = self.compile_sheet(sheet_with(base, label, rule, pools))
-            other = evoker if weapon else hob
+            other = copy.deepcopy(evoker if weapon else hob)
+            if '"alignments"' in json.dumps(rule):
+                # Fixture: the control sheets name no alignment; an alignment-keyed
+                # rule refuses an unaligned target, so the target is given one.
+                other["card"]["alignment"] = "neutral_evil"
             reaction = rule["time"] == "before"
             gap = 5 if weapon or reaction or (rule["effects"][0]["op"] == "check"
                                   and rule["effects"][0]["effects"][0]["op"] == "profile"
                                   and not rule["effects"][0]["effects"][0].get("ranged")) else 10
             state = r.start(
-                [report, copy.deepcopy(other)],
+                [report, other],
                 [dict(id="Holder", team="a", position=[0, 0, 0], speed=30, living=True),
                  dict(id="Other", team="b", position=[gap, 0, 0], speed=30,
                       standard=["Longsword"] if not weapon else ["Quarterstaff"],

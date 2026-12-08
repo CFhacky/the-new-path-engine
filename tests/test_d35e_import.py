@@ -425,7 +425,19 @@ class Modifiers(unittest.TestCase):
         self.assertEqual(ctx.exception.tag, "ability score modifier")
         tags = {r["name"]: r.get("tag") for r in d.convert_conditions()}
         self.assertEqual(tags["Blinded"], "loses Dexterity bonus to AC")
-        self.assertEqual(sum(t is None for t in tags.values()), 10)
+        self.assertEqual(sum(t is None for t in tags.values()), 12)
+
+    def test_dazed_is_no_actions_with_defenses_kept(self):
+        """arcanum sets "no actions" for Dazed, Petrified and Unconscious
+        alike; only Dazed's journal says "no penalty to AC", so only it maps
+        to the engine's dazed modifier."""
+        rule, _ = d.compile_condition("Dazed")
+        self.assertEqual(rule["effects"], [dict(op="mod", stat="dazed", value=1,
+                                                group="arcanum.dazed.dazed", until="encounter")])
+        for name in ("Petrified", "Unconscious"):
+            with self.assertRaises(d.Unsupported) as ctx:
+                d.compile_condition(name)
+            self.assertEqual(ctx.exception.tag, "action restriction")
 
     def test_condition_names_bind_to_engine_state(self):
         scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")

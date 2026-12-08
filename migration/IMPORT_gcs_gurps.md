@@ -87,7 +87,7 @@ Top gap reasons (`python scripts/importers/gcs_gurps.py --markdown` prints the f
 | source: effect only in description (no feature, weapon or other structured field) | 798 |
 | source: no GCS record of this name | 496 |
 | needs primitive: situational modifier | 44 |
-| needs primitive: skill modifier | 43 |
+| needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; GURPS native checks read no modifier) | 43 |
 | source: DR only on optional coverage modifiers (no coverage chosen) | 33 |
 | needs primitive: reaction modifier | 26 |
 | needs primitive: DR against one damage type | 14 |

@@ -39,7 +39,7 @@
 | `DAMAGE_TYPE_MAGICAL` | `untyped` energy (no resistance applies); refused on a touch profile, whose `damage_kind` has no untyped |
 | `EffectHeal` on the caster | `heal` |
 | `EffectAC/Attack/SavingThrow/DamageIncrease` and `Decrease` | `mod` `ac`, `accuracy`, `fort`/`ref`/`will`, `bonus` |
-| `EffectConcealment(n)` | `mod phase n` (the engine's percentage miss chance) |
+| `EffectConcealment(n)` | `mod concealment n` (the engine's concealment miss chance, `abilities.CONCEALMENT_MOD`) |
 | `RADIUS_SIZE_*`, `FeetToMeters(x)` | 5–30 ft by size, x ft |
 | spells.2da `Range` S/M/L | close, medium, long (the 3.5 bands) |
 
