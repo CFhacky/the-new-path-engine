@@ -1,0 +1,64 @@
+{
+  "subject": "Weigher",
+  "lane": "fixture/return-trip",
+  "at": 30,
+  "topics": [
+    "load",
+    "return",
+    "claim"
+  ],
+  "records": [
+    {
+      "at": 10,
+      "event_id": "morning-count",
+      "source": "fixture:loading-entry",
+      "evidence": {
+        "observer": "Weigher",
+        "occurred_at": 10,
+        "topic": "load",
+        "fact": {
+          "basis": "count",
+          "quantity": 9,
+          "noun": "sacks",
+          "descriptors": [
+            "sealed"
+          ],
+          "occasion": "onto the cart that morning"
+        }
+      }
+    },
+    {
+      "at": 20,
+      "event_id": "return-count",
+      "source": "fixture:return-entry",
+      "evidence": {
+        "observer": "Weigher",
+        "occurred_at": 20,
+        "topic": "return",
+        "fact": {
+          "basis": "count",
+          "quantity": 8,
+          "noun": "sacks",
+          "descriptors": [],
+          "occasion": "off the cart on its return"
+        }
+      }
+    },
+    {
+      "at": 25,
+      "event_id": "shortage-claim",
+      "source": "fixture:claim-description",
+      "evidence": {
+        "observer": "Weigher",
+        "occurred_at": 25,
+        "topic": "claim",
+        "fact": {
+          "basis": "report",
+          "attribution": "the dispatch clerk’s shortage claim",
+          "content": "the porter was the last person at the cart"
+        }
+      }
+    }
+  ],
+  "draft": "I counted nine sealed sacks onto the cart that morning. I counted eight sealed sacks off the cart on its return. The porter stole the sack."
+}

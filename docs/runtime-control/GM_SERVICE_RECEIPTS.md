@@ -1,0 +1,9 @@
+# Receipts for an accepted NPC service
+
+Use `run_gm_procedure("local_market", lane, subject, at, facts)` after a player accepts a specific offer and payment is observed. Set `facts.mode` to `settle_accepted_offer`. The existing market stock and deadline lookup is unchanged when mode is omitted. The same request works directly through the JSON-lines `gm-scene` executable with `"op":"local_market"` and `"episodes":[]`.
+
+Copy the dated offer from the earlier exchange. Record the exact service, denomination, price, agent’s commission, promised rebate, and any conditions originally attached to the receipt. Give the acceptance and observed payment their own sources. Conditions are stable identifiers. A later proposed condition can be reported but cannot become a prerequisite by appearing on this turn. The example in [settled_service.json](../../examples/gm_tools/settled_service.json) uses fictional data.
+
+When three silver are paid on the example offer, the result is `receipt_ready`. The name suggested after payment appears in `excluded_new_conditions`. The receipt shows three gross and a one-silver agreed rebate. The tool leaves actual delivery of the receipt, transfer of the rebate, and custody of goods unknown. The GM can let the clerk ask for the customer’s name voluntarily. A clerk can also breach a bargain deliberately, with consequences in play, without retroactively making that breach a term of the purchase.
+
+A genuinely agreed condition waits until a dated, sourced fulfillment record for the same offer is present. Wrong currency, parties, chronology or offer references return an evidence error. A different amount requires review, with no paid-in-full receipt. This mode is a read-only comparison of provided records. It cannot authenticate sources, extract the terms from prose, or ensure a chat client invokes it.
