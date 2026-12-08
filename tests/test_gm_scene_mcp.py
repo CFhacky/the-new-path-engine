@@ -38,6 +38,11 @@ class SceneTransport(unittest.TestCase):
                         for name,facts in index["synthetic_input_examples"].items():
                             result=await call("run_gm_procedure",dict(base,procedure=name,facts=facts))
                             self.assertNotIn("error",result,name)
+                        sale=json.loads((ROOT/"examples/gm_tools/settled_service.json").read_text())
+                        receipt=await call("run_gm_procedure",dict(base,at=14,procedure="local_market",facts=sale))
+                        self.assertEqual(receipt["status"],"receipt_ready")
+                        self.assertEqual(receipt["excluded_new_conditions"],["registry_name"])
+                        self.assertIsNone(receipt["handed_over"])
                         npc=await call("engage_npc",dict(base,role="chandler",area=area))
                         for eid,event in [("meet",npc["proposed_event"]),("cart-return",dict(kind="observation",source="fixture:witness",actor="Arik",domain="cart",observer=base["subject"],basis="firsthand",voluntary=True,costly=True,helped=True))]:
                             args=dict(base,event_id=eid,event=event);prev=await call("remember_scene",args)

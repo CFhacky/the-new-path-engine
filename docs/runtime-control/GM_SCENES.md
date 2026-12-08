@@ -1,5 +1,7 @@
 # On-demand GM decisions
 
+For a paid hire, see [Receipts for an accepted NPC service](GM_SERVICE_RECEIPTS.md). The existing local market procedure can compare a proposed receipt against what the player accepted.
+
 Use the existing GM stdio server. Its sixteen MCP tools include five for in-scene use. The same names with hyphens are CLI commands. The Rust executable evaluates decisions. A Python adapter owns the local SQLite journal and MCP transport.
 
 ## Start and verify

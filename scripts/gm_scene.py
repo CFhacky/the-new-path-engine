@@ -19,7 +19,7 @@ PROCEDURES = {
     "site_feature": "A specific trap or keyed feature is examined or acted upon.",
     "encounter_review": "Encounter circumstances change, or a played objective is resolved.",
     "item_conflict": "A perceived action could violate a specific item's recorded demand.",
-    "local_market": "A buyer names the goods, quantity and deadline.",
+    "local_market": "A buyer names goods, quantity and deadline, or accepts a service. Use facts.mode=settle_accepted_offer to check paid receipts against the accepted terms.",
     "item_work": "An item is examined, commissioned, or reviewed for completion.",
     "social_advancement": "A risky request or actual training commitment occurs.",
 }

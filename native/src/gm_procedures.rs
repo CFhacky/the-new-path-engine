@@ -321,6 +321,8 @@ pub(super) fn run(x: &V) -> R {
                 json!({"status":"contest due","wielder":s(q,"wielder")?,"wielder_test":s(q,"wielder_test")?,"item_test":s(q,"item_test")?,"duration_rule":s(q,"duration_rule")?,"handoff":"resolve_rule"})
             }
         }
+        "local_market" if q["mode"] == "settle_accepted_offer" => super::settlement::preview(q, now)?,
+        "local_market" if !q["mode"].is_null() => return Err("Unknown local_market mode".into()),
         "local_market" => {
             let qty = n(q, "quantity")?;
             let stock = n(q, "stock")?;

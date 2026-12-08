@@ -5,6 +5,8 @@ use std::io::{self, BufRead};
 mod deliberation;
 #[path = "../gm_procedures.rs"]
 mod procedures;
+#[path = "../gm_settlement.rs"]
+mod settlement;
 type R = Result<V, String>;
 fn s<'a>(v: &'a V, k: &str) -> Result<&'a str, String> {
     v[k].as_str()
