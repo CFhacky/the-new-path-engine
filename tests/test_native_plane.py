@@ -156,7 +156,7 @@ class KernelPlane(unittest.TestCase):
         self.assertEqual(state["actors"][1]["plane"], "abyss")
         self.assertTrue(any(e.get("effect") == "energy" and e.get("target") == 1 for e in log["events"]))
 
-    def test_unseen_hit_across_planes_is_unsupported(self):
+    def test_unseen_hit_across_planes_reveals_the_attacker(self):
         strike = {"Banish and Strike": dict(time="main", effects=[
             dict(FORCED, bypass_protection="dark_prince_mass_teleport"),
             dict(op="profile", accuracy=100, dice="1d6")])}
@@ -172,12 +172,10 @@ class KernelPlane(unittest.TestCase):
             state["order"] = [0, 1]
             state = retained(state, [plan])
             _, log = r.step(copy.deepcopy(state), plan)
-            if any("pinpointed" in e or "sensed" in e for e in log["events"]):
-                seen += 1
-                with self.subTest(seed=seed):
-                    self.unsupported(state, plan, "unseen attacker struck")
-            else:
-                # Defended or missed: no reveal, and the turns agree.
+            # abilities.struck: the hit fixes the unseen attacker for the
+            # creature struck; defended or missed, nothing is revealed.
+            seen += any("pinpointed" in e or "sensed" in e for e in log["events"])
+            with self.subTest(seed=seed):
                 self.parity(state, [plan])
         self.assertTrue(seen)
 

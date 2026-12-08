@@ -243,7 +243,6 @@ class KernelTurn(unittest.TestCase):
         cases = [
             # The reference refuses with an interpreter-specific message.
             (state, {"move": [5, 0]}, "route point other than three numbers"),
-            (dict(state, zones=[]), {}, "state key zones"),
             # Without a tape the kernel rolls the reference's seeded dice
             # (test_native_seeded); a tape that is not a list is refused.
             (dict(state, tape={}), {}, "dice without a retained tape"),
@@ -1315,7 +1314,7 @@ class KernelInjury(unittest.TestCase):
             (lambda s: s.__setitem__("stun_duration", "later"), "stun duration"),
             (mod(stat="invisible"), "modifier stat invisible"),
             (mod(stat="speed"), "modifier stat speed"),
-            (mod(group="faerie fire", stat="ac"), "modifier group faerie fire"),
+            (mod(group="invisibility", stat="ac"), "modifier group invisibility"),
             (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),
             (unit(spent="Longsword"), "spent abilities"),
             (unit(cool={"Longsword": "soon"}), "cooldowns"),
