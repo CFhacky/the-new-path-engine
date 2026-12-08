@@ -86,6 +86,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 - [x] Exercise scoped spatial terrain, visibility, equipment, forms, Ready and interrupts.
 - [ ] Verify shared-body ownership, sustained effects, summons and independent participants across the required fixtures. Summon Monster I arrival, order, duration, failure and expiry are verified on the control fixtures ([controls](CONTROL_FIXTURES.md)). Summons in the campaign fixtures, templates and dismissal remain open.
 - [ ] Reproduce the full Retsu and dragon encounters using the shared resolver without their historical controllers. The existing four archived replays provide evidence of bounded reproduction. [Replays](../REPLAYS.md)
+  - Progress (8 December 2026, Retsu fresh run): Retsu now has her own sheet, Key 2 from her NPC page with source receipts. Values the page marks pending are used as written and labelled. `migration/encounter_repro.py` plays the encounter from its archived round-three entry with both sides' own sheets and adaptive policies, no archived plan, on Python and the kernel turn. Against the archived endpoint on seeds 5000–5023: Retsu falls on 24 of 24, Arik is untouched on 20 of 24, and Retsu never heals (archive: once). On the archived dice the fresh run diverges after 1 of 230 faces. Still open: the Aspect and its shared hit points, Arik's operation sheet, Retsu's Air Walk and Spiritual Weapon, and both dragon encounters. [Replays](../REPLAYS.md#fresh-runs-without-the-historical-controllers)
 
 ## Milestone 5 — Character translation
 
