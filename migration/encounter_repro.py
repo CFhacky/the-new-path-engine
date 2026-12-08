@@ -80,7 +80,7 @@ DRAGON_ARCHIVED = dict(
 )
 DRAGON_GAP = 140
 DRAGON_OMITTED = [
-    "the dragon's breath, crush, tail sweep, frightful presence, spells (time stop, haste, mirror image, true seeing, spell turning, forcecage) and spell-like abilities",
+    "the breath weapon's 1d4-round recharge (one breath per encounter), crush, tail sweep, frightful presence, spells (time stop, haste, mirror image, true seeing, spell turning, forcecage) and spell-like abilities",
     "Arik's 196-HP F002 sheet with Storm Form and Tempest drawn: the fresh run uses the compiled measured card",
     "flight, altitude, Hover and Flyby Attack; distance is along one line",
     "the archived adapter's defense bounds, reduced Dodge and deferred injury",
