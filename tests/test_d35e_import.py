@@ -170,6 +170,97 @@ class KernelParity(unittest.TestCase):
         finally:
             tmp.unlink(missing_ok=True)
 
+    def test_feats_and_buffs_match_on_the_kernel(self):
+        """Each converted feat or active buff is held by both units: its
+        modifiers bear on the hobgoblin's attack and the evoker's defense."""
+        sheets = [json.loads((CONTROLS / n).read_text(encoding="utf8"))
+                  for n in ("evoker.json", "hobgoblin-warrior.json")]
+        tmp = [ROOT / "tests" / f"_d35e_unit{k}.json" for k in range(2)]
+        try:
+            for pack_name, convert in (("feats", d.convert_feats),
+                                       ("commonbuffs", d.convert_buffs)):
+                for item in convert():
+                    if item["status"] != "converted":
+                        continue
+                    for sheet, path in zip(sheets, tmp):
+                        sheet = copy.deepcopy(sheet)
+                        sheet["abilities"]["D35E " + item["name"]] = {
+                            "d35e": item["name"], "pack": pack_name, "params": item["params"]}
+                        path.write_text(json.dumps(sheet), encoding="utf8")
+                    reports = [characters.compile_files([p]) for p in tmp]
+                    for report in reports:
+                        self.assertTrue(report["ready"], report["errors"])
+                    for seed in range(3):
+                        with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
+                            state = r.start(
+                                copy.deepcopy(reports),
+                                [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+                                      living=True,
+                                      dodge_override=dict(value=0, label="fixture: no Dodge")),
+                                 dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                      standard=["Longsword"])],
+                                seed, scoped=True,
+                            )
+                            state["order"] = [1, 0]
+                            for u in state["units"]:
+                                u["native"]["hp"] = 60
+                                groups = {m["group"] for m in u["mods"]}
+                                self.assertTrue(any(g.startswith("d35e.") for g in groups))
+                            _, live = r.step(copy.deepcopy(state), {})
+                            state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+                            a, la = r.step(copy.deepcopy(state), {})
+                            with bridge.native(self.exe, "replay"):
+                                b, lb = bridge.turn(copy.deepcopy(state), {})
+                            self.assertEqual(dumps(la), dumps(lb))
+                            self.assertEqual(dumps(a), dumps(b))
+        finally:
+            for p in tmp:
+                p.unlink(missing_ok=True)
+
+
+class Report(unittest.TestCase):
+    def test_import_report_matches_the_converter(self):
+        text = (ROOT / "migration" / "D35E_IMPORT.md").read_text(encoding="utf8")
+        start = text.index("<!-- generated: python scripts/d35e_import.py --markdown -->")
+        body = text[text.index("\n", start) + 1:text.index("<!-- end generated -->")]
+        expected = d.markdown({name: f() for name, f in sorted(d.CONVERTERS.items())})
+        self.assertEqual(body.rstrip("\n"), expected)
+
+
+class Modifiers(unittest.TestCase):
+    def test_feat_changes_become_encounter_modifiers(self):
+        rule, receipt = d.compile_modifier("feats", "Epic Reflexes")
+        self.assertEqual(rule, dict(time="initial", effects=[
+            dict(op="mod", stat="ref", value=4, group="d35e.epic reflexes.ref",
+                 until="encounter")]))
+        self.assertEqual(receipt["activation"], "passive")
+
+    def test_buff_formulas_read_the_caster_level(self):
+        rule, _ = d.compile_modifier("commonbuffs", "Barkskin", level=12)
+        self.assertEqual(rule["effects"][0]["value"], 5)
+        rule, _ = d.compile_modifier("commonbuffs", "Shield of Faith", level=12)
+        self.assertEqual(rule["effects"][0]["value"], 4)
+
+    def test_gaps_are_named(self):
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_modifier("feats", "Improved Initiative")
+        self.assertEqual(ctx.exception.tag, "initiative modifier")
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_modifier("feats", "Power Attack")
+        self.assertEqual(ctx.exception.tag, d.PROSE)
+
+    def test_condition_names_bind_to_engine_state(self):
+        scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")
+                          for n in ("roster.py", "abilities.py"))
+        kernel_src = (ROOT / "native" / "src" / "turn.rs").read_text(encoding="utf8")
+        results = d.convert_conditions()
+        self.assertEqual(len(results), 38)
+        for x in results:
+            if x["status"] == "converted":
+                state = x["receipt"]["engine_state"]
+                self.assertIn('"' + state + '"', scripts, x["name"])
+                self.assertIn('"' + state + '"', kernel_src, x["name"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -58,9 +58,7 @@ def coverage(rows):
         if (
             status in ("needs_adapter", "missing_full_text")
             and edition == "35"
-            and family == "spell"
-            and row.get("book") == "SRD 3.5"
-            and identity in d35e_import.converted_spells()
+            and d35e_import.codex_converted(family, row.get("book"), name)
         ):
             # Executable through the vendored D35E record (scripts/d35e_import.py).
             status = "d35e_converted"

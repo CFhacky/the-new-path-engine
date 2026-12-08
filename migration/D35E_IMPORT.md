@@ -37,37 +37,73 @@ All 18 converted spells match. The test also runs in the Windows kernel workflow
 
 `scripts/corpus_coverage.py` reports a converted spell as `d35e_converted` when its D&D 3.5 `SRD 3.5` Codex spell row had no adapter. `scripts/codex_bindings.py` offers the same spells as bind candidates when a sheet lists the feature and supplies cast parameters. It requires exactly one matching SRD 3.5 spell row, and existing adapters keep priority.
 
-All 18 converted spells match exactly one registry row. Nine of them were not executable before: Barkskin, Divine Favor, Fireball, Heal, Mage Armor, Resistance, Scorching Ray, Shield and Shield of Faith. The other nine already had SRD adapters and now have a second, agreeing source. The checked-in registry's 3.5 spell family now reads 19 source matches, 9 D35E conversions, 577 rows awaiting an adapter and 1,264 rows without full text.
+All 18 converted spells match exactly one registry row. Nine of them were not executable before: Barkskin, Divine Favor, Fireball, Heal, Mage Armor, Resistance, Scorching Ray, Shield and Shield of Faith. The other nine already had SRD adapters and now have a second, agreeing source. Five Epic Level Handbook feat rows also become executable through converted D35E feats (see below). The checked-in registry's 3.5 spell family now reads 19 source matches, 9 D35E conversions, 577 rows awaiting an adapter and 1,264 rows without full text.
+
+## Feats, common buffs and conditions
+
+A feat's or common buff's `changes` become an `initial` rule of `mod` effects lasting the encounter. A buff formula that reads `@item.level` takes the record's own level, or the sheet's `level` parameter. A sheet opts in explicitly:
+
+    "Epic Reflexes": {"d35e": "Epic Reflexes", "pack": "feats"},
+    "Barkskin (active)": {"d35e": "Barkskin", "pack": "commonbuffs", "params": {"level": 12}}
+
+Feats are never bound automatically. A sheet's saves and AC may already include a feat, and binding it again would count it twice. Coverage counts the five epic feats that the Codex lists under the Epic Level Handbook. The SRD saves feats already had adapters.
+
+Common buffs are the state a spell leaves behind, not the spell itself, so they do not bind to Codex spell rows. D35E data is taken as it stands. For example, its "Guidance - Skill Bonus" buff records a save bonus.
+
+The parity test gives each converted feat and buff to both the evoker and the hobgoblin, then plays the hobgoblin's opening attack on both engines.
+
+D35E conditions are journal pages with no structured payload. Seven are bound by name to the engine state that already represents them: `flat_footed`, `prone`, `staggered`, `stun`, `unconscious`, `invisible` and the `hold` grapple. A test checks that each key exists in both the Python reference and native/src/turn.rs. This is a name binding, not a proof of every clause of the condition. The other 31 conditions are listed after the ranked table.
 
 ## Results
 
-Regenerate the tables with `python scripts/d35e_import.py --markdown`.
+The tables between the generated markers come from `python scripts/d35e_import.py --markdown`. A test fails when they drift from the converter.
 
 A **source gap** is an entry whose effect exists only in the description. D35E carries no structured payload for it, so no engine primitive would unlock it without reading prose. An **engine gap** is a structured field with no engine operation. Each failing entry is tagged with the first gap it hits, so unlocking a primitive can expose a later one.
 
+<!-- generated: python scripts/d35e_import.py --markdown -->
 | Pack | Entries | Converted | Source gap | Engine gap |
 |---|---:|---:|---:|---:|
+| commonbuffs | 37 | 17 | 0 | 20 |
+| conditions | 38 | 7 | 0 | 31 |
+| feats | 388 | 9 | 358 | 21 |
 | spells | 673 | 18 | 605 | 50 |
 
 | Rank | Missing primitive | Entries blocked | Examples |
 |---:|---|---:|---|
-| 1 | buff on an ally at range | 11 | Bane; Bear's Endurance, Mass; Bless; Bull's Strength, Mass |
-| 2 | damage type negative energy | 8 | Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass; Inflict Light Wounds |
-| 3 | ability score modifier | 7 | Bear's Endurance; Bull's Strength; Cat's Grace; Eagle's Splendor |
-| 4 | damage over a duration | 7 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
-| 5 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
-| 6 | untyped damage | 4 | Disintegrate; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
-| 7 | damage type negative levels | 2 | Energy Drain; Enervation |
-| 8 | buff level formula | 1 | Aid |
-| 9 | damage type fire/divine | 1 | Flame Strike |
-| 10 | damage type positive energy | 1 | Disrupt Undead |
-| 11 | duration ending on first use | 1 | Guidance |
-| 12 | multiple damage parts | 1 | Ice Storm |
-| 13 | ranged healing of allies | 1 | Heal, Mass |
-| 14 | skill modifier | 1 | Heroism |
+| 1 | ability score modifier | 20 | Augmented Summon; Bear's Endurance; Bear's Endurance; Bull's Strength |
+| 2 | skill modifier | 15 | Acrobatic; Agile; Alertness; Animal Affinity |
+| 3 | buff on an ally at range | 11 | Bane; Bear's Endurance, Mass; Bless; Bull's Strength, Mass |
+| 4 | damage type negative energy | 8 | Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass; Inflict Light Wounds |
+| 5 | damage over a duration | 7 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
+| 6 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
+| 7 | hit point modifier | 4 | Aid; Epic Toughness; Toughness; Virtue |
+| 8 | untyped damage | 4 | Disintegrate; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
+| 9 | damage type negative levels | 2 | Energy Drain; Enervation |
+| 10 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
+| 11 | speed modifier | 2 | Burst; Speed of Thought |
+| 12 | buff level formula | 1 | Aid |
+| 13 | damage type fire/divine | 1 | Flame Strike |
+| 14 | damage type positive energy | 1 | Disrupt Undead |
+| 15 | duration ending on first use | 1 | Guidance |
+| 16 | fast healing | 1 | Fast Healing |
+| 17 | formula syntax | 1 | Surging Euhporia |
+| 18 | grapple modifier | 1 | Improved Grapple |
+| 19 | multiple damage parts | 1 | Ice Storm |
+| 20 | power points | 1 | Wild Talent |
+| 21 | ranged healing of allies | 1 | Heal, Mass |
+| 22 | spell resistance modifier | 1 | Improved Spell Resistance |
+| 23 | turn undead | 1 | Extra Turning |
 
-Converted and kernel-checked: Acid Splash, Barkskin, Burning Hands, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Divine Favor, Fireball, Heal, Mage Armor, Ray of Frost, Resistance, Scorching Ray, Shield, Shield of Faith.
+Converted commonbuffs: Bane, Barkskin, Bless, Divine Favor, Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Haste, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Mage Armor, Resistance, Shield, Shield of Faith, Slow.
 
+Conditions bound to engine state: Flat-Footed, Grappling, Invisible, Prone, Staggered, Stunned, Unconscious.
+
+Conditions with no engine state: Ability Damaged, Ability Drained, Blinded, Blown Away, Checked, Confused, Cowering, Dazed, Dazzled, Dead, Deafened, Disabled, Dying, Energy Drained, Entangled, Exhausted, Fascinated, Fatigued, Frightened, Helpless, Incorporeal, Knocked Down, Nauseated, Panicked, Paralyzed, Petrified, Pinned, Shaken, Sickened, Stable, Turned.
+
+Converted feats: Armor Skin, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Fortitude, Improved Natural Armor, Iron Will, Lightning Reflexes.
+
+Converted spells: Acid Splash, Barkskin, Burning Hands, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Divine Favor, Fireball, Heal, Mage Armor, Ray of Frost, Resistance, Scorching Ray, Shield, Shield of Faith.
+<!-- end generated -->
 
 ## Reading the spell numbers
 
