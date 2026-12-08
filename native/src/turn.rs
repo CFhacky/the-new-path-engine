@@ -279,19 +279,80 @@ fn py_repr(v: &Value) -> String {
         Value::Null => "None".into(),
         Value::Bool(b) => (if *b { "True" } else { "False" }).into(),
         Value::Number(n) => match n.as_f64() {
-            Some(f) if n.is_f64() && f.fract() == 0.0 && f.abs() < 1e16 => format!("{f:.1}"),
+            Some(f) if n.is_f64() => py_float(f),
             _ => n.to_string(),
         },
-        Value::String(s) => format!("'{}'", s.replace('\\', "\\\\").replace('\'', "\\'")),
+        Value::String(s) => py_str_repr(s),
         Value::Array(a) => format!("[{}]", a.iter().map(py_repr).collect::<Vec<_>>().join(", ")),
         Value::Object(m) => format!(
             "{{{}}}",
             m.iter()
-                .map(|(k, v)| format!("'{}': {}", k, py_repr(v)))
+                .map(|(k, v)| format!("{}: {}", py_str_repr(k), py_repr(v)))
                 .collect::<Vec<_>>()
                 .join(", ")
         ),
     }
+}
+
+/// Python `repr(float)`: the shortest round-trip digits, fixed notation
+/// while the decimal point falls within 16 digits, else `1e+16` / `1.5e-05`.
+fn py_float(f: f64) -> String {
+    if f.is_nan() {
+        return "nan".into();
+    }
+    if f.is_infinite() {
+        return (if f < 0.0 { "-inf" } else { "inf" }).into();
+    }
+    let sign = if f.is_sign_negative() { "-" } else { "" };
+    // Rust's `{:e}` prints the same shortest round-trip digits as CPython.
+    let sci = format!("{:e}", f.abs());
+    let (mantissa, exp) = sci.split_once('e').unwrap_or((&sci, "0"));
+    let digits: String = mantissa.chars().filter(|c| *c != '.').collect();
+    let exp: i32 = exp.parse().unwrap_or(0);
+    if digits == "0" {
+        return format!("{sign}0.0");
+    }
+    let decpt = exp + 1;
+    if -4 < decpt && decpt <= 16 {
+        let body = if decpt <= 0 {
+            format!("0.{}{}", "0".repeat((-decpt) as usize), digits)
+        } else if decpt as usize >= digits.len() {
+            format!("{}{}.0", digits, "0".repeat(decpt as usize - digits.len()))
+        } else {
+            format!("{}.{}", &digits[..decpt as usize], &digits[decpt as usize..])
+        };
+        format!("{sign}{body}")
+    } else {
+        let head = if digits.len() > 1 { format!("{}.{}", &digits[..1], &digits[1..]) } else { digits };
+        let e = decpt - 1;
+        format!("{sign}{head}e{}{:02}", if e < 0 { '-' } else { '+' }, e.abs())
+    }
+}
+
+/// Python `repr(str)`: single quotes unless the text holds a single quote
+/// and no double quote; backslash, the quote and control characters escaped.
+fn py_str_repr(s: &str) -> String {
+    let q = if s.contains('\'') && !s.contains('"') { '"' } else { '\'' };
+    let mut out = String::with_capacity(s.len() + 2);
+    out.push(q);
+    for c in s.chars() {
+        match c {
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if c == q => {
+                out.push('\\');
+                out.push(c);
+            }
+            c if (c as u32) < 0x20 || (0x7f..0xa0).contains(&(c as u32)) => {
+                out.push_str(&format!("\\x{:02x}", c as u32))
+            }
+            c => out.push(c),
+        }
+    }
+    out.push(q);
+    out
 }
 
 /// Python `str`.
@@ -398,15 +459,54 @@ fn dist(a: P, b: P) -> f64 {
 }
 
 /// roster.range_entry: earliest fraction of a→b within `radius` of `centre`.
-fn range_entry(a: P, b: P, centre: P, radius: Option<f64>) -> Option<f64> {
+/// Which coordinates of a point are JSON integers (Python ints).
+fn kinds(v: &Value) -> [bool; 3] {
+    let k = |c: usize| v.get(c).is_some_and(is_int);
+    [k(0), k(1), k(2)]
+}
+
+/// Python 3.12+'s builtin `sum` over ints (`true`) and floats: the int
+/// prefix exactly, the first float added plainly, then Neumaier compensation
+/// for each further float while ints are added plainly.
+fn pysum(items: &[(f64, bool)]) -> f64 {
+    let mut k = 0;
+    let mut whole = 0.0f64;
+    while k < items.len() && items[k].1 {
+        whole += items[k].0;
+        k += 1;
+    }
+    if k == items.len() {
+        return whole;
+    }
+    let (mut f, mut c) = (whole + items[k].0, 0.0f64);
+    for &(x, int) in &items[k + 1..] {
+        if int {
+            f += x;
+            continue;
+        }
+        let t = f + x;
+        c += if f.abs() >= x.abs() { (f - t) + x } else { (x - t) + f };
+        f = t;
+    }
+    if c != 0.0 && c.is_finite() {
+        f += c;
+    }
+    f
+}
+
+/// roster.range_entry; `ka`, `kb`, `kc` mark the integer coordinates of
+/// `a`, `b` and `centre`, which decide how Python's `sum` adds.
+fn range_entry(a: P, b: P, centre: P, radius: Option<f64>, ka: [bool; 3], kb: [bool; 3], kc: [bool; 3]) -> Option<f64> {
     let Some(radius) = radius else {
         return Some(0.0);
     };
     let d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     let f = [a[0] - centre[0], a[1] - centre[1], a[2] - centre[2]];
-    let aa = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
-    let bb = 2.0 * (f[0] * d[0] + f[1] * d[1] + f[2] * d[2]);
-    let cc = (f[0] * f[0] + f[1] * f[1] + f[2] * f[2]) - radius * radius;
+    let dk = [ka[0] && kb[0], ka[1] && kb[1], ka[2] && kb[2]];
+    let fk = [ka[0] && kc[0], ka[1] && kc[1], ka[2] && kc[2]];
+    let aa = pysum(&[0, 1, 2].map(|c| (d[c] * d[c], dk[c])));
+    let bb = 2.0 * pysum(&[0, 1, 2].map(|c| (f[c] * d[c], fk[c] && dk[c])));
+    let cc = pysum(&[0, 1, 2].map(|c| (f[c] * f[c], fk[c]))) - radius * radius;
     if cc <= 1e-9 {
         return Some(0.0);
     }
@@ -422,7 +522,7 @@ fn range_entry(a: P, b: P, centre: P, radius: Option<f64>) -> Option<f64> {
 }
 
 /// terrain.interval for a reach sphere (its bounding box plus the radius).
-fn sphere_interval(a: P, b: P, centre: P, radius: f64) -> Option<(f64, f64)> {
+fn sphere_interval(a: P, b: P, centre: P, radius: f64, ka: [bool; 3], kb: [bool; 3]) -> Option<(f64, f64)> {
     let (mut lo, mut hi) = (0.0f64, 1.0f64);
     for c in 0..3 {
         let (x, y, l, h) = (a[c], b[c], centre[c] - radius, centre[c] + radius);
@@ -443,9 +543,10 @@ fn sphere_interval(a: P, b: P, centre: P, radius: f64) -> Option<(f64, f64)> {
     let mid = |c: usize| ((centre[c] - radius) + (centre[c] + radius)) / 2.0;
     let delta = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
     let offset = [a[0] - mid(0), a[1] - mid(1), a[2] - mid(2)];
-    let aa = delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2];
-    let bb = delta[0] * offset[0] + delta[1] * offset[1] + delta[2] * offset[2];
-    let cc = (offset[0] * offset[0] + offset[1] * offset[1] + offset[2] * offset[2]) - radius * radius;
+    // terrain.interval: the midpoint is a float, so only aa can sum ints.
+    let aa = pysum(&[0, 1, 2].map(|c| (delta[c] * delta[c], ka[c] && kb[c])));
+    let bb = pysum(&[0, 1, 2].map(|c| (delta[c] * offset[c], false)));
+    let cc = pysum(&[0, 1, 2].map(|c| (offset[c] * offset[c], false))) - radius * radius;
     if aa == 0.0 {
         return (cc <= 0.0).then_some((lo, hi));
     }
@@ -460,11 +561,11 @@ fn sphere_interval(a: P, b: P, centre: P, radius: f64) -> Option<(f64, f64)> {
 
 /// terrain.crossed_reach_exit: the fraction where a segment that starts and
 /// ends outside a reach sphere leaves it.
-fn crossed_reach_exit(start: P, end: P, centre: P, reach: f64) -> Option<f64> {
+fn crossed_reach_exit(start: P, end: P, centre: P, reach: f64, ks: [bool; 3], ke: [bool; 3]) -> Option<f64> {
     if reach <= 0.0 || dist(start, centre).min(dist(end, centre)) <= reach {
         return None;
     }
-    let (lo, hi) = sphere_interval(start, end, centre, reach)?;
+    let (lo, hi) = sphere_interval(start, end, centre, reach, ks, ke)?;
     (hi - lo > 1e-10).then_some(hi)
 }
 
@@ -2042,8 +2143,8 @@ impl Turn {
             }
         }
         if let Some(main) = plan.get("main").and_then(Value::as_str) {
-            if self.rule(i, main).get("full_round") == Some(&json!(true))
-                && ["move", "path", "retrieve", "exit"].iter().any(|k| plan.contains_key(*k))
+            if self.rule(i, main).get("full_round").is_some_and(truthy)
+                && ["move", "stride", "toward", "path", "shadow", "exit", "retrieve"].iter().any(|k| plan.contains_key(*k))
             {
                 return reject("full-round casting excludes movement");
             }
@@ -2395,11 +2496,13 @@ impl Turn {
         let mine: Vec<&Value> = self.events.iter().filter(|e| e.get("actor") == Some(&json!(i))).collect();
         let fired: Vec<String> =
             mine.iter().filter_map(|e| e.get("ability").and_then(Value::as_str).map(String::from)).collect();
-        let feet: f64 = mine
-            .iter()
-            .filter(|e| e.get("move").is_some())
-            .map(|e| e.get("feet").and_then(Value::as_f64).unwrap_or(0.0))
-            .sum();
+        let feet = pysum(
+            &mine
+                .iter()
+                .filter(|e| e.get("move").is_some())
+                .map(|e| e.get("feet").map_or((0.0, true), |f| (f.as_f64().unwrap_or(0.0), is_int(f))))
+                .collect::<Vec<_>>(),
+        );
         let feet_json = if mine.iter().filter(|e| e.get("move").is_some()).all(|e| e.get("feet").map_or(true, is_int)) {
             json!(feet as i64)
         } else {
@@ -2769,12 +2872,14 @@ impl Turn {
                     None => return unsupported("route point other than three numbers"),
                 }
             }
-            let mut route_distance = 0.0;
+            // roster: sum(terrain.cost(...)), every cost a float.
+            let mut costs = Vec::new();
             let mut prev = self.pos(i);
             for &p in &points {
-                route_distance += dist(prev, p);
+                costs.push((dist(prev, p), false));
                 prev = p;
             }
+            let route_distance = pysum(&costs);
             let order = plan.get("tumble_order").cloned().unwrap_or(json!([]));
             let names: Option<Vec<usize>> = order
                 .as_array()
@@ -2804,6 +2909,7 @@ impl Turn {
                     return reject("expected finite [x,y,z]");
                 }
                 let start = self.pos(i);
+                let kinds_se = (kinds(&self.s["actors"][i]["position"]), kinds(dest));
                 let fly = end[2] != 0.0 || start[2] != 0.0;
                 let speed = self.travel(i, fly);
                 let feet = dist(start, end);
@@ -2822,12 +2928,12 @@ impl Turn {
                             return Ok(true);
                         }
                     }
-                    if self.crossed_threats(i, start, end, &mut provoked, tumble)? {
+                    if self.crossed_threats(i, start, end, kinds_se, &mut provoked, tumble)? {
                         self.moved = true;
                         return Ok(true);
                     }
                 }
-                if self.s.get("timeline").is_some() && feet != 0.0 && self.ready_crossing(i, start, end)? {
+                if self.s.get("timeline").is_some() && feet != 0.0 && self.ready_crossing(i, start, end, kinds_se)? {
                     return Ok(true);
                 }
                 self.s["actors"][i]["position"] = dest.clone();
@@ -3200,13 +3306,21 @@ impl Turn {
     }
 
     /// roster.Turn.crossed_threats for an ordinary (non-Tumble) segment.
-    fn crossed_threats(&mut self, mover: usize, start: P, end: P, provoked: &mut Vec<usize>, tumble: bool) -> R<bool> {
+    fn crossed_threats(
+        &mut self,
+        mover: usize,
+        start: P,
+        end: P,
+        (ks, ke): ([bool; 3], [bool; 3]),
+        provoked: &mut Vec<usize>,
+        tumble: bool,
+    ) -> R<bool> {
         let mut times: Vec<(usize, f64)> = Vec::new();
         for enemy in self.enemies(mover) {
             if provoked.contains(&enemy) {
                 continue;
             }
-            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), self.reach(enemy)) {
+            if let Some(f) = crossed_reach_exit(start, end, self.pos(enemy), self.reach(enemy), ks, ke) {
                 times.push((enemy, f));
             }
         }
@@ -3240,7 +3354,7 @@ impl Turn {
 
     /// roster.Turn.ready_crossing: fire a movement Ready where the mover
     /// first comes within its range. True when the movement is interrupted.
-    fn ready_crossing(&mut self, i: usize, start: P, end: P) -> R<bool> {
+    fn ready_crossing(&mut self, i: usize, start: P, end: P, (ks, ke): ([bool; 3], [bool; 3])) -> R<bool> {
         let mut fired: Vec<String> = Vec::new();
         loop {
             let mut best: Option<(f64, String)> = None;
@@ -3256,7 +3370,7 @@ impl Turn {
                     continue;
                 }
                 let within = h.get("within").and_then(Value::as_f64);
-                if let Some(t) = range_entry(start, end, self.pos(j), within) {
+                if let Some(t) = range_entry(start, end, self.pos(j), within, ks, ke, kinds(&self.s["actors"][j]["position"])) {
                     if t < 1.0 && best.as_ref().map_or(true, |(b, _)| t < *b) {
                         best = Some((t, key.clone()));
                     }
@@ -3333,18 +3447,31 @@ impl Turn {
                 continue;
             }
             self.bind(i, j);
+            // roster.before_action: the readied action resolves in a manual
+            // window with no recovery lock; both are restored afterwards.
+            let saved = (
+                std::mem::replace(&mut self.window, Map::from_iter([("manual".to_string(), json!(true))])),
+                std::mem::replace(&mut self.lock, false),
+                std::mem::replace(&mut self.pending_recovery, false),
+            );
             let action = held["action"].as_str().unwrap_or("").to_string();
-            if self.eligible(j, &action, true)?.is_some() {
-                self.rebind(i, original);
+            let fired = match self.eligible(j, &action, true)? {
+                Some(_) => false,
+                None => {
+                    let interrupt = self.clock(json!({"op": "interrupt", "actor": key, "event": name}))?;
+                    self.event(json!({ "interrupt": interrupt }));
+                    if let Some(h) = self.s["held"].as_object_mut() {
+                        h.remove(&key);
+                    }
+                    self.fire(j, "main", Some(json!(action)))?;
+                    true
+                }
+            };
+            (self.window, self.lock, self.pending_recovery) = saved;
+            self.rebind(i, original);
+            if !fired {
                 continue;
             }
-            let interrupt = self.clock(json!({"op": "interrupt", "actor": key, "event": name}))?;
-            self.event(json!({ "interrupt": interrupt }));
-            if let Some(h) = self.s["held"].as_object_mut() {
-                h.remove(&key);
-            }
-            self.fire(j, "main", Some(json!(action)))?;
-            self.rebind(i, original);
             let gone = original.map_or(true, |o| !self.present(o));
             if self.done() || !self.present(i) || self.disabled(i) || gone {
                 self.event(json!({"cancelled": name, "actor": i}));
@@ -4326,7 +4453,7 @@ impl Turn {
                     let score = self.s["score"][i].as_i64().unwrap_or(0);
                     self.s["score"][i] = json!(score + 1);
                 }
-                let crit_immune = self.nb(j, "critical_immune") || self.form(j).get("critical_immune") == Some(&json!(true));
+                let crit_immune = self.nb(j, "critical_immune") || truthy(&self.form(j)["critical_immune"]);
                 if self.ni(j, "hp") <= 0 && !crit_immune {
                     let table = self.critical_table(j, value)?;
                     self.event(json!({"location": table["location"], "severity": table["severity_d6"],
@@ -4719,7 +4846,7 @@ impl Turn {
     /// One slot of abilities.Turn.profile. False ends the profile.
     #[allow(clippy::too_many_arguments)]
     fn swing(&mut self, i: usize, j: usize, e: &Value, slot: usize, delta: i64, opportunity: bool, applied: &mut bool) -> R<bool> {
-        let truthy = |v: Option<&Value>| v.is_some_and(|v| !matches!(v, Value::Null | Value::Bool(false)) && v != &json!(0));
+        let truthy = |v: Option<&Value>| v.is_some_and(crate::turn::truthy);
         let ranged = e.get("ranged") == Some(&json!(true));
         let amount = match e.get("_cleave_exchange") {
             Some(x) => x.as_i64().unwrap_or(0),
@@ -4902,7 +5029,10 @@ impl Turn {
             return reject("deceptive must be a negative multiple of 4, e.g. -4, -8");
         }
         let deceptive_bonus = deceptive.abs() / 4 * 2;
-        let crit_immune = self.nb(j, "critical_immune") || form_j.get("critical_immune") == Some(&json!(true));
+        // abilities.Turn.profile keeps the defender's own immunity apart from
+        // its form's: the declared rider re-reads the form after the strike.
+        let old_immune = self.nb(j, "critical_immune");
+        let crit_immune = old_immune || truthy(form_j.get("critical_immune"));
         let all_out = self.nb(j, "all_out") || self.mod_sum(j, "skip") != 0;
         // resolve_strike sees the form's immunity and a skipped turn's
         // All-Out on the defender itself, restored once it survives.
@@ -5377,7 +5507,8 @@ impl Turn {
             }
             if let (Some(k), Some(d)) = (declared, &declaration) {
                 let immune = d.get("immunity") == Some(&json!("stun"))
-                    && (crit_immune
+                    && (old_immune
+                        || truthy(self.form(j).get("critical_immune"))
                         || self.sheets[j]["card"].get("effect_immunities").and_then(Value::as_array)
                             .is_some_and(|l| l.contains(&json!("stun"))));
                 let saved = if immune {
@@ -5770,7 +5901,7 @@ impl Turn {
         }
         if ["once", "contact", "on_hit", "ray_cl", "scale", "check_bonus", "touch", "nightmare"]
             .iter()
-            .any(|k| e.get(*k).is_some_and(|v| !(v.is_null() || v == &json!(false) || v == &json!(0))))
+            .any(|k| e.get(*k).is_some_and(truthy))
         {
             self.event(json!({"actor": i, "cleave_skipped": "special profile requires a separate ordinary attack"}));
             return Ok(false);
@@ -5801,7 +5932,14 @@ impl Turn {
             "actor": i, "cleave": feat, "source": feats[feat], "dropped": self.ids[j],
             "next_target": self.ids[k], "bonus": bonus,
         }));
+        // roster.after_drop: Cleave is one extra swing, never the routine.
         let mut extra = e.clone();
+        extra["offsets"] = json!([0]);
+        if let Some(m) = extra.as_object_mut() {
+            for key in ["_spent_slot", "paid_slot", "extra_slots", "flurry_slots"] {
+                m.remove(key);
+            }
+        }
         extra["_cleave_bonus"] = json!(bonus);
         extra["_cleave_exchange"] = json!(exchange);
         let prior = (self.pair, self.target);
