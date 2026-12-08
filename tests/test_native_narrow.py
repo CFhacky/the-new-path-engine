@@ -254,7 +254,7 @@ class KernelNarrow(unittest.TestCase):
             with self.subTest(senses=senses):
                 state = copy.deepcopy(base)
                 state["sheets"][0]["card"]["senses"] = senses
-                self.refused(state, "senses other than sensing.validate_senses accepts")
+                self.refused(state, "card senses")
         state = copy.deepcopy(base)
         state["sheets"][1]["card"]["touch"] = "10"
         self.refused(state, "touch AC")
