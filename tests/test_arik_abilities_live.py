@@ -363,6 +363,25 @@ class StormBalor(Case):
                     "required effect absent")
 
 
+@individual("storm talons Balor", "measured", "main",
+            "balor 1, sovereign 1 and a Stunning Fist; 8 Talon touch attacks after Dream Knowledge",
+            "required effect absent")
+class StormTalonsBalor(Case):
+    """Owner ruling 8 December 2026: storm Balor comes from the body, not the blade."""
+
+    def test_legal(self):
+        t = dreaming("storm")
+        t.u[ARIK]["form"] = "storm talons"
+        # The Talon profile carries the Stunning Fist declaration.
+        self.assertEqual(self.fire(t, "main", "storm talons Balor"),
+                         {"balor": 1, "sovereign": 1, "stun_daily": 1, "stun_round": 1})
+        self.assertEqual(attacks(t), 8)
+
+    def test_rejected(self):
+        self.refuse(turn("measured", ARIK, "storm talons"), "main", "storm talons Balor",
+                    "required effect absent")
+
+
 @individual("Lightning Arsenal at 30 ft", "measured", "main",
             "none; three ranged touch attacks within 160 ft", "profile range")
 class LightningArsenal(Case):
@@ -649,10 +668,11 @@ class CommandHalt(Case):
 
 class Wave:
     form = None
+    spent = {}
 
     def test_legal(self):
         t = turn("bound", ARIK, self.form)
-        self.assertEqual(self.fire(t, "main", f"{self.form} Wave (one action)"), {})
+        self.assertEqual(self.fire(t, "main", f"{self.form} Wave (one action)"), self.spent)
         self.assertEqual(attacks(t), 6)
 
     def test_rejected(self):
@@ -668,6 +688,17 @@ class TempestWave(Wave, Case):
 @individual("storm Wave (one action)", "bound", "main", "none; six attacks", "wrong form")
 class StormWave(Wave, Case):
     form = "storm"
+
+
+@individual("storm talons Wave (one action)", "bound", "main",
+            "a Stunning Fist; six Talon touch attacks", "wrong form")
+class StormTalonsWave(Wave, Case):
+    """Owner ruling 8 December 2026: storm Wave comes from the body, not the blade.
+
+    The Talon profile carries the Stunning Fist declaration."""
+
+    form = "storm talons"
+    spent = {"stun_daily": 1, "stun_round": 1}
 
 
 family_cases()

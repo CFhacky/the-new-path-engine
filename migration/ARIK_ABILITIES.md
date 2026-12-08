@@ -64,11 +64,13 @@ unarmed skill 26 (ruling of 7 December 2026).
 | storm routine | measured | `main` | sovereign 1; live attacks in storm form | `FormFamilies.test_storm_routine_legal` | `FormFamilies.test_storm_routine_rejected` (`insufficient resources`) |
 | storm single | measured | `main` | none; live attacks in storm form | `FormFamilies.test_storm_single_legal` | `FormFamilies.test_storm_single_rejected` (`wrong form`) |
 | storm Sovereign | measured | `opponent_end` | sovereign 1; live attacks in storm form | `FormFamilies.test_storm_sovereign_legal` | `FormFamilies.test_storm_sovereign_rejected` (`insufficient resources`) |
+| storm talons Balor | measured | `main` | balor 1, sovereign 1 and a Stunning Fist; 8 Talon touch attacks after Dream Knowledge | `StormTalonsBalor.test_legal` | `StormTalonsBalor.test_rejected` (`required effect absent`) |
 | storm talons Perfect Parry | measured | `before` | none; +4 AC against the incoming hit in storm talons form | `FormFamilies.test_storm_talons_perfect_parry_legal` | `FormFamilies.test_storm_talons_perfect_parry_rejected` (`wrong form`) |
 | storm talons response | measured | `hurt` | return 1; live attacks in storm talons form | `FormFamilies.test_storm_talons_response_legal` | `FormFamilies.test_storm_talons_response_rejected` (`insufficient resources`) |
 | storm talons routine | measured | `main` | none; live attacks in storm talons form | `FormFamilies.test_storm_talons_routine_legal` | `FormFamilies.test_storm_talons_routine_rejected` (`wrong form`) |
 | storm talons single | measured | `main` | none; live attacks in storm talons form | `FormFamilies.test_storm_talons_single_legal` | `FormFamilies.test_storm_talons_single_rejected` (`wrong form`) |
 | storm talons Sovereign | measured | `opponent_end` | sovereign 1; live attacks in storm talons form | `FormFamilies.test_storm_talons_sovereign_legal` | `FormFamilies.test_storm_talons_sovereign_rejected` (`insufficient resources`) |
+| storm talons Wave (one action) | bound | `main` | a Stunning Fist; six Talon touch attacks | `StormTalonsWave.test_legal` | `StormTalonsWave.test_rejected` (`wrong form`) |
 | storm Wave (one action) | bound | `main` | none; six attacks | `StormWave.test_legal` | `StormWave.test_rejected` (`wrong form`) |
 | Stormheart | measured | `initial` | none; haste extra attack for the encounter | `Stormheart.test_legal` | `Stormheart.test_rejected` (`unavailable`) |
 | talons Perfect Parry | measured | `before` | none; +4 AC against the incoming hit in talons form | `FormFamilies.test_talons_perfect_parry_legal` | `FormFamilies.test_talons_perfect_parry_rejected` (`wrong form`) |
@@ -86,4 +88,4 @@ unarmed skill 26 (ruling of 7 December 2026).
 | Trip | measured | `main` | none; touch attack, trip and follow-up | `Trip.test_legal` | `Trip.test_rejected` (`wrong form`) |
 | Wholeness | measured | `main` | healing 22; restores 22 hit points | `Wholeness.test_legal` | `Wholeness.test_rejected` (`health threshold`) |
 
-Total: 67 rules.
+Total: 69 rules.
