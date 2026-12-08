@@ -32,6 +32,14 @@ Open, recorded on the sheets:
 - **Recorded, not run.** Smite Good and Smite Evil, because no actor carries an alignment. The type change and minimum Intelligence go into the card notes.
 - **Live.** The evoker summons the fiendish rat, and a second evoker casts at it. Over 40 seeds, rays and missiles roll against SR 6 and cold resistance 5 reduces each cold packet. The kernel turn matches on the reference dice for 8 seeds. [Tests](../tests/test_creature_templates.py)
 
+## Summons in the campaign pit
+
+The control evoker joins Rilvyr's side of the dated pit, Arik against Rilvyr, in the measured, open and bound modes. It summons the fiendish dire rat on its first turn. The pit's cards, positions and controllers are unchanged. Neither creature has a sourced hybrid Dodge, so each carries a labelled `dodge_override`.
+
+- **Order and duration.** The rat acts immediately after its caster. It arrives on round 2 and is gone from round 5, unless it falls first.
+- **Participation.** The rat attacks Arik, and Arik takes the caster as a target. In the open and bound modes, Arik disables the caster before the casting completes, so the summons fails. Both the completed and the failed outcome are reached.
+- **Kernel.** The kernel turn matches the Python roster turn by turn on the reference dice in all three modes. [Tests](../tests/test_campaign_summons.py)
+
 ## Spell interruption (Retsu round-seven mechanic on independent sheets)
 
 The Retsu rehearsal's round-seven exchange is a readied attack against a casting, followed by a Concentration check. It now runs on the evoker and the hobgoblin with ordinary roster abilities, without scenario bundles. `Interruption` in [the control tests](../tests/test_control_fixtures.py) checks each case below over forty seeds, and each test reaches all of its outcomes.
