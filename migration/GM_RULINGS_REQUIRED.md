@@ -103,14 +103,20 @@ Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `s
 
 ### Body-sourced storm abilities (8 December 2026)
 
-Owner ruling, 8 December 2026, relayed to this work by the coordinating session (the owner's verbatim words are still to be recorded here): Assertion, storm Balor and storm Wave come from Arik's body, not the blade. A disarm or the loss of Tempest must not remove them.
+Owner ruling, 8 December 2026, answering "Do Assertion, storm Balor and storm Wave come from Arik's body or the blade?": "1 yes body" (relayed to this work by the coordinating session). They come from Arik's body, not the blade. A disarm or the loss of Tempest must not remove them.
 
 Implementation (`examples/characters/surface.py`, `examples/characters/pit.py`). These are implementation choices under the ruling, not further owner rulings:
 
 * **Assertion.** It runs in `storm talons`, the Storm Form left by a disarm. The pit's layered Assertion and the surface `command` fixture's Cosmic Assertion add `storm talons` to their forms. The pit's measured and bound Assertion already had no form gate.
-* **storm Balor and storm Wave.** No blade is in hand after a disarm, so `storm talons Balor` and `storm talons Wave (one action)` keep each ability's cost, requirement and attack count and swing the Talons. These are the same Talon packets as the `storm talons` routine, response and Sovereign of the 7 December disarm ruling: touch attacks with Storm Form's +6d6 lightning and the Talons' Stunning Fist declaration. `storm Balor` and `storm Wave (one action)` remain the blade-form versions.
+* **storm Balor and storm Wave.** No blade is in hand after a disarm, so `storm talons Balor` and `storm talons Wave (one action)` keep each ability's cost, requirement and attack count and swing the Talons. These are the Talon packets of the `storm talons` routine, response and Sovereign of the 7 December disarm ruling: touch attacks with Storm Form's +6d6 lightning and the Talons' Stunning Fist declaration. As with `storm Wave` and `tempest Wave`, the pit does not mark the Wave `bypass_electric`. `storm Balor` and `storm Wave (one action)` remain the blade-form versions.
 * The kernel turn reads these from the cards, so no Rust change was needed. `tests/test_body_storm.py` checks the gating, and checks that the reference and kernel turns resolve the Talon Balor and Wave identically on the same dice. `tests/test_arik_abilities_live.py` adds a legal and a rejected live case for each, and `migration/ARIK_ABILITIES.md` is regenerated.
 * No other rule changed. Abyssal Sovereignty and Dream Knowledge stay gated to `storm` and `tempest`. A Dream Knowledge effect set before the disarm still meets the Talon Balor's requirement.
+* The committed trace `migration/combat_log/pit-5001` is re-recorded (same 74 dice): the card now lists the two new rules, which changes its opening state.
+
+Still with the owner (the form graph predates this ruling):
+
+* **A disarm outside Storm Form.** A disarm in `tempest` (or `narrow`) leaves `monk`, not `storm talons`. The layered pit Assertion and the surface `command` fixture's Cosmic Assertion are gated to Arik's storm and tempest forms, so that disarm still removes them until he is back in Storm Form. Should Assertion run in every form, or only while Storm Form is up?
+* **Raising Storm Form without the blade.** `storm` carries Tempest as its item, so after a disarm outside Storm Form, Arik cannot enter Storm Form (and reach `storm talons`) until he retrieves the blade. The 7 December ruling calls Storm Form a free toggle of the Stormheart Node. Should `monk` and `talons` offer `storm talons` directly?
 
 ### Ready (7 December 2026)
 
