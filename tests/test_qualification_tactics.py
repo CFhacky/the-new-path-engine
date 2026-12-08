@@ -899,7 +899,14 @@ class Integration(unittest.TestCase):
                     if rule.get("requires_effect") == "dream":
                         with self.assertRaises(ValueError):
                             t.fire(0, rule["time"], label)
+                        # Dream Knowledge is cast from a blade form; a body
+                        # Balor (storm talons, owner ruling 8 Dec 2026) uses
+                        # the dream after a disarm.
+                        dream_forms = cards[0]["rules"]["Dream Knowledge"].get("forms") or [rule["forms"][0]]
+                        if rule["forms"][0] not in dream_forms:
+                            t.u[0]["form"] = dream_forms[0]
                         t.fire(0, "swift", "Dream Knowledge")
+                        t.u[0]["form"] = rule["forms"][0]
                     before = dict(t.u[0]["left"])
                     with pit.a.f.using_dice(t.die):
                         self.assertTrue(t.fire(0, rule["time"], label))
