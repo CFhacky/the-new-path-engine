@@ -347,7 +347,7 @@ SAVE = re.compile(r"^\s*(Fortitude|Reflex|Will)\s+(half|negates|partial)\b", re.
 SAVES = {"fortitude": "fort", "reflex": "ref", "will": "will"}
 
 
-KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy"}
+KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy", "electric": "electricity"}
 # Records whose structured damage is complete only up to a caster level: the
 # description adds further rays beyond it. Casts above the limit are refused.
 COMPLETE_TO_LEVEL = {"Scorching Ray": 6}
