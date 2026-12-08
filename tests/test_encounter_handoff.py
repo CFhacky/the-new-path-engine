@@ -9,19 +9,19 @@ record is canon.
 import copy
 import json
 import os
-import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "scripts")]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 import combat_log as cl  # noqa: E402
 import encounter_handoff as h  # noqa: E402
 import roster as r  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 from unittest import mock  # noqa: E402
+import native_gate  # noqa: E402
 
 LOGS = ROOT / "migration" / "combat_log"
 CONTROLS = ("duel-0", "duel-move-2", "duel-wounds-0", "interrupt-7", "opportunity-7", "passing-0")
@@ -211,7 +211,7 @@ class Interventions(unittest.TestCase):
             h.intervene(rec, by="", kind="ruling", actor="H1", note="x")
 
 
-@unittest.skipUnless(shutil.which("cargo"), "Rust unavailable")
+@unittest.skipUnless(native_gate.NATIVE, "Rust unavailable")
 class KernelTurn(unittest.TestCase):
     """A following encounter recorded from a loaded opening replays on the kernel."""
 

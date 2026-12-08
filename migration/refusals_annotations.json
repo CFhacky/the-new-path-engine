@@ -1,0 +1,389 @@
+{
+ "about": "Classes for migration/refusals.py. First match wins: 'match' is a regex over the reason template in turn.rs, 'context' (optional) over the site's source lines. Every refusal site must match a class. 'known' lists the concrete reasons of a templated site with their own scope, owner and reference line.",
+ "scopes": {
+  "M2 port (in flight)": "the reference implements it; one of the six in-flight Milestone 2 branches ports it and removes its pairs from the ratchet pin when it merges",
+  "M2 port": "the reference implements it; a later Milestone 2 package (WP2-WP4) or an unassigned port covers it",
+  "M2 explicit refusal": "stays refused in Milestone 2 by design, with the reason given",
+  "owner ruling": "needs an owner decision (port in Milestone 2 or defer to Milestone 4); current behaviour kept",
+  "input guard": "malformed or inconsistent input the reference never produces; not a mechanics gap",
+  "per value": "a templated site whose concrete reasons carry their own scope (listed under the class)"
+ },
+ "classes": [
+  {
+   "id": "state-keys",
+   "match": "^state\\ key\\ \\{k\\}$",
+   "scope": "per value",
+   "reference": "A state key the kernel does not admit (turn.rs STATE_KEYS). The turn stops before anything runs, so refusals behind it stay latent.",
+   "known": [
+    {
+     "reason": "state key zones",
+     "scope": "M2 port (in flight)",
+     "owner": "zones/concealment branch",
+     "reference": "roster.py:451 (start writes it), 565 (terrain.active), 1673 (a new zone)"
+    },
+    {
+     "reason": "state key preserve_concealment",
+     "scope": "M2 port (in flight)",
+     "owner": "zones/concealment branch",
+     "reference": "roster.py:946, 2280-2286"
+    },
+    {
+     "reason": "state key hearing",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:593, 1915"
+    },
+    {
+     "reason": "state key heard",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:690, 720 (written), 2226 (read)"
+    },
+    {
+     "reason": "state key fixes",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:581 (read), 693, 757 (written)"
+    },
+    {
+     "reason": "state key played",
+     "scope": "owner ruling",
+     "owner": "WP7 (Retsu rehearsal scope)",
+     "reference": "examples/roster/rehearsal.py:32; not a roster.py key"
+    }
+   ]
+  },
+  {
+   "id": "actor-keys",
+   "match": "^actor\\ key\\ \\{k\\}$",
+   "scope": "per value",
+   "reference": "An actor option roster.start accepts (roster.py:208-213) that the kernel does not admit (turn.rs ACTOR_KEYS).",
+   "known": [
+    {
+     "reason": "actor key senses",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:277-278 (validated), 588-589 (merged with card senses)"
+    },
+    {
+     "reason": "actor key invisible",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:772"
+    },
+    {
+     "reason": "actor key perceived",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:216"
+    },
+    {
+     "reason": "actor key sight",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:272"
+    },
+    {
+     "reason": "actor key true_sight",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:272"
+    },
+    {
+     "reason": "actor key known",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:340-341"
+    },
+    {
+     "reason": "actor key audible",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:275-276"
+    },
+    {
+     "reason": "actor key plane",
+     "scope": "M2 port (in flight)",
+     "owner": "relocate/plane branch",
+     "reference": "roster.py:266 (validated), 804-805, 2167"
+    },
+    {
+     "reason": "actor key sustain",
+     "scope": "M2 port (in flight)",
+     "owner": "sustain branch",
+     "reference": "roster.py:299 (validated)"
+    },
+    {
+     "reason": "actor key occupied_half",
+     "scope": "owner ruling",
+     "owner": "unassigned: no in-flight branch names it",
+     "reference": "roster.py:279-281 (validated)"
+    }
+   ]
+  },
+  {
+   "id": "declarations",
+   "match": "^declaration\\ \\{k\\}$",
+   "scope": "per value",
+   "reference": "A declaration key roster.step accepts (turn.rs DECLARATIONS) outside SUPPORTED_DECLARATIONS.",
+   "known": [
+    {
+     "reason": "declaration toward",
+     "scope": "M2 port (in flight)",
+     "owner": "toward/shadow branch",
+     "reference": "roster.py:1108-1122"
+    },
+    {
+     "reason": "declaration shadow",
+     "scope": "M2 port (in flight)",
+     "owner": "toward/shadow branch",
+     "reference": "roster.py:1151-1152"
+    },
+    {
+     "reason": "declaration note_scent",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch (assumed by the work plan)",
+     "reference": "roster.py:700-716, 1908"
+    }
+   ]
+  },
+  {
+   "id": "modifier-groups",
+   "match": "^modifier\\ group\\ \\{group\\}$",
+   "scope": "per value",
+   "reference": "Modifier groups the reference reads by name that the kernel has not ported (on a unit, or from an adapt effect).",
+   "known": [
+    {
+     "reason": "modifier group faerie fire",
+     "scope": "M2 port",
+     "owner": "WP4 (field abilities)",
+     "reference": "roster.py:568"
+    },
+    {
+     "reason": "modifier group invisibility",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "roster.py:844, 949"
+    }
+   ]
+  },
+  {
+   "id": "modifier-stats",
+   "match": "^modifier\\ stat\\ \\{stat\\}$",
+   "scope": "per value",
+   "reference": "Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STATS.",
+   "known": [
+    {
+     "reason": "modifier stat invisible",
+     "scope": "M2 port (in flight)",
+     "owner": "perception/senses branch",
+     "reference": "abilities.py:284; roster.py:772"
+    }
+   ]
+  },
+  {
+   "id": "effect-ops",
+   "match": "^\\{op\\}\\ effect$",
+   "scope": "per value",
+   "reference": "Effect ops in abilities.OPS (abilities.py:447) that the kernel's base_effect does not run.",
+   "known": [
+    {
+     "reason": "relocate effect",
+     "scope": "M2 port (in flight)",
+     "owner": "relocate/plane branch",
+     "reference": "abilities.py:678 (validated), 2403"
+    }
+   ]
+  },
+  {
+   "id": "defender-flags",
+   "match": "^defender\\ \\{k\\}$",
+   "context": "all_out",
+   "scope": "per value",
+   "reference": "Defender native flags that must be false on the kernel turn. encounter_handoff.py:56 carries the injury fields between encounters.",
+   "known": [
+    {
+     "reason": "defender all_out",
+     "scope": "M2 port",
+     "owner": "WP2",
+     "reference": "fused_round.py:266, 652"
+    },
+    {
+     "reason": "defender is_mob",
+     "scope": "M2 port",
+     "owner": "WP2",
+     "reference": "fused_round.py:1016"
+    },
+    {
+     "reason": "defender leader_down",
+     "scope": "M2 port",
+     "owner": "WP2",
+     "reference": "fused_round.py:1142 (record shape)"
+    },
+    {
+     "reason": "defender no_head",
+     "scope": "M2 port",
+     "owner": "WP2",
+     "reference": "fused_round.py:241"
+    },
+    {
+     "reason": "defender no_neck",
+     "scope": "M2 port",
+     "owner": "WP2",
+     "reference": "fused_round.py:241"
+    },
+    {
+     "reason": "defender no_brain",
+     "scope": "M2 port",
+     "owner": "WP2",
+     "reference": "fused_round.py:205-214"
+    },
+    {
+     "reason": "defender critical_immune",
+     "scope": "M2 port (in flight)",
+     "owner": "cone/narrow flags branch",
+     "reference": "roster.py:155"
+    }
+   ]
+  },
+  {
+   "id": "stance",
+   "match": "^stance$",
+   "scope": "M2 port",
+   "owner": "WP2",
+   "reference": "A fused stance or stance_defense_delta on the defender record: fused_round.py:392, 457-468, 876."
+  },
+  {
+   "id": "statuses",
+   "match": "^statuses$",
+   "scope": "M2 port",
+   "owner": "WP3",
+   "reference": "Unit statuses other than 'disarmed': abilities.py:1900-1903 (needs_status, blocked_status). examples/characters/exhibition.py:67 is the data case."
+  },
+  {
+   "id": "dream",
+   "match": "^(?:dream\\ state|dream\\ without\\ an\\ opponent)$",
+   "scope": "owner ruling",
+   "owner": "WP3 (port, or scope out to Milestone 4)",
+   "reference": "Dream records: roster.py:825-837."
+  },
+  {
+   "id": "summons",
+   "match": "^(?:more\\ than\\ one\\ pending\\ summons|summoning\\ rules\\ other\\ than\\ one)$",
+   "scope": "M2 port",
+   "owner": "WP3",
+   "reference": "roster.py:447 (one record per summoned actor), 536-545 (the first pending summons)."
+  },
+  {
+   "id": "roster-size",
+   "match": "^roster\\ size\\ other\\ than\\ two\\ to\\ four\\ creatures$",
+   "scope": "M2 port",
+   "owner": "WP3",
+   "reference": "roster.start accepts any roster of two or more (roster.py:165)."
+  },
+  {
+   "id": "conditional-provoke",
+   "match": "^conditional\\ provoking\\ action$",
+   "scope": "M2 port",
+   "owner": "WP3",
+   "reference": "roster.py:1346-1354, 1580 (provoke_action with conditional)."
+  },
+  {
+   "id": "field-ability",
+   "match": "^field\\ ability\\ \\{name\\}$",
+   "scope": "M2 port",
+   "owner": "WP4",
+   "reference": "roster.py:201-203, 325 (actor fields); scripts/field_spells.py."
+  },
+  {
+   "id": "tactical-revision",
+   "match": "^tactical\\ revision$",
+   "scope": "input guard",
+   "reference": "The kernel admits tactics_revision 1 or 2, or a per-actor list of skill tiers (roster.py:2315-2317 and pit.settings write it; abilities.py:2028 reads it), since #162. Only a malformed revision value is refused; there is no reference behaviour to port."
+  },
+  {
+   "id": "provoking-rows",
+   "match": "^provoking\\ action\\ \\{reason\\}$",
+   "scope": "M2 port",
+   "owner": "WP3 (unassigned residual)",
+   "reference": "Action-table rows beyond the six the kernel prices (turn.rs PROVOKING); roster.py:1580 provoke_action takes any skill_check.ACTIONS_TABLE row."
+  },
+  {
+   "id": "cone",
+   "match": "^cone\\ effect$",
+   "scope": "M2 port (in flight)",
+   "owner": "cone/narrow flags branch",
+   "reference": "roster.py:1939 cone_effect."
+  },
+  {
+   "id": "touch-ac",
+   "match": "^touch\\ AC$",
+   "scope": "M2 port (in flight)",
+   "owner": "cone/narrow flags branch",
+   "reference": "A card without touch AC (the 5e translation omits it); the reference fails on a touch attack against it."
+  },
+  {
+   "id": "area",
+   "match": "^(?:area\\ limit|area\\ radius|area\\ without\\ a\\ target|area\\ without\\ a\\ value)$",
+   "scope": "M2 port (in flight)",
+   "owner": "cone/narrow flags branch (the work plan assigns 'area' to it; confirm on merge)",
+   "reference": "roster.Turn.effect for a radius (the burst)."
+  },
+  {
+   "id": "senses-card",
+   "match": "^senses\\ other\\ than\\ scent$",
+   "scope": "M2 port (in flight)",
+   "owner": "perception/senses branch",
+   "reference": "roster.py:588-589 merges card and actor senses."
+  },
+  {
+   "id": "landing",
+   "match": "^landing\\ over\\ terrain$",
+   "scope": "M2 port (in flight)",
+   "owner": "zones/concealment branch",
+   "reference": "roster.py:1039-1047: check_landing tests terrain.clear over the zones."
+  },
+  {
+   "id": "receipts",
+   "match": "^(?:Improved\\ Disarm\\ receipt|Mobility\\ receipt|feat\\ receipt\\ without\\ a\\ hash)$",
+   "scope": "M2 explicit refusal",
+   "reference": "A feat receipt without its source hash. The kernel cites the hash in its events, and repository sheets carry hashed receipts, so an unhashed one is refused rather than printed without its evidence."
+  },
+  {
+   "id": "route-points",
+   "match": "^route\\ point\\ other\\ than\\ three\\ numbers$",
+   "scope": "M2 explicit refusal",
+   "reference": "A route point that is not three numbers. The reference refuses it with an interpreter-specific message (test_native_turn pins both), which the kernel does not imitate."
+  },
+  {
+   "id": "dice-protocol",
+   "match": "^(?:d0\\ without\\ a\\ retained\\ tape|dice\\ index|dice\\ seed|dice\\ without\\ a\\ retained\\ tape|d\\{n\\}\\ without\\ a\\ retained\\ tape)$",
+   "scope": "M2 explicit refusal",
+   "reference": "Dice protocol: the kernel draws from a retained tape or the reference's seeded generator (test_native_seeded); any other dice source is refused."
+  },
+  {
+   "id": "state-shape",
+   "match": "^(?:activity\\ record|actor\\ Tumble\\ bonus|actor\\ arrival|actor\\ exit\\ point|actor\\ fly\\ speed|actor\\ id\\ or\\ team|actor\\ reach|actor\\ record|actor\\ regen_start|actor\\ regeneration|actor\\ speed|actors\\ on\\ one\\ team|caution|adaptive\\ actors|decline_cleave\\ actors|disarm\\ profile|dropped\\ items|duplicate\\ actor\\ ids|escaped\\ actors|fall\\ policy|form\\ key\\ \\{key\\}|form\\ numbers|held\\ actions|inconsistent\\ Ready\\ state|invalid\\ HP\\ owner|invalid\\ pool\\ owner|pool\\ balances\\ other\\ than\\ the\\ card's\\ pools|pool\\ definitions\\ differ|position|requires_ground\\ names\\ an\\ unknown\\ rule|score|shared\\ HP\\ owner|shared\\ HP\\ totals\\ differ|shared\\ pool\\ balances\\ differ|shared\\ pool\\ record|spell\\ record|standard\\ actions|state\\ must\\ be\\ a\\ mapping|stun\\ duration|summoned\\ creature\\ with\\ arrival|summoned_by\\ names\\ no\\ actor|summoned_by\\ names\\ no\\ teammate|summons\\ record|timeline\\ record|timeline\\ without\\ held\\ actions|trace_choices\\ flag|turn\\ index|\\{key\\}\\ actors)$",
+   "scope": "input guard",
+   "reference": "The encounter state's shape: records, ids, teams, pools, summons, timelines and policy lists as roster.start and roster.step write them. A malformed or inconsistent state is refused before the turn runs; there is no reference behaviour to port."
+  },
+  {
+   "id": "sheet-shape",
+   "match": "^(?:base\\ attack\\ bonus|card\\ key\\ \\{k\\}|card\\ record|card\\ without\\ a\\ policy|cooldown\\ on\\ \\{name\\}|cost\\ on\\ \\{name\\}|deflectable\\ on\\ \\{name\\}|dice\\ expression\\ on\\ \\{name\\}|effect\\ on\\ \\{name\\}|effects\\ nested\\ too\\ deeply\\ on\\ \\{name\\}|feat\\ check\\ record|form\\ record|nested\\ \\{op\\}\\ on\\ \\{name\\}|nonlethal\\ packets\\ on\\ \\{name\\}|paid\\ slot\\ on\\ \\{name\\}|policy\\ names\\ an\\ unknown\\ rule|prepared\\ on\\ \\{name\\}|profile\\ flag\\ \\{k\\}\\ on\\ \\{name\\}|profile\\ key\\ \\{k\\}\\ on\\ \\{name\\}|profile\\ numbers\\ on\\ \\{name\\}|provoking\\ action\\ on\\ \\{name\\}|ranged\\ profile\\ numbers\\ on\\ \\{name\\}|resource\\ pool\\ record|resource\\ pools|rule\\ flag\\ \\{k\\}\\ on\\ \\{name\\}|rule\\ key\\ \\{k\\}\\ on\\ \\{name\\}|rule\\ numbers\\ on\\ \\{name\\}|rule\\ requires\\ on\\ \\{name\\}|rule\\ timing\\ on\\ \\{name\\}|rule\\ \\{name\\}|rule\\ \\{name\\}\\ without\\ effects|sheet\\ without\\ a\\ card|sheet\\ without\\ rules|spell\\ resistance\\ other\\ than\\ a\\ whole\\ number|summon\\ record\\ on\\ \\{name\\}|\\{k\\}\\ on\\ \\{name\\}|\\{op\\}\\ record\\ on\\ \\{name\\})$",
+   "scope": "input guard",
+   "reference": "The compiled sheet's shape: card keys, pools, forms, rules and effect records as sheets.compile_sheet and abilities.validate produce them. Every abilities.KEYS rule key and abilities.TIMES timing is admitted, so these stop only unknown or malformed values."
+  },
+  {
+   "id": "unit-shape",
+   "match": "^(?:Combat\\ Expertise\\ amount|Power\\ Attack\\ amount|adaptive\\ turn\\ record|assessed\\ resistances|cleave\\ flag|cooldowns|crippled\\ limbs|critical\\ turn\\ state|defender\\ name,\\ skill\\ or\\ max\\ HP|defender\\ \\{k\\}|dodge\\ override|dodge\\ target|fatigue|flat\\-footed\\ flag|form\\ name|grapple\\ hold|modifier\\ record|native\\ record|native\\ record\\ fields|negative\\ DR|nonlethal\\ damage|observed\\ immunity|observed\\ openings|opportunity\\ rule|opportunity\\ source|pool\\ balances|prone\\ flag|spent\\ abilities|unit\\ key\\ \\{k\\}|unit\\ record|unit\\ \\{k\\})$",
+   "scope": "input guard",
+   "reference": "The unit and opportunity records' shape as abilities.unit and roster.start write them (the defender's numeric fields included). A malformed record is refused before the turn runs."
+  },
+  {
+   "id": "turn-shape",
+   "match": "^(?:Tumble\\ total\\ other\\ than\\ a\\ whole\\ number|disarm\\ effect|disarm\\ profile|disarm\\ size|disarm\\ without\\ an\\ opponent|effect\\ save\\ record|effect\\ without\\ an\\ op|energy\\ packets|energy\\ without\\ a\\ kind|form\\ declaration\\ other\\ than\\ a\\ name|grapple\\ bonus|grapple\\ hold|hold\\ recharge|modifier\\ group|non\\-scalar\\ window\\ choice|profile\\ dice|profile\\ key\\ \\{key\\}|profile\\ offsets|profile\\ scale|profile\\ without\\ a\\ target|purge\\ without\\ a\\ matching\\ condition|release\\ without\\ a\\ hold|restore\\ without\\ a\\ pool|spell\\ resistance|spell\\ resistance\\ check|spell\\ resistance\\ without\\ a\\ caster\\ level|summoning\\ without\\ a\\ spell\\ record|trip\\ follow\\-up|unhashable\\ Ready\\ trigger|unit\\ record|value\\ on\\ \\{op\\}\\ effect|value\\ other\\ than\\ an\\ int\\ or\\ dice|\\{op\\}\\ bonus|\\{op\\}\\ effect\\ without\\ a\\ target|\\{op\\}\\ record)$",
+   "scope": "input guard",
+   "reference": "Records the turn reads while resolving (effects, profiles, holds, Ready triggers, values) in a shape the reference never writes. A malformed record stops the turn instead of being misread."
+  }
+ ]
+}
