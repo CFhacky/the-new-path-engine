@@ -2,11 +2,13 @@
 
 For a paid hire, see [Receipts for an accepted NPC service](GM_SERVICE_RECEIPTS.md). The existing local market procedure can compare a proposed receipt against what the player accepted.
 
-Use the existing GM stdio server. Its sixteen MCP tools include five for in-scene use. The same names with hyphens are CLI commands. The Rust executable evaluates decisions. A Python adapter owns the local SQLite journal and MCP transport.
+For spoken evidence or a written statement a player can carry away, see [When a civilian gives evidence](GM_WITNESS.md). The tool checks the wording against that signer's dated evidence and names clauses it cannot support.
+
+Use the existing GM stdio server. The same scene tool names with hyphens are CLI commands. The Rust executable evaluates decisions. A Python adapter owns the local SQLite journal and MCP transport.
 
 ## Start and verify
 
-From the repository root, build the release binaries with `cargo build --release --locked --manifest-path native/Cargo.toml`. For MCP, install the Python `mcp` package and register `python` with arguments `["<absolute path>/scripts/gm_tools.py","serve"]` in the GM client. The CLI does not require the MCP package. The existing planning and Notion tools use the settings in [GM_TOOLS.md](GM_TOOLS.md). The five scene tools work offline.
+From the repository root, build the release binaries with `cargo build --release --locked --manifest-path native/Cargo.toml`. For MCP, install the Python `mcp` package and register `python` with arguments `["<absolute path>/scripts/gm_tools.py","serve"]` in the GM client. The CLI does not require the MCP package. The existing planning and Notion tools use the settings in [GM_TOOLS.md](GM_TOOLS.md). The scene tools work offline with local records.
 
 `python scripts/gm_tools.py scene-tool-index` takes an empty JSON object on stdin. It lists all twelve triggers with synthetic input examples. For example, from PowerShell:
 

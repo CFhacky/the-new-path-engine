@@ -28,6 +28,7 @@ def scene_tool_index() -> dict:
     examples=json.loads((ROOT/"examples/gm_tools/scene_procedures.json").read_text(encoding="utf-8"))
     return {"procedures": PROCEDURES, "synthetic_input_examples":examples,"person": {"engage_npc": "player singles out an NPC",
             "decide_npc": "request, new information or an independent need",
+            "prepare_witness_statement": "before reading aloud or signing an evidentiary statement; pass the proposed wording and topics from this witness's journal",
             "remember_scene": "a played observation, transaction or resolved effect"}}
 
 def text(v, name):
@@ -111,7 +112,18 @@ def run_gm_procedure(procedure:str,lane:str,subject:str,at:int,facts:dict)->dict
     if procedure not in PROCEDURES:raise ValueError("Unknown procedure. Use scene_tool_index")
     result=engine(procedure,at=at,facts=facts,episodes=rows(lane,subject,at))
     return {"procedure":procedure,"lane":lane,"subject":subject,"at":at,"source":facts.get("source"),**result}
+def prepare_witness_statement(lane:str, subject:str, at:int, topics:list[str]|None=None, draft:str="")->dict:
+    """Omit topics to discover the witness's known topics privately. Select topics to compose wording or check a pasted draft. Never signs or writes."""
+    history=[e for e in rows(lane,subject,at) if e["kind"]=="witness_evidence"]
+    if topics is None:
+        if draft.strip():raise ValueError("Select the topics to check before submitting a draft")
+        return {"status":"choose_topics","audience":"gm","topic_ids":sorted({e["evidence"]["topic"]
+                for e in history if e["evidence"]["observer"]==subject}),"committed":False}
+    return engine("witness_statement",subject=subject,at=at,topics=topics,draft=draft,
+                  episodes=history)
+
 FIELDS={
+    "witness_evidence":"evidence",
     "profile":"profile","observation":"actor domain basis voluntary costly helped observer",
     "belief":"fact value basis observer","invoice":"actor good amount due","payment":"actor good invoice",
     "effect":"key","feature_state":"feature state","discovery":"feature observer",
@@ -122,6 +134,10 @@ def validate(e,subject,at,history):
     if kind not in FIELDS:raise ValueError("Unknown played event kind")
     field=FIELDS[kind].split()
     if set(e)!={"kind","source",*field}:raise ValueError(f"{kind} needs exactly {field} plus kind and source")
+    if kind=="witness_evidence":
+        check=engine("witness_validate",subject=subject,at=at,evidence=e["evidence"])
+        if check.get("status")!="valid":raise ValueError(check.get("error","Invalid witness evidence"))
+        return
     for k in field:
         v=e[k]
         if k in ("voluntary","costly","helped","value"):
@@ -173,4 +189,4 @@ def remember_scene(lane:str,subject:str,at:int,event_id:str,event:dict,confirm:s
         if confirm!=check["confirmation"]:raise ValueError("Scene changed since preview")
         c.execute("INSERT INTO event VALUES(?,?,?,?,?)",(lane,subject,at,event_id,body));c.commit()
     return {"status":"recorded","event_id":event_id,"lane":lane,"subject":subject,"at":at}
-SCENE_TOOLS=(scene_tool_index,engage_npc,decide_npc,remember_scene,run_gm_procedure)
+SCENE_TOOLS=(scene_tool_index,engage_npc,decide_npc,remember_scene,run_gm_procedure,prepare_witness_statement)

@@ -7,6 +7,8 @@ mod deliberation;
 mod procedures;
 #[path = "../gm_settlement.rs"]
 mod settlement;
+#[path = "../gm_witness.rs"]
+mod witness;
 type R = Result<V, String>;
 fn s<'a>(v: &'a V, k: &str) -> Result<&'a str, String> {
     v[k].as_str()
@@ -274,6 +276,8 @@ fn eval(line: &str) -> R {
     match s(&x, "op")? {
         "engage" => engage(&x),
         "decide" => decide(&x),
+        "witness_validate" => witness::validate(&x),
+        "witness_statement" => witness::prepare(&x),
         _ => procedures::run(&x),
     }
 }

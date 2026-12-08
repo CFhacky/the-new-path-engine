@@ -1,0 +1,41 @@
+{
+  "subject": "Bell keeper",
+  "lane": "fixture/bells",
+  "at": 40,
+  "topics": [
+    "alarm",
+    "roof"
+  ],
+  "records": [
+    {
+      "at": 20,
+      "event_id": "sound",
+      "source": "fixture:keeper",
+      "evidence": {
+        "observer": "Bell keeper",
+        "occurred_at": 20,
+        "topic": "alarm",
+        "fact": {
+          "basis": "observation",
+          "observed": "two strokes of the alarm bell before dawn"
+        }
+      }
+    },
+    {
+      "at": 30,
+      "event_id": "roof-report",
+      "source": "fixture:roofers-report",
+      "evidence": {
+        "observer": "Bell keeper",
+        "occurred_at": 30,
+        "topic": "roof",
+        "fact": {
+          "basis": "report",
+          "attribution": "the roofer",
+          "content": "smoke was visible above the mill"
+        }
+      }
+    }
+  ],
+  "draft": "I observed two strokes of the alarm bell before dawn. I observed smoke above the mill. The mill was on fire."
+}
