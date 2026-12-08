@@ -88,7 +88,7 @@ const CARD_KEYS: &[&str] = &[
     // Read by the ported strike, saves, survival and tactics.
     "attributes", "classes", "warblade_features", "natural_limits", "dodge", "repeat", "resistance",
     "effect_immunities", "dex_denial_loss", "stunned_dex_loss", "fatigue_attack_ladder", "survival_pool",
-    "lethal_triggers", "save_context", "reactions", "per_swing_power_cap",
+    "lethal_triggers", "save_context", "reactions", "per_swing_power_cap", "free_hand",
     // Read only by paths that stay unsupported (concealment, openings,
     // grapple, landing, disarm, relocation) or never during combat.
     "audit_feats", "contests", "grapple", "slow_fall_ft", "inventory", "displacement_protections",
@@ -99,7 +99,7 @@ const CARD_KEYS: &[&str] = &[
     // Recorded by the sheet translators (5e, AD&D, 3.5 legacy); no turn reads them.
     "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves",
     // Read only by abilities.validate, which has already compiled them into rules.
-    "features", "parameters", "library", "unparsed",
+    "features", "parameters", "library", "unparsed", "warblade_preparation",
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
@@ -137,6 +137,7 @@ const UNIT_KEYS: &[&str] = &[
     "conceded",
     "turns",
     "dreams",
+    "observed_immunity",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -186,15 +187,15 @@ const PROFILE_KEYS: &[&str] = &[
     "ray_cl",
     "nonlethal_packets",
 ];
-/// abilities.KEYS the kernel turn reads; living_self and requires (a
-/// sheet-time dependency) stay refused until a sheet needs them.
+/// abilities.KEYS the kernel turn reads. `requires` is a sheet-time
+/// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
     "unless_effect", "weapon_counter", "when", "will_only", "save_only", "stride", "additional",
-    "needs_status", "blocked_status", "source", "group",
+    "needs_status", "blocked_status", "source", "group", "living_self", "requires",
 ];
 /// abilities.TIMES the kernel fires (initial rules are already unit
 /// modifiers when the encounter starts).
@@ -260,9 +261,9 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 17] = [
+const SUPPORTED_DECLARATIONS: [&str; 18] = [
     "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
-    "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve",
+    "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group",
 ];
 /// abilities.action_evidence("drop an item"): the pinned action-table row's receipt.
 const DROP_EVIDENCE: (&str, &str) = ("drop an item", "b3f0532d879c6ee8c17a65b489f6c8322597ae0660e3315731cadc0c85c79253");
@@ -764,6 +765,8 @@ struct Turn {
     pending_recovery: bool,
     /// abilities.Turn.pending_expertise: (main action, amount, receipt).
     pending_expertise: Option<(String, i64, Value)>,
+    /// abilities.Turn.purge_selection: (actor, main action, condition group).
+    purge_selection: Option<(usize, String, String)>,
     /// abilities.Turn.adaptive: actors whose reactions tactics.select ranks.
     adaptive: Vec<bool>,
     /// tactics_revision 2 (tactics.select `cautious`).
@@ -1256,6 +1259,7 @@ impl Turn {
             paying_stride: false,
             pending_recovery: false,
             pending_expertise: None,
+            purge_selection: None,
             watch,
             sensing,
             partner: vec![None; n],
@@ -1314,6 +1318,7 @@ impl Turn {
             && card.get("warblade_features").map_or(true, strings)
             && card.get("effect_immunities").map_or(true, strings)
             && card.get("natural_limits").map_or(true, Value::is_boolean)
+            && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
             && card.get("repeat").map_or(true, is_int)
             && card.get("dex_denial_loss").map_or(true, int_or_null)
@@ -1399,7 +1404,13 @@ impl Turn {
             if let Some(k) = rule.keys().find(|k| !RULE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("rule key {k} on {name}"));
             }
-            for k in ["manual", "verbal", "needs_sight", "full_round", "melee_attack_action"] {
+            // abilities.validate checks prerequisites when the sheet compiles;
+            // the turn never reads them, so only their shape is checked.
+            let named = |d: &Value| d.as_str().is_some_and(|d| d != name && rules.get(d).is_some());
+            if !rule.get("requires").map_or(true, |r| r.as_array().is_some_and(|r| r.iter().all(named))) {
+                return unsupported(format!("rule requires on {name}"));
+            }
+            for k in ["manual", "verbal", "needs_sight", "full_round", "melee_attack_action", "living_self"] {
                 if !rule.get(k).map_or(true, Value::is_boolean) {
                     return unsupported(format!("rule flag {k} on {name}"));
                 }
@@ -1567,6 +1578,12 @@ impl Turn {
             if !ok {
                 return unsupported("grapple hold");
             }
+        }
+        // Stunning Fist targets found immune: [target index, declaration name]
+        // pairs, appended by the strike and read by the adaptive withhold.
+        let pair = |p: &Value| p.as_array().is_some_and(|p| p.len() == 2 && p[0].is_u64() && p[1].is_string());
+        if !u.get("observed_immunity").map_or(true, |l| l.as_array().is_some_and(|l| l.iter().all(pair))) {
+            return unsupported("observed immunity");
         }
         if !u.get("prone").map_or(true, Value::is_boolean) {
             return unsupported("prone flag");
@@ -2217,6 +2234,20 @@ impl Turn {
         // abilities.Turn.run
         if self.done() {
             return reject("encounter already over");
+        }
+        if let Some(group) = plan.get("purge_group") {
+            // A single-purge main action may name the condition it removes.
+            let name = plan.get("main").and_then(Value::as_str);
+            let rule = name.map_or(&Value::Null, |n| self.rule(i, n));
+            let purges: Vec<&Value> = rule["effects"].as_array().map_or(vec![], |l| l.iter().filter(|e| e["op"] == json!("purge")).collect());
+            let ok = rule.get("time") == Some(&json!("main"))
+                && purges.len() == 1
+                && group.is_string()
+                && purges[0]["groups"].as_array().is_some_and(|gs| gs.contains(group));
+            if !ok {
+                return reject("purge choice requires an explicit main action and supported condition");
+            }
+            self.purge_selection = Some((i, name.unwrap_or("").to_string(), group.as_str().unwrap_or("").to_string()));
         }
         // Round upkeep at the first turn of a round.
         let round_start = match self.s.get("timeline") {
@@ -3528,6 +3559,11 @@ impl Turn {
     /// abilities.Turn.eligible, with the checks that can fire inside the
     /// slice, in the reference order. `manual` is the window's manual flag
     /// (an explicitly chosen or readied action).
+    /// abilities.Turn.selected_purge_group.
+    fn selected_purge_group(&self, k: usize, name: &str) -> Option<String> {
+        self.purge_selection.as_ref().filter(|(i, n, _)| *i == k && n == name).map(|(_, _, g)| g.clone())
+    }
+
     fn eligible(&mut self, k: usize, name: &str, manual: bool) -> R<Option<String>> {
         let no = |why: &str| Ok(Some(why.to_string()));
         let j = match self.other(k) {
@@ -3547,6 +3583,10 @@ impl Turn {
         let disarms = self.rule(k, name)["effects"].as_array().is_some_and(|l| l.iter().any(|e| e["op"] == json!("disarm")));
         if disarms && !self.disarm_available(k, j) {
             return no("disarm requires two equipped melee weapons in reach");
+        }
+        // roster.Turn.eligible: a cure on oneself needs a living caster.
+        if self.rule(k, name).get("living_self") == Some(&json!(true)) && self.s["actors"][k].get("living") != Some(&json!(true)) {
+            return no("requires a living caster");
         }
         // requires_ground: no supported state has ground tags (zones), so a
         // tagged rule is always out of terrain.
@@ -3668,8 +3708,10 @@ impl Turn {
         }
         // The unit is read in place (copying it costs more than the check).
         let active = |t: &Turn, g: &Value| t.s["units"][k]["mods"].as_array().is_some_and(|ms| ms.iter().any(|m| &m["group"] == g));
+        let selected = self.selected_purge_group(k, name).map(|g| vec![json!(g)]);
         if effects.iter().any(|e| {
-            e["op"] == json!("purge") && !e["groups"].as_array().is_some_and(|gs| gs.iter().any(|g| active(self, g)))
+            let groups = selected.as_deref().or_else(|| e["groups"].as_array().map(Vec::as_slice)).unwrap_or(&[]);
+            e["op"] == json!("purge") && !groups.iter().any(|g| active(self, g))
         }) {
             return no("no qualifying condition");
         }
@@ -4011,6 +4053,13 @@ impl Turn {
         if !self.before_action(k, window, &name)? {
             return Ok(false);
         }
+        if let Some(group) = self.selected_purge_group(k, &name) {
+            let held = self.s["units"][k]["mods"].as_array().is_some_and(|ms| ms.iter().any(|m| m["group"] == json!(group)));
+            if !held {
+                self.event(json!({"actor": k, "cancelled": name, "reason": "selected condition expired"}));
+                return Ok(false);
+            }
+        }
         let rule_sheets = Rc::clone(&self.sheets);
         let rule = &rule_sheets[k]["rules"][name.as_str()];
         if let Some((label, amount, source)) = self.pending_expertise.clone() {
@@ -4110,12 +4159,16 @@ impl Turn {
         self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
         self.depth += 1;
         let forms = rule.get("forms").and_then(Value::as_array).cloned();
-        for e in rule["effects"].as_array().cloned().unwrap_or_default() {
+        let selected = self.selected_purge_group(k, &name);
+        for mut e in rule["effects"].as_array().cloned().unwrap_or_default() {
             if self.done() || self.disabled(k) {
                 break;
             }
             if forms.as_ref().is_some_and(|f| !f.contains(&self.s["units"][k]["form"])) {
                 break;
+            }
+            if let (Some(group), true) = (&selected, e["op"] == json!("purge")) {
+                e["groups"] = json!([group]);
             }
             if rule.get("opening").is_some() {
                 let mut e = e.clone();

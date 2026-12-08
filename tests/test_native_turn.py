@@ -547,6 +547,17 @@ class KernelSpellInterruption(unittest.TestCase):
         self.assertEqual(kernel_turns[-1][0]["cursor"], len(state["tape"]))
         return kernel_turns
 
+    def test_living_caster(self):
+        # A living caster may cast a living_self rule; requires is carried.
+        for seed in range(6):
+            state = caster_duel(seed, trace_choices=seed % 2 == 1)
+            state["actors"][0]["living"] = True
+            rules = state["sheets"][0]["rules"]
+            rules["Magic Missile"]["living_self"] = True
+            rules["Magic Missile"]["requires"] = ["Quarterstaff"]
+            with self.subTest(seed=seed):
+                self.parity(retained(state, CASTING), CASTING)
+
     def test_casting_under_threat_matches_the_reference(self):
         counts = collections.Counter()
         seen = collections.defaultdict(set)
@@ -617,12 +628,18 @@ class KernelSpellInterruption(unittest.TestCase):
         ]
         empty = at_cast(7)
         empty["units"][0]["left"]["slot1"] = 0
+        # roster.Turn.eligible: a living_self rule needs a living caster.
+        unliving = [at_cast(7, trace_choices=t) for t in (False, True)]
+        for state in unliving:
+            state["sheets"][0]["rules"]["Magic Missile"]["living_self"] = True
         cases = [(at_cast(7, trace_choices=t), plan, why) for t in (False, True) for plan, why in plans]
         cases += [
             (empty, {"main": "Magic Missile"}, "illegal main action Magic Missile (insufficient resources)"),
             (at_cast(7, gap=40), {"main": "Ray of Frost"}, "illegal main action Ray of Frost (profile range)"),
             (at_cast(7, gap=10), {"main": "Quarterstaff"}, "illegal main action Quarterstaff (profile range)"),
         ]
+        cases += [(state, {"main": "Magic Missile"}, "illegal main action Magic Missile (requires a living caster)")
+                  for state in unliving]
         for state, plan, why in cases:
             with self.subTest(plan=plan):
                 expected = refusal(r.step, state, plan)
@@ -1311,7 +1328,9 @@ class KernelInjury(unittest.TestCase):
             (form({"dodge": "9"}), "form numbers"),
             (form({"stance": 1}), "form key stance"),
             (form({"recovery": "2"}), "form numbers"),
-            (lambda s: sword(s, 0).__setitem__("living_self", True), "rule key living_self on Longsword"),
+            (lambda s: sword(s, 0).__setitem__("living_self", 1), "rule flag living_self on Longsword"),
+            (lambda s: sword(s, 0).__setitem__("requires", ["Nothing"]), "rule requires on Longsword"),
+            (lambda s: sword(s, 0).__setitem__("requires", ["Longsword"]), "rule requires on Longsword"),
             (lambda s: sword(s, 0).__setitem__("cooldown", -1), "cooldown on Longsword"),
             (lambda s: sword(s, 0)["effects"][0].__setitem__("nonlethal_packets", ["fury"]),
              "nonlethal packets on Longsword"),
