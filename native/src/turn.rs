@@ -168,7 +168,7 @@ const NATIVE_KEYS: [&str; 25] = [
 const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "primary",
-    "requires_limb", "riders", "scale",
+    "requires_limb", "riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
     "op",
     "accuracy",
     "dice",
@@ -1433,7 +1433,12 @@ impl Turn {
                 Some(effects) if !effects.is_empty() => effects,
                 _ => return unsupported(format!("rule {name} without effects")),
             };
-            for e in effects {
+            // Profiles nested in on_hit and contact are checked like the rule's own.
+            let mut queue: Vec<&Value> = effects.iter().collect();
+            let mut next = 0;
+            while next < queue.len() {
+            let e = queue[next];
+            next += 1;
             let e = match e.as_object() {
                 Some(e) if e.get("op").is_some_and(Value::is_string) => e,
                 _ => return unsupported(format!("effect on {name}")),
@@ -1465,6 +1470,26 @@ impl Turn {
             }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
+            }
+            // abilities.validate: a paid slot names a pool of an iterative
+            // routine; deflectable is a bool on a ranged profile, never a ray;
+            // on_hit and contact are lists of effects.
+            if !e.get("paid_slot").map_or(true, |p| {
+                p.as_str().is_some_and(|p| pools.contains_key(p)) && e.get("offsets") == Some(&json!("iterative"))
+            }) {
+                return unsupported(format!("paid slot on {name}"));
+            }
+            if !e.get("deflectable").map_or(true, |d| {
+                d.is_boolean() && e.get("ranged").is_some_and(truthy) && !(d == &json!(true) && e.contains_key("ray_cl"))
+            }) {
+                return unsupported(format!("deflectable on {name}"));
+            }
+            for k in ["on_hit", "contact"] {
+                match e.get(k) {
+                    None => {}
+                    Some(Value::Array(subs)) => queue.extend(subs.iter()),
+                    Some(_) => return unsupported(format!("{k} on {name}")),
+                }
             }
             if !e
                 .get("nonlethal_packets")
@@ -5545,7 +5570,7 @@ impl Turn {
                     }
                 }
             }
-            if !*applied || e.get("once") != Some(&json!(true)) {
+            if !*applied || !truthy(e.get("once")) {
                 for sub in e.get("on_hit").and_then(Value::as_array).cloned().unwrap_or_default() {
                     if !self.done() {
                         self.effect(i, &sub)?;
