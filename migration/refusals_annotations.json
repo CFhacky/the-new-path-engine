@@ -63,12 +63,6 @@
    "reference": "Modifier groups the reference reads by name that the kernel has not ported (on a unit, or from an adapt effect).",
    "known": [
     {
-     "reason": "modifier group faerie fire",
-     "scope": "M2 port",
-     "owner": "WP4 (field abilities)",
-     "reference": "roster.py:568"
-    },
-    {
      "reason": "modifier group invisibility",
      "scope": "M2 port",
      "owner": "residual of the merged perception/senses port (unassigned)",
@@ -123,11 +117,16 @@
    "reference": "Dream records run on the kernel (roster.py:825-837, 851-853, 909-918). A dream record with keys or values roster never writes is refused, and a dream_call without an opponent is rejected by abilities.validate (abilities.py:707-708, 'dream needs an opponent')."
   },
   {
-   "id": "field-ability",
-   "match": "^field\\ ability\\ \\{name\\}$",
-   "scope": "M2 port",
-   "owner": "WP4",
-   "reference": "roster.py:201-203, 325 (actor fields); scripts/field_spells.py."
+   "id": "field-records",
+   "match": "^(?:field\\ record|fields\\ name\\ an\\ unknown\\ rule|field\\ zone)$",
+   "scope": "input guard",
+   "reference": "Field abilities run on the kernel (roster.Turn.begin_effects, roster.py:1659-1674). roster.start rejects a field on an unknown rule (roster.py:299-300, 'unknown scene ability'), a negative half extent and rounds outside 1..100000 (roster.py:325-327); terrain.validate rejects a zone it cannot use (roster.py:1672). The kernel refuses the same records."
+  },
+  {
+   "id": "field-without-target",
+   "match": "^targeted\\ field\\ without\\ a\\ target$",
+   "scope": "reference failure",
+   "reference": "roster.py:1661 indexes self.people[self.other(i)]; with no opponent other() is None and the reference raises TypeError."
   },
   {
    "id": "tactical-revision",
