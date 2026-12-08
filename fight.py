@@ -38,6 +38,7 @@ import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
+from importers import codex_gurps4  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -148,6 +149,11 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = d35e_sheet(*found)
         D35E_NOTES[report["card"]["name"]] = notes
+        return report, actor
+    found = codex_gurps4.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["GURPS 4e " + report["card"]["name"]] = notes
         return report, actor
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
                      "or any D35E creature (python fight.py --list)")

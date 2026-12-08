@@ -1,0 +1,1414 @@
+{
+ "gurps_gear|GURPS Low-Tech — Weapons|Dueling Polearm": {
+  "sha256": "8a6a424a3a3f522edc103a2bf4282a421fe489b88fbc2f9c5af836a9f5bf0af4",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Weapons",
+  "name": "Dueling Polearm",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{sw_n}d6",
+     "bonus": "{sw_adds+2}"
+    }
+   ]
+  },
+  "omitted": [
+   "thrust mode thr+2 cr",
+   "the Jo variant",
+   "reach 1-2",
+   "unbalanced",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_gear|GURPS Low-Tech — Weapons|Shield Bash": {
+  "sha256": "8096942dbc7b0aa570779333e711ef6eea613287ad4f1aa9c82f0916e455ed20",
+  "family": "gurps_gear",
+  "book": "GURPS Low-Tech — Weapons",
+  "name": "Shield Bash",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{thr_n}d6",
+     "bonus": "{thr_adds}"
+    }
+   ]
+  },
+  "omitted": [
+   "spiked and sharp-edged variants",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_skill|GURPS Basic Set: Characters|Enthrallment": {
+  "sha256": "d5f1a690083da75fe0faba402799f22f601fc32b841f2967a9f3cfa3c3e77816",
+  "family": "gurps_skill",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Enthrallment",
+  "params": [
+   "will",
+   "points"
+  ],
+  "sample": {
+   "will": 10,
+   "points": 1
+  },
+  "limits": {
+   "will": [
+    1,
+    30
+   ],
+   "points": [
+    1,
+    60
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{will-2+min(points-1,1)+points//4}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "Will/Hard skill check only: the Public Speaking roll, time, FP cost and audience effects of the four Enthrallment skills"
+  ]
+ },
+ "gurps_spell|GURPS Magic: Plant Spells|Shuriken Leaf": {
+  "sha256": "a1968d407c93bdfcc5a6bb79b66aaf8e553046e3c6cf09e869744c41bf4aaba3",
+  "family": "gurps_spell",
+  "book": "GURPS Magic: Plant Spells",
+  "name": "Shuriken Leaf",
+  "params": [
+   "level",
+   "energy",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "1d6",
+       "bonus": "{energy-1}",
+       "ranged": true,
+       "max_range": 120
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "energy 1 or 3 only (3 raises the damage to 1d+2)",
+   "cutting or impaling by leaf shape",
+   "half-damage range 20 yards"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Burning Touch": {
+  "sha256": "219d480ce498116c236d21d0e246b55a8ffab1507d8bf4e70125707d86824f24",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Burning Touch",
+  "params": [
+   "level",
+   "energy",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy}d6",
+       "bonus": 0,
+       "damage_kind": "fire"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "natural DR still protects (the engine's fire profile ignores all DR)",
+   "the charge waits for the first target struck; the rule strikes at once"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Concussion": {
+  "sha256": "e4d1582f9c08ad9fa4c3e0d12d3d53c2e123d670d39b36b06036f4c2f3706c1e",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Concussion",
+  "params": [
+   "level",
+   "energy",
+   "magery",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 2,
+   "magery": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    2,
+    "6*magery"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy//2}d6",
+       "bonus": 0,
+       "ranged": true,
+       "max_range": 120
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "stun on everyone within 10 yards (HT-3): needs primitive: area stun with resistance roll",
+   "explosion damage to bystanders",
+   "GURPS wounding modifier (the hybrid engine applies none)",
+   "half-damage range 20 yards",
+   "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Explosive Fireball": {
+  "sha256": "65eaf977fac21035b41d5e2db7be8489186698f535b1b5346fe6813710977fa2",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Explosive Fireball",
+  "params": [
+   "level",
+   "energy",
+   "magery",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 2,
+   "magery": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    2,
+    "6*magery"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy//2}d6",
+       "bonus": 0,
+       "damage_kind": "fire",
+       "ranged": true,
+       "max_range": 150
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "explosion damage to those near the target",
+   "+4 to hit a wall or floor",
+   "half-damage range 25 yards",
+   "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Explosive Lightning": {
+  "sha256": "12b768406c129da622c588529b0fb118e25118241cfa98b8bdc5cec5e46a1628",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Explosive Lightning",
+  "params": [
+   "level",
+   "energy",
+   "magery",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 2,
+   "magery": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    2,
+    "6*magery"
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy//2}d6",
+       "bonus": "{-(energy//2)}",
+       "damage_kind": "fire",
+       "ranged": true,
+       "max_range": 300
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "explosion damage to those near the target",
+   "lightning side effects (burning damage carried as fire, as gcs_gurps does for Lightning)",
+   "half-damage range 50 yards",
+   "missile charged over 1-3 seconds, thrown in one main action"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flaming Armor": {
+  "sha256": "c2cfb76d028d9e54d5d77dc457e386e0f64cf2dd330c96fd79eb1e150bde1065",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flaming Armor",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 6,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "bonus",
+       "value": 1,
+       "until": "encounter",
+       "group": "g4.flaming_armor"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the extra point is fire damage (carried as an untyped damage bonus)",
+   "1d Flame Jet backlash against melee attackers: needs primitive: retaliation",
+   "basic Resist Fire",
+   "3d burning to a grappler, which ends the spell"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flaming Missiles": {
+  "sha256": "f712e46395a3701f4868200da1165f7a02d7631588878aa526cfc57a6f8fc8d4",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flaming Missiles",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.flaming_missiles"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one missile weapon"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flaming Weapon": {
+  "sha256": "5b9b2727429b646e8165395a96385a2ff80e440ab46fb599ee5fd86817b5fe95",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flaming Weapon",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.flaming_weapon"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one weapon",
+   "light as a torch"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Flight": {
+  "sha256": "14a0a84ea0229b60dec9f5f38cdb7b22265534260df8c95a098131f10b329cfd",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Flight",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.flight"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "Move 10 in the air"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Haste": {
+  "sha256": "0a00c437bc5c300c03f23970036f0c0373324b7636e70cff37a3e5a46d9ffe81",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Haste",
+  "params": [
+   "points"
+  ],
+  "sample": {
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dodge",
+     "value": "{points}",
+     "until": "encounter",
+     "group": "g4.haste"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "the same bonus to Move"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Hawk Flight": {
+  "sha256": "b760b256d7a7b3ff1abe8e56c473867e932d2f93530b123f5be2a5d97e2c3af5",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Hawk Flight",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.hawk_flight"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "Move 40 in the air"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Icy Missiles": {
+  "sha256": "b2b47e08d065be4e87418049c939ed6bb4f13a72939f3ebc2aa199ef86a96c8f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Icy Missiles",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.icy_missiles"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one missile weapon"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Icy Weapon": {
+  "sha256": "013b005c4996acaacebe5276dc5f285c6b7c1b9e37973d56dd7c343d97bdeec8",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Icy Weapon",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.icy_weapon"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one weapon",
+   "multiplied by Vulnerability to cold"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Invisibility": {
+  "sha256": "3af5c64a1a8115b41c305d83adb798fb7fed7d39c8fff1f63a5c17050b0b4bbd",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Invisibility",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "invisible",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.invisibility"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "still heard and tracked by scent; See Invisible sees the subject"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Lend Vitality": {
+  "sha256": "c796346190dc38084b8f8a7ce583b7b5a31e2511f6f91ea603fb63b44820f689",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Lend Vitality",
+  "params": [
+   "level",
+   "energy"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1
+  },
+  "limits": {
+   "energy": [
+    1,
+    30
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{energy}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the restored HP vanish after one hour"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Lightning Missiles": {
+  "sha256": "2143509b794ed9f7c3fb187305598fef3c9fd1d7965de6a345b683148959ec1c",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Lightning Missiles",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.lightning_missiles"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (3 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one missile weapon"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Lightning Weapon": {
+  "sha256": "70e09d01a649f4fb83affe01116dccd8f4c3fe2222b2d551f4b7dda077d7589d",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Lightning Weapon",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": 2,
+     "until": "encounter",
+     "group": "g4.lightning_weapon"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (2 seconds to cast): active at the start of the fight, energy not charged",
+   "the bonus applies to every attack of the sheet, the spell to one weapon",
+   "at least 1 damage against metal armor"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Major Healing": {
+  "sha256": "4dd92485a12b8e613ccb196afe0e136bc4d86d948d6d3e9de5e72899004693e3",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Major Healing",
+  "params": [
+   "level",
+   "energy"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1
+  },
+  "limits": {
+   "energy": [
+    1,
+    4
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{2*energy}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "-3 per repeat casting on the same subject in a day",
+   "Physician 15+ softens a critical failure"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Minor Healing": {
+  "sha256": "34963374eaaa81a9b1b745d0bb735c2795e98f0c92cb2653c0a05073ef57060a",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Minor Healing",
+  "params": [
+   "level",
+   "energy"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{energy}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "-3 per repeat casting on the same subject in a day",
+   "Physician 15+ softens a critical failure"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Reflexes": {
+  "sha256": "bec33174c910033fa0a9b6c85caf59bd9d23b2a669e09244ad974de0042474a6",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Reflexes",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 5,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "defense",
+       "value": 1,
+       "until": "encounter",
+       "group": "g4.reflexes"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "the rest of Combat Reflexes (initiative, Fright Checks, surprise)",
+   "no effect on a subject that already has Combat Reflexes"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Sharpen": {
+  "sha256": "6f4f68bba3e239526d608f4a5692adb41da3c78cd9ef1e4eaae5dc1337b66371",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Sharpen",
+  "params": [
+   "plus"
+  ],
+  "sample": {
+   "plus": 1
+  },
+  "limits": {
+   "plus": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": "{plus}",
+     "until": "encounter",
+     "group": "g4.sharpen"
+    }
+   ]
+  },
+  "omitted": [
+   "pre-cast (4 seconds to cast): active at the start of the fight, energy not charged",
+   "cutting and impaling weapons only; the bonus applies to every attack of the sheet"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Shield": {
+  "sha256": "14fe65494dab19652f56473c03296cb70115920e14b21cdd481d09b00b387f8f",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Shield",
+  "params": [
+   "level",
+   "db"
+  ],
+  "sample": {
+   "level": 12,
+   "db": 2
+  },
+  "limits": {
+   "db": [
+    1,
+    4
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{2*db}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "defense",
+       "value": "{db}",
+       "until": "encounter",
+       "group": "g4.shield"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "frontal attacks only",
+   "not cumulative with Block"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Shocking Touch": {
+  "sha256": "47d7780cb7d0a179380773a9d84432b7f1a724a20f600308cee9c492ccdba714",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Shocking Touch",
+  "params": [
+   "level",
+   "energy",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "energy": 1,
+   "attack": 5
+  },
+  "limits": {
+   "energy": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{energy}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{energy}d6",
+       "bonus": "{energy}",
+       "damage_kind": "fire"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "side effects on electronics and conductive materials",
+   "burning damage carried as fire (gcs_gurps idiom)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Stop Bleeding": {
+  "sha256": "ade8fdabb1bde7203e0875871804e9298f3262e75bfce37438930ee44f619a39",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Stop Bleeding",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 12
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 1,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": 1
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "stops bleeding under the optional bleeding rules",
+   "stabilising a mortal wound (cost 10)"
+  ]
+ },
+ "gurps_spell|GURPS Magic|Winged Knife": {
+  "sha256": "0ba87559ecf879c4f74c45d8f2044e1fc89e6d05fc8d574173403fde3614eec7",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Winged Knife",
+  "params": [
+   "level",
+   "weight",
+   "swing",
+   "adds",
+   "attack"
+  ],
+  "sample": {
+   "level": 12,
+   "weight": 1,
+   "swing": 0,
+   "adds": 0,
+   "attack": 5
+  },
+  "limits": {
+   "weight": [
+    1,
+    100
+   ],
+   "swing": [
+    0,
+    1
+   ],
+   "adds": [
+    -5,
+    5
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": "{weight}",
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": "{attack}",
+       "dice": "{1+swing}d6",
+       "bonus": "{1+adds}",
+       "ranged": true,
+       "max_range": 120
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "damage is the thrown weapon's own at ST 15: swing=1 for a swung weapon, adds its damage modifier",
+   "double cost for a weapon not normally thrown",
+   "half-damage range 20 yards",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Arm or Wrist Lock": {
+  "sha256": "6b53fdbf9a17e409811d5dd97b0dbe8359404810bc88475f71938d92acd349db",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Arm or Wrist Lock",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(0)+points, base+(4))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination – 2 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination – 2 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-6)+max(0, points-1), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination – 3 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination – 3 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-12)+max(0, points-1), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination, 2H – 2 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination, 2H – 2 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-4)+max(0, points-1), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Combination, 2H – 3 Attacks": {
+  "sha256": "5d121f8e06058a2fad2fb5634ecfb932777f75ff6a6bf20058c72571921ce1b2",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Combination, 2H – 3 Attacks",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-9)+max(0, points-1), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Lower-Body Head Lock": {
+  "sha256": "25b31d5850f27e4750f24446aa724f5749b09a38e548457ed6cb41d2b5d93218",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Lower-Body Head Lock",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(-5)+max(0, points-1), base+(0))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_technique|GURPS Martial Arts (Technique Cheat-Sheet)|Retain Weapon – Ranged": {
+  "sha256": "5d25824a6bfe84137801946d5020efb2c0e9ab6c20e9d9b43046a77ddbd4dfb6",
+  "family": "gurps_technique",
+  "book": "GURPS Martial Arts (Technique Cheat-Sheet)",
+  "name": "Retain Weapon – Ranged",
+  "params": [
+   "base",
+   "points"
+  ],
+  "sample": {
+   "base": 12,
+   "points": 1
+  },
+  "limits": {
+   "points": [
+    0,
+    20
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{min(base+(0)+max(0, points-1), base+(5))}",
+     "effects": []
+    }
+   ]
+  },
+  "omitted": [
+   "a rollable check with no attached combat effect, as gcs_gurps compiles techniques"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Enhanced Defenses": {
+  "sha256": "3d7b176b60d1237a1546ff40cfc29aed805164860884000cb30c0752bc8832ca",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Enhanced Defenses",
+  "params": [
+   "level"
+  ],
+  "sample": {
+   "level": 1
+  },
+  "limits": {
+   "level": [
+    1,
+    3
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dodge",
+     "value": "{level}",
+     "until": "encounter",
+     "group": "g4.enhanced_dodge"
+    }
+   ]
+  },
+  "omitted": [
+   "Enhanced Dodge only; Enhanced Parry and Enhanced Block: needs primitive: modifier to one active defense"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Flight": {
+  "sha256": "04ffd3dc553a46b38631aff3adeb56efb0ced631899dd7ea3db3e63407b0e7e6",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Flight",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "flight",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.flight"
+    }
+   ]
+  },
+  "omitted": [
+   "flight Move Basic Speed x2",
+   "limitations (Winged, Gliding, ...)"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Invisibility": {
+  "sha256": "de863891a8a27aab1f2f58b0867d8bb6981a8aea034045c70e0018d7827fa87e",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Invisibility",
+  "params": [],
+  "sample": {},
+  "limits": {},
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "invisible",
+     "value": 1,
+     "until": "encounter",
+     "group": "g4.invisibility"
+    }
+   ]
+  },
+  "omitted": [
+   "invisible to one sort of vision only (electromagnetic by default)",
+   "noise, footprints and scent",
+   "carried items stay visible"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Teeth": {
+  "sha256": "0d2d580d62f89fa0d0b7bbbbcf60c2e7e3eadd4e5495df3e992ab22e9f9f3866",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Teeth",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{thr_n}d6",
+     "bonus": "{thr_adds-1}"
+    }
+   ]
+  },
+  "omitted": [
+   "blunt (crushing), sharp (cutting), beak (large piercing) or fangs (impaling): the same engine profile",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ },
+ "gurps_trait|GURPS Basic Set: Characters|Vampiric Bite": {
+  "sha256": "864f1edf06df4a0218a93dcd16c0a51571d6b2c672ff229156ccee8673e50c19",
+  "family": "gurps_trait",
+  "book": "GURPS Basic Set: Characters",
+  "name": "Vampiric Bite",
+  "params": [
+   "st",
+   "attack"
+  ],
+  "sample": {
+   "st": 10,
+   "attack": 5
+  },
+  "limits": {},
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "{attack}",
+     "dice": "{thr_n}d6",
+     "bonus": "{thr_adds-1}"
+    }
+   ]
+  },
+  "omitted": [
+   "draining 1 HP per second from a helpless, grappled or willing victim and healing 1 HP per 3 drained: needs primitive: drain",
+   "GURPS wounding modifier (the hybrid engine applies none)"
+  ]
+ }
+}
