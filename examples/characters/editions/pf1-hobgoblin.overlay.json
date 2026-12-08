@@ -1,0 +1,88 @@
+{
+ "source": "Identity carry. Pathfinder 1e keeps the 3.5 chassis, so the stat block's own HP, AC, touch AC, initiative, BAB, saves and longsword line are carried unchanged. No value is recalculated. Not an owner ruling.",
+ "reviewed": true,
+ "scope": "Melee longsword only.",
+ "hp": {
+  "$field": [
+   0,
+   "hp"
+  ]
+ },
+ "max_hp": {
+  "$field": [
+   0,
+   "hp"
+  ]
+ },
+ "ac": {
+  "$field": [
+   0,
+   "ac"
+  ]
+ },
+ "touch": {
+  "$field": [
+   0,
+   "touch"
+  ]
+ },
+ "dr": 0,
+ "sr": 0,
+ "defense": 10,
+ "initiative": {
+  "$field": [
+   0,
+   "initiative"
+  ]
+ },
+ "bab": {
+  "$field": [
+   0,
+   "bab"
+  ]
+ },
+ "saves": {
+  "fort": {
+   "$field": [
+    0,
+    "saves",
+    "fort"
+   ]
+  },
+  "ref": {
+   "$field": [
+    0,
+    "saves",
+    "ref"
+   ]
+  },
+  "will": {
+   "$field": [
+    0,
+    "saves",
+    "will"
+   ]
+  }
+ },
+ "abilities": {
+  "Longsword": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": 4,
+     "dice": "1d8",
+     "bonus": 2,
+     "critical": 19,
+     "power_category": "one_hand"
+    }
+   ]
+  }
+ },
+ "omitted": [
+  "Longbow +3 ranged (1d8/x3)",
+  "Darkvision 60 ft.",
+  "CMB +3 and CMD 15: Pathfinder combat maneuvers are not translated",
+  "Perception +2 and Stealth +5: Pathfinder consolidated skills are not translated"
+ ]
+}

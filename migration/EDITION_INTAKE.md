@@ -12,4 +12,4 @@ No row is ready, and none can be from the index alone. The indexes carry no exec
 
 With a labelled test-only fused overlay, the first row of each edition compiles ready and takes a first roster turn against the MM1 hobgoblin, so the path itself runs. Those values are not a conversion.
 
-No Pathfinder 1e or 2e, D&D 4e or 2024 5e rows exist to test. The other edition indexes (GURPS 3e creatures, Warhammer adversaries) carry systems the compiler does not declare.
+No Pathfinder 1e or 2e, D&D 4e or 2024 5e rows exist in the reference indexes. On 8 December 2026 one open-content Pathfinder 1e stat block and one 5e SRD 5.1 API export were added as single inputs under `examples/characters/editions` and run through `tests/test_native_translation.py`. The other edition indexes (GURPS 3e creatures, Warhammer adversaries) carry systems the compiler does not declare.
