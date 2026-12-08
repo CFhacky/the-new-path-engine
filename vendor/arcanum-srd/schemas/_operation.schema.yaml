@@ -1,0 +1,57 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+title: Operation Fragment Schema
+description: >
+  Canonical shape for an operation record used in passive_modifiers,
+  on_select, on_activate, and progression[].operations. This is a shared
+  fragment (not a standalone entity validator); entity schemas embed a
+  local copy under their own types: section for runtime use.
+
+type: object
+required: [op, path]
+properties:
+  op:
+    type: string
+    enum: [Set, Add, Sub, Multiply, Grant, Revoke, Push, Pop, Clear]
+    description: Operation code — what kind of mutation to apply
+  target:
+    type: string
+    default: char
+    description: >
+      Target of the operation. Defaults to "char" (the character being
+      built). May also be "$target" (the thing being activated against)
+      or "$selected" (the entity just chosen in a choice).
+  path:
+    type: string
+    description: >
+      Dot-notation path into the target's state tree, e.g.
+      "character.abilities.con.score" or "character.features".
+  value:
+    description: >
+      Value to apply. May be a number, string, boolean, or object such as
+      {formula: cha_mod} or the sentinel "$selected". Clear and Pop may
+      omit this field.
+    oneOf:
+      - type: number
+      - type: string
+      - type: boolean
+      - type: object
+  stack_rule:
+    description: >
+      Stacking category. Named values map directly to engine StackRule variants
+      (engine/src/operation.rs). Any other string is treated as Named(...) at runtime.
+      Nullable.
+      Canonical first-class StackRule variants: Additive, HighestWins, LowestWins,
+      Exclusive, Dodge, Morale, Racial, Enhancement, Untyped, Insight, Sacred,
+      Profane, Competence.
+    oneOf:
+      - type: string
+      - type: "null"
+  source:
+    type: string
+    description: Identifier of the entity that contributed this operation
+  condition:
+    type: object
+    description: >
+      Optional predicate expression that gates whether this operation
+      applies. Shape mirrors engine::predicate::PredicateExpr.

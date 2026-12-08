@@ -1,0 +1,59 @@
+---
+id: srd.condition.paralyzed
+entity_type: condition
+properties:
+  name: Paralyzed
+  category: movement
+  modifiers:
+  - op: Set
+    path: abilities.dexterity.score
+    value: 0
+    stack_rule: LowestWins
+  - op: Set
+    path: abilities.strength.score
+    value: 0
+    stack_rule: LowestWins
+  - op: Revoke
+    path: movement.speed
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: combat.charge
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: movement.run
+    value: null
+    stack_rule: null
+  - op: Set
+    path: action_restriction
+    value: mental_only
+    stack_rule: null
+  revokes:
+  - run
+  - charge
+  action_restriction: none
+  enrichment:
+    tagline: Frozen in place a statue of terror awaiting its release
+    enriched_at: '2026-04-21T19:21:26Z'
+    enriched_from_hash: sha256:977a29c92afafadc2b6afff95fb1711c23df2abe894cf0f4b3cf042fb7ef247b
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Paralyzed**: A paralyzed character is
+frozen in place and unable to move or act. A paralyzed character
+has effective Dexterity and Strength scores of 0 and is
+[helpless](#helpless), but
+can take purely mental actions. A winged creature flying in the
+air at the time that it becomes paralyzed cannot flap its wings
+and falls. A paralyzed swimmer can’t swim and may drown. An
+creature can move through a space occupied by a paralyzed creature
+ally or not. Each square occupied by a paralyzed creature,
+however, counts as 2 squares.
+
+## Lore
+
+The chill spreads through the limbs like creeping frost, locking joints and turning muscle to lead. One feels intensely aware of every breath drawn in this terrible stillness, a living sculpture carved by some unseen malice. Though the body refuses to obey thought, the mind remains sharp, capable of subtle scheming or desperate mental pleas. For those who watch from the edges of this dreadful immobility, it is a spectacle of absolute defeat against some overwhelming power.

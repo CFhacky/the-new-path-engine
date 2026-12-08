@@ -1,0 +1,56 @@
+---
+id: srd.condition.frightened
+entity_type: condition
+properties:
+  name: Frightened
+  category: fear
+  modifiers:
+  - op: Add
+    path: combat.attack_roll
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: saving_throw.all
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: skills.*.check
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: abilities.*.check
+    value: -2
+    stack_rule: Additive
+  auto_fail:
+  - combat.attack_roll
+  - saving_throw.all
+  - skills.*.check
+  - abilities.*.check
+  severity_chain:
+    worse: panicked
+    milder: shaken
+    recovery: null
+  enrichment:
+    tagline: The terror compels flight, crippling resolve with deep dread and panic
+    enriched_at: '2026-04-21T19:38:29Z'
+    enriched_from_hash: sha256:88e73579f3f9e19d1c89b10a8fc8613e7215a3a11c12821f772596640b980213
+tags:
+- source:srd-3.5e
+- type:condition
+- category:fear
+---
+
+**Frightened**: A frightened creature
+flees from the source of its fear as best it can. If unable to
+flee, it may fight. A frightened creature takes a –2 penalty on
+all attack rolls, saving throws, skill checks, and ability checks.
+A frightened creature can use special abilities, including spells,
+to flee; indeed, the creature must use such means if they are the
+only way to escape.
+Frightened is like [shaken](#shaken), except that the creature
+must flee if possible. [Panicked](#panicked) is a more extreme state
+of fear.
+
+## Lore
+
+A tremor runs through the very soul of one struck by this dread; reason dissolves into a frantic urge to put distance between oneself and the source of terror. The will buckles, making even simple actions feel impossibly treacherous—the swing of a blade falters, the proper warding words catch in the throat. Survival becomes the only instinct left, compelling a desperate scramble away from what stalks the shadows, even if the escape seems impossible.

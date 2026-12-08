@@ -1,0 +1,65 @@
+---
+id: srd.condition.ability-drained
+entity_type: condition
+properties:
+  name: Ability Drained
+  category: physical
+  modifiers:
+  - op: Add
+    path: abilities.strength.score
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: abilities.dexterity.score
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: abilities.constitution.score
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: abilities.intelligence.score
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: abilities.wisdom.score
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: abilities.charisma.score
+    value: -1
+    stack_rule: Additive
+  revokes:
+  - run
+  action_restriction: none
+  auto_fail:
+  - strength_zero
+  - dexterity_zero
+  - constitution_zero
+  - intelligence_zero
+  - wisdom_zero
+  - charisma_zero
+  drop_held_items: true
+  enrichment:
+    tagline: Vital essence sapped leaving the soul brittle and broken
+    enriched_at: '2026-04-21T19:15:15Z'
+    enriched_from_hash: sha256:01420098227121f2b72be57f059c29ce1ccef0d42fccb4241cefa9c3095bdde2
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Ability Drained**: The
+character has permanently lost 1 or more ability score points. The
+character can regain these points only through magical means. A
+character with Strength 0 falls to the ground and is
+[helpless](#helpless). A
+character with Dexterity 0 is [paralyzed](#paralyzed). A character with
+Constitution 0 is [dead](#dead). A character with
+Intelligence, Wisdom, or Charisma 0 is [unconscious](#unconscious).
+Also see [Ability Score Loss](#ability-score-loss).
+
+## Lore
+
+The vibrant fire that fueled your very essence has been choked out, leaving you a hollow shell of what once was. Your vigor, your sharp wit, the very muscle that defined you—it has all been leached away into a barren void. To reclaim even a shred of your former power requires the touch of potent sorcery, for natural mending seems utterly incapable of coaxing that vital current back into your brittle form.

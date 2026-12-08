@@ -1,0 +1,35 @@
+---
+id: srd.condition.staggered
+entity_type: condition
+properties:
+  name: Staggered
+  category: movement
+  modifiers:
+  - op: Set
+    path: action_restriction
+    value: limited_actions
+    stack_rule: LowestWins
+  action_restriction: limited
+  severity_chain:
+    worse: null
+    milder: null
+    recovery: null
+  enrichment:
+    tagline: A sudden blow leaves you grasping at your own broken balance
+    enriched_at: '2026-04-21T18:29:16Z'
+    enriched_from_hash: sha256:87856d1d7beef9527c26e748d222d998fca796b13918416012c49145530128ca
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Staggered**: A character whose
+nonlethal damage exactly equals his current hit points is
+staggered. A staggered character may take a single move action or
+standard action each round (but not both, nor can she take
+full-round actions).
+
+## Lore
+
+When a heavy blow knocks the wind from your lungs and leaves you clinging to consciousness, the world tilts alarmingly. The sudden shock rattles your frame, stealing a moment of steadiness as if the earth beneath you has abruptly given way. To fight while unbalanced and winded is a grueling endeavor, forcing you to spend your turns focusing solely on regaining the footing lost in that terrible impact.

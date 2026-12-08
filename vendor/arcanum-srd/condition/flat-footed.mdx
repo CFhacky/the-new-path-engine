@@ -1,0 +1,37 @@
+---
+id: srd.condition.flat-footed
+entity_type: condition
+properties:
+  name: Flat-Footed
+  category: physical
+  modifiers:
+  - op: Revoke
+    path: combat.ac.dex_bonus
+    value: null
+    stack_rule: null
+  - op: Grant
+    path: flat_footed
+    value: true
+    stack_rule: null
+  action_restriction: none
+  auto_fail:
+  - combat.opportunity_attacks
+  enrichment:
+    tagline: Unprepared to strike or defend against sudden peril in combat
+    enriched_at: '2026-04-21T18:48:20Z'
+    enriched_from_hash: sha256:46adcc9749f7ba04bf5b83ec5740314216874196012b8c082f3fba15fce6a420
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Flat-Footed**: A character who has
+not yet acted during a combat is flat-footed, not yet reacting
+normally to the situation. A flat-footed character loses his
+Dexterity bonus to AC (if any) and cannot make attacks of
+opportunity.
+
+## Lore
+
+The sudden shock of combat can leave a warrior paralyzed by the sheer eruption of violence. When first drawn into fray, before one has taken their stance or levied a weapon in the heat of battle, haste betrays them. Their practiced movements feel sluggish, an awkward hesitation clinging to their limbs as they try to process the chaos. They stand vulnerable, a momentary statue before the tide of fighting truly crashes over them, lacking the swiftness to evade or counter.

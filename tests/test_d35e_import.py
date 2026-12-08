@@ -312,8 +312,70 @@ class Modifiers(unittest.TestCase):
             d.compile_modifier("feats", "Improved Initiative")
         self.assertEqual(ctx.exception.tag, "initiative modifier")
         with self.assertRaises(d.Unsupported) as ctx:
-            d.compile_modifier("feats", "Power Attack")
+            d.compile_modifier("feats", "Cleave")
         self.assertEqual(ctx.exception.tag, d.PROSE)
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_modifier("feats", "Power Attack")
+        self.assertEqual((ctx.exception.tag, ctx.exception.detail),
+                         ("PCGen variable bonus", "PowerAttackMax"))
+
+    def test_pcgen_bonus_fills_a_buff_d35e_lacks(self):
+        """Foresight's D35E record links a common buff that does not exist;
+        PCGen's TEMPBONUS gives +2 insight to Reflex and AC."""
+        rule, receipt = d.compile_spell("Foresight", 17, spell_level=9, concentration=20,
+                                        cost={"slot9": 1})
+        self.assertEqual([(e["stat"], e["value"], e["turns"]) for e in rule["effects"]],
+                         [("ref", 2, 1700), ("ac", 2, 1700)])
+        self.assertEqual(receipt["pcgen"], "vendor/pcgen-rsrd (spells)@63468e8795d5")
+
+    def test_pcgen_lst_merges_mod_lines(self):
+        import pcgen_lst
+
+        merged = pcgen_lst.parse([
+            "SOURCELONG:x	SOURCESHORT:y",
+            "Bless	TYPE:Divine	DESC:short",
+            "Bless.MOD	TEMPBONUS:ANYPC|COMBAT|TOHIT|1|TYPE=Morale",
+            "Bless.COPY=Bless II	DESC:copy",
+            "Gone	TYPE:x",
+            "Gone.FORGET",
+        ])
+        self.assertEqual(merged["Bless"], [("TYPE", "Divine"), ("DESC", "short"),
+                                           ("TEMPBONUS", "ANYPC|COMBAT|TOHIT|1|TYPE=Morale")])
+        self.assertEqual(merged["Bless II"][-1], ("DESC", "copy"))
+        self.assertNotIn("Gone", merged)
+        self.assertEqual(pcgen_lst.spell_changes("Bless"), [["1", "attack", "attack", "morale"]])
+        with self.assertRaises(pcgen_lst.Gap) as ctx:
+            pcgen_lst.spell_changes("Bull's Strength")
+        self.assertEqual(ctx.exception.tag, "ability score modifier")
+
+    def test_arcanum_vendor_is_pinned(self):
+        import hashlib
+
+        meta = json.loads((d.ARCANUM / "UPSTREAM.json").read_text(encoding="utf8"))
+        self.assertEqual(meta["commit"], "5bdf50cf8ed979b607985bc208f0a424c88170d7")
+        for rel, digest in meta["files"].items():
+            self.assertEqual(hashlib.sha256((d.ARCANUM / rel).read_bytes()).hexdigest(), digest, rel)
+        self.assertEqual(len(d.arcanum_conditions()), 38)
+        try:
+            import arcanum_vendor
+            derived = arcanum_vendor.conditions(d.ARCANUM / "condition")
+        except ImportError:  # PyYAML is not a repository dependency
+            return
+        self.assertEqual(json.loads(json.dumps(derived)), d.arcanum_conditions())
+
+    def test_arcanum_values_must_match_the_srd_text(self):
+        """Arcanum codes Sickened as -2 AC; the SRD gives -2 on attacks, damage,
+        saves and checks. The cross-check refuses it."""
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_condition("Sickened")
+        self.assertEqual((ctx.exception.tag, ctx.exception.detail),
+                         ("source: arcanum disagrees with SRD text", "combat.ac -2"))
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_condition("Shaken")
+        self.assertEqual(ctx.exception.tag, "skill modifier")
+        tags = {r["name"]: r.get("tag") for r in d.convert_conditions()}
+        self.assertEqual(tags["Blinded"], "loses Dexterity bonus to AC")
+        self.assertEqual(sum(t is None for t in tags.values()), 7)
 
     def test_condition_names_bind_to_engine_state(self):
         scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")

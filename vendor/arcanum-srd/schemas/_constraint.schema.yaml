@@ -1,0 +1,55 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+
+title: Constraint Fragment Schema
+description: >
+  Canonical shape for a constraint record used in class.constraints,
+  feat.constraints, choice.candidate_filter, and activation.target_constraint.
+  This is a shared fragment (not a standalone entity validator); entity schemas
+  embed a local copy under their own types: section for runtime use.
+
+type: object
+required: [target, value]
+properties:
+  target:
+    type: string
+    description: >
+      Path to the field being tested. May be a plain dot-notation path
+      (e.g. "character.alignment") or a scoped reference such as
+      "$candidate.alignment" or "$target.alignment".
+  value:
+    type: object
+    description: >
+      Predicate object containing exactly one comparator key. The engine
+      supports the following keys (others may be added in future passes):
+        equals        — exact equality
+        min           — numeric minimum (inclusive)
+        max           — numeric maximum (inclusive)
+        range         — {min, max} range object
+        aligned_with  — alignment comparison (e.g. LG within one step)
+        includes      — the field contains the given value
+        not_includes  — the field does not contain the given value
+    minProperties: 1
+    properties:
+      equals:
+        description: Field must exactly equal this value
+      min:
+        type: number
+        description: Field must be >= this value
+      max:
+        type: number
+        description: Field must be <= this value
+      range:
+        type: object
+        description: Field must be within {min, max}
+        properties:
+          min:
+            type: number
+          max:
+            type: number
+      aligned_with:
+        type: string
+        description: Alignment must be within one step of this reference
+      includes:
+        description: Collection field must include this value
+      not_includes:
+        description: Collection field must not include this value

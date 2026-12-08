@@ -1,0 +1,43 @@
+---
+id: srd.condition.fascinated
+entity_type: condition
+properties:
+  name: Fascinated
+  category: mental
+  modifiers:
+  - op: Add
+    path: skills.*.dex_based.check
+    value: -4
+    stack_rule: Additive
+  - op: Add
+    path: skills.*.str_based.check
+    value: -4
+    stack_rule: Additive
+  enrichment:
+    tagline: Lost in wonder this creature cannot look away from the magic before it
+    enriched_at: '2026-04-21T19:36:08Z'
+    enriched_from_hash: sha256:9e29262b2ad567bde827f247d3404299b32b4134a3194c26e0aa9e6fee10ba8b
+tags:
+- source:srd-3.5e
+- type:condition
+- category:mental
+---
+
+**Fascinated**: A fascinated creature
+is entranced by a supernatural or spell effect. The creature
+stands or sits quietly, taking no actions other than to pay
+attention to the fascinating effect, for as long as the effect
+lasts. It takes a –4 penalty on skill checks made as reactions,
+such as [Listen](skillsAll.html#listen) and
+[Spot](skillsAll.html#spot)
+checks. Any potential threat, such as a hostile creature
+approaching, allows the fascinated creature a new saving throw
+against the fascinating effect. Any obvious threat, such as
+someone drawing a weapon, casting a spell, or aiming a ranged
+weapon at the fascinated creature, automatically breaks the
+effect. A fascinated creature’s ally may shake it free of the
+spell as a standard action.
+
+## Lore
+
+The spectacle before them is so breathtaking—a swirl of primal arcane energy or a vision from the Outer Realms—that all other concerns vanish. To witness the raw power unleashed is to become utterly absorbed, a statue carved by awe more than stone. One stares with slack-jawed reverence, unable to avert their gaze even if danger stirs at the edge of perception. Only a sudden, immediate threat—a drawn blade or hurled bolt—can wrench a soul back from the captivating display, though an ally's timely touch might offer salvation.

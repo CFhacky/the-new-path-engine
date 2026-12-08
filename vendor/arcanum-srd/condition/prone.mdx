@@ -1,0 +1,46 @@
+---
+id: srd.condition.prone
+entity_type: condition
+properties:
+  name: Prone
+  category: movement
+  modifiers:
+  - op: Add
+    path: combat.attack_roll.melee
+    value: -4
+    stack_rule: Additive
+  - op: Revoke
+    path: abilities.ranged_weapon_use
+    value: all
+    stack_rule: null
+  - op: Set
+    path: combat.ac.vs_ranged
+    value: 4
+    stack_rule: Additive
+  - op: Add
+    path: combat.ac.melee
+    value: -4
+    stack_rule: Additive
+  auto_fail:
+  - cannot use a ranged weapon (except for a crossbow)
+  enrichment:
+    tagline: Scrabbling low to the earth, the ground becomes a perilous stage for combat
+    enriched_at: '2026-04-21T19:49:12Z'
+    enriched_from_hash: sha256:4c29c5b3870595e590fa66e875bed1243c348928992e0daa13dd60cdfa6f7c43
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Prone**: The character is on the ground.
+An attacker who is prone has a 4 penalty on melee attack rolls
+and cannot use a ranged weapon (except for a crossbow). A defender
+who is prone gains a +4 bonus to Armor Class against ranged
+attacks, but takes a –4 penalty to AC against melee attacks.
+Standing up is a move-equivalent action that provokes an attack of
+opportunity.
+
+## Lore
+
+To be thrust to the dirt is a sudden, sobering defeat; the earth presses against you like an unwelcome embrace. From this low vantage, your stoutest blows feel sluggish and ill-aimed against a foe ready to press their advantage. Though the stone or turf may offer scant cover from arrows, your ability to stand against the onslaught is dearly bought. Rising takes a forceful exertion, drawing unwanted attention from those who eye you as easy prey before the dust settles.

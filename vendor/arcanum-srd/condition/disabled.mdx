@@ -1,0 +1,45 @@
+---
+id: srd.condition.disabled
+entity_type: condition
+properties:
+  name: Disabled
+  category: death
+  modifiers:
+  - op: Set
+    path: action_restriction
+    value: single_move_or_standard
+    stack_rule: LowestWins
+  - op: Multiply
+    path: movement.speed
+    value: 0.5
+    stack_rule: LowestWins
+  severity_chain:
+    worse: dying
+    milder: null
+    recovery: null
+  enrichment:
+    tagline: Faltering between breath and bone a fragile echo of life's edge
+    enriched_at: '2026-04-21T17:36:45Z'
+    enriched_from_hash: sha256:079b7751f72c8d6913a441f1008ee54d4e354f39866d2158f8761ac61b04358a
+tags:
+- source:srd-3.5e
+- type:condition
+- category:death
+---
+
+**Disabled**: A character with 0 hit
+points, or one who has negative hit points but has become
+[stable](#stable) and
+conscious, is disabled. A disabled character may take a single
+move action or standard action each round (but not both, nor can
+she take full-round actions). She moves at half speed. Taking move
+actions doesn’t risk further injury, but performing any standard
+action (or any other action the DM deems strenuous, including some
+free actions such as casting a quickened spell) deals 1 point of
+damage after the completion of the act. Unless the action
+increased the disabled character’s hit points, she is now in
+negative hit points and dying.
+
+## Lore
+
+The breath catches in their throat, a shallow rasp against the silence that follows disaster. Life hangs by the thinnest thread; their body strains against an overwhelming tide of injury, yet a flicker of awareness remains. Each small effort—a whispered word, the stiffest reach for an ally—is a dangerous gamble, costing vital essence. Their progress is agonizingly slow, each meager movement a test against the encroaching void that threatens to claim them entirely.

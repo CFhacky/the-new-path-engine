@@ -1,0 +1,42 @@
+---
+id: srd.condition.grappling
+entity_type: condition
+properties:
+  name: Grappling
+  category: movement
+  modifiers:
+  - op: Revoke
+    path: combat.charge
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: movement.run
+    value: null
+    stack_rule: null
+  - op: Add
+    path: combat.ac.dex_bonus
+    value: -2
+    stack_rule: Additive
+  revokes:
+  - vision
+  enrichment:
+    tagline: Bound in struggle, speed yields to the raw embrace of combat
+    enriched_at: '2026-04-21T17:44:57Z'
+    enriched_from_hash: sha256:2145b94014c1a7236ea7116936ad22b42903ca7f0bc1961fb4bc0592da3dd22e
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Grappling**: Engaged in wrestling or
+some other form of hand-to-hand struggle with one or more
+attackers. A grappling character can undertake only a limited
+number of actions. He does not threaten any squares, and loses his
+Dexterity bonus to AC (if any) against opponents he isn’t
+grappling.
+Also see the [grapple](specialAttacks.html#grapple) rules.
+
+## Lore
+
+When a combatant finds themselves locked in such intense, intimate struggle, their agile movements become trapped by the very embrace of the fray. They are fixed in moments of brutal close-quarters contest, unable to strike freely or evade the crushing weight of their opponent’s hold. In these tight bindings, the usual swiftness that defines a seasoned warrior dissolves into a desperate struggle for leverage and dominance. Life narrows to the intimate, straining tension of sheer physical will against an unyielding foe.

@@ -1,0 +1,35 @@
+---
+id: srd.condition.invisible
+entity_type: condition
+properties:
+  name: Invisible
+  category: sensory
+  modifiers:
+  - op: Add
+    path: combat.attack_bonus
+    value: 2
+    stack_rule: Additive
+  - op: Revoke
+    path: combat.ac.dex_bonus
+    value: null
+    stack_rule: Additive
+  action_restriction: none
+  enrichment:
+    tagline: A wraith slipping through the edge of mortal perception unseen and untouchable
+    enriched_at: '2026-04-21T19:11:48Z'
+    enriched_from_hash: sha256:c6218d1c0b9c3ca0dd9da62baa95b65ae62dfdfdd1042c21c35c80b3cdbabcda
+tags:
+- source:srd-3.5e
+- type:condition
+- category:sensory
+---
+
+**Invisible**: Visually undetectable.
+An invisible creature gains a +2 bonus on attack rolls against
+sighted opponents, and ignores its opponents’ Dexterity bonuses to
+AC (if any). (See [Invisibility](#invisibility), under Special
+Abilities.)
+
+## Lore
+
+To glimpse one touched by this elusive veil is a thing of fleeting nightmare. The eye strains, the mind searches for purchase in the shimmering air where it should be, finding only the absence of form. It is as if the very light bends around this entity, refusing to acknowledge its presence in the tangible world. Against such things, one must rely on cunning and keen senses rather than sight alone, for the phantom moves through stone and shadow as easily as smoke betrays itself to the wind.

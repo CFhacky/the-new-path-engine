@@ -1,0 +1,47 @@
+---
+id: srd.condition.dying
+entity_type: condition
+properties:
+  name: Dying
+  category: death
+  modifiers:
+  - op: Set
+    path: combat.ac
+    value: -1
+    stack_rule: Additive
+  - op: Grant
+    path: action_restriction
+    value: none
+    stack_rule: null
+  revokes:
+  - run
+  - charge
+  action_restriction: none
+  drop_held_items: true
+  severity_chain:
+    worse: dead
+    milder: disabled
+    recovery: null
+  enrichment:
+    tagline: Fading breath clings to the precipice of eternal night
+    enriched_at: '2026-04-21T19:22:14Z'
+    enriched_from_hash: sha256:826d1b098a27772e27af43c4b3dba250aef3f7720c4ba796bc081a356ca8b6f3
+tags:
+- source:srd-3.5e
+- type:condition
+- category:death
+---
+
+**Dying**: A dying character is
+[unconscious](#unconscious)
+and near death. She has –1 to ⏻9 current hit points. A dying
+character can take no actions and is unconscious. At the end of
+each round (starting with the round in which the character dropped
+below 0 hit points), the character rolls d% to see whether she
+becomes stable. She has a 10% chance to become stable. If she does
+not, she loses 1 hit point. If a dying character reaches –10 hit
+points, she is dead.
+
+## Lore
+
+The air around the fallen warrior grows cold and still, a shroud of shadow clinging to their form. Every ragged inhale is a desperate struggle against the encroaching void; they are suspended between life and oblivion. To watch this vigil is to feel the slow, inexorable slide toward nothingness—the vital spark flickering down to a mere ember. Each passing breath is a terrible gamble against the embrace of permanent silence, a fragile thread refusing to sever.

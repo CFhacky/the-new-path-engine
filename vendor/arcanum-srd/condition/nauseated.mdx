@@ -1,0 +1,47 @@
+---
+id: srd.condition.nauseated
+entity_type: condition
+properties:
+  name: Nauseated
+  category: physical
+  modifiers:
+  - op: Revoke
+    path: combat.attack
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: spellcasting.cast
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: spellcasting.concentrate
+    value: null
+    stack_rule: null
+  - op: Set
+    path: action_restriction
+    value: single_move_action
+    stack_rule: null
+  action_restriction: single_move_or_standard
+  severity_chain:
+    worse: null
+    milder: sickened
+    recovery: null
+  enrichment:
+    tagline: A sudden sickness locks the limbs and silences the raging mind
+    enriched_at: '2026-04-21T17:25:37Z'
+    enriched_from_hash: sha256:d6e2ed3f1104f4a9755fcc8358bf7a5cd2c8dbac8d437200e3b43489879252ee
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Nauseated**: Experiencing stomach
+distress. Nauseated creatures are unable to attack, cast spells,
+concentrate on spells, or do anything else requiring attention.
+The only action such a character can take is a single move action
+per turn.
+
+## Lore
+
+A creeping malady has seized the traveler, a wave of misery rolling through their very core. The world tilts and swims in sickening hues; the will to fight drains away as deep nausea takes hold. Any grand endeavor, whether a powerful incantation or a swift strike against foes, is suddenly impossible. The afflicted can only shuffle forward a few paces, caught in the harrowing rhythm of their unending distress until this wretched sickness passes.

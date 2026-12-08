@@ -1,0 +1,52 @@
+---
+id: srd.condition.entangled
+entity_type: condition
+properties:
+  name: Entangled
+  category: movement
+  modifiers:
+  - op: Multiply
+    path: movement.speed
+    value: 0.5
+    stack_rule: LowestWins
+  - op: Revoke
+    path: movement.run
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: combat.charge
+    value: null
+    stack_rule: null
+  - op: Add
+    path: combat.attack_roll
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: abilities.dexterity.score
+    value: -4
+    stack_rule: Additive
+  auto_fail:
+  - Concentration check for spellcasting (DC 15 + Spell Level)
+  enrichment:
+    tagline: Snared in thick bonds, every stride becomes a sluggish, perilous struggle
+    enriched_at: '2026-04-21T19:57:17Z'
+    enriched_from_hash: sha256:4c1764062198650213699a8345bcd4cf08cdb2fe2a80b5f6b2997d51b3dd6b8e
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Entangled**: The character is
+ensnared. Being entangled impedes movement, but does not entirely
+prevent it unless the bonds are anchored to an immobile object or
+tethered by an opposing force. An entangled creature moves at half
+speed, cannot run or [charge](specialAttacks.html#charge), and takes a –2 penalty on
+all attack rolls and a –4 penalty to Dexterity. An entangled
+character who attempts to cast a spell must make a
+[Concentration](skillsAll.html#concentration) check (DC 15 + the
+spell’s level) or lose the spell.
+
+## Lore
+
+To become entangled is to be caught in a web of misery—vines woven with unnatural strength, or heavy ropes spun by forgotten sorcery. The woodsmen speak of traversing such bonds like a wounded beast burdened with lead. Every step is a clumsy, strained endeavor; the swiftness of a seasoned traveler vanishes beneath the weight of these terrible constraints. Even casting the keenest arcane words demands wrestling the spirit free from the physical snare, lest your focus shatter against the relentless grip.

@@ -1,0 +1,40 @@
+---
+id: srd.condition.sickened
+entity_type: condition
+properties:
+  name: Sickened
+  category: physical
+  modifiers:
+  - op: Add
+    path: combat.ac
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: saving_throw.all
+    value: -2
+    stack_rule: Additive
+  auto_fail:
+  - combat.attack_roll
+  - skills.*.check
+  - abilities.*.check
+  severity_chain:
+    worse: nauseated
+    milder: null
+    recovery: null
+  enrichment:
+    tagline: A creeping malaise drains fortitude and dulls every sharp edge of action
+    enriched_at: '2026-04-21T18:03:53Z'
+    enriched_from_hash: sha256:1e9d10d9ace248d2d7495c4d0e765925664b4081e3284bec42dc969e39a19192
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Sickened**: The character takes a –2
+penalty on all attack rolls, weapon damage rolls, saving throws,
+skill checks, and ability checks.
+
+## Lore
+
+A heavy film seems to cling to the sufferer, a profound weariness that settles deep within the bones. The keen edge of spirit that once drove heroic action grows dulled, replaced by a sluggish haze clouding every thought. Reach and vigor seem perpetually out of arm's length, making even the simplest tasks feel like arduous climbs against an unseen tide. One moves with a visible hesitation, as if unwilling to fully commit to any endeavor.

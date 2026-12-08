@@ -1,0 +1,39 @@
+---
+id: srd.condition.cowering
+entity_type: condition
+properties:
+  name: Cowering
+  category: fear
+  modifiers:
+  - op: Add
+    path: combat.ac
+    value: -2
+    stack_rule: Additive
+  - op: Revoke
+    path: combat.ac.dex_bonus
+    value: null
+    stack_rule: null
+  - op: Set
+    path: action_restriction
+    value: none
+    stack_rule: null
+  revokes:
+  - run
+  action_restriction: none
+  enrichment:
+    tagline: Paralyzed by dread, the victim trembles unable to move or fight back
+    enriched_at: '2026-04-21T19:17:46Z'
+    enriched_from_hash: sha256:324812c919c5c4e02bb94db0ad06f86b88235973795aba16aa91cf23fa3a5ad3
+tags:
+- source:srd-3.5e
+- type:condition
+- category:fear
+---
+
+**Cowering**: The character is frozen in
+fear and can take no actions. A cowering character takes a –2
+penalty to Armor Class and loses her Dexterity bonus (if any).
+
+## Lore
+
+A sudden shadow, or the glimpse of some ancient horror in a dimly lit cavern, can bring one to this paralyzed state. The spirit takes flight from the body, leaving behind a shuddering husk of terror. One is rooted to the spot by an invisible weight of despair, every muscle locked rigid against the primal urge to flee. The very will to stand erect dissolves, replaced by a frantic, useless tremor as the eyes dart around in mute dread.

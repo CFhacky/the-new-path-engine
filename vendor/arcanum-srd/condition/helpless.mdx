@@ -1,0 +1,43 @@
+---
+id: srd.condition.helpless
+entity_type: condition
+properties:
+  name: Helpless
+  category: death
+  modifiers:
+  - op: Set
+    path: abilities.dexterity.score
+    value: 0
+    stack_rule: LowestWins
+  - op: Add
+    path: combat.ac
+    value: -4
+    stack_rule: Additive
+  action_restriction: none
+  auto_fail:
+  - Melee attacks against a helpless target get a +4 bonus (equivalent to attacking a prone target).
+  - Ranged attacks gets no special bonus against helpless targets.
+  - Rogues can sneak attack helpless targets.
+  enrichment:
+    tagline: A soul utterly trapped offering easy prey to sharp steel and cunning hands
+    enriched_at: '2026-04-21T18:03:25Z'
+    enriched_from_hash: sha256:7f0a39773f70165a023293b37808c2f1a4f68f717ac1cd153a9097e8ca695cf8
+tags:
+- source:srd-3.5e
+- type:condition
+- category:death
+---
+
+**Helpless**: A helpless character is
+[paralyzed](#paralyzed), held, bound, sleeping,
+[unconscious](#unconscious), or otherwise
+completely at an opponent’s mercy. A helpless target is treated as
+having a Dexterity of 0 (–5 modifier). Melee attacks against a
+helpless target get a +4 bonus (equivalent to attacking a
+[prone](#prone) target).
+Ranged attacks gets no special bonus against helpless targets.
+Rogues can sneak attack helpless targets.
+
+## Lore
+
+The very will seems to have fled this unfortunate creature, leaving it a mere puppet for its tormentors. To be so utterly overcome—be it by powerful magic, crushing restraint, or a swoon of exhaustion—is to grant the enemy absolute dominion. Those who witness such a state whisper that the soul itself has offered up its strength, leaving the body terribly vulnerable to any swift strike, no matter how cunningly applied.

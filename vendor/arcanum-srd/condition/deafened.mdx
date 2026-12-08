@@ -1,0 +1,42 @@
+---
+id: srd.condition.deafened
+entity_type: condition
+properties:
+  name: Deafened
+  category: sensory
+  modifiers:
+  - op: Add
+    path: saving_throw.will
+    value: -4
+    stack_rule: Additive
+  - op: Set
+    path: skills.listen.check
+    value: 0
+    stack_rule: Additive
+  - op: Grant
+    path: spell_failure_chance_verbal
+    value: 20
+    stack_rule: Additive
+  action_restriction: none
+  auto_fail:
+  - Listen checks
+  enrichment:
+    tagline: Silence robs the afflicted of hearing a grim and muffled curse
+    enriched_at: '2026-04-21T17:55:09Z'
+    enriched_from_hash: sha256:db86646357454608c199eefef5c60bf6532accafe3d3852a512b690620165c94
+tags:
+- source:srd-3.5e
+- type:condition
+- category:sensory
+---
+
+**Deafened**: A deafened character
+cannot hear. She takes a –4 penalty on initiative checks,
+automatically fails [Listen](skillsAll.html#listen) checks, and has a 20%
+chance of spell failure when casting spells with verbal
+components. Characters who remain deafened for a long time grow
+accustomed to these drawbacks and can overcome some of them.
+
+## Lore
+
+The world shrinks into a muted, incomprehensible hum for one afflicted by this curse. Sounds cease to be nuances of life—the rustle of leaves, the shouts of a distant guard, the creak of leather boots on cobblestone—and become only pressures against the eardrums. Navigation becomes guesswork; conversations dissolve into frustrated gestures, and one must rely solely on the grit of intuition to interpret a world that has inexplicably muffled its symphony.

@@ -1,0 +1,51 @@
+---
+id: srd.condition.fatigued
+entity_type: condition
+properties:
+  name: Fatigued
+  category: physical
+  modifiers:
+  - op: Revoke
+    path: movement.run
+    value: null
+    stack_rule: null
+  - op: Revoke
+    path: combat.charge
+    value: null
+    stack_rule: null
+  - op: Add
+    path: abilities.strength.score
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: abilities.dexterity.score
+    value: -2
+    stack_rule: Additive
+  action_restriction: none
+  auto_fail:
+  - exhausted
+  severity_chain:
+    worse: exhausted
+    milder: null
+    recovery: 8 hours rest
+  enrichment:
+    tagline: Weary limbs drag heavy as the world moves through slow motion
+    enriched_at: '2026-04-21T18:02:36Z'
+    enriched_from_hash: sha256:cd231dc8b710fe6f9a268b53071c14ca710537a5bf835c9bcda1543cf310ec4d
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Fatigued**: A fatigued character can
+neither run nor [charge](specialAttacks.html#charge) and takes a –2 penalty to
+Strength and Dexterity. Doing anything that would normally cause
+fatigue causes the fatigued character to become
+[exhausted](#exhausted).
+After 8 hours of complete rest, fatigued characters are no longer
+fatigued.
+
+## Lore
+
+The journey has stripped the strength from your bones, leaving you heavy with exhaustion. Running feels like a foolish fancy, and the will to press forward drains rapidly with every step. While you can still walk, haste is a luxury you cannot afford; the world seems to move in molasses compared to your sluggish pace. Seek true respite, for even a brief reprieve before the coming dawn might yet restore some of your lost vigor.
