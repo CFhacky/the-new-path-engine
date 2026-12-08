@@ -1,0 +1,222 @@
+"""Codex 3.5 spells translated to engine rules (scripts/importers/codex_dnd35_spell.py).
+
+Runs without the private Codex export: the committed rule table is the
+source. With CODEX_EXPORT pointing at engine_data.json the digests are
+checked against the export too. With cargo on PATH (or NATIVE_REQUIRED=1)
+every converted row also runs its first turn on the Python reference and the
+Rust kernel against the control hobgoblin, on the same dice tape.
+"""
+
+import copy
+import json
+import os
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
+
+import characters  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+import roster as r  # noqa: E402
+from native_gate import NATIVE, kernel  # noqa: E402
+
+from scripts.importers import codex_dnd35_spell as c  # noqa: E402
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+EXPORT = os.environ.get("CODEX_EXPORT") or str(
+    ROOT.parent / "private" / "codex-build" / "engine_data.json")
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+def converted():
+    return sorted(k for k in c.table() if c.result(k)[0] == "converted")
+
+
+def compiled(k):
+    family, book, name = k.split("|", 2)
+    return c.compile_entry(name, book=book, family=family, **c.sample_params(k))
+
+
+class Table(unittest.TestCase):
+    def test_table_shape(self):
+        for k, e in c.table().items():
+            with self.subTest(row=k):
+                family, book, name = k.split("|", 2)
+                self.assertIn(family, c.FAMILIES)
+                self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$")
+                self.assertTrue(("rule" in e) != ("gap" in e))
+                self.assertFalse(set(e) - {"sha256", "spell_level", "rule", "params", "gap", "choices"})
+                if "rule" in e:
+                    self.assertLessEqual(set(e["params"]), set(c.PARAMS))
+
+    def test_no_source_text_is_committed(self):
+        # The table carries rules and digests only: no long prose strings.
+        def strings(x):
+            if isinstance(x, str):
+                yield x
+            elif isinstance(x, dict):
+                for k, v in x.items():
+                    yield k
+                    yield from strings(v)
+            elif isinstance(x, list):
+                for v in x:
+                    yield from strings(v)
+        for k, e in c.table().items():
+            for s in strings(e.get("rule", {})):
+                self.assertLess(len(s), 80, (k, s))
+            self.assertLess(len(e.get("gap", "")), 120, k)
+
+    def test_converted_rules_validate(self):
+        from abilities import validate_effect
+
+        items = converted()
+        self.assertGreaterEqual(len(items), 70)
+        for k in items:
+            with self.subTest(row=k):
+                rule, receipt = compiled(k)
+                c.validate_rule(rule, rule["cost"])
+                for e in rule["effects"]:
+                    validate_effect(e, set(rule["cost"]))
+                self.assertEqual(receipt["sha256"], c.table()[k]["sha256"])
+
+    def test_cast_contract(self):
+        k = c.find("Freezing Sphere", "SRD 3.5")
+        rule, receipt = c.compile_entry("Freezing Sphere", 11, spell_level=6, concentration=14,
+                                        cost={"slot6": 1}, dc=19, book="SRD 3.5")
+        e = rule["effects"][0]
+        self.assertEqual((e["op"], e["kind"], e["value"], e["save"], e["dc"], e["half"]),
+                         ("energy", "cold", "11d6", "ref", 19, True))
+        self.assertEqual((e["radius"], e["max_range"], e["cl"]), (10, 840, 11))
+        self.assertEqual(c.casting(receipt), dict(level=6, concentration=14))
+        self.assertEqual(c.compile_entry("Freezing Sphere", 20, spell_level=6, concentration=14,
+                                         cost={"slot6": 1}, dc=19)[0]["effects"][0]["value"],
+                         "15d6")
+        with self.assertRaises(ValueError):
+            c.compile_entry("Freezing Sphere", 11, spell_level=6, concentration=14,
+                            cost={"slot6": 1})
+        with self.assertRaises(ValueError):
+            c.compile_entry("Freezing Sphere", 11, spell_level=6, concentration=14,
+                            cost={"slot6": 1}, dc=19, attack=5)
+        with self.assertRaises(ValueError):
+            c.compile_entry("Freezing Sphere", 11, spell_level=6, concentration=14, cost={}, dc=19)
+        self.assertIn(k, converted())
+
+    def test_gaps_are_named(self):
+        gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
+        self.assertNotIn(None, gaps)
+        self.assertFalse([g for g in gaps if g.startswith("rule does not compile")])
+        self.assertIn("needs primitive: persistent area of effect", gaps)
+
+    def test_existing_adapters_keep_priority(self):
+        # Rows D35E, PRC8, TemplePlus or the pinned SRD adapters convert are
+        # not claimed here (and are not in the table).
+        for name in ("Fireball", "Magic Missile", "Burning Hands", "Cure Light Wounds"):
+            self.assertFalse(c.codex_converted("35", "spell", "SRD 3.5", name), name)
+        for k in converted()[:50]:
+            family, book, name = k.split("|", 2)
+            self.assertFalse(c.covered_elsewhere(family, book, name), k)
+
+    def test_plugin_reports_rows(self):
+        k = c.find("Freezing Sphere", "SRD 3.5")
+        family, book, name = k.split("|", 2)
+        self.assertTrue(c.codex_converted("35", family, book, name))
+        self.assertFalse(c.codex_converted("5e", family, book, name))
+        gap = next(k for k in c.table() if "gap" in c.table()[k])
+        family, book, name = gap.split("|", 2)
+        self.assertFalse(c.codex_converted("35", family, book, name))
+        self.assertEqual(c.codex_gap("35", family, book, name), c.table()[gap]["gap"])
+
+    def test_report_matches_the_converter(self):
+        doc = (ROOT / "migration" / "CODEX_dnd35_spell.md").read_text(encoding="utf8")
+        start = doc.index("<!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->")
+        end = doc.index("<!-- end generated -->")
+        self.assertEqual(doc[start:end].split("\n", 1)[1].strip(), c.markdown())
+
+    def test_sheet_writer(self):
+        sheet = c.sheet(["Freezing Sphere"], 11)
+        self.assertIn("Freezing Sphere", sheet["abilities"])
+        self.assertIn("slot6", sheet["pools"])
+
+    @unittest.skipUnless(Path(EXPORT).exists(), "private Codex export not present")
+    def test_digests_match_the_export(self):
+        matched, differ, missing = c.check(EXPORT)
+        self.assertEqual(differ, [])
+        self.assertEqual(missing, [])
+        self.assertEqual(matched, len(c.table()))
+
+
+def duel(sheet, seed, label, receipt):
+    report = characters.compile_files([sheet])
+    assert report["ready"], report["errors"]
+    report.setdefault("castings", {})[label] = c.casting(receipt)
+    hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+    state = r.start(
+        [report, hob],
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30, living=True),
+         dict(id="Hob", team="b", position=[10, 0, 0], speed=30, standard=["Longsword"],
+              flat_footed=True,
+              dodge_override=dict(value=0, label="spell fixture: target has no Dodge"))],
+        seed, scoped=True,
+    )
+    state["order"] = [0, 1]
+    for u in state["units"]:
+        u["native"]["hp"] = 60
+    state["units"][0]["native"]["hp"] = 6
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelParity(unittest.TestCase):
+    """Every converted row compiles onto the evoker control sheet, and its
+    first turn against the control hobgoblin is the same on the Python
+    reference and the Rust kernel."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def same_turn(self, state, plan):
+        _, live = r.step(copy.deepcopy(state), plan)
+        state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+        a, la = r.step(copy.deepcopy(state), plan)
+        with bridge.native(self.exe, "replay"):
+            b, lb = bridge.turn(copy.deepcopy(state), plan)
+        self.assertEqual(dumps(la), dumps(lb))
+        self.assertEqual(dumps(a), dumps(b))
+        return la
+
+    def test_converted_spells_match_on_the_kernel(self):
+        base = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+        tmp = ROOT / "tests" / "_codex_spell_sheet.json"
+        kinds = Counter()
+        try:
+            for k in converted():
+                rule, receipt = compiled(k)
+                label = "Codex " + receipt["name"]
+                sheet = copy.deepcopy(base)
+                sheet["abilities"][label] = rule
+                for pool in rule["cost"]:
+                    sheet["pools"].setdefault(pool, {"max": 3, "reset": "day"})
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                for seed in range(2):
+                    with self.subTest(row=k, seed=seed):
+                        log = self.same_turn(duel(tmp, seed, label, receipt), {"main": label}
+                                             if rule["time"] == "main" else {"swift": label})
+                        self.assertTrue(any(e.get("ability") == label for e in log["events"]),
+                                        (k, log["events"][:5]))
+                for e in rule["effects"]:
+                    kinds[c.effect_kind(e)] += 1
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertGreaterEqual(sum(kinds.values()), 40)
+        self.assertGreaterEqual(len(kinds), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()
