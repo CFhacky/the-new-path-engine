@@ -33,7 +33,7 @@ Each monster compiles the same way `fight.py` compiles `5e-hobgoblin`. The vendo
 
 The generated overlay checks out against the reviewed SRD 5.1 hobgoblin overlay. Both give the same HP, AC, touch, initiative, BAB, saves and longsword numbers. That overlay uses 3.5's 19-20 threat range and the generated one keeps 5e's 20. Generated overlays carry `reviewed: false`. The fight wrapper and the tests pass `reviewed=True`, which is the same labelled step `fight.py` applies to D35E cards. None of this is an owner ruling.
 
-The breath weapons do not convert yet. Of the save-for-damage monster actions, 64 recharge on a d6, and the engine has no recharge-on-roll primitive. A save action converts only when its description has the fixed "N-foot cone" phrase. Any other area or target is described only in prose.
+A "Recharge X-6" action carries the engine's recharge-on-roll rule (`"recharge": {"roll": "1d6", "min": X}`, abilities.validate_recharge): it is emptied on use and regained at the start of an own turn on a d6 of X or more. The 64 such monster actions are no longer left out for their usage; a breath weapon converts when its save action does. A save action converts only when its description has the fixed "N-foot cone" phrase. Any other area or target is described only in prose.
 
 ## Codex rows
 
@@ -62,7 +62,7 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 |---|---:|---:|---:|---:|
 | equipment | 237 | 34 | 187 | 16 |
 | magic-items | 362 | 0 | 362 | 0 |
-| monsters | 334 | 304 | 7 | 23 |
+| monsters | 334 | 304 | 8 | 22 |
 | spells | 319 | 17 | 253 | 49 |
 
 | Rank | Missing primitive or idiom | Entries blocked | Examples |
@@ -70,7 +70,7 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 | 1 | damage over a duration | 23 | Arcane Sword; Black Tentacles; Blade Barrier; Chill Touch |
 | 2 | needs primitive: flat damage without dice | 19 | Badger; Bat; Blowgun; Cat |
 | 3 | needs primitive: worn armour item (AC, Dex cap) | 13 | Breastplate; Chain Mail; Chain Shirt; Half Plate Armor |
-| 4 | needs primitive: attack damage type necrotic | 6 | Ghost; Inflict Wounds; Shadow; Specter |
+| 4 | needs primitive: attack damage type necrotic | 5 | Inflict Wounds; Shadow; Specter; Violet Fungus |
 | 5 | casting time 1 bonus action | 3 | Healing Word; Mass Healing Word; Spiritual Weapon |
 | 6 | multiple damage parts | 3 | Flame Strike; Ice Storm; Meteor Swarm |
 | 7 | needs primitive: cube area | 3 | Disintegrate; Fire Storm; Thunderwave |
@@ -95,24 +95,24 @@ Features left out of converted monsters (each monster counted once per feature, 
 | 2 | movement mode fly | 93 |
 | 3 | condition immunity | 84 |
 | 4 | needs primitive: halving damage resistance | 65 |
-| 5 | needs primitive: recharge on roll | 64 |
+| 5 | source: effect only in description | 63 |
 | 6 | movement mode swim | 53 |
-| 7 | source: effect only in description | 45 |
-| 8 | source: save effect only in description | 35 |
-| 9 | movement mode climb | 33 |
-| 10 | multiattack: multiattack choice between options | 33 |
-| 11 | legendary action | 31 |
-| 12 | immunity to physical damage | 28 |
-| 13 | movement mode burrow | 20 |
+| 7 | source: save effect only in description | 40 |
+| 8 | movement mode climb | 33 |
+| 9 | multiattack: multiattack choice between options | 33 |
+| 10 | legendary action | 31 |
+| 11 | immunity to physical damage | 28 |
+| 12 | movement mode burrow | 20 |
+| 13 | source: area or target only in description | 16 |
 | 14 | damage option choice | 14 |
 | 15 | needs primitive: damage vulnerability | 14 |
 | 16 | reaction | 11 |
-| 17 | multiattack: names an unconverted action | 3 |
-| 18 | physical damage rider | 3 |
-| 19 | source: attack without damage | 3 |
+| 17 | source: attack without damage | 5 |
+| 18 | multiattack: names an unconverted action | 3 |
+| 19 | physical damage rider | 3 |
 | 20 | conditional damage part | 2 |
-| 21 | source: area or target only in description | 2 |
-| 22 | multiattack: needs primitive: attack count from a variable | 1 |
+| 21 | multiattack: needs primitive: attack count from a variable | 1 |
+| 22 | needs primitive: Strength saving throw | 1 |
 | 23 | needs primitive: attack damage type necrotic | 1 |
 | 24 | save rider on an attack | 1 |
 
@@ -154,5 +154,5 @@ Converted spells execute their structured damage or healing only. A rider stated
 ## For the next converter
 
 - The 5e-database monster `actions` are well structured (`attack_bonus`, `damage[]`, `dc`, `usage`, multiattack `actions[]`). Melee or ranged, reach and range exist only in the description header. The data also has errors: Adult Red Dragon's Fire Breath is coded `success_type: none` but the text says half. The converter takes the data as given.
-- Engine primitives that would unlock the most here: a recharge-on-roll cost (64 monsters' breath weapons and similar actions), halving resistance and vulnerability (65 and 14 monsters), flat damage without dice (19 entries), necrotic and radiant attack damage types (`damage_kind` accepts only the six 3.5 energies), line and cube areas, and a worn-armour item.
+- Engine primitives that would unlock the most here: halving resistance and vulnerability (65 and 14 monsters), flat damage without dice (19 entries), necrotic and radiant attack damage types (`damage_kind` accepts only the six 3.5 energies), line and cube areas, and a worn-armour item.
 - `fight.py` integration: in `sheet()`, before the D35E lookup, resolve `5e-<slug>` names with `dnd5e.creature_report(name, reviewed=True)` and `dnd5e.creature_overlay(name)[3]` for the actor settings, as `fight_main` does.

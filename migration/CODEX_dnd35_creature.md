@@ -38,8 +38,11 @@ speed and reach. Its rules are:
   (D35E's weapon records): a ranged profile out to ten range increments, five
   for a thrown weapon. Range-increment penalties are not modelled;
 * a cone breath weapon of energy damage with a Reflex save for half, read from
-  its fixed phrase. Its 1d4-round recharge has no engine primitive, so, as on
-  the reviewed force-dragon sheet, it is used at most once per encounter.
+  its fixed phrase. A printed "once every 1d4 rounds" is the engine's rolled
+  lock (`"recharge": {"rounds": "1d4"}`, after PRC8's breath lock): the die is
+  rolled on use and the breath is ready again that many rounds later. Any other
+  usage (fixed rounds, per day, none printed) is, as on the reviewed
+  force-dragon sheet, used at most once per encounter.
 
 3.5 creatures have no hybrid Parry or Dodge and no approved conversion
 (`migration/GM_RULINGS_REQUIRED.md`). Like D35E creatures they fight with active
@@ -136,8 +139,8 @@ qualities (named, not modelled), DR (3.5 DR is bypassed by material or
 alignment; the sheet's `dr` is hybrid armor DR), flight, swim, climb and
 burrow speeds, and non-energy riders (poison, disease, ability damage,
 improved grab). The engine primitives that would convert the most further
-rows or features are 0-ft reach for swarms, swarm damage, ability damage, a
-random breath recharge, line areas, and DR with a bypass.
+rows or features are 0-ft reach for swarms, swarm damage, ability damage,
+line areas, and DR with a bypass.
 
 ## Sheet opt-in
 

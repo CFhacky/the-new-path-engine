@@ -127,10 +127,30 @@ class Conversion(unittest.TestCase):
         self.assertEqual(rules["Acrobatic Stand"]["effects"][0]["skill"], 10)  # 14-6+2, cap 14
         self.assertEqual([g.relative_level("a", p) for p in (1, 2, 4, 8, 12)], [-1, 0, 1, 2, 3])
 
+    def test_torso_dr_becomes_a_dr_modifier(self):
+        # dr_bonus on "all" per level adds to the torso DR; the eye's -1 per
+        # level is another location, listed as omitted (abilities DR_MOD).
+        rules, rec = g.compile_trait("Damage Resistance", level=3)
+        self.assertEqual(rules["Damage Resistance"]["effects"],
+                         [dict(op="mod", stat="dr", value=3, until="encounter",
+                               group="gcs.damage resistance.dr")])
+        self.assertIn("DR -3 on eye (the engine's DR is the torso's)", rec["omitted"])
+        # Hooves' DR is on the feet only: the Trample attack converts alone.
+        rules, rec = g.compile_trait("Hooves")
+        self.assertEqual([e["op"] for r in rules.values() for e in r["effects"]], ["profile"])
+        self.assertIn("DR +1 on foot (the engine's DR is the torso's)", rec["omitted"])
+
     def test_gaps_are_named(self):
-        with self.assertRaises(g.Unsupported) as ctx:
-            g.compile_trait("Damage Resistance")
-        self.assertEqual(ctx.exception.tag, "needs primitive: DR modifier")
+        # Reflex states its extra DR+8 vs. piercing and cutting only in its
+        # notes: the same gap as Monocrys's specialized dr_bonus feature.
+        for name, tag in (("Monocrys Vest", "needs primitive: DR against one damage type"),
+                          ("Reflex Vest", "needs primitive: DR against one damage type"),
+                          ("Reflex Gloves", "needs primitive: hit-location DR"),
+                          ("Mail, Light", "source: DR only on optional coverage modifiers "
+                                          "(no coverage chosen)")):
+            with self.assertRaises(g.Unsupported) as ctx:
+                g.compile_gear(name)
+            self.assertEqual(ctx.exception.tag, tag, name)
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Purify Air", level=12, book="GURPS Magic")
         self.assertEqual(ctx.exception.tag, "source: effect only in description")
@@ -150,8 +170,8 @@ class Conversion(unittest.TestCase):
         self.assertTrue(g.codex_converted("gurps4", "gurps_gear", "GURPS Low-Tech — Weapons", "Axe"))
         self.assertFalse(g.codex_converted("35", "gurps_gear", None, "Axe"))
         self.assertIsNone(g.codex_gap("35", "spell", "SRD 3.5", "Fireball"))
-        self.assertEqual(g.codex_gap("gurps4", "gurps_trait", "GURPS Basic Set: Characters",
-                                     "Damage Resistance"), "needs primitive: DR modifier")
+        self.assertTrue(g.codex_converted("gurps4", "gurps_trait", "GURPS Basic Set: Characters",
+                                          "Damage Resistance"))
 
 
 class Creatures(unittest.TestCase):

@@ -228,6 +228,18 @@ class KernelParity(unittest.TestCase):
                         self.assertEqual(ref, ("missing base score", True))
                         self.assertEqual(kern, ref)
                     continue
+                if any(e["op"] == "summon" for e in item["rule"]["effects"]):
+                    # The duel declares no creature: both engines refuse the
+                    # casting (tests/test_summon_converters.py fights them).
+                    with self.subTest(pack=pack_name, spell=item["name"]):
+                        state = duel(tmp, 0)
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("no declared creature to summon", True))
+                        self.assertEqual(kern, ref)
+                    continue
                 for seed in range(3):
                     with self.subTest(pack=pack_name, spell=item["name"], seed=seed):
                         log = self.same_turn(duel(tmp, seed), {"main": label})

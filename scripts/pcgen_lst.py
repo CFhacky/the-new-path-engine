@@ -104,6 +104,11 @@ TARGETS = {
     ("HP", "CURRENTMAX"): ("misc", "mhp"),
     # Ability scores: D35E's ability changes (d35e_import.ability_change).
     **{("STAT", k.upper()): ("ability", k) for k in ("str", "dex", "con", "int", "wis", "cha")},
+    # BONUS:DR|-|N, damage reduction N/- (epic Damage Reduction,
+    # epic/rsrd_feats_epic.lst:14): the D35E damageReduction field with no
+    # bypass, a "dr" modifier (abilities DR_MOD). Another bypass target
+    # stays a gap: a PCGen change row carries no bypass label.
+    ("DR", "-"): ("damageReduction", "-"),
 }
 CATEGORY_GAPS = {
     "STAT": "ability score modifier",

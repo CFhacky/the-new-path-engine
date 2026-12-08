@@ -112,6 +112,16 @@ class Conversion(unittest.TestCase):
         self.assertEqual({e["value"] for e in rule["effects"]}, {4})
         self.assertIn("D35E", receipt["via"])
 
+    def test_damage_reduction_keeps_its_bypass_as_a_label(self):
+        # DR.<bypass>: a dr modifier (abilities DR_MOD); the bypass is not read.
+        rule, _ = oe.compile_item("Shirt of the Moon", book="Magic Item Compendium")
+        self.assertEqual(rule["effects"], [dict(op="mod", stat="dr", value=3, until="encounter",
+                                                group="oe.shirt of the moon.dr",
+                                                dr_bypass="silver")])
+        # Armor with DR is still refused for its max Dex and check penalty.
+        self.assertIn("armor item", oe.item_result("Magic Item Compendium",
+                                                    "Exoskeleton Armor")["tag"])
+
     def test_rows_bind_only_to_their_own_book(self):
         # Blade of Deception exists in tricalc only under Complete Adventurer,
         # so the Arms and Equipment Guide row does not take it.
