@@ -15,6 +15,8 @@ PAIRS = [
     (["arik"], ["rilvyr"], 1, "Arik"),
     (["arik"], ["hobgoblin", "dire-rat"], 0, "Arik"),
     (["rilvyr"], ["pf2-hobgoblin-soldier"], 3, "Rilvyr"),
+    (["arik"], ["retsu"], 0, "Retsu"),
+    (["arik"], ["force-dragon", "arauthator"], 0, "Adult force dragon and Arauthator"),
 ]
 
 
@@ -93,6 +95,11 @@ class Fight(unittest.TestCase):
             fight.campaign = original
         self.assertEqual(skipped, ["Arik: Unruled Burst"])
         self.assertIn("Unruled Burst", state["actors"][0]["omitted_lethal_triggers"])
+
+    def test_retsu_carries_her_ruled_spiritual_sense(self):
+        state, _ = fight.build(["arik"], ["retsu"], 0)
+        retsu = next(a for a in state["actors"] if a["id"] == "Retsu")
+        self.assertEqual(retsu["senses"]["spiritual"]["range"], 60)
 
     def test_unknown_names_list_the_choices(self):
         with self.assertRaises(SystemExit) as ctx:

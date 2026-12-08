@@ -13,7 +13,7 @@ mirror snapshots. It does **not** hold live campaign canon or mutable session st
 ```
 python fight.py arik rilvyr
 python fight.py arik vs hobgoblin dire-rat --seed 7
-python fight.py rilvyr pf2-hobgoblin-soldier --count 20
+python fight.py arik force-dragon --count 20
 ```
 
 Prints a round-by-round log and the winner. `--count` prints a win table with timing, and `--markdown` prints the full combat-log page with dice. `python fight.py --list` names every fighter. Ratified owner terms apply automatically. An effect that still needs a ruling is left out and listed on an `unresolved, skipped:` line.

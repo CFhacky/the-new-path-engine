@@ -30,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-for extra in (ROOT / "scripts", ROOT / "examples" / "characters"):
+for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "examples" / "roster"):
     sys.path.insert(0, str(extra))
 
 import characters  # noqa: E402
@@ -38,14 +38,20 @@ import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
+import retsu_fresh  # noqa: E402
 import roster as r  # noqa: E402
 
 EX = ROOT / "examples" / "characters"
 CAMPAIGN = ("arik", "rilvyr")
+# name: (sheet files, actor settings). The campaign settings are the ones the
+# fresh encounter reproductions use (migration/encounter_repro.py).
 FILES = {
-    "hobgoblin": [EX / "controls" / "hobgoblin-warrior.json"],
-    "dire-rat": [EX / "controls" / "dire-rat.json"],
-    "evoker": [EX / "controls" / "evoker.json"],
+    "hobgoblin": ([EX / "controls" / "hobgoblin-warrior.json"], {}),
+    "dire-rat": ([EX / "controls" / "dire-rat.json"], {}),
+    "evoker": ([EX / "controls" / "evoker.json"], {}),
+    "retsu": ([EX / "retsu.json"], dict(living=True, speed=40, regeneration=20, regen_start=2)),
+    "force-dragon": ([EX / "force-dragon.json"], dict(living=True, speed=60, reach=15)),
+    "arauthator": ([EX / "arauthator.json"], dict(living=True, speed=60, reach=10)),
 }
 EDITIONS = {
     "pf1-hobgoblin": ("editions/pf1-hobgoblin.json", "editions/pf1-hobgoblin.overlay.json", "editions/pf1-statblock.layout.json"),
@@ -73,7 +79,12 @@ def sheet(name, pit_cards):
         report, actor = pit_cards[name]
         return copy.deepcopy(report), copy.deepcopy(actor)
     if name in FILES:
-        return characters.compile_files(FILES[name]), {}
+        files, settings = FILES[name]
+        actor = copy.deepcopy(settings)
+        if name == "retsu":
+            # Her ruled spiritual sense for fresh runs (7 December 2026).
+            actor["senses"] = retsu_fresh.spiritual_sense()
+        return characters.compile_files(files), actor
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
