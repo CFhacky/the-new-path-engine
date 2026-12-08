@@ -68,6 +68,7 @@ Conditions come from `templeplus_lib/conditions.py`:
 
 - **TemplePlus and Sagenlicht Python modifiers.** These are `PythonModifier`/`SpellPythonModifier` hooks and the spell_utils helpers (`AddAcBonus`, `AddSaveBonus`, `AddToHitBonus`, ...). `ET_OnGetAC` becomes `ac`, `ET_OnToHitBonus2` becomes `accuracy`, `ET_OnSaveThrowLevel` becomes `fort`/`ref`/`will` (all three, or the one named by the event key), and `ET_OnDealingDamage` becomes damage `bonus`. A turn-status hook that empties the action hourglass becomes `skip`.
 - **Bookkeeping hooks.** Tooltips, countdowns, dispel and teleport handlers, and death signals are ignored after their bodies are checked to hold no bonus.
+- **Ability scores.** `ET_OnAbilityScoreLevel` hooks keyed `EK_STAT_*` and the `AddAbilityBonus`/`AddAbilityPenalty` helpers become `mod` on `str` ... `cha` (see migration/D35E_IMPORT.md "Ability scores"). A penalty that stops at a score of 1 is a gap (`ability score floor of 1`).
 - **Bonus values.** A value is a constant or a condition argument (`args.get_arg(n)`). It is resolved from the `condition_add_with_args` call.
 - **Base-game conditions.** These come from OpenTemple's C# port. Handlers that only keep books, and callbacks whose bodies only float text, are ignored. `turnBasedStatusInitNoActions` becomes `skip`. Every other C# callback is a gap.
 
@@ -109,29 +110,29 @@ The tables between the generated markers come from `python scripts/importers/tem
 <!-- generated: python scripts/importers/templeplus.py --markdown -->
 | Source | Entries | Converted | Gap |
 |---|---:|---:|---:|
-| spells (tpgamefiles) | 132 | 21 | 111 |
-| spells (sagenlicht) | 75 | 0 | 75 |
+| spells (tpgamefiles) | 132 | 26 | 106 |
+| spells (sagenlicht) | 75 | 1 | 74 |
 | spells (co8infra) | 108 | 0 | 108 |
 | spells (kotbfixes) | 1 | 0 | 1 |
-| sp-* conditions | 369 | 9 | 360 |
+| sp-* conditions | 369 | 15 | 354 |
 
 | Rank | Spell gap | Entries | Examples |
 |---:|---|---:|---|
 | 1 | source: no vendored spell metadata (range, area) | 30 | Align Weapon; Avasculate; Baleful Transposition; Electric Jolt |
-| 2 | needs primitive: creature-type target restriction | 27 | Bolt of Glory; Clutch of Orcus; Cure Light Wounds; Cure Moderate Wounds |
-| 3 | needs primitive: several chosen targets (Multi) | 23 | Aid, Mass; Align Weapon Mass; Arc Arch Hail of Arrows; Bard Fascinate |
-| 4 | idiom: spell object from game.obj_create.d20_status_init | 18 | Acid Fog; Acid Fog; Anarchic Storm; Axiomatic Storm |
-| 5 | idiom: reads a data file (summon tables) | 18 | Summon Monster I; Summon Monster II; Summon Monster III; Summon Monster IV |
-| 6 | needs primitive: equipped item check | 14 | Banishment; Bless Weapon Swift; Brambles; Checkmates Light |
-| 7 | needs cast parameter: radial menu choice | 12 | Blindness Deafness; Command; Demonhide; Energized Shield, Lesser |
-| 8 | needs primitive: skill modifier | 10 | Appraising Touch; Camouflage; Focusing Chant; Grace |
+| 2 | needs primitive: several chosen targets (Multi) | 23 | Aid, Mass; Align Weapon Mass; Arc Arch Hail of Arrows; Bard Fascinate |
+| 3 | idiom: spell object from game.obj_create.d20_status_init | 18 | Acid Fog; Acid Fog; Anarchic Storm; Axiomatic Storm |
+| 4 | idiom: reads a data file (summon tables) | 18 | Summon Monster I; Summon Monster II; Summon Monster III; Summon Monster IV |
+| 5 | needs primitive: equipped item check | 14 | Banishment; Bless Weapon Swift; Brambles; Checkmates Light |
+| 6 | needs cast parameter: radial menu choice | 12 | Blindness Deafness; Command; Demonhide; Energized Shield, Lesser |
+| 7 | idiom: target 0.spell_heal | 8 | Cure Light Wounds; Cure Moderate Wounds; Cure Serious Wounds; Inflict Critical Wounds |
+| 8 | needs primitive: buff on allies in an area | 7 | Blessed Aim; Conviction Mass; Delay Poison; Divine Protection |
 | 9 | idiom: dice.roll | 7 | Demon Dirge; Devil Blight; Goodberry; Love's Lament |
-| 10 | needs primitive: buff on allies in an area | 6 | Blessed Aim; Conviction Mass; Delay Poison; Divine Protection |
+| 10 | needs primitive: creature-type target restriction | 6 | Bolt of Glory; Dominate Person; Draconic Might; Ray of Exhaustion |
 | 11 | idiom: area without radius | 6 | Grease; Invisibility Sphere; Quench; Spike Stones |
 | 12 | casting time free action | 6 | Death Attack; Greater Mirror Image; Hezrou Stench; Rhinos Rush |
 | 13 | needs primitive: condition query | 6 | Distort Speech; Hunter's Eye; Insidious Rhythm; Inspirational Boost |
-| 14 | idiom: call to CalculateTargets | 4 | Blasphemy; Dictum; Holy Word; Word of Chaos |
-| 15 | idiom: branch on not target 0.d20_query_with_data() | 4 | Magic Circle against Chaos; Magic Circle against Evil; Magic Circle against Good; Magic Circle against Law |
+| 14 | needs primitive: damage reduction or energy resistance | 5 | Blessing of Bahamut; Corona of Cold; Nixies Grace; Visage of the Deity lesser |
+| 15 | idiom: call to CalculateTargets | 4 | Blasphemy; Dictum; Holy Word; Word of Chaos |
 <!-- end generated -->
 
 The spells column counts each spell number under the tree its primary script comes from. A Spell Compendium spell that is in both TemplePlus and Sagenlicht counts under `tpgamefiles`.
@@ -194,4 +195,4 @@ PRC8 (vendor/prc8, `2das/spells.2da`) also implements 14 of the 18 rows, and it 
 - **Area spells.** The engine's areas reach enemies only. A ToEE `is_friendly` test whose friendly branch does nothing is the same semantics. If the friendly branch does something, the spell needs a primitive for buffing allies in an area.
 - **One roll, several effects.** Engine saves and SR rolls belong to single effects. A spell whose one save or SR roll decides several modifiers, or decides damage and a condition together (Frost Breath), cannot be encoded without a primitive that shares the roll. Mods only have `declare`, and that is limited to maneuver pools.
 - **Range for modifiers.** A `mod` effect has no `max_range`. Ranged modifier spells depend on the roster's per-unit `ranges`.
-- **Creature types.** The engine has no target creature type, so every living-only, undead-only or humanoid-only spell is a gap. Twenty-seven spells wait on this one primitive. It is the largest single unlock for this source.
+- **Creature types.** A type test on the target forks the trace into `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)). Disrupt Undead and Searing Light convert this way. Spells still blocked on a type fork fail on another gap after it, or test the caster's type.

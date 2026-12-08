@@ -25,6 +25,11 @@ import re
 
 from . import interp, sources
 
+try:
+    from .. import _skill_ids as skill_ids
+except ImportError:
+    import _skill_ids as skill_ids
+
 SAVES = ("fort", "ref", "will")
 # Python hook events that add to a bonus list the engine has a stat for.
 BONUS_EVENTS = {
@@ -36,7 +41,45 @@ BONUS_EVENTS = {
     ("ET_OnSaveThrowLevel", "EK_SAVE_WILL"): ("will",),
     ("ET_OnDealingDamage", "EK_NONE"): ("bonus",),
     ("ET_OnDealingDamage2", "EK_NONE"): ("bonus",),
+    # Ability scores: abilities.py's ability modifiers, one key per score
+    # (spell_utils.py:813-822 hooks EK_STAT_<score> = stat + 1).
+    **{("ET_OnAbilityScoreLevel", "EK_STAT_" + name.upper()): (key,)
+       for key, name in (("str", "strength"), ("dex", "dexterity"), ("con", "constitution"),
+                         ("int", "intelligence"), ("wis", "wisdom"), ("cha", "charisma"))},
 }
+# Ability-check hook keys (EK_STAT_*, ability + 1) -> engine ability.
+STAT_KEYS = {"EK_STAT_STRENGTH": "str", "EK_STAT_DEXTERITY": "dex", "EK_STAT_CONSTITUTION": "con",
+             "EK_STAT_INTELLIGENCE": "int", "EK_STAT_WISDOM": "wis", "EK_STAT_CHARISMA": "cha"}
+
+
+def skill_check_stats(event, key):
+    """Engine stats of a skill or ability-check hook, None for other events.
+    ET_OnGetSkillLevel with EK_NONE is every skill, EK_SKILL_<name> one
+    skill, ("skills", ids) the skills AddSkillBonus names (spell_utils.py:
+    805-812); ET_OnGetAbilityCheckModifier with EK_NONE every ability check
+    (AddAbilityCheckBonus, :833-834), EK_STAT_<ability> one."""
+    if event == "ET_OnGetSkillLevel":
+        if key == "EK_NONE":
+            return ("skill.*",)
+        if isinstance(key, tuple) and key[:1] == ("skills",):
+            names = key[1]
+        elif isinstance(key, str) and key.startswith("EK_SKILL_"):
+            names = (key[len("EK_SKILL_"):].casefold(),)
+        else:
+            raise Gap("idiom: skill hook key " + str(key))
+        try:
+            return tuple(skill_ids.stat(skill_ids.opentemple(n)) for n in names)
+        except skill_ids.UnknownSkill as exc:
+            raise Gap(exc.tag) from None
+    if event == "ET_OnGetAbilityCheckModifier":
+        if key == "EK_NONE":
+            return ("check.*",)
+        if key in STAT_KEYS:
+            return ("check." + STAT_KEYS[key],)
+        raise Gap("idiom: ability check hook key " + str(key))
+    return None
+
+
 # Hook events that only keep the condition's own bookkeeping.
 BOOKKEEPING_EVENTS = {
     "ET_OnGetTooltip", "ET_OnGetEffectTooltip", "ET_OnNewDay", "ET_OnConditionAddPre",
@@ -56,8 +99,6 @@ BOOKKEEPING_KEYS = {
 }
 # The missing primitive each unmapped event stands for.
 EVENT_GAPS = {
-    "ET_OnGetSkillLevel": "skill modifier",
-    "ET_OnGetAbilityCheckModifier": "ability check modifier",
     "ET_OnAbilityScoreLevel": "ability score modifier",
     "ET_OnGetMoveSpeed": "speed modifier",
     "ET_OnGetMoveSpeedBase": "speed modifier",
@@ -193,6 +234,10 @@ class Body:
             return -inner if isinstance(inner, int) else ("neg", inner)
         if isinstance(node, ast.Name):
             if node.id in self.local:
+                # A local the tracer could not compute (sp-Sirines Grace's
+                # Charisma-modifier deflection bonus) is no value.
+                if self.local[node.id] is None:
+                    raise Gap("idiom: computed bonus")
                 return self.local[node.id]
             v = self.names.get(node.id)
             if isinstance(v, int):
@@ -343,8 +388,19 @@ def _python_specs():
                         flag = kw.get("flagRequirement", values[2] if len(values) > 2 else 0)
                         if flag not in (None, 0):
                             spec["extra"].append("attack bonus for one attack type")
-                    if method in ("AddSkillBonus", "AddAbilityBonus", "AddAbilityPenalty") and len(values) > 2:
-                        key = "subset"
+                    if method in ("AddAbilityBonus", "AddAbilityPenalty"):
+                        # spell_utils.py:813-822: one hook per listed score;
+                        # a "soft" penalty keeps the score at 1 or more.
+                        first = 2 if method == "AddAbilityBonus" else 3
+                        if method == "AddAbilityPenalty" and (len(values) < 3 or values[2]):
+                            spec["extra"].append("ability score floor of 1")
+                        for stat in values[first:]:
+                            name = str(stat).removeprefix("stat_").upper()
+                            spec["hooks"].append((event, "EK_STAT_" + name, ("helper", helper),
+                                                  tuple(values[:2])))
+                        continue
+                    if method == "AddSkillBonus" and len(values) > 2:
+                        key = ("skills", tuple(values[2:]))
                     spec["hooks"].append((event, key, ("helper", helper),
                                           tuple(values[:2]) if values else ()))
             elif method in BOOKKEEPING_METHODS:
@@ -365,14 +421,16 @@ def _python_mods(spec):
             continue
         if kind == "helper" and fname in HELPER_BOOKKEEPING:
             continue
-        stats = BONUS_EVENTS.get((event, key))
+        stats = BONUS_EVENTS.get((event, key)) or skill_check_stats(event, key)
         if kind == "helper":
             if fname in HELPER_BONUS and stats:
                 value = params[0] if params and params[0] else ("arg", 2)
                 if not isinstance(value, (int, tuple)):
                     raise Gap("idiom: bonus from " + str(value))
-                if HELPER_BONUS[fname] < 0:
-                    value = -value if isinstance(value, int) else ("neg", value)
+                if HELPER_BONUS[fname] < 0 and not isinstance(value, int):
+                    # applyPenalty (spell_utils.py:685-692) adds a nonzero
+                    # param as given and negates only condition arg 2.
+                    value = ("neg", value)
                 mods += [(s, value) for s in stats]
                 continue
             if event in BOOKKEEPING_EVENTS:

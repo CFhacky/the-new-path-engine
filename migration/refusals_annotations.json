@@ -95,6 +95,12 @@
    "reference": "roster.py:1661 indexes self.people[self.other(i)]; with no opponent other() is None and the reference raises TypeError."
   },
   {
+   "id": "modifier-bonus-type",
+   "match": "^modifier\\ bonus\\ type$",
+   "scope": "input guard",
+   "reference": "abilities.validate_effect requires a mod op's bonus type to be a string (abilities.BONUS) when the sheet compiles; a non-string bonus only reaches the turn from a hand-built state, where abilities.mod_total would raise AttributeError."
+  },
+  {
    "id": "tactical-revision",
    "match": "^tactical\\ revision$",
    "scope": "input guard",
@@ -205,6 +211,12 @@
    "reference": "Perception runs on the kernel against unseen creatures since the invisibility port. roster.start reads perceived as actor ids (roster.py:211, 773); the reference writes heard only as observer -> {id: bearing record} (roster.py:690, 720); the bridge sends each actor's sense order (kernel_bridge.py key_order), which notice walks (roster.py:700-724); sheet_skill reads card skills as a mapping (roster.py:647-651). Any other shape is refused."
   },
   {
+   "id": "ability-scores",
+   "match": "^(?:Constitution\\ HP\\ offset|ability\\ terms\\ on\\ \\{name\\})$",
+   "scope": "input guard",
+   "reference": "abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_effect checks a profile's ability_terms when the sheet compiles (tests/test_ability_scores.py); the kernel refuses a state the reference never produces."
+  },
+  {
    "id": "state-shape",
    "match": "^(?:activity\\ record|actor\\ Tumble\\ bonus|actor\\ arrival|actor\\ exit\\ point|actor\\ fly\\ speed|actor\\ id\\ or\\ team|actor\\ reach|actor\\ record|actor\\ regen_start|actor\\ regeneration|actor\\ speed|actors\\ on\\ one\\ team|caution|adaptive\\ actors|decline_cleave\\ actors|disarm\\ profile|dropped\\ items|duplicate\\ actor\\ ids|escaped\\ actors|fall\\ policy|form\\ key\\ \\{key\\}|form\\ numbers|held\\ actions|inconsistent\\ Ready\\ state|invalid\\ HP\\ owner|invalid\\ pool\\ owner|pool\\ balances\\ other\\ than\\ the\\ card's\\ pools|pool\\ definitions\\ differ|position|requires_ground\\ names\\ an\\ unknown\\ rule|score|shared\\ HP\\ owner|shared\\ HP\\ totals\\ differ|shared\\ pool\\ balances\\ differ|shared\\ pool\\ record|spell\\ record|standard\\ actions|state\\ must\\ be\\ a\\ mapping|stun\\ duration|summoned\\ creature\\ with\\ arrival|summoned_by\\ names\\ no\\ actor|summoned_by\\ names\\ no\\ teammate|summons\\ record|timeline\\ record|timeline\\ without\\ held\\ actions|trace_choices\\ flag|turn\\ index|\\{key\\}\\ actors)$",
    "scope": "input guard",
@@ -227,6 +239,18 @@
    "match": "^(?:Tumble\\ total\\ other\\ than\\ a\\ whole\\ number|disarm\\ effect|disarm\\ profile|disarm\\ size|disarm\\ without\\ an\\ opponent|effect\\ save\\ record|effect\\ without\\ an\\ op|energy\\ packets|energy\\ without\\ a\\ kind|form\\ declaration\\ other\\ than\\ a\\ name|grapple\\ bonus|grapple\\ hold|hold\\ recharge|modifier\\ group|non\\-scalar\\ window\\ choice|profile\\ dice|profile\\ key\\ \\{key\\}|profile\\ offsets|profile\\ scale|profile\\ without\\ a\\ target|purge\\ without\\ a\\ matching\\ condition|release\\ without\\ a\\ hold|restore\\ without\\ a\\ pool|spell\\ resistance|spell\\ resistance\\ check|spell\\ resistance\\ without\\ a\\ caster\\ level|summoning\\ without\\ a\\ spell\\ record|trip\\ follow\\-up|unhashable\\ Ready\\ trigger|unit\\ record|value\\ on\\ \\{op\\}\\ effect|value\\ other\\ than\\ an\\ int\\ or\\ dice|\\{op\\}\\ bonus|\\{op\\}\\ effect\\ without\\ a\\ target|\\{op\\}\\ record)$",
    "scope": "input guard",
    "reference": "Records the turn reads while resolving (effects, profiles, holds, Ready triggers, values) in a shape the reference never writes. A malformed record stops the turn instead of being misread."
+  },
+  {
+   "id": "creature-type-shapes",
+   "match": "^(?:card\\ creature\\ type|creature\\ type\\ match\\ \\{key\\}|by_type\\ branches|by_type\\ branch|by_type\\ on\\ \\{name\\}|creature\\ type\\ filter\\ on\\ \\{op\\})$",
+   "scope": "input guard",
+   "reference": "Shapes abilities.py validation rejects before a fight: validate_creature_type (abilities.py:500, 'invalid creature type'), the match lists (abilities.py:522, 'invalid creature type match'), and validate_type_filters (abilities.py:627-651: filters on guard/summon/dismiss/disarm, by_type list, branch effect, branch kind and placement). A card without a type is a rule outcome, not this class: both engines reject 'creature type filter needs the target's creature type'."
+  },
+  {
+   "id": "by-type-cone",
+   "match": "^by_type\\ on\\ a\\ cone$",
+   "scope": "M2 explicit refusal",
+   "reference": "abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run."
   }
  ]
 }

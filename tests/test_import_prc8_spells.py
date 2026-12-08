@@ -10,10 +10,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
+import abilities as a_  # noqa: E402
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
+from test_native_turn import refusal  # noqa: E402
 
 from scripts.importers import prc8_spells as p  # noqa: E402
 from scripts.importers.prc8_spells_lib import interp, names, nss, sources  # noqa: E402
@@ -120,6 +122,20 @@ class Extraction(unittest.TestCase):
         self.assertEqual(json.loads(p.INDEX.read_text(encoding="utf8")), p.build_index())
 
 
+# Creature types for the type-filtered spells (migration/CREATURE_TYPES.md).
+# The hobgoblin is "Medium Humanoid (Goblinoid)" (MM1 p.154, the control
+# sheet's source); the evoker is a constructed human. On odd seeds the target
+# is an undead fixture so the undead-only and by_type branches run too.
+EVOKER_TYPE = {"type": "humanoid", "subtypes": ["human"]}
+HOB_TYPE = {"type": "humanoid", "subtypes": ["goblinoid"]}
+UNDEAD_FIXTURE = {"type": "undead", "subtypes": []}
+
+
+def set_types(state, seed):
+    state["sheets"][0]["card"]["type"] = dict(EVOKER_TYPE)
+    state["sheets"][1]["card"]["type"] = dict(UNDEAD_FIXTURE if seed % 2 else HOB_TYPE)
+
+
 def duel(sheet, seed, label=None, receipt=None):
     report = characters.compile_files([sheet])
     assert report["ready"], report["errors"]
@@ -140,6 +156,7 @@ def duel(sheet, seed, label=None, receipt=None):
     for u in state["units"]:
         u["native"]["hp"] = 60
     state["units"][0]["native"]["hp"] = 6
+    set_types(state, seed)
     return state
 
 
@@ -175,6 +192,21 @@ class KernelParity(unittest.TestCase):
                 for pool in item["rule"]["cost"]:
                     sheet["pools"].setdefault(pool, {"max": 3, "reset": "day"})
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
+                if any(e.get("op") == "mod" and e["stat"].removesuffix("_set") in a_.ABILITIES
+                       for e in item["rule"]["effects"]):
+                    # The control sheets carry no base scores: both engines refuse,
+                    # never default (tests/test_ability_scores.py plays scores on
+                    # bestiary cards).
+                    with self.subTest(spell=item["name"]):
+                        state = duel(tmp, 0, label, item["receipt"])
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("missing base score", True))
+                        self.assertEqual(kern, ref)
+                    kinds[item["kind"]] += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(spell=item["name"], seed=seed):
                         log = self.same_turn(duel(tmp, seed, label, item["receipt"]),

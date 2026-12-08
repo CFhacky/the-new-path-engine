@@ -39,6 +39,7 @@ import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
 from importers import dnd5e, gcs_gurps  # noqa: E402
+from importers import codex_warhammer_other  # noqa: E402
 from importers import recovered_gurps  # noqa: E402
 from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
@@ -182,6 +183,10 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = found
         D35E_NOTES["GURPS " + report["card"]["name"]] = notes
+    found = codex_warhammer_other.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["Warhammer " + report["card"]["name"]] = notes
         return report, actor
     found = recovered_gurps.fight_sheet(name)
     if found:
@@ -373,6 +378,8 @@ def main(argv=None):
         gurps = sorted(gcs_gurps.creature_names())
         print(f"\nGURPS creatures ({len(gurps)}): " + ", ".join(gurps))
         print("\nOr give the path to any sheet .json file.")
+        warhammer = sorted(codex_warhammer_other.creature_names())
+        print(f"\nWarhammer creatures and units ({len(warhammer)}): " + ", ".join(warhammer))
         codex = sorted(codex_dnd35_subsystems.fighter_index())
         print(f"\nCodex 3.5 subsystems ({len(codex)}): " + ", ".join(codex))
         g3 = sorted(codex_gurps3e.creature_names())
