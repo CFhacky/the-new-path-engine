@@ -81,6 +81,8 @@ class Spells(unittest.TestCase):
                           ("Inflict Wounds", "needs primitive: attack damage type necrotic"),
                           ("Hellish Rebuke", "casting time 1 reaction"),
                           ("Magic Missile", "source: delivery only in description"),
+                          ("Harm", "needs primitive: damage that cannot reduce below 1 hit point"),
+                          ("Blight", "needs primitive: no effect on undead or constructs"),
                           ("Bless", d.PROSE)):
             with self.subTest(name=name), self.assertRaises(d.Unsupported) as ctx:
                 row = d.records("Spells")[d.key(name)]
@@ -90,10 +92,26 @@ class Spells(unittest.TestCase):
     def test_every_spell_converts_or_names_its_gap(self):
         results = d.convert_spells()
         self.assertEqual(len(results), 319)
-        self.assertGreaterEqual(len(converted(results)), 18)
+        self.assertGreaterEqual(len(converted(results)), 17)
         for x in results:
             if x["status"] != "converted":
                 self.assertTrue(x["tag"], x["name"])
+
+    def test_converted_spells_name_the_rules_text_they_leave_out(self):
+        """Each converted spell was read against its description: the receipt
+        lists every rider the rule does not execute. A save rider recorded in
+        the structured data (Sunburst's blindness) must be among them."""
+        rows = d.records("Spells")
+        done = converted(d.convert_spells())
+        self.assertEqual({d.key(x["name"]) for x in done}, set(d.SPELL_OMITTED))
+        for x in done:
+            with self.subTest(spell=x["name"]):
+                self.assertEqual(x["receipt"]["omitted"], d.SPELL_OMITTED[d.key(x["name"])])
+                rider = (rows[d.key(x["name"])].get("dc") or {}).get("desc")
+                if rider:
+                    self.assertTrue(x["omitted"], rider)
+        self.assertIn("blinded", " ".join(d.compile_spell(
+            "Sunburst", cost={"slot1": 1}, dc=15)[1]["omitted"]))
 
 
 class Weapons(unittest.TestCase):
@@ -223,7 +241,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertGreaterEqual(count, 18)
+        self.assertGreaterEqual(count, 17)
         self.assertEqual(kinds, {"energy", "profile", "heal"})
 
     def test_every_converted_weapon_matches_on_the_kernel(self):

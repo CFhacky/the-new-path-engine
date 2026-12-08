@@ -63,7 +63,7 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 | equipment | 237 | 34 | 187 | 16 |
 | magic-items | 362 | 0 | 362 | 0 |
 | monsters | 334 | 304 | 7 | 23 |
-| spells | 319 | 19 | 253 | 47 |
+| spells | 319 | 17 | 253 | 49 |
 
 | Rank | Missing primitive or idiom | Entries blocked | Examples |
 |---:|---|---:|---|
@@ -82,8 +82,10 @@ The remaining 5e rows need a coded source for those books, and none is open. The
 | 13 | area healing of allies | 1 | Mass Cure Wounds |
 | 14 | casting time 1 reaction | 1 | Hellish Rebuke |
 | 15 | casting time 10 minutes | 1 | Prayer of Healing |
-| 16 | needs primitive: line area | 1 | Lightning Bolt |
-| 17 | physical damage from a spell | 1 | Prismatic Spray |
+| 16 | needs primitive: damage that cannot reduce below 1 hit point | 1 | Harm |
+| 17 | needs primitive: line area | 1 | Lightning Bolt |
+| 18 | needs primitive: no effect on undead or constructs | 1 | Blight |
+| 19 | physical damage from a spell | 1 | Prismatic Spray |
 
 Features left out of converted monsters (each monster counted once per feature, listed in its card's `omitted`):
 
@@ -114,18 +116,38 @@ Features left out of converted monsters (each monster counted once per feature, 
 | 23 | needs primitive: attack damage type necrotic | 1 |
 | 24 | save rider on an attack | 1 |
 
-Converted spells: Acid Arrow, Acid Splash, Blight, Burning Hands, Circle of Death, Cone of Cold, Cure Wounds, Finger of Death, Fire Bolt, Fireball, Freezing Sphere, Harm, Poison Spray, Ray of Frost, Sacred Flame, Shatter, Shocking Grasp, Sunburst, Vicious Mockery.
+Converted spells: Acid Arrow, Acid Splash, Burning Hands, Circle of Death, Cone of Cold, Cure Wounds, Finger of Death, Fire Bolt, Fireball, Freezing Sphere, Poison Spray, Ray of Frost, Sacred Flame, Shatter, Shocking Grasp, Sunburst, Vicious Mockery.
 
 Converted equipment: Battleaxe, Club, Crossbow, hand, Crossbow, heavy, Crossbow, light, Dagger, Dart, Flail, Glaive, Greataxe, Greatclub, Greatsword, Halberd, Handaxe, Javelin, Light hammer, Longbow, Longsword, Mace, Maul, Morningstar, Pike, Quarterstaff, Rapier, Scimitar, Shortbow, Shortsword, Sickle, Sling, Spear, Trident, War pick, Warhammer, Whip.
+
+Rules text left out of converted spells (in each receipt's `omitted`):
+
+| Spell | Left out |
+|---|---|
+| Acid Arrow | 2d4 acid at the end of the target's next turn (scales with slot); half the initial damage on a miss |
+| Acid Splash | optional second target within 5 feet of the first |
+| Burning Hands | ignites unattended flammable objects |
+| Cone of Cold | a creature killed becomes a frozen statue |
+| Cure Wounds | healing another creature by touch (the rule heals the caster); no effect on undead or constructs |
+| Finger of Death | a humanoid killed rises as a zombie under the caster's command |
+| Fire Bolt | ignites unattended flammable objects |
+| Fireball | spreads around corners; ignites unattended flammable objects |
+| Freezing Sphere | freezes water; holding the globe to throw later |
+| Ray of Frost | speed reduced by 10 feet until the start of the caster's next turn |
+| Sacred Flame | the target gains no benefit from cover |
+| Shatter | inorganic creatures save with disadvantage; damages unattended objects |
+| Shocking Grasp | advantage against a target in metal armour; the target can't take reactions until the start of its next turn |
+| Sunburst | blinded for 1 minute on a failed save (Constitution save ends it each turn); undead and oozes save with disadvantage; dispels magical darkness |
+| Vicious Mockery | the target must hear the caster; disadvantage on the target's next attack roll before the end of its next turn |
 <!-- end generated -->
 
-Converted spells execute their structured damage or healing only. A rider stated only in the description is not executed (Sunburst's blindness, Acid Arrow's delayed damage). A spell with neither an attack roll nor a save is refused, because whom its damage strikes is stated only in prose (Magic Missile, Dimension Door). `SEVERAL` refuses Scorching Ray, Eldritch Blast and Chain Lightning, because the data gives one ray, beam or bolt and the count is only in prose. 5e casting provokes no opportunity attack, so these rules name none.
+Converted spells execute their structured damage or healing only. A rider stated only in the description is not executed (Sunburst's blindness, Acid Arrow's delayed damage); each converted spell's receipt lists what it leaves out under `omitted`, and the table above repeats it. A spell compiles only once its rules text has been read and its omissions recorded in `SPELL_OMITTED`. Harm and Blight stay unconverted (`FORBIDS`): Harm cannot reduce a target below 1 hit point and Blight has no effect on undead or constructs, and leaving either clause out would make the rule stronger than the spell. A spell with neither an attack roll nor a save is refused, because whom its damage strikes is stated only in prose (Magic Missile, Dimension Door). `SEVERAL` refuses Scorching Ray, Eldritch Blast and Chain Lightning, because the data gives one ray, beam or bolt and the count is only in prose. 5e casting provokes no opportunity attack, so these rules name none.
 
 ## Parity
 
 `tests/test_import_dnd5e.py` runs every converted entry on the Python reference and the Rust kernel with the same dice tape and requires identical logs and states:
 
-- the 19 converted spells, three seeds each, cast from the control evoker at the control hobgoblin (area energy, single-target energy, ranged and melee spell attacks, healing);
+- the 17 converted spells, three seeds each, cast from the control evoker at the control hobgoblin (area energy, single-target energy, ranged and melee spell attacks, healing);
 - the 34 weapons, two seeds each, wielded by the control hobgoblin;
 - all 610 actions of the 304 converted monsters (single attacks, multiattacks, ranged attacks and riders) against the control hobgoblin.
 

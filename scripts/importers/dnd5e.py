@@ -211,6 +211,45 @@ def spell_value(row, *, slot_level, level, mod_value, field):
     return m[1], bonus
 
 
+# Spells whose source text forbids an outcome the compiled rule would allow.
+# Leaving the clause out would make the rule stronger than the spell, so they
+# stay unconverted under a named engine gap.
+FORBIDS = {
+    "harm": "needs primitive: damage that cannot reduce below 1 hit point",
+    "blight": "needs primitive: no effect on undead or constructs",
+}
+
+# Rules text each converted spell's compiled rule leaves out, read against
+# the vendored description. A spell that compiles but is not listed here
+# stays unconverted ("source: rules text not reviewed"), so an upstream bump
+# cannot convert a spell whose riders nobody has read.
+SPELL_OMITTED = {
+    "acid arrow": ["2d4 acid at the end of the target's next turn (scales with slot)",
+                   "half the initial damage on a miss"],
+    "acid splash": ["optional second target within 5 feet of the first"],
+    "burning hands": ["ignites unattended flammable objects"],
+    "circle of death": [],
+    "cone of cold": ["a creature killed becomes a frozen statue"],
+    "cure wounds": ["healing another creature by touch (the rule heals the caster)",
+                    "no effect on undead or constructs"],
+    "finger of death": ["a humanoid killed rises as a zombie under the caster's command"],
+    "fire bolt": ["ignites unattended flammable objects"],
+    "fireball": ["spreads around corners", "ignites unattended flammable objects"],
+    "freezing sphere": ["freezes water", "holding the globe to throw later"],
+    "poison spray": [],
+    "ray of frost": ["speed reduced by 10 feet until the start of the caster's next turn"],
+    "sacred flame": ["the target gains no benefit from cover"],
+    "shatter": ["inorganic creatures save with disadvantage", "damages unattended objects"],
+    "shocking grasp": ["advantage against a target in metal armour",
+                       "the target can't take reactions until the start of its next turn"],
+    "sunburst": ["blinded for 1 minute on a failed save (Constitution save ends it each turn)",
+                 "undead and oozes save with disadvantage", "dispels magical darkness"],
+    "vicious mockery": ["the target must hear the caster",
+                        "disadvantage on the target's next attack roll before the end of its "
+                        "next turn"],
+}
+
+
 def compile_spell(name, *, cost, slot_level=None, level=1, dc=None, attack=None, mod=None):
     """A 5e SRD spell as an engine casting rule. ``slot_level`` defaults to the
     spell's level; cantrips scale by character ``level``. The sheet supplies
@@ -242,6 +281,8 @@ def compile_spell(name, *, cost, slot_level=None, level=1, dc=None, attack=None,
         raise Unsupported("casting time " + row["casting_time"])
     if row["duration"] != "Instantaneous":
         raise Unsupported("damage over a duration" if damage else "healing over a duration")
+    if key(row["name"]) in FORBIDS:
+        raise Unsupported(FORBIDS[key(row["name"])])
     # 5e casting provokes no opportunity attack, so the rule names none.
     rule = dict(manual=True, cost=dict(cost), time="main")
     if "V" in row.get("components", []):
@@ -345,10 +386,12 @@ def compile_spell(name, *, cost, slot_level=None, level=1, dc=None, attack=None,
                 raise Unsupported("target at range " + row["range"])
             effects = [effect]
     rule["effects"] = effects
+    if key(row["name"]) not in SPELL_OMITTED:
+        raise Unsupported("source: rules text not reviewed")
     receipt = dict(name=row["name"], level=level, rounds=0,
                    source=SOURCE + "5e-SRD-Spells.json@" + upstream()["commit"][:12],
                    sha256=record_digest(row), activation="spell", spell_level=slot_level,
-                   scope=scope)
+                   scope=scope, omitted=list(SPELL_OMITTED[key(row["name"])]))
     return rule, receipt
 
 
@@ -382,7 +425,8 @@ def convert_spells():
             _validate(rule, {"slot1"})
             kind = rule["effects"][0]["op"]
             out.append(dict(name=name, status="converted", kind="spell", effect=kind,
-                            params=params, rule=rule, receipt=receipt))
+                            params=params, rule=rule, receipt=receipt,
+                            omitted=receipt["omitted"]))
         except Unsupported as exc:
             out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
     return out
@@ -942,6 +986,12 @@ def markdown(all_results):
     for name in ("spells", "equipment"):
         names = sorted(r["name"] for r in all_results.get(name, []) if r["status"] == "converted")
         lines += ["", f"Converted {name}: " + (", ".join(names) or "none") + "."]
+    spells = sorted((r["name"], r["omitted"]) for r in all_results.get("spells", [])
+                    if r["status"] == "converted" and r["omitted"])
+    if spells:
+        lines += ["", "Rules text left out of converted spells (in each receipt's `omitted`):",
+                  "", "| Spell | Left out |", "|---|---|"]
+        lines += [f"| {n} | {'; '.join(o)} |" for n, o in spells]
     return "\n".join(lines)
 
 
