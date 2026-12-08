@@ -197,7 +197,10 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
     cross the pipe once. The caller must not change those sheets in place.
     With ``ordered=False`` the returned state and log keep the kernel's key
     order (sorted) instead of Python's: equal as data, cheaper for a caller
-    that feeds the state straight back in.
+    that feeds the state straight back in. The checkpoints a capture records
+    keep the kernel's order too (modifier records excepted), so
+    ``combat_log.changes`` lists changed paths in that order;
+    ``combat_log.replay`` compares them as data.
     """
     if _backend.get() is None:
         raise RuntimeError("the kernel turn needs kernel_bridge.native")
@@ -247,16 +250,25 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
     if counts is not None:
         counts.update(reply.get("transitions", {}))
     plan = plan or {}
-    reference = _reference(state, plan)
     if sink is not None:
-        # event_trace.Events.record snapshots the units last.
-        snapshot = {k: v for k, v in reference.items() if k != "units"}
-        snapshot["units"] = reference.get("units")
-        sink.setdefault("initial", event_trace.frozen(state))
-        for point in reply["checkpoints"]:
-            point["state"] = _like(point["state"], snapshot)
-            point["payload"] = _events_like(point["payload"], plan)
-            sink["checkpoints"].append(point)
+        if "initial" not in sink:
+            sink["initial"] = event_trace.frozen(state)
+        if ordered:
+            # event_trace.Events.record snapshots the units last.
+            reference = _reference(state, plan)
+            snapshot = {k: v for k, v in reference.items() if k != "units"}
+            snapshot["units"] = reference.get("units")
+            for point in reply["checkpoints"]:
+                point["state"] = _like(point["state"], snapshot)
+                point["payload"] = _events_like(point["payload"], plan)
+        else:
+            # combat_log.mod_text prints a modifier's keys in order.
+            for point in reply["checkpoints"]:
+                for unit in point["state"].get("units") or ():
+                    mods = unit.get("mods") if isinstance(unit, dict) else None
+                    if isinstance(mods, list):
+                        unit["mods"] = [_like(m, _MOD) for m in mods]
+        sink["checkpoints"].extend(reply["checkpoints"])
     if "rejected" in reply:
         raise ValueError(reply["rejected"])
     if keep and "keep_sheets" in keep:
@@ -271,6 +283,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                 elif k in texts:
                     after[k] = json.loads(texts[k])
         return after, reply["log"]
+    reference = _reference(state, plan)
     after = _like(reply["state"], reference)
     if texts is not None:
         static = {k: json.loads(texts[k]) for k in _STATIC if k in texts and not (keep and k == "sheets")}

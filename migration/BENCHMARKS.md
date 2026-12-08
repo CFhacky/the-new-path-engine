@@ -129,12 +129,30 @@ Windows, `--count 10 --repeats 3`, 7 December 2026:
 
 After #143, `--count 100 --repeats 3`: measured pit 0.391× (**fail**), control-trace replays 0.935× (**fail**), kernel peak 4.92 MB (pass), growth 16–32 KiB (pass).
 
-### Open before promotion
+### Kernel-order replays (all gates pass)
 
-- The measured pit gate passes: 1.391× on the kernel turn above, and 1.269× in a separate 20-seed run.
-- The control-trace replay gate fails narrowly. A single reading moved between about 0.86× and 1.30×, so `release_check.py` now times the replays in at least 15 interleaved rounds: Python and then the kernel, back to back, with garbage collection paused inside each timed run. The Python side runs outside the kernel context, because inside it `roster.step` sends its scheduler transitions to the kernel too. The gate uses the median of the per-round ratios, and `spread` reports the lowest and highest round.
-  - Four runs on Windows (7 December 2026, after #149) gave medians of 0.977×, 0.975×, 0.994× and 0.965×. Single rounds ranged from 0.863× to 1.131×.
-  - Over the same runs, the old single-ratio method read between 0.913× and 0.995×.
-  - So the earlier 1.022× reading was within the noise, and the replays run about 2–3% slower on the kernel turn than in Python.
+The replays were slower because of the bridge, not the kernel. About 40% of native replay time went to `kernel_bridge._like`, which reorders every captured checkpoint into Python's key order. `combat_log.replay` compares checkpoint changes with `divergence.difference`, which ignores key order. With `ordered=False`, `kernel_bridge.turn` now also leaves captured checkpoints in the kernel's order. Modifier records are the exception: they are still reordered, because `combat_log.mod_text` prints their keys in order. `release_check.py` replays with `replay_step`, the same path the pit uses: `kernel_bridge.turn(shared_sheets=True, ordered=False)`. Every committed trace replays on that path without divergence (`tests/test_native_seeded.py`).
+
+Windows 10 AMD64, Python 3.13.4, release kernel, `--count 100 --repeats 3 --require-acceptance`, interleaved replay rounds, 7 December 2026, on main after #151:
+
+| Gate | Threshold | Measured | Result |
+|---|---|---:|---|
+| Measured pit speed | ≥ 1.0× | 1.456× (13.96 → 20.33 fights/s) | pass |
+| Control-trace replay speed | ≥ 1.0× | 1.226× median of 15 rounds (17.81 → 21.85 traces/s), rounds 1.148–1.300× | pass |
+| Kernel peak working set | ≤ 32 MB | 6.67 MB | pass |
+| Kernel memory growth | ≤ 256 KiB | 8–60 KiB | pass |
+
+- The open and bound pits ran at 1.067× and 1.086×. All pit endpoints matched, and no replay diverged on either side.
+- Rollback passed all three checks. The kernel turn stepped directly took 1.091 ms per turn, against Python's 1.194 ms.
+- Two earlier runs, before #151, gave a measured pit of 1.441× and 1.338×, and replays of 1.208× (rounds 1.116–1.312×) and 1.207× (rounds 1.152–1.262×).
+- Every replay round in all three runs was above 1.0×.
 - Linux and Windows both run the check in CI. No other platform is listed as supported.
 - Rollback and zero differences pass on these workloads only.
+
+### Before this change
+
+- The measured pit gate passed: 1.391× on the kernel turn above, and 1.269× in a separate 20-seed run.
+- The control-trace replay gate failed narrowly. A single reading moved between about 0.86× and 1.30×, so `release_check.py` now times the replays in at least 15 interleaved rounds: Python and then the kernel, back to back, with garbage collection paused inside each timed run. The Python side runs outside the kernel context, because inside it `roster.step` sends its scheduler transitions to the kernel too. The gate uses the median of the per-round ratios, and `spread` reports the lowest and highest round.
+  - Four runs on Windows (7 December 2026, after #149) gave medians of 0.977×, 0.975×, 0.994× and 0.965×. Single rounds ranged from 0.863× to 1.131×.
+  - Over the same runs, the old single-ratio method read between 0.913× and 0.995×.
+  - So the earlier 1.022× reading was within the noise, and the replays ran about 2–3% slower on the kernel turn than in Python.
