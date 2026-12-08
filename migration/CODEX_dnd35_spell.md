@@ -33,8 +33,15 @@ or not wanted, the call raises an error. `c.casting(receipt)` gives the
 python scripts/importers/codex_dnd35_spell.py --sheet "Freezing Sphere,Haste,Chain Lightning" --level 11 --out my-caster.json
 ```
 
-This writes an evoker-based sheet with those spells as abilities and with slot
-pools for them, so `fight.py` can load it once it can read `.json` sheets (#225).
+This writes an evoker-based sheet with those spells as abilities (listed ahead
+of the quarterstaff, so the automatic fighter casts them) and with slot pools
+for them. `fight.py` cannot load `.json` sheets until #225 merges, and the
+inlined rules carry no Concentration data (`castings`), which a cast needs:
+use the `codex_spell` sheet key below once #225 is in.
+A touch-attack spell (Ice Dagger, the rays) needs the target's hybrid Dodge;
+against the hobgoblin or a D35E creature, which have none, every declaration
+is rejected with "hybrid Dodge unresolved", so put such spells after the area
+and save spells, or fight a target that has a Dodge.
 `--check <engine_data.json>` checks every committed digest against the export.
 
 When #225 merges, `scripts/importers/__init__.py` needs this `SHEET_KEYS` entry

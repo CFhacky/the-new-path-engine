@@ -35,8 +35,8 @@ level, effective spell level, Concentration bonus, a positive slot cost, and
 an attack bonus or save DC only when the rule uses one.
 
     rule, receipt = codex_dnd35_spell.compile_entry(
-        "Orb of Fire", 9, spell_level=4, concentration=12,
-        cost={"slot4": 1}, attack=6)
+        "Ice Dagger", 9, spell_level=1, concentration=12,
+        cost={"slot1": 1}, attack=6)
 
 A sheet opts in with {"codex_spell": "<name>", "params": {...}} once the
 sheet registry (scripts/importers/__init__.py SHEET_KEYS) lists "codex_spell";
@@ -44,8 +44,12 @@ until then ``--sheet`` writes a sheet with the compiled rules inlined.
 
     python scripts/importers/codex_dnd35_spell.py                 # summary
     python scripts/importers/codex_dnd35_spell.py --check EXPORT  # digests
-    python scripts/importers/codex_dnd35_spell.py --sheet "Orb of Fire,Ray of Enfeeblement" \
-        --level 9 --out my-caster.json        # then: python fight.py my-caster.json hobgoblin
+    python scripts/importers/codex_dnd35_spell.py --sheet "Incendiary Surge,Deific Vengeance" \
+        --level 9 --out my-caster.json
+
+The written sheet inlines compiled rules, so it carries no ``castings``
+(Concentration data), which a cast needs; a fight that casts from it needs
+the "codex_spell" sheet key route (#225), which supplies them.
 """
 
 import argparse
@@ -427,7 +431,8 @@ def sheet(names, level, base=ROOT / "examples" / "characters" / "controls" / "ev
     out = json.loads(Path(base).read_text(encoding="utf8"))
     out["name"] = "Codex caster"
     out["status"] = "Codex spell test sheet (constructed)"
-    out["abilities"] = {k: v for k, v in out["abilities"].items() if k == "Quarterstaff"}
+    staff = out["abilities"]["Quarterstaff"]
+    out["abilities"] = {}
     out["pools"] = {}
     receipts = []
     for name in names:
@@ -446,6 +451,9 @@ def sheet(names, level, base=ROOT / "examples" / "characters" / "controls" / "ev
         out["abilities"][receipt["name"]] = rule
         out["pools"].setdefault(f"slot{sl}", {"max": 3, "reset": "day"})
         receipts.append(receipt)
+    # The automatic fighter tries abilities in sheet order, so the staff goes
+    # last: listed first, it would be swung every round and no spell cast.
+    out["abilities"]["Quarterstaff"] = staff
     out["codex_receipts"] = receipts
     return out
 
