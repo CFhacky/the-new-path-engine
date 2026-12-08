@@ -26,3 +26,17 @@ Run python migration/compare_pits.py native/target/release/new-path-kernel to re
 | bound |100|0|5/7|0|48|
 
 In measured bouts 111 extra Flurry attacks dealt damage. Of 476 stun declarations, 442 never triggered a save and Rilvyr passed all 34 saves. Quivering Palm was absent from this fixture. These are scoped regression runs. No result enters campaign history.
+
+## Release-boundary contracts (Milestone 1)
+
+`tests/test_native_contracts.py` drives the release kernel (`cargo build --locked --release`) through `kernel_bridge`. Every checkpoint crosses the boundary as JSON text into a fresh kernel process.
+
+**Holding (8 December 2026):**
+- **Resume.** A checkpoint taken after turn 1, 4, 9 or 17 and resumed in a new process ends where the uninterrupted 30-turn run ends. This holds for seeded pit fights and for retained-dice hobgoblin duels. A prefix run on the Python roster resumes on the kernel, and the reverse, with the reference's result.
+- **Identity.** Actor ids and their count are stable across kernel turns. A consistent rename of every actor changes the states and logs only in the names. Duplicate ids are refused (`duplicate actor ids`).
+- **Tape.** The cursor advances by exactly the dice each turn draws, which are the reference's dice. An exhausted or mismatched tape is refused with the reference's message and position.
+
+**Not yet native (expected failures, requested from the kernel owner):**
+- **Encounter creation.** The request `{"version": 1, "scope", "start": {reports, actors, seed, scoped}}` is still missing. `roster.start` validation, sheet binding and the `{seed}/initiative` roll run in Python.
+- **Run to the winner.** The request `{"version": 1, "scope", "run": {state, limit}}` is still missing. The turn loop is Python calling one kernel turn at a time.
+- **Checkpoint format stamp.** A state key `format: "new-path-encounter/1"` should be accepted and preserved, and any other value refused. Today the kernel refuses the key itself (`state key format`), so a release cannot identify another release's checkpoint.

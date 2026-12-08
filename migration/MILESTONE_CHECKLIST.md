@@ -54,6 +54,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 - [x] Native clock, recorded dice, checkpoint serialization, Python interoperability and GitHub checks verified for the paired runners.
 - [x] Same checkpoint and retained dice reproduce the scoped histories across the paired schedulers.
 - [ ] Verify native ownership of the complete encounter state, actor identity, random generation and resume contracts through the release boundary. [Validation](VALIDATION.md)
+  - Progress (8 December 2026): the release kernel holds the following contracts: resume from a JSON checkpoint in a new process, including across the Python and kernel engines; actor ids that stay stable when renamed and are refused when duplicated; and tape continuity, with refusals that name the position. Three expected failures name what is still missing: native encounter creation, native run-to-winner, and a checkpoint format stamp. [Contracts](VALIDATION.md#release-boundary-contracts-milestone-1) · [Tests](../tests/test_native_contracts.py)
 
 ## Milestone 2 — Combat kernel
 
