@@ -353,8 +353,8 @@
      },
      "event": {
       "actor": 0,
-      "distance": 5.0,
-      "target_id": "Rilvyr"
+      "target_id": "Rilvyr",
+      "distance": 5.0
      }
     },
     {
@@ -383,10 +383,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Patient Defense",
       "actor": 0,
-      "cost": {},
-      "time": "swift"
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
      }
     },
     {
@@ -400,8 +400,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "mod",
       "target": 0,
+      "effect": "mod",
       "value": 4
      }
     },
@@ -527,8 +527,8 @@
      },
      "event": {
       "actor": 0,
-      "distance": 5.0,
-      "target_id": "Rilvyr"
+      "target_id": "Rilvyr",
+      "distance": 5.0
      }
     },
     {
@@ -536,18 +536,18 @@
      "dice": [],
      "changes": {},
      "event": {
+      "actor": 0,
+      "quick_draw": "Tempest",
+      "source": "a8ae51fba8009be176d941c38ce4310459d13555640110e3c964f711f0098795",
+      "item_source": {
+       "name": "Arik level-20 sheet: Tempest real held weapon",
+       "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+       "sha256": "ae1c3dfaf424d57d74eef8b88514c400bad9154d711d0e445e7cd84ddc80d32e"
+      },
       "action_source": {
        "name": "Quick Draw",
        "sha256": "a8ae51fba8009be176d941c38ce4310459d13555640110e3c964f711f0098795"
-      },
-      "actor": 0,
-      "item_source": {
-       "name": "Arik level-20 sheet: Tempest real held weapon",
-       "sha256": "ae1c3dfaf424d57d74eef8b88514c400bad9154d711d0e445e7cd84ddc80d32e",
-       "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04"
-      },
-      "quick_draw": "Tempest",
-      "source": "a8ae51fba8009be176d941c38ce4310459d13555640110e3c964f711f0098795"
+      }
      }
     },
     {
@@ -560,16 +560,16 @@
       ]
      },
      "event": {
-      "action_source": "PH p.133-160",
       "actor": 1,
       "opportunity_attack": "Single",
+      "provoked_by": "Arik",
+      "provoked_by_action": "sheathe a weapon",
       "origin": [
        0,
        0,
        0
       ],
-      "provoked_by": "Arik",
-      "provoked_by_action": "sheathe a weapon",
+      "action_source": "PH p.133-160",
       "remaining": 7,
       "source": "41e605b5a08b26d670b3eee1bf2e4a182b44c90e9e1d256ba13113f7ed5a417e"
      }
@@ -629,52 +629,52 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 31,
+      "d20_raw": 7,
+      "d20_total": 38,
+      "target_ac": 33,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 34,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 7,
-      "d20_total": 38,
-      "damage_after_dr": 9,
-      "damage_dealt": 9,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": false,
       "defense_note": "Parry 16 (5+5+6) vs target 13 -> FAILED",
-      "defense_options": {
-       "dodge": 10,
-       "parry": 13,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 16,
       "defense_rolls": [
        5,
        5,
        6
       ],
       "defense_target": 13,
-      "defense_total": 16,
-      "dmg_mod": 0,
+      "defended": false,
       "dmg_rolls": [
        3
       ],
-      "dr_applied": 6,
-      "hit_chassis": true,
-      "initial_d20": 7,
-      "label": "",
+      "dmg_mod": 0,
       "mighty_blow_applied": false,
+      "raw_damage_before_dr": 15,
+      "dr_applied": 6,
+      "damage_after_dr": 9,
       "multiplier": 1,
       "multiplier_source": null,
-      "raw_damage_before_dr": 15,
-      "result": "HIT — damage dealt",
-      "target": "Arik",
-      "target_ac": 33,
+      "damage_dealt": 9,
       "target_hp_after": 223,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": 10,
+       "parry": 13,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -720,24 +720,24 @@
      "dice": [],
      "changes": {},
      "event": {
+      "actor": 0,
+      "equipment_transition": "storm",
       "actions": [
        {
+        "operation": "stow",
+        "item": "Narrow Measure",
         "action": "move",
+        "item_source": {
+         "name": "Arik level-20 sheet: Narrow Measure always carried",
+         "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04",
+         "sha256": "048499f26ff92c4cfa4e49ff2293695860e58eedf047c057eee39a4b64c7ea05"
+        },
         "action_source": {
          "name": "sheathe a weapon",
          "sha256": "ffc7d611583f4db1f7decd618a099bef2a371d306ec8b2810f79df5525eeae76"
-        },
-        "item": "Narrow Measure",
-        "item_source": {
-         "name": "Arik level-20 sheet: Narrow Measure always carried",
-         "sha256": "048499f26ff92c4cfa4e49ff2293695860e58eedf047c057eee39a4b64c7ea05",
-         "url": "https://app.notion.com/p/2fbe821484b081a79c20db298627cd04"
-        },
-        "operation": "stow"
+        }
        }
-      ],
-      "actor": 0,
-      "equipment_transition": "storm"
+      ]
      }
     },
     {
@@ -747,8 +747,8 @@
      "event": {
       "actor": 0,
       "previous": "narrow",
-      "reason": "own turn",
-      "transition": "storm"
+      "transition": "storm",
+      "reason": "own turn"
      }
     },
     {
@@ -791,13 +791,13 @@
       ]
      },
      "event": {
-      "ability": "Dream Knowledge",
       "actor": 0,
+      "ability": "Dream Knowledge",
+      "time": "swift",
       "cost": {
-       "calls": 1,
-       "souls": 1
-      },
-      "time": "swift"
+       "souls": 1,
+       "calls": 1
+      }
      }
     },
     {
@@ -812,13 +812,13 @@
        null,
        false
       ],
-      "Arik.dreams.Rilvyr.round": [
-       null,
-       -1
-      ],
       "Arik.dreams.Rilvyr.used": [
        null,
        0
+      ],
+      "Arik.dreams.Rilvyr.round": [
+       null,
+       -1
       ],
       "Arik.dream.active": [
        null,
@@ -828,13 +828,13 @@
        null,
        false
       ],
-      "Arik.dream.round": [
-       null,
-       -1
-      ],
       "Arik.dream.used": [
        null,
        0
+      ],
+      "Arik.dream.round": [
+       null,
+       -1
       ]
      },
      "event": {
@@ -965,8 +965,8 @@
      },
      "event": {
       "actor": 0,
-      "distance": 5.0,
-      "target_id": "Rilvyr"
+      "target_id": "Rilvyr",
+      "distance": 5.0
      }
     },
     {
@@ -995,10 +995,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Patient Defense",
       "actor": 0,
-      "cost": {},
-      "time": "swift"
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
      }
     },
     {
@@ -1012,8 +1012,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "mod",
       "target": 0,
+      "effect": "mod",
       "value": 4
      }
     },
@@ -1074,10 +1074,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "narrow routine",
       "actor": 0,
-      "cost": {},
-      "time": "main"
+      "ability": "narrow routine",
+      "time": "main",
+      "cost": {}
      }
     },
     {
@@ -1127,10 +1127,10 @@
       ]
      },
      "event": {
-      "ability": "Wall of Blades",
       "actor": 1,
-      "cost": {},
-      "time": "before"
+      "ability": "Wall of Blades",
+      "time": "before",
+      "cost": {}
      }
     },
     {
@@ -1144,8 +1144,8 @@
      "changes": {},
      "event": {
       "actor": 1,
-      "effect": "replace_ac",
       "target": 1,
+      "effect": "replace_ac",
       "value": 50
      }
     },
@@ -1155,25 +1155,25 @@
      "changes": {},
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 31,
+      "d20_raw": 7,
+      "d20_total": 38,
+      "target_ac": 50,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 7,
-      "d20_total": 38,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 7,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 50,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -1203,10 +1203,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -1220,8 +1220,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -1268,42 +1268,42 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 31,
+      "d20_raw": 17,
+      "d20_total": 48,
+      "target_ac": 38,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 17,
-      "d20_total": 48,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Parry 12 (6+2+4) vs target 16 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 16,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 12,
       "defense_rolls": [
        6,
        2,
        4
       ],
       "defense_target": 16,
-      "defense_total": 12,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 17,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 38,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 16,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -1354,42 +1354,42 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 13,
+      "to_hit_mod": 26,
+      "d20_raw": 13,
+      "d20_total": 39,
+      "target_ac": 38,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 26,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 13,
-      "d20_total": 39,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Parry 12 (5+3+4) vs target 14 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 14,
-       "prior_parries": 1
-      },
       "defense_rolled": true,
+      "defense_total": 12,
       "defense_rolls": [
        5,
        3,
        4
       ],
       "defense_target": 14,
-      "defense_total": 12,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 13,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 38,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 26
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 14,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -1408,25 +1408,25 @@
      },
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 15,
+      "to_hit_mod": 21,
+      "d20_raw": 15,
+      "d20_total": 36,
+      "target_ac": 38,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 21,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 15,
-      "d20_total": 36,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 15,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 38,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 21
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -1456,10 +1456,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -1473,8 +1473,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -1489,25 +1489,25 @@
      "changes": {},
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 14,
+      "to_hit_mod": 16,
+      "d20_raw": 14,
+      "d20_total": 30,
+      "target_ac": 40,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 16,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 14,
-      "d20_total": 30,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 14,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 40,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 16
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -1537,10 +1537,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -1554,8 +1554,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -1565,8 +1565,8 @@
      "changes": {},
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -1676,8 +1676,8 @@
      },
      "event": {
       "actor": 1,
-      "distance": 5.0,
-      "target_id": "Arik"
+      "target_id": "Arik",
+      "distance": 5.0
      }
     },
     {
@@ -1741,10 +1741,10 @@
       ]
      },
      "event": {
-      "ability": "Greater Insightful Strike",
       "actor": 1,
-      "cost": {},
-      "time": "main"
+      "ability": "Greater Insightful Strike",
+      "time": "main",
+      "cost": {}
      }
     },
     {
@@ -1789,41 +1789,41 @@
      ],
      "changes": {},
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 13,
+      "to_hit_mod": 31,
+      "d20_raw": 13,
+      "d20_total": 44,
+      "target_ac": 37,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 34,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 13,
-      "d20_total": 44,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Dodge 9 (5+1+3) vs target 10 -> DEFENDED",
-      "defense_options": {
-       "dodge": 10,
-       "parry": null,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 9,
       "defense_rolls": [
        5,
        1,
        3
       ],
       "defense_target": 10,
-      "defense_total": 9,
-      "hit_chassis": true,
-      "initial_d20": 13,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Arik",
-      "target_ac": 37,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": 10,
+       "parry": null,
+       "prior_parries": 0
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -1837,8 +1837,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "profile",
       "target": 1,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -1877,12 +1877,12 @@
       ]
      },
      "event": {
-      "ability": "narrow Sovereign",
       "actor": 0,
+      "ability": "narrow Sovereign",
+      "time": "opponent_end",
       "cost": {
        "sovereign": 1
-      },
-      "time": "opponent_end"
+      }
      }
     },
     {
@@ -1928,42 +1928,42 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 9,
+      "to_hit_mod": 31,
+      "d20_raw": 9,
+      "d20_total": 40,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 9,
-      "d20_total": 40,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Parry 5 (3+1+1) vs target 16 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 16,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 5,
       "defense_rolls": [
        3,
        1,
        1
       ],
       "defense_target": 16,
-      "defense_total": 5,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 9,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 16,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -1977,8 +1977,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -2104,8 +2104,8 @@
      },
      "event": {
       "actor": 0,
-      "distance": 5.0,
-      "target_id": "Rilvyr"
+      "target_id": "Rilvyr",
+      "distance": 5.0
      }
     },
     {
@@ -2134,10 +2134,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Patient Defense",
       "actor": 0,
-      "cost": {},
-      "time": "swift"
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
      }
     },
     {
@@ -2151,8 +2151,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "mod",
       "target": 0,
+      "effect": "mod",
       "value": 4
      }
     },
@@ -2213,10 +2213,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "narrow routine",
       "actor": 0,
-      "cost": {},
-      "time": "main"
+      "ability": "narrow routine",
+      "time": "main",
+      "cost": {}
      }
     },
     {
@@ -2275,53 +2275,53 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 7,
+      "to_hit_mod": 31,
+      "d20_raw": 7,
+      "d20_total": 38,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 7,
-      "d20_total": 38,
-      "damage_after_dr": 12,
-      "damage_dealt": 12,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": false,
       "defense_note": "Parry 17 (6+6+5) vs target 14 -> FAILED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 14,
-       "prior_parries": 1
-      },
       "defense_rolled": true,
+      "defense_total": 17,
       "defense_rolls": [
        6,
        6,
        5
       ],
       "defense_target": 14,
-      "defense_total": 17,
-      "designated_dodge": 1,
-      "dmg_mod": 0,
+      "defended": false,
       "dmg_rolls": [
        5
       ],
-      "dr_applied": 0,
-      "hit_chassis": true,
-      "initial_d20": 7,
-      "label": "",
+      "dmg_mod": 0,
       "mighty_blow_applied": false,
+      "raw_damage_before_dr": 12,
+      "dr_applied": 0,
+      "damage_after_dr": 12,
       "multiplier": 1,
       "multiplier_source": null,
-      "raw_damage_before_dr": 12,
-      "result": "HIT — damage dealt",
-      "target": "Rilvyr",
-      "target_ac": 36,
+      "damage_dealt": 12,
       "target_hp_after": 216,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "result": "HIT — damage dealt",
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 14,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -2377,42 +2377,42 @@
      ],
      "changes": {},
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 8,
+      "to_hit_mod": 31,
+      "d20_raw": 8,
+      "d20_total": 39,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 8,
-      "d20_total": 39,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Dodge 5 (3+1+1) vs target 12 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 12,
-       "prior_parries": 2
-      },
       "defense_rolled": true,
+      "defense_total": 5,
       "defense_rolls": [
        3,
        1,
        1
       ],
       "defense_target": 12,
-      "defense_total": 5,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 8,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -2458,42 +2458,42 @@
      ],
      "changes": {},
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 17,
+      "to_hit_mod": 26,
+      "d20_raw": 17,
+      "d20_total": 43,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 26,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 17,
-      "d20_total": 43,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Dodge 10 (4+4+2) vs target 12 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 12,
-       "prior_parries": 2
-      },
       "defense_rolled": true,
+      "defense_total": 10,
       "defense_rolls": [
        4,
        4,
        2
       ],
       "defense_target": 12,
-      "defense_total": 10,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 17,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 26
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -2512,25 +2512,25 @@
      },
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 2,
+      "to_hit_mod": 21,
+      "d20_raw": 2,
+      "d20_total": 23,
+      "target_ac": 36,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 21,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 2,
-      "d20_total": 23,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 2,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 21
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -2560,10 +2560,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -2577,8 +2577,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -2593,25 +2593,25 @@
      "changes": {},
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 2,
+      "to_hit_mod": 16,
+      "d20_raw": 2,
+      "d20_total": 18,
+      "target_ac": 38,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 16,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 2,
-      "d20_total": 18,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 2,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 38,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 16
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -2641,10 +2641,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -2658,8 +2658,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -2669,8 +2669,8 @@
      "changes": {},
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -2828,8 +2828,8 @@
      },
      "event": {
       "actor": 1,
-      "distance": 5.0,
-      "target_id": "Arik"
+      "target_id": "Arik",
+      "distance": 5.0
      }
     },
     {
@@ -2858,10 +2858,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Recover",
       "actor": 1,
-      "cost": {},
-      "time": "swift"
+      "ability": "Recover",
+      "time": "swift",
+      "cost": {}
      }
     },
     {
@@ -2870,8 +2870,8 @@
      "changes": {},
      "event": {
       "actor": 1,
-      "effect": "recover",
       "target": 1,
+      "effect": "recover",
       "value": 0
      }
     },
@@ -2922,8 +2922,8 @@
      },
      "event": {
       "actor": 1,
-      "notice": 28,
       "opening": "disarmed",
+      "notice": 28,
       "recognized": true
      }
     },
@@ -2949,10 +2949,10 @@
      ],
      "changes": {},
      "event": {
-      "ability": "Combat Familiarity",
       "actor": 1,
-      "cost": {},
-      "time": "main"
+      "ability": "Combat Familiarity",
+      "time": "main",
+      "cost": {}
      }
     },
     {
@@ -2997,41 +2997,41 @@
      ],
      "changes": {},
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 10,
+      "to_hit_mod": 31,
+      "d20_raw": 10,
+      "d20_total": 41,
+      "target_ac": 37,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 34,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 10,
-      "d20_total": 41,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Dodge 10 (3+2+5) vs target 10 -> DEFENDED",
-      "defense_options": {
-       "dodge": 10,
-       "parry": null,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 10,
       "defense_rolls": [
        3,
        2,
        5
       ],
       "defense_target": 10,
-      "defense_total": 10,
-      "hit_chassis": true,
-      "initial_d20": 10,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Arik",
-      "target_ac": 37,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "defense_options": {
+       "dodge": 10,
+       "parry": null,
+       "prior_parries": 0
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -3090,52 +3090,52 @@
       ]
      },
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 12,
+      "to_hit_mod": 26,
+      "d20_raw": 12,
+      "d20_total": 38,
+      "target_ac": 37,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 29,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 12,
-      "d20_total": 38,
-      "damage_after_dr": 12,
-      "damage_dealt": 12,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": false,
       "defense_note": "Dodge 14 (6+5+3) vs target 10 -> FAILED",
-      "defense_options": {
-       "dodge": 10,
-       "parry": null,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 14,
       "defense_rolls": [
        6,
        5,
        3
       ],
       "defense_target": 10,
-      "defense_total": 14,
-      "dmg_mod": 0,
+      "defended": false,
       "dmg_rolls": [
        6
       ],
-      "dr_applied": 6,
-      "hit_chassis": true,
-      "initial_d20": 12,
-      "label": "",
+      "dmg_mod": 0,
       "mighty_blow_applied": false,
+      "raw_damage_before_dr": 18,
+      "dr_applied": 6,
+      "damage_after_dr": 12,
       "multiplier": 1,
       "multiplier_source": null,
-      "raw_damage_before_dr": 18,
-      "result": "HIT — damage dealt",
-      "target": "Arik",
-      "target_ac": 37,
+      "damage_dealt": 12,
       "target_hp_after": 220,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 26
+      "result": "HIT — damage dealt",
+      "defense_options": {
+       "dodge": 10,
+       "parry": null,
+       "prior_parries": 0
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -3217,12 +3217,12 @@
       ]
      },
      "event": {
-      "ability": "narrow response",
       "actor": 0,
+      "ability": "narrow response",
+      "time": "hurt",
       "cost": {
        "return": 1
-      },
-      "time": "hurt"
+      }
      }
     },
     {
@@ -3268,42 +3268,42 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 8,
+      "to_hit_mod": 31,
+      "d20_raw": 8,
+      "d20_total": 39,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 8,
-      "d20_total": 39,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Parry 13 (5+5+3) vs target 16 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 16,
-       "prior_parries": 0
-      },
       "defense_rolled": true,
+      "defense_total": 13,
       "defense_rolls": [
        5,
        5,
        3
       ],
       "defense_target": 16,
-      "defense_total": 13,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 8,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 16,
+       "prior_parries": 0
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -3317,8 +3317,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -3333,24 +3333,24 @@
      "changes": {},
      "event": {
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 10,
+      "to_hit_mod": 21,
+      "d20_raw": 10,
+      "d20_total": 31,
+      "target_ac": 37,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 24,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 10,
-      "d20_total": 31,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "hit_chassis": false,
-      "initial_d20": 10,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Arik",
-      "target_ac": 37,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 21
+      "damage_dealt": 0
      }
     },
     {
@@ -3369,24 +3369,24 @@
      },
      "event": {
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 14,
+      "to_hit_mod": 16,
+      "d20_raw": 14,
+      "d20_total": 30,
+      "target_ac": 37,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 19,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 14,
-      "d20_total": 30,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "hit_chassis": false,
-      "initial_d20": 14,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Arik",
-      "target_ac": 37,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 16
+      "damage_dealt": 0
      }
     },
     {
@@ -3400,8 +3400,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "profile",
       "target": 1,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -3448,12 +3448,12 @@
       ]
      },
      "event": {
-      "ability": "narrow Sovereign",
       "actor": 0,
+      "ability": "narrow Sovereign",
+      "time": "opponent_end",
       "cost": {
        "sovereign": 1
-      },
-      "time": "opponent_end"
+      }
      }
     },
     {
@@ -3499,42 +3499,42 @@
       ]
      },
      "event": {
-      "active_defense": "Parry",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 6,
+      "to_hit_mod": 31,
+      "d20_raw": 6,
+      "d20_total": 37,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 6,
-      "d20_total": 37,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Parry 8 (3+1+4) vs target 14 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 14,
-       "prior_parries": 1
-      },
       "defense_rolled": true,
+      "defense_total": 8,
       "defense_rolls": [
        3,
        1,
        4
       ],
       "defense_target": 14,
-      "defense_total": 8,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 6,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 14,
+       "prior_parries": 1
+      },
+      "active_defense": "Parry"
      }
     },
     {
@@ -3548,8 +3548,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -3675,8 +3675,8 @@
      },
      "event": {
       "actor": 0,
-      "distance": 5.0,
-      "target_id": "Rilvyr"
+      "target_id": "Rilvyr",
+      "distance": 5.0
      }
     },
     {
@@ -3705,10 +3705,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Patient Defense",
       "actor": 0,
-      "cost": {},
-      "time": "swift"
+      "ability": "Patient Defense",
+      "time": "swift",
+      "cost": {}
      }
     },
     {
@@ -3722,8 +3722,8 @@
      },
      "event": {
       "actor": 0,
-      "effect": "mod",
       "target": 0,
+      "effect": "mod",
       "value": 4
      }
     },
@@ -3784,10 +3784,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "narrow routine",
       "actor": 0,
-      "cost": {},
-      "time": "main"
+      "ability": "narrow routine",
+      "time": "main",
+      "cost": {}
      }
     },
     {
@@ -3837,10 +3837,10 @@
       ]
      },
      "event": {
-      "ability": "Wall of Blades",
       "actor": 1,
-      "cost": {},
-      "time": "before"
+      "ability": "Wall of Blades",
+      "time": "before",
+      "cost": {}
      }
     },
     {
@@ -3854,8 +3854,8 @@
      "changes": {},
      "event": {
       "actor": 1,
-      "effect": "replace_ac",
       "target": 1,
+      "effect": "replace_ac",
       "value": 39
      }
     },
@@ -3886,53 +3886,53 @@
       ]
      },
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 15,
+      "to_hit_mod": 31,
+      "d20_raw": 15,
+      "d20_total": 46,
+      "target_ac": 39,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 15,
-      "d20_total": 46,
-      "damage_after_dr": 14,
-      "damage_dealt": 14,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": false,
       "defense_note": "Dodge 18 (6+6+6) vs target 12 -> FAILED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 12,
-       "prior_parries": 2
-      },
       "defense_rolled": true,
+      "defense_total": 18,
       "defense_rolls": [
        6,
        6,
        6
       ],
       "defense_target": 12,
-      "defense_total": 18,
-      "designated_dodge": 1,
-      "dmg_mod": 0,
+      "defended": false,
       "dmg_rolls": [
        7
       ],
-      "dr_applied": 0,
-      "hit_chassis": true,
-      "initial_d20": 15,
-      "label": "",
+      "dmg_mod": 0,
       "mighty_blow_applied": false,
+      "raw_damage_before_dr": 14,
+      "dr_applied": 0,
+      "damage_after_dr": 14,
       "multiplier": 1,
       "multiplier_source": null,
-      "raw_damage_before_dr": 14,
-      "result": "HIT — damage dealt",
-      "target": "Rilvyr",
-      "target_ac": 39,
+      "damage_dealt": 14,
       "target_hp_after": 202,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "result": "HIT — damage dealt",
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -3988,42 +3988,42 @@
      ],
      "changes": {},
      "event": {
-      "active_defense": "Dodge",
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 6,
+      "to_hit_mod": 31,
+      "d20_raw": 6,
+      "d20_total": 37,
+      "target_ac": 36,
+      "hit_chassis": true,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 6,
-      "d20_total": 37,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "defended": true,
       "defense_note": "Dodge 7 (1+5+1) vs target 12 -> DEFENDED",
-      "defense_options": {
-       "dodge": 12,
-       "parry": 12,
-       "prior_parries": 2
-      },
       "defense_rolled": true,
+      "defense_total": 7,
       "defense_rolls": [
        1,
        5,
        1
       ],
       "defense_target": 12,
-      "defense_total": 7,
-      "designated_dodge": 1,
-      "hit_chassis": true,
-      "initial_d20": 6,
-      "label": "",
+      "defended": true,
       "result": "DEFENDED (GURPS contest)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1,
+      "defense_options": {
+       "dodge": 12,
+       "parry": 12,
+       "prior_parries": 2
+      },
+      "active_defense": "Dodge"
      }
     },
     {
@@ -4042,25 +4042,25 @@
      },
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 3,
+      "to_hit_mod": 26,
+      "d20_raw": 3,
+      "d20_total": 29,
+      "target_ac": 36,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 26,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 3,
-      "d20_total": 29,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 3,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 26
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -4090,10 +4090,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -4107,8 +4107,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -4123,25 +4123,25 @@
      "changes": {},
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 2,
+      "to_hit_mod": 21,
+      "d20_raw": 2,
+      "d20_total": 23,
+      "target_ac": 38,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 21,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 2,
-      "d20_total": 23,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 2,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 38,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 21
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -4171,10 +4171,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -4188,8 +4188,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -4204,25 +4204,25 @@
      "changes": {},
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 11,
+      "to_hit_mod": 16,
+      "d20_raw": 11,
+      "d20_total": 27,
+      "target_ac": 40,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 16,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 11,
-      "d20_total": 27,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 11,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 40,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 16
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -4252,10 +4252,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -4269,8 +4269,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -4280,8 +4280,8 @@
      "changes": {},
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -4359,8 +4359,8 @@
      },
      "event": {
       "actor": 1,
-      "distance": 5.0,
-      "target_id": "Arik"
+      "target_id": "Arik",
+      "distance": 5.0
      }
     },
     {
@@ -4424,10 +4424,10 @@
       ]
      },
      "event": {
-      "ability": "Greater Insightful Strike",
       "actor": 1,
-      "cost": {},
-      "time": "main"
+      "ability": "Greater Insightful Strike",
+      "time": "main",
+      "cost": {}
      }
     },
     {
@@ -4441,24 +4441,24 @@
      "changes": {},
      "event": {
       "attacker": "Rilvyr",
+      "target": "Arik",
+      "label": "",
+      "initial_d20": 4,
+      "to_hit_mod": 31,
+      "d20_raw": 4,
+      "d20_total": 35,
+      "target_ac": 37,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 34,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 4,
-      "d20_total": 35,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "hit_chassis": false,
-      "initial_d20": 4,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Arik",
-      "target_ac": 37,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0
      }
     },
     {
@@ -4472,8 +4472,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "profile",
       "target": 1,
+      "effect": "profile",
       "value": 0
      }
     },
@@ -4512,12 +4512,12 @@
       ]
      },
      "event": {
-      "ability": "narrow Sovereign",
       "actor": 0,
+      "ability": "narrow Sovereign",
+      "time": "opponent_end",
       "cost": {
        "sovereign": 1
-      },
-      "time": "opponent_end"
+      }
      }
     },
     {
@@ -4531,25 +4531,25 @@
      "changes": {},
      "event": {
       "attacker": "Arik",
+      "target": "Rilvyr",
+      "label": "",
+      "initial_d20": 3,
+      "to_hit_mod": 31,
+      "d20_raw": 3,
+      "d20_total": 34,
+      "target_ac": 36,
+      "hit_chassis": false,
+      "deceptive_spend": 0,
+      "deceptive_bonus_vs_defense": 0,
+      "targeted": null,
+      "threatened": false,
       "confirm_modifier": 31,
       "confirm_raw": null,
       "confirm_total": null,
       "confirmed_crit": false,
-      "d20_raw": 3,
-      "d20_total": 34,
-      "damage_dealt": 0,
-      "deceptive_bonus_vs_defense": 0,
-      "deceptive_spend": 0,
-      "designated_dodge": 1,
-      "hit_chassis": false,
-      "initial_d20": 3,
-      "label": "",
       "result": "MISS (chassis)",
-      "target": "Rilvyr",
-      "target_ac": 36,
-      "targeted": null,
-      "threatened": false,
-      "to_hit_mod": 31
+      "damage_dealt": 0,
+      "designated_dodge": 1
      }
     },
     {
@@ -4579,10 +4579,10 @@
      "dice": [],
      "changes": {},
      "event": {
-      "ability": "Pearl of Black Doubt",
       "actor": 1,
-      "cost": {},
-      "time": "miss"
+      "ability": "Pearl of Black Doubt",
+      "time": "miss",
+      "cost": {}
      }
     },
     {
@@ -4596,8 +4596,8 @@
      },
      "event": {
       "actor": 1,
-      "effect": "mod",
       "target": 1,
+      "effect": "mod",
       "value": 2
      }
     },
@@ -4607,8 +4607,8 @@
      "changes": {},
      "event": {
       "actor": 0,
-      "effect": "profile",
       "target": 0,
+      "effect": "profile",
       "value": 0
      }
     },
