@@ -1,9 +1,12 @@
 """Independent boundary expectations for both implementations."""
 
-import shutil, subprocess, os, unittest
+import sys, unittest
 from unittest.mock import patch
 from pathlib import Path
 from scripts import abilities, fused_round as f, kernel_bridge as bridge
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import native_gate  # noqa: E402
 
 
 class Transitions(unittest.TestCase):
@@ -118,15 +121,9 @@ class Transitions(unittest.TestCase):
     def test_reference(self):
         self.check_contract()
 
-    @unittest.skipUnless(shutil.which("cargo"), "Rust unavailable")
+    @unittest.skipUnless(native_gate.NATIVE, "Rust unavailable")
     def test_native(self):
-        root = Path(__file__).resolve().parents[1] / "native"
-        subprocess.run(["cargo", "build", "--locked"], cwd=root, check=True)
-        exe = (
-            root
-            / "target/debug"
-            / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
-        )
+        exe = native_gate.kernel()
         with bridge.native(exe):
             self.check_contract()
             with self.assertRaises(ValueError):

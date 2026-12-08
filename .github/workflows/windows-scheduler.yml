@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 20
     env:
       PYTHONUTF8: "1"
+      # The native suites fail instead of skipping if cargo is missing.
+      NATIVE_REQUIRED: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,6 +25,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_native_combat.py -v
       - run: python -m unittest discover -s tests -p test_native_turn.py -v
       - run: python -m unittest discover -s tests -p test_native_pit.py -v
+      - run: python -m unittest discover -s tests -p test_native_ratchet.py -v
       - run: python -m unittest discover -s tests -p test_native_translation.py -v
       - run: python -m unittest discover -s tests -p test_edition_intake.py -v
       - run: python -m unittest discover -s tests -p test_encounter_handoff.py -v

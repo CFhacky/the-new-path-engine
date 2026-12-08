@@ -1,0 +1,72 @@
+{
+ "families": [
+  "campaign:exhibition",
+  "campaign:historical",
+  "campaign:retsu-fresh",
+  "committed",
+  "controls:fixtures",
+  "controls:interruption",
+  "controls:samples",
+  "controls:scenes",
+  "dragon",
+  "handoff",
+  "pit",
+  "pit:caution",
+  "pit:dark-zone",
+  "pit:delay-stun",
+  "pit:familiar",
+  "pit:omit-death-throes",
+  "pit:reserve-save",
+  "pit:skill",
+  "pit:stun-duration",
+  "pit:weapon-disarm",
+  "roster:scene",
+  "roster:toward",
+  "roster:zones",
+  "sensing:invisible",
+  "sensing:senses",
+  "spells",
+  "spells:cone",
+  "spells:cone-walled",
+  "spells:silenced"
+ ],
+ "reached": {
+  "campaign:retsu-fresh": [
+   "actor key senses"
+  ],
+  "pit:caution": [
+   "state key caution"
+  ],
+  "pit:dark-zone": [
+   "state key zones"
+  ],
+  "pit:skill": [
+   "tactical revision"
+  ],
+  "roster:scene": [
+   "state key preserve_concealment"
+  ],
+  "roster:toward": [
+   "declaration toward"
+  ],
+  "roster:zones": [
+   "state key zones"
+  ],
+  "sensing:invisible": [
+   "actor key invisible",
+   "state key hearing"
+  ],
+  "sensing:senses": [
+   "actor key senses"
+  ],
+  "spells:cone": [
+   "cone effect"
+  ],
+  "spells:cone-walled": [
+   "state key zones"
+  ],
+  "spells:silenced": [
+   "state key zones"
+  ]
+ }
+}
