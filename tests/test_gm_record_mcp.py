@@ -30,6 +30,20 @@ class PrivateRecordTransport(unittest.TestCase):
             await session.initialize()
             tools = {f.name for f in (await session.list_tools()).tools}
             self.assertIn("validate_gm_record", tools)
+            self.assertTrue({"plan_gm_record","keep_gm_record"} <= tools)
+            page = "https://app.notion.com/p/" + "b" * 32
+            request = {"record_id":"TEST-8","operation_id":"TEST-8-F1","action":"file","note_markdown":md}
+            saved = {"id":"b"*32,"markdown":"New Path ordinary record awaiting filing.",
+                     "truncated":False,"unknown_block_ids":[]}
+            async def plan(doc):
+                r = await session.call_tool("plan_gm_record", {"page_url":page,"readback":doc,"request":request})
+                self.assertFalse(r.isError,r)
+                return json.loads(r.content[0].text)
+            first = await plan(saved)
+            self.assertEqual(first["status"],"edit_ready")
+            saved["markdown"] = first["content_update"]["new_str"]
+            retry = await plan(saved)
+            self.assertEqual((retry["status"],retry["write_attempts"]),("already_recorded",0))
             async def check(value):
                 result = await session.call_tool("validate_gm_record", {"readback":value, "expected_source":source})
                 self.assertFalse(result.isError, result)

@@ -24,6 +24,7 @@ if not __package__:
 from . import gm_evidence, gm_recorder, gm_rules
 from .gm_scene import SCENE_TOOLS
 from .gm_close import reconcile_session_close
+from .gm_ordinary_writer import keep_gm_record, plan_gm_record
 from .gm_record_check import check as check_ordinary_record
 from .gm_impact import ruling_impact_report
 from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
@@ -47,7 +48,7 @@ def _desk_settings():
     p = Path(os.getenv("GM_TOOLS_SETTINGS") or Path(__file__).with_name("gm_desk.private.json"))
     if p.is_file() and (not __package__ or sys.argv[1:2] == ["serve"]):
         allowed = {"GM_TOOLS_ADVENTURE_INDEX", "GM_TOOLS_ROUTE_PROFILE", "GM_TOOLS_SKILL_INDEX",
-                   "GM_TOOLS_SKILL_CACHE", "GM_TOOLS_SHARED_CLOSE_URL"}
+                   "GM_TOOLS_SKILL_CACHE", "GM_TOOLS_SHARED_CLOSE_URL", "GM_TOOLS_RECORD_PAGES"}
         for key, value in json.loads(p.read_text(encoding="utf-8-sig")).items():
             if key in allowed and isinstance(value,str):
                 os.environ.setdefault(key,value)
@@ -372,7 +373,7 @@ def serve():
         "complete its follow-up yourself before narrating. Keep private evidence "
         "backstage. Use remember_scene for what was actually played. Before reporting "
         "an ordinary GM note verified, read the saved Notion page and call validate_gm_record. "
-        "Check claims and receipts independently."
+        "For an ordinary filing, use keep_gm_record on authorized slots or plan_gm_record with your private Notion connector. Replay the request on a fresh fetch before acknowledging it; check claims and receipts independently."
     ))
     server.add_tool(load_gm_skill)
     server.add_tool(lookup_canon)
@@ -380,6 +381,8 @@ def serve():
     server.add_tool(resolve_rule)
     server.add_tool(record_campaign_change)
     server.add_tool(validate_gm_record)
+    server.add_tool(plan_gm_record)
+    server.add_tool(keep_gm_record)
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
     server.run(transport="stdio")
@@ -406,6 +409,8 @@ def main():
         "resolve-rule": resolve_rule,
         "record-campaign-change": record_campaign_change,
         "validate-gm-record": validate_gm_record,
+        "plan-gm-record": plan_gm_record,
+        "keep-gm-record": keep_gm_record,
         **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS)},
     }
     for name in extra:
