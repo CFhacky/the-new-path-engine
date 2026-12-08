@@ -1398,6 +1398,44 @@ def bind(value, params):
     return value
 
 
+INERT_ITEM_KEYS = {"name", "family", "edition", "book", "page", "cost", "weight", "availability",
+                   "encumbrance", "fields", "text"}
+INERT_TEXT_KEYS = {"export", "family", "book", "name", "sha256"}
+
+
+def validate_inert_item(record, label):
+    """An inert item record (scripts/importers/inert_items.py): a converted
+    Codex row with no combat rule. It names its source row and points at the
+    row's text in the private export by digest; it holds no rule, pool or
+    effect, so carrying it changes nothing in a fight (D35E ``loot``)."""
+    require(isinstance(record, dict) and set(record) == INERT_ITEM_KEYS,
+            "invalid inert item " + label)
+    for key in ("name", "family", "edition"):
+        require(isinstance(record[key], str) and bool(record[key].strip()),
+                "invalid inert item " + key + " " + label)
+    for key in ("book", "page", "cost", "weight", "availability", "encumbrance"):
+        require(record[key] is None or isinstance(record[key], str),
+                "invalid inert item " + key + " " + label)
+    fields = record["fields"]
+    require(
+        isinstance(fields, dict)
+        and all(isinstance(k, str) and (v is None or type(v) in (str, bool, int, float))
+                for k, v in fields.items()),
+        "invalid inert item fields " + label,
+    )
+    pointer = record["text"]
+    require(
+        isinstance(pointer, dict)
+        and set(pointer) == INERT_TEXT_KEYS
+        and pointer["export"] == "codex"
+        and (pointer["family"], pointer["book"], pointer["name"])
+        == (record["family"], record["book"], record["name"])
+        and isinstance(pointer["sha256"], str)
+        and bool(re.fullmatch(r"[0-9a-f]{64}", pointer["sha256"])),
+        "invalid inert item text pointer " + label,
+    )
+
+
 def validate_inventory(inventory):
     """Validate sourced property without turning it into encounter state."""
     require(isinstance(inventory, dict), "inventory must be a named object")
@@ -1405,9 +1443,11 @@ def validate_inventory(inventory):
         require(isinstance(item, str) and item.strip(), "invalid inventory item name")
         require(
             isinstance(record, dict)
-            and not set(record) - {"state", "location", "sources", "counters"},
+            and not set(record) - {"state", "location", "sources", "counters", "item"},
             "invalid inventory record " + item,
         )
+        if "item" in record:
+            validate_inert_item(record["item"], item)
         require(
             record.get("state")
             in {"carried", "held", "worn", "integrated", "stored", "lost"},
@@ -1417,8 +1457,11 @@ def validate_inventory(inventory):
             isinstance(record.get("location"), str) and bool(record["location"].strip()),
             "inventory location required " + item,
         )
-        sources = record.get("sources")
-        require(isinstance(sources, list) and bool(sources), "inventory sources required " + item)
+        sources = record.get("sources", [] if "item" in record else None)
+        require(
+            isinstance(sources, list) and (bool(sources) or "item" in record),
+            "inventory sources required " + item,
+        )
         for receipt in sources:
             require(
                 isinstance(receipt, dict)

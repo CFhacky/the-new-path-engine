@@ -107,14 +107,17 @@ class Conversion(unittest.TestCase):
         plate = next(x for x in m.rows() if x["name"] == "Full Plate Armour")
         self.assertEqual(m.compile_row(plate)[0], {"dr": 5})
 
-    def test_inert_gear_is_described_but_not_converted(self):
+    def test_inert_gear_is_an_inert_item_record(self):
+        # The row keeps its tag here; scripts/importers/inert_items.py
+        # converts it into the record a sheet's inventory carries.
         inert = [x for x in m.rows() if x["fam"] == "wh40krp_gear"
                  and m.row_result(x) == (False, m.INERT_GAP)]
         self.assertGreater(len(inert), 200)
         for row in inert:
             item = m.inert_item(row)
-            self.assertEqual(set(item), {"name", "weight", "cost", "availability"})
             self.assertEqual(item["name"], row["name"])
+            self.assertEqual(item["cost"], m.clean(row["f"]["cost"]) if row["f"].get("cost") else None)
+            self.assertEqual(item["text"]["sha256"], m.digest(row["full"]))
 
     def test_converted_mutations_compile_on_a_sheet(self):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))

@@ -42,9 +42,9 @@ d100 and d20 is applied, because none is ratified):
   each characteristic change is an initial ``char.<k>`` modifier
   (abilities.CHARACTERISTICS) whose amount the sheet supplies, since the
   source rolls it once when the mutation is gained.
-* gear with no combat rule is described by inert_item (name, weight, cost,
-  availability) but stays a gap, as codex_dnd35_items leaves mundane rows:
-  no item registry accepts inert items.
+* gear with no combat rule keeps the gap tag INERT_GAP here; the row is
+  converted by scripts/importers/inert_items.py into the inert item record a
+  sheet's inventory carries (inert_item returns that record).
 
 Everything else gets the first source rule the engine cannot express, per
 entry (``codex_gap``). The fight engine's own mechanics (d20 against AC,
@@ -505,8 +505,7 @@ def _first_gap(text, table, fallback):
     return fallback
 
 
-INERT_GAP = ("no combat rule: inert item (name, weight, cost, availability); "
-             "no item registry accepts inert items")
+INERT_GAP = "no combat rule: inert item (name, weight, cost, availability)"
 
 
 def gear_gap(row):
@@ -514,18 +513,16 @@ def gear_gap(row):
 
 
 def inert_item(row):
-    """The possession record of a gear row with no combat rule: its name and
-    the weight, cost and availability cells as the row gives them (40K
-    Roleplay: weight, cost; WFRP: encumbrance, price). It is not a
-    conversion: codex_dnd35_items leaves mundane rows unconverted too
-    ("no combat effect found"), and a sheet's inventory takes only sourced
-    records with a public URL, which recovered book text has not."""
+    """The inert item record (scripts/importers/inert_items.py) of a gear row
+    with no combat rule: name, source, the weight, cost, availability and
+    encumbrance cells as the row gives them (40K Roleplay: weight, cost;
+    WFRP: encumbrance, price), every field, and a digest pointer to the text
+    in the private export. A sheet carries it in its inventory."""
     if row["fam"] not in ("wh40krp_gear", "wfrp_gear") or gear_gap(row) != INERT_GAP:
         raise Unsupported("source: not an inert gear row")
-    f = row["f"]
-    cell = lambda *keys: next((clean(f[k]) for k in keys if f.get(k) not in (None, "")), None)  # noqa: E731
-    return dict(name=row["name"], weight=cell("weight", "encumbrance"),
-                cost=cell("cost", "price"), availability=cell("availability"))
+    from . import inert_items
+
+    return inert_items.record(row)
 
 
 def forcefield_gap(row):
