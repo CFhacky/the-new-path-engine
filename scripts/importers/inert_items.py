@@ -1,8 +1,11 @@
 """Converter for gear with no combat rule: an inert item record a sheet carries.
 
 A Codex row converts here when the family converters that read it agree it
-holds no combat rule and none of them names a primitive it lacks. It becomes
-a possession record, not a rule: name, family, edition, book and page, the
+holds no combat rule, none of them names a primitive it lacks, and its own
+text describes the item (more than its table cells) and names no combat
+term (COMBAT_TEXT: the converters' tags are triage, and several are
+fallbacks that also cover combat items). It becomes a possession record,
+not a rule: name, family, edition, book and page, the
 cost, weight, availability and encumbrance cells, every structured field the
 export gives the row (``fields``), and a pointer to its text in the private
 export (``text``: export, family, book, name and the sha256 of the text). No
@@ -77,6 +80,60 @@ NO_RECORD = re.compile(
     r"|variant or hypothetical component spell$"       # recovered_gurps
     r"|component spells unknown or secret$"
     r"|no component spells listed$)")
+
+# The converters' verdicts above are triage, not review: codex_gurps3e tags
+# every item it has no hand entry for "no combat rule in the text (utility or
+# plot item)" (codex_gurps3e_lib/translate.py item_gap), dnd5e_recovered's tag
+# means only that a short keyword list is absent (it misses "Your Strength
+# score is 20"), and the reviewed 5e and Warhammer tags miss ability scores,
+# granted resistances, summoned or raised creatures and stun attacks. So the
+# row's own text must name no combat term either. The list is deliberately
+# wide: a row it refuses stays a gap, which is safe; a combat item converted
+# as inert would silently drop its rule.
+COMBAT_TEXT = re.compile(
+    r"\b\d*d\d+\b|(?<![\w.])[+−–-]\s?\d"            # dice, modifiers
+    r"|\bdamag|\battack|\bweapon|\barmou?r|\bAC\b|\bhit points\b|\bHP\b|\bhits?\b"
+    r"|\bwound|\binjur|\bheal|\bcur(?:e|es|ed|ing)\b|\bsaving throw|\bsaves?\b|\bDC\b"
+    r"|\bresist|\bimmun|\bvulnerab|advantage|\bbonus|\bpenalt|\bmodif"
+    r"|\bstrength|\bDexterity\b|\bConstitution\b|\bIntelligence\b|\bWisdom\b"
+    r"|\bCharisma\b|\bability scores?\b|\bToughness|\bAgility|\bBallistic|\bWillpower"
+    r"|\bPerception|\bFellowship|\bST\b|\bDX\b|\bIQ\b|\bHT\b|\bPD\b|\bDR\b|\bfatigue"
+    r"|\bskill|\btests?\b|\brolls?\b|\bluck"
+    r"|\bstun|\bparaly|\bfrighten|\bfear|\bterror|\bcharm|\bunconscious|\bincapacitat"
+    r"|\bpoison|\btoxi|\bdisease|\bblind|\bdeaf|\bsleep|\bgrappl|\brestrain|\bprone\b"
+    r"|\bcast(?:s|ing)?\b|\bspell\b(?!s?:)|\bpower\b|\bmana\b"
+    r"|\baction\b|\breaction\b|\bspeed\b|\binitiative|\bmove\b|\bmovement\b"
+    r"|\bfly|\bflight|\blevitat|\bteleport"
+    r"|\bcreatures?\b|\bzombie|\bundead|\bsummon|\bcontrol|\bcommand"
+    r"|\bobscur|\binvisib|\bdarkvision|\btruesight|\bkill|\bdeath|\bslay|\bdestroy"
+    r"|\bexplo|\bfire\b|\bflame|\bburn|\bacid|\blightning|\bthunder|\bcold\b|\bfreez"
+    r"|\bfight|\bcombat|\bbattle|\benem|\bfoe|\bdefen|\bprotect|\bshield|\bblock"
+    r"|\bparry|\bdodge|\bevade|\bslime|\bhazard|\btrap\b|\baim\b|\btarget"
+    r"|\bcasters?\b|\brolling\b|\bammunition|\bammo\b",
+    re.I)
+SCREEN_GAP = "source: text names a combat term"
+# A row whose text is only its table row (name and cells, no description)
+# says nothing either way: the item's rule, if any, is elsewhere in the book.
+PROSE_WORDS = 8
+NO_PROSE_GAP = "source: no description in the row (table cells only)"
+
+
+def flat(text):
+    """Text with OCR line-end hyphenation joined ("sum- mon") and whitespace
+    folded, for the combat-term screen."""
+    joined = re.sub(r"(\w)[-­‐‑]\s+(\w)", r"\1\2", text)
+    return " ".join(joined.split())
+
+
+def prose(text):
+    """The row's description: the text after its last table cell ("|")."""
+    return flat(text or "").rsplit("|", 1)[-1]
+
+
+def combat_terms(text):
+    """The combat terms the screen finds in a row's text (lower-cased)."""
+    return sorted({m.group(0).casefold() for m in COMBAT_TEXT.finditer(flat(text or ""))})
+
 
 # Record cells, from the export's field names (40K Roleplay: weight, cost;
 # WFRP: encumbrance, price; GURPS 3e Magic Items: asking_price).
@@ -217,8 +274,9 @@ def _parts(gap):
 
 def verdict(edition, family, book, name):
     """('inert', None) when every other converter that reads the row finds no
-    combat rule, else (None, why). Rows another converter compiles are left
-    to it."""
+    combat rule and the row's text describes it (PROSE_WORDS) without naming
+    a combat term (COMBAT_TEXT), else (None, why). Rows another converter
+    compiles are left to it."""
     from . import converters
 
     no_combat = False
@@ -235,6 +293,12 @@ def verdict(edition, family, book, name):
                 return None, f"{module.NAME}: {part}"
     if not no_combat:
         return None, "no converter finds the row free of combat rules"
+    rows = (index() or {}).get((family, fold(book), fold(name)), [])
+    if any(len(prose(r.get("full")).split()) < PROSE_WORDS for r in rows):
+        return None, f"{NAME}: {NO_PROSE_GAP}"
+    terms = sorted({t for r in rows for t in combat_terms(r.get("full"))})
+    if terms:
+        return None, f"{NAME}: {SCREEN_GAP} ({', '.join(terms[:3])})"
     return "inert", None
 
 
@@ -290,5 +354,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    # verdict() imports the registry relatively, so run as the package module.
     sys.path.insert(0, str(ROOT))
-    sys.exit(main())
+    from scripts.importers import inert_items as _module
+
+    sys.exit(_module.main())

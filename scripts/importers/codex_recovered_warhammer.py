@@ -42,9 +42,10 @@ d100 and d20 is applied, because none is ratified):
   each characteristic change is an initial ``char.<k>`` modifier
   (abilities.CHARACTERISTICS) whose amount the sheet supplies, since the
   source rolls it once when the mutation is gained.
-* gear with no combat rule keeps the gap tag INERT_GAP here; the row is
-  converted by scripts/importers/inert_items.py into the inert item record a
-  sheet's inventory carries (inert_item returns that record).
+* gear with no combat rule keeps the gap tag INERT_GAP here; when its text
+  also describes it without naming a combat term, scripts/importers/
+  inert_items.py converts the row into the inert item record a sheet's
+  inventory carries (inert_item returns that record).
 
 Everything else gets the first source rule the engine cannot express, per
 entry (``codex_gap``). The fight engine's own mechanics (d20 against AC,

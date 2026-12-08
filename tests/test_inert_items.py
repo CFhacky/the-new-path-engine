@@ -148,6 +148,23 @@ class Plugin(unittest.TestCase):
         self.assertTrue(m.NO_RECORD.match("source: not in SRD 5.1 (no coded 5e record)"))
         self.assertFalse(m.NO_RECORD.match("source: summoned creature's stat block is not in the entry"))
 
+    def test_text_screen(self):
+        # Invented sentences of the kinds the converters' triage tags missed:
+        # an ability score, granted resistances, raised zombies, a stun
+        # attack, a +1 weapon, a flying speed, a split OCR word ("sum- mon").
+        for text in ("Your Strength score is 20 while you wear it.",
+                     "You gain those resistances until the creature dies.",
+                     "Corpses within 30 feet are raised as zombies.",
+                     "It swoops to strike with stunning discharges.",
+                     "It turns into a +1 rapier.", "You have a flying speed.",
+                     "You can sum- mon an arrow.", "They make good sling ammunition."):
+            self.assertTrue(m.combat_terms(text), text)
+        for text in ("A leather bag with shoulder straps.", "Rolled paper tubes.",
+                     "Self-cleaning clothes. Component Spells: Clean."):
+            self.assertEqual(m.combat_terms(text), [], text)
+        self.assertEqual(m.prose("Table 1: Tools Name kg Availability Caltrop | 6 | 0.1kg | Rare"),
+                         " Rare")
+
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
 class Parity(unittest.TestCase):
@@ -206,9 +223,9 @@ class Export(unittest.TestCase):
 
     def test_counts(self):
         counts = {f: len(v) for f, v in self.converted.items()}
-        self.assertGreaterEqual(counts.get("wh40krp_gear", 0), 200)
-        self.assertGreaterEqual(counts.get("gurps3e_item", 0), 500)
-        self.assertGreaterEqual(counts.get("dnd5e_item", 0), 150)
+        self.assertGreaterEqual(counts.get("wh40krp_gear", 0), 30)
+        self.assertGreaterEqual(counts.get("gurps3e_item", 0), 15)
+        self.assertGreaterEqual(counts.get("dnd5e_item", 0), 15)
         # WFRP gear rows are all weapons or armour; no term is a definition.
         self.assertNotIn("wfrp_gear", counts)
         self.assertNotIn("terms_and_affixes", counts)
@@ -220,6 +237,8 @@ class Export(unittest.TestCase):
                     item = m.record(row)
                     a.validate_inert_item(item, row["name"])
                     self.assertTrue(m.carries_all(row, item))
+                    self.assertEqual(m.combat_terms(row["full"]), [])
+                    self.assertGreaterEqual(len(m.prose(row["full"]).split()), m.PROSE_WORDS)
                     self.assertEqual(m.digest(m.text(item)), item["text"]["sha256"])
                     self.assertEqual(importers.status(edition, family, row.get("book"), row["name"]),
                                      ("inert_items_converted", None))
