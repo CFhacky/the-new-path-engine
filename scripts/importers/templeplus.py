@@ -60,6 +60,10 @@ Unsupported = interp.Unsupported
 ENERGY = {
     "D20DT_FIRE": "fire", "D20DT_COLD": "cold", "D20DT_ACID": "acid",
     "D20DT_ELECTRICITY": "electricity", "D20DT_SONIC": "sonic", "D20DT_FORCE": "force",
+    # OpenTemple DamageType PositiveEnergy / NegativeEnergy
+    # (Core/Systems/D20/DamageType.cs:22,25): the engine's "positive" and
+    # "negative" energy kinds.
+    "D20DT_POSITIVE_ENERGY": "positive", "D20DT_NEGATIVE_ENERGY": "negative",
 }
 PHYSICAL = {"D20DT_BLUDGEONING", "D20DT_PIERCING", "D20DT_SLASHING",
             "D20DT_BLUDGEONING_AND_PIERCING", "D20DT_PIERCING_AND_SLASHING",
@@ -272,13 +276,33 @@ def atoms(events):
                 out += failed
                 continue
             raise Unsupported("idiom: save with an effect on success")
+        elif e["event"] == "fork" and e["kind"] == "type":
+            if e["who"] == "caster":
+                raise Unsupported("idiom: creature type test on the caster")
+            out.append(Atom("type", match=e["match"], yes=atoms(e["yes"]), no=atoms(e["no"]),
+                            who=e["who"]))
         elif e["event"] == "fork" and e["kind"] == "attack":
             if e["no"]:
                 raise Unsupported("idiom: effect on a missed touch attack")
-            out.append(Atom("attack", hit=atoms(e["yes"]), who=e["roll"].who))
+            out.append(_hoist(Atom("attack", hit=atoms(e["yes"]), who=e["roll"].who)))
         else:
             raise Unsupported("idiom: event " + e["event"])
     return out
+
+
+def _hoist(attack):
+    """A touch attack whose hit is decided by the target's creature type
+    (Searing Light, Spell412): the type is a diceless choice, so it is made
+    before the attack roll, one touch attack per branch. A branch that does
+    nothing on a hit would skip the roll, so it stays a gap."""
+    if len(attack.hit) != 1 or attack.hit[0].kind != "type":
+        return attack
+    t = attack.hit[0]
+    if not t.yes or not t.no:
+        raise Unsupported("idiom: creature type test after a touch attack")
+    return Atom("type", match=t.match, who=t.who,
+                yes=[_hoist(Atom("attack", hit=t.yes, who=attack.who))],
+                no=[_hoist(Atom("attack", hit=t.no, who=attack.who))])
 
 
 def _as_caster(events):
@@ -318,6 +342,38 @@ def _mod_effects(atom, target, group, *, save=None, dc=None, sr=None, cl=None):
     return out
 
 
+# Keys an area carries that a by_type branch, which replaces the effect
+# on one target already chosen, does not (abilities.validate_type_filters).
+PLACEMENT = ("radius", "center", "secondary", "limit")
+
+
+def type_branch(match, yes, no):
+    """Engine effects for a branch on the target's creature type.
+
+    Only the matching branch acts: the effect with ``only``; only the other
+    branch acts: ``except``; both act: the other branch is the effect and the
+    matching one its ``by_type`` replacement (scripts/abilities.py)."""
+    if not yes and not no:
+        return []
+    if len(yes) > 1 or len(no) > 1:
+        raise Unsupported("needs primitive: several effects under a creature type branch")
+    if not no or not yes:
+        effect, key = (yes[0], "only") if yes else (no[0], "except")
+        if set(effect) & {"only", "except", "by_type"}:
+            raise Unsupported("idiom: nested creature type filters")
+        return [dict(effect, **{key: dict(match)})]
+    base, alt = no[0], dict(yes[0])
+    if "cone" in base:
+        raise Unsupported("needs primitive: creature type branch on a cone")
+    if (base["op"] == "profile") != (alt["op"] == "profile") or alt.get("target") != base.get("target"):
+        raise Unsupported("needs primitive: creature type branch between unlike effects")
+    if set(alt) & {"only", "except", "by_type"} or set(base) & {"only", "except"}:
+        raise Unsupported("idiom: nested creature type filters")
+    for k in PLACEMENT:
+        alt.pop(k, None)
+    return [dict(base, by_type=[dict(match, effect=alt)] + base.get("by_type", []))]
+
+
 def encode(spell, meta, trace, *, level, dc, attack):
     """(effects, rule extras, scope, needs_attack, needs_dc, range)."""
     shape = targeting(meta, level)
@@ -337,20 +393,32 @@ def encode(spell, meta, trace, *, level, dc, attack):
     self_spell = shape["shape"] == "self"
     touch_self = shape["shape"] == "touch" and all(a.kind in ("mods", "heal") and not a.save
                                                    for a in flat)
-    for a in flat:
+    def encode_atoms(flat):
+        nonlocal uses_attack, uses_dc, ranges
+        effects = []
+        for a in flat:
+            if a.kind == "type":
+                effects += type_branch(a.match, encode_atoms(a.yes), encode_atoms(a.no))
+                continue
+            effects += encode_atom(a)
+        return effects
+
+    def encode_atom(a):
+        nonlocal uses_attack, uses_dc, ranges
+        effects = []
         on_self = a.who == "caster" or self_spell or touch_self
         if a.kind == "heal":
             if not on_self:
                 raise Unsupported("needs primitive: healing another creature")
             effects.append(dict(op="heal", value=a.dice))
             extra["living_self"] = True
-            continue
+            return effects
         if a.kind == "mods":
             if on_self:
                 if a.save:
                     raise Unsupported("idiom: save against a spell on the caster")
                 effects += _mod_effects(a, "self", group)
-                continue
+                return effects
             if shape["shape"] not in ("single", "touch"):
                 raise Unsupported("needs primitive: area modifier (mod with radius or cone)")
             save = a.save[0] if a.save else None
@@ -359,7 +427,7 @@ def encode(spell, meta, trace, *, level, dc, attack):
                                     sr=sr, cl=level)
             extra["needs_sight"] = shape["shape"] == "single"
             ranges = shape["range"] if shape["shape"] == "single" else 5
-            continue
+            return effects
         if a.kind == "damage":
             if on_self:
                 raise Unsupported("idiom: damage to the caster")
@@ -385,7 +453,7 @@ def encode(spell, meta, trace, *, level, dc, attack):
                 raise Unsupported("needs primitive: touch damage without an attack roll")
             extra["needs_sight"] = True
             effects.append(effect)
-            continue
+            return effects
         if a.kind == "attack":
             if shape["shape"] not in ("single", "touch"):
                 raise Unsupported("idiom: touch attack with an area")
@@ -426,8 +494,10 @@ def encode(spell, meta, trace, *, level, dc, attack):
                 raise Unsupported("needs primitive: spell resistance on a melee touch attack")
             uses_attack = True
             effects.append(profile)
-            continue
+            return effects
         raise Unsupported("idiom: atom " + a.kind)
+
+    effects = encode_atoms(flat)
     if touch_self:
         scope = "caster only (touch spell applied to the caster)"
     elif self_spell:

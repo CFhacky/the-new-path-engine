@@ -31,6 +31,15 @@ d100 and d20 is applied, because none is ratified):
 * armour (wh40krp_armour, wfrp_gear armour) that covers every hit location
   with one Armour Points value becomes the card's damage reduction (``dr``),
   which is what Armour Points do in both systems: subtract from each hit.
+* mutations (wfrp_mutation) whose every sentence is a melee natural attack
+  with a stated damage (SB+N, or a Damage N hit: 1d10+N), Armour Points on
+  all locations, a repeat-gain rule that raises that damage, or plain
+  description, and that carry no Fear points, become a card fragment: the
+  attack is a profile as for weapons, the Armour Points add to the bearer's
+  DR (apply_fragment).
+* gear with no combat rule is described by inert_item (name, weight, cost,
+  availability) but stays a gap, as codex_dnd35_items leaves mundane rows:
+  no item registry accepts inert items.
 
 Everything else gets the first source rule the engine cannot express, per
 entry (``codex_gap``). The fight engine's own mechanics (d20 against AC,
@@ -302,6 +311,13 @@ def forty_k_weapon(row):
     if int(pen):
         raise Unsupported("needs primitive: armour penetration (Pen)", pen)
     named = _quality_names(f.get("special"), r",\s*")
+    # An OCR row can run the weight column and the next table rows into the
+    # special cell ("Reliable, 1.5 N/A, Launchers, ..."): no quality name has
+    # a digit, so the cell ends at the first piece that does. The entry's own
+    # table row in the text is still checked for qualities below.
+    digit = next((n for n, q in enumerate(named) if re.search(r"\d", q)), None)
+    if digit is not None and digit > 0:
+        named = named[:digit]
     kept = _check_qualities(named, FORTY_K_QUALITY)
     # The recovered text completes the row: a quality its table row or its
     # "Class:" line shows but the special cell lacks (an OCR split) applies.
@@ -341,6 +357,8 @@ def wfrp_weapon(row):
     if f.get("crew"):
         raise Unsupported("needs primitive: crewed war machine", f["crew"])
     damage = clean(f.get("damage"))
+    if fold(damage) == "n a":  # no damage roll: the weapon is only its qualities
+        _check_qualities(_quality_names(f.get("qualities"), r";\s*"), WFRP_QUALITY)
     if "(" in damage:
         raise Unsupported("needs converter: damage depends on grip (one or two hands)", damage)
     m = WFRP_DAMAGE.match(damage) if damage else None
@@ -454,7 +472,7 @@ GEAR_GAPS = (
     (r"\b(?:talent|trait)s?\b", "needs primitive: 40K Roleplay talent or trait grant"),
 )
 MUTATION_GAPS = (
-    (r"\bcharacteristic\b|\b(?:weapon skill|ballistic skill|strength|toughness|agility|"
+    (r"\bcharacteristics?\b|\b(?:weapon skill|ballistic skill|strength|toughness|agility|"
      r"intelligence|will power|willpower|fellowship)\b[^.]{0,30}%",
      "needs primitive: d100 characteristic modifier (percent)"),
     (r"\b(?:attacks?|wounds?|movement|magic)\s+characteristic\b|"
@@ -479,22 +497,225 @@ def _first_gap(text, table, fallback):
     return fallback
 
 
+INERT_GAP = ("no combat rule: inert item (name, weight, cost, availability); "
+             "no item registry accepts inert items")
+
+
 def gear_gap(row):
-    return _first_gap(row["full"], GEAR_GAPS,
-                      "no combat rule: utility or narrative item (possession only)")
+    return _first_gap(row["full"], GEAR_GAPS, INERT_GAP)
+
+
+def inert_item(row):
+    """The possession record of a gear row with no combat rule: its name and
+    the weight, cost and availability cells as the row gives them (40K
+    Roleplay: weight, cost; WFRP: encumbrance, price). It is not a
+    conversion: codex_dnd35_items leaves mundane rows unconverted too
+    ("no combat effect found"), and a sheet's inventory takes only sourced
+    records with a public URL, which recovered book text has not."""
+    if row["fam"] not in ("wh40krp_gear", "wfrp_gear") or gear_gap(row) != INERT_GAP:
+        raise Unsupported("source: not an inert gear row")
+    f = row["f"]
+    cell = lambda *keys: next((clean(f[k]) for k in keys if f.get(k) not in (None, "")), None)  # noqa: E731
+    return dict(name=row["name"], weight=cell("weight", "encumbrance"),
+                cost=cell("cost", "price"), availability=cell("availability"))
 
 
 def forcefield_gap(row):
     return "needs primitive: percentile hit negation (Protection Rating) with overload roll"
 
 
-def mutation_gap(row):
+def mutation_text(row):
     # The effect field, else the text after "Description:"; the table header
     # around it ("Fear", "Points") is not part of the mutation.
     text = str(row["f"].get("effect") or "")
     if not text:
         text = row["full"].split("Description:", 1)[-1]
-    return _first_gap(text, MUTATION_GAPS, "no combat rule: descriptive or roleplaying effect")
+    return clean(text)
+
+
+def mutation_gap(row):
+    return _first_gap(mutation_text(row), MUTATION_GAPS,
+                      "no combat rule: descriptive or roleplaying effect")
+
+
+# --------------------------------------------------------------------------
+# Mutations that convert: a melee natural attack with a stated damage, and
+# Armour Points on every location. A mutation is a trait on its bearer: the
+# attack is an engine profile (the wielder's attack total and Strength Bonus
+# come from the sheet, as for weapons), the Armour Points add to the bearer's
+# DR (natural Armour Points stack with worn armour in WFRP 2e). Every sentence
+# of the effect must be one of these, a repeat-gain rule that scales the
+# damage, or carry no game term at all; anything else is the row's gap.
+# --------------------------------------------------------------------------
+
+MUT_ATTACK = re.compile(
+    r"\byou (?:can|may) (?:use (?:it|them|your \w+) to )?(?:make attacks?|attack)"
+    r"(?: with (?:it|them|this \w+|your(?: \w+){1,2}))?", re.I)
+MUT_DAMAGE = re.compile(
+    r"\bdeals? (?:an? )?(?:SB(?: ?([+-]) ?(\d+))? Damage(?: hit)?|Damage (\d+) hit)", re.I)
+MUT_ARMOUR = re.compile(
+    r"\b(?:gain|gaining|granting) \+?(\d+) Armour Points? (?:to|in|on) all locations", re.I)
+MUT_REPEAT = re.compile(
+    r"^each (?:time you gain|addition(?:al)? gain of) this (?:mutation|gift),? "
+    r"(?:the [\w'’]+ )?(?:damage increases by|increases the damage by) \+(\d+)\.?$", re.I)
+# A sentence left with any of these (or a digit) after the spans above are
+# removed carries a rule this converter does not read.
+GAME_TERM = re.compile(
+    r"\d|%|\b(?:tests?|characteristics?|talents?|skills?|wounds?|rounds?|actions?|attacks?|"
+    r"hits?|damage|armour|fear|terror|insanity|corruption|spells?|magic|movement|yards?|"
+    r"squares?|quality|qualities|bonus|penalty|parry|dodge|weapons?|immune|ignores?|"
+    r"retinue|poison\w*|toxin|steeds?|familiars?|initiative|critical|location|rolls?|tables?|"
+    r"minions?|warhounds?|hounds|spawn|slain|dies?|death|NPC)\b", re.I)
+MUT_DAMAGE_LEAD = re.compile(
+    r"\b(?:on )?(?:a|an|each) (?:successful )?(?:hit|attack),?(?: you)?(?=\s|$)", re.I)
+MUT_REFERENCE = re.compile(r"\b(?i:gain) the ([A-Z][\w'-]*(?: [A-Z][\w'-]*)*) mutation\b")
+MUT_QUALITY = re.compile(r"\b([A-Z][a-z]+(?: [A-Z][a-z]+)?) Quality\b")
+# The gap of the sentences the converter does not read, first match first.
+MUT_RESIDUE_GAPS = (
+    (r"\bignores? (?:all )?Armour Points|\bregardless of (?:armour|toughness)",
+     "needs primitive: damage that ignores Armour Points"),
+    (r"\b(?:once every|wait) \d+d\d+ rounds|\b\d+d\d+ rounds before",
+     "needs primitive: attack recharge after a random number of rounds"),
+    (r"\b(?:second|third) time you gain|\beach time you gain[^.]*\b(?:damage|SB)\b",
+     "needs converter: repeat-gain table for a natural attack"),
+    (r"\branged attacks?\b|\bBallistic Skill\b[^.]*\battack",
+     "needs converter: natural ranged attack"),
+) + MUTATION_GAPS + (
+    (r"\binitiative\b", "needs primitive: WFRP initiative modifier"),
+    (r"\bcritical\b", "needs primitive: WFRP critical value modifier"),
+    (r"\b(?:head|body|arm|leg) hits?\b|\bhits?\b[^.]*\b(?:head|body)\b|\blocation\b",
+     "needs primitive: hit locations"),
+    (r"\bSkill\b", "needs primitive: WFRP skill grant"),
+    (r"\broll\b|\b\d+-\d+\b", "needs converter: random roll table in the effect"),
+    (r"\bsee (?:page|chapter|table|WFRP)\b|\bpage \d+",
+     "source: rule given in another chapter or book"),
+    (r"\b(?:steeds?|familiars?|weapons?|retinue|duplicates?|minions?|warhounds?|hounds|spawn|"
+     r"slain|dies?|death|NPC)\b",
+     "needs primitive: granted companion, steed, item or death effect"),
+)
+MUT_EARLY_GAPS = (
+    (r"\bNatural Weapons Talent\b",
+     "source: Natural Weapons talent rule not in the export (WFRP 2e core talents)"),
+    (r"\b(?:Frightening|Terrifying|Unsettling) Talent\b", "needs primitive: Fear or Terror"),
+    (r"\bTalents?\b", "needs primitive: WFRP talent grant"),
+)
+
+
+def _sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+
+
+def fear_points(row):
+    """The mutation's Fear points (Tome of Corruption): 0 when the row has no
+    Fear cell (a god's Gift), else the cell's single number; raises
+    Unsupported for a range or a word."""
+    cell = row["f"].get("fear")
+    if cell is None:
+        return 0
+    cell = clean(cell)
+    if not cell.isdigit():
+        raise Unsupported("source: Fear points cell not a single number", cell)
+    return int(cell)
+
+
+def parse_mutation(row, _seen=()):
+    """dict(dr, attack) of a convertible mutation, where attack is None or
+    dict(strength_bonus, bonus, per_gain). Raises Unsupported."""
+    text = mutation_text(row)
+    ref = MUT_REFERENCE.search(text)
+    if ref:
+        # "Gain the Horns mutation": the Gift is that mutation's rule.
+        target = fold(ref[1])
+        if target in _seen:
+            raise Unsupported("source: mutation refers to itself", ref[1])
+        others = [r for (fam, _, name), group in (recovered() or {}).items()
+                  if fam == "wfrp_mutation" and name == target for r in group
+                  if r["f"].get("fear") is not None]
+        if not others:
+            raise Unsupported("source: granted mutation not in the export", ref[1])
+        return parse_mutation(others[0], _seen + (fold(row["name"]),))
+    for pattern, tag in MUT_EARLY_GAPS:
+        if re.search(pattern, text):
+            raise Unsupported(tag)
+    dr, attack, damage, per_gain, residue = 0, False, None, 0, []
+    for sentence in _sentences(text):
+        repeat = MUT_REPEAT.match(sentence)
+        if repeat:
+            per_gain = int(repeat[1])
+            continue
+        rest = sentence
+        for m in MUT_ARMOUR.finditer(sentence):
+            dr += int(m[1])
+        rest = MUT_ARMOUR.sub(" ", rest)
+        if MUT_ATTACK.search(rest):
+            attack = True
+            rest = MUT_ATTACK.sub(" ", rest)
+        m = MUT_DAMAGE.search(rest)
+        if m:
+            if damage is not None:
+                raise Unsupported("needs converter: mutation states two damage values")
+            if m[3]:
+                damage = dict(strength_bonus=False, bonus=int(m[3]))
+            else:
+                damage = dict(strength_bonus=True, bonus=int(m[2] or 0) * (-1 if m[1] == "-" else 1))
+            rest = MUT_DAMAGE_LEAD.sub(" ", MUT_DAMAGE.sub(" ", rest))
+        if GAME_TERM.search(rest):
+            residue.append(rest)
+    if residue:
+        joined = " ".join(residue)
+        for quality in map(fold, MUT_QUALITY.findall(joined)):
+            if quality in WFRP_QUALITY:
+                raise Unsupported(WFRP_QUALITY[quality], quality)
+        raise Unsupported(_first_gap(joined, MUT_RESIDUE_GAPS,
+                                     "needs converter: mutation rule sentence not read"))
+    if attack and damage is None:
+        raise Unsupported("source: natural attack without a stated damage")
+    if damage is not None and not attack:
+        raise Unsupported("needs converter: damage stated without a natural attack")
+    if per_gain and damage is None:
+        raise Unsupported("needs converter: repeat-gain rule without an attack")
+    if fear_points(row):
+        raise Unsupported("needs primitive: Fear points toward Fear and Terror (mutation)",
+                          str(fear_points(row)))
+    if not dr and damage is None:
+        raise Unsupported("no combat rule: descriptive or roleplaying effect")
+    if damage is not None:
+        damage["per_gain"] = per_gain
+    return dict(dr=dr, attack=damage)
+
+
+def _mutation(row, attack, strength_bonus, gains):
+    """(card fragment, receipt) of one mutation. The fragment's ``dr`` adds
+    to the bearer's DR; its ``abilities`` hold the natural attack."""
+    parsed = parse_mutation(row)
+    if type(gains) is not int or gains < 1:
+        raise ValueError("gains must be a positive integer")
+    if gains > 1 and not (parsed["attack"] and parsed["attack"]["per_gain"]):
+        raise ValueError("this mutation states no rule for repeat gains")
+    fragment, omitted = {}, []
+    if parsed["dr"]:
+        fragment["dr"] = parsed["dr"]
+    if parsed["attack"]:
+        a = parsed["attack"]
+        weapon = dict(dice="1d10", bonus=a["bonus"] + a["per_gain"] * (gains - 1), ranged=False,
+                      strength_bonus=a["strength_bonus"])
+        rule = dict(time="main", effects=[_profile(weapon, attack, strength_bonus)])
+        _validate(rule)
+        fragment["abilities"] = {row["name"]: rule}
+        omitted += ["d100 attack test and hit location", "Ulric's Fury (the engine's Fury applies)"]
+    return fragment, receipt(row, kind="mutation", gains=gains, omitted=omitted)
+
+
+def apply_fragment(sheet, fragment):
+    """Add a mutation's card fragment to a sheet: DR adds, abilities merge."""
+    if "dr" in fragment:
+        sheet["dr"] = sheet.get("dr", 0) + fragment["dr"]
+    for label, rule in fragment.get("abilities", {}).items():
+        abilities = sheet.setdefault("abilities", {})
+        if label in abilities:
+            raise ValueError("ability already on the sheet: " + label)
+        abilities[label] = rule
+    return sheet
 
 
 # --------------------------------------------------------------------------
@@ -503,7 +724,7 @@ def mutation_gap(row):
 
 
 def kind(row):
-    """'attack', 'armour' or 'other' for a recovered row."""
+    """'attack', 'armour', 'mutation' or 'other' for a recovered row."""
     family = row["fam"]
     if family == "wh40krp_weapon":
         return "attack"
@@ -512,6 +733,8 @@ def kind(row):
     if family == "wfrp_gear":
         category = fold(row["f"].get("category"))
         return {"weapon": "attack", "armour": "armour"}.get(category, "other")
+    if family == "wfrp_mutation":
+        return "mutation"
     return "other"
 
 
@@ -524,11 +747,16 @@ def receipt(row, **extra):
                 name=row["name"], text_source="recovered", sha256=digest(row["full"]), **extra)
 
 
-def compile_row(row, *, attack=None, strength_bonus=None):
+def compile_row(row, *, attack=None, strength_bonus=None, gains=1):
     """(rule or card fragment, receipt) for one recovered row. Weapons need
     the wielder's attack total and Strength Bonus; armour returns
-    ``{"dr": AP}``, the card field it sets. Raises Unsupported."""
+    ``{"dr": AP}``, the card field it sets; a mutation returns a fragment for
+    apply_fragment (its natural attack needs the bearer's attack total and
+    Strength Bonus, ``gains`` is how many times it was gained). Raises
+    Unsupported."""
     k = kind(row)
+    if k == "mutation":
+        return _mutation(row, attack, strength_bonus, gains)
     if k == "attack":
         parsed = parse_weapon(row)
         effect = _profile(parsed, attack, strength_bonus)
@@ -545,8 +773,6 @@ def compile_row(row, *, attack=None, strength_bonus=None):
         return dict(dr=_armour(row)), receipt(row, kind="armour")
     if row["fam"] == "wh40krp_forcefield":
         raise Unsupported(forcefield_gap(row))
-    if row["fam"] == "wfrp_mutation":
-        raise Unsupported(mutation_gap(row))
     raise Unsupported(gear_gap(row))
 
 
@@ -564,7 +790,7 @@ SAMPLE = dict(attack=5, strength_bonus=3)
 def row_result(row):
     """(converted, gap) for one recovered row."""
     try:
-        compile_row(row, **(SAMPLE if kind(row) == "attack" else {}))
+        compile_row(row, **(SAMPLE if kind(row) in ("attack", "mutation") else {}))
         return True, None
     except Unsupported as exc:
         return False, exc.tag

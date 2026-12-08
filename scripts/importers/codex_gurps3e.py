@@ -8,7 +8,9 @@ committed is engine data plus the sha256 of each row's full text:
   by codex_gurps3e_lib/statblock.py (ST, DX, HT, hit points, Dodge, PD, DR,
   damage dice), or the reason it does not parse (OCR lost a value).
 * data/codex_gurps3e/rules.json: spells and magic items, hand-translated
-  from the text (codex_gurps3e_lib/translate.py), or a named gap.
+  from the text (codex_gurps3e_lib/translate.py), or a named gap. This
+  includes the rows whose text was recovered from the sourcebooks
+  (``"text_source": "recovered"``).
 
 ``python scripts/importers/codex_gurps3e.py --build EXPORT`` regenerates
 both tables from the export. Without the export every function runs from the
@@ -125,6 +127,9 @@ def rule_entry(row):
         if spec:
             entry["weapon"] = copy.deepcopy(spec)
             entry["params"] = ["st", "attack", "usage"]
+        elif name in translate.SHIELDS:
+            entry["defense"] = copy.deepcopy(translate.SHIELDS[name])
+            entry["params"] = []
         elif name in translate.CASTS:
             entry["casts"] = copy.deepcopy(translate.CASTS[name])
             entry["casts"]["translation"] = copy.deepcopy(translate.SPELLS[entry["casts"]["spell"]])
@@ -392,8 +397,10 @@ def compile_spell(name, *, skill, energy=None, level=None, attack=0, book=None):
 
 
 def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
-    """({label: rule}, receipt) for a translated GURPS 3e magic weapon: the
-    base weapon's GCS damage at the wielder's ST (plus Might), plus Puissance."""
+    """({label: rule}, receipt) for a translated GURPS 3e magic item: a weapon
+    (the base weapon's GCS damage, or the thrust/swing damage the text states,
+    at the wielder's ST plus Might, plus Puissance), a shield's PD as a
+    defense modifier for the encounter, or a translated spell it casts."""
     k, entry = _rule_entry("gurps3e_item", name, book)
     if "gap" in entry:
         raise Unsupported(entry["gap"])
@@ -408,9 +415,28 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
                        skill=cast["skill"], energy=spent,
                        omitted=list(cast.get("omitted", [])) + omitted)
         return {f"{row_name}: {cast['spell']}": rule}, receipt
+    if "defense" in entry:
+        spec = entry["defense"]
+        rule = dict(time="initial", effects=[dict(op="mod", stat="defense", value=spec["pd"],
+                                                  until="encounter", group=f"g3.{slug(row_name)}.pd")])
+        validate_rule(rule)
+        receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                       sha256=entry["sha256"], name=row_name, pd=spec["pd"],
+                       omitted=list(spec.get("omitted", []))
+                       + ["shield PD counts only while the shield is ready"])
+        return {row_name: rule}, receipt
     spec = entry["weapon"]
-    path, row = gcs_gurps.find("gear", spec["base"], "GURPS Basic Set", strict_book=True)
-    weapon = gcs_gurps.choose_weapon(row, usage)
+    if "modes" in spec:
+        # Damage stated in the text: a GCS-shaped weapon record built from it.
+        row = dict(weapons=[dict(usage=m["usage"], reach=m.get("reach"),
+                                 strength=m.get("strength", ""),
+                                 damage=dict(st=m["st"], base=m["base"], type=m["type"]))
+                            for m in spec["modes"]])
+        base = dict(stated="damage stated in the item text")
+    else:
+        path, row = gcs_gurps.find("gear", spec["base"], "GURPS Basic Set", strict_book=True)
+        base = gcs_gurps.receipt(path, row)
+    weapon = gcs_gurps.choose_weapon(row, usage if usage is not None else spec.get("usage"))
     strength = int(st) + spec.get("might", 0)
     effect, notes = gcs_gurps.weapon_effect(weapon, st=strength, attack=attack)
     effect["bonus"] = effect.get("bonus", 0) + spec["puissance"]
@@ -422,7 +448,7 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
     if spec.get("might"):
         omitted.append(f"Might +{spec['might']} applied to damage only (ST {st} -> {strength})")
     receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
-                   sha256=entry["sha256"], name=row_name, base=gcs_gurps.receipt(path, row),
+                   sha256=entry["sha256"], name=row_name, base=base,
                    puissance=spec["puissance"], omitted=omitted)
     return {row_name: rule}, receipt
 

@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
 
+import abilities as a_  # noqa: E402
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
@@ -75,14 +76,20 @@ class Conversion(unittest.TestCase):
                          ["fort", "ref", "will"])
         self.assertEqual(oe.item_effects(record("COMBAT.TOHIT", 3), "g")[0],
                          dict(op="mod", stat="accuracy", value=3, until="encounter",
-                              group="g.accuracy"))
+                              group="g.accuracy", bonus="resist"))
+        self.assertEqual(oe.item_effects(record("STAT.STR"), "g")[0],
+                         dict(op="mod", stat="str", value=2, until="encounter", group="g.str",
+                              bonus="resist"))
         cases = {
-            "STAT.STR": "ability score modifier",
-            "SKILL.Hide": "skill modifier",
+            "STAT.LUCK": "ability score modifier",
+            "SKILL.Perform (Sing)": "unknown skill Perform (Sing)",
+            "SKILL.TYPE=Knowledge": "skill group by PCGen type",
             "COMBAT.INITIATIVE": "initiative modifier",
             "MOVEADD.Fly": "speed modifier",
             "COMBAT.TOHIT.Melee": "attack modifier limited to melee or ranged",
         }
+        self.assertEqual([(e["stat"], e["value"]) for e in oe.item_effects(record("SKILL.Move Silently"), "g")],
+                         [("skill.move_silently", 2)])
         for target, tag in cases.items():
             with self.assertRaises(oe.Unsupported) as ctx:
                 oe.item_effects(record(target), "g")
@@ -150,8 +157,13 @@ class Conversion(unittest.TestCase):
             (("wh40k", "wh40k_wargame", None, "Lord Dante"), "BSData"),
             (("gurps 3e", "gurps3e_creature", None, "Alligator"), "no structured public record"),
             (("35", "creature", "MM3", "Ambush Drake"), "natural attacks only in summary prose"),
-            (("35", "magic_item", "Magic Item Compendium", "Acrobat Boots"), "skill modifier"),
+            (("35", "magic_item", "Magic Item Compendium", "Anstruth Harp"),
+             "unknown skill Perform (String Instruments)"),
+            # The orc-only Bluff and Intimidate bonus is an entry-level condition.
+            (("35", "magic_item", "Magic Item Compendium", "Amulet Of Wordtwisting"), "conditional modifier"),
         ]
+        # Skill modifiers convert (skill.<name>, D35E's skill labels).
+        self.assertTrue(oe.codex_converted("35", "magic_item", "Magic Item Compendium", "Acrobat Boots"))
         for args, text in cases:
             self.assertFalse(oe.codex_converted(*args))
             self.assertIn(text, oe.codex_gap(*args), args)
@@ -191,6 +203,14 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([p]) for p in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], (name, report["errors"]))
+                if any(e["stat"].removesuffix("_set") in a_.ABILITIES for e in rule["effects"]):
+                    # The control sheets carry no base scores: refused, never defaulted
+                    # (tests/test_ability_scores.py plays scores on bestiary cards).
+                    with self.subTest(item=label), self.assertRaisesRegex(ValueError, "missing base score"):
+                        r.start(copy.deepcopy(reports), [dict(id="Evoker", team="a", position=[0, 0, 0]),
+                                                         dict(id="Hob", team="b", position=[5, 0, 0])], 0)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(item=label, seed=seed):
                         state = r.start(

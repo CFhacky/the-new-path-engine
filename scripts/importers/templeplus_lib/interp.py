@@ -23,6 +23,7 @@ idiom, so nothing is guessed.
 """
 
 import ast
+import copy
 import re
 
 
@@ -175,6 +176,48 @@ class Friendly(Sym):
         self.desc = f"target {who} is friendly"
 
 
+# OpenTemple MonsterCategory and MonsterSubtype names
+# (vendor/opentemple/Core/Systems/D20/MonsterCategory.cs:3-20,
+# MonsterSubtype.cs:6-35): ToEE's mc_type_* and mc_subtype_* constants.
+MONSTER_CATEGORIES = frozenset(
+    "aberration animal beast construct dragon elemental fey giant humanoid magical_beast "
+    "monstrous_humanoid ooze outsider plant shapechanger undead vermin".split())
+MONSTER_SUBTYPES = frozenset(
+    "air aquatic extraplanar cold chaotic demon devil dwarf earth electricity elf evil fire formian "
+    "gnoll gnome goblinoid good guardinal half_orc halfling human lawful incorporeal orc reptilian "
+    "slaadi water".split())
+
+
+TYPE_FACTS = "__creature_type_facts__"
+
+
+class TypeTest(Sym):
+    """is_category_type / is_category_subtype on one creature, or an any-of
+    of them (spell_utils.checkCategoryType, scr/spell_utils.py:284)."""
+
+    def __init__(self, who, types=(), subtypes=()):
+        self.who, self.types, self.subtypes = who, tuple(types), tuple(subtypes)
+        self.desc = f"creature type of {who}"
+
+    def match(self):
+        out = {}
+        if self.types:
+            out["types"] = sorted(set(self.types))
+        if self.subtypes:
+            out["subtypes"] = sorted(set(self.subtypes))
+        return out
+
+
+def type_test(who, kinds, prefix, names):
+    """TypeTest from mc_type_* / mc_subtype_* constants, or None."""
+    out = []
+    for k in kinds:
+        if not isinstance(k, Enum) or not k.name.startswith(prefix) or k.name[len(prefix):] not in names:
+            return None
+        out.append(k.name[len(prefix):])
+    return out or None
+
+
 class Added(Sym):
     """Result of condition_add*: taken as success (the target is not immune;
     immunity is the engine's own check)."""
@@ -282,8 +325,72 @@ class Tracer:
     # -- statements ----------------------------------------------------------
 
     def block(self, body, env, trace):
-        for stmt in body:
+        for n, stmt in enumerate(body):
+            if isinstance(stmt, ast.If) and self.type_branch(stmt, body[n + 1:], env, trace):
+                return
             self.stmt(stmt, env, trace)
+
+    @staticmethod
+    def known_type(test, env):
+        """True / False when the path's earlier type branches decide test."""
+        for fact, outcome in env.get(TYPE_FACTS, ()):
+            if fact.who != test.who:
+                continue
+            if fact.match() == test.match():
+                return outcome
+            # A creature has one type: a matched type-only test excludes
+            # every other type-only test.
+            if outcome and not fact.subtypes and not test.subtypes and not (
+                    set(fact.types) & set(test.types)):
+                return False
+        return None
+
+    def type_branch(self, s, rest, env, trace):
+        """A branch on the target's creature type traces each side together
+        with the rest of its block, on its own copy of the state: Searing
+        Light (Spell412) sets the dice size on one side and rolls after the
+        branch. True when it handled the statement and the rest."""
+        names = {getattr(n, "attr", None) or getattr(n, "id", None) for n in ast.walk(s.test)}
+        if not names & {"is_category_type", "is_category_subtype", "checkCategoryType",
+                        "isLivingCreature"}:
+            return False
+        probe = []
+        value = self.truth(s.test, env, probe)
+        if probe:
+            raise Unsupported("idiom: effect inside a creature type test")
+        if not (isinstance(value, TypeTest) or (isinstance(value, Negated)
+                                                and isinstance(value.inner, TypeTest))):
+            return False
+        matched, other = s.body, s.orelse
+        if isinstance(value, Negated):
+            matched, other = other, matched
+            value = value.inner
+        known = self.known_type(value, env)
+        if known is not None:
+            # Decided by an enclosing branch on this path.
+            self.block(list(matched if known else other) + list(rest), env, trace)
+            return True
+        sides = []
+        for body, outcome in ((matched, True), (other, False)):
+            sub_env = {k: copy.copy(v) if isinstance(v, Dice) else v for k, v in env.items()}
+            sub_env[TYPE_FACTS] = env.get(TYPE_FACTS, ()) + ((value, outcome),)
+            sub = []
+            try:
+                self.block(list(body) + list(rest), sub_env, sub)
+            except Return:
+                raise Unsupported("idiom: return inside a creature type branch") from None
+            sides.append((sub, sub_env))
+        (a, env_a), (b, env_b) = sides
+        trace.append(dict(event="fork", kind="type", who=value.who, match=value.match(), yes=a, no=b))
+        # A name first bound on one side only (Searing Light's
+        # undead_vulnerable) can be read later only on that side's path;
+        # anywhere else the script would raise NameError.
+        only_a = {k: v for k, v in env_a.items() if k not in env and k not in env_b}
+        only_b = {k: v for k, v in env_b.items() if k not in env and k not in env_a}
+        self.merge(env, env_a, env_b)
+        env.update(only_a)
+        env.update(only_b)
+        return True
 
     def stmt(self, s, env, trace):
         if isinstance(s, (ast.Pass, ast.Import, ast.ImportFrom, ast.Global)):
@@ -404,7 +511,8 @@ class Tracer:
             return
         if isinstance(value, Sym) and not isinstance(value, (Enum, Dice, Flags, Builtin, Func)):
             if "is_category_type" in value.desc or "is_category_subtype" in value.desc or (
-                    "checkCategoryType" in value.desc or "isLivingCreature" in value.desc):
+                    "checkCategoryType" in value.desc or "isLivingCreature" in value.desc
+                    or "creature type of" in value.desc):
                 raise Unsupported("needs primitive: creature-type target restriction")
             if "hit_dice_num" in value.desc:
                 raise Unsupported("needs primitive: Hit Dice limit")
@@ -465,7 +573,7 @@ class Tracer:
         if isinstance(n, ast.UnaryOp):
             v = self.eval(n.operand, env, trace)
             if isinstance(n.op, ast.Not):
-                if isinstance(v, (SaveRoll, AttackHit, Friendly)):
+                if isinstance(v, (SaveRoll, AttackHit, Friendly, TypeTest)):
                     return Negated(v)
                 if isinstance(v, Negated):
                     return v.inner
@@ -492,6 +600,11 @@ class Tracer:
                 syms = [v for v in values if isinstance(v, Sym)]
                 if len(values) == 1:
                     return values[0]
+                if isinstance(n.op, ast.Or) and len(values) == len(n.values) and all(
+                        isinstance(v, TypeTest) and v.who == values[0].who for v in values):
+                    # "undead or plant or ooze" (OpenTemple Sunburst.cs:60): any-of.
+                    return TypeTest(values[0].who, [t for v in values for t in v.types],
+                                    [t for v in values for t in v.subtypes])
                 return Unknown("boolean of " + ", ".join(s.desc for s in syms))
             out = values[0]
             for v in values[1:]:
@@ -502,15 +615,15 @@ class Tracer:
             for op, right_node in zip(n.ops, n.comparators):
                 right = self.eval(right_node, env, trace)
                 if isinstance(left, Sym) or isinstance(right, Sym):
-                    if (isinstance(left, Enum) and left.name == "caster.name"
+                    if (isinstance(left, Enum) and left.name in ("caster.name", "target.name")
                             and isinstance(right, int)) or (
-                            isinstance(right, Enum) and right.name == "caster.name"
+                            isinstance(right, Enum) and right.name in ("caster.name", "target.name")
                             and isinstance(left, int)):
                         # A player character is never one of the named NPCs.
                         if not isinstance(op, (ast.Eq, ast.NotEq, ast.In, ast.NotIn)):
                             return Unknown("compare caster.name")
                         ok = isinstance(op, (ast.NotEq, ast.NotIn))
-                    elif isinstance(left, Enum) and left.name == "caster.name" and isinstance(
+                    elif isinstance(left, Enum) and left.name in ("caster.name", "target.name") and isinstance(
                             right, (list, tuple)) and isinstance(op, (ast.In, ast.NotIn)):
                         ok = isinstance(op, ast.NotIn)
                     elif {type(left), type(right)} == {Target, CasterSym} or (
@@ -623,6 +736,10 @@ class Tracer:
             return Enum("obj_t_pc")
         if isinstance(owner, CasterSym) and name == "name":
             return Enum("caster.name")
+        if isinstance(owner, Target) and name == "name":
+            # A prototype number (Searing Light's undead_list, Spell412): the
+            # engine's creatures are never one of ToEE's named prototypes.
+            return Enum("target.name")
         if isinstance(owner, Entry):
             if name == "obj":
                 return Target(owner.who)
@@ -694,6 +811,18 @@ class Tracer:
             return self.inline(fn.node, args, env, trace)
         if isinstance(fn, Method):
             return self.method(fn.owner, fn.name, args, kwargs, env, trace)
+        helper = fn.desc[5:] if isinstance(fn, Unknown) and fn.desc.startswith("name ") else (
+            fn.name if isinstance(fn, Method) and isinstance(fn.owner, ModuleSym)
+            and fn.owner.name == "spell_utils" else None)
+        if helper in ("checkCategoryType", "isLivingCreature") and args and isinstance(
+                args[0], (Target, CasterSym)):
+            who = self.who(args[0])
+            if helper == "isLivingCreature":
+                # spell_utils.py:291-296: not a construct, not undead.
+                return Negated(TypeTest(who, ["construct", "undead"]))
+            kinds = type_test(who, args[1:], "mc_type_", MONSTER_CATEGORIES)
+            if kinds:
+                return TypeTest(who, kinds)
         if isinstance(fn, Unknown) and fn.desc == "name open":
             raise Unsupported("idiom: reads a data file (summon tables)")
         if isinstance(fn, Unknown) and fn.desc.startswith("name "):
@@ -797,6 +926,14 @@ class Tracer:
             return None
         if name == "is_friendly":
             return Friendly(who)
+        if name in ("is_category_type", "is_category_subtype"):
+            # OpenTemple ScriptExtensions.cs:1048-1058: the category is equal,
+            # the subtype flag is set.
+            subtype = name == "is_category_subtype"
+            kinds = type_test(who, args[:1], "mc_subtype_" if subtype else "mc_type_",
+                              MONSTER_SUBTYPES if subtype else MONSTER_CATEGORIES)
+            if kinds:
+                return TypeTest(who, *(([], kinds) if subtype else (kinds, [])))
         if name == "leader_get" and isinstance(owner, CasterSym):
             return None
         if name in PURE:

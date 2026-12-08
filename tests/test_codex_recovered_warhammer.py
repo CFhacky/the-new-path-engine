@@ -50,8 +50,8 @@ class Conversion(unittest.TestCase):
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 57, "wh40krp_armour": 29, "wfrp_gear": 17,
-            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 0})
+            "wh40krp_weapon": 59, "wh40krp_armour": 29, "wfrp_gear": 17,
+            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 3})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -82,6 +82,30 @@ class Conversion(unittest.TestCase):
                                                 multiplier=1)])
         plate = next(x for x in m.rows() if x["name"] == "Full Plate Armour")
         self.assertEqual(m.compile_row(plate)[0], {"dr": 5})
+
+    def test_inert_gear_is_described_but_not_converted(self):
+        inert = [x for x in m.rows() if x["fam"] == "wh40krp_gear"
+                 and m.row_result(x) == (False, m.INERT_GAP)]
+        self.assertGreater(len(inert), 200)
+        for row in inert:
+            item = m.inert_item(row)
+            self.assertEqual(set(item), {"name", "weight", "cost", "availability"})
+            self.assertEqual(item["name"], row["name"])
+
+    def test_converted_mutations_compile_on_a_sheet(self):
+        base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        tmp = ROOT / "tests" / "_recovered_mutant.json"
+        rows = list(converted("mutation"))
+        self.assertEqual(len(rows), 3)
+        try:
+            for row in rows:
+                sheet = m.apply_fragment(copy.deepcopy(base), m.compile_row(row, **FIXTURE)[0])
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                report = characters.compile_files([tmp])
+                self.assertTrue(report["ready"], (row["name"], report["errors"]))
+                self.assertEqual(report["card"]["dr"], sheet.get("dr", base.get("dr", 0)))
+        finally:
+            tmp.unlink(missing_ok=True)
 
     def test_weapons_need_the_wielder(self):
         hand = next(x for x in m.rows() if x["name"] == "Hand Weapon")
@@ -192,7 +216,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 67)
+        self.assertEqual(count, 69)
 
     def test_converted_armour_fights_identically(self):
         """The evoker wears each armour (its DR) against the hobgoblin's
@@ -215,6 +239,81 @@ class KernelParity(unittest.TestCase):
         finally:
             tmp.unlink(missing_ok=True)
         self.assertEqual(count, 36)
+
+    def test_converted_mutations_fight_identically(self):
+        """The hobgoblin bears each converted mutation: its natural attack is
+        used, or its Armour Points stand against the evoker's attacks."""
+        tmp = ROOT / "tests" / "_recovered_mutant.json"
+        count = 0
+        try:
+            for row in converted("mutation"):
+                fragment, _ = m.compile_row(row, **FIXTURE)
+                sheet = m.apply_fragment(copy.deepcopy(self.base), fragment)
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                hob = characters.compile_files([tmp])
+                self.assertTrue(hob["ready"], hob["errors"])
+                label = next(iter(fragment.get("abilities", {})), "Longsword")
+                with self.subTest(mutation=row["name"], book=row["book"]):
+                    logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0)
+                    self.assertTrue(any(e.get("ability") == label for e in logs[0]["events"]),
+                                    label)
+                count += 1
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertEqual(count, 3)
+
+
+def invented(effect, fear="0"):
+    """A mutation row with invented text (no book text), for the parser."""
+    return dict(fam="wfrp_mutation", book="Invented", page="0", name="Test Growth",
+                f=dict(effect=effect, fear=fear), full="Description: " + effect)
+
+
+class MutationParser(unittest.TestCase):
+    """Invented mutation texts: no export needed."""
+
+    def test_natural_attack_with_strength_bonus(self):
+        row = invented("A stubby horn of glass pokes out of the chin. You may make attacks with "
+                       "this horn. A successful hit deals SB-2 Damage.")
+        self.assertEqual(m.parse_mutation(row),
+                         dict(dr=0, attack=dict(strength_bonus=True, bonus=-2, per_gain=0)))
+        fragment, receipt = m.compile_row(row, **FIXTURE)
+        self.assertEqual(fragment["abilities"]["Test Growth"]["effects"],
+                         [dict(op="profile", accuracy=5, dice="1d10", bonus=1, multiplier=1)])
+        self.assertEqual(receipt["kind"], "mutation")
+        with self.assertRaises(ValueError):
+            m.compile_row(row, **FIXTURE, gains=2)
+
+    def test_fixed_damage_scales_with_repeat_gains(self):
+        row = invented("A coil of wire sprouts from one elbow. You can attack with it. A hit "
+                       "deals a Damage 2 hit. Each time you gain this Gift, the coil's Damage "
+                       "increases by +1.", fear=None)
+        fragment, _ = m.compile_row(row, **FIXTURE, gains=3)
+        self.assertEqual(fragment["abilities"]["Test Growth"]["effects"][0]["bonus"], 4)
+
+    def test_armour_on_every_location_adds_to_dr(self):
+        row = invented("Bark covers the shins and the brow. Gain 2 Armour Points to all locations.")
+        fragment, _ = m.compile_row(row)
+        self.assertEqual(fragment, {"dr": 2})
+        self.assertEqual(m.apply_fragment({"dr": 3}, fragment), {"dr": 5})
+
+    def test_anything_else_is_a_gap(self):
+        cases = {
+            "Gain 1 Armour Point to all locations.": ("1", "Fear points"),
+            "You may attack with this spur. It deals SB Damage and has the Precise Quality.":
+                ("0", "critical value modifier (Precise)"),
+            "Gain +1d10% to your Agility Characteristic.": ("0", "characteristic modifier"),
+            "You gain the Natural Weapons Talent.": ("0", "Natural Weapons talent"),
+            "The ears turn a faint violet colour.": ("0", "descriptive"),
+            "You may attack with this tongue.": ("0", "without a stated damage"),
+            "Gain 1 Armour Point to all locations. You must pass a Toughness Test each dawn.":
+                ("0", "test modifier"),
+        }
+        for effect, (fear, gap) in cases.items():
+            with self.subTest(effect=effect):
+                with self.assertRaises(m.Unsupported) as caught:
+                    m.parse_mutation(invented(effect, fear))
+                self.assertIn(gap, caught.exception.tag)
 
 
 if __name__ == "__main__":

@@ -80,7 +80,7 @@ The idiom tables in `prc8_feats_lib/effects.py` are code, not per-feat rules:
 | `EffectLinkEffects`, `SupernaturalEffect`, `ExtraordinaryEffect`, `TagEffect`, `UnyieldingEffect` | pass through |
 | `include/prc_inc_combat.nss::GetAttackBonus` `iFeatBonus += N` under an unconditional feat test | `mod accuracy N` |
 
-A passive feat compiles to an `initial` rule of `mod` effects lasting the encounter, summed per stat. This is the same shape as D35E feats. A statement with no mapping raises `Unsupported` with a tag, and the first tag is the row's gap. Some tags name a missing engine primitive, such as `needs primitive: skill modifier` or `needs primitive: save bonus against a descriptor`. Others name an idiom the converter does not read, such as `needs idiom: script state read elsewhere` or `needs idiom: PerformAttackRound`. The rest name a source fact, such as `source: effect hard-coded in the NWN engine (no script)`.
+A passive feat compiles to an `initial` rule of `mod` effects lasting the encounter, summed per stat. This is the same shape as D35E feats. A statement with no mapping raises `Unsupported` with a tag, and the first tag is the row's gap. Some tags name a missing engine primitive, such as `needs primitive: unknown skill Lore` or `needs primitive: save bonus against a descriptor`. Others name an idiom the converter does not read, such as `needs idiom: script state read elsewhere` or `needs idiom: PerformAttackRound`. The rest name a source fact, such as `source: effect hard-coded in the NWN engine (no script)`.
 
 **Toggle feats.** abilities.py already has the Power Attack and Combat Expertise trade-offs. The player declares them each turn as `power_attack` and `expertise`, and the engine certifies the SRD feat through `audit_feats`. The PRC rows `FEAT_POWER_ATTACK` and `FEAT_EXPERTISE` are radial toggles of the same rules, so they map to those declarations. `opt_in(card, "Power Attack")` adds the feat to `audit_feats`. The engine already caps Power Attack at the card's BAB, the cap the PRC uses. `opt_in` does not set `per_swing_power_cap`, because that field grants per-swing declarations and the PRC Power Attack is a mode that lasts the whole round. Combat Expertise is declared with a named melee attack action (`melee_attack_action: true`), as abilities.py requires. Improved Combat Expertise is not mapped, because the engine caps Expertise at 5.
 
@@ -122,6 +122,8 @@ These four rows are new and executable:
 - Power Attack (Complete Warrior)
 - Epic Prowess (Complete Warrior)
 
+With skill modifiers in the engine (`skill.<name>`, mapped from skills.2da by `_skill_ids.prc8`), feat effects of the form `EffectSkillIncrease`/`ITEM_PROPERTY_SKILL_BONUS` now convert. Four more Codex rows are executable: Magical Aptitude, Persuasive and Track (SRD 3.5) and Combat Manifestation (Expanded Psionics Handbook). corpus_coverage counts prc8_feats_converted 4 to 6; the other two are already counted under an earlier status. Track carries the PRC script's +1 Listen, Search and Spot, which is the PRC's feat, not the SRD's Survival tracking. An NWN-only skill such as Lore (Obscure Lore) is refused as `needs primitive: unknown skill Lore`.
+
 The ELH Epic Prowess row was already executable through D35E. Prerequisites are emitted for 318 rows, 262 feat and 56 epic feat. 413 rows (353 feat, 60 epic feat) record a PRC gap, and 955 have no PRC feat of their name.
 
 The number of conversions is small because of how the PRC implements feats. Of 17,494 named PRC feat rows, only two map to flat modifiers the engine has (Epic Prowess and Dodge Bonus +4), and two more map to the engine's trade-off toggles (Power Attack and Combat Expertise). Most PRC feats are not bonuses applied to the character. Instead, rule code tests `GetHasFeat` while it computes something the engine has no stat for, such as a grapple check, a spell DC, spell penetration, essentia or an extra off-hand attack. The rest are scripted actions, such as reserve feats, `PerformAttackRound` and spellbook casts. The feats the 3.5 SRD defines as flat bonuses (Toughness, Great Fortitude, Great Strength and similar) are hard-coded in the NWN engine and have no script to convert.
@@ -131,25 +133,26 @@ The number of conversions is small because of how the PRC implements feats. Of 1
 | Rows | Gap |
 |---:|---|
 | 58 | needs idiom: script state read elsewhere (mostly the Complete Mage reserve-feat framework, `ReserveFeatsRunning`) |
-| 27 | source: no script tests this feat |
-| 27 | source: effect hard-coded in the NWN engine (no script) |
-| 25 | needs idiom: feat tested inside rule code |
-| 19 | needs idiom: computed value (ability-modifier swaps, draconic feat counts, metamagic flags) |
+| 37 | source: effect hard-coded in the NWN engine (no script) |
+| 28 | source: no script tests this feat |
+| 26 | needs idiom: feat tested inside rule code |
+| 20 | needs idiom: computed value (ability-modifier swaps, draconic feat counts, metamagic flags) |
 | 18 | needs primitive: incarnum essentia |
 | 16 | needs idiom: feat tested inside an event or class script |
-| 13 | source: only prerequisite enforcement and menus test this feat |
+| 14 | source: only prerequisite enforcement and menus test this feat |
 | 13 | needs idiom: bonus feat grant |
-| 12 | needs primitive: skill modifier |
 | 11 | needs idiom: PerformAttackRound |
 | 9 | needs primitive: spellcasting hook (metamagic, components, failure) |
 | 9 | needs primitive: psionic power modifier |
 | 9 | source: feat scripts apply no effect |
 | 8 | needs idiom: conditional bonus inside the PRC attack round |
 | 8 | needs primitive: combat-maneuver check modifier |
+| 7 | needs idiom: statement |
+| 5 | source: impact script not vendored |
 | 5 | needs primitive: charge modifier |
-| 4 | needs primitive: spell penetration modifier |
-| 4 | needs primitive: extra off-hand attacks |
-| 4 | needs primitive: saving-throw hook |
+| 5 | needs idiom: AssignCommand |
+| 4 | needs idiom: condition on a script variable |
+| 2 | needs primitive: skill modifier (the prc_inc_skills.nss hook, not an effect) |
 
 Running over all 17,494 named PRC rows, the largest buckets are:
 
@@ -167,7 +170,6 @@ Running over all 17,494 named PRC rows, the largest buckets are:
 - `SetCompositeBonus` is sometimes called with its type and subtype swapped in the source, for example `DeformSkin` and `HeavyLithoderms` in prc_feats.nss. It is reported as `source: SetCompositeBonus type and subtype swapped`, not guessed.
 - `prc8_feats_lib/nss.py` is a small, reusable NWScript statement and call reader, and `prc8_feats_lib/source.py` reads pinned PRC files. A PRC spells or class-feature converter can reuse both.
 - New engine primitives would unlock the most rows in this order:
-  - skill modifiers
   - save bonuses against a descriptor (fear, poison, death)
   - combat-maneuver check modifiers
   - spell DC and penetration modifiers

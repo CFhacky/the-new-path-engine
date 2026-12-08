@@ -116,10 +116,15 @@ class Idioms(unittest.TestCase):
              "IP_CONST_SAVEBASETYPE_WILL"], {}), [("will", 4)])
         self.assertEqual(effects.effect_mods("EffectDamageIncrease(DAMAGE_BONUS_2, "
                                              "DAMAGE_TYPE_SLASHING)", {}), [("bonus", 2)])
+        # Skills map through skills.2da (_skill_ids.prc8).
+        self.assertEqual(effects.effect_mods("EffectSkillIncrease(SKILL_HIDE, 2)", {}),
+                         [("skill.hide", 2)])
+        self.assertEqual(effects.effect_mods("EffectSkillDecrease(SKILL_ALL_SKILLS, 1)", {}),
+                         [("skill.*", -1)])
 
     def test_unmapped_idioms_are_named(self):
         cases = {
-            "EffectSkillIncrease(SKILL_HIDE, 2)": "needs primitive: skill modifier",
+            "EffectSkillIncrease(SKILL_LORE, 2)": "needs primitive: unknown skill Lore",
             "VersusAlignmentEffect(EffectACIncrease(2), ALIGNMENT_ALL, ALIGNMENT_EVIL)":
                 "needs primitive: bonus only against an alignment",
             "EffectSavingThrowIncrease(SAVING_THROW_ALL, 4, SAVING_THROW_TYPE_FEAR)":

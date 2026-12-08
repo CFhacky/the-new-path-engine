@@ -1,0 +1,832 @@
+{
+ "rules": {
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Claws of the Bear Strangler": {
+   "activation": "attack",
+   "kind": "rule",
+   "omitted": [
+    "advantage on grapple checks against Large or smaller creatures",
+    "grappling or shoving creatures up to two sizes larger"
+   ],
+   "params": [
+    {
+     "name": "accuracy",
+     "input": "attack"
+    },
+    {
+     "name": "bonus",
+     "input": "damage_bonus"
+    }
+   ],
+   "pools": {},
+   "rule": {
+    "time": "main",
+    "effects": [
+     {
+      "op": "profile",
+      "accuracy": "$accuracy",
+      "dice": "1d6",
+      "bonus": "$bonus",
+      "critical": 20,
+      "multiplier": 2,
+      "power_category": "unarmed"
+     }
+    ]
+   },
+   "scope": "unarmed strike with the claws: the wearer's attack total and Strength damage bonus",
+   "sha256": "2875b2c932e00fb8842e64479d9180901ad9885a5694150f4167b72cdb21c55f"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Dawnbolter": {
+   "base": "Crossbow, heavy",
+   "bonus": 2,
+   "kind": "weapon",
+   "omitted": [
+    "bolts of radiant light with no ammunition (the rule fires ordinary bolts)",
+    "critical-hit rider against undead and fiends"
+   ],
+   "sha256": "e3e65373490e4e30e5c147ea6944743a7c76f047747533045eaffe69faee2fe4"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bag of Flame": {
+   "activation": "item",
+   "kind": "rule",
+   "omitted": [
+    "summoning a fire snake for 2 charges (stat block not in the entry)",
+    "ignites unattended flammable objects",
+    "regains 1d3 charges at dawn (pool resets in full)"
+   ],
+   "params": [],
+   "pools": {
+    "Bag of Flame": {
+     "max": 3,
+     "reset": "day"
+    }
+   },
+   "rule": {
+    "time": "main",
+    "cost": {
+     "Bag of Flame": 1
+    },
+    "effects": [
+     {
+      "op": "energy",
+      "value": "3d6",
+      "kind": "fire",
+      "target": "other",
+      "save": "ref",
+      "dc": 15,
+      "half": true,
+      "cone": 15
+     }
+    ],
+    "needs_sight": true
+   },
+   "scope": "flame-sheet property: 15-foot cone from the user, 1 of 3 charges",
+   "sha256": "3fac6fe70a202a969b0896b9fac1dcef8263c8a514b65145ff8f58eb69b2fe34"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bellows of Breath": {
+   "activation": "item",
+   "kind": "rule",
+   "omitted": [
+    "creatures that hold their breath or do not breathe are still affected"
+   ],
+   "params": [],
+   "pools": {
+    "Bellows of Breath": {
+     "max": 1,
+     "reset": "day"
+    }
+   },
+   "rule": {
+    "time": "main",
+    "cost": {
+     "Bellows of Breath": 1
+    },
+    "effects": [
+     {
+      "op": "energy",
+      "value": "3d6",
+      "kind": "poison",
+      "target": "other",
+      "save": "fort",
+      "dc": 15,
+      "half": true,
+      "cone": 20
+     }
+    ],
+    "needs_sight": true
+   },
+   "scope": "20-foot cone from the user, once per dawn",
+   "sha256": "31a1303d8be22b13abe04b143e3e1d4cbc0c6cfa1d438a1d12210865eb9ab2bc"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Button of Blasting": {
+   "activation": "item",
+   "kind": "rule",
+   "omitted": [
+    "the point of impact may be any point in range (the rule centres it on an enemy)"
+   ],
+   "params": [],
+   "pools": {
+    "Button of Blasting": {
+     "max": 1,
+     "reset": "manual"
+    }
+   },
+   "rule": {
+    "time": "main",
+    "cost": {
+     "Button of Blasting": 1
+    },
+    "effects": [
+     {
+      "op": "energy",
+      "value": "10d6",
+      "kind": "fire",
+      "target": "other",
+      "save": "ref",
+      "dc": 15,
+      "half": true,
+      "radius": 20,
+      "center": "other",
+      "max_range": 150
+     }
+    ],
+    "needs_sight": true
+   },
+   "scope": "thrown burst centred on a visible enemy in range; consumed",
+   "sha256": "7f9d14f4a5012e288a0bc12900e423ca30165e66f07c11697b0d018a014c9df0"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gauntlets of the Storm": {
+   "charges": 1,
+   "kind": "spell",
+   "omitted": [
+    "lightning resistance",
+    "lightning bolt (3 charges) and storm sphere (4 charges)",
+    "regains 1d4 charges at dawn (pool resets in full)"
+   ],
+   "pools": {
+    "Gauntlets of the Storm": {
+     "max": 4,
+     "reset": "day"
+    }
+   },
+   "sha256": "46cf96dafdb66a306cce3a10fe93f427d64d5a3afdabaac03c07f01f0a774d62",
+   "spell": "shocking grasp"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Globe of Sunlight": {
+   "activation": "item",
+   "kind": "rule",
+   "omitted": [
+    "blinded on a failed save (save ends at the end of each turn)",
+    "undead and oozes save with disadvantage"
+   ],
+   "params": [],
+   "pools": {
+    "Globe of Sunlight": {
+     "max": 1,
+     "reset": "manual"
+    }
+   },
+   "rule": {
+    "time": "main",
+    "cost": {
+     "Globe of Sunlight": 1
+    },
+    "effects": [
+     {
+      "op": "energy",
+      "value": "12d6",
+      "kind": "radiant",
+      "target": "other",
+      "save": "fort",
+      "dc": 15,
+      "half": true,
+      "radius": 40,
+      "center": "other",
+      "max_range": 60
+     }
+    ],
+    "needs_sight": true
+   },
+   "scope": "thrown burst centred on a visible enemy in range; consumed",
+   "sha256": "f4d3f56a21fc7b2e5da7b117d65ff92df3992487d522b04ceb12605456e689a7"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gloves of the Starry Sky": {
+   "charges": 1,
+   "kind": "spell",
+   "omitted": [
+    "light at will"
+   ],
+   "pools": {
+    "Gloves of the Starry Sky": {
+     "max": 3,
+     "reset": "day"
+    }
+   },
+   "sha256": "4744d4fa2143a6087e96fc6a457f23d61c8929dfc585e879b8406d1e445174f6",
+   "slot_level": 5,
+   "spell": "magic missile"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Goggles of the Golden Sun": {
+   "charges": 1,
+   "kind": "spell",
+   "omitted": [
+    "immunity to blinded"
+   ],
+   "pools": {
+    "Goggles of the Golden Sun": {
+     "max": 3,
+     "reset": "day"
+    }
+   },
+   "sha256": "02573a2d1cb5e9fad42510dcc95c80de7a02719d8de96c458d746921aedc8881",
+   "spell": "flame strike"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Stormfire Amulet": {
+   "charges": 1,
+   "kind": "spell",
+   "omitted": [
+    "immunity to fire damage"
+   ],
+   "pools": {
+    "Stormfire Amulet": {
+     "max": 3,
+     "reset": "day"
+    }
+   },
+   "sha256": "69c4ba5fb89fac09ad50c1ee12cc734e84c0b9089fa603e99ac7a8ae93912a79",
+   "spell": "fire storm"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Unicorn Pendant": {
+   "charges": 1,
+   "kind": "spell",
+   "omitted": [
+    "immunity to charmed, paralyzed and poisoned",
+    "advantage on saves against spells and magical effects",
+    "teleport, dispel evil and good and protection from energy",
+    "regains 1d8 + 2 charges at dawn (pool resets in full)"
+   ],
+   "pools": {
+    "Unicorn Pendant": {
+     "max": 10,
+     "reset": "day"
+    }
+   },
+   "sha256": "027bb0f387c40a37bb5ac8dfd7e10d6202f33333774c44b7ed1f3210f528dc1c",
+   "spell": "cure wounds"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Vestments of Power": {
+   "activation": "passive",
+   "kind": "rule",
+   "omitted": [
+    "+2 to spell save DC and spell attack bonus (the sheet's)",
+    "advantage on saves against spells and magical effects",
+    "fire resistance",
+    "slow fall and walking on liquids"
+   ],
+   "params": [],
+   "pools": {},
+   "rule": {
+    "time": "initial",
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "ac",
+      "value": 2,
+      "until": "encounter",
+      "group": "dnd5e_recovered.vestments of power.ac"
+     }
+    ]
+   },
+   "scope": "the wearer's armour class",
+   "sha256": "e781808cbc664e5d3599821423b42d34f1a2ee335be067f963000d83b15ce164"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|White Cloak of the Spider": {
+   "charges": 1,
+   "dc": 13,
+   "kind": "spell",
+   "omitted": [
+    "poison resistance",
+    "spider climb once per dawn"
+   ],
+   "pools": {
+    "White Cloak of the Spider": {
+     "max": 1,
+     "reset": "day"
+    }
+   },
+   "sha256": "37314957e6433564d16507aa357d0bd59f4e7d29cc8c240dfac28e9ded9b75cb",
+   "spell": "hold person"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Zoster of Zeal": {
+   "activation": "item",
+   "kind": "rule",
+   "omitted": [],
+   "params": [],
+   "pools": {
+    "Zoster of Zeal": {
+     "max": 1,
+     "reset": "day"
+    }
+   },
+   "rule": {
+    "time": "main",
+    "cost": {
+     "Zoster of Zeal": 1
+    },
+    "effects": [
+     {
+      "op": "mod",
+      "stat": "accuracy",
+      "value": 2,
+      "until": "end",
+      "turns": 10,
+      "group": "dnd5e_recovered.zoster of zeal.accuracy"
+     },
+     {
+      "op": "mod",
+      "stat": "bonus",
+      "value": 2,
+      "until": "end",
+      "turns": 10,
+      "group": "dnd5e_recovered.zoster of zeal.bonus"
+     }
+    ]
+   },
+   "scope": "the wearer, for 1 minute (10 rounds), once per dawn",
+   "sha256": "cffb30fd7b9b7728fc81c38baeabdd1673a211fefe1d22ba6dbefec333942f64"
+  }
+ },
+ "gaps": {
+  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|GAUNTLETS OF FLAMING FURY": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "a5b00790ff3f68abf694ac49ce9f831211931ad00dd223aba50f75c5940353a9"
+  },
+  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|HELLFIRE WEAPON": {
+   "gap": "source: base weapon is any weapon (not one SRD 5.1 weapon)",
+   "sha256": "9b484f755b0e2429b7e3454fffdf47185eb7efd8d520a730cf96c9d872cd538b"
+  },
+  "dnd5e_item|Baldur's Gate: Descent into Avernus (5e)|MATALOTOK": {
+   "gap": "needs primitive: area burst on each hit",
+   "sha256": "33b8acea060cf40c387c540d5ea7a538739edd405c855c9e5056d27390efa7b3"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Backpack of Flying": {
+   "gap": "needs primitive: forced movement of the user",
+   "sha256": "8a96020f714f78724b7b4aa5bc5efd9928ebb57d04c04ab3b7ad854db0f3ec02"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Beholder Personal Tank": {
+   "gap": "needs primitive: vehicle with its own statistics",
+   "sha256": "9a4b3286f369b4c5e053ede72980df73a23195241eab84c8610cacb1636e67bf"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Bulb of the Stranger": {
+   "gap": "source: no combat rule (revives a corpse over minutes)",
+   "sha256": "26cc2a9489d5389297faa896cf2f56498b78a4948d462a2180d6d40c89f7a14b"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Darcy’s Dinner Triangle": {
+   "gap": "needs primitive: frightened condition",
+   "sha256": "1dab1b438c02d06c065fe458f0a987a06c31d99df225dfe395a2af4c7ab0b4cc"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Empowering Orb": {
+   "gap": "source: effect chosen by a random table",
+   "sha256": "ce03f45ba86348d91bd2c02d1c06b757e687463171140c7c1e0f557d4e257160"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Engulfing Carpet": {
+   "gap": "needs primitive: Strength saving throw",
+   "sha256": "0994a9b977b88822f3ce82e0b5aacfc9d1b47d3986a84875e05a6c8a1b02118b"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Ghost Robe": {
+   "gap": "source: no combat rule (movement through walls)",
+   "sha256": "393b49d604643f379b0be9154f55264ea129a2acfede93bfcaa1843513e82948"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Golden Rise Cookie Tin": {
+   "gap": "source: effect chosen by a random table",
+   "sha256": "c60826426dfec4d0597ff7058a1a24083ec2af4c31eaededd766fc091ee18844"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Heliotropic Seeds": {
+   "gap": "source: no combat rule (plants grown over a minute)",
+   "sha256": "69ea8313aadd7f30d553c9f7241e113e32155981a70b13f99035590937ecc618"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Helm of Warlord’s Sacrifice": {
+   "gap": "needs primitive: reaction attack when an ally drops",
+   "sha256": "558015129f29c2c77254f9ca64c1c804af8d2429a0cf9d55abf8692ccf02af3f"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Kaleidoscope Shooter": {
+   "gap": "needs primitive: stunned condition",
+   "sha256": "eb41a5c1226d2d1a11e919593adf872ee879e807a8eb08f352c0eff7526b003f"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Karshin’s Volatile Armor": {
+   "gap": "physical damage from a save effect",
+   "sha256": "e462ac5088e6f35a52683ce4e1f7e109d36ea36787337a252a6d64451ea95afa"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Magebane Weapon": {
+   "gap": "source: base weapon is any melee weapon (not one SRD 5.1 weapon)",
+   "sha256": "040dcb968eb4e4efce61c7ce025c05e57bcae5bc4a4f847913a093eaa736f74e"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Mirror Shield": {
+   "gap": "needs primitive: reflect spells",
+   "sha256": "312ca2aca196ac354d2805dec166b0d80ff1a27d3c8b3931e1319aada942eac9"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Powder of the Black Veil": {
+   "gap": "needs primitive: blinded condition",
+   "sha256": "383e544fe42311de0a45fb1a6815e2e7c2edd5a6e04f9723908e7380fe8c6804"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Relampago": {
+   "gap": "needs primitive: charges gained on hits",
+   "sha256": "b8c09746bd398375d64dd6febfd3813725be7f3cc95b7e650652768d39c58649"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Ring of Anti-Propaganda": {
+   "gap": "source: no combat rule (trigger is a detected lie)",
+   "sha256": "1894915287cbd3316714427f584a4844d262906eccad22bb9e47ff6b47346437"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Ring of Chromatic Orb": {
+   "gap": "source: spell cast from the item is not in SRD 5.1 (no coded 5e record)",
+   "sha256": "926678b8919959541557ff1b62de455a03b5d35f289df5aa4d88e22af86e13e7"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Ring of Nine Lives": {
+   "gap": "needs primitive: death ward (drop to 1 hit point instead of 0)",
+   "sha256": "a9950cb8b5dafbc77e6ab12657c09e8c9424cdea16ec47e01847fe9e20d118fb"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Stone King’s Sling": {
+   "gap": "needs primitive: ammunition rider (needs the sling's profile)",
+   "sha256": "4bfb0a837e4226e145f7682992f52367203f3b530b3b52960f38f1f6a0c971f1"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Storm Lord’s Charm": {
+   "gap": "needs primitive: splash damage to a second creature",
+   "sha256": "a26bbfa1eddf2ad301eedeaffbcfd603640d5a6c6203981ea93efd52ba8608e2"
+  },
+  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Twin Moons": {
+   "gap": "source: no fixed attack bonus (thrown daggers' range only)",
+   "sha256": "844074e41fa86dbb1337ffe9f07d5b65a96c2566b07a9e185cdfb1187f320dd9"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bagpipes of Droning": {
+   "gap": "needs primitive: hit-point pool effect (creatures affected in ascending hit points)",
+   "sha256": "3faa0976e5fac6ade3459861bf452820a0c1a929c6f55c874a8fd58fa443058f"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Ball of Power": {
+   "gap": "needs primitive: halving damage resistance",
+   "sha256": "39aa65b44f7ccda52ef77f6b7f4002bdd6040b5431e52ae5195e846f2b6bb88d"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Banner of the Storm’s Eye": {
+   "gap": "needs primitive: halving damage resistance",
+   "sha256": "42fdb98e3e0aac48b3e809ed715f121bda0b46a2abdce1bc6974d8631ac1868d"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bead of Accuracy": {
+   "gap": "needs primitive: advantage or disadvantage",
+   "sha256": "b4a129b1bf24307c70b27fae1050d8edec91cefbdcfb5fe721e948f970c48ab4"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Beady Eye": {
+   "gap": "source: no combat rule (remote sight)",
+   "sha256": "006f91fb9cad299f2e0259deb54f452790348e17eadff1ba746c4348a4d2db26"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bellows of Strong Wind": {
+   "gap": "needs primitive: Strength saving throw",
+   "sha256": "da27568872427fdfec26916df26b4334a3fb20eba72e1f48270a5e2edfcea802"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Belt of Pankration": {
+   "gap": "needs primitive: bonus-action unarmed attack against a grappled creature",
+   "sha256": "a91aa957e2707b47b2278081a9e80bc6185651a5b0a1de462ec467bdbfe34917"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Blanket of Healing": {
+   "gap": "source: no combat rule (healing during a short rest)",
+   "sha256": "78eea00ea26ebc94487b02cd75ee17c67b60d9e81d5282013ec0179f5c12fc02"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bone of Animation": {
+   "gap": "source: summoned creature's stat block is not in the entry",
+   "sha256": "2d26dac4cb13ac342c81b03bb489f047fc3f154dee05c5a1cacd74be9db3dea7"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bone of Bruising": {
+   "gap": "needs primitive: conjured weapon over a duration",
+   "sha256": "1c08ea5591e372cbbf1a86be0e1fd4dd0a6006e61079812e5cf6df29d10dd532"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bracers of Lightning": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "4fa4f23f6583b4963b02bb6a3df3cb1d0694780873e2e2b4dcaa81c13039389d"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Bracers of Wind": {
+   "gap": "needs primitive: modifier against ranged attacks only",
+   "sha256": "476f4414ca24cdce1ca22bef8e34d1ee1f36e2e6ee183a366620ca44d19de323"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Buckle of Armor": {
+   "gap": "needs primitive: set armour class",
+   "sha256": "a5b11d5983e5736c79bb8a988a152642e5c0491e239080011357f939d6953c07"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cage of Entrapment": {
+   "gap": "needs primitive: trapping a creature (removal from the fight)",
+   "sha256": "e19de788f6e9488b7979a5bd0081e466cf73b47ce79fde94d028b9fba7c8a783"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Candle of Protection": {
+   "gap": "needs primitive: damage aura",
+   "sha256": "bb968dad67989bfa8689c5a021afef2b56ed0e17b62f861e7cb203a87452d725"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cane of Detection": {
+   "gap": "source: no combat rule (finds traps)",
+   "sha256": "e29434edce21dfccdd6daab939778c1c177e9f716d720bb5cdac94877d1156ad"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Chalice of Colors": {
+   "gap": "needs primitive: hit-point pool effect (creatures affected in ascending hit points)",
+   "sha256": "c3205856b5b3000d17a8d30c2abb6971859b6c18c73824fe3c1d5251765eebfb"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Claw of Magical Theft": {
+   "gap": "needs primitive: stealing a spell slot",
+   "sha256": "b3b40f8ca59b69e8b945fcad2bab8c0a526c9c6acbc61f919ea0cd1e194f0853"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Crown of Leadership": {
+   "gap": "needs primitive: set ability score",
+   "sha256": "7a660352daef8a4f1efbad1048e2d38d71b0d9d84a91e1393149f566b77718c7"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Cymbals of Crashing": {
+   "gap": "needs primitive: flying speed reduced to 0",
+   "sha256": "ad13a121bbc57e81ba55154afe8148291502d70358d7eba4968a5a58c748e007"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Deck of Chance": {
+   "gap": "source: effect chosen by a random table",
+   "sha256": "15d49b21612ee3a596933271c0e46acabe012d68e6ad9a8e24e634937b96dedd"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Drums of Panic": {
+   "gap": "needs primitive: frightened condition",
+   "sha256": "e1d41eedb16de94172726172029234ada5f8c102d9f8c1e22c29f26eb298da10"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Dust of Sleeping": {
+   "gap": "needs primitive: unconscious condition from a save",
+   "sha256": "b7dce540b6c3b5c6d997487f19e33e8eb530547c8de1bd57e483955fdfafa3ba"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Fan of Dancing": {
+   "gap": "needs primitive: charmed condition",
+   "sha256": "30a0598ef63315393de01ab996a9a9f4cd9cd427bf47573ea0ffecd5a209ca4e"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Flute of Courage": {
+   "gap": "needs primitive: condition immunity",
+   "sha256": "d2a6097fb53b217d40cc0fc4af538149f59753cd631553480c0b46bec2655d93"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Golden Tongue": {
+   "gap": "source: no combat rule (social check)",
+   "sha256": "246902965bc5df1ab99a3230dc9cae5a3716f4eef0bf27ec6551c7d5c9023569"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gong of Earthquakes": {
+   "gap": "needs primitive: area save against falling prone",
+   "sha256": "e35bde87b7d1486030daac77ba9d2cae8c65126a84ebde30cd88c233084104d2"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Gong of Whirlwinds": {
+   "gap": "needs primitive: Strength saving throw",
+   "sha256": "656c15d325ff001fa8952ab428a55d3c4080e63c7e6774a69afc570f4dbc002f"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Hammersphere": {
+   "gap": "needs primitive: conjured weapon over a duration",
+   "sha256": "d4ba7cc258faf7c2c966bee9f1b38766d75c3f84a07db75d86c802578981c68a"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Harp of Questing": {
+   "gap": "source: no combat rule (charm lasting days)",
+   "sha256": "eaa9d8cbf6ac4e991b8eae40d0c671feafc79c20963482669a5254a00d36f2fa"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Harp of Thunder": {
+   "gap": "needs primitive: stunned condition",
+   "sha256": "471757964269c1d168fd12c62060bebe9b9031399fd2ebb7249a301f59da94a5"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Icy Strand of the North": {
+   "gap": "multiple damage parts",
+   "sha256": "40c03b75518d482099664735fb6268897f7c486940312bd8f32e18576ec44353"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Jug of Jade": {
+   "gap": "needs primitive: petrified condition",
+   "sha256": "3f48672ee716c0cfc8b787b6d72e15cbf35f0a8f88194f5cdb8a2b8d0bde4659"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Jug of Jesting": {
+   "gap": "needs primitive: incapacitated condition",
+   "sha256": "03cc15a76af05fac48f093b01d3a46dad904f94c95e1c3d1046bf3d943c6690b"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Kettle of Drumming": {
+   "gap": "needs primitive: frightened condition",
+   "sha256": "79942dd2ef8f4ec27dc74609852e7040e81ed64f73aa2730c1b060092766a3b9"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Key of Opening": {
+   "gap": "source: no combat rule (opens locks)",
+   "sha256": "802f771706f409537845f6b177f46b4f2bd4de677249e34be74fa12e12a6b0e3"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Leaf of Falling": {
+   "gap": "source: no combat rule (slow fall)",
+   "sha256": "6da835b557af89270aa67a8d2056603ad6933dc95e1fb0d75facf2072a26b5f2"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Mask of Comedy": {
+   "gap": "needs primitive: incapacitated condition",
+   "sha256": "76e126e4ae30483179256deb1278adf626a989185f21038cd3924457af761adf"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Mask of Tragedy": {
+   "gap": "needs primitive: incapacitated condition",
+   "sha256": "dc3b0368789d1cbc49a3fe85da0f3c31088ddbfdc31eceb75112edb6fe747290"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Mirror of Images": {
+   "gap": "needs primitive: trapping a creature (removal from the fight)",
+   "sha256": "bba4b93a5199ab924af9da2531a067dfc9e6e0fd9678d708fd7c6e7f14963039"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Necklace of Glittering": {
+   "gap": "needs primitive: blinded condition",
+   "sha256": "02050131d20df9a16d36f34f1d061ead0246ff3f7a2c6fe3a6037a0ace9df24a"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Net of Landing": {
+   "gap": "source: no combat rule (falling damage)",
+   "sha256": "359964281bb05c19db9ca2c1974ba7a2c22696d9d3c195a955c5106d5102c500"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Net of Snaring": {
+   "gap": "needs primitive: restrained condition",
+   "sha256": "30671a775d73a8a4ca15fe8b5ed7b36b2d355dc10ca51564b5f19ee2d57e9500"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Pipe of Smoking": {
+   "gap": "needs primitive: lost action from a save",
+   "sha256": "fe1d4479c0fbaf69c7fb0bfb5c1a83e89c9d8beba567d8b4ad819d81aab06b88"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Rattle of Elements": {
+   "gap": "source: summoned creature's stat block is not in the entry",
+   "sha256": "a2551168777c6ecbe24f7c0a9a25319871c9ca0cf8938855b7933465c86cab80"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Robe of Thunder": {
+   "gap": "needs primitive: reaction damage to the attacker",
+   "sha256": "e084d7581bb6f7d64e56e47b88132bcd86c889067664da0ff7e8cc1b7252d9d7"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Seeds of Growth": {
+   "gap": "needs primitive: Strength saving throw",
+   "sha256": "b836e657128cccd133479358a2171073e30990079b8e68ce93e11d1c0992ac9c"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Seeds of Wealth": {
+   "gap": "source: no combat rule (grows coins over months)",
+   "sha256": "566e6497d15cc78e820d0f35c589b7dcb71b1d2815aba4672d577d14232f7395"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|String of Pearls": {
+   "gap": "source: effect chosen by a random table",
+   "sha256": "69564f495990ded139371eff4cf438057c0a0893753b004828d5df88eecc8d6a"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|String of Warding": {
+   "gap": "needs primitive: barrier against chosen creature types",
+   "sha256": "b2eeb1958208a1db09b979ffd706b19fb5de8da4e3a663da8eaa02d875bf619f"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Tent of Luxury": {
+   "gap": "source: no combat rule (shelter)",
+   "sha256": "dcf034af69a64411e5959782765416979fbc36a9d175c2d66035f4cd6293cc5a"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Twisted Claw": {
+   "gap": "needs primitive: incapacitated condition",
+   "sha256": "22bc26daf1eb3ae0b6c5bc867936cf02db41728e21229b4d6375ef17337c666b"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Vampire Torc": {
+   "gap": "needs primitive: healing from damage dealt",
+   "sha256": "1ef20e2367f9ccb461084359b97378a7f94389cc02474f2661c95a50dda356fe"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Wax of Hearing": {
+   "gap": "source: no combat rule (remote hearing)",
+   "sha256": "2d9799b28987b1392edaa669c0f38ccfc40686328462008947637f8cd03b5993"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Wheel of Burning": {
+   "gap": "needs primitive: wall",
+   "sha256": "19dd8d28f2393d621b8c191fc1e97bddd24160423cffa24c0174cbd938363dc5"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Whistle of Stopping": {
+   "gap": "needs primitive: paralyzed condition",
+   "sha256": "032d7dec7335ca45df34cc773a8c31a50963be21192395cbaba0f7fafcf47ac8"
+  },
+  "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Xylophone of Xenomorphy": {
+   "gap": "needs primitive: polymorph into another stat block",
+   "sha256": "a4160f90c772aa0f2a3c510e81bd1a79b5c1bfe4e9d69fa920028bd6b7b858d5"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ASTROMANCY ARCHIVE": {
+   "gap": "source: no combat rule (spellbook and prepared-spell swaps)",
+   "sha256": "621029552955701d9dc0fcb0c483fe54c1dc9002b6ad3f5d6974c03728524950"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ATLAS OF ENDLESS HORIZONS": {
+   "gap": "source: no combat rule (spellbook and prepared-spell swaps)",
+   "sha256": "b2f216cd08f56d42c5f8acb9d0a58dc8110fc9958c076c9a9fe6a7e5a27f72f8"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|BLOOD FURY TATTOO": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "da48fcadbe20b468346584d9f8b829760fe19bf91d38e8440cfaa57759e03553"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|COILING GRASP TATTOO": {
+   "gap": "needs primitive: Strength saving throw",
+   "sha256": "c462f03db61ea64a5253a3e03d7b0d58b49ccd9bfa2c505ad6f03d270892b7c4"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|ELDRITCH CLAW TATTOO": {
+   "gap": "needs primitive: flat damage without dice (unarmed strike)",
+   "sha256": "935b427b6a1216dc11c429a12f6c0976fc6184245329833f0446c8721be7278c"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|FAR REALM SHARD": {
+   "gap": "needs primitive: rider triggered by a Metamagic option",
+   "sha256": "7ecd4caf58d19b723fe47cf827e112ab45b221213d512afcd79c70978313f076"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|FULMINATING TREATISE": {
+   "gap": "source: no combat rule (spellbook and prepared-spell swaps)",
+   "sha256": "db1733d72e58fa6f25141fb78932124a8722ef14cb465535f870e520d629949f"
+  },
+  "dnd5e_item|Tasha's Cauldron of Everything (5e)|MOON SICKLE": {
+   "gap": "source: bonus depends on the item's rarity (not fixed in the row)",
+   "sha256": "e75b81c43c6b0595e57ba906551bd66a90b1a53a98099232bee35ad2fd9cab0b"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Call the Stars": {
+   "gap": "needs primitive: several attacks or targets from one spell",
+   "sha256": "3475286bb1ae18d0484d030de61d567a53abc92a0134e10a4b76c49d649f782b"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Fire Boon": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "d2f6b3f64e4dd861e72e6c8b0fd2f2a315708633ae0ae39fac60ec4c3cc82374"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Flame Wreath": {
+   "gap": "needs primitive: damage aura",
+   "sha256": "b136e4d59f9a38b10eef433de1c02e8058690f24fc3886d496add3fa9844585a"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Force": {
+   "gap": "needs primitive: Strength saving throw",
+   "sha256": "db5a19e4478c64318086e7eed449904303d7ab72a120169c8699e2b01e5895e4"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Force Boon": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "d5d15e0b3b766e9c6c2bad275769f19fa306b073326714daaade0cda9553024d"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|IcE BOON": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "8b920ca4fe5bd26ea33a3bfdcfebf4916719f56edddfa81e6bb417a2b352f790"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Lightning Boon": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "cd554f442df987dffb071518237fdeafe5082e39fa12eed66f09dfd3fd48b621"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Lightning Whip": {
+   "gap": "needs primitive: conjured weapon over a duration",
+   "sha256": "abc0518e828eac4f95ed8a765b4ef1bdc369cf01d70cf72431ea3ba37e7f56d9"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Lightning Wreath": {
+   "gap": "needs primitive: damage aura",
+   "sha256": "0d8250a1ae6073ba6c77080b454be2da559518f666d491be01837f84cfac39d9"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Necrotic Boon": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "af0c5b0df9c3929083307c90e444c62254e5a95747dcf54b1b26ec8a65821c9a"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Necrotic Wreath": {
+   "gap": "needs primitive: damage aura",
+   "sha256": "b0c9d2b6005f4b98957ef34fb046e44a35ddfc2d3bc071b5c6174fc8069cb97b"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|PsycHIc BOON": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "2d4c60dded475ae92390ab1de4ff40296ccc58e3bbe10ec2285284534c6ddc0d"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Riposte": {
+   "gap": "needs primitive: reaction damage to the attacker",
+   "sha256": "285dc0d7e0b745bf3147f5cdbc6ad5211aaac299a93b17fe8c9124e3db7b4f25"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Saintly Smite": {
+   "gap": "needs primitive: attack damage type radiant",
+   "sha256": "12c7563eecb670580e03ed4d30d4e2655ce36ed140be47296fd5045debbec5f8"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Thunder Boon": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "ba73892ec82285f5f0e2f1d800a275cbd6d88207dde252ea18c49e69882b43ca"
+  },
+  "dnd5e_spell|Mordenkainen's Almanac of Adventurers (5e, 3pp)|Thunder Wreath": {
+   "gap": "needs primitive: damage aura",
+   "sha256": "a91a5895dd4d9aa6dbfdc59329e7136bad0a0334fa0086c2ba8885d51b5ec735"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Blade of Disaster": {
+   "gap": "needs primitive: conjured weapon over a duration",
+   "sha256": "31a149c1962455a4b37c9e963b2ce5aaa187b7d5e045e2b6b1574a4af2d66713"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Spirit Shroud": {
+   "gap": "needs primitive: damage rider on own weapon attacks",
+   "sha256": "ef86635ede2a7b91334ac4972451a162ae5b74a1d9d5db2ee1174f5f5ffd5bf8"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Aberration": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "4b487bfbbd94e9584e6c20df6654d7fc3ddc63d97d7bc529d2aa7be9a9e699fc"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Beast": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "2dc8f7a40e11c6135e04e565b50b03a8edb5e9fa537afbc825fe06b2b5ca11f6"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Celestial": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "1938549d4c6c888505cbc0d9aa3f8af6ffe00fa094cc62854404825c63005cac"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Construct": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "534e8ac6d3053c8695f76ecd2a36a258129d6eaaeca3d87a3d008d1ddfd2e26e"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Elemental": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "c13d5030887215aa5eea215cc4cb390720b82a93ab6cb8d2142cba04efcaabbf"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Fey": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "69e0fcd60b8cd05805508788ca7fe843b2cf7ae829818339a89bd185024a78de"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Fiend": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "ef17c1b9c30ed564b608fd46337b2aafec971225dbe9f96929b88b7d2572fc46"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Shadowspawn": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "1c55ef53837d285c9ae34354af08b1b84b1a9271aa45a3d5c2bd3d2d5798f3d2"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Summon Undead": {
+   "gap": "needs primitive: summoned ally scaled by spell level",
+   "sha256": "bfa0fc540c93bd902ecd60609c2d94d53a0e3a8b60d9d606d87957ca46b97664"
+  },
+  "dnd5e_spell|Tasha's Cauldron of Everything (5e)|Tasha's Caustic Brew": {
+   "gap": "needs primitive: line area",
+   "sha256": "252b8eb3b4e8b13fe8f23f0064a865320548ca2f996839d4ad49db553bd3bf04"
+  }
+ }
+}
