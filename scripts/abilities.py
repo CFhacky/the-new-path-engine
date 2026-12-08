@@ -2893,6 +2893,10 @@ class Turn:
                 break
             if purge_group is not None and e["op"] == "purge":
                 e = dict(e, groups=[purge_group])
+            if e["op"] == "summon":
+                # The record keeps the rule that fired: its spell level sets
+                # the casting's Concentration DC and a dismissal names it.
+                e = dict(e, _rule=name)
             self.effect(i, dict(e, _spent_slot=True) if "opening" in a else e)
         if a.get("fatigue"):
             u["fatigue"] = u.get("fatigue", 0) + a["fatigue"]
