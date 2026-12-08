@@ -98,11 +98,13 @@ def slug(name):
 # (aiming, jamming on 100, Ogryn wielders): leaving them out changes nothing
 # in a fight.
 NO_ENGINE_EFFECT = {"reliable", "inaccurate", "innacurate", "accurate", "ogryn proof"}
+# Qualities a profile carries (abilities.py "primitive": the target's Armour
+# Points doubled unless its armour is Primitive too).
+APPLIED_QUALITIES = {"primitive"}
 QUALITY_GAPS = {
-    "primitive": "needs primitive: armour doubled against Primitive weapons",
-    "tearing": "needs primitive: keep-highest damage dice (Tearing)",
-    "razor sharp": "needs primitive: armour penetration (Pen)",
-    "melta": "needs primitive: armour penetration (Pen)",
+    "tearing": "needs converter: Tearing (drop_lowest) under the idiom table's doubled dice",
+    "razor sharp": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)",
+    "melta": "needs primitive: Penetration doubled at Short Range (Melta)",
     "balanced": "needs primitive: weapon parry modifier",
     "unbalanced": "needs primitive: weapon parry modifier",
     "defensive": "needs primitive: weapon parry modifier",
@@ -136,7 +138,7 @@ QUALITY_GAPS = {
     "holy": "needs primitive: bonus damage against daemons (Holy)",
     "howling": "needs primitive: fear on hit (Howling)",
     "unstable": "needs primitive: variable damage multiplier (Unstable)",
-    "piercing": "needs primitive: armour penetration (Pen)",
+    "piercing": "needs primitive: 40K critical damage (Piercing daemon weapon)",
 }
 
 
@@ -166,15 +168,13 @@ DAMAGE_CELL = re.compile(r"^\s*(\d+)\s*[dD]\s*(\d+)\s*(?:\+\s*(\d+))?\s*([IREX])
 
 def weapon_profile(w):
     """Parsed armoury cells of one weapon: (dice, faces, bonus, ranged,
-    range metres, qualities). Raises Unsupported with the first gap."""
+    range metres, qualities, pen). Raises Unsupported with the first gap."""
     m = DAMAGE_CELL.match(w.get("damage") or "")
     if not m:
         raise Unsupported("source: damage cell not a plain NdM+B type", w.get("damage") or "")
     pen = (w.get("pen") or "").strip()
     if not pen.isdigit():
         raise Unsupported("source: Pen cell not a number", pen)
-    if int(pen):
-        raise Unsupported("needs primitive: armour penetration (Pen)", pen)
     klass = (w.get("weapon_class") or "").casefold()
     ranged = "melee" not in klass
     metres = None
@@ -191,11 +191,21 @@ def weapon_profile(w):
         base = fold(re.sub(r"\s*[\(\[].*", "", q))
         if not base:
             continue
-        if base in NO_ENGINE_EFFECT:
+        if base in NO_ENGINE_EFFECT or base in APPLIED_QUALITIES:
             qualities.append(base)
             continue
         raise Unsupported(QUALITY_GAPS.get(base, "source: weapon quality " + base), q.strip())
-    return int(m[1]), int(m[2]), int(m[3] or 0), ranged, metres, qualities
+    return int(m[1]), int(m[2]), int(m[3] or 0), ranged, metres, qualities, int(pen)
+
+
+def _armour_terms(effect, pen, qualities):
+    """Penetration and Primitive act on the target's Armour Points (the
+    card's "armour"), on the 40K scale: AP and Pen are not doubled by the
+    idiom table, which scales damage only."""
+    if pen:
+        effect["pen"] = int(pen)
+    if "primitive" in qualities:
+        effect["primitive"] = True
 
 
 def compile_weapon(name, *, characteristic, book=None):
@@ -203,16 +213,22 @@ def compile_weapon(name, *, characteristic, book=None):
     (ranged) ``characteristic``. Melee damage is the table damage; the
     wielder's Strength Bonus is the sheet's to add."""
     w = _weapon_record(name, book)
-    dice, faces, bonus, ranged, metres, qualities = weapon_profile(w)
+    dice, faces, bonus, ranged, metres, qualities, pen = weapon_profile(w)
     d, b = idioms.damage(dice, faces, bonus)
     effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b)
     if ranged:
         effect.update(ranged=True, max_range=idioms.feet(metres))
+    _armour_terms(effect, pen, qualities)
     rule = dict(time="main", effects=[effect])
+    if "heavy" in (w.get("weapon_class") or "").casefold():
+        # Fired braced: "once braced the firer cannot move" (Dark Heresy
+        # core, Bracing), so the turn it fires is a full round in place.
+        rule["full_round"] = True
     _validate(rule)
     receipt = dict(source="reference/wh40krp_weapon_index.json", book=w["book"], page=w["page"],
                    sha256=digest(json.dumps(w, sort_keys=True, ensure_ascii=False)),
-                   no_engine_effect=qualities, idiom=FIXTURE_LABEL)
+                   no_engine_effect=[q for q in qualities if q not in APPLIED_QUALITIES],
+                   idiom=FIXTURE_LABEL)
     return rule, receipt
 
 
@@ -249,9 +265,17 @@ def creature_card(entry):
     agb = statblock.bonus(ch.get("ag") or 0,
                           tuple(s["unnatural"]["ag"]) if s["unnatural"].get("ag") else None)
     ap = s.get("armour")
-    if ap is None:
-        ap = 0
-        omitted.append("armour: body armour points not stated in the block, DR from TB only")
+    located = s.get("armour_locations")
+    if located:
+        # Armour Points differ by location: the strike rolls the 40K hit
+        # location (Table 7-7) and the card's DR counts the body's points.
+        ap = located["body"]
+        armour = {"points": dict(located), "table": "40k"}
+    else:
+        if ap is None:
+            ap = 0
+            omitted.append("armour: body armour points not stated in the block, DR from TB only")
+        armour = {"points": ap}
     abilities = {}
     melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
     has_melee = False
@@ -277,10 +301,9 @@ def creature_card(entry):
             has_melee = True
             if len(melee_offsets) > 1:
                 effect["offsets"] = list(melee_offsets)
-        if w.get("pen"):
-            omitted.append(f"{label}: Pen {w['pen']} not applied (needs primitive: armour penetration)")
+        _armour_terms(effect, w.get("pen") or 0, w.get("qualities", []))
         for q in w.get("qualities", []):
-            if q not in NO_ENGINE_EFFECT:
+            if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES:
                 omitted.append(f"{label}: {q} not applied")
         while label in abilities:
             label += " (again)"
@@ -294,9 +317,9 @@ def creature_card(entry):
         sb = statblock.bonus(ch["s"], tuple(s["unnatural"]["s"]) if s["unnatural"].get("s") else None)
         d, b = idioms.damage(1, 5, sb - 3)
         abilities["Unarmed"] = dict(time="main", effects=[dict(
-            op="profile", accuracy=idioms.attack(ch["ws"]), dice=d, bonus=b,
+            op="profile", accuracy=idioms.attack(ch["ws"]), dice=d, bonus=b, primitive=True,
             power_category="unarmed", **({"offsets": list(melee_offsets)} if len(melee_offsets) > 1 else {}))])
-        omitted.append("Unarmed: core 40K unarmed attack added; Primitive not applied")
+        omitted.append("Unarmed: core 40K unarmed attack added (Primitive)")
         has_melee = True
 
     # Melee first, then best expected damage, so a policy taking the first
@@ -330,6 +353,9 @@ def creature_card(entry):
         "ac": idioms.AC,
         "touch": idioms.AC,
         "dr": ap + tb,
+        # Body Armour Points, which Pen and Primitive act on (the TB part
+        # of the DR is untouched).
+        "armour": armour,
         "sr": 0,
         # Parry answers melee when the creature has a melee weapon; Dodge
         # answers everything else (the 40K reactions).

@@ -329,6 +329,55 @@ def armor_damage(raw, dr, ignores_armor, multiplier):
     return min(dr, raw), after, after * multiplier
 
 
+# d100 hit locations as (location, highest roll). 40K Roleplay: Dark Heresy
+# core rulebook Table 7-7 (01-10 head, 11-30 arms, 31-70 body, 71-00 legs);
+# WFRP 2e: Old World Bestiary Table AP-1, the core biped table (01-15 head,
+# 16-55 arms, 56-80 body, 81-00 legs). Right and left limbs share one entry:
+# armour in both systems covers "arms" and "legs" together.
+HIT_LOCATION_TABLES = {
+    "40k": (("head", 10), ("arms", 30), ("body", 70), ("legs", 100)),
+    "wfrp": (("head", 15), ("arms", 55), ("body", 80), ("legs", 100)),
+}
+ARMOUR_LOCATIONS = ("head", "arms", "body", "legs")
+
+
+def location_armour(points, table, roll, pen, primitive_weapon, primitive_armour):
+    """(location, Armour Points standing against the hit, reference points).
+
+    ``points`` is one Armour Points value for every location or a map over
+    ARMOUR_LOCATIONS; a map needs ``table`` and the hit's d100 ``roll``. The
+    reference is what the card's DR already counts (the body's points).
+    Primitive weapons double Armour Points unless the armour is Primitive too;
+    Primitive armour gives half (round up) against other weapons (Dark Heresy
+    core, weapon quality Primitive and "Primitive Armour"). Penetration then
+    reduces the points, never below 0."""
+    backend = _transition_backend.get()
+    if backend:
+        r = backend("location_armour", points=points, table=table, roll=roll, pen=pen,
+                    primitive_weapon=primitive_weapon, primitive_armour=primitive_armour)
+        return r["location"], r["points"], r["reference"]
+    if type(pen) is not int or pen < 0:
+        raise ValueError("invalid penetration")
+    if isinstance(points, dict):
+        if table not in HIT_LOCATION_TABLES or set(points) != set(ARMOUR_LOCATIONS):
+            raise ValueError("invalid location armour")
+        if type(roll) is not int or not 1 <= roll <= 100:
+            raise ValueError("invalid hit location roll")
+        location = next(name for name, top in HIT_LOCATION_TABLES[table] if roll <= top)
+        ap, reference = points[location], points["body"]
+    else:
+        if roll is not None:
+            raise ValueError("uniform armour takes no location roll")
+        location, ap, reference = None, points, points
+    if any(type(x) is not int or x < 0 for x in (ap, reference)):
+        raise ValueError("invalid armour points")
+    if primitive_weapon and not primitive_armour:
+        ap *= 2
+    elif primitive_armour and not primitive_weapon:
+        ap = (ap + 1) // 2
+    return location, max(0, ap - pen), reference
+
+
 def severity_lookup(total: int) -> str:
     total = max(1, min(7, total))
     return SEVERITY_TABLE[total]

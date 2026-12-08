@@ -124,6 +124,31 @@ def body_armour(text):
     return max(found)
 
 
+LOCATION_WORD = re.compile(r"\b(?:(?:right|left)\s+)?(head|arms?|body|legs?)\b", re.I)
+LOCATION_POINTS = re.compile(r"\b(?:(?:right|left)\s+)?(head|arms?|body|legs?)\s*:?\s*(\d+)", re.I)
+ALL_POINTS = re.compile(r"\bAll(?:\s+Locations?)?\s*:?\s*(\d+)|\b(\d+)\s*All\b", re.I)
+
+
+def location_armour(text):
+    """Armour Points by location {head, arms, body, legs} when the Armour
+    field states different values per location, else None (body_armour
+    covers a single value). Every location the text names must carry its
+    own number ("Arms, Body 4" is ambiguous and refused); a location it does
+    not name has 0; several garments keep the best value per location."""
+    if text is None or re.match(r"\s*None\b", text, re.I):
+        return None
+    words = LOCATION_WORD.findall(text)
+    named = LOCATION_POINTS.findall(text)
+    if not named or len(words) != len(named):
+        return None
+    base = max([int(a or b) for a, b in ALL_POINTS.findall(text)] or [0])
+    points = dict(head=base, arms=base, body=base, legs=base)
+    for word, n in named:
+        loc = {"arm": "arms", "leg": "legs"}.get(word.casefold(), word.casefold())
+        points[loc] = max(points[loc], int(n))
+    return points if len(set(points.values())) > 1 else None
+
+
 DAMAGE = re.compile(r"(\d+)\s*[dD]\s*(\d+)\s*(?:([+" + DASHES + r"])\s*(\d+))?\s*[†‡*]*\s*([IREX])?\b")
 PEN = re.compile(r"\bPen(?:etration)?\s*:?\s*(\d+)", re.I)
 RANGE = re.compile(r"(?:^|;|\()\s*(\d+(?:\.\d+)?)\s*m\b")
@@ -268,6 +293,7 @@ def parse(fields, full):
                    (("s", "Strength"), ("t", "Toughness"), ("ag", "Agility"))},
         total_tb=total_tb(full, traits),
         armour=body_armour(armour_text),
+        armour_locations=location_armour(armour_text),
         weapons=weapons(weapon_text),
         dodge=skill_bonus(skills, "Dodge"),
         parry=skill_bonus(skills, "Parry"),

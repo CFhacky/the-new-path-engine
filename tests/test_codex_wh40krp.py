@@ -94,7 +94,12 @@ class StatBlock(unittest.TestCase):
                          dict(op="profile", accuracy=idioms.attack(40), dice="2d10", bonus=6,
                               ranged=True, max_range=328))
         self.assertEqual(card["abilities"]["Knife"]["effects"][0]["offsets"], [0, 0])
-        self.assertTrue(any("Pen 4" in x for x in card["omitted"]))
+        # Pen 4 and the Flak armour's locations reach the card (test_warhammer_primitives).
+        self.assertEqual(card["armour"], {"points": dict(head=0, arms=3, body=4, legs=0),
+                                          "table": "40k"})
+        self.assertFalse(any("Pen" in x for x in card["omitted"]))
+        self.assertEqual(card["abilities"]["Bolt pistol"]["effects"][0]["pen"], 4)
+        self.assertIs(card["abilities"]["Knife"]["effects"][0]["primitive"], True)
         self.assertEqual(card["dodge"], idioms.defense(40))
         self.assertEqual(actor, dict(speed=20))
 
@@ -126,10 +131,10 @@ class Weapons(unittest.TestCase):
                                                   ranged=True, max_range=328))
         self.assertEqual(receipt["no_engine_effect"], ["reliable"])
 
-    def test_pen_is_a_gap(self):
-        with self.assertRaises(c.Unsupported) as e:
-            c.compile_weapon("Boltgun", characteristic=40)
-        self.assertEqual(e.exception.tag, "needs primitive: armour penetration (Pen)")
+    def test_pen_reaches_the_profile(self):
+        rule, receipt = c.compile_weapon("Boltgun", characteristic=40)
+        self.assertEqual(rule["effects"][0]["pen"], 4)
+        self.assertNotIn("primitive", rule["effects"][0])
 
 
 class Rows(unittest.TestCase):

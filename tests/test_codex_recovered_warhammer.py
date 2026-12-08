@@ -50,7 +50,7 @@ class Conversion(unittest.TestCase):
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 59, "wh40krp_armour": 29, "wfrp_gear": 17,
+            "wh40krp_weapon": 176, "wh40krp_armour": 113, "wfrp_gear": 54,
             "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 3})
 
     def test_only_recovered_rows_are_claimed(self):
@@ -81,7 +81,7 @@ class Conversion(unittest.TestCase):
         self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=3,
                                                 multiplier=1)])
         plate = next(x for x in m.rows() if x["name"] == "Full Plate Armour")
-        self.assertEqual(m.compile_row(plate)[0], {"dr": 5})
+        self.assertEqual(m.compile_row(plate)[0], {"dr": 5, "armour": {"points": 5}})
 
     def test_inert_gear_is_described_but_not_converted(self):
         inert = [x for x in m.rows() if x["fam"] == "wh40krp_gear"
@@ -162,6 +162,17 @@ class KernelParity(unittest.TestCase):
     def setUpClass(cls):
         cls.exe = kernel()
         cls.evoker = characters.compile_files([CONTROLS / "evoker.json"])
+        # The target of the weapon fights wears 40K location armour (labelled
+        # fixture: Arms 3, Body 4, Legs 3), so Pen and Primitive act.
+        sheet = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+        sheet.update(dr=sheet.get("dr", 0) + 4, armour=dict(
+            points=dict(head=0, arms=3, body=4, legs=3), table="40k"))
+        path = ROOT / "tests" / "_recovered_armoured.json"
+        try:
+            path.write_text(json.dumps(sheet), encoding="utf8")
+            cls.armoured = characters.compile_files([path])
+        finally:
+            path.unlink(missing_ok=True)
         cls.base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
 
     def fight(self, reports, plans, seed, rounds=3):
@@ -209,14 +220,14 @@ class KernelParity(unittest.TestCase):
                 self.assertTrue(hob["ready"], hob["errors"])
                 for seed in range(2):
                     with self.subTest(weapon=row["name"], book=row["book"], seed=seed):
-                        logs = self.fight([copy.deepcopy(self.evoker), hob],
+                        logs = self.fight([copy.deepcopy(self.armoured), hob],
                                           [{"main": label}, {}], seed)
                         self.assertTrue(any(e.get("ability") == label
                                             for e in logs[0]["events"]), label)
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 69)
+        self.assertEqual(count, 189)
 
     def test_converted_armour_fights_identically(self):
         """The evoker wears each armour (its DR) against the hobgoblin's
@@ -238,7 +249,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 36)
+        self.assertEqual(count, 154)
 
     def test_converted_mutations_fight_identically(self):
         """The hobgoblin bears each converted mutation: its natural attack is

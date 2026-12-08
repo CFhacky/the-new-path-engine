@@ -149,11 +149,14 @@ SB_RANGE = re.compile(r"^SB\s*x\s*(\d+)$", re.I)
 # 40K qualities whose rule concerns only something the engine never models in
 # a profile (aiming bonus, jamming on a natural 100, Ogryn wielders).
 NO_ENGINE_EFFECT = {"reliable", "accurate", "inaccurate", "innacurate", "ogryn proof"}
+# Qualities the profile carries (abilities.py "primitive"; Armour Piercing is
+# Penetration 1, "ignore 1 Armour Point", Old World Armoury p.37).
+APPLIED = {"primitive": ("primitive", True), "armour piercing": ("pen", 1),
+           "tearing": ("drop_lowest", 1), "impact": ("drop_lowest", 1)}
+FORTY_K_ONLY = {"primitive", "tearing"}
 FORTY_K_QUALITY = {
-    "primitive": "needs primitive: target armour doubled against Primitive weapons",
-    "tearing": "needs primitive: keep-highest damage dice (Tearing)",
-    "razor sharp": "needs primitive: armour penetration (Pen)",
-    "melta": "needs primitive: armour penetration (Pen)",
+    "razor sharp": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)",
+    "melta": "needs primitive: Penetration doubled at Short Range (Melta)",
     "balanced": "needs primitive: d100 Parry test modifier",
     "unbalanced": "needs primitive: d100 Parry test modifier",
     "defensive": "needs primitive: d100 Parry test modifier",
@@ -187,15 +190,13 @@ FORTY_K_QUALITY = {
     "holy": "needs primitive: bonus damage against daemons (Holy)",
     "howling": "needs primitive: fear on hit (Howling)",
     "unstable": "needs primitive: variable damage multiplier (Unstable)",
-    "piercing": "needs primitive: armour penetration (Pen)",
+    "piercing": "needs primitive: 40K critical damage (Piercing daemon weapon)",
     "special": "source: weapon rule given only in its text (Special)",
     "smoke": "needs primitive: smoke cloud (Smoke)",
     "haywire": "needs primitive: machine disruption field (Haywire)",
     "living weapon": "needs primitive: living weapon (Living Weapon)",
 }
 WFRP_QUALITY = {
-    "impact": "needs primitive: keep-highest damage dice (Impact)",
-    "armour piercing": "needs primitive: ignore 1 Armour Point (Armour Piercing)",
     "fast": "needs primitive: d100 Parry and Dodge modifier (Fast)",
     "slow": "needs primitive: d100 Parry and Dodge modifier (Slow)",
     "defensive": "needs primitive: d100 Parry test modifier (Defensive)",
@@ -223,7 +224,7 @@ def _quality_names(cell, separator):
 def _split_joined(names, table):
     """Qualities an OCR row ran together with spaces ("flexible shocking")
     are split when every word or word pair is a known quality."""
-    known = set(table) | NO_ENGINE_EFFECT
+    known = set(table) | NO_ENGINE_EFFECT | set(APPLIED)
     out = []
     for q in names:
         if q in known:
@@ -252,6 +253,9 @@ def _check_qualities(names, table):
         if q in NO_ENGINE_EFFECT and table is FORTY_K_QUALITY:
             kept.append(q)
             continue
+        if q in APPLIED and (q in FORTY_K_ONLY) == (table is FORTY_K_QUALITY):
+            kept.append(q)
+            continue
         if q in table:
             raise Unsupported(table[q], q)
         raise Unsupported("source: weapon quality cell not a known quality", q)
@@ -272,7 +276,7 @@ def text_qualities(row):
     """40K qualities named in the entry's table row or class line."""
     block = fold(_entry_block(row))
     found = []
-    for q in sorted(set(FORTY_K_QUALITY) | NO_ENGINE_EFFECT):
+    for q in sorted(set(FORTY_K_QUALITY) | NO_ENGINE_EFFECT | FORTY_K_ONLY):
         if q == "special":
             continue
         if re.search(r"(?<![a-z])" + re.escape(q) + r"(?![a-z])", block):
@@ -295,8 +299,6 @@ def forty_k_weapon(row):
     klass = fold(f.get("weapon_class"))
     if klass in ("vehicle", "mounted"):
         raise Unsupported("needs primitive: vehicle-mounted weapon", klass)
-    if klass == "heavy":
-        raise Unsupported("needs primitive: braced Heavy weapon", klass)
     if "melee" in klass and "thrown" in klass:
         raise Unsupported("needs converter: weapon with both melee and thrown profiles", klass)
     damage = clean(f.get("damage")).replace("†", "")
@@ -308,8 +310,6 @@ def forty_k_weapon(row):
     pen = clean(f.get("pen"))
     if not pen.isdigit():
         raise Unsupported("source: Pen cell not a number", pen)
-    if int(pen):
-        raise Unsupported("needs primitive: armour penetration (Pen)", pen)
     named = _quality_names(f.get("special"), r",\s*")
     # An OCR row can run the weight column and the next table rows into the
     # special cell ("Reliable, 1.5 N/A, Launchers, ..."): no quality name has
@@ -324,8 +324,14 @@ def forty_k_weapon(row):
     missing = [q for q in text_qualities(row) if q not in _split_joined(named, FORTY_K_QUALITY)]
     kept += _check_qualities(missing, FORTY_K_QUALITY)
     bonus = int(m[4] or 0) * (-1 if m[3] == "-" else 1)
+    if "tearing" in kept and int(m[1]) > 1 and fold(row.get("book")).startswith("dark heresy"):
+        # Dark Heresy (1st edition) words Tearing "roll two dice for Damage
+        # and choose the highest", which says nothing for a multi-die weapon.
+        raise Unsupported("source: Tearing on a multi-die weapon (Dark Heresy wording)", damage)
     out = dict(dice=f"{int(m[1])}d{int(m[2])}", bonus=bonus, kept=kept,
-               damage_type=(m[5] or "").upper() or None)
+               damage_type=(m[5] or "").upper() or None, pen=int(pen),
+               primitive="primitive" in kept, braced=klass == "heavy",
+               drop_lowest=int("tearing" in kept))
     rng = clean(f.get("rng"))
     if klass == "melee" or (klass == "exotic" and rng in ("", "-")):
         out.update(ranged=False, strength_bonus=True)
@@ -369,9 +375,11 @@ def wfrp_weapon(row):
     qualities = clean(f.get("qualities"))
     if " or " in qualities:
         raise Unsupported("needs converter: qualities depend on grip (one or two hands)", qualities)
-    _check_qualities(_quality_names(qualities, r";\s*"), WFRP_QUALITY)
     n = int(m[5]) if m[5] else int(m[3] or 0) * (-1 if m[2] == "-" else 1)
-    out = dict(dice="1d10", bonus=n, kept=[], damage_type=None, strength_bonus=bool(m[1]))
+    kept = _check_qualities(_quality_names(qualities, r";\s*"), WFRP_QUALITY)
+    out = dict(dice="1d10", bonus=n, kept=kept, damage_type=None, strength_bonus=bool(m[1]),
+               pen=1 if "armour piercing" in kept else 0, primitive=False, braced=False,
+               drop_lowest=int("impact" in kept))
     rng = clean(f.get("reach_or_range"))
     if not rng:
         out["ranged"] = False
@@ -394,6 +402,12 @@ def _profile(parsed, attack, strength_bonus):
         raise ValueError("explicit attack total and Strength Bonus required")
     bonus = parsed["bonus"] + (strength_bonus if parsed["strength_bonus"] else 0)
     effect = dict(op="profile", accuracy=attack, dice=parsed["dice"], bonus=bonus, multiplier=1)
+    if parsed.get("pen"):
+        effect["pen"] = parsed["pen"]
+    if parsed.get("primitive"):
+        effect["primitive"] = True
+    if parsed.get("drop_lowest"):
+        effect["drop_lowest"] = parsed["drop_lowest"]
     if parsed["ranged"]:
         feet = parsed.get("range_feet")
         if feet is None:  # thrown: SB x N metres, four times for the maximum
@@ -414,13 +428,25 @@ ARMOUR_SIDE_RULE = re.compile(
     r"strength|toughness|instead|except|only)\b", re.I)
 
 
+ONE_LOCATION_EXCEPTION = re.compile(r"^(\d+)\s*\((\d+) on (head|arms|body|legs)\)$", re.I)
+
+
 def _armour(row):
+    """The card's "armour" record (abilities.validate_armour) of an armour
+    row: Armour Points on the locations it covers (0 elsewhere), the hit
+    location table of its system, and the Primitive quality of Primitive
+    armour (40K: half its points, rounded up, against non-Primitive weapons).
+    """
     f = row["f"]
     ap = f.get("armour_points")
+    exception = None
     if isinstance(ap, str):
-        ap = ap.strip()
+        ap = clean(ap)
+        exception = ONE_LOCATION_EXCEPTION.match(ap)
+        if exception:
+            ap = exception[1]
         if not ap.isdigit():
-            raise Unsupported("needs primitive: per-location armour points", ap)
+            raise Unsupported("needs converter: Armour Points cell not one number", ap)
         ap = int(ap)
     if type(ap) is not int:
         raise Unsupported("source: no Armour Points value", repr(ap))
@@ -428,11 +454,11 @@ def _armour(row):
         raise Unsupported("source: Armour Points 0 (utility item)", str(ap))
     locations = clean(f.get("locations")).casefold()
     named = {x for x in re.split(r"[^a-z]+", locations) if x and x != "and"}
-    if named != {"all"} and named != ALL_LOCATIONS:
-        raise Unsupported("needs primitive: per-location armour points (partial coverage)",
+    if named == {"all"}:
+        named = set(ALL_LOCATIONS)
+    if not named or not named <= ALL_LOCATIONS:
+        raise Unsupported("source: armour locations cell not head, arms, body, legs",
                           f.get("locations") or "")
-    if fold(f.get("category")) == "primitive armour":
-        raise Unsupported("needs primitive: Primitive armour halved against non-Primitive weapons")
     if f.get("notes") and not str(f["notes"]).startswith("AP/weight/availability recovered"):
         raise Unsupported("source: armour carries a further rule in its notes")
     if not _in_text(row["name"], row["full"]):
@@ -440,9 +466,33 @@ def _armour(row):
     # Text beyond the table row (a description paragraph) may add a rule:
     # anything naming a test, modifier or exception is not plain Armour Points.
     side = ARMOUR_SIDE_RULE.search(row["full"])
-    if side:
+    primitive = row["fam"] == "wh40krp_armour" and fold(f.get("category")) == "primitive armour"
+    if side and not (primitive and _primitive_armour_text_only(row["full"])):
         raise Unsupported("needs primitive: armour side rule in its text", side[0].casefold())
-    return ap
+    points = {loc: ap if loc in named else 0 for loc in ("head", "arms", "body", "legs")}
+    if exception:
+        points[exception[3].casefold()] = int(exception[2])
+    record = {}
+    if len(set(points.values())) == 1:
+        record["points"] = ap
+    else:
+        record.update(points=points, table="40k" if row["fam"] == "wh40krp_armour" else "wfrp")
+    if primitive:
+        record["primitive"] = True
+    return record
+
+
+def _primitive_armour_text_only(text):
+    """Every side-rule word in a Primitive armour row's text belongs to the
+    Primitive armour rule itself (half protection against other weapons)."""
+    rest = re.sub(r"(?is)primitive[^.]{0,200}?\b(?:half|halved?)\b[^.]*\.?", " ", text)
+    return not ARMOUR_SIDE_RULE.search(rest)
+
+
+def armour_dr(record):
+    """What the card's "dr" counts of an armour record: the body's points."""
+    points = record["points"]
+    return points["body"] if isinstance(points, dict) else points
 
 
 # --------------------------------------------------------------------------
@@ -761,8 +811,16 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1):
         parsed = parse_weapon(row)
         effect = _profile(parsed, attack, strength_bonus)
         rule = dict(time="main", effects=[effect])
+        if parsed.get("braced"):
+            # Heavy weapons fire braced: bracing is a Half Action and "once
+            # braced the firer cannot move" (Dark Heresy core, Bracing), so
+            # the turn it fires is a full round without movement. Unbraced
+            # fire (-30) is not offered.
+            rule["full_round"] = True
         _validate(rule)
-        omitted = ["d100 attack test and hit location", "Righteous Fury (the engine's Fury applies)"]
+        omitted = ["d100 attack test", "Righteous Fury (the engine's Fury applies)"]
+        if parsed.get("braced"):
+            omitted.append("unbraced fire at -30 (the profile always braces)")
         if parsed["ranged"]:
             omitted.append("range-band test modifiers")
             if row["fam"] == "wh40krp_weapon":
@@ -770,7 +828,8 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1):
         return rule, receipt(row, kind="attack", damage_type=parsed["damage_type"],
                              no_engine_effect=parsed["kept"], omitted=omitted)
     if k == "armour":
-        return dict(dr=_armour(row)), receipt(row, kind="armour")
+        record = _armour(row)
+        return dict(dr=armour_dr(record), armour=record), receipt(row, kind="armour")
     if row["fam"] == "wh40krp_forcefield":
         raise Unsupported(forcefield_gap(row))
     raise Unsupported(gear_gap(row))
