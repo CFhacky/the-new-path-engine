@@ -1478,17 +1478,40 @@ impl Turn {
                 Some(effects) if !effects.is_empty() => effects,
                 _ => return unsupported(format!("rule {name} without effects")),
             };
-            // Profiles nested in on_hit and contact are checked like the rule's own.
-            let mut queue: Vec<&Value> = effects.iter().collect();
+            // Effects nested in on_hit, contact and checks are checked like the
+            // rule's own, at abilities.validate_effect's depth.
+            let mut queue: Vec<(&Value, usize)> = effects.iter().map(|e| (e, 0)).collect();
             let mut next = 0;
             while next < queue.len() {
-            let e = queue[next];
+            let (e, depth) = queue[next];
             next += 1;
             let e = match e.as_object() {
                 Some(e) if e.get("op").is_some_and(Value::is_string) => e,
                 _ => return unsupported(format!("effect on {name}")),
             };
-            match e.get("op").and_then(Value::as_str) {
+            let op = e.get("op").and_then(Value::as_str).unwrap_or("");
+            if depth >= 5 {
+                return unsupported(format!("effects nested too deeply on {name}"));
+            }
+            if depth > 0 && matches!(op, "pass" | "reroll" | "replace_ac" | "dodge_ac" | "cancel" | "guard") {
+                return unsupported(format!("nested {op} on {name}"));
+            }
+            match Some(op) {
+                Some("check" | "native_check" | "opposed") => {
+                    let number = |k: &str| e.get(k).is_some_and(is_int);
+                    let ok = e.get("target").map_or(true, |t| t == "self")
+                        && e.get("modifier").map_or(true, is_int)
+                        && match op {
+                            "check" => number("dc"),
+                            "opposed" => number("opponent"),
+                            _ => number("skill"),
+                        };
+                    let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
+                        return unsupported(format!("{op} record on {name}"));
+                    };
+                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    continue;
+                }
                 Some("profile") => {}
                 // Turn::energy refuses a shape it does not resolve when it fires.
                 Some("energy") => continue,
@@ -1532,7 +1555,7 @@ impl Turn {
             for k in ["on_hit", "contact"] {
                 match e.get(k) {
                     None => {}
-                    Some(Value::Array(subs)) => queue.extend(subs.iter()),
+                    Some(Value::Array(subs)) => queue.extend(subs.iter().map(|s| (s, depth + 1))),
                     Some(_) => return unsupported(format!("{k} on {name}")),
                 }
             }
@@ -4583,7 +4606,20 @@ impl Turn {
             }
         };
         if op == "adapt" {
-            return unsupported("adapt effect");
+            // abilities.Turn.effect: the actor reads the foe when the foe's
+            // save succeeds; repeated reads stack.
+            if saved {
+                let Some(group) = e.get("group").and_then(Value::as_str).filter(|g| !g.is_empty()) else {
+                    return unsupported("modifier group");
+                };
+                if matches!(group, "faerie fire" | "invisibility") {
+                    return unsupported(format!("modifier group {group}"));
+                }
+                let mods = self.s["units"][i]["mods"].as_array_mut().expect("validated unit");
+                mods.push(json!({"stat": "defense", "value": 0, "group": group, "until": "encounter", "expiry": 0}));
+            }
+            self.event(json!({"actor": i, "adapted": saved}));
+            return Ok(());
         }
         let half = truthy(e.get("half").unwrap_or(&Value::Null));
         let window = op == "energy" && half && e.get("save") == Some(&json!("ref")) && !self.disabled(j);
@@ -4621,7 +4657,8 @@ impl Turn {
         if !matches!(
             op.as_str(),
             "energy" | "profile" | "mod" | "remove" | "guard" | "replace_ac" | "dodge_ac" | "cancel" | "pass" | "reroll"
-                | "recover" | "purge" | "heal" | "restore" | "concede" | "substitute" | "save_bonus"
+                | "recover" | "purge" | "heal" | "restore" | "concede" | "substitute" | "save_bonus" | "check"
+                | "native_check" | "opposed"
         ) {
             return unsupported(format!("{op} effect"));
         }
@@ -4726,6 +4763,67 @@ impl Turn {
                 self.window.insert("ac".into(), json!(ac + value));
             }
             "concede" => self.s["units"][j]["conceded"] = json!(true),
+            "check" | "native_check" | "opposed" => {
+                // skill_check.check_35e / check_gurps on the turn's dice; the
+                // nested effects run, in order, only on a success.
+                let int = |k: &str| e.get(k).filter(|v| is_int(v)).and_then(Value::as_i64);
+                let modifier = match e.get("modifier") {
+                    None => 0,
+                    Some(_) => int("modifier").ok_or_else(|| Stop::Unsupported(format!("{op} record")))?,
+                };
+                let Some(subs) = e.get("effects").and_then(Value::as_array).cloned() else {
+                    return unsupported(format!("{op} record"));
+                };
+                let result = if op == "native_check" {
+                    let Some(skill) = int("skill") else {
+                        return unsupported(format!("{op} record"));
+                    };
+                    let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
+                    let total: i64 = rolls.iter().sum();
+                    let effective = skill + modifier;
+                    let success = total <= effective;
+                    let margin = effective - total;
+                    let header = format!(
+                        "═══ SKILL CHECK: ability (GURPS) ═══\n3d6 roll: [{}, {}, {}] = {total}  vs target {effective} (skill {modifier:+} applied)\nRESULT: {}",
+                        rolls[0], rolls[1], rolls[2], if success { "SUCCESS" } else { "FAILURE" }
+                    );
+                    json!({"mode": "check", "system": "GURPS", "label": "ability", "skill": skill, "modifier": modifier,
+                           "effective_skill": effective, "roll_3d6": total, "rolls": rolls, "margin": margin,
+                           "success": success,
+                           "critical_success": total <= 4 || (total == 5 && effective >= 15) || (total == 6 && effective >= 16),
+                           "critical_failure": total >= 18 || (total == 17 && effective < 15) || (!success && margin <= -10),
+                           "header": header})
+                } else {
+                    let dc = if op == "check" {
+                        int("dc")
+                    } else {
+                        match int("opponent") {
+                            Some(o) => Some(self.die(20)? + o + 1),
+                            None => None,
+                        }
+                    };
+                    let Some(dc) = dc else {
+                        return unsupported(format!("{op} record"));
+                    };
+                    let roll = self.die(20)?;
+                    let total = roll + modifier;
+                    let success = total >= dc;
+                    let header = format!(
+                        "═══ SKILL CHECK: ability (3.5e) ═══\nd20 roll: {roll} + modifier {modifier:+} = {total}  vs DC {dc}\nRESULT: {}",
+                        if success { "SUCCESS" } else { "FAILURE" }
+                    );
+                    json!({"mode": "check", "system": "3.5e", "label": "ability", "dc": dc, "modifier": modifier,
+                           "roll_d20": roll, "total": total, "success": success, "critical": roll == 20,
+                           "fumble": roll == 1, "header": header})
+                };
+                let success = result["success"] == json!(true);
+                self.event(result);
+                if success {
+                    for sub in &subs {
+                        self.effect(i, sub)?;
+                    }
+                }
+            }
             "profile" => self.profile(i, e, false)?,
             _ => {
                 // mod / remove
