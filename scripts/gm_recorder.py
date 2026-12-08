@@ -270,9 +270,19 @@ def resume_event(db, call, event, digest, steps, state):
                 with db:
                     db.execute("UPDATE events SET state = 'working' WHERE id = ?", (event_id,))
             raise
-        if not str(properties(saved).get("Summary") or "").startswith(f"GM receipt {digest}\n"):
-            return write_receipt(db, event_id, "needs_reconciliation", error="Unexpected Notion receipt")
         url = saved["url"]
+        summary = str(properties(saved).get("Summary") or "")
+        marker = f"GM receipt {digest}"
+        if not summary.startswith(marker + "\n"):
+            # A connector's page view may render a physical newline as HTML.
+            # Confirm the exact plain-text marker on the same row independently.
+            # A literal <br> must never count as proof of a committed event.
+            rendered = summary.startswith(tuple(marker + br for br in ("<br>", "<br/>", "<br />")))
+            saved_id = notion_id(url)
+            verified = existing_log(call, event_id, digest) if rendered and saved_id else None
+            if not verified or notion_id(verified) != saved_id:
+                return write_receipt(db, event_id, "needs_reconciliation", error="Unexpected Notion receipt")
+            url = verified
     with db:
         db.execute("UPDATE events SET state = 'recorded', url = ? WHERE id = ?", (url, event_id))
         db.execute("UPDATE steps SET state = 'journaled' WHERE event_id = ? AND state = 'ledger_only'", (event_id,))
