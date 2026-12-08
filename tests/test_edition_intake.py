@@ -11,13 +11,14 @@ the path itself is exercised. Those values are not a conversion.
 """
 
 import copy
+import json
 import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
-import characters, conversion, kernel_bridge as bridge, roster as r  # noqa: E402
+import characters, conversion, dnd4e_creature_harvest, kernel_bridge as bridge, roster as r  # noqa: E402
 import test_native_translation as nt  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 
@@ -27,7 +28,7 @@ ACTORS = [
     dict(id="X", team="a", position=[0, 0, 0]),
     dict(id="H", team="b", position=[5, 0, 0]),
 ]
-COUNTS = {"5e": 517, "gurps4": 472, "adnd2": 96}
+COUNTS = {"5e": 517, "gurps4": 472, "adnd2": 96, "4e": 64}
 TEST_ONLY_FUSED = dict(
     reviewed=True,
     scope="Test-only fused values. Not a conversion and not a ruling.",
@@ -111,6 +112,61 @@ class EditionIntake(unittest.TestCase):
                 with bridge.native(exe, "replay"):
                     native = bridge.turn(copy.deepcopy(s), {})
                 self.assertEqual(nt.dumps(native), nt.dumps(reference), (edition, seed))
+
+
+class FourthEditionKobold(unittest.TestCase):
+    """One 4e creature from the harvested index to a first kernel turn (line 98)."""
+
+    @classmethod
+    def setUpClass(cls):
+        rows = conversion.index_rows("4e")
+        cls.row = next(x for x in rows if x["name"] == "Kobold Dragonshield")
+        overlay = json.loads((EX / "editions" / "dnd4e-kobold-dragonshield.overlay.json").read_text(encoding="utf8"))
+        cls.compiled = conversion.compile_row("4e", cls.row, overlay)
+        cls.report = conversion.report(cls.compiled)
+        cls.turns = {seed: nt.until_first_turn(cls.compiled, seed) for seed in nt.SEEDS}
+
+    def test_compiles_ready_with_half_level_separated(self):
+        self.assertTrue(self.compiled["ready"], self.compiled["errors"])
+        card = self.compiled["card"]
+        self.assertEqual([card[k] for k in ("hp", "ac", "touch", "bab", "initiative")], [14, 17, 11, 1, 1])
+        self.assertEqual(card["saves"], dict(fort=3, ref=2, will=2))
+        self.assertEqual(card["abilities"]["Short Sword"]["effects"][0]["accuracy"], 3)
+        self.assertIn(self.row["span_sha256"], card["source"])
+
+    def test_report_lists_unread_and_omitted_fields(self):
+        unread = {f["field"] for f in self.report["fields"] if f.get("stage") == "export"}
+        self.assertLessEqual({"melee_power", "melee_dice", "bloodied", "role", "xp"}, unread)
+        self.assertIn("Mob Attack", json.dumps(self.report["unresolved"]))
+
+    def test_first_turn_is_a_declared_action(self):
+        reached = 0
+        for seed, turns in self.turns.items():
+            *_, (_, after, log) = turns
+            if log["actor"] != 0:
+                self.assertEqual(after["winner"], "b", seed)
+                continue
+            reached += 1
+            self.assertFalse(log["skipped"], seed)
+            used = {e["ability"] for e in log["events"] if "ability" in e}
+            self.assertIn("Short Sword", used, seed)
+        self.assertGreaterEqual(reached, len(nt.SEEDS) - 2)
+
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_kernel_takes_the_same_first_turn(self):
+        exe = kernel()
+        for seed, turns in self.turns.items():
+            for state, _, log in turns:
+                s = nt.taped(state, log)
+                reference = r.step(copy.deepcopy(s), {})
+                with bridge.native(exe, "replay"):
+                    native = bridge.turn(copy.deepcopy(s), {})
+                self.assertEqual(nt.dumps(native), nt.dumps(reference), seed)
+
+    @unittest.skipUnless(dnd4e_creature_harvest.CORPUS.exists(), "private 4e text not on this machine")
+    def test_index_matches_a_fresh_harvest_of_the_private_text(self):
+        committed = json.loads((ROOT / "reference" / "dnd4e_creature_index.json").read_text(encoding="utf8"))
+        self.assertEqual(committed["sources"], dnd4e_creature_harvest.harvest())
 
 
 if __name__ == "__main__":

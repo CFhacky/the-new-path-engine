@@ -50,7 +50,7 @@ works offline.
 
 | Input | Role |
 |---|---|
-| `reference/families.json` | canonical registry of all 44 families, their files, explicit accepted-entry paths, systems, and locked counts |
+| `reference/families.json` | canonical registry of all 45 families, their files, explicit accepted-entry paths, systems, and locked counts |
 | `reference/*_index.json` | committed family data (rows carry `[start,end]` spans where available; harvesters may also emit an exact relative source path) |
 | `scripts/spells_srd35.json` | clean SRD 3.5 spell text (Open Game Content) — the 605 SRD core spells |
 | `I:\Sourcebooks\_md`, `_text` | the OCR sources, sliced by each row's line span |

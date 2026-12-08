@@ -517,8 +517,8 @@ Illus. by F. Vohwinkel"""
     assert "Afraid of the dark" not in caption_cleaned
     assert "Illus. by" not in caption_cleaned
     specs = _family_specs()
-    assert len(specs) == 44
-    assert sum(spec["expected_count"] for spec in specs) == 18_352
+    assert len(specs) == 45
+    assert sum(spec["expected_count"] for spec in specs) == 18_416
     assert any(spec["id"] == "teatd_realm"
                and spec["systems"] == ["WH40K Novel"]
                and spec["expected_count"] == 55
@@ -529,7 +529,7 @@ Illus. by F. Vohwinkel"""
     print("selftest: manifest path excludes diagnostic siblings")
     print("selftest: source provenance, OCR aliases, and system aliases inherited")
     print("selftest: psionic page furniture removed from exact spans")
-    print("selftest: 44-family registry totals 18,352 rows (55 TEATD realms)")
+    print("selftest: 45-family registry totals 18,416 rows (55 TEATD realms)")
     print("selftest: PASS")
 
 

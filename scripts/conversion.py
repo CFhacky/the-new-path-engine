@@ -156,6 +156,7 @@ INDEXES = {
     "5e": ("reference/dnd5e_creature_index.json", "sources", "monsters", "dnd5e-creature"),
     "gurps4": ("reference/gurps_creature_index.json", "sources", "creatures", "gurps4-creature"),
     "adnd2": ("reference/ad2e_monster_index.json", None, "monsters", "adnd2-monster"),
+    "4e": ("reference/dnd4e_creature_index.json", "sources", "monsters", "dnd4e-creature"),
 }
 
 

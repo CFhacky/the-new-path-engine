@@ -1,0 +1,344 @@
+{
+ "source": "Rebuilt with 3.5 rules from the 4e index row (Dragon Magazine #385, PDF page 89, span sha256 ea1c904d5b7122ee804e7e5956da50ccf1f5e740a99a10932a475647e82f2f50). The 4e half-level bonus is separated out, as the compiler's 4e notes direct: AC is the 4e AC less half level, and each save is its 4e defense less 10 and half level. Level N is N Hit Dice of d8, maximum at the first and 4 after it, plus Con per die. BAB is 3/4 of level. Initiative and touch AC come from Dex. The short sword is BAB + Str for 1d6 + Str, 19-20 threat. The 4e HP, attack bonus and damage bonus stay source evidence. Not an owner ruling.",
+ "reviewed": true,
+ "scope": "Melee short sword only.",
+ "hp": {
+  "$calc": [
+   "add",
+   8,
+   {
+    "$calc": [
+     "multiply",
+     {
+      "$calc": [
+       "subtract",
+       {
+        "$field": [
+         0,
+         "parameters",
+         "fe_level"
+        ]
+       },
+       1
+      ]
+     },
+     4
+    ]
+   },
+   {
+    "$calc": [
+     "multiply",
+     {
+      "$field": [
+       0,
+       "parameters",
+       "fe_level"
+      ]
+     },
+     {
+      "$calc": [
+       "mod35",
+       {
+        "$field": [
+         0,
+         "attributes",
+         "con"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "max_hp": {
+  "$calc": [
+   "add",
+   8,
+   {
+    "$calc": [
+     "multiply",
+     {
+      "$calc": [
+       "subtract",
+       {
+        "$field": [
+         0,
+         "parameters",
+         "fe_level"
+        ]
+       },
+       1
+      ]
+     },
+     4
+    ]
+   },
+   {
+    "$calc": [
+     "multiply",
+     {
+      "$field": [
+       0,
+       "parameters",
+       "fe_level"
+      ]
+     },
+     {
+      "$calc": [
+       "mod35",
+       {
+        "$field": [
+         0,
+         "attributes",
+         "con"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ac": {
+  "$calc": [
+   "subtract",
+   {
+    "$field": [
+     0,
+     "ac"
+    ]
+   },
+   {
+    "$calc": [
+     "floor_divide",
+     {
+      "$field": [
+       0,
+       "parameters",
+       "fe_level"
+      ]
+     },
+     2
+    ]
+   }
+  ]
+ },
+ "touch": {
+  "$calc": [
+   "add",
+   10,
+   {
+    "$calc": [
+     "mod35",
+     {
+      "$field": [
+       0,
+       "attributes",
+       "dex"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "dr": 0,
+ "sr": 0,
+ "defense": 10,
+ "initiative": {
+  "$calc": [
+   "mod35",
+   {
+    "$field": [
+     0,
+     "attributes",
+     "dex"
+    ]
+   }
+  ]
+ },
+ "bab": {
+  "$calc": [
+   "floor_divide",
+   {
+    "$calc": [
+     "multiply",
+     {
+      "$field": [
+       0,
+       "parameters",
+       "fe_level"
+      ]
+     },
+     3
+    ]
+   },
+   4
+  ]
+ },
+ "saves": {
+  "fort": {
+   "$calc": [
+    "subtract",
+    {
+     "$field": [
+      0,
+      "parameters",
+      "fe_fortitude"
+     ]
+    },
+    {
+     "$calc": [
+      "add",
+      10,
+      {
+       "$calc": [
+        "floor_divide",
+        {
+         "$field": [
+          0,
+          "parameters",
+          "fe_level"
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "ref": {
+   "$calc": [
+    "subtract",
+    {
+     "$field": [
+      0,
+      "parameters",
+      "fe_reflex"
+     ]
+    },
+    {
+     "$calc": [
+      "add",
+      10,
+      {
+       "$calc": [
+        "floor_divide",
+        {
+         "$field": [
+          0,
+          "parameters",
+          "fe_level"
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "will": {
+   "$calc": [
+    "subtract",
+    {
+     "$field": [
+      0,
+      "parameters",
+      "fe_will"
+     ]
+    },
+    {
+     "$calc": [
+      "add",
+      10,
+      {
+       "$calc": [
+        "floor_divide",
+        {
+         "$field": [
+          0,
+          "parameters",
+          "fe_level"
+         ]
+        },
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "abilities": {
+  "Short Sword": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": {
+      "$calc": [
+       "add",
+       {
+        "$calc": [
+         "floor_divide",
+         {
+          "$calc": [
+           "multiply",
+           {
+            "$field": [
+             0,
+             "parameters",
+             "fe_level"
+            ]
+           },
+           3
+          ]
+         },
+         4
+        ]
+       },
+       {
+        "$calc": [
+         "mod35",
+         {
+          "$field": [
+           0,
+           "attributes",
+           "str"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "dice": "1d6",
+     "bonus": {
+      "$calc": [
+       "mod35",
+       {
+        "$field": [
+         0,
+         "attributes",
+         "str"
+        ]
+       }
+      ]
+     },
+     "critical": 19,
+     "power_category": "one_hand"
+    }
+   ]
+  }
+ },
+ "omitted": [
+  "Mob Attack (+1 per adjacent kobold ally): no ally-adjacency trigger is executable",
+  "Trap Sense",
+  "Shifty (minor-action shift)",
+  "Dragonshield Tactics (triggered shift)",
+  "Mark on hit",
+  "Darkvision",
+  "Resist 5 acid"
+ ]
+}
