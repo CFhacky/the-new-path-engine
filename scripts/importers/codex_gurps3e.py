@@ -1,0 +1,541 @@
+"""GURPS 3e Codex rows (creatures, magic items, spells) converted to engine rules.
+
+Source: the owner's private full-text Codex export (engine_data.json, read
+with scripts/rule_sources.exported). The text is never committed. What is
+committed is engine data plus the sha256 of each row's full text:
+
+* data/codex_gurps3e/creatures.json: each GURPS 3e creature stat block parsed
+  by codex_gurps3e_lib/statblock.py (ST, DX, HT, hit points, Dodge, PD, DR,
+  damage dice), or the reason it does not parse (OCR lost a value).
+* data/codex_gurps3e/rules.json: spells and magic items, hand-translated
+  from the text (codex_gurps3e_lib/translate.py), or a named gap.
+
+``python scripts/importers/codex_gurps3e.py --build EXPORT`` regenerates
+both tables from the export. Without the export every function runs from the
+committed tables; ``--verify EXPORT`` checks each table entry's sha256
+against the export.
+
+Creatures become fight cards in the hybrid GURPS shape of
+gcs_gurps.creature_card: hit points, Dodge and DR as printed, each damage
+entry of the block as a profile. Two GURPS 3e rules apply to every creature
+(B 3e; Bestiary 3e): a creature attacks at its DX (attack accuracy is the
+sheets.MARTIAL reference band of DX, gcs_gurps.martial_band), and PD adds to
+every active defense, so the hybrid defense is Dodge + PD. A creature has no
+parry. The d20 values the hybrid engine also needs (AC, touch, initiative,
+saves) use gcs_gurps.FIXTURE, labelled; no GURPS to d20 conversion is
+approved (migration/GM_RULINGS_REQUIRED.md). Fighter names are the creature
+slug plus "-g3".
+
+    python scripts/importers/codex_gurps3e.py             # counts and gaps
+    python scripts/importers/codex_gurps3e.py --markdown  # gap table
+"""
+
+import argparse
+import copy
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from functools import lru_cache
+from pathlib import Path
+
+if __package__:
+    from . import gcs_gurps
+    from .codex_gurps3e_lib import statblock, translate
+else:  # pragma: no cover - script use
+    sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+    import gcs_gurps
+    from codex_gurps3e_lib import statblock, translate
+
+NAME = "codex_gurps3e"
+EDITION = "gurps 3e"
+FAMILIES = {"gurps3e_creature": "creature", "gurps3e_item": "item", "gurps3e_spell": "spell"}
+DATA = Path(__file__).resolve().parent / "data" / "codex_gurps3e"
+CREATURES = DATA / "creatures.json"
+RULES = DATA / "rules.json"
+Unsupported = gcs_gurps.Unsupported
+FIXTURE = gcs_gurps.FIXTURE
+FIXTURE_LABEL = gcs_gurps.FIXTURE_LABEL
+PHYSICAL = {"cut", "cr", "imp", None}
+ENERGY_KIND = {"burn": "fire", "cor": "acid"}
+# Plausibility limits for parsed blocks: a value outside them is OCR damage.
+LIMITS = dict(dodge=15, pd=10, dr=100, dx=30, ht=30)
+
+
+def key(family, book, name):
+    return f"{family}|{book}|{name}"
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+
+
+def _scripts(name):
+    return gcs_gurps._scripts(name)
+
+
+# ---------------------------------------------------------------------------
+# Building the tables from the private export
+# ---------------------------------------------------------------------------
+
+
+def creature_entry(row):
+    """Committed creature record for one export row: numbers only."""
+    p = statblock.parse(row["full"], row.get("f"))
+    entry = dict(sha256=digest(row["full"]), page=row.get("page"))
+    if p["missing"]:
+        entry["gap"] = "source: " + ", ".join(p["missing"]) + " not legible in the stat block (OCR)"
+        return entry
+    for k, limit in LIMITS.items():
+        if p[k] > limit:
+            entry["gap"] = f"source: {k} {p[k]} implausible (OCR)"
+            return entry
+    if p["hp"] < 1 or p["hp"] > 10 * max(p["st"], 1) + 50:
+        entry["gap"] = f"source: hit points {p['hp']} implausible for ST {p['st']} (OCR)"
+        return entry
+    if p["st"] < 1:
+        entry["gap"] = "source: ST 0"
+        return entry
+    entry.update({k: p[k] for k in ("st", "dx", "iq", "ht", "hp", "move", "dodge", "pd", "dr",
+                                    "reach", "hp_from", "damage_from")})
+    entry["attacks"] = p["attacks"]
+    return entry
+
+
+def rule_entry(row):
+    """Committed spell or item record for one export row."""
+    family, name = row["fam"], row["name"]
+    entry = dict(sha256=digest(row["full"]))
+    if family == "gurps3e_spell":
+        spec = translate.SPELLS.get(name)
+        if spec:
+            entry["spell"] = copy.deepcopy(spec)
+            entry["params"] = dict(buff=["skill"], level_buff=["skill", "level"],
+                                   heal=["skill", "energy"]).get(spec["kind"],
+                                                                 ["skill", "energy", "attack"])
+        else:
+            entry["gap"] = translate.spell_gap(name, row.get("f"))
+    else:
+        spec = translate.WEAPONS.get(name)
+        if spec:
+            entry["weapon"] = copy.deepcopy(spec)
+            entry["params"] = ["st", "attack", "usage"]
+        elif name in translate.CASTS:
+            entry["casts"] = copy.deepcopy(translate.CASTS[name])
+            entry["casts"]["translation"] = copy.deepcopy(translate.SPELLS[entry["casts"]["spell"]])
+            entry["params"] = ["energy", "attack"]
+        else:
+            entry["gap"] = translate.item_gap(name)
+    return entry
+
+
+def build(export):
+    rule_sources = _scripts("rule_sources")
+    creatures, rules = {}, {}
+    for row in rule_sources.exported(export):
+        if row.get("fam") not in FAMILIES or not row.get("full"):
+            continue
+        k = key(row["fam"], row.get("book"), row["name"])
+        if row["fam"] == "gurps3e_creature":
+            creatures[k] = creature_entry(row)
+        else:
+            rules[k] = rule_entry(row)
+    DATA.mkdir(parents=True, exist_ok=True)
+    for path, table in ((CREATURES, creatures), (RULES, rules)):
+        path.write_text(json.dumps(table, indent=1, sort_keys=True, ensure_ascii=False) + "\n",
+                        encoding="utf8")
+    tables.cache_clear()
+    return len(creatures), len(rules)
+
+
+def verify(export):
+    """[(key, problem)] for every committed entry whose sha256 does not match
+    the export's full text, or that the export lacks."""
+    rule_sources = _scripts("rule_sources")
+    seen = {}
+    for row in rule_sources.exported(export):
+        if row.get("fam") in FAMILIES and row.get("full"):
+            seen[key(row["fam"], row.get("book"), row["name"])] = digest(row["full"])
+    bad = []
+    creatures, rules = tables()
+    for k, entry in {**creatures, **rules}.items():
+        if k not in seen:
+            bad.append((k, "not in export"))
+        elif seen[k] != entry["sha256"]:
+            bad.append((k, "sha256 differs"))
+    return bad
+
+
+@lru_cache(maxsize=1)
+def tables():
+    load = lambda p: json.loads(p.read_text(encoding="utf8")) if p.exists() else {}  # noqa: E731
+    return load(CREATURES), load(RULES)
+
+
+# ---------------------------------------------------------------------------
+# Creatures
+# ---------------------------------------------------------------------------
+
+
+def creature_record(name, book=None):
+    """(key, entry) for a creature name (any book unless given)."""
+    creatures, _ = tables()
+    found = [(k, e) for k, e in creatures.items()
+             if k.split("|", 2)[2].casefold() == name.casefold()
+             and (book is None or k.split("|", 2)[1] == book)]
+    if not found:
+        raise KeyError("no GURPS 3e creature " + name)
+    return sorted(found)[0]
+
+
+def attack_label(attack):
+    adds = attack["adds"]
+    text = f"{attack['dice']}d" + (f"{adds:+d}" if adds else "")
+    return f"Attack ({text} {attack['type']})" if attack["type"] else f"Attack ({text})"
+
+
+def creature_card(name, *, fused, book=None):
+    """An engine sheet card for a GURPS 3e creature. ``fused`` supplies the
+    d20 values (ac, touch, initiative, saves, accuracy); FIXTURE is the
+    labelled fixture. Raises Unsupported with the gap when it does not parse."""
+    if not isinstance(fused, dict) or set(fused) != set(FIXTURE):
+        raise ValueError("explicit fused d20 values required: " + ", ".join(sorted(FIXTURE)))
+    k, e = creature_record(name, book)
+    if "gap" in e:
+        raise Unsupported(e["gap"])
+    accuracy = (gcs_gurps.martial_band(e["dx"]) if fused["accuracy"] == "martial_band"
+                else int(fused["accuracy"]))
+    abilities, omitted = {}, []
+    for attack in e["attacks"]:
+        effect = dict(op="profile", accuracy=accuracy, dice=f"{attack['dice']}d6",
+                      bonus=attack["adds"])
+        if attack["type"] in ENERGY_KIND:
+            effect["damage_kind"] = ENERGY_KIND[attack["type"]]
+        label = attack_label(attack)
+        while label in abilities:
+            label += " (again)"
+        abilities[label] = dict(time="main", effects=[effect])
+        if attack["type"] in ("cut", "imp"):
+            note = f"{label}: GURPS wounding modifier for {attack['type']} (the hybrid engine applies none)"
+            if note not in omitted:
+                omitted.append(note)
+    if e["damage_from"] == "description":
+        omitted.append("damage read from the description (the stat block prints none)")
+    if e["reach"] and e["reach"].replace(" ", "") not in ("C", "1", "C,1"):
+        omitted.append("reach " + e["reach"])
+    if any(a["dice"] == 1 and a["adds"] < -2 for a in e["attacks"]):
+        omitted.append("GURPS minimum damage of 1 per hit for cutting and impaling")
+    omitted.append("special abilities, poisons and behaviour in the description")
+    defense = e["dodge"] + e["pd"]
+    _, book_name, card_name = k.split("|", 2)
+    if card_name.isupper():
+        card_name = card_name.title()
+    card = {
+        "name": card_name,
+        "system": "35",
+        "status": "GURPS 3e stat block conversion",
+        "source": f"{book_name} p. {e.get('page')} (Codex export sha256 {e['sha256']})",
+        "scope": "GURPS 3e stat block: hit points, Dodge + PD, DR and printed damage; d20 "
+        "values supplied by the caller; everything else is listed under omitted.",
+        "reviewed": False,
+        "hp": e["hp"],
+        "ac": int(fused["ac"]),
+        "touch": int(fused["touch"]),
+        "dr": e["dr"],
+        "sr": 0,
+        "defense": defense,
+        "dodge": defense,
+        "initiative": int(fused["initiative"]),
+        "bab": accuracy,
+        "saves": {kk: int(v) for kk, v in fused["saves"].items()},
+        "abilities": abilities,
+        "omitted": omitted,
+        "notes": [f"GURPS 3e ST {e['st']}, DX {e['dx']}, IQ {e.get('iq')}, HT {e['ht']}, "
+                  f"hit points {e['hp']} ({e['hp_from']}), Move {e.get('move')}, "
+                  f"Dodge {e['dodge']} + PD {e['pd']}, DR {e['dr']}",
+                  "no parry (3e animal): hybrid defense is Dodge + PD",
+                  "ranges printed in the block (ST 18-24) use the low end"],
+    }
+    return card
+
+
+def creature_report(name, *, fused, reviewed=False, book=None):
+    import tempfile
+    characters = _scripts("characters")
+    card = creature_card(name, fused=fused, book=book)
+    card["reviewed"] = reviewed
+    with tempfile.TemporaryDirectory() as folder:
+        p = Path(folder) / "g3-creature.json"
+        p.write_text(json.dumps(card), encoding="utf8")
+        return characters.compile_files([p])
+
+
+BOOK_TAGS = {"GURPS Bestiary (3e)": "b", "GURPS Fantasy Bestiary (3e)": "fb",
+             "GURPS Space Bestiary (3e)": "sb", "GURPS Dinosaurs (3e)": "dino"}
+
+
+@lru_cache(maxsize=1)
+def creature_names():
+    """{fighter name: (creature name, book)} for every creature that converts.
+    A name two books share goes to the first book in key order; the others get
+    the book tag before -g3 (leopard-g3, leopard-dino-g3)."""
+    creatures, _ = tables()
+    out = {}
+    for k in sorted(creatures):
+        if "gap" in creatures[k]:
+            continue
+        _, book, name = k.split("|", 2)
+        fighter = slug(name) + "-g3"
+        if fighter in out:
+            fighter = slug(name) + "-" + BOOK_TAGS.get(book, slug(book)) + "-g3"
+        out.setdefault(fighter, (name, book))
+    return out
+
+
+def fight_sheet(name):
+    """(compiled report, actor settings, notes) for a fighter name from
+    creature_names(), or None. fight.py calls this next to gcs_gurps."""
+    found = creature_names().get(name)
+    if found is None:
+        return None
+    report = creature_report(found[0], book=found[1], fused=dict(FIXTURE), reviewed=True)
+    notes = [FIXTURE_LABEL] + ["left out: " + x for x in report["card"].get("omitted", [])]
+    return report, {}, notes
+
+
+# ---------------------------------------------------------------------------
+# Spells and items
+# ---------------------------------------------------------------------------
+
+
+def _rule_entry(family, name, book=None):
+    _, rules = tables()
+    found = [(k, e) for k, e in rules.items()
+             if k.startswith(family + "|") and k.split("|", 2)[2].casefold() == name.casefold()
+             and (book is None or k.split("|", 2)[1] == book)]
+    if not found:
+        raise KeyError(f"no {family} row {name}")
+    return sorted(found)[0]
+
+
+def validate_rule(rule):
+    """The abilities.py checks a sheet ability gets: fields, window, effects."""
+    abilities = _scripts("abilities")
+    unknown = set(rule) - abilities.KEYS
+    if unknown:
+        raise ValueError("unknown ability field " + str(unknown))
+    if rule["time"] not in abilities.TIMES:
+        raise ValueError("invalid window")
+    if "fatigue" in rule and (type(rule["fatigue"]) is not int or rule["fatigue"] < 0):
+        raise ValueError("invalid fatigue")
+    for e in rule["effects"]:
+        abilities.validate_effect(e, set(rule.get("cost", {})))
+
+
+def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0):
+    """(rule, energy spent, omitted) for one translated spell spec."""
+    if type(skill) is not int:
+        raise ValueError("spell skill required")
+    omitted = list(spec.get("omitted", []))
+    kind = spec["kind"]
+    if kind == "buff":
+        energy = spec["cost"]
+        effects = [dict(op="mod", stat=stat, value=value, until="encounter",
+                        group=f"g3.{slug(name)}.{stat}") for stat, value in spec["mods"]]
+    elif kind == "level_buff":
+        lo, hi = spec["levels"]
+        if type(level) is not int or not lo <= level <= hi:
+            raise ValueError(f"level must be {lo} to {hi}")
+        energy = spec["cost_per_level"] * level
+        effects = [dict(op="mod", stat=spec["stat"], value=level, until="encounter",
+                        group=f"g3.{slug(name)}.{spec['stat']}")]
+    else:
+        lo, hi = spec["energy"]
+        if type(energy) is not int or not lo <= energy <= hi:
+            raise ValueError(f"energy must be {lo} to {hi}")
+        if kind == "heal":
+            effects = [dict(op="heal", value=spec["per"] * energy)]
+        else:
+            dice, adds = spec["per"]
+            effect = dict(op="profile", accuracy=int(attack), dice=f"{dice * energy}d6",
+                          bonus=adds * energy)
+            if spec.get("dtype"):
+                effect["damage_kind"] = spec["dtype"]
+            if kind == "jet":
+                effect.update(ranged=True, max_range=3 * dice * energy)
+            elif kind == "missile":
+                effect.update(ranged=True, max_range=3 * spec["max_yards"])
+            effects = [effect]
+    rule = dict(time="main", manual=True, fatigue=energy,
+                effects=[dict(op="native_check", skill=skill, effects=effects)])
+    validate_rule(rule)
+    return rule, energy, omitted
+
+
+def compile_spell(name, *, skill, energy=None, level=None, attack=0, book=None):
+    """({label: rule}, receipt) for a translated GURPS 3e spell: a 3d6 check
+    against ``skill`` paying ``energy`` (or ``level`` for Shield) as fatigue."""
+    k, entry = _rule_entry("gurps3e_spell", name, book)
+    if "gap" in entry:
+        raise Unsupported(entry["gap"])
+    rule, energy, omitted = spell_rule(name, entry["spell"], skill=skill, energy=energy,
+                                       level=level, attack=attack)
+    _, book_name, row_name = k.split("|", 2)
+    receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                   sha256=entry["sha256"], name=row_name, energy=energy, omitted=omitted)
+    return {row_name: rule}, receipt
+
+
+def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
+    """({label: rule}, receipt) for a translated GURPS 3e magic weapon: the
+    base weapon's GCS damage at the wielder's ST (plus Might), plus Puissance."""
+    k, entry = _rule_entry("gurps3e_item", name, book)
+    if "gap" in entry:
+        raise Unsupported(entry["gap"])
+    _, book_name, row_name = k.split("|", 2)
+    if "casts" in entry:
+        cast = entry["casts"]
+        lo = cast["translation"].get("energy", (1, 1))[0]
+        rule, spent, omitted = spell_rule(cast["spell"], cast["translation"], skill=cast["skill"],
+                                          energy=lo if energy is None else energy, attack=attack)
+        receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                       sha256=entry["sha256"], name=row_name, casts=cast["spell"],
+                       skill=cast["skill"], energy=spent,
+                       omitted=list(cast.get("omitted", [])) + omitted)
+        return {f"{row_name}: {cast['spell']}": rule}, receipt
+    spec = entry["weapon"]
+    path, row = gcs_gurps.find("gear", spec["base"], "GURPS Basic Set", strict_book=True)
+    weapon = gcs_gurps.choose_weapon(row, usage)
+    strength = int(st) + spec.get("might", 0)
+    effect, notes = gcs_gurps.weapon_effect(weapon, st=strength, attack=attack)
+    effect["bonus"] = effect.get("bonus", 0) + spec["puissance"]
+    rule = dict(time="main", effects=[effect])
+    validate_rule(rule)
+    omitted = list(spec.get("omitted", [])) + notes + gcs_gurps.other_modes(row, weapon)
+    if spec.get("accuracy"):
+        omitted.append(f"Accuracy +{spec['accuracy']} to weapon skill (fold into attack)")
+    if spec.get("might"):
+        omitted.append(f"Might +{spec['might']} applied to damage only (ST {st} -> {strength})")
+    receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                   sha256=entry["sha256"], name=row_name, base=gcs_gurps.receipt(path, row),
+                   puissance=spec["puissance"], omitted=omitted)
+    return {row_name: rule}, receipt
+
+
+# ---------------------------------------------------------------------------
+# Codex rows (plug-in contract)
+# ---------------------------------------------------------------------------
+
+SAMPLE = dict(skill=12, energy=1, attack=5, st=10)
+
+
+def convert_row(family, book, name):
+    kind = FAMILIES.get(family)
+    if kind is None:
+        return None
+    base = dict(family=family, kind=kind, name=name, book=book)
+    try:
+        if kind == "creature":
+            card = creature_card(name, fused=FIXTURE, book=book)
+            return dict(base, status="converted", rules=card["abilities"], card=card)
+        if kind == "spell":
+            rules, receipt = compile_spell(name, book=book, skill=SAMPLE["skill"],
+                                           energy=_sample_energy(name, book), level=1,
+                                           attack=SAMPLE["attack"])
+        else:
+            rules, receipt = compile_item(name, book=book, st=SAMPLE["st"],
+                                          attack=SAMPLE["attack"])
+        return dict(base, status="converted", rules=rules, receipt=receipt)
+    except KeyError:
+        return dict(base, status="unsupported", tag="source: no full text in the Codex export")
+    except Unsupported as exc:
+        return dict(base, status="unsupported", tag=exc.tag)
+
+
+def _sample_energy(name, book):
+    _, entry = _rule_entry("gurps3e_spell", name, book)
+    spec = entry.get("spell") or {}
+    return spec["energy"][0] if "energy" in spec else None
+
+
+@lru_cache(maxsize=None)
+def _result(family, book, name):
+    return convert_row(family, book, name)
+
+
+def codex_converted(edition, family, book, name):
+    if edition != EDITION or family not in FAMILIES:
+        return False
+    result = _result(family, book, name)
+    return bool(result) and result["status"] == "converted"
+
+
+def codex_gap(edition, family, book, name):
+    if edition != EDITION or family not in FAMILIES:
+        return None
+    result = _result(family, book, name)
+    return None if result is None or result["status"] == "converted" else result["tag"]
+
+
+def codex_rows():
+    creatures, rules = tables()
+    return tuple(tuple(k.split("|", 2)) for k in sorted({**creatures, **rules}))
+
+
+def convert_codex():
+    return [_result(f, b, n) for f, b, n in codex_rows()]
+
+
+def summary(results):
+    counts = {f: Counter() for f in FAMILIES}
+    for r in results:
+        counts[r["family"]][r["status"]] += 1
+    gaps = Counter(r["tag"] for r in results if r["status"] != "converted")
+    return counts, gaps
+
+
+def markdown(results=None):
+    results = convert_codex() if results is None else results
+    counts, gaps = summary(results)
+    lines = ["| Codex family | Rows with text | Converted |", "|---|---:|---:|"]
+    for family in FAMILIES:
+        c = counts[family]
+        lines.append(f"| {family} | {sum(c.values())} | {c['converted']} |")
+    lines += ["", "| Gap | Rows |", "|---|---:|"]
+    for tag, n in sorted(gaps.items(), key=lambda kv: (-kv[1], kv[0])):
+        lines.append(f"| {tag} | {n} |")
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    p.add_argument("--build", type=Path, metavar="EXPORT", help="regenerate the tables")
+    p.add_argument("--verify", type=Path, metavar="EXPORT", help="check sha256 receipts")
+    p.add_argument("--markdown", action="store_true")
+    args = p.parse_args(argv)
+    if args.build:
+        print("creatures %d, spells and items %d" % build(args.build))
+    if args.verify:
+        bad = verify(args.verify)
+        print(f"{len(bad)} entries differ from the export")
+        for k, why in bad[:20]:
+            print(f"  {k}: {why}")
+        return 1 if bad else 0
+    results = convert_codex()
+    if args.markdown:
+        print(markdown(results))
+    else:
+        counts, gaps = summary(results)
+        print(json.dumps(dict(counts={k: dict(v) for k, v in counts.items()},
+                              gaps=dict(gaps.most_common(25)),
+                              fighters=len(creature_names())), indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
