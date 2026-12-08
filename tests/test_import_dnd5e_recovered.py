@@ -10,6 +10,7 @@ import copy
 import json
 import sys
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +62,15 @@ def converted_rows(family):
         if fam == family and rec._row_result(fam, book, row["name"])[0]:
             out.append(row)
     return out
+
+
+def item_rule(row):
+    """(rule, receipt, pools) of a converted recovered item: the reviewed
+    table's rule, or the weapon idiom's."""
+    if rec.row_key(row) in rec.reviewed().get("rules", {}):
+        return rec.compile_reviewed(row, **rec.SAMPLE)
+    rule, receipt = rec.compile_item(row, **rec.SAMPLE)
+    return rule, receipt, {}
 
 
 class Registration(unittest.TestCase):
@@ -153,13 +163,129 @@ class Parse(unittest.TestCase):
             self.assertEqual(ctx.exception.tag, tag)
 
 
+class OcrReadings(unittest.TestCase):
+    """Score and hit-dice readings through scan damage, on invented lines:
+    a reading counts only when the stat block checks itself."""
+
+    def scores(self, line):
+        row = dict(f={})
+        return rec.scores_from(row, "Speed 30 ft. STR DEX CON INT WIS CHA " + line
+                               + " Skills Stealth +4")
+
+    def test_scores_read_through_scan_damage(self):
+        # '+' scanned as '4' or '#', '(' lost or read as '4', stray marks between.
+        got = self.scores("16 (43) 12(#1) = 1442) 9 (-1) ~ 10(40) 1743)")
+        self.assertEqual(list(got.values()), [16, 12, 14, 9, 10, 17])
+
+    def test_scores_that_disagree_with_their_modifier_are_refused(self):
+        for line in ("16 (+4) 12 (+1) 14 (+2) 9 (-1) 10 (+0) 17 (+3)",   # 16 is +3
+                     "16 (+3) 12 (+1) 14 (+2) 9 (-1) 10 (+0) 17x(+3)",    # foreign mark
+                     "16 (+3) 12 (+1) 14 (+2) 9 (-1) 10 (+0)"):           # five pairs
+            with self.subTest(line=line), self.assertRaises(rec.Unsupported) as ctx:
+                self.scores(line)
+            self.assertEqual(ctx.exception.tag, "source: ability scores not legible (OCR)")
+
+    def test_hit_dice_read_through_scan_damage(self):
+        row = dict(f=dict(size="Large"))
+        for shown in ("9d10 + 18", "9410 + 18", "9010 + 18", "9d 10 + 18"):
+            with self.subTest(shown=shown):
+                self.assertEqual(rec.hit_dice_from(row, f"Hit Points 67 ({shown}) Speed", 67),
+                                 "9d10")
+        for shown, tag in (
+                ("9d10 + 17", "source: hit points disagree with the hit dice (OCR)"),
+                ("9412 + 18", "source: Hit Points line not legible or disagrees with the row"),
+                ("9418 + 18", "source: Hit Points line not legible or disagrees with the row")):
+            with self.subTest(shown=shown), self.assertRaises(rec.Unsupported) as ctx:
+                rec.hit_dice_from(row, f"Hit Points 67 ({shown}) Speed", 67)
+            self.assertEqual(ctx.exception.tag, tag)
+
+
+INVENTED_ITEM = dict(fam="dnd5e_item", book="Invented", name="Test Censer",
+                     f=dict(item_type="Wondrous Item"),
+                     full="Test Censer\nA made-up brass pot that coughs sparks when shaken.")
+
+
+class ReviewedItems(unittest.TestCase):
+    """The reviewed-item path on an invented row and an invented table entry."""
+
+    def setUp(self):
+        self.addCleanup(rec.reviewed.cache_clear)
+        rec.reviewed.cache_clear()
+        self.table = dict(rules={}, gaps={})
+        self.patch = unittest.mock.patch.object(rec, "reviewed", lambda: self.table)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.key = rec.row_key(INVENTED_ITEM)
+        self.sha = rec.text_digest(INVENTED_ITEM)
+
+    def test_blast_rule_binds_and_validates(self):
+        self.table["rules"][self.key] = dict(
+            kind="rule", sha256=self.sha, activation="item", scope="cone", omitted=[],
+            params=[dict(name="dc", input="dc")],
+            pools={"Test Censer": dict(max=2, reset="day")},
+            rule=dict(time="main", cost={"Test Censer": 1}, needs_sight=True, effects=[
+                dict(op="energy", value="2d6", kind="fire", target="other", save="ref",
+                     dc="$dc", half=True, cone=15)]))
+        rule, receipt, pools = rec.compile_reviewed(INVENTED_ITEM, dc=14)
+        self.assertEqual(rule["effects"][0]["dc"], 14)
+        self.assertEqual(pools, {"Test Censer": dict(max=2, reset="day")})
+        for effect in rule["effects"]:
+            validate_effect(effect, set(pools))
+        self.assertEqual(rec._item_result(INVENTED_ITEM), (True, None))
+
+    def test_weapon_and_spell_kinds_reuse_the_srd_compilers(self):
+        self.table["rules"][self.key] = dict(kind="weapon", sha256=self.sha, base="Longsword",
+                                             bonus=1, omitted=["a glow"])
+        rule, receipt, _ = rec.compile_reviewed(INVENTED_ITEM, attack=4, damage_bonus=2)
+        self.assertEqual((rule["effects"][0]["accuracy"], rule["effects"][0]["bonus"],
+                          receipt["base_weapon"]), (5, 3, "Longsword"))
+        self.table["rules"][self.key] = dict(
+            kind="spell", sha256=self.sha, spell="fireball", charges=2,
+            pools={"Test Censer": dict(max=4, reset="day")}, omitted=[])
+        rule, receipt, _ = rec.compile_reviewed(INVENTED_ITEM, dc=15)
+        self.assertEqual((rule["cost"], rule["effects"][0]["dc"]), ({"Test Censer": 2}, 15))
+        self.assertIn("spreads around corners", receipt["omitted"])
+        self.table["rules"][self.key]["spell"] = "magic missile"
+        with self.assertRaises(rec.Unsupported) as ctx:
+            rec.compile_reviewed(INVENTED_ITEM)
+        self.assertEqual(ctx.exception.tag,
+                         "spell from the item: source: delivery only in description")
+
+    def test_changed_text_and_reviewed_gaps(self):
+        self.table["gaps"][self.key] = dict(gap="needs primitive: wall", sha256=self.sha)
+        self.assertEqual(rec._item_result(INVENTED_ITEM), (False, "needs primitive: wall"))
+        changed = dict(INVENTED_ITEM, full=INVENTED_ITEM["full"] + " Twice.")
+        self.assertEqual(rec._item_result(changed), (False, rec.CHANGED))
+        self.table["gaps"].clear()
+        self.table["rules"][self.key] = dict(kind="weapon", sha256=self.sha, base="Club",
+                                             bonus=1, omitted=[])
+        with self.assertRaises(rec.Unsupported) as ctx:
+            rec.compile_reviewed(changed)
+        self.assertEqual(ctx.exception.tag, rec.CHANGED)
+
+    def test_unreviewed_items_name_the_first_idiom(self):
+        for text, gap in (
+                ("It hums softly on a shelf.",
+                 rec.NO_COMBAT),
+                ("Holding it, you have resistance to cold damage.",
+                 "needs primitive: halving damage resistance"),
+                ("You can cast the fireball spell from it (save DC 15).",
+                 "source: spell cast from the item not reviewed (fireball)"),
+                ("You can cast the sleep spell from it; sleepers take no damage.",
+                 "spell from the item: none is a compiled SRD 5.1 damage or healing spell"),
+                ("It summons a helper that makes one attack.",
+                 "source: summoned creature's stat block is not in the entry")):
+            with self.subTest(gap=gap):
+                self.assertEqual(rec.item_gap(dict(INVENTED_ITEM, full=text)), gap)
+
+
 @unittest.skipUnless(PRIVATE, NO_EXPORT)
 class PrivateRows(unittest.TestCase):
     def test_every_recovered_row_converts_or_names_its_gap(self):
         results = rec.results()
         summary = rec.summary(results)
-        self.assertGreaterEqual(summary["dnd5e_creature"]["converted"], 61)
-        self.assertGreaterEqual(summary["dnd5e_item"]["converted"], 4)
+        self.assertGreaterEqual(summary["dnd5e_creature"]["converted"], 74)
+        self.assertGreaterEqual(summary["dnd5e_item"]["converted"], 14)
         for x in results:
             with self.subTest(name=x["name"]):
                 self.assertTrue(x["converted"] or x["gap"])
@@ -182,10 +308,19 @@ class PrivateRows(unittest.TestCase):
                 for effect in rule["effects"]:
                     validate_effect(effect, pools)
         for row in converted_rows("dnd5e_item"):
-            rule, receipt = rec.compile_item(row, **rec.SAMPLE)
-            self.assertTrue(receipt["omitted"])
+            rule, receipt, pools = item_rule(row)
+            self.assertTrue(receipt["omitted"] or receipt["activation"] != "attack", row["name"])
             for effect in rule["effects"]:
-                validate_effect(effect, set())
+                validate_effect(effect, set(pools))
+
+    def test_reviewed_rows_match_the_export(self):
+        table = rec.reviewed()
+        rows = {rec.row_key(r): r for r in rec.recovered_rows().values()}
+        for part in ("rules", "gaps"):
+            for k, entry in table[part].items():
+                with self.subTest(row=k):
+                    self.assertIn(k, rows)
+                    self.assertEqual(entry["sha256"], rec.text_digest(rows[k]))
 
 
 @unittest.skipUnless(PRIVATE, NO_EXPORT)
@@ -245,8 +380,8 @@ class KernelParity(unittest.TestCase):
                     self.assertGreater(used, 0)
                     turns += 1
             monsters += 1
-        self.assertGreaterEqual(monsters, 61)
-        self.assertGreaterEqual(turns, 96)
+        self.assertGreaterEqual(monsters, 74)
+        self.assertGreaterEqual(turns, 110)
 
     def test_converted_weapons_fight_identically(self):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
@@ -255,14 +390,19 @@ class KernelParity(unittest.TestCase):
         count = 0
         try:
             for row in converted_rows("dnd5e_item"):
-                rule, _ = rec.compile_item(row, **rec.SAMPLE)
-                label = "5e recovered weapon"
+                rule, _, pools = item_rule(row)
+                if rule["time"] != "main":
+                    continue  # a worn bonus: compiled in test_converted_entries_validate
+                label = "5e recovered item"
                 sheet = copy.deepcopy(base)
                 sheet["abilities"][label] = rule
+                sheet.setdefault("pools", {}).update(pools)
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 report = characters.compile_files([tmp])
                 self.assertTrue(report["ready"], report["errors"])
                 gap = 10 if rule["effects"][0].get("ranged") else 5
+                if rule["effects"][0].get("op") == "energy":
+                    gap = min(10, rule["effects"][0].get("cone", 10))
                 for seed in range(2):
                     with self.subTest(weapon=row["name"], seed=seed):
                         state = r.start(
@@ -271,7 +411,8 @@ class KernelParity(unittest.TestCase):
                                   living=True,
                                   dodge_override=dict(value=0, label="fixture: no Dodge")),
                              dict(id="Hob", team="b", position=[gap, 0, 0], speed=30,
-                                  standard=["Longsword"])],
+                                  standard=["Longsword"],
+                                  living=bool(rule.get("living_self")))],
                             seed, scoped=True,
                         )
                         state["order"] = [1, 0]
@@ -282,7 +423,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertGreaterEqual(count, 4)
+        self.assertGreaterEqual(count, 12)
 
 
 if __name__ == "__main__":

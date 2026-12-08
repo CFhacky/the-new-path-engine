@@ -26,8 +26,18 @@ What is read, all by anchored patterns that cross-check themselves:
 * weapons: a magic weapon whose base (the row's subtype) is one SRD 5.1 weapon
   and whose text gives exactly one ``+N bonus to attack and damage rolls`` and
   no other damage, becomes that SRD weapon's profile plus N.
+* items read by hand (data/dnd5e_recovered/reviewed.json, numbers and enums
+  only, each with the sha256 of the text read): save-for-half blasts, timed
+  and worn bonuses, an SRD weapon plus a fixed bonus, and SRD 5.1 spells cast
+  from an item's charges through dnd5e.compile_spell. A reviewed row whose
+  text has since changed is a gap until it is read again. Other items get the
+  first fixed 5e item idiom found (ITEM_IDIOMS) as their gap.
 * spells: the gates of dnd5e.compile_spell, read from the row fields and the
-  text. None of the recovered spells clears them; each gets its gap.
+  text, or the reviewed gap. None of the recovered spells clears them.
+* creature stat blocks are read through OCR damage only where the stat block
+  checks itself: an ability score counts only when its printed modifier is
+  its own, and a garbled hit-dice term only when exactly one reading uses the
+  size's die and averages to the row's hit points.
 
 Nothing is inferred from prose beyond these forms. Every other row gets a
 specific per-entry gap.
@@ -38,6 +48,7 @@ Usage:
 
 import argparse
 from collections import Counter
+import copy
 from functools import lru_cache
 import hashlib
 import json
@@ -146,24 +157,100 @@ def average(dice):
     return n * (d + 1) // 2 + bonus
 
 
+SCORE_HEAD = re.compile(r"\bSTR DEX CON INT WIS CHA?\b", re.I)
+SCORE_PAIR = re.compile(r"(\d{1,2}) ?\(([^()\s]{1,4})\)")
+# What may stand between two score pairs on an OCR'd score line: stray
+# punctuation and the odd letter the scanner made of a table rule.
+SCORE_NOISE = re.compile(r"[\s=~?_:.,;*|'`s\-«—]*")
+# A pair whose opening parenthesis the scan lost or read as '4': "1743)".
+SCORE_GLUED = re.compile(r"(\d{2,6})\)")
+
+
+def shown_modifier(score, shown):
+    """True when an OCR'd modifier reads as the modifier of ``score``. The
+    scans print '+' as '4' or '#' and '-' as '?'; a reading counts only when
+    it gives the score's own modifier, so a misread score or modifier fails."""
+    want = base.mod(score)
+    shown = shown.replace("−", "-").replace("–", "-")
+    m = re.fullmatch(r"([+\-#?4]|4\+)?(\d{1,2})", shown)
+    if not m:
+        return False
+    sign, digits = m[1] or "", int(m[2])
+    if sign == "4" and digits > 10:
+        return False
+    if sign in ("-", "?") and want == -digits:
+        return True
+    if sign in ("+", "#", "4", "4+") and want == digits:
+        return True
+    if not sign and want == digits:  # "(0)", or "(43)" read as 4 then 3
+        return True
+    if not sign and len(m[2]) == 2 and m[2][0] == "4" and want == int(m[2][1]):
+        return True
+    return sign == "4" and len(m[2]) == 1 and want == digits
+
+
 def scores_from(row, text):
-    """The six scores: row fields, else the stat-block line when every score
-    agrees with its printed modifier."""
+    """The six scores: row fields, else the stat-block score line, read pair
+    by pair, when every score agrees with its printed modifier and nothing
+    but OCR noise stands between the pairs."""
     f = row["f"]
     if all(short in f for short, _ in SCORE_FIELDS):
         try:
             return {long_: int(f[short]) for short, long_ in SCORE_FIELDS}
         except ValueError:
             raise Unsupported("source: ability score field not a number") from None
-    pairs = re.findall(r"\b(\d{1,2}) ?\(([+\-−]\d{1,2})\)", text)
-    if len(pairs) < 6:
+    head = SCORE_HEAD.search(text)
+    if not head:
         raise Unsupported("source: ability scores not legible (OCR)")
-    out = {}
-    for (score, shown), (_, long_) in zip(pairs[:6], SCORE_FIELDS):
-        if base.mod(score) != int(shown.replace("−", "-")):
+    pos, out = head.end(), {}
+    for _, long_ in SCORE_FIELDS:
+        pos = SCORE_NOISE.match(text, pos).end()
+        m = SCORE_PAIR.match(text, pos)
+        if m and shown_modifier(int(m[1]), m[2]):
+            out[long_], pos = int(m[1]), m.end()
+            continue
+        m = SCORE_GLUED.match(text, pos)
+        readings = set()
+        for n in (1, 2) if m else ():
+            score, rest = m[1][:n], m[1][n:]
+            for shown in {rest, rest[1:] if rest[:1] == "4" else rest}:
+                if shown and shown_modifier(int(score), shown):
+                    readings.add(int(score))
+        if len(readings) != 1:
             raise Unsupported("source: ability scores not legible (OCR)")
-        out[long_] = int(score)
+        out[long_], pos = readings.pop(), m.end()
     return out
+
+
+SIZE_DIE = {"tiny": 4, "small": 6, "medium": 8, "large": 10, "huge": 12, "gargantuan": 20}
+HP_LINE = re.compile(r"Hit Points (\d+) \(([0-9d ]{2,9}?)(?: ?([+-]) ?(\d+))?\)")
+
+
+def hit_dice_from(row, line, hp):
+    """The hit dice of the 'Hit Points N (XdY + Z)' line. An OCR'd dice term
+    ('17420', '8d 10', '608') is read with 'd' restored only when exactly one
+    reading uses the creature's size die and averages to the row's hit
+    points."""
+    m = HP_LINE.search(line)
+    if not m or int(m[1]) != hp:
+        raise Unsupported("source: Hit Points line not legible or disagrees with the row")
+    flat_ = (m[3] + m[4]) if m[3] else ""
+    term = m[2].replace(" ", "")
+    if re.fullmatch(r"\d+d\d+", term):
+        if average(term + flat_) != hp:
+            raise Unsupported("source: hit points disagree with the hit dice (OCR)")
+        return term
+    die = SIZE_DIE.get(str(row["f"].get("size", "")).strip().lower())
+    found = set()
+    for i, ch in enumerate(term):
+        if ch in "40d" and 0 < i < len(term) - 1:
+            n, d = term[:i], term[i + 1:]
+            if d == str(die) and n.isdigit() and int(n) > 0 \
+                    and average(f"{n}d{d}{flat_}") == hp:
+                found.add(f"{n}d{d}")
+    if len(found) != 1:
+        raise Unsupported("source: Hit Points line not legible or disagrees with the row")
+    return found.pop()
 
 
 def listed(text, label):
@@ -307,12 +394,7 @@ def creature_record(row):
     m = re.search(r"Armor Class (\d+)", line)
     if not m or int(m[1]) != ac:
         raise Unsupported("source: Armor Class line disagrees with the row (OCR)")
-    m = re.search(r"Hit Points (\d+) \((\d+)d(\d+)(?: ?([+-]) ?(\d+))?\)", line)
-    if not m or int(m[1]) != hp:
-        raise Unsupported("source: Hit Points line not legible or disagrees with the row")
-    hd = f"{m[2]}d{m[3]}"
-    if average(hd + (m[4] + m[5] if m[4] else "")) != hp:
-        raise Unsupported("source: hit points disagree with the hit dice (OCR)")
+    hd = hit_dice_from(row, line, hp)
     if "cr" not in f:
         raise Unsupported("source: row lacks a challenge rating")
     try:
@@ -482,6 +564,142 @@ def compile_item(row, *, attack, damage_bonus):
     return rule, receipt
 
 
+# Items (and spell gaps) read by hand against the recovered text. data/dnd5e_recovered/reviewed.json
+# holds, per row, only numbers, enums, SRD names and short labels of what the
+# rule leaves out, with the sha256 of the text that was read. Three kinds:
+#   rule:   an abilities.py rule in the codex_other_editions rules.json shape
+#           (params bound from the sheet inputs by the same param_value);
+#   weapon: an SRD 5.1 weapon plus a fixed magic bonus (base.compile_weapon);
+#   spell:  an SRD 5.1 spell cast from the item's charges (base.compile_spell),
+#           so the spell's own gates and reviewed omissions apply.
+# "gaps" names the reason a reviewed row does not convert.
+DATA = Path(__file__).resolve().parent / "data" / "dnd5e_recovered"
+CHANGED = "source: recovered text changed since the row was reviewed"
+
+
+@lru_cache(maxsize=1)
+def reviewed():
+    path = DATA / "reviewed.json"
+    return json.loads(path.read_text(encoding="utf8")) if path.is_file() else {}
+
+
+def row_key(row):
+    return f"{row['fam']}|{row.get('book')}|{row['name']}"
+
+
+def compile_reviewed(row, **given):
+    """(rule, receipt, pools) for a hand-reviewed item row. ``given`` holds
+    sheet inputs (attack, damage_bonus, level, mod, dc); missing ones take the
+    codex_other_editions SAMPLE."""
+    from abilities import bind
+    from scripts.importers import codex_other_editions as coe
+
+    entry = reviewed().get("rules", {}).get(row_key(row))
+    if entry is None:
+        raise KeyError("no reviewed recovered item " + row_key(row))
+    if entry["sha256"] != text_digest(row):
+        raise Unsupported(CHANGED)
+    inputs = dict(coe.SAMPLE)
+    for k, v in given.items():
+        lo, hi = coe.LIMITS[k]
+        if type(v) is not int or not lo <= v <= hi:
+            raise ValueError(f"invalid {k} {v!r}")
+        inputs[k] = v
+    receipt = dict(name=row["name"], book=row.get("book"), source=provenance(row),
+                   omitted=list(entry["omitted"]))
+    if entry["kind"] == "weapon":
+        n = entry["bonus"]
+        rule, base_receipt = base.compile_weapon(
+            entry["base"], attack=inputs["attack"] + n,
+            damage_bonus=inputs["damage_bonus"] + n)
+        receipt.update(base_weapon=base_receipt["name"], magic_bonus=n,
+                       activation="attack", scope=base_receipt["scope"])
+        return rule, receipt, {}
+    pools = copy.deepcopy(entry.get("pools", {}))
+    if entry["kind"] == "spell":
+        (pool,) = pools
+        args = dict(cost={pool: entry["charges"]}, level=inputs["level"])
+        if "slot_level" in entry:
+            args["slot_level"] = entry["slot_level"]
+        spell_row = base.records("Spells")[key(entry["spell"])]
+        if spell_row.get("attack_type"):
+            args["attack"] = entry.get("attack", inputs["attack"])
+        if spell_row.get("dc") and spell_row.get("damage"):
+            args["dc"] = entry.get("dc", inputs["dc"])
+        if spell_row.get("heal_at_slot_level"):
+            args["mod"] = inputs["mod"]
+        try:
+            rule, spell_receipt = base.compile_spell(entry["spell"], **args)
+        except Unsupported as exc:
+            raise Unsupported("spell from the item: " + exc.tag, exc.detail) from None
+        receipt.update(spell=spell_receipt["name"], activation="item",
+                       scope=spell_receipt["scope"],
+                       omitted=spell_receipt["omitted"] + receipt["omitted"])
+        return rule, receipt, pools
+    params = {p["name"]: coe.param_value(p, inputs) for p in entry["params"]}
+    rule = bind(copy.deepcopy(entry["rule"]), params)
+    receipt.update(activation=entry["activation"], scope=entry["scope"])
+    return rule, receipt, pools
+
+
+def reviewed_gap(row):
+    """The reviewed reason a row does not convert, or None if not reviewed."""
+    entry = reviewed().get("gaps", {}).get(row_key(row))
+    if entry is None:
+        return None
+    return entry["gap"] if entry["sha256"] == text_digest(row) else CHANGED
+
+
+COMBAT_TERMS = re.compile(r"\d+d\d+|\bdamage\b|\battack\b|\bsaving throw\b|\bAC\b|"
+                          r"\bArmor Class\b|\bhit points\b|\bresistance\b|\bimmun|"
+                          r"\bDC \d|\bcast\b", re.I)
+NO_COMBAT = "source: no combat rule in the text (no damage, attack, save, AC, hit points or spell)"
+
+
+# Unreviewed items, in order: the first idiom found names the gap. Each is a
+# fixed phrase of the 5e item template, not an interpretation of the prose.
+ITEM_IDIOMS = (
+    (re.compile(r"bonus to (?:your )?spell attack rolls|saving throw DCs? of your", re.I),
+     "needs primitive: bonus to the bearer's spell attack rolls and save DC"),
+    (re.compile(r"\bsummons?\b", re.I),
+     "source: summoned creature's stat block is not in the entry"),
+    (re.compile(r"\bcast (?:the |one of the following )?", re.I), None),  # spells: below
+    (re.compile(r"\bresistance to\b", re.I), "needs primitive: halving damage resistance"),
+    (re.compile(r"\b(?:dis)?advantage\b", re.I), "needs primitive: advantage or disadvantage"),
+)
+
+
+def item_gap(row):
+    """Why an item row that is neither converted nor reviewed has no rule."""
+    text = flat(row["full"])
+    if not COMBAT_TERMS.search(text):
+        return NO_COMBAT
+    kind = str(row["f"].get("item_type") or "").strip()
+    if kind in ("Weapon", "Armor"):
+        try:
+            compile_item(row, **SAMPLE)
+        except Unsupported as exc:
+            return exc.tag
+        return None
+    for pattern, gap in ITEM_IDIOMS:
+        if not pattern.search(text):
+            continue
+        if gap:
+            return gap
+        # A spell the importer compiles (dnd5e.SPELL_OMITTED) would make the
+        # row convertible: say so rather than hide it under a missing primitive.
+        named = [s for s in base.SPELL_OMITTED
+                 if re.search(r"(?<!mass )\b" + re.escape(s) + r"\b", text, re.I)]
+        return ("source: spell cast from the item not reviewed (" + ", ".join(named) + ")"
+                if named else
+                "spell from the item: none is a compiled SRD 5.1 damage or healing spell")
+    try:
+        compile_item(row, **SAMPLE)
+    except Unsupported as exc:
+        return exc.tag
+    return None
+
+
 # --------------------------------------------------------------------------
 # Spells
 # --------------------------------------------------------------------------
@@ -514,6 +732,24 @@ def spell_gap(row):
 SAMPLE = dict(attack=5, damage_bonus=2)
 
 
+def _item_result(row):
+    from scripts.importers import codex_other_editions as coe
+
+    if row_key(row) in reviewed().get("rules", {}):
+        rule, _, pools = compile_reviewed(row)
+        try:
+            coe.validate_rule(rule, pools)
+        except (ValueError, KeyError, TypeError) as exc:
+            return False, "rule does not validate: " + str(exc)
+        return True, None
+    gap = reviewed_gap(row) or item_gap(row)
+    if gap:
+        return False, gap
+    rule, _ = compile_item(row, **SAMPLE)
+    base._validate(rule)
+    return True, None
+
+
 @lru_cache(maxsize=None)
 def _row_result(family, book, name):
     row = recovered_rows().get((family, book, key(name)))
@@ -526,10 +762,8 @@ def _row_result(family, book, name):
                 return False, "compile error: " + "; ".join(report["errors"])
             return True, None
         if family == "dnd5e_item":
-            rule, _ = compile_item(row, **SAMPLE)
-            base._validate(rule)
-            return True, None
-        return False, spell_gap(row)
+            return _item_result(row)
+        return False, reviewed_gap(row) or spell_gap(row)
     except Unsupported as exc:
         return False, exc.tag
 
