@@ -151,6 +151,7 @@ const UNIT_KEYS: &[&str] = &[
     "observed_immunity",
     "assessed",
     "dodge_override",
+    "ongoing",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -245,9 +246,9 @@ const PROVOKING: [&str; 6] = [
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// skill_check.ACTIONS_TABLE["_source"].
 const ACTION_SOURCE: &str = "PH p.133-160";
-const ACTOR_KEYS: [&str; 34] =
+const ACTOR_KEYS: [&str; 35] =
     ["regeneration", "regen_start", "shared_hp", "shared_pools", "arrival", "exit", "fly", "lethal_bindings", "disarm_profiles", "disarm_size", "counter_disarm", "languages", "living", "darkvision", "shadow_step", "dodge_target", "omitted_lethal_triggers", "fields",
-     "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override"];
+     "mobility", "ranges", "requires_ground", "tumble", "reach", "id", "team", "position", "speed", "spells", "standard", "opportunity", "flat_footed", "summoned_by", "sheet", "dodge_override", "sustain"];
 /// Every declaration key the roster accepts (roster.py `run`).
 const DECLARATIONS: [&str; 23] = [
     "toward",
@@ -1006,6 +1007,19 @@ impl Turn {
             {
                 return unsupported("actor record");
             }
+            // roster.start: a sustained spell's rounds, range, caster level and effects.
+            if !a.get("sustain").map_or(true, |v| {
+                table(v, &|x: &Value| {
+                    let whole = |k: &str, min: i64| x.get(k).is_some_and(|n| is_int(n) && n.as_i64().is_some_and(|n| n >= min));
+                    x.is_object()
+                        && whole("rounds", 1)
+                        && whole("range", 0)
+                        && (x.get("cl").is_none() || whole("cl", 0))
+                        && x.get("effects").is_some_and(Value::is_array)
+                })
+            }) {
+                return unsupported("sustain record");
+            }
             if !a.get("standard").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
                 return unsupported("standard actions");
             }
@@ -1155,6 +1169,25 @@ impl Turn {
         }
         for (k, unit) in state["units"].as_array().into_iter().flatten().enumerate() {
             Self::check_unit(unit)?;
+            // roster.Turn.begin_effects: each sustained spell still running,
+            // in the order it is resumed at the caster's turn start.
+            if let Some(ongoing) = unit.get("ongoing") {
+                let count = state["actors"].as_array().map_or(0, Vec::len) as u64;
+                let sustain = &state["actors"][k]["sustain"];
+                let ok = ongoing.as_array().is_some_and(|l| {
+                    l.iter().all(|x| {
+                        x.as_object().is_some_and(|x| {
+                            x.len() == 3
+                                && x.get("name").and_then(Value::as_str).is_some_and(|n| sustain.get(n).is_some())
+                                && x.get("target").and_then(Value::as_u64).is_some_and(|j| j < count)
+                                && x.get("left").is_some_and(|n| is_int(n) && n.as_i64().is_some_and(|n| n >= 1))
+                        })
+                    })
+                });
+                if !ok {
+                    return unsupported("ongoing record");
+                }
+            }
             let pools = sh[k]["card"]["pools"].as_object();
             let left = unit["left"].as_object();
             if pools.map(|p| p.keys().collect::<Vec<_>>()) != left.map(|l| l.keys().collect::<Vec<_>>()) {
@@ -1199,6 +1232,17 @@ impl Turn {
             let rules = &sh[k]["rules"];
             if state["actors"][k].get("requires_ground").and_then(Value::as_object).is_some_and(|g| g.keys().any(|r| rules.get(r).is_none())) {
                 return unsupported("requires_ground names an unknown rule");
+            }
+            // roster.start: a sustained spell is a scene ability cast as an
+            // action, and its effects are checked like a rule's.
+            if let Some(sustain) = state["actors"][k].get("sustain").and_then(Value::as_object) {
+                let pools = sh[k]["card"]["pools"].as_object().cloned().unwrap_or_default();
+                for (name, x) in sustain {
+                    if !rules.get(name).is_some_and(|r| matches!(r["time"].as_str(), Some("main" | "swift"))) {
+                        return unsupported("sustain record");
+                    }
+                    Self::check_effects(x["effects"].as_array().expect("checked sustain effects"), &pools, name)?;
+                }
             }
         }
         if !state.get("fall_policy").map_or(true, |p| matches!(p.as_str(), Some("physical_d6" | "safe"))) {
@@ -1478,7 +1522,14 @@ impl Turn {
                 Some(effects) if !effects.is_empty() => effects,
                 _ => return unsupported(format!("rule {name} without effects")),
             };
-            // Profiles nested in on_hit and contact are checked like the rule's own.
+            Self::check_effects(effects, pools, name)?;
+        }
+        Ok(())
+    }
+
+    /// abilities.validate_effect over one effect list (a rule's, or a
+    /// sustained spell's, roster.start): nested profiles are checked like the list's own.
+    fn check_effects(effects: &[Value], pools: &Map<String, Value>, name: &str) -> R<()> {
             let mut queue: Vec<&Value> = effects.iter().collect();
             let mut next = 0;
             while next < queue.len() {
@@ -1555,7 +1606,6 @@ impl Turn {
                 return unsupported(format!("profile numbers on {name}"));
             }
             }
-        }
         Ok(())
     }
 
@@ -2484,6 +2534,36 @@ impl Turn {
             };
             self.s["units"][i]["power_attack"] = declared.clone();
             self.event(json!({"actor": i, "power_attack_declaration": declared, "source": receipt}));
+        }
+        // roster.Turn.start_effects: each sustained spell resumes on its
+        // target; one out of range or sight still spends its round. The
+        // survivors are queued again one by one, after anything cast meanwhile.
+        let pending = self.s["units"][i].as_object_mut().and_then(|u| u.remove("ongoing"));
+        for entry in pending.and_then(|p| p.as_array().cloned()).unwrap_or_default() {
+            let j = entry["target"].as_u64().expect("checked ongoing target") as usize;
+            if !self.present(i) || !self.present(j) {
+                continue;
+            }
+            self.bind(i, j);
+            let name = entry["name"].as_str().expect("checked ongoing name").to_string();
+            let spec = self.s["actors"][i]["sustain"][name.as_str()].clone();
+            let range = spec["range"].as_f64().expect("checked sustain range");
+            // No supported state has zones (terrain.clear) and every present
+            // creature is seen (roster.Turn.sees).
+            if self.distance(i) <= range && (!crate::turn::truthy(spec.get("sight").unwrap_or(&Value::Null)) || self.sees(i, j)) {
+                self.event(json!({"actor": i, "ongoing": name, "target": j}));
+                for e in spec["effects"].as_array().cloned().unwrap_or_default() {
+                    if self.present(j) && !self.done() {
+                        self.effect(i, &e)?;
+                    }
+                }
+            }
+            let left = entry["left"].as_i64().expect("checked ongoing rounds") - 1;
+            if left != 0 && self.present(j) {
+                let unit = self.s["units"][i].as_object_mut().expect("validated unit");
+                let ongoing = unit.entry("ongoing").or_insert_with(|| json!([]));
+                ongoing.as_array_mut().expect("kernel ongoing list").push(json!({"name": name, "target": j, "left": left}));
+            }
         }
         self.target = None;
         // A held grapple pulses at the holder's turn start, or ends.
@@ -3693,6 +3773,11 @@ impl Turn {
         if self.rule(k, name).get("living_self") == Some(&json!(true)) && self.s["actors"][k].get("living") != Some(&json!(true)) {
             return no("requires a living caster");
         }
+        // roster.Turn.eligible: a sustained spell is cast within its range.
+        let sustained = self.s["actors"][k].get("sustain").and_then(|x| x.get(name)).map(|x| x["range"].as_f64().unwrap_or(0.0));
+        if sustained.is_some_and(|range| self.distance(k) > range) {
+            return no("sustain range");
+        }
         // requires_ground: no supported state has ground tags (zones), so a
         // tagged rule is always out of terrain.
         if self.s["actors"][k].get("requires_ground").and_then(|g| g.get(name)).is_some_and(truthy) {
@@ -3707,7 +3792,7 @@ impl Turn {
             let hostile = effects.iter().any(|e| e["target"] == "other" || matches!(e["op"].as_str(), Some("profile" | "guard")));
             let fielded = self.s["actors"][k].get("fields").and_then(|f| f.get(name)).and_then(|f| f.get("target")).is_some_and(truthy);
             let ordinary = matches!(rule["time"].as_str(), Some("swift" | "main" | "start" | "end"));
-            if hostile || fielded || !ordinary || !self.self_actions {
+            if hostile || sustained.is_some() || fielded || !ordinary || !self.self_actions {
                 return no("requires opponent");
             }
         }
@@ -4301,6 +4386,36 @@ impl Turn {
         }
         let cost = rule.get("cost").cloned().unwrap_or(json!({}));
         self.event(json!({"actor": k, "ability": name, "time": window, "cost": cost}));
+        // roster.Turn.begin_effects: a sustained spell rolls past spell
+        // resistance, then keeps running for its remaining rounds. A failed
+        // roll ends the ability with its costs paid.
+        if let Some(spec) = self.s["actors"][k].get("sustain").and_then(|x| x.get(&name)).cloned() {
+            let Some(j) = self.other(k) else {
+                return unsupported("sustained spell without a target");
+            };
+            if let Some(cl) = spec.get("cl") {
+                let mut face = self.die(20)?;
+                if self.mod_sum(k, "sovereignty") != 0 {
+                    face = face.max(self.die(20)?);
+                }
+                let sr = self.sheets[j]["card"].get("sr").cloned().unwrap_or(json!(0));
+                let Some(target) = sr.as_i64() else {
+                    return unsupported("spell resistance");
+                };
+                let level = cl.as_i64().expect("checked caster level");
+                self.event(json!({"actor": k, "spell": name, "roll": face, "cl": cl, "sr": sr}));
+                let pierced = self.op("d20_check", json!({"raw": face, "total": face + level, "target": target, "natural": false}))?;
+                if pierced != json!(true) {
+                    return Ok(true);
+                }
+            }
+            let rounds = spec["rounds"].as_i64().expect("checked rounds");
+            if rounds > 1 {
+                let unit = self.s["units"][k].as_object_mut().expect("validated unit");
+                let ongoing = unit.entry("ongoing").or_insert_with(|| json!([]));
+                ongoing.as_array_mut().expect("checked ongoing").push(json!({"name": name, "target": j, "left": rounds - 1}));
+            }
+        }
         self.depth += 1;
         let forms = rule.get("forms").and_then(Value::as_array).cloned();
         let selected = self.selected_purge_group(k, &name);
