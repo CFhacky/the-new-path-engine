@@ -2,7 +2,7 @@
 
 No decision here changes a sheet. Check current ratifications before escalating any surviving conflict.
 
-The owner answered every open item on 7 December 2026 (sections below). Still with the owner: whether Assertion, storm Balor and storm Wave come from the body or the blade ([below](#storm-form-through-disarm-7-december-2026)).
+The owner answered every open item on 7 December 2026 (sections below). The owner ruled on 8 December 2026 that Assertion, storm Balor and storm Wave come from the body ([below](#body-sourced-storm-abilities-8-december-2026)).
 
 Opened 8 December 2026: what the roster turn should do with the fused_round declarations it refuses ([below](#legacy-combat-runners-on-the-roster-8-december-2026)).
 
@@ -99,7 +99,18 @@ Owner rulings: Punishing Stance's +1d6 "exclude", and substituted damage on a cr
 
 ### Storm Form through disarm (7 December 2026)
 
-Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. The owner named the source ("stormform is from the stormheart node"). The dated sheet lists Storm Form under the Stormheart Node as a free toggle, "Sustained at will, no Fatigue cost" (receipt: "Arik level-20 sheet: Storm Form sustained at will", sha256 `4c944102258ef3e77cfba043549bbfd63d83769e6bd9d7ffd792d4c40a79520b`, the exact UTF-8 claim text), so it has no duration: it lasts until Arik ends it, impairment or the end of the encounter, as the engine already models. The owner then ruled that the surface fixture follows the pit ("1 yes"): its Storm Form now drops to `storm talons` on a disarm instead of monk, with the same Talon routines, Perfect Parry, response and Sovereign as touch attacks carrying Storm Form's +6d6 lightning (`tests/test_surface.py`, `test_storm_form_persists_through_disarm`). Not yet settled: whether Assertion, storm Balor and storm Wave come from the body or the blade.
+Owner ruling: "yes". The body form persists while Tempest drops: the pit maps `storm` disarmed to `storm talons`, blade routines stop, and retrieval returns to `storm`. The owner named the source ("stormform is from the stormheart node"). The dated sheet lists Storm Form under the Stormheart Node as a free toggle, "Sustained at will, no Fatigue cost" (receipt: "Arik level-20 sheet: Storm Form sustained at will", sha256 `4c944102258ef3e77cfba043549bbfd63d83769e6bd9d7ffd792d4c40a79520b`, the exact UTF-8 claim text), so it has no duration: it lasts until Arik ends it, impairment or the end of the encounter, as the engine already models. The owner then ruled that the surface fixture follows the pit ("1 yes"): its Storm Form now drops to `storm talons` on a disarm instead of monk, with the same Talon routines, Perfect Parry, response and Sovereign as touch attacks carrying Storm Form's +6d6 lightning (`tests/test_surface.py`, `test_storm_form_persists_through_disarm`). Settled on 8 December 2026: Assertion, storm Balor and storm Wave come from the body ([below](#body-sourced-storm-abilities-8-december-2026)).
+
+### Body-sourced storm abilities (8 December 2026)
+
+Owner ruling, 8 December 2026, relayed to this work by the coordinating session (the owner's verbatim words are still to be recorded here): Assertion, storm Balor and storm Wave come from Arik's body, not the blade. A disarm or the loss of Tempest must not remove them.
+
+Implementation (`examples/characters/surface.py`, `examples/characters/pit.py`). These are implementation choices under the ruling, not further owner rulings:
+
+* **Assertion.** It runs in `storm talons`, the Storm Form left by a disarm. The pit's layered Assertion and the surface `command` fixture's Cosmic Assertion add `storm talons` to their forms. The pit's measured and bound Assertion already had no form gate.
+* **storm Balor and storm Wave.** No blade is in hand after a disarm, so `storm talons Balor` and `storm talons Wave (one action)` keep each ability's cost, requirement and attack count and swing the Talons. These are the same Talon packets as the `storm talons` routine, response and Sovereign of the 7 December disarm ruling: touch attacks with Storm Form's +6d6 lightning and the Talons' Stunning Fist declaration. `storm Balor` and `storm Wave (one action)` remain the blade-form versions.
+* The kernel turn reads these from the cards, so no Rust change was needed. `tests/test_body_storm.py` checks the gating, and checks that the reference and kernel turns resolve the Talon Balor and Wave identically on the same dice. `tests/test_arik_abilities_live.py` adds a legal and a rejected live case for each, and `migration/ARIK_ABILITIES.md` is regenerated.
+* No other rule changed. Abyssal Sovereignty and Dream Knowledge stay gated to `storm` and `tempest`. A Dream Knowledge effect set before the disarm still meets the Talon Balor's requirement.
 
 ### Ready (7 December 2026)
 

@@ -206,7 +206,8 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
         "opponent_end", command, cost={"command": 1, "sovereign": 2}, fatigue=1, manual=public
     )
     if mode == "layered":
-        aa["Assertion"]["forms"] = ["storm", "tempest"]
+        # Owner ruling 2026-12-08: Assertion comes from the body, not the blade.
+        aa["Assertion"]["forms"] = ["storm", "tempest", "storm talons"]
     aa["Halt"] = rule("main", command, cost={"command": 1}, fatigue=1, manual=True)
     ar["pools"]["pact"] = {"max": 2}
     aa["Rebuke"] = aa.pop(
@@ -685,6 +686,7 @@ def actors(reports, gap, death_throes=None, omit_death_throes=False):
                     "Grasp",
                     "storm Wave (one action)",
                     "tempest Wave (one action)",
+                    "storm talons Wave (one action)",
                 )
             ],
             opportunity={

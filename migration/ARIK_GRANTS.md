@@ -96,8 +96,8 @@ Where sections of the sheet disagree. Resolved entries follow the dated level-20
 | Routine: Talons, other hand reserved | skill_trick_or_technique | Compiled rule | `talons routine` |
 | Routine: Narrow, claw reserved | skill_trick_or_technique | Compiled rule | `narrow routine` |
 | Routine: Narrow with attacking claw | skill_trick_or_technique | Compiled rule | `Paired Narrow`, `Narrow both routine` |
-| Balor Cadence | skill_trick_or_technique | Compiled rule | `storm Balor`, `tempest Balor` |
-| Wave of Sorrow | rune_or_artifact | Compiled rule | `storm Wave (one action)`, `tempest Wave (one action)` |
+| Balor Cadence | skill_trick_or_technique | Compiled rule | `storm Balor`, `storm talons Balor`, `tempest Balor` |
+| Wave of Sorrow | rune_or_artifact | Compiled rule | `storm Wave (one action)`, `storm talons Wave (one action)`, `tempest Wave (one action)` |
 | Lightning Arsenal | rune_or_artifact | Compiled rule | `Lightning Arsenal at 30 ft` |
 | Monk unarmed strike | class_feature | Compiled rule | `monk single`, `monk routine` |
 | Sneak Attack 4d6 | class_feature | Open authority | conditional Sneak Attack is a listed limitation; no rider compiles |
