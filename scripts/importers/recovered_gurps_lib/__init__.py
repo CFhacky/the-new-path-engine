@@ -31,6 +31,11 @@ Idioms (code, applied to every row alike):
 
 import re
 
+try:
+    from ..codex_gurps3e_lib import translate
+except ImportError:  # pragma: no cover - script use
+    from codex_gurps3e_lib import translate
+
 PHYSICAL_WORDS = ("crushing", "impaling", "cutting")
 # Natural weapons as written in 4e stat blocks -> GCS Basic Set trait.
 NATURAL = {
@@ -297,7 +302,7 @@ def spell(row):
         if re.search(r"\b(?:causes no injury|does no damage)\b", text, re.I):
             raise Unsupported("needs primitive: non-damaging jet or missile effect")
         if resist:
-            raise Unsupported("needs primitive: resisted damage spell", resist)
+            raise Unsupported(translate.resisted_gap(row.get("name"), f), resist)
         if not dmg:
             raise Unsupported("source: damage formula is not dice per energy point",
                               f"{cls} spell")
@@ -338,7 +343,7 @@ def spell(row):
         return entry
     if dmg:
         if resist:
-            raise Unsupported("needs primitive: resisted damage spell", resist)
+            raise Unsupported(translate.resisted_gap(row.get("name"), f), resist)
         if re.search(r"\binanimate objects only\b", text, re.I):
             raise Unsupported("source: damages inanimate objects only")
         if re.search(r"\bdamage resistance protects\b|\bnor damage resistance\b", text, re.I):
@@ -361,7 +366,9 @@ def spell(row):
     if cast and re.search(r"\b(minute|hour|day|week)s?\b", cast, re.I):
         raise Unsupported("needs primitive: casting longer than a fight turn", cast.rstrip("."))
     if resist:
-        raise Unsupported("needs primitive: resisted spell effect", resist)
+        # The quick contest is in the engine: the tag names what the row
+        # still needs (codex_gurps3e_lib/translate.resisted_gap).
+        raise Unsupported(translate.resisted_gap(row.get("name"), f), resist)
     if cls == "Area":
         raise Unsupported("needs primitive: area spell effect")
     if not cls:

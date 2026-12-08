@@ -776,6 +776,9 @@ def creature_card(name, *, fused, book=None, strict_book=False):
         "saves": {k: int(v) for k, v in fused["saves"].items()},
         "abilities": abilities,
         "omitted": omitted,
+        # The subject's resisting attributes for a resisted spell
+        # (abilities.Turn.quick_contest), as GCS computed them.
+        "native_attributes": {k: v for k, v in attributes.items() if type(v) is int},
         "notes": ["GURPS attributes " + ", ".join(f"{k.upper()} {v}" for k, v in attributes.items()
                                                     if v is not None)],
     }

@@ -143,6 +143,23 @@ class Conversion(unittest.TestCase):
         finally:
             tmp.unlink(missing_ok=True)
 
+    def test_resisted_spell(self):
+        rules, rec = g.compile_spell("Agonize", skill=15)
+        rule = rules["Agonize"]
+        self.assertEqual(rule, dict(time="main", manual=True, fatigue=8, effects=[dict(
+            op="quick_contest", target="other", skill=15, resist="ht",
+            effects=[dict(op="mod", target="other", stat="skip", value=1, until="encounter",
+                          group="g3.agonize.skip")])]))
+        self.assertIn("critical failure (backfire)", rec["omitted"])
+        rules, rec = g.compile_spell("Hinder", skill=13, energy=3)
+        (qc,) = rules["Hinder"]["effects"]
+        self.assertEqual((rules["Hinder"]["fatigue"], qc["resist"]), (3, "ht"))
+        self.assertEqual(qc["effects"], [dict(op="mod", target="other", stat="dodge", value=-3,
+                                              until="encounter", group="g3.hinder.dodge")])
+        self.assertIn("Move reduced by 1 per point of energy (no Move modifier)", rec["omitted"])
+        with self.assertRaises(ValueError):
+            g.compile_spell("Hinder", skill=13, energy=5)
+
     def test_spells_scale_with_energy(self):
         rules, rec = g.compile_spell("Acid Jet", skill=14, energy=3, attack=4)
         rule = rules["Acid Jet"]
@@ -215,7 +232,16 @@ class Conversion(unittest.TestCase):
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
-        self.assertIn("resisted spell", ctx.exception.tag)
+        self.assertEqual(ctx.exception.tag,
+                         "needs primitive: duration in seconds (no GURPS second to engine turn mapping)")
+        # Resisted spells name what they need beyond the quick contest.
+        self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Stun"),
+                         "needs primitive: GURPS stun (a roll each turn to recover)")
+        self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Sleep"),
+                         "needs primitive: multi-second casting (3 seconds)")
+        for family, book, name in g.codex_rows():
+            gap = g.codex_gap("gurps 3e", family, book, name) or ""
+            self.assertNotIn("quick contest", gap)
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Grimoire (3e)", "Concussion"),
                          "needs primitive: thrown missile with an area burst")
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 2 (3e)",
@@ -296,6 +322,8 @@ class KernelParity(unittest.TestCase):
                         state["order"] = [1, 0]
                         for u in state["units"]:
                             u["native"]["hp"] = 60
+                        # A resisted spell reads the subject's resisting attribute.
+                        state["sheets"][0]["card"]["native_attributes"] = dict(ht=11, iq=12)
                         log = same_turn(self, self.exe, state, plan)
                         if not passive:
                             self.assertTrue(any(e.get("ability") == plan["main"]

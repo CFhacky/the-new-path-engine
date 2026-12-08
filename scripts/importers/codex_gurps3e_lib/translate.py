@@ -21,8 +21,19 @@ Spell table fields:
   dtype     engine damage kind or None (physical)
   max_yards fixed maximum range (missiles)
   mods      [(stat, value)] for buffs
-  cost      fixed energy for buffs
+  cost      fixed energy for buffs and resisted spells
+  resist    resisting attribute of a "resisted" spell (abilities.RESIST)
+  effects   [(stat, value)] modifiers a resisted spell puts on the subject;
+            with ``energy``, the value is per point of energy spent
   omitted   what the text states that the rule leaves out
+
+A "resisted" spell is a ``quick_contest`` (scripts/abilities.py) of the spell
+skill against the subject's attribute, by the Resisted Spells rule of GURPS
+Basic Set 3e (revised) p. 150-151: the caster's roll, a critical success
+working outright, then the subject's resistance roll, which resists when made
+by at least the caster's margin. The rule has no range penalty: a regular
+spell is at -1 per hex to a subject the caster cannot touch (p. 149), which
+the caller folds into ``skill``, as with weapon Accuracy.
 """
 
 import re
@@ -100,6 +111,23 @@ SPELLS = {
     "Reflexes": dict(kind="buff", cost=5, mods=[("defense", 1)],
                      omitted=["Combat Reflexes initiative, Fright Check and fast-draw bonuses",
                               "1 minute duration taken as the whole encounter"]),
+    # Grimoire (3e) p. 19: pain leaves the subject helpless; 1 minute,
+    # cost 8, cannot be maintained, no casting time (1 second). Helpless: the
+    # subject loses its turns and its active defenses (the ``skip`` modifier).
+    "Agonize": dict(kind="resisted", resist="ht", cost=8, effects=[("skip", 1)],
+                    omitted=["1 minute duration taken as the whole encounter",
+                             "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                             "the subject's Magic Resistance and Strong or Weak Will",
+                             "critical failure (backfire)"]),
+    # Magic (3e) p. 28: Move and Dodge each drop 1 per energy point spent;
+    # cost 1 to 4; 1 minute. Dodge is the hybrid
+    # ``dodge`` modifier; the engine has no Move modifier.
+    "Hinder": dict(kind="resisted", resist="ht", energy=(1, 4), effects=[("dodge", -1)],
+                   omitted=["Move reduced by 1 per point of energy (no Move modifier)",
+                            "1 minute duration taken as the whole encounter",
+                            "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                            "the subject's Magic Resistance and Strong or Weak Will",
+                            "critical failure (backfire)"]),
 }
 
 # Spell rows the text rules out, by name: the gap tag says why.
@@ -129,7 +157,6 @@ SPELL_GAPS = {
     "Stop Bleeding": "needs primitive: bleeding",
     "Initiative": "source: acts on the caster's creations, no combat effect of its own",
     "Distant Blow": "needs primitive: multi-second casting (3 seconds)",
-    "Weapon Self": "needs primitive: quick contest against the subject's attribute (resisted spell)",
     "Hardiness": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
     "Block": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
     "Deathtouch": "needs primitive: damage that ignores PD and DR",
@@ -146,7 +173,7 @@ SPELL_GAPS = {
     "Vigor": "needs primitive: GURPS attribute modifier (HT)",
     "Resist Pain": "needs primitive: stun and shock immunity",
     "Shatter": "source: affects objects only",
-    "Curse-Missile": "needs primitive: thrown resisted spell (three rolls)",
+    "Curse-Missile": "needs primitive: missile carrying another spell (thrown before the resistance roll)",
     # Recovered-text rows of GURPS Magic (3e) the class/time fallback calls utility.
     "Wisdom": "needs primitive: GURPS attribute modifier (IQ)",
     "Alertness": "needs primitive: sense roll modifier",
@@ -364,7 +391,7 @@ ITEM_GAPS = {
     "Staff of Cursing": "needs primitive: multi-second casting (Curse)",
     "Explosive Arrows": "needs primitive: explosion (damage in adjacent hexes)",
     "One-Stroke Axe": "source: damage applies to plants only",
-    "Peacemaker’s Staff": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+    "Peacemaker’s Staff": "needs primitive: forced Pacifism over an area (Contest of Wills)",
     "Centaur’s Bow": "needs primitive: mounted-combat modifiers",
     "Swashbuckler’s Cloak": "needs primitive: skill modifier",
     "Juggling Gloves": "needs primitive: skill modifier",
@@ -387,7 +414,7 @@ def spell_gap(name, fields):
     if klass == "blocking":
         return "needs primitive: blocking spell (single-attack defense behind a spell roll)"
     if "resist" in resist:
-        return "needs primitive: quick contest against the subject's attribute (resisted spell)"
+        return resisted_gap(name, f)
     if "area" in klass or "area" in resist:
         return "needs primitive: persistent area of effect"
     if any(w in time for w in ("minute", "hour")) or (
@@ -398,6 +425,103 @@ def spell_gap(name, fields):
         return "needs primitive: multi-second casting (" + (
             plain[1] if plain else "scaled or variable time") + ")"
     return "source: no combat rule in the text (utility spell)"
+
+
+# Resisted spells: the quick contest is in the engine; what each row still
+# needs, for the rows the header alone does not settle (see resisted_gap).
+STUN = "needs primitive: GURPS stun (a roll each turn to recover)"
+CONTROL = "needs primitive: control of the subject's actions by the caster"
+RESISTED_GAPS = {
+    "Stun": STUN,
+    "Mental Stun": STUN,
+    "Enslave": CONTROL,
+    "Bird Control": CONTROL,
+    "Fish Control": CONTROL,
+    "Insect Control": CONTROL,
+    "Mammal Control": CONTROL,
+    "Mollusk Control": CONTROL,
+    "Reptile Control": CONTROL,
+    "Hybrid Control": CONTROL,
+    "Plant Control": CONTROL,
+    "Clumsiness": "needs primitive: GURPS attribute modifier (DX)",
+    "Fatigue": "needs primitive: GURPS attribute modifier (ST)",
+    "Foolishness": "needs primitive: GURPS attribute modifier (IQ)",
+    "Frailty": "needs primitive: GURPS attribute modifier (HT)",
+    "Itch": "needs primitive: GURPS attribute modifier (DX)",
+    "Weaken Will": "needs primitive: Will modifier against spells",
+    "Weaken Blood": "needs primitive: bleeding",
+    "Rooted Feet": "needs primitive: resistance roll each turn to break free",
+    "Spasm": "needs primitive: forced weapon drop (no disarm contest)",
+    "Tanglefoot": "needs primitive: knockdown without a trip contest",
+    "Roundabout": "needs primitive: facing and a Body Sense roll to act",
+    "Total Paralysis": "needs primitive: touch attack delivering a spell (-5 to touch the head)",
+    "Paralyze Limb": "needs primitive: crippled limb",
+    "Wither Limb": "needs primitive: crippled limb",
+    "Sensitize": "needs primitive: Low Pain Threshold (shock penalties)",
+    "Teleport Other": "needs primitive: teleport another creature",
+    "Apportation": "needs primitive: telekinetic movement of the subject",
+    "Poltergeist": "needs primitive: subject hurled as a missile at another target",
+    "Enthrall": "needs primitive: area of listeners (Special spell)",
+    "Garble": "needs primitive: speech loss (spell casting without words)",
+    "Malfunction/TL": "source: affects machines only",
+    "Glitch/TL": "source: affects machines only",
+    "Dull Eyes": "needs primitive: sense roll modifier",
+    "Dull Ears": "needs primitive: sense roll modifier",
+    "Dull Nose": "needs primitive: sense roll modifier",
+    "Dullness": "needs primitive: sense roll modifier",
+    "Vexation": "source: reaction rolls only (no combat effect)",
+    "Glib Tongue": "source: reaction rolls only (no combat effect)",
+    "Compel Lie": "source: no combat rule in the text (utility spell)",
+    "False Tracks": "source: no combat rule in the text (utility spell)",
+    "Imitate Voice": "source: no combat rule in the text (utility spell)",
+    "Perfume": "source: no combat rule in the text (utility spell)",
+    "Remove Reflection": "source: no combat rule in the text (utility spell)",
+    "Remove Shadow": "source: no combat rule in the text (utility spell)",
+    "Slide": "source: no combat rule in the text (utility spell)",
+}
+ATTRIBUTE = re.compile(r"resisted by (st|dx|iq|ht)\s*(?:[+-]\s*\d+)?$")
+BY_SPELL = re.compile(r"\bspells?\b|magelock|hide path|\bthe gate\b")
+
+
+def resisted_gap(name, fields):
+    """What a resisted spell row still needs now that the quick contest of
+    skill against the subject's attribute is in the engine: the named gaps
+    above, else the header's resistance, class, casting time or duration."""
+    if name in RESISTED_GAPS:
+        return RESISTED_GAPS[name]
+    if name in SPELLS:
+        return "source: converted from the hand translation (codex_gurps3e), not this parser"
+    f = fields or {}
+    klass = (f.get("spell_class") or "").casefold()
+    resist = (f.get("resist") or "").strip().rstrip(".").casefold()
+    time = (f.get("time_to_cast") or "").casefold()
+    duration = (f.get("duration") or "").strip().casefold()
+    # "Resists any information spells" (Scryguard, Scrywall) is a spell that
+    # resists others, not an information spell: test it first.
+    if resist.startswith("resists"):
+        return "source: the spell resists other spells (no contest against the subject)"
+    if "information" in resist:
+        return "source: information spell (no combat effect)"
+    if not ATTRIBUTE.search(resist):
+        if "special" in resist or "automatic" in resist:
+            return "source: resistance described only in the text (special resistance)"
+        if BY_SPELL.search(resist):
+            return "needs primitive: resistance by another spell's skill"
+        if re.search(r"\bor\b|\+|/", resist):
+            return "needs primitive: resistance by a choice or sum of attributes"
+        return "source: resisting attribute not named"
+    if "area" in klass or "area" in resist:
+        return "needs primitive: persistent area of effect"
+    if any(w in time for w in ("minute", "hour")) or (
+            "second" in time and not time.startswith("1 ")):
+        plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)
+        return "needs primitive: multi-second casting (" + (
+            plain[1] if plain else "scaled or variable time") + ")"
+    if klass != "regular":
+        return "source: " + (klass or "unknown") + " class resisted spell (effect only in the text)"
+    if re.fullmatch(r"\d+ seconds?\.?", duration):
+        return "needs primitive: duration in seconds (no GURPS second to engine turn mapping)"
+    return "source: resisted spell effect only in the description (no hand translation)"
 
 
 def item_gap(name):

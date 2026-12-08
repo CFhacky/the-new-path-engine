@@ -2492,7 +2492,7 @@
   "sha256": "d30ecef0e00a66d57c00dde28587b2c9430809efd5443f24ee4f626a845feee0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Peacemaker’s Staff": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: forced Pacifism over an area (Contest of Wills)",
   "sha256": "544e53ce3fa21f81aeb1a5683d771eb7adbc5cfca77cee7d7f69c95bc5fe1224"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Pen of Translation": {
@@ -3637,7 +3637,7 @@
   "sha256": "a79587f76c761928745c8a3e9b8c837b37d12b06b2815b827f28c0636536c5e0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Accelerate Time": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "a42b76b233cf5ab8644684a078c214beebc55f3473e51026d35b00794a405e42"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Acid Ball": {
@@ -3692,15 +3692,34 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Agonize": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
-  "sha256": "5b7750d5699cd87969212af8a716653121cca0a3a35df939ed55b470265a21c4"
+  "params": [
+   "skill"
+  ],
+  "sha256": "5b7750d5699cd87969212af8a716653121cca0a3a35df939ed55b470265a21c4",
+  "spell": {
+   "cost": 8,
+   "effects": [
+    [
+     "skip",
+     1
+    ]
+   ],
+   "kind": "resisted",
+   "omitted": [
+    "1 minute duration taken as the whole encounter",
+    "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+    "the subject's Magic Resistance and Strong or Weak Will",
+    "critical failure (backfire)"
+   ],
+   "resist": "ht"
+  }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Air Vision": {
   "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "5a41ffcfe5b52791cbe311b6d0756efeb11ed08f1098f40f6a66de4df79903d8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Air Vortex": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "sha256": "561f0c864b0045f1a4f97887b6c3304f08c58091134b8a765b533b83a5693bf8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Alter Terrain": {
@@ -3708,7 +3727,7 @@
   "sha256": "ab38685eff9182fa68603bb31d22f674e1dd9185e59a439100e98912ba9abc58"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Alter Voice": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "86522ce6dad23fba8cd7029c4a50d4d8b53112ce1d3cb2a7d8a400362f5aff64"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ambidexterity": {
@@ -3720,7 +3739,7 @@
   "sha256": "d45a37819dee6a25a9bf825d1508ff2cc83414768b7846880162ab3ca1545289"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Animate Shadow": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "1e1986e23fb073f201283633c343de3d4861a5da2abd47087f587dac747770e4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Astral Block": {
@@ -3752,7 +3771,7 @@
   "sha256": "34ac152736c36775896089272740abb74d999d7248275f60f5b1b116861db8db"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Bladeturning": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "6f7580f4da714509fcdd595a50f76b3b7ed4324a709ad6cfab28de909ace6be4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Blight": {
@@ -3768,31 +3787,31 @@
   "sha256": "5b7d5a04e623f996b3c2134e6512ffc935677a920f5b47d08ac3b7f6f08095af"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Algae": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "af7e588723630f11aacbf671239e9f1639a4b6e0762e88042cc9ecff8c7b7d00"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Flames": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "53d5be162f2ed786368f7471e6b5b6e6b1b98d0518630a9cca16bb452bc8c7b6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Ice": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "14af9c070ef867dd3a65e94a695eaedf6c1af4031b5d6faf5aadc3ad75c71a91"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Metal": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "7bc1c481faa2bc8279842269d19d294ceac5e2268e9bab8147fd223429e5a212"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Shadow": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "fbbfacaed202e6af2b5585ddcce3db8878afb33bb2ed09374d5613e655741c06"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Wind": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "da93308a54e9b7a7880b0c39aa472401bb35e0c9c09e6bc606ba93dc2b98decb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Body of Wood": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "c163ea252bb31e09b44e3dcd8b7d582feb5b737da42acf70b94822bcdf79200b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Boil Water": {
@@ -3812,7 +3831,7 @@
   "sha256": "1d2128841940c700fb6b94b06bbe99bcc72a56db32d2b3e195e430faca773c64"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Burning Death": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "d34d1898129d781c35fb885c746ababf13107fb7e882258184c5943f60bd0309"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Burning Touch": {
@@ -3855,11 +3874,11 @@
   "sha256": "fc82a39fa6d59ec2e3404f806596b5cac44bb953e787ccf5a191bf9f13059181"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Choke": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "4cbda5092bc2e596bf5457f92ea35c7d8210ebc2f45aee2316bcf1a36dd8f523"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Cleansing": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "84a702a0674d533701904bf22cc51a83b3110ec25c671dbd408a6421a4803a2b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Cloud-Vaulting": {
@@ -3879,7 +3898,7 @@
   "sha256": "2fd726ccd01d389b1fb741d6ce5d873854ae3b66bb7f75c4de7821bf9ffdbaf2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Compel Lie": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "c47fe603c8afd329087d7af351a53d72bf08132bb4c8603b53460df206b245e0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Conceal": {
@@ -3911,11 +3930,11 @@
   "sha256": "042c33e9ecf5b42f10f45f39957f43dfc8adf514200252845b4ff95a2c063d90"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Control Gate": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "c4ade40a69519c70a88c3de9b9ab60f628ca6d6156e55ac14a02628636976857"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Control Limb": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "5d7eafd8fc2562d4f600a7e94a2f92aa7292b643478d13eb7a3312848425fd41"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Cool": {
@@ -3927,7 +3946,7 @@
   "sha256": "309c854fd44e007dc186d966fb5e7f1b16afb9fed406922daf4ec8810d9b494c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Corpulence": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "1b9100b779bb01559c0703fa694af8f49bcc17b5c544458ba22152ff3083c1f9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Create Acid": {
@@ -3987,7 +4006,7 @@
   "sha256": "92d4962f71a876e1b7e10bc92e9431d118309696178e4ef2ff2b1c60219b85e1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Decapitation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "18538d23d3c08ea7f750f5fd197b890ddd65a8a880237808e0fdd9d208fc1868"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Defending Shield": {
@@ -4011,11 +4030,11 @@
   "sha256": "8bd8e7680d7ab3bf16a7f80959bc081159f3491d29a97a3c12ad8385ab20165d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Disorient": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "9bdb14a511a070bbf05cb740c84842abd0e04ee8ec7e3ce0cec939ca07e01fa0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Displace Spell": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "8c30e1d4af2b8baf92bc98cf443a60e46797dd4f12f5496426de742a22971803"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Distant Blow": {
@@ -4035,11 +4054,11 @@
   "sha256": "5a14daa5a9bef4bbc88cf79cabcbc742dd05e9f89a2942b5abfb90339aef9cb8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dream Sending": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "7a1ef9e77c5f7e9983c4756acdfafeeecaa73f01a2355d5b657e1114dc00f4de"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dream Viewing": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "263da17b8aa187d371ecc5c2b195b686870eaf5d5eb5de2a5cf58941931e84f4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dry Well": {
@@ -4047,19 +4066,19 @@
   "sha256": "2784cf9faed8e0a4702009d0714d90b1fb03ff9c3037438b0281fd3ce3fc0957"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dull Ears": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "768dbe3be0358976ef8247a8e975261058c4c18fbbc28395fe86ee0f622fe0d9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dull Eyes": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "b7c10ef9bd00ec4f039e8a4d1d3c86d6cfa26204ae5f371db364d7fccebc3907"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dull Nose": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "ee4c014df13ca4c086f46d7efa9a2c58c8e75c8687cd6be5f61fe5b1dee0c751"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Dullness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "3348994cd8901a872bd90313a44dbdc87ac6996548be170115b0348a7cae28f4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Duplicate": {
@@ -4075,7 +4094,7 @@
   "sha256": "1ef73f53ce42c3b93f259d5bca0f0036348638cb877ca3ed73d9c0c5117368e9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ecstasy": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "f1f6a92fea77df9b8475137a8b64bf2afaa3f0ce0ddfa35eddfacf820092eb55"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Effigy": {
@@ -4095,7 +4114,7 @@
   "sha256": "ced0d78cb8c835377078a420c4a980a4cab537bb27f6e48f85ecb2c6297b2072"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Encrypt": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "3f09b038f354538f92d56edf9b01efd11846aa407b13f489a27a552b43075c4b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enlarge": {
@@ -4107,7 +4126,7 @@
   "sha256": "88aad3d245b69049bd9225ca80fcfe6f825b645bcd88188b98cb976597758935"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enlarge Other": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "8fbb0ddf3897a6e01965be8259a3b89df8fa93c4729d86fde8404d3e24b425cc"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ensorcel": {
@@ -4115,7 +4134,7 @@
   "sha256": "5c21a3c12d2437181b0845d6a1cbba49a2daa6436797c5abf67e30599efea448"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enthrall": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: area of listeners (Special spell)",
   "sha256": "2392e7473f589c6c90f93ed079eb1e8cf8a2eb8a8f95921d0c905d9bfb138c95"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Essential Acid": {
@@ -4147,11 +4166,11 @@
   "sha256": "8cf91e5f9942666e1abf904273a214fa83a65375753050f8b166ee5e140e8601"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|False Aura": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "edee9cf64360c2cc90ee9b523d72b4e29b7bc9af5803f22354dfcc4675a7a262"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|False Tracks": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "c1533a06551344a9a2f14152d1316a796ac33156039aad170849aa38029617f0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Far-Feeling": {
@@ -4167,7 +4186,7 @@
   "sha256": "48517dc043b63cc7f90b7a62db323707f895046205a09d54d7416eb5ab6e0dda"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Fasten": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "fb19388247cb7d38e6601172bb6f3289a915a2b4121166c561c4681e0d44aaa0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Fire Cloud": {
@@ -4183,7 +4202,7 @@
   "sha256": "b4bd37f6fa636d41923c42837c6ca38552dce0763a3e56150d99fb9065387e80"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Flesh to Ice": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "3e73d20a497f4266fab2eb28884d97023a3f3dd42ecf76253e4a288ee84d9012"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Force Wall": {
@@ -4195,7 +4214,7 @@
   "sha256": "70a231ad616e016f46b613e53c72b6e146bd8534e0757bd7dd27cb86f74a00a6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Frailty": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS attribute modifier (HT)",
   "sha256": "862d9879d49b04398a3b9de3d89954d398a341d7baf506bf166435f4505328e7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Freedom": {
@@ -4207,11 +4226,11 @@
   "sha256": "aea7a1b345f2357f4fd018f3c6ab5d62001b05e123d9633954b1a96b5dc5ffee"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Garble": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: speech loss (spell casting without words)",
   "sha256": "9892051d9ae870419a0d7df6784f35dc02f8518bc4a2728d56cc9be4aa0ac384"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Gauntness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "407dcf327800ef911ff62d086d96e2f3a1d060f52af099d20cecb50bd349bdd5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Ghost Weapon": {
@@ -4219,11 +4238,11 @@
   "sha256": "f5d87010fed7e3fe5ce3200e871e108910fe6e2969755654068015f1fdcf3bee"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Glib Tongue": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: reaction rolls only (no combat effect)",
   "sha256": "364e599d0244e4cfbac70bca49aac984aab528d62e559e418e58376a7fe9b625"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Glitch/TL": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: affects machines only",
   "sha256": "2b9bb45420668656642daee779b64d1a1f617577203967152a20f2e380dbf732"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Gloom": {
@@ -4243,15 +4262,15 @@
   "sha256": "d88edd32ea9fc60eda5e4c8c8f335acf573948013f696ad7668674a079a7f4ca"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hair Growth": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "6761c67498d23dc939bd607da1040d5477d538b73ecb20446fba8c01d63d5909"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Haircut": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "8dd0a9db1a888c95b4352dbe14718084f3c6cb2adfd8bced6aad434c773a9322"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hallucination": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "200db565019b4070a17dd709b8885fb70360e3744f8bdaaf6088ccf1012a47d9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hang Spell": {
@@ -4263,7 +4282,7 @@
   "sha256": "54cc30ea7b14889285b892277fac054c1ec989c20bfc4ddb07b5209e298ddfbc"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Healing Slumber": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "55af02d26fcff826889473e9f4067b177a6b6258be132760fe1c5af60192e6f4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hide Object": {
@@ -4283,11 +4302,11 @@
   "sha256": "c4ca8c1b5326f75771888da70952eeca63c04266a680d3b155848e540acd563e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hunger": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "a38ab9f076c24e171a4cc5bf0663eb160f00ba5232a818a806e1e3815e07a443"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hybrid Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "0e5604ca900f0492ee3dabcbcb1fcdd5aaa9a297c7e1b02fa4ea5cff6cf90b3c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Icy Breath": {
@@ -4315,15 +4334,15 @@
   "sha256": "cef4912ae7ee912db3eb2b241294e834052223ea794dfedf23758a937e3fb7d3"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Imitate Voice": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "bc78a501647c95c5d0dccace2462e58e50d97bfc64232ad4a01d1422ce6eccc7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Immurement": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "0c64bd1ff6d4d66efa19a2678d88d6fc2449c63cbd682f7fa567ae2dd90b97db"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Increase Burden": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "17385ac047b8c1ca986245f76457c3f60fdf573ed8931cff4febbd5e77525733"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Initiative": {
@@ -4331,11 +4350,11 @@
   "sha256": "1640942649e538088be36e737437883e7f5ea7d76ff7013c5f339a32a8033a96"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Inscribe": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "254f892da656661690c2e106cc3bb0279fb141554cc0df7ecc25e2775bf2c7f8"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Insignificance": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "b1b4ddab0b17d0669588aeb97c9c95227410a08fb2d0aaa7939de05581ce249b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Instant Neutralize Poison": {
@@ -4387,11 +4406,11 @@
   "sha256": "6dcf2d6d505aa77b4bb66b6983605b87bd784c6e351d2dfa2571ad1530a98a45"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Long March": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "02043cb82c3f29a85be3bb5f5ced56723c21838959c90a69a1f93e5bea15d9ef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Lure": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "e951c709b92a7a076fd5e3954d913206df75a9187bf88e312366d465a57bbdef"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Control/TL": {
@@ -4399,7 +4418,7 @@
   "sha256": "03487f392d35dd9ecc8fd70fbf1cb0573d8b1bc22cde0c36b8a95d545029d412"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Possession/TL": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "2112dca3ba1615207377505029c069c17718c09c639548c8bef28a9ee2507af5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Machine Speech/TL": {
@@ -4427,7 +4446,7 @@
   "sha256": "a506cf7215e88db15c2c696e7432028f8f4f04aa48660f15357e15159cc2087c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Malfunction/TL": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: affects machines only",
   "sha256": "ef1bcb13daaf02a47c0f9651d90b26137a679e3dffc019fe320329cf48314124"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Manastone": {
@@ -4443,11 +4462,11 @@
   "sha256": "2548eca2f3444dc1ecd2ce8b293ed8b28e307b9b917b01d473424da27046d9ab"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Merging Shapeshifting": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "bc58b2fb9a0b9984468a084f2ad80b655de210751f120b54848eb90d6f6c802c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Message": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resisting attribute not named",
   "sha256": "49e8cf4a0566512de1d25e6b8358e62759d7b3e8e3b8107f247382e1e7403ba1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Metal Vision": {
@@ -4459,7 +4478,7 @@
   "sha256": "06d21c77fcfd3ba2f0b7f8a7b2ec683acd474133bc8cf624c3b3299ee936158d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Move Terrain": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "7cd3d3007a0ff2d1b9e38b7be41e44e48657005b51c1edd70725e4d9800da39e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mud Jet": {
@@ -4471,11 +4490,11 @@
   "sha256": "10cf45804eb78cff7b1fb6e37f0de35123ad0a9bd7c29cfe9f4337ff2accb460"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Mystic Mark": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "fde6b43a44323006a0b4222eb1ab9a3054dab1ea45c09745419f57ff6e0ee072"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Oath": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "eb964b5a1cdd81fa7cb642c2c85341b510f8d44b7427d312131e71efcf6be5c1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Penetrating Blade": {
@@ -4483,7 +4502,7 @@
   "sha256": "17c6643d608adaa7315ebece73ef0b962248fa8ff0c23391e60b3cb09a639d64"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Perfume": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "4d53ed423de35c32e9ed30cca600d6890f8c576b0bc78dc3d3d22fb550229470"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Permanent Shapeshifting": {
@@ -4511,7 +4530,7 @@
   "sha256": "6849fa3e4078f4541a8faeb7a37ebe99077dc7415d5ed7b1eea2c1cb371a068f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Plant Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "ed16ad6079e241fc36a7556bbe0bf6980ea5cd55187b3c03fd2dccd4c3bbeebc"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Plant Speech": {
@@ -4527,7 +4546,7 @@
   "sha256": "cf99abe94d5c0da285edca14ff420d656856d0d4ed0d0647506530781ad62352"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Pollen Cloud": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "e24f09fbcb7db1122beb0b81bd6b9822229fb17dedf45c76dba7001039de3af3"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Prepare Game": {
@@ -4535,7 +4554,7 @@
   "sha256": "f94e564c70855f8233cf041ab395ca3daf83bd7538f866548a2fafbd47a16886"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Presence": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "fd55230fd4ade015755e9817673bafc521c3bc83d661e95d3c70fa0773d60c9e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Preserve Fuel/TL": {
@@ -4647,15 +4666,15 @@
   "sha256": "bf1d40eaa49b8f36022288b30c6b57bc07481fd9fe567fade8780248fd4525e0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Remove Aura": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "c44f210c1948b43defeac7f7c921bf9f5b7904a4400069b121a0158c7744a01b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Remove Reflection": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "86707ff97234f4611acf5c6d93ac8b9b69b391aec55b5364aa54c520389c898d"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Remove Shadow": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "fb33949666bbe5247e63ec003ddb2769510fa1d9847e1c3e45025b2235f83133"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel": {
@@ -4663,15 +4682,15 @@
   "sha256": "f89104076a20c95cb9be32ef66ff5d8a6e36efc556015d15a3b4bd48697b7429"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel (Animal)": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "f3612efe63c392572ea1bfc85ae24ffa1ad21dd5fb3f3d312198169561f6c6bb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel Hybrids": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "a7133984fa5e9b915ff9ed04d9fd6d9c159b9aac9626eb30b25a0b8795639f17"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Repel Spirits": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "7a73f8fc0cb4c5be37426f7abc548d859eab06c3987b5a1a1b4177166118c7c2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Resist Acid": {
@@ -4719,11 +4738,11 @@
   "sha256": "1e25efa49196871d4d0eb1a8297246f8682746027c5c8f7e24631ffacf6b353f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Retch": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (4 seconds)",
   "sha256": "15b2b0770b9b792d2d18e0d135376f9fe4ff831c867df73be452a4fd1cec92de"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Retrogression": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "a5f64f2ce8d3e7fb27eec9d5211e913a8d2f064d88045fa49aedeac27fdf962e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Return Missile": {
@@ -4735,7 +4754,7 @@
   "sha256": "536694c2e776030f0ef5c34344217a94a435d440f11c7bc3035617c04ae452d1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Rotting Death": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "8d7b87d7fc1d958d14457bce363ba3110d61d936fa8070be58d426f34c241680"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sanctuary": {
@@ -4759,11 +4778,11 @@
   "sha256": "84d24594fce8c5b2e74fdd665b9516e29e30ec2537c1e063f08e98adf2aace3a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Scryfool": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "f2cd600f3a8b795ccd6de835f6a82745ea8fd9b10d81edb86c4f177602c7db78"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Season": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "e004afbec824e67ea49a037f166859d58ca83c99ab12456166e5fa0a82e69059"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|See Radiation": {
@@ -4815,7 +4834,7 @@
   "sha256": "1a34e108c47a058da5b35ff24279109d84a5afc7ec542706e4d7530d05cecc04"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Sensitize": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: Low Pain Threshold (shock penalties)",
   "sha256": "95b94fad47650dc26f55926afd6a30d0245758f19910d3ee63b20c9f4b10d76c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shade": {
@@ -4827,7 +4846,7 @@
   "sha256": "74e138623cbc323f2151ea7250685bdb515709ab8fba738913a7342473f182da"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shape Metal": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "15a3e6913e3e2350c362ea035cf4841f42d2ea8311d7c71a76cc244555c1661c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shape Plastic": {
@@ -4879,11 +4898,11 @@
   "sha256": "63bfe3bb49914d17179e338cb6e0e4de3302d376c317f20d1ffc5c0abec5445b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slide": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: no combat rule in the text (utility spell)",
   "sha256": "0104bc538770a7d54983a248a4b399302b3d411bd363854be91c0f77d86d3f8c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slow": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "adc4df5e216d8a50a9461994cd32d4fe6fe77d83a358736552708771d430f4ea"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slow Fire": {
@@ -4891,11 +4910,11 @@
   "sha256": "4cbf2ccf1d8c123950467d9f055e76adaefd973e933dc2c7260a9ca93fba9b8b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slow Healing": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "c707724ae1b332927916fd63a3bb0f805f82aadffa11aba97d234035439f887c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Slow Time": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "d820ea66036d8dc7b001a9b83d3bb2065a4ffca6fbcef7e37dd5bde1eac00d9b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Small Vision": {
@@ -4915,7 +4934,7 @@
   "sha256": "ca513323136a1c5f5d8511bb1ccdb2b4a5fc2976d22ef722b6d2401d6fa907d9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Solidify": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "sha256": "a0c81218188ebc19b31d110ed23a01f8cb975131ef7d2e46c1ee8d5fc2e38eb2"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Soul Golem": {
@@ -4943,7 +4962,7 @@
   "sha256": "ad9b6497df7681fc484c364bccd2f88b4ecb870a09744e2dac985934bef8ef60"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spell Wall": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "sha256": "71f795d803887e2666e39b6e902d61043c8b0adfcb7495640b31b4f2e9301b67"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Spider Silk": {
@@ -4963,7 +4982,7 @@
   "sha256": "f073402927c5265809a6c9ae161e100dde682bb5d6227691c942b599bfa6fa7c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Skill": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "93735f91f3d4b6470eda5d79a967c23e8713282de17ac82039a8b9c54412c1a4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steam Jet": {
@@ -4993,7 +5012,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steelwraith": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "15c42cfd9babb53ba7817ea1cffdd1dac96e69dab6b9923346748ec17a5d6935"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Bleeding": {
@@ -5001,7 +5020,7 @@
   "sha256": "fddcc80f547161164a34cd5d8a759ca5b6ece5fd491fbb02362486610ff19e6c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Healing": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "sha256": "c92c605764b9e1e96fa6bdce2aa359c82344dbbb455ea06ddd64a3c6011812ea"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Stop Paralysis": {
@@ -5025,15 +5044,15 @@
   "sha256": "492f9a25b186902dc0f3a0e375649a1ec6692e167afedcc9e1a9808c46b054f9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strike Anosmic": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "48c76f3a87a54de5ecaa0acc1ef050a6165784966cf6521e4db53b9c4323e89e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strike Barren": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "3c03ef3cf3bda11bc039e07d616bdba5f149cc4d3856a06952bc80dfdb914997"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Strike Numb": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "8a2e2f22689cf3d18cb5417bde8b8397eb605752af87ee2cfd9d5eccd87ea1c5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Summon Minor Demons": {
@@ -5075,7 +5094,7 @@
   "sha256": "bb5be749dfec0ca3ef8bf5d9c53e0f8856aa79347dba3fbb3a3ca6b9668f9476"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Magic": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "ca2aeab798ab19cb0e7850a3e9eebdb22641777486a5b62f5632a10d24322593"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Mana": {
@@ -5083,11 +5102,11 @@
   "sha256": "e0634589308953ccad1fe9a959b3ec1978e7a20f3d13ed758a301d13b4049b7a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Spell": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "d537357dd74668010da3c34bb390581f9857c15e4265f91a0c5caf57f0987189"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Suspend Time": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "d6e0abd410c7297c8ac44f7efb480f29b874afda43b793be3033c7afb55beb50"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Talisman": {
@@ -5111,7 +5130,7 @@
   "sha256": "48c3c90bafc74af1abb7a8028c88f7d273942a05ca4f1b2eeffba9d91926c1d1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Thirst": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "42d1ac48cb27431fb968982021ba22a313b681f519295dcba2f582f7e7c982e5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Throw Spell": {
@@ -5119,7 +5138,7 @@
   "sha256": "78fbe39fc9dc4220a95c6396a4049028a9f8175e873a325ca4d9e75dc53aa100"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Tickle": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "ba950193317b02b2c1064b43276cf5544dfecc8ee267c2858b6d9984af3604fe"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Tide": {
@@ -5147,7 +5166,7 @@
   "sha256": "5e3b5459306265e5fc3a6d775c480ef098a680b238dfec0c01e2946f059c5c69"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Transform Object": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "7218ac57704a3339bb605da68799916bd8dabdb8f81fbf4bbce06433ad44801b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Transparency": {
@@ -5159,7 +5178,7 @@
   "sha256": "e708991a18de21b807538c1713dfb49be2e7936e11300f8c31d1343f741aa83f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Turn Spirit": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "0b003b29b7014ec6089ee0022c24b821c6e36c7913841b06b255f10a1a850cd1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Utter Wall": {
@@ -5167,7 +5186,7 @@
   "sha256": "cc24fdd122dbfb50d5eea9271ea6541f550cb73478527579e503894bcc480782"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Vexation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: reaction rolls only (no combat effect)",
   "sha256": "fbb93f4aa8a411aa6b878779820d4010000cd049e28cc932f97e82f14a3fc2e1"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Vigil": {
@@ -5215,15 +5234,15 @@
   "sha256": "f438a87102ef86d41ba90b074adc6a6c550499759f9d3fe850f3eff0e49b47a5"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Weaken Blood": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: bleeding",
   "sha256": "1d74042b711ed56e9f95297f04920bc5ef888c7e2dde5616d33daba1ea0c6ded"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Weaken Will": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: Will modifier against spells",
   "sha256": "db16a8ddb0d5b30480408155a893e408ea1357e6a19d99d2bee0f14aadff5ed7"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Weapon Self": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "b46aa58b46729b70297f57b38bf1ac9b532ab0d50924194b884c9bb7e75a22eb"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Weapon Spirit": {
@@ -5235,7 +5254,7 @@
   "sha256": "98de5d09cd83966a6e244f80c65e1b6506e4e50ea355639981edfbb277c23f3f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Will Lock": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "sha256": "eff93f99e6755d165338855b947e036fa01953087a0921245356539396a50f9a"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Wind": {
@@ -5267,7 +5286,7 @@
   "sha256": "ac6673df54cfac9c122d0b98fc6e46782fb149b974f29c506b00e8ec8e40accb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Age": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "eb95103fca5f23f6992e4464308b1041c64723afa19893366c30fbb4a3a596d9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Air Jet": {
@@ -5287,11 +5306,11 @@
   "sha256": "624b345977ffd715dfa9708c19f4a129144d20721b65e8c3c4354d3c35bef2c3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Alter Body": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 minutes)",
   "sha256": "568acfefe14c6ba63f10a3d151dde996205585248535a3fc8346985ae9c5bb39"
  },
  "gurps3e_spell|GURPS Magic (3e)|Alter Visage": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "cd16f94bb4f9edd230612064420d1855163c25f354cf0689ae99bd8694ae9f24"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ancient History": {
@@ -5307,7 +5326,7 @@
   "sha256": "e997c04af507abfb92b030b23c85f1528ca7ee945d8e3283306d5ec80bb04bda"
  },
  "gurps3e_spell|GURPS Magic (3e)|Apportation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: telekinetic movement of the subject",
   "sha256": "f5cfc7088c419185ad62002fe2446fc21b7fda96bb6d730ad8fa37fe545fccce"
  },
  "gurps3e_spell|GURPS Magic (3e)|Armor": {
@@ -5347,7 +5366,7 @@
   "sha256": "6d7a06810ca4ef36a9b99a7133833dc658d43a91047f25c87e4e74af6f219e6b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Banish": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "sha256": "bb8a6ac22fd33f74497b343b1e884c4fbb00af982a63cf00bade7b8c9d22faf3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Banquet": {
@@ -5359,7 +5378,7 @@
   "sha256": "ba7c0fcb8f8ec1fd9d20cf8a27451c98a5819343e3f39e3d1174eae06de93e3a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Beast Possession": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "055ac843b337b8b27a2c5717fdddf467839c5895b29296abc7dab540a132b2a2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Beast Seeker": {
@@ -5379,11 +5398,11 @@
   "sha256": "45fa518956487c3bd3e480b83b57e2e882d4e593cbeef1b26fcc623aa3739eb2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Berserker": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (4 seconds)",
   "sha256": "176fdb89dab1c9c1f4d12c540c83c7eddd2d4d12375cfc00e4038c4581fa7189"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bird Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "e2bedd04f1228aca014b4f03a4c828a767d55972513dae8b7047fd6e988551eb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless": {
@@ -5403,15 +5422,15 @@
   "sha256": "56618bda36cf173a51c8a581b44e98b0bf5ec0fe766a4919263580115acdf79f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Air": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "30631f844697c05d5f5a06c75cec1d51070b72b4b3c21f0d2f79c83431824af7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Stone": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "a090567ab36b421cc5e7691bca91579a9c8d673767d44ee093780488f28b0072"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Water": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "df4abd309f0817c145d45d1d41786406b33b5902779a85e3da765102062dc816"
  },
  "gurps3e_spell|GURPS Magic (3e)|Borrow Language": {
@@ -5423,7 +5442,7 @@
   "sha256": "7a3162ec70f1bc7c1e9dfb8bd69635cbc33c53aa7028290dbe8fc90cc9596fa5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bravery": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "72375839c10b594f4649ee490aeb8814fdeba66e5b4c64ac9792185b16de2f7a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Breathe Air": {
@@ -5439,7 +5458,7 @@
   "sha256": "87a2c8c94d0d87a9fa12e7838215ba14ed7d352e84b0d73a67a57bb8f770ce84"
  },
  "gurps3e_spell|GURPS Magic (3e)|Charm": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "79de6b25b5d8f01185cf58333c1554737d18f0176e697c3378869cccb264dd5c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clean": {
@@ -5455,7 +5474,7 @@
   "sha256": "2ff0bea24f9e3ec9e47281b3abe2e4f124ea49d0fce17e61c15a7807e9281c91"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clumsiness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS attribute modifier (DX)",
   "sha256": "a342cbc0ae7da5b54513001285e1d131ff4246bfd407f05deae32016cf1be4bd"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cold": {
@@ -5483,15 +5502,15 @@
   "sha256": "83c436ee1a9c274d9496201051a2876e2988ca3847a8484a3ddd463681d2637c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Control Creation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "f75a9647dde7bb9b90d0d13cb63e7fdc234c01792a3454c37d284491b2cb4d0d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Control Illusion": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "eba6cd338909c9226f9eccfc4f5d9134e03a2a3360f364850009206de7c27f47"
  },
  "gurps3e_spell|GURPS Magic (3e)|Control Zombie": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "fe5f0401eb028435b26e77b09eeb636e22ffe6a4dc2aaf1baefc7a9c20190967"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cook": {
@@ -5559,7 +5578,7 @@
   "sha256": "8fcf0b359c6712ea9c0216a7714102a1859b1861dc9fad4536169e50f3196db3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse-Missile": {
-  "gap": "needs primitive: thrown resisted spell (three rolls)",
+  "gap": "needs primitive: missile carrying another spell (thrown before the resistance roll)",
   "sha256": "c726e2274c180c8bc6e8d8cf4c5e521ca06a4c9d721c6a00c2a0eeefb42d042b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dancing Weapon": {
@@ -5575,7 +5594,7 @@
   "sha256": "f200fa6010c2a2059b2cabd8c0da333f608a7c911af47270e2da32f294bbd832"
  },
  "gurps3e_spell|GURPS Magic (3e)|Daze": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "ec49abb512105bc66f3c9a4658faa399b438e0a74cee6293a03a5779cac9f8ee"
  },
  "gurps3e_spell|GURPS Magic (3e)|Death Vision": {
@@ -5595,7 +5614,7 @@
   "sha256": "9b1a2c0c7b791814e3f45a514c862f46361c874e355f8d861300317b2a44a973"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dehydrate": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "6f7752b378ff71dbcc1216da652edd43e95f98cdb42787c9686d27ce447732bb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Delayed Message": {
@@ -5623,15 +5642,15 @@
   "sha256": "185b389a063277a75ae99e7ed598f5741d0fb4b9198dcb3f4c0e78bb3fefb491"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dispel Creation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "471f3dc36b8157767b4820907cb55b6a8af37e9be129bc82ca71ad1cbd5ce9e9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dispel Illusion": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "f7ab3d09c3a5130c08477a7950b932a5403f56f227c4636c50d54a13f23a1e5e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dispel Magic": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "94715374a13a51ece8a4e7399d1855194f39db2fd58def4b48ca68691502aa46"
  },
  "gurps3e_spell|GURPS Magic (3e)|Distill": {
@@ -5647,7 +5666,7 @@
   "sha256": "98951eddb4b4171960090da7e5ce154b387c40278c249961172d73e3644b3d1b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Drunkenness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "8ff9b65e32953c2bd7c1eb00fcb0e43ed2a520aa4dc312b246bc7e6f385f894e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dye": {
@@ -5675,7 +5694,7 @@
   "sha256": "5bdfe2e42eae5ded84fc6e5307a4c358ae8510c432b990fe7827226839bc60e5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Emotion Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "da29f97b34bbbcace3e00e5e1c298e6b28015730f6a35ad99f97473f5d248aad"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enchant": {
@@ -5683,11 +5702,11 @@
   "sha256": "91d2ca6e57cb70f5193b7396e31e27f403ea6a4fa5dfa4994e82788b5438b1b6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enslave": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "dc61188ca31ea48409a4a5a28b945fce1c5a7c05cad7c95949465f160100f4ac"
  },
  "gurps3e_spell|GURPS Magic (3e)|Entombment": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "d8efcba15c0380e34d5388966d6768ed2d4b39d5b83d27efda63d2964a8badd3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Essential Flame": {
@@ -5703,11 +5722,11 @@
   "sha256": "7efaa6a19954f16e9fad7af25771cb26868f5ee2989f0e7455a721aa20527d56"
  },
  "gurps3e_spell|GURPS Magic (3e)|Exchange Bodies": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 hour)",
   "sha256": "06ea19570e715d9076ea4ea20c67ffe05d90d60a93ac86f3993a3ccf02384818"
  },
  "gurps3e_spell|GURPS Magic (3e)|Exorcism": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "d4ef82ce928b02a491bffc68229e9c5dbf1db20a57b7fc7643f4a476c8c2995a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Explosive Fireball": {
@@ -5719,7 +5738,7 @@
   "sha256": "a3df59e6908770c5162ff2dba15a0409a70c92327fbdf166e9cd5f0428e3523b"
  },
  "gurps3e_spell|GURPS Magic (3e)|False Memory": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "cfebe1e6136b6d1139803df8c1eeb22875daee73cd5170bc359bdbb52b87b637"
  },
  "gurps3e_spell|GURPS Magic (3e)|Far-Hearing": {
@@ -5727,11 +5746,11 @@
   "sha256": "a79da9ea7952bf543bf262494e62b225d07ed37f9d37391e950052189815b1c0"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fatigue": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS attribute modifier (ST)",
   "sha256": "fad3f083c9e199c0c48d19bc31b343ac9af6df0759ff4e0dae513c05ba5523e9"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fear": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "d81b2c9b65847917fd3b3b281cf5e03fe4c7968b6a37fe3ab10a54a9ee2f8fd4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ferment": {
@@ -5778,7 +5797,7 @@
   "sha256": "f4e0b6543ee41451131f71672316144f0b448c00eed22f83d858a63f3e5f67db"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fish Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "badb3977c82199635e13a60b923827e2dd56e0b122edd8f4e39e79a5d1a4e991"
  },
  "gurps3e_spell|GURPS Magic (3e)|Flame Jet": {
@@ -5818,7 +5837,7 @@
   "sha256": "bc8b7d3bb835588633ee10d9e0b0c38cf8372673b9902d020566b8611f1357a5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Flesh to Stone": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "8ba428448478500fc881a574acc6cd4d0936a18733a829478dc3f5e550f18739"
  },
  "gurps3e_spell|GURPS Magic (3e)|Flight": {
@@ -5830,7 +5849,7 @@
   "sha256": "ad8f1f853414902fff5ae98ad0a655e262398543a18dc8618c8d3981ef5088ed"
  },
  "gurps3e_spell|GURPS Magic (3e)|Foolishness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS attribute modifier (IQ)",
   "sha256": "2c05d691298cf11c0843836d403143d79ba5e57154e9846e0126b2ac7992718f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Force Dome": {
@@ -5842,7 +5861,7 @@
   "sha256": "650f020ad87f8b3cfc9df9f8c79589301808aaf54ff0a5c57638f5bd65aabc79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Forgetfulness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "sha256": "5bf6be298cb7f7fa678df30cf5e8ee7938b94861ab610464fc307c00098c5ffa"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fortify": {
@@ -5858,7 +5877,7 @@
   "sha256": "220273eaba756fd00bd8d3e671bd6863a1b074716b11d2bb3fa4998c22ba7d34"
  },
  "gurps3e_spell|GURPS Magic (3e)|Frostbite": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "faea374478c01a5bb0b572cce75fd30c6ba38bd31f9de0f994f133f91e2a4de6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Geyser": {
@@ -5886,7 +5905,7 @@
   "sha256": "04f1e82a6d9627fe11391f2a2cbd8f5bce261a0be04876a84550e0107739c291"
  },
  "gurps3e_spell|GURPS Magic (3e)|Great Geas": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "38515170689971e8deae1da46c0d1d6a01cab101a0fd1c6624834dfcfe096657"
  },
  "gurps3e_spell|GURPS Magic (3e)|Great Haste": {
@@ -5946,7 +5965,7 @@
   "sha256": "c74e413a94d926a15a28e7c5b23598625796c3a01ffb4c8128631da08e63a734"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hide Thoughts": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "sha256": "b4cde74708bc36f51f5bd2463f21d66a9cf125a333c6ba81bbe9e5856aa9a0ae"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hideaway": {
@@ -5954,15 +5973,39 @@
   "sha256": "887273970d43e235951cae82a571df44ae1901dabfc2de9d105efddaaafad294"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hinder": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
-  "sha256": "ea6d9e97021b9c555be2f8d1009d0acfebf1f4216511e54a298eca2cc6230d9d"
+  "params": [
+   "skill",
+   "energy"
+  ],
+  "sha256": "ea6d9e97021b9c555be2f8d1009d0acfebf1f4216511e54a298eca2cc6230d9d",
+  "spell": {
+   "effects": [
+    [
+     "dodge",
+     -1
+    ]
+   ],
+   "energy": [
+    1,
+    4
+   ],
+   "kind": "resisted",
+   "omitted": [
+    "Move reduced by 1 per point of energy (no Move modifier)",
+    "1 minute duration taken as the whole encounter",
+    "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+    "the subject's Magic Resistance and Strong or Weak Will",
+    "critical failure (backfire)"
+   ],
+   "resist": "ht"
+  }
  },
  "gurps3e_spell|GURPS Magic (3e)|History": {
   "gap": "source: information spell (no combat effect)",
   "sha256": "c7f6e5d345bf74d1d18a8c9999c0c994dd9cac7b2e2315759a2fb15b09617319"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hush": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "7820ab0456053a5819d239a433fe81399650707247a72991d5336f4d9e8d1815"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ice Dagger": {
@@ -6060,7 +6103,7 @@
   "sha256": "c6b7da25fb28d5865379a00d0217a517a382527318a9583bb3f62179641286bf"
  },
  "gurps3e_spell|GURPS Magic (3e)|Insect Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "431125da7e8919ae4213525e917bc1e514a8368d18b2eb8efa53410d28432e30"
  },
  "gurps3e_spell|GURPS Magic (3e)|Instant Regeneration": {
@@ -6088,7 +6131,7 @@
   "sha256": "f77e50d8f11ee5a8a887c49d4a256c5a01901458824d428236f90ad5388b8bb7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Itch": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS attribute modifier (DX)",
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
@@ -6128,7 +6171,7 @@
   "sha256": "76101dd73ee6e35b748727096db623ab892839f010383711b8ce50324327ec79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Geas": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "44ba3df5ec7bcf9e0d27b31e5671ec3e0ba13e7fc6889dbbc0dcb2bad10eb980"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Wish": {
@@ -6136,7 +6179,7 @@
   "sha256": "79e1d1ef13b32743f7b4cc180ff0b78aefa11d1284fbc85e9d495826bd996c53"
  },
  "gurps3e_spell|GURPS Magic (3e)|Levitation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "d80866cc8302793a1a4c73942f29441f289292135b0211b4d73374101199a851"
  },
  "gurps3e_spell|GURPS Magic (3e)|Light": {
@@ -6191,7 +6234,7 @@
   "sha256": "151d2d3366e9df66f3205f3f3207f7ad8795ca86a24a27db4b7b74978977b04c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lockmaster": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "401450ac71fa640559952142ebc733b53a367330270e7982b7445502ef81916b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Locksmith": {
@@ -6203,11 +6246,11 @@
   "sha256": "02998e98cb91245b23b1c7db1282d89414ab46a4349c79723e62fea412eb52a6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Loyalty": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "7d5182c70b22640935549871fb59f5378b091b345d4d0bc762c7aaac91bc2c09"
  },
  "gurps3e_spell|GURPS Magic (3e)|Madness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "92538b933bac6341918d59ca9b587f298ca57f7077d2bb81433a3cf33fca056a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mage Sense": {
@@ -6223,11 +6266,11 @@
   "sha256": "5a81b19bcf6569953913dcefb6ed09d7faa4fee25e627d1c95203a8317ebec2e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Magelock": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "sha256": "94f272e35bfa89ced2783ab86a6c6c5f32825390ec6178347b4ecc19d978d9e1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Magic Resistance": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "sha256": "bdc69dc6a26cf3ef084bc7229ac0a26bada941ba2db2b1eb9a160039ab415e44"
  },
  "gurps3e_spell|GURPS Magic (3e)|Major Healing": {
@@ -6250,7 +6293,7 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Mammal Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "f77c4905c9e913d9a7127e506638978b1e4ddffb7cdaf19fdad957e236f5ecb2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Manipulate": {
@@ -6258,15 +6301,15 @@
   "sha256": "b7565cf874f88235ba8453fd5b2a52718302c1900f93764eab31fd5fcfc644d8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Daze": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "b9db86f507bcfebb957fa8f39185bbdf09d23d905d244eaa6d4bfa01262b5e45"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Sleep": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "52b38fe114638ccfbfe81900971416072f07d46f7412e599df427d72b5396944"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Suggestion": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "df63296dc3b0149c3f5f2c96e439a028db680a35aae8a9942af4cda55c6eb04e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Measurement": {
@@ -6278,7 +6321,7 @@
   "sha256": "24f5e8e150af0143757e08ef23f4f90d9d8e5a3851e4fba1060a9947f303ffdc"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mental Stun": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS stun (a roll each turn to recover)",
   "sha256": "59f9dd1b4d3577f310ad1ce22e4fde8acc25bb9129a940635fc98442573d967c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Might": {
@@ -6286,7 +6329,7 @@
   "sha256": "1d1604f11467ac3d8a09b2cf0b9eeb1806252d69e249394cfb14dbb1267f0e6e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "db15e2d61dc8f3b87e605b5b3cc06b7d21cec869aefa8ef35962f2e91e22cb0d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Sending": {
@@ -6294,7 +6337,7 @@
   "sha256": "120e11ec7be6a69c906d316874148b40f0e04250f3dd98df2b8930e0c3839c0d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mindlessness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "sha256": "079f4515161072a954393f0520b8447a8a19ccc59a2616aaee17b59817c2a43a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Minor Healing": {
@@ -6321,7 +6364,7 @@
   "sha256": "4e20a4dd1dbd2450dfb3e52fd2e3de6c712c6de4045e59d7fe5ca067d41a036c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mollusk Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "cb4e926b2cabad7fbd1f9437a1ced76a8f65f33c4bbed339b16e12afc411564f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Monk’s Banquet": {
@@ -6349,7 +6392,7 @@
   "sha256": "32602e0f24a6d247837b1fe933809e24827865851ab2dbbad666263b5f0258ae"
  },
  "gurps3e_spell|GURPS Magic (3e)|Nightmare": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "15e414c183606357cda0b027ced6946c1c07e9062a9a3c142270f7ebd51daeaa"
  },
  "gurps3e_spell|GURPS Magic (3e)|No-Smell": {
@@ -6365,15 +6408,15 @@
   "sha256": "8f33c2dcfe4de105898706217cc9ac2140131d09de0813af590e88d4d75a72ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pain": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "sha256": "fb3b7228560230f397b28ac16729d30516e9a4bbc1efe6d8a1c65b4dd798a2a3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Panic": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "05719f122d70402291810bedca24c316044b049a577792d78d8434f5c85ba168"
  },
  "gurps3e_spell|GURPS Magic (3e)|Paralyze Limb": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: crippled limb",
   "sha256": "dfe4ec0d3aea15919907dee3e30ab8c722bc2f3ee58b001c0e6467559599aec2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Password": {
@@ -6385,11 +6428,11 @@
   "sha256": "a516db457f97e664d95a882c0be441aa6e48c7e297b4a945388d6820cf87b993"
  },
  "gurps3e_spell|GURPS Magic (3e)|Peaceful Sleep": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "48f7bed419a8ba544c913aa9d127ea9cdbf0c202ee531a669f9c3e39ab3dd634"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pentagram": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "sha256": "e002cce5a70927ac9d3345706fcbf4c04167bc86898a064f3ac12e7bb4474f59"
  },
  "gurps3e_spell|GURPS Magic (3e)|Perfect Illusion": {
@@ -6417,7 +6460,7 @@
   "sha256": "ee3343f83ac89fa0ebb964e9a349f05db6a57500f7cc449b07a3b628a589cc8f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Plant Sense": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "507c36ad81dcc0e378c5808c1a31705a8b1986117f882cfd2b4831fb016c6a63"
  },
  "gurps3e_spell|GURPS Magic (3e)|Poison Food": {
@@ -6425,11 +6468,11 @@
   "sha256": "016f8989583ccef82b98a595dff623a3e205c5a2431d54639652c82f0436eb2b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Poltergeist": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: subject hurled as a missile at another target",
   "sha256": "68438ff45b53eb11ea8d75fff7f77d10776071b9e6742be1e0d113a1e4177496"
  },
  "gurps3e_spell|GURPS Magic (3e)|Possession": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 minute)",
   "sha256": "2f252e5ebcee8fb15ea2c2b4ffc1f1bb3119e2a1e60de4ad41836159e107bc3d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Power": {
@@ -6493,7 +6536,7 @@
   "sha256": "bea3209ad6ee937f81d364d44d8331ed7c73c2649b0b609e49e480edb498ec96"
  },
  "gurps3e_spell|GURPS Magic (3e)|Remove Curse": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance by another spell's skill",
   "sha256": "d1a1dfe6271030f0c70b6d8e25e73a97ca64db7c5c08f695419d9e3a32a0103b"
  },
  "gurps3e_spell|GURPS Magic (3e)|Remove Enchantment": {
@@ -6509,7 +6552,7 @@
   "sha256": "e49ee721c095d97219e7b86526e63cc52fd4b24b670089c11b6263af1c31047e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reptile Control": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "sha256": "ffb6086672954b0175bb5960613af38fafc344b20899d32f970887663a722651"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reshape": {
@@ -6553,11 +6596,11 @@
   "sha256": "460536702a523bc108a57bf625bd45798cdda66dfb07736d61b44e6d48136ae5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rooted Feet": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: resistance roll each turn to break free",
   "sha256": "1ce0abd95b5fcc6b2141954006e0a8402af89e7af9cd885ee2c23ef4a5b3b7a2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Roundabout": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: facing and a Body Sense roll to act",
   "sha256": "62eabe5e1bec73fe58145f92a133736f7f7adb9fab18246a77809c3fd1656044"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ruin": {
@@ -6661,7 +6704,7 @@
   "sha256": "ef59f6afbd982d9a441f9865e77d9640f2c74d803b3c62dfbd191739be574ebf"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shapeshift Others": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "34c3cf22b3ec5c8e5fcf1d62b122c427c9ca76d230e8f0807a6733be60f8e1a8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Shapeshifting": {
@@ -6705,7 +6748,7 @@
   }
  },
  "gurps3e_spell|GURPS Magic (3e)|Sickness": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (4 seconds)",
   "sha256": "a086f53231a956737094b1abd42bc3065e39629708749937776094d7e73917ce"
  },
  "gurps3e_spell|GURPS Magic (3e)|Silence": {
@@ -6721,7 +6764,7 @@
   "sha256": "da5e824e692b36b476a131463d9237316503881db11c04798edb4c5f935d5a8f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sleep": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "9c6a6b8ee3feb617a6cab53ccb648bc5889b9dc81f9db858d833dc9d985aca9a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Slow Fall": {
@@ -6741,7 +6784,7 @@
   "sha256": "28457b37d045066294e8b11ca4ce2a57520861747030231fe233447de9e2d203"
  },
  "gurps3e_spell|GURPS Magic (3e)|Soul Rider": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "sha256": "5bb8f1fd11f4cfab2aeb43bd4f43a2330ef0b05074f988c7d5082479ac41a0b1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sound": {
@@ -6757,7 +6800,7 @@
   "sha256": "bce512870664082b6852e2ed30f9b4ac872e04aad479705465a8730ff7107613"
  },
  "gurps3e_spell|GURPS Magic (3e)|Spasm": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: forced weapon drop (no disarm contest)",
   "sha256": "cf2a1e319cdd55dca0cc99ebb14b58975713452aeb0cba216aaf120a6af48eeb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Speed": {
@@ -6765,7 +6808,7 @@
   "sha256": "7f382c5eca3ecbba1aec4e0042f88e805106cffd119a37c99603266e6bf083a3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Spell Shield": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "sha256": "e803c54068f606be246988490fab191f8142ae8bd760da0ab8848ce1952359d8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Staff": {
@@ -6781,7 +6824,7 @@
   "sha256": "a864708f38275ac8741ff15903a574798d2b157bf7bb5dfa42c6eef921499de4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Youth": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (1 hour)",
   "sha256": "0b73596a71540497e5cdd069e8650d1950f68fec0d5b24f1e8c5f150e4d7a38f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stench": {
@@ -6793,7 +6836,7 @@
   "sha256": "3b262c15294994b8f2325a671e29528f5e20c38c839a3c139ac16ecd5adedf33"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stiffen": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "56aa7ed075a5a9b06f044d36da5fd040ba9862dafd5b9152ad9b6bf7c2a09308"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stone Missile": {
@@ -6831,23 +6874,23 @@
   "sha256": "418c957648c3b48d468ffbe1928be3b53f9ad7f16240e6ec1d98c9b487456250"
  },
  "gurps3e_spell|GURPS Magic (3e)|Strike Blind": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "34ca0dff1ca2e0e6bc1685c4c61e16382f4226ecc480cf335107e75c0136387e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Strike Deaf": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "7184a53c671b8b37be6f7bfd9c7940d6db6918fa02d87ee6e9b9a2c7cd4ce21e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Strike Dumb": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "sha256": "f072af710b8fb528ccb6d57f8eba35e693379b4dd1ec9643d1f2093a4f3a5bc8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stun": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: GURPS stun (a roll each turn to recover)",
   "sha256": "19be45d7d0aa43635f77ffb649adeb62706c9887dc7e2f7d9ceab1874d74fb06"
  },
  "gurps3e_spell|GURPS Magic (3e)|Suggestion": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "sha256": "338400b8c70fad20e9a99fa6a62c7e5e31ccd297307afd07f84a7a5b1237359f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon (Earth) Elemental": {
@@ -6867,7 +6910,7 @@
   "sha256": "c3ae63ebf17acc3db35459b045d42a810466dc40bf2005103faf9d7911dcca8a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Suspended Animation": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "sha256": "b5ecb3f21562e79ccdccbd16debbec91657252dc9b4f862dc4c85370e0cdfa08"
  },
  "gurps3e_spell|GURPS Magic (3e)|Swim": {
@@ -6879,7 +6922,7 @@
   "sha256": "cb4cc279260901da4f704721998e5cada700cd7661a14e2e0759995333fb5a2a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Tanglefoot": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: knockdown without a trip contest",
   "sha256": "f3408b974717577f3ee670fd152a410c37a9367b87fa5e62946b3607240e9f07"
  },
  "gurps3e_spell|GURPS Magic (3e)|Telepathy": {
@@ -6887,7 +6930,7 @@
   "sha256": "38c5e827a62ead3fd712d2d6b0c78d63f09207200af84489070bbec5cde073cc"
  },
  "gurps3e_spell|GURPS Magic (3e)|Teleport Other": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: teleport another creature",
   "sha256": "ab9732b1b70acdeb70d2812ea4d3289570a227bf9afa7cb43024b5e72fa14b12"
  },
  "gurps3e_spell|GURPS Magic (3e)|Teleport Shield": {
@@ -6899,7 +6942,7 @@
   "sha256": "38c29056f6ef249dff62cee3951848c496ebfe6f16c4d03d0099281e70ab9d2d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Terror": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "0942be730f90f07e20df222e5c07290662226e6067112073daf2117cfeeee05e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Test Food": {
@@ -6911,7 +6954,7 @@
   "sha256": "655bdab0b42c6d0510a7771d74cdc62660dc66a6436bf1832365a3123e40c903"
  },
  "gurps3e_spell|GURPS Magic (3e)|Total Paralysis": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: touch attack delivering a spell (-5 to touch the head)",
   "sha256": "d78fbf840f9413184d9f3cea8b4f48e6ee1101b86f973962443f00d3435b2672"
  },
  "gurps3e_spell|GURPS Magic (3e)|Trace": {
@@ -6931,7 +6974,7 @@
   "sha256": "2f5ff7880cca6a67ea1daad0c29ade54046624ddd35a154bfed26aa0ee7dc42a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Undo": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "source: resistance described only in the text (special resistance)",
   "sha256": "21549d424a6286d1f9ae04b893fe4f463e516d0ec0d7499c8f2c5b5409788eb1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Utter Dome": {
@@ -7019,11 +7062,11 @@
   "sha256": "e3bcec15b0bc005d832ce7bd7002e51923c673638ceda2c23e492c120a154cd5"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wither Limb": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: crippled limb",
   "sha256": "6313696b36d4e1b5ea2a63abc5188eb1d141cc5d420c3129cedaf4197b981ee6"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wither Plant": {
-  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+  "gap": "needs primitive: persistent area of effect",
   "sha256": "5f2d51aa180c246ab408c54975f7a683f0949051e25cab8b7d1a6b8ed5152d0a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wizard Ear": {

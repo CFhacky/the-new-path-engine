@@ -118,7 +118,9 @@ def rule_entry(row):
         if spec:
             entry["spell"] = copy.deepcopy(spec)
             entry["params"] = dict(buff=["skill"], level_buff=["skill", "level"],
-                                   heal=["skill", "energy"]).get(spec["kind"],
+                                   heal=["skill", "energy"],
+                                   resisted=["skill", "energy"] if "energy" in spec
+                                   else ["skill"]).get(spec["kind"],
                                                                  ["skill", "energy", "attack"])
         else:
             entry["gap"] = translate.spell_gap(name, row.get("f"))
@@ -263,6 +265,8 @@ def creature_card(name, *, fused, book=None):
         "saves": {kk: int(v) for kk, v in fused["saves"].items()},
         "abilities": abilities,
         "omitted": omitted,
+        # The resisting attributes of a resisted spell (abilities.Turn.quick_contest).
+        "native_attributes": {k: e[k] for k in ("st", "dx", "iq", "ht") if type(e.get(k)) is int},
         "notes": [f"GURPS 3e ST {e['st']}, DX {e['dx']}, IQ {e.get('iq')}, HT {e['ht']}, "
                   f"hit points {e['hp']} ({e['hp_from']}), Move {e.get('move')}, "
                   f"Dodge {e['dodge']} + PD {e['pd']}, DR {e['dr']}",
@@ -351,6 +355,24 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0):
         raise ValueError("spell skill required")
     omitted = list(spec.get("omitted", []))
     kind = spec["kind"]
+    if kind == "resisted":
+        # The quick contest is the spell roll: skill against the subject's
+        # resisting attribute (translate.py, Resisted Spells).
+        scale = 1
+        if "energy" in spec:
+            lo, hi = spec["energy"]
+            if type(energy) is not int or not lo <= energy <= hi:
+                raise ValueError(f"energy must be {lo} to {hi}")
+            scale = energy
+        else:
+            energy = spec["cost"]
+        effects = [dict(op="mod", target="other", stat=stat, value=value * scale, until="encounter",
+                        group=f"g3.{slug(name)}.{stat}") for stat, value in spec["effects"]]
+        rule = dict(time="main", manual=True, fatigue=energy,
+                    effects=[dict(op="quick_contest", target="other", skill=skill,
+                                  resist=spec["resist"], effects=effects)])
+        validate_rule(rule)
+        return rule, energy, omitted
     if kind == "buff":
         energy = spec["cost"]
         effects = [dict(op="mod", stat=stat, value=value, until="encounter",

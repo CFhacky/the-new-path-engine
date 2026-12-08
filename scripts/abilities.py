@@ -701,6 +701,7 @@ OPS = {
     "adapt",
     "energy",
     "native_check",
+    "quick_contest",
     "opposed",
     "heal",
     "mod",
@@ -796,6 +797,7 @@ EXTRA = {
         "max_range",
     },
     "native_check": {"skill", "modifier", "effects"},
+    "quick_contest": {"skill", "modifier", "resist", "resist_modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool"},
     "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "dr_bypass"},
@@ -969,6 +971,33 @@ def validate_dot(e):
     require(isinstance(e.get("group", "dot"), str) and e.get("group", "dot"), "invalid group")
 
 
+# GURPS resisted spells (quick_contest): the caster's spell skill against the
+# subject's resisting attribute, read from the card's native_attributes. Will
+# is its own score when the card has one, else IQ (GCS Basic Set attribute
+# "will" has base "$iq": vendor/gcs-library/Library/Basic Set/Characters/
+# C31R07.gcs:252-256; GCS spell rows name the resisting attribute in "resist",
+# vendor/gcs-library/Library/Magic/Magic Spells.spl:484).
+RESIST = ("st", "dx", "iq", "ht", "will")
+QUICK_CONTEST_KEYS = {"op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"}
+
+
+def validate_quick_contest(e):
+    require(set(e) <= QUICK_CONTEST_KEYS and e.get("target") == "other",
+            "a quick contest names only its subject, skill, resistance and effects")
+    integer(e["skill"])
+    integer(e.get("resist_modifier", 0))
+    require(e["resist"] in RESIST, "invalid resisting attribute")
+
+
+def gurps_success(total, target):
+    """A 3d6 success roll (GURPS Basic Set 3e revised): a roll of 17 or 18
+    always fails (p. 45); 3 or 4 is always a critical success, 5 at effective
+    skill 15+, 6 at 16+ (p. 86)."""
+    success = total <= 4 or (total <= 16 and total <= target)
+    critical = total <= 4 or (total == 5 and target >= 15) or (total == 6 and target >= 16)
+    return success, critical
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
@@ -1135,7 +1164,9 @@ def validate_effect(e, pools, depth=0):
         integer(e.get("turns", 1), 1)
         require(BONUS.fullmatch(str(e.get("bonus", "untyped"))) is not None
                 and isinstance(e.get("bonus", ""), str), "invalid bonus type")
-    if op in ("check", "opposed", "native_check"):
+    if op == "quick_contest":
+        validate_quick_contest(e)
+    if op in ("check", "opposed", "native_check", "quick_contest"):
         integer(e.get("modifier", 0))
         if op == "check":
             integer(e["dc"])
@@ -2835,6 +2866,9 @@ class Turn:
             if total >= dc:
                 self.release(owner)
             return
+        if op == "quick_contest":
+            self.quick_contest(i, j, e)
+            return
         if op in ("hold", "trip"):
             own = self.u[i]
             if op == "hold" and (
@@ -3063,6 +3097,46 @@ class Turn:
         keep += self.u[j].pop("dots", [])
         if keep:
             self.u[j]["dots"] = keep
+
+    def quick_contest(self, i, j, e):
+        """A resisted spell (GURPS Basic Set 3e revised p. 150-151, Resisted
+        Spells): the caster rolls the spell skill; a failure is the end of it
+        and a critical success works without resistance. Over 16 the caster
+        rolls against 16 or the subject's resistance, whichever is higher
+        (the rule names a living subject; the turn has no living flag, so
+        the cap applies to every subject). Otherwise the subject rolls the
+        resisting attribute and resists when he makes it by as much as or
+        more than the caster's margin: ties go to the subject (the Quick
+        Contest of p. 87). The effects land on the subject when it does not
+        resist."""
+        key = e["resist"]
+        attrs = self.c[j].get("native_attributes", {})
+        score = attrs.get(key, attrs.get("iq") if key == "will" else None)
+        require(type(score) is int, "quick contest needs the subject's " + key.upper())
+        skill = e["skill"] + e.get("modifier", 0)
+        resistance = score + e.get("resist_modifier", 0)
+        target = min(skill, max(16, resistance))
+        rolls = [self.die(6) for _ in range(3)]
+        success, critical = gurps_success(sum(rolls), target)
+        event = dict(actor=i, target=j, quick_contest=key, skill=target, rolls=rolls,
+                     margin=target - sum(rolls))
+        if target != skill:
+            event["capped_from"] = skill
+        if not success:
+            event["result"] = "failed"
+        elif critical:
+            event["result"] = "critical"
+        else:
+            against = [self.die(6) for _ in range(3)]
+            resisted, _ = gurps_success(sum(against), resistance)
+            resisted = resisted and resistance - sum(against) >= target - sum(rolls)
+            event.update(resistance=resistance, resist_rolls=against,
+                         resist_margin=resistance - sum(against),
+                         result="resisted" if resisted else "overcome")
+        self.events.append(event)
+        if event["result"] in ("critical", "overcome"):
+            for sub in e["effects"]:
+                self.effect(i, sub)
 
     def creature_type_gate(self, j, e):
         """only / except / by_type against creature j: (go on, replacement)."""

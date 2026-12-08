@@ -2389,7 +2389,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Apportation": {
   "sha256": "f5cfc7088c419185ad62002fe2446fc21b7fda96bb6d730ad8fa37fe545fccce",
   "page": "70",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: telekinetic movement of the subject",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Armor": {
@@ -2439,7 +2439,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Beast Possession": {
   "sha256": "055ac843b337b8b27a2c5717fdddf467839c5895b29296abc7dab540a132b2a2",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Beast Seeker": {
@@ -2468,13 +2468,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Berserker": {
   "sha256": "176fdb89dab1c9c1f4d12c540c83c7eddd2d4d12375cfc00e4038c4581fa7189",
   "page": "66",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (4 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bird Control": {
   "sha256": "e2bedd04f1228aca014b4f03a4c828a767d55972513dae8b7047fd6e988551eb",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless": {
@@ -2503,19 +2503,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Body of Air": {
   "sha256": "30631f844697c05d5f5a06c75cec1d51070b72b4b3c21f0d2f79c83431824af7",
   "page": "35",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Stone": {
   "sha256": "a090567ab36b421cc5e7691bca91579a9c8d673767d44ee093780488f28b0072",
   "page": "33",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Body of Water": {
   "sha256": "df4abd309f0817c145d45d1d41786406b33b5902779a85e3da765102062dc816",
   "page": "41",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Borrow Language": {
@@ -2533,7 +2533,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Bravery": {
   "sha256": "72375839c10b594f4649ee490aeb8814fdeba66e5b4c64ac9792185b16de2f7a",
   "page": "66",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by IQ-1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Breathe Air": {
@@ -2557,7 +2557,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Charm": {
   "sha256": "79de6b25b5d8f01185cf58333c1554737d18f0176e697c3378869cccb264dd5c",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Clean": {
@@ -2619,19 +2619,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Control Creation": {
   "sha256": "f75a9647dde7bb9b90d0d13cb63e7fdc234c01792a3454c37d284491b2cb4d0d",
   "page": "53",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by subject spell"
  },
  "gurps3e_spell|GURPS Magic (3e)|Control Illusion": {
   "sha256": "eba6cd338909c9226f9eccfc4f5d9134e03a2a3360f364850009206de7c27f47",
   "page": "53",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by subject spell"
  },
  "gurps3e_spell|GURPS Magic (3e)|Control Zombie": {
   "sha256": "fe5f0401eb028435b26e77b09eeb636e22ffe6a4dc2aaf1baefc7a9c20190967",
   "page": "74",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by Zombie spell"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cook": {
@@ -2745,7 +2745,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Daze": {
   "sha256": "ec49abb512105bc66f3c9a4658faa399b438e0a74cee6293a03a5779cac9f8ee",
   "page": "67",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Death Vision": {
@@ -2774,7 +2774,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Dehydrate": {
   "sha256": "6f7752b378ff71dbcc1216da652edd43e95f98cdb42787c9686d27ce447732bb",
   "page": "40",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Delayed Message": {
@@ -2812,19 +2812,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Dispel Creation": {
   "sha256": "471f3dc36b8157767b4820907cb55b6a8af37e9be129bc82ca71ad1cbd5ce9e9",
   "page": "54",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by subject spell"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dispel Illusion": {
   "sha256": "f7ab3d09c3a5130c08477a7950b932a5403f56f227c4636c50d54a13f23a1e5e",
   "page": "53",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by subject spell"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dispel Magic": {
   "sha256": "94715374a13a51ece8a4e7399d1855194f39db2fd58def4b48ca68691502aa46",
   "page": "63",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by subject spells"
  },
  "gurps3e_spell|GURPS Magic (3e)|Distill": {
@@ -2888,7 +2888,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Emotion Control": {
   "sha256": "da29f97b34bbbcace3e00e5e1c298e6b28015730f6a35ad99f97473f5d248aad",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Enchant": {
@@ -2899,13 +2899,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Enslave": {
   "sha256": "dc61188ca31ea48409a4a5a28b945fce1c5a7c05cad7c95949465f160100f4ac",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Entombment": {
   "sha256": "d8efcba15c0380e34d5388966d6768ed2d4b39d5b83d27efda63d2964a8badd3",
   "page": "33",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Essential Flame": {
@@ -2934,7 +2934,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Exorcism": {
   "sha256": "d4ef82ce928b02a491bffc68229e9c5dbf1db20a57b7fc7643f4a476c8c2995a",
   "page": "31",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by spell on subject"
  },
  "gurps3e_spell|GURPS Magic (3e)|Explosive Fireball": {
@@ -2951,7 +2951,7 @@
  "gurps3e_spell|GURPS Magic (3e)|False Memory": {
   "sha256": "cfebe1e6136b6d1139803df8c1eeb22875daee73cd5170bc359bdbb52b87b637",
   "page": "68",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Far-Hearing": {
@@ -2968,7 +2968,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Fear": {
   "sha256": "d81b2c9b65847917fd3b3b281cf5e03fe4c7968b6a37fe3ab10a54a9ee2f8fd4",
   "page": "66",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ferment": {
@@ -3013,7 +3013,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Fish Control": {
   "sha256": "badb3977c82199635e13a60b923827e2dd56e0b122edd8f4e39e79a5d1a4e991",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Flame Jet": {
@@ -3053,7 +3053,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Flesh to Stone": {
   "sha256": "8ba428448478500fc881a574acc6cd4d0936a18733a829478dc3f5e550f18739",
   "page": "33",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Flight": {
@@ -3086,7 +3086,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Forgetfulness": {
   "sha256": "5bf6be298cb7f7fa678df30cf5e8ee7938b94861ab610464fc307c00098c5ffa",
   "page": "67",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "detail": "Resisted by IQ or skill"
  },
  "gurps3e_spell|GURPS Magic (3e)|Fortify": {
@@ -3108,7 +3108,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Frostbite": {
   "sha256": "faea374478c01a5bb0b572cce75fd30c6ba38bd31f9de0f994f133f91e2a4de6",
   "page": "43",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Geyser": {
@@ -3233,7 +3233,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Hide Thoughts": {
   "sha256": "b4cde74708bc36f51f5bd2463f21d66a9cf125a333c6ba81bbe9e5856aa9a0ae",
   "page": "30",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "detail": "Resists mental attacks"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hideaway": {
@@ -3244,7 +3244,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Hinder": {
   "sha256": "ea6d9e97021b9c555be2f8d1009d0acfebf1f4216511e54a298eca2cc6230d9d",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: converted from the hand translation (codex_gurps3e), not this parser",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|History": {
@@ -3255,7 +3255,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Hush": {
   "sha256": "7820ab0456053a5819d239a433fe81399650707247a72991d5336f4d9e8d1815",
   "page": "80",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ice Dagger": {
@@ -3351,7 +3351,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Insect Control": {
   "sha256": "431125da7e8919ae4213525e917bc1e514a8368d18b2eb8efa53410d28432e30",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Instant Regeneration": {
@@ -3392,7 +3392,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Itch": {
   "sha256": "c35efdb4335207b04ef2bf6ffa20e0887adadb609af4d527749fe53ac32060cb",
   "page": "26",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: GURPS attribute modifier (DX)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Keen Ears": {
@@ -3448,7 +3448,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Lesser Geas": {
   "sha256": "44ba3df5ec7bcf9e0d27b31e5671ec3e0ba13e7fc6889dbbc0dcb2bad10eb980",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Wish": {
@@ -3459,7 +3459,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Levitation": {
   "sha256": "d80866cc8302793a1a4c73942f29441f289292135b0211b4d73374101199a851",
   "page": "71",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Light": {
@@ -3515,7 +3515,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Lockmaster": {
   "sha256": "401450ac71fa640559952142ebc733b53a367330270e7982b7445502ef81916b",
   "page": "71",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by Magelock"
  },
  "gurps3e_spell|GURPS Magic (3e)|Locksmith": {
@@ -3532,13 +3532,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Loyalty": {
   "sha256": "7d5182c70b22640935549871fb59f5378b091b345d4d0bc762c7aaac91bc2c09",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Madness": {
   "sha256": "92538b933bac6341918d59ca9b587f298ca57f7077d2bb81433a3cf33fca056a",
   "page": "68",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by IQ-2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mage Sense": {
@@ -3561,13 +3561,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Magelock": {
   "sha256": "94f272e35bfa89ced2783ab86a6c6c5f32825390ec6178347b4ecc19d978d9e1",
   "page": "78",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "detail": "Resists"
  },
  "gurps3e_spell|GURPS Magic (3e)|Magic Resistance": {
   "sha256": "bdc69dc6a26cf3ef084bc7229ac0a26bada941ba2db2b1eb9a160039ab415e44",
   "page": "62",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by a choice or sum of attributes",
   "detail": "Resisted by IQ+Magery"
  },
  "gurps3e_spell|GURPS Magic (3e)|Major Healing": {
@@ -3579,7 +3579,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mammal Control": {
   "sha256": "f77c4905c9e913d9a7127e506638978b1e4ddffb7cdaf19fdad957e236f5ecb2",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Manipulate": {
@@ -3591,25 +3591,25 @@
  "gurps3e_spell|GURPS Magic (3e)|Mass Daze": {
   "sha256": "b9db86f507bcfebb957fa8f39185bbdf09d23d905d244eaa6d4bfa01262b5e45",
   "page": "67",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Sleep": {
   "sha256": "52b38fe114638ccfbfe81900971416072f07d46f7412e599df427d72b5396944",
   "page": "68",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mass Suggestion": {
   "sha256": "df63296dc3b0149c3f5f2c96e439a028db680a35aae8a9942af4cda55c6eb04e",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Measurement": {
   "sha256": "ec33d1eaed44461a3221399026f2aa1eed6f9c567f3c69e42bbb258f2343b74e",
   "page": "55",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: information spell (no combat effect)",
   "detail": "Information"
  },
  "gurps3e_spell|GURPS Magic (3e)|Melt Ice": {
@@ -3620,7 +3620,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mental Stun": {
   "sha256": "59f9dd1b4d3577f310ad1ce22e4fde8acc25bb9129a940635fc98442573d967c",
   "page": "67",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: GURPS stun (a roll each turn to recover)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Might": {
@@ -3632,7 +3632,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mind-Reading": {
   "sha256": "db15e2d61dc8f3b87e605b5b3cc06b7d21cec869aefa8ef35962f2e91e22cb0d",
   "page": "29",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Mind-Sending": {
@@ -3644,7 +3644,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mindlessness": {
   "sha256": "079f4515161072a954393f0520b8447a8a19ccc59a2616aaee17b59817c2a43a",
   "page": "68",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (5 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Minor Healing": {
@@ -3662,7 +3662,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Mollusk Control": {
   "sha256": "cb4e926b2cabad7fbd1f9437a1ced76a8f65f33c4bbed339b16e12afc411564f",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Monk\u2019s Banquet": {
@@ -3724,19 +3724,19 @@
  "gurps3e_spell|GURPS Magic (3e)|Pain": {
   "sha256": "fb3b7228560230f397b28ac16729d30516e9a4bbc1efe6d8a1c65b4dd798a2a3",
   "page": "27",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (2 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Panic": {
   "sha256": "05719f122d70402291810bedca24c316044b049a577792d78d8434f5c85ba168",
   "page": "66",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Paralyze Limb": {
   "sha256": "dfe4ec0d3aea15919907dee3e30ab8c722bc2f3ee58b001c0e6467559599aec2",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: crippled limb",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Password": {
@@ -3752,7 +3752,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Peaceful Sleep": {
   "sha256": "48f7bed419a8ba544c913aa9d127ea9cdbf0c202ee531a669f9c3e39ab3dd634",
   "page": "68",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: resistance described only in the text (special resistance)",
   "detail": "Special Resistance"
  },
  "gurps3e_spell|GURPS Magic (3e)|Pentagram": {
@@ -3794,7 +3794,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Plant Sense": {
   "sha256": "507c36ad81dcc0e378c5808c1a31705a8b1986117f882cfd2b4831fb016c6a63",
   "page": "77",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance by another spell's skill",
   "detail": "Resisted by Hide Path"
  },
  "gurps3e_spell|GURPS Magic (3e)|Poison Food": {
@@ -3806,7 +3806,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Poltergeist": {
   "sha256": "68438ff45b53eb11ea8d75fff7f77d10776071b9e6742be1e0d113a1e4177496",
   "page": "71",
-  "gap": "needs primitive: resisted damage spell",
+  "gap": "needs primitive: subject hurled as a missile at another target",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Possession": {
@@ -3923,7 +3923,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Reptile Control": {
   "sha256": "ffb6086672954b0175bb5960613af38fafc344b20899d32f970887663a722651",
   "page": "25",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: control of the subject's actions by the caster",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reshape": {
@@ -3989,13 +3989,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Rooted Feet": {
   "sha256": "1ce0abd95b5fcc6b2141954006e0a8402af89e7af9cd885ee2c23ef4a5b3b7a2",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: resistance roll each turn to break free",
   "detail": "Resisted by ST"
  },
  "gurps3e_spell|GURPS Magic (3e)|Roundabout": {
   "sha256": "62eabe5e1bec73fe58145f92a133736f7f7adb9fab18246a77809c3fd1656044",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: facing and a Body Sense roll to act",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ruin": {
@@ -4023,13 +4023,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Scryguard": {
   "sha256": "5600c809906a9fab9dc4d03982039e42d1d1ebc04329aaf27ab9c1d02402d287",
   "page": "62",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "detail": "Resists any information spells"
  },
  "gurps3e_spell|GURPS Magic (3e)|Scrywall": {
   "sha256": "125bc9aa06db0471a116031eb4a9a384891bd38337aa98bc3226fba35faa08a9",
   "page": "62",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "detail": "Resists any information spells"
  },
  "gurps3e_spell|GURPS Magic (3e)|See Invisible": {
@@ -4177,7 +4177,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Sickness": {
   "sha256": "a086f53231a956737094b1abd42bc3065e39629708749937776094d7e73917ce",
   "page": "67",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (4 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Silence": {
@@ -4199,7 +4199,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Sleep": {
   "sha256": "9c6a6b8ee3feb617a6cab53ccb648bc5889b9dc81f9db858d833dc9d985aca9a",
   "page": "67",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Slow Fall": {
@@ -4228,7 +4228,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Soul Rider": {
   "sha256": "5bb8f1fd11f4cfab2aeb43bd4f43a2330ef0b05074f988c7d5082479ac41a0b1",
   "page": "30",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (3 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sound": {
@@ -4252,7 +4252,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Spasm": {
   "sha256": "cf2a1e319cdd55dca0cc99ebb14b58975713452aeb0cba216aaf120a6af48eeb",
   "page": "26",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: forced weapon drop (no disarm contest)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Speed": {
@@ -4263,7 +4263,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Spell Shield": {
   "sha256": "e803c54068f606be246988490fab191f8142ae8bd760da0ab8848ce1952359d8",
   "page": "62",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: the spell resists other spells (no contest against the subject)",
   "detail": "Resists all spells cast through it"
  },
  "gurps3e_spell|GURPS Magic (3e)|Staff": {
@@ -4303,7 +4303,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Stiffen": {
   "sha256": "56aa7ed075a5a9b06f044d36da5fd040ba9862dafd5b9152ad9b6bf7c2a09308",
   "page": "61",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: resistance described only in the text (special resistance)",
   "detail": "Special Resistance"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stone Missile": {
@@ -4338,31 +4338,31 @@
  "gurps3e_spell|GURPS Magic (3e)|Strike Blind": {
   "sha256": "34ca0dff1ca2e0e6bc1685c4c61e16382f4226ecc480cf335107e75c0136387e",
   "page": "27",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Strike Deaf": {
   "sha256": "7184a53c671b8b37be6f7bfd9c7940d6db6918fa02d87ee6e9b9a2c7cd4ce21e",
   "page": "27",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Strike Dumb": {
   "sha256": "f072af710b8fb528ccb6d57f8eba35e693379b4dd1ec9643d1f2093a4f3a5bc8",
   "page": "27",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: duration in seconds (no GURPS second to engine turn mapping)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Stun": {
   "sha256": "19be45d7d0aa43635f77ffb649adeb62706c9887dc7e2f7d9ceab1874d74fb06",
   "page": "27",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: GURPS stun (a roll each turn to recover)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Suggestion": {
   "sha256": "338400b8c70fad20e9a99fa6a62c7e5e31ccd297307afd07f84a7a5b1237359f",
   "page": "69",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (10 seconds)",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon (Earth) Elemental": {
@@ -4388,7 +4388,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Suspended Animation": {
   "sha256": "b5ecb3f21562e79ccdccbd16debbec91657252dc9b4f862dc4c85370e0cdfa08",
   "page": "51",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: multi-second casting (30 seconds)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Swim": {
@@ -4405,7 +4405,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Tanglefoot": {
   "sha256": "f3408b974717577f3ee670fd152a410c37a9367b87fa5e62946b3607240e9f07",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: knockdown without a trip contest",
   "detail": "Resisted by DX"
  },
  "gurps3e_spell|GURPS Magic (3e)|Telepathy": {
@@ -4417,7 +4417,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Teleport Other": {
   "sha256": "ab9732b1b70acdeb70d2812ea4d3289570a227bf9afa7cb43024b5e72fa14b12",
   "page": "72",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: teleport another creature",
   "detail": "Resisted by IQ+1"
  },
  "gurps3e_spell|GURPS Magic (3e)|Teleport Shield": {
@@ -4433,7 +4433,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Terror": {
   "sha256": "0942be730f90f07e20df222e5c07290662226e6067112073daf2117cfeeee05e",
   "page": "66",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by IQ"
  },
  "gurps3e_spell|GURPS Magic (3e)|Test Food": {
@@ -4450,7 +4450,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Total Paralysis": {
   "sha256": "d78fbf840f9413184d9f3cea8b4f48e6ee1101b86f973962443f00d3435b2672",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: touch attack delivering a spell (-5 to touch the head)",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Trace": {
@@ -4478,7 +4478,7 @@
  "gurps3e_spell|GURPS Magic (3e)|Undo": {
   "sha256": "21549d424a6286d1f9ae04b893fe4f463e516d0ec0d7499c8f2c5b5409788eb1",
   "page": "71",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "source: resistance described only in the text (special resistance)",
   "detail": "Special Resistance"
  },
  "gurps3e_spell|GURPS Magic (3e)|Utter Dome": {
@@ -4600,13 +4600,13 @@
  "gurps3e_spell|GURPS Magic (3e)|Wither Limb": {
   "sha256": "6313696b36d4e1b5ea2a63abc5188eb1d141cc5d420c3129cedaf4197b981ee6",
   "page": "28",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: crippled limb",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wither Plant": {
   "sha256": "5f2d51aa180c246ab408c54975f7a683f0949051e25cab8b7d1a6b8ed5152d0a",
   "page": "77",
-  "gap": "needs primitive: resisted spell effect",
+  "gap": "needs primitive: persistent area of effect",
   "detail": "Resisted by HT"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wizard Ear": {

@@ -644,12 +644,23 @@ abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one rol
 | --- | --- | --- | --- |
 | `cone` | `by_type on a cone` | 1 | no |
 
+### quick-contest-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_quick_contest (abilities.py:838-843: only op, target other, an integer skill, modifier and resist_modifier, a resisting attribute from RESIST, and an effect list). A subject without the resisting attribute is a rule outcome, not this class: both engines reject 'quick contest needs the subject's <attribute>'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `quick_contest record on {name}` | 1 | no |
+| `quick_contest` | `quick_contest record` | 1 | no |
+
 ## Totals
 
-Sites: 273.
+Sites: 275.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 243
+- input guard: 245
 - per value: 5
 - reference failure: 8

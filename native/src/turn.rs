@@ -73,6 +73,17 @@ const CREATURE_TYPES: &[&str] = &[
     "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
 ];
 const TYPE_FILTERS: [&str; 3] = ["only", "except", "by_type"];
+/// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
+const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
+const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
+
+/// abilities.gurps_success: (success, critical success) of a 3d6 roll
+/// against `target` (GURPS Basic Set 3e revised p. 45 and p. 86).
+fn gurps_success(total: i64, target: i64) -> (bool, bool) {
+    let success = total <= 4 || (total <= 16 && total <= target);
+    let critical = total <= 4 || (total == 5 && target >= 15) || (total == 6 && target >= 16);
+    (success, critical)
+}
 
 /// abilities.SUBTYPE: a lower-case snake name.
 fn subtype_name(v: &Value) -> bool {
@@ -2346,6 +2357,20 @@ impl Turn {
                         };
                     let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
                         return unsupported(format!("{op} record on {name}"));
+                    };
+                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    continue;
+                }
+                Some("quick_contest") => {
+                    // abilities.validate_quick_contest.
+                    let ok = e.keys().all(|k| QUICK_CONTEST_KEYS.contains(&k.as_str()))
+                        && e.get("target") == Some(&json!("other"))
+                        && e.get("skill").is_some_and(is_int)
+                        && e.get("modifier").map_or(true, is_int)
+                        && e.get("resist_modifier").map_or(true, is_int)
+                        && e.get("resist").and_then(Value::as_str).is_some_and(|r| RESIST.contains(&r));
+                    let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
+                        return unsupported(format!("quick_contest record on {name}"));
                     };
                     queue.extend(subs.iter().map(|s| (s, depth + 1)));
                     continue;
@@ -6503,6 +6528,67 @@ impl Turn {
         Ok(())
     }
 
+    /// abilities.Turn.quick_contest: a GURPS resisted spell (Basic Set 3e
+    /// revised p. 150-151): the caster's roll, capped over 16 at 16 or the
+    /// resistance (for every subject: the turn has no living flag), then the subject's resistance roll unless the caster failed
+    /// or rolled a critical success; the subject resists when it makes the
+    /// roll by at least the caster's margin (ties to the subject, p. 87).
+    fn quick_contest(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
+        let number = |k: &str| match e.get(k) {
+            None => Some(0),
+            Some(v) if is_int(v) => v.as_i64(),
+            Some(_) => None,
+        };
+        let skill = e.get("skill").filter(|v| is_int(v)).and_then(Value::as_i64);
+        let key = e.get("resist").and_then(Value::as_str).filter(|r| RESIST.contains(r)).map(str::to_string);
+        let subs = e.get("effects").and_then(Value::as_array).cloned();
+        let (Some(skill), Some(modifier), Some(offset), Some(key), Some(subs)) =
+            (skill, number("modifier"), number("resist_modifier"), key, subs)
+        else {
+            return unsupported("quick_contest record");
+        };
+        let attrs = &self.sheets[j]["card"]["native_attributes"];
+        let score = match attrs.get(key.as_str()) {
+            None if key == "will" => attrs.get("iq"),
+            found => found,
+        };
+        let Some(score) = score.filter(|v| is_int(v)).and_then(Value::as_i64) else {
+            return reject(format!("quick contest needs the subject's {}", key.to_uppercase()));
+        };
+        let skill_total = skill + modifier;
+        let resistance = score + offset;
+        let target = skill_total.min(resistance.max(16));
+        let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
+        let total: i64 = rolls.iter().sum();
+        let (success, critical) = gurps_success(total, target);
+        let mut event = json!({"actor": i, "target": j, "quick_contest": key, "skill": target, "rolls": rolls,
+                               "margin": target - total});
+        if target != skill_total {
+            event["capped_from"] = json!(skill_total);
+        }
+        let result = if !success {
+            "failed"
+        } else if critical {
+            "critical"
+        } else {
+            let against = [self.die(6)?, self.die(6)?, self.die(6)?];
+            let opposed: i64 = against.iter().sum();
+            let resisted = gurps_success(opposed, resistance).0 && resistance - opposed >= target - total;
+            event["resistance"] = json!(resistance);
+            event["resist_rolls"] = json!(against);
+            event["resist_margin"] = json!(resistance - opposed);
+            if resisted { "resisted" } else { "overcome" }
+        };
+        event["result"] = json!(result);
+        self.event(event);
+        if matches!(result, "critical" | "overcome") {
+            for sub in &subs {
+                self.effect(i, sub)?;
+            }
+        }
+        Ok(())
+    }
+
     /// abilities.Turn.creature_type_gate: None to go on, Some(None) when
     /// creature j is unaffected, Some(Some(effect)) for a by_type branch.
     fn creature_type_gate(&mut self, j: usize, e: &Value, profile: bool) -> R<Option<Option<Value>>> {
@@ -6652,6 +6738,7 @@ impl Turn {
                 }
                 return Ok(());
             }
+            "quick_contest" => return self.quick_contest(i, j, e),
             "hold" | "trip" => {
                 let turns = self.s["units"][i]["turns"].as_i64().unwrap_or(0);
                 if op == "hold"
