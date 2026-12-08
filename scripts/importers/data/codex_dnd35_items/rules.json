@@ -753,7 +753,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -799,7 +801,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "returning: comes back after a throw (no engine effect)"
+   "returning: comes back after a throw (no engine effect)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -837,7 +840,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -874,7 +879,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -916,7 +923,8 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "dancing: fights on its own (needs primitive: animated weapon)"
+   "dancing: fights on its own (needs primitive: animated weapon)",
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
   ],
   "params": {
    "attack": 5,
@@ -954,7 +962,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -991,7 +1001,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1041,7 +1053,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "vorpal: severs the head on a natural 20 (needs primitive: critical-hit death effect)"
+   "vorpal: severs the head on a natural 20 (needs primitive: critical-hit death effect)",
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
   ],
   "params": {
    "attack": 5,
@@ -1080,7 +1093,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "brilliant energy: ignores armor and shields (needs primitive: AC split by source)"
+   "brilliant energy: ignores armor and shields (needs primitive: AC split by source)",
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
   ],
   "params": {
    "attack": 5,
@@ -1125,7 +1139,8 @@
   "enhancement": 5,
   "kind": "weapon",
   "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)"
+   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -1164,7 +1179,8 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "vorpal: severs the head on a natural 20 (needs primitive: critical-hit death effect)"
+   "vorpal: severs the head on a natural 20 (needs primitive: critical-hit death effect)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -1210,7 +1226,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1278,7 +1296,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "brilliant energy: ignores armor and shields (needs primitive: AC split by source)"
+   "brilliant energy: ignores armor and shields (needs primitive: AC split by source)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -1316,7 +1335,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1353,7 +1374,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1403,7 +1426,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1468,7 +1493,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1506,7 +1533,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1544,7 +1573,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1582,7 +1613,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1628,7 +1661,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1669,7 +1704,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1803,7 +1840,8 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "disruption: destroys undead (needs primitive: save-or-die limited by target type)"
+   "disruption: destroys undead (needs primitive: save-or-die limited by target type)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -1841,7 +1879,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1882,7 +1922,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1935,7 +1977,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1984,7 +2028,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2093,7 +2139,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: damage to a creature that strikes the wearer)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2131,7 +2179,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2175,7 +2225,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2253,7 +2305,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2296,7 +2350,8 @@
   "enhancement": 4,
   "kind": "weapon",
   "omitted": [
-   "defending: enhancement moved to AC (needs primitive: per-turn enhancement split)"
+   "defending: enhancement moved to AC (needs primitive: per-turn enhancement split)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -2415,7 +2470,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2452,7 +2509,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2695,7 +2754,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2856,7 +2917,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -2910,7 +2973,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "shadowstrike: extra reach once per day (needs primitive: reach change)"
+   "shadowstrike: extra reach once per day (needs primitive: reach change)",
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
   ],
   "params": {
    "attack": 5,
@@ -3055,7 +3119,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3128,7 +3194,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: critical-hit damage rider)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3174,7 +3242,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "ghost touch: hits incorporeal creatures normally (no incorporeal miss chance in the engine)"
+   "ghost touch: hits incorporeal creatures normally (no incorporeal miss chance in the engine)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -3217,7 +3286,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "wounding: Constitution damage (needs primitive: ability damage)"
+   "wounding: Constitution damage (needs primitive: ability damage)",
+   "the row's powers beyond the +N base weapon (needs primitive: damage to a creature that strikes the wearer)"
   ],
   "params": {
    "attack": 5,
@@ -3263,7 +3333,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3301,7 +3373,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3355,7 +3429,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3400,7 +3476,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3441,7 +3519,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3478,7 +3558,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3515,7 +3597,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3552,7 +3636,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3590,7 +3676,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3627,7 +3715,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3668,7 +3758,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3710,7 +3802,8 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "chaotic: +2d6 against lawful targets (needs primitive: damage rider limited by target alignment)"
+   "chaotic: +2d6 against lawful targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
   ],
   "params": {
    "attack": 5,
@@ -3801,7 +3894,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3856,7 +3951,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -3980,7 +4077,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4018,7 +4117,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4055,7 +4156,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4096,7 +4199,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4137,7 +4242,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4174,7 +4281,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4211,7 +4320,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4248,7 +4359,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4286,7 +4399,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "mighty cleaving: an extra cleave (needs primitive: Cleave feat on the wielder)"
+   "mighty cleaving: an extra cleave (needs primitive: Cleave feat on the wielder)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -4328,7 +4442,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4386,7 +4502,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4424,7 +4542,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "thundering: sonic damage on a critical hit (needs primitive: critical-hit damage rider)"
+   "thundering: sonic damage on a critical hit (needs primitive: critical-hit damage rider)",
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
   ],
   "params": {
    "attack": 5,
@@ -4462,7 +4581,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4507,7 +4628,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4544,7 +4667,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4589,7 +4714,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4642,7 +4769,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4719,7 +4848,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4776,7 +4907,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4845,7 +4978,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: ability damage or drain)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4944,7 +5079,9 @@
   },
   "enhancement": 4,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -4985,7 +5122,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5023,7 +5162,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "eager: initiative and readiness benefits (needs primitive: initiative modifier)"
+   "eager: initiative and readiness benefits (needs primitive: initiative modifier)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -5087,7 +5227,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5173,7 +5315,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5238,7 +5382,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5275,7 +5421,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5316,7 +5464,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: ability score modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5437,7 +5587,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5484,7 +5636,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "wounding: Constitution damage (needs primitive: ability damage)"
+   "wounding: Constitution damage (needs primitive: ability damage)",
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
   ],
   "params": {
    "attack": 5,
@@ -5527,7 +5680,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5572,7 +5727,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5609,7 +5766,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5668,7 +5827,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5713,7 +5874,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5750,7 +5913,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5787,7 +5952,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5829,7 +5996,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5878,7 +6047,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5929,7 +6100,8 @@
   "kind": "weapon",
   "omitted": [
    "returning: comes back after a throw (no engine effect)",
-   "throwing: may be thrown (no thrown profile emitted)"
+   "throwing: may be thrown (no thrown profile emitted)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -5967,7 +6139,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6043,7 +6217,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6081,7 +6257,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "mithral: material (weight)"
+   "mithral: material (weight)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -6127,7 +6304,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6231,7 +6410,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6268,7 +6449,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6306,7 +6489,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)"
+   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -6344,7 +6528,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6381,7 +6567,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6419,7 +6607,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)"
+   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -6457,7 +6646,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6494,7 +6685,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6532,7 +6725,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)"
+   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (needs primitive: damage reduction modifier)"
   ],
   "params": {
    "attack": 5,
@@ -6571,7 +6765,8 @@
   "enhancement": 3,
   "kind": "weapon",
   "omitted": [
-   "defending: enhancement moved to AC (needs primitive: per-turn enhancement split)"
+   "defending: enhancement moved to AC (needs primitive: per-turn enhancement split)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -6609,7 +6804,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6648,7 +6845,8 @@
   "kind": "weapon",
   "omitted": [
    "dancing: fights on its own (needs primitive: animated weapon)",
-   "vorpal: severs the head on a natural 20 (needs primitive: critical-hit death effect)"
+   "vorpal: severs the head on a natural 20 (needs primitive: critical-hit death effect)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -6690,7 +6888,9 @@
   },
   "enhancement": 4,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6740,7 +6940,8 @@
   "enhancement": 2,
   "kind": "weapon",
   "omitted": [
-   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)"
+   "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -6806,7 +7007,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: speed modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6847,7 +7050,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6888,7 +7093,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6937,7 +7144,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6991,7 +7200,8 @@
   "enhancement": 4,
   "kind": "weapon",
   "omitted": [
-   "defending: enhancement moved to AC (needs primitive: per-turn enhancement split)"
+   "defending: enhancement moved to AC (needs primitive: per-turn enhancement split)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -7029,7 +7239,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: ability damage or drain)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7070,7 +7282,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7111,7 +7325,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7160,7 +7376,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7197,7 +7415,9 @@
   },
   "enhancement": 4,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7258,7 +7478,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7533,7 +7755,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: damage to a creature that strikes the wearer)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7648,7 +7872,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: modifier limited by target type or alignment)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -7914,7 +8140,8 @@
   "enhancement": 1,
   "kind": "weapon+activated",
   "omitted": [
-   "flaming burst: extra dice on a critical hit (needs primitive: critical-hit damage rider)"
+   "flaming burst: extra dice on a critical hit (needs primitive: critical-hit damage rider)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -8294,7 +8521,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -8747,7 +8976,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -8784,7 +9015,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -8921,7 +9154,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: modifier limited by target type or alignment)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -8974,7 +9209,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -9054,7 +9291,9 @@
   },
   "enhancement": 3,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -9178,7 +9417,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -9566,7 +9807,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -9612,7 +9855,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "adamantine: material for overcoming damage reduction and hardness"
+   "adamantine: material for overcoming damage reduction and hardness",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -9650,7 +9894,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -9905,7 +10151,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: full text unreadable (OCR))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -9951,7 +10199,9 @@
   },
   "enhancement": 1,
   "kind": "weapon+activated",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10145,7 +10395,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10183,7 +10435,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10221,7 +10475,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10410,7 +10666,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)"
+   "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -10480,7 +10737,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10537,7 +10796,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (armor item (max Dex and check penalty))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10933,7 +11194,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: line area)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -10970,7 +11233,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -11016,7 +11281,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "cold iron: material for overcoming damage reduction"
+   "cold iron: material for overcoming damage reduction",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -11211,7 +11477,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "adamantine: material for overcoming damage reduction and hardness"
+   "adamantine: material for overcoming damage reduction and hardness",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -11417,7 +11684,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: critical-hit damage rider)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -11531,7 +11800,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -11584,7 +11855,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: speed modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -11621,7 +11894,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -11733,7 +12008,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs converter: spell effect not in a converted spell record)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -11852,7 +12129,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -12310,7 +12589,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: critical-hit damage rider)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -12512,7 +12793,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: skill modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -12566,7 +12849,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "adamantine: material for overcoming damage reduction and hardness"
+   "adamantine: material for overcoming damage reduction and hardness",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -12627,7 +12911,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -12720,7 +13006,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -12821,7 +13109,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: critical-hit damage rider)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -13026,7 +13316,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -13677,7 +13969,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: summoned creature)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -13714,7 +14008,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -13842,7 +14138,8 @@
   "enhancement": 4,
   "kind": "weapon",
   "omitted": [
-   "silver: material for overcoming damage reduction"
+   "silver: material for overcoming damage reduction",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -13908,7 +14205,9 @@
   },
   "enhancement": 2,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: ability damage or drain)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -13957,7 +14256,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14031,7 +14332,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "dancing: fights on its own (needs primitive: animated weapon)"
+   "dancing: fights on its own (needs primitive: animated weapon)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -14253,7 +14555,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: speed modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14566,7 +14870,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "returning: comes back after a throw (no engine effect)"
+   "returning: comes back after a throw (no engine effect)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -14628,7 +14933,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: speed modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14673,7 +14980,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14770,7 +15079,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14807,7 +15118,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: energy resistance modifier)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14864,7 +15177,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -14935,7 +15250,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "bane: bonus against dragons (needs primitive: modifier limited by target type)"
+   "bane: bonus against dragons (needs primitive: modifier limited by target type)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -14974,7 +15290,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)"
+   "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)",
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
   ],
   "params": {
    "attack": 5,
@@ -15012,7 +15329,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -15050,7 +15369,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -15112,7 +15433,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -15172,7 +15495,8 @@
   "enhancement": 1,
   "kind": "weapon",
   "omitted": [
-   "adamantine: material for overcoming damage reduction and hardness"
+   "adamantine: material for overcoming damage reduction and hardness",
+   "the row's powers beyond the +N base weapon (needs primitive: condition on the target)"
   ],
   "params": {
    "attack": 5,
@@ -15262,7 +15586,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -15481,7 +15807,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (needs primitive: ability damage or drain)"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -15526,7 +15854,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -15575,7 +15905,9 @@
   },
   "enhancement": 1,
   "kind": "weapon",
-  "omitted": [],
+  "omitted": [
+   "the row's powers beyond the +N base weapon (source: other text not read (keyword triage))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2

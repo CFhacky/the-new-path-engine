@@ -274,6 +274,31 @@ def triage(text):
 # --------------------------------------------------------------------------
 
 
+BOILERPLATE = re.compile(
+    r"(?:Price(?: \(Item Level\))?|Body Slot|Caster Level|Aura|Activation|Weight|Prerequisites?|"
+    r"Market Price|Cost to Create)\s*:[^.]*\.?", re.I)
+MECHANICAL = re.compile(
+    r"\d|\bbonus\b|\bdamage\b|\bsave\b|\bDC\b|per day|\bcommand\b|\bspell\b|"
+    r"\battack\b|\bfunctions? as\b|\bproperty\b|\bhit\b|"
+    r"\bimmune\b|\baction\b|grappl|\bwhen(?:ever)?\b", re.I)
+
+
+def unread_weapon_text(text, phrase):
+    """A receipt line for what a specific-weapon row says beyond its
+    "+N <base>" phrase, or None. Only that phrase is read; the rest of the
+    row is triaged by keyword, never converted."""
+    t = parse.clean(text)
+    t = t.replace(phrase, " ", 1) if phrase else t
+    t = BOILERPLATE.sub(" ", t)
+    sentences = [x for x in re.split(r"(?<=[.!?])\s+", t) if MECHANICAL.search(x)]
+    if not sentences:
+        return None
+    tag = triage(" ".join(sentences))
+    if tag.startswith("source: no combat effect found"):
+        tag = "source: other text not read (keyword triage)"
+    return f"the row's powers beyond the +N base weapon ({tag})"
+
+
 def is_property_row(text, spec):
     return bool(spec.get("property")) or bool(re.search(r"\bProperty:", text))
 
@@ -300,6 +325,10 @@ def compile_row(row, spec):
         derive["accuracy"] = ("attack", enhancement)
         derive["bonus"] = ("damage_bonus", enhancement)
         kinds.append("weapon")
+        if "omit" not in spec and not spec.get("weapon"):
+            line = unread_weapon_text(text, (reading or {}).get("phrase"))
+            if line:
+                omit.append(line)
     elif isinstance(spec.get("weapon"), dict) and spec["weapon"].get("on_hit"):
         raise Gap("source: base weapon not named")
 

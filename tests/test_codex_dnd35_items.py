@@ -87,6 +87,13 @@ class Table(unittest.TestCase):
         self.assertEqual(receipt["pools"], {"cx_flame_tongue": {"max": 1, "reset": "day"}})
         self.assertTrue(any("critical" in x for x in receipt["omitted"]))
 
+    def test_named_weapon_receipts_name_unread_powers(self):
+        # Only the "+N <base>" phrase of a named weapon converts; the
+        # receipt must say the rest of the row was not converted.
+        _, receipt = cx.compile_item("Plague Spreader", book="Arms and Equipment Guide")
+        self.assertTrue(any("beyond the +N base weapon" in x and "ability damage" in x
+                            for x in receipt["omitted"]), receipt["omitted"])
+
     def test_property_and_parameters(self):
         rules, _ = cx.compile_item("Energy Aura", attack=4, dice="2d6", damage_bonus=4,
                                    critical=19, multiplier=2, kind="cold")

@@ -73,6 +73,9 @@ Hand translations are in `codex_dnd35_items_lib/specs.py`. The parsers are in
 "needs converter" were reviewed. "source: no combat effect found (keyword
 triage)" means only a keyword scan read the row. Many of those rows are
 utility items with no combat effect, but they have not been read one by one.
+A named weapon with no hand translation converts only its "+N <base>"
+phrase; its receipt carries "the row's powers beyond the +N base weapon"
+with a keyword-triage tag, so its other powers are never reported as run.
 
 ## Tests
 
