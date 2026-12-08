@@ -2528,6 +2528,10 @@ impl Turn {
         if !self.clear(pa, pb, &["solid", "opaque"]) {
             return false;
         }
+        // terrain.visible: true sight pierces fog and darkness once the line is clear.
+        if dist(self.pos(a), self.pos(b)) <= self.s["actors"][a].get("true_sight").and_then(Value::as_f64).unwrap_or(-1.0) {
+            return true;
+        }
         let darkvision = self.s["actors"][a].get("darkvision").and_then(Value::as_f64).unwrap_or(-1.0);
         let lit = |p: &Value| self.tags(p).iter().any(|t| t == "light");
         if dist(self.pos(a), self.pos(b)) > darkvision && !(lit(pa) && lit(pb)) {

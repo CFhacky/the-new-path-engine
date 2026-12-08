@@ -119,6 +119,28 @@ class KernelFields(unittest.TestCase):
                 struck += any("target_id" in e for state, log in logs if log["actor"] == 1 for e in log["events"])
         self.assertGreater(struck, 0)
 
+    def test_true_sight_sees_through_darkness(self):
+        """terrain.visible: true sight within range pierces a Darkness field
+        laid mid-turn, with no darkvision to help."""
+        struck = 0
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                logs = self.parity(scene(seed, [DARKNESS], hob=dict(true_sight=60, darkvision=0)),
+                                   [{"main": "Darkness"}] + [{}] * 3)
+                struck += any("target_id" in e for state, log in logs if log["actor"] == 1 and log["round"] <= 2
+                              for e in log["events"])
+        self.assertGreater(struck, 0)
+
+    def test_true_sight_sees_through_existing_darkness(self):
+        """The same rule for a dark zone present at load."""
+        zones = [dict(min=EVERYWHERE[0], max=EVERYWHERE[1], tags=["dark"])]
+        struck = 0
+        for seed in SEEDS:
+            with self.subTest(seed=seed):
+                logs = self.parity(scene(seed, zones=zones, hob=dict(true_sight=60, darkvision=0)), [{}] * 4)
+                struck += any("target_id" in e for state, log in logs if log["actor"] == 1 for e in log["events"])
+        self.assertGreater(struck, 0)
+
     def test_silence_suppresses_verbal_components(self):
         state, _ = r.step(scene(0, [SILENCE]), {"main": "Silence"})
         state, _ = r.step(state, {"main": "pass"})
