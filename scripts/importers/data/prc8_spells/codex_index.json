@@ -1453,7 +1453,7 @@
    "status": "unmatched"
   },
   "spell|blink": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: EffectSpellFailure",
    "kind": null,
    "row": 1575,
    "status": "unsupported"
@@ -1519,10 +1519,10 @@
    "status": "unmatched"
   },
   "spell|blur": {
-   "gap": "needs primitive: EffectConcealment",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 3208,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|bodak\u2019s glare": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -3817,7 +3817,7 @@
    "status": "unmatched"
   },
   "spell|entropic shield": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: miss chance against one attack kind",
    "kind": null,
    "row": 418,
    "status": "unsupported"
@@ -8845,7 +8845,7 @@
    "status": "unmatched"
   },
   "spell|sequester": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: EffectInvisibility",
    "kind": null,
    "row": 3661,
    "status": "unsupported"

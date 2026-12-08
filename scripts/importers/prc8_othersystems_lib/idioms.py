@@ -201,7 +201,9 @@ def mods_of(ctor, args):
         miss = _name(arg(1))
         if miss not in (None, "MISS_CHANCE_TYPE_NORMAL"):
             raise Unsupported("concealment against one attack kind", str(miss))
-        return [("phase", integer(arg(0), "concealment"))]
+        # A miss chance on the holder (prc_inc_effect.nss:414-418), the
+        # engine's "concealment" modifier (abilities.CONCEALMENT_MOD).
+        return [("concealment", integer(arg(0), "concealment"))]
     return None
 
 

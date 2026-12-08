@@ -361,6 +361,7 @@ MODS = {
     "phase",
     "extra",
     "dr",
+    "concealment",
 }
 # DAZED: {op: "mod", stat: "dazed", value: 1} is the SRD dazed condition: its
 # holder takes no actions (its own turn, abilities, reactions and attacks of
@@ -385,6 +386,18 @@ MODS = {
 # "dr_bypass" string records the source's bypass (adamantine, magic, ...)
 # verbatim. Which attacks bypass is an owner ruling not yet made: the engine
 # never reads the label and applies the DR to every physical strike.
+# CONCEALMENT_MOD: {op: "mod", stat: "concealment", value: N} gives its holder
+# an N% miss chance (1..100) against every strike, rolled per attack after the
+# hit like any concealment (Blur 20, Displacement 50). Several do not stack:
+# the highest applies (TemplePlus to_hit_processing.py:120-123 takes the
+# highest miss chance, and the higher of attacker's and defender's,
+# :170-173; OpenTemple D20CombatSystem.cs:1172-1177). The holder's attacker
+# ignores it with true sight in range or a seeing sense such as blindsight
+# (OpenTemple SpellEffectCallbacks2.cs:3776-3783, Blur and Displacement's
+# handler skipped for a true-seeing attacker, SpellEffects.cs:362 and 1607;
+# D20CombatSystem.cs:1107-1110 blindsight) and while faerie fire outlines
+# the holder (roster.Turn.concealment). A Blind-Fight reroll applies in
+# melee (D20CombatSystem.cs:1194-1207).
 # Skill and ability-check modifiers: {op: "mod", stat: S, value: N} where S is
 # "skill.<name>", "skill.*" (every skill), "check.<ability>" or "check.*" (every
 # ability check). The names and each skill's key ability are D35E's
@@ -437,6 +450,11 @@ def modifier_stat(stat):
 # Bonus types that add (D35E _parseChange, entity.js:340 and 344).
 STACKING_BONUSES = ("untyped", "dodge", "penalty")
 BONUS = re.compile(r"[a-z][a-zA-Z_]*(?:/[A-Za-z][A-Za-z.]*)?")
+
+
+def mod_concealment(mods):
+    """The highest active "concealment" modifier (CONCEALMENT_MOD), else 0."""
+    return max((m["value"] for m in mods if m["stat"] == "concealment"), default=0)
 
 
 def mod_total(mods):
@@ -1058,7 +1076,13 @@ def validate_area(e, pools, depth):
     moves 10 ft. farther from where it was cast, along the ground), or,
     with ``seek``, up to that many feet along the ground toward the nearest
     living creature when none is inside (Spell Compendium Fire Spiders, left
-    undirected)."""
+    undirected).
+
+    With no ``effects`` the area is a cloud: a zone of its ``tags`` (at
+    least one) with no owner, no pulse and nothing applied, read by sight
+    and movement (terrain.OBSCURING, terrain.SOLID_FOG): Fog Cloud and
+    Obscuring Mist ["obscuring"], Solid Fog ["obscuring", "solid_fog"],
+    Darkness ["dark", "shadowy"] (field_spells)."""
     integer(e["radius"], 1)
     integer(e["rounds"], 1)
     require(e.get("target") == "other" and e.get("center", "self") in ("self", "other"),
@@ -1079,7 +1103,9 @@ def validate_area(e, pools, depth):
     require(isinstance(tags, list) and all(isinstance(t, str) and t for t in tags),
             "invalid area tags")
     inner = e["effects"]
-    require(isinstance(inner, list) and inner, "an area needs effects")
+    require(isinstance(inner, list)
+            and (inner or (tags and not set(e) & {"pulse", "enter", "drift", "seek"})),
+            "an area needs effects")
     for sub in inner:
         require(
             isinstance(sub, dict) and sub.get("op") in AREA_EFFECTS
@@ -1380,6 +1406,8 @@ def validate_effect(e, pools, depth=0):
             require(not e.get("half"), "a score replacement cannot be halved")
         if e["stat"] == "dr":
             integer(e["value"], 0)
+        if e["stat"] == "concealment":
+            integer(e["value"], 1, 100)
         if "dr_bypass" in e:
             require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
                     and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
@@ -2586,7 +2614,8 @@ class Turn:
         """Hook after a strike resolves. The pair engine has no sensing."""
 
     def concealment(self, i, j):
-        return 0
+        """The pair engine has no sight: only j's concealment modifiers."""
+        return mod_concealment(self.u[j]["mods"])
 
     def distance(self, i):
         return self.s.get("distance_ft", 0)

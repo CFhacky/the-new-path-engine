@@ -603,11 +603,45 @@ class Turn(a.Turn):
         return any(m["group"] == "faerie fire" for m in self.u[j]["mods"])
 
     def concealment(self, i, j):
+        """The miss chance on i's strike at j. Total when located but unseen;
+        else the highest of: 20 when an obscuring zone lies between them
+        within 5 feet, j's concealment modifiers unless outlined (both
+        ignored by an attacker that sees through them, ``sees_through``),
+        and 20 in shadowy terrain unless outlined. Concealment does not
+        stack (TemplePlus to_hit_processing.py:120-123, the highest)."""
         if not self.sees(i, j) and self.pinpointed(i, j):
             return 50  # total concealment: located but unseen (DMG 3.5 p.296)
+        chance = 0
+        if not self.sees_through(i, j):
+            if self.obscured(i, j):
+                chance = terrain.OBSCURED_CHANCE
+            if not self.outlined(j):
+                chance = max(chance, a.mod_concealment(self.u[j]["mods"]))
         if self.outlined(j):
-            return 0
-        return 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0
+            return chance
+        return max(chance, 20 if "shadowy" in terrain.tags(self.zones, self.people[j]["position"]) else 0)
+
+    def sees_through(self, i, j):
+        """i's true sight reaches j, or a seeing sense (blindsight) finds it:
+        fog and concealment modifiers give j nothing against i (OpenTemple
+        SpellEffectCallbacks2.cs:707-722, 3776-3783 skip a true-seeing
+        attacker; D20CombatSystem.cs:1107-1110 blindsight)."""
+        return (math.dist(self.people[i]["position"], self.people[j]["position"])
+                <= self.people[i].get("true_sight", -1)) or self.sense_sees(i, j)
+
+    def obscured(self, i, j):
+        """An obscuring zone meets the line from i to j, 5 feet or less long
+        (terrain.OBSCURING; beyond that the zone blocks sight)."""
+        a_, b_ = self.people[i]["position"], self.people[j]["position"]
+        return (i != j and math.dist(a_, b_) <= terrain.OBSCURED_REACH
+                and not terrain.clear(self.zones, a_, b_, {terrain.OBSCURING}))
+
+    def fogbound(self, at, speed):
+        """A movement speed from point ``at``: 5 feet at most inside solid fog
+        (terrain.SOLID_FOG)."""
+        if terrain.SOLID_FOG in terrain.tags(self.zones, at):
+            return min(speed, terrain.SOLID_FOG_SPEED)
+        return speed
 
     def pinpointed(self, i, j):
         """``i`` knows ``j``'s square: a fix valid until ``j`` moves, or a locating sense."""
@@ -1168,8 +1202,8 @@ class Turn(a.Turn):
                 self.zones,
                 x["position"],
                 point(plan["toward"]),
-                speed,
-                fly,
+                self.fogbound(x["position"], speed),
+                self.fogbound(x["position"], fly),
             )
         stride = plan.get("stride")
         stride_used_for_route = False
@@ -1267,6 +1301,7 @@ class Turn(a.Turn):
                     speed += min(speed, 30)
                 if "entangled" in self.u[i]:
                     speed = speed / 2
+                speed = self.fogbound(prev, speed)
                 feet = terrain.cost(self.zones, prev, dest)
                 require(speed or not feet, "unavailable movement")
                 budget += feet / (speed or 1)
@@ -1746,6 +1781,11 @@ class Turn(a.Turn):
         # reads the same from either engine.
         effects = json.loads(json.dumps(e["effects"], sort_keys=True))
         occupant = e.get("pulse") == "occupant"
+        field = dict(half=[radius] * 3, rounds=e["rounds"], tags=e.get("tags", []), radius=radius)
+        if not effects:
+            # A cloud (abilities.validate_area): its tags only, no owner or pulse.
+            self.lay_zone(i, at, field)
+            return
         extra = {"pulse": "occupant"} if occupant else {}
         if "enter" in e:
             extra["enter"] = e["enter"]
@@ -1754,7 +1794,7 @@ class Turn(a.Turn):
         if "seek" in e:
             extra["seek"] = e["seek"]
         index = self.lay_zone(
-            i, at, dict(half=[radius] * 3, rounds=e["rounds"], tags=e.get("tags", []), radius=radius),
+            i, at, field,
             owner=i, effects=effects, **extra,
         )
         if not occupant:

@@ -71,7 +71,7 @@ descriptions or OCR text with no usable mechanics.
 
 | Effect kind | Effects |
 |---|---:|
-| buff | 85 |
+| buff | 84 |
 | ray | 7 |
 | energy single | 7 |
 | energy burst | 6 |

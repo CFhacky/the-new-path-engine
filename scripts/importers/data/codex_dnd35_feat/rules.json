@@ -11009,9 +11009,9 @@
   "rule": {
    "effects": [
     {
-     "group": "codex.word_given_form.phase",
+     "group": "codex.word_given_form.concealment",
      "op": "mod",
-     "stat": "phase",
+     "stat": "concealment",
      "until": "encounter",
      "value": 50
     }

@@ -91,7 +91,7 @@ def _codex(family):
 <!-- generated: python scripts/importers/codex_dnd35_subsystems.py --markdown -->
 | Family | Converted | Gap recorded |
 |---|---:|---:|
-| power | 49 | 335 |
+| power | 47 | 335 |
 | maneuver | 62 | 112 |
 | mystery | 6 | 61 |
 | utterance | 3 | 57 |

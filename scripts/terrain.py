@@ -60,6 +60,21 @@ def crossed_reach_exit(start, end, center, reach):
     return span[1]
 
 
+# Concealment from areas. An "obscuring" zone (Fog Cloud, Obscuring Mist,
+# Solid Fog) blocks sight through it beyond 5 feet, total concealment; a
+# creature seen through it within 5 feet has concealment, a 20% miss chance
+# (OpenTemple SpellEffectCallbacks2.cs:707-722 Fog Cloud and :1534-1549
+# Obscuring Mist: 20 at 5 feet or less, else 50; roster.Turn.concealment).
+# A "solid_fog" zone holds a creature that moves from inside it to 5 feet
+# of speed (OpenTemple SpellEffectCallbacks.cs:4293-4301,
+# solidFogMoveRestriction caps both movement speeds at 5; roster.Turn.fogbound).
+OBSCURING = "obscuring"
+OBSCURED_REACH = 5
+OBSCURED_CHANCE = 20
+SOLID_FOG = "solid_fog"
+SOLID_FOG_SPEED = 5
+
+
 def active(zones, turn):
     return [z for z in zones if z.get("start", 1) <= turn <= z.get("end", math.inf)]
 
@@ -149,6 +164,8 @@ def visible(zones, x, y):
     if y.get("invisible"):
         return False
     blocked = {"fog"}
+    if distance > OBSCURED_REACH:
+        blocked.add(OBSCURING)
     if distance > x.get("darkvision", -1) and not all("light" in tags(zones, p) for p in (a, b)):
         blocked.add("dark")
     return distance <= x.get("sight", math.inf) and clear(zones, a, b, blocked)

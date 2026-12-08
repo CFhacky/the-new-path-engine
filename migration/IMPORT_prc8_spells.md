@@ -76,7 +76,7 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 
 | Converted rule kind | Names |
 |---|---:|
-| buff | 21 |
+| buff | 22 |
 | energy burst save | 10 |
 | heal | 10 |
 | ranged touch | 7 |

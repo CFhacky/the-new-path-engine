@@ -359,8 +359,16 @@ const MOD_STATS: &[&str] = &[
     "skip", "dazed", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set", "dr",
+    "int_set", "wis_set", "cha_set", "dr", "concealment",
 ];
+/// terrain.OBSCURING, OBSCURED_REACH, OBSCURED_CHANCE, SOLID_FOG and
+/// SOLID_FOG_SPEED: fog that blocks sight beyond 5 feet and gives 20%
+/// concealment within it; solid fog that holds movement to 5 feet.
+const OBSCURING: &str = "obscuring";
+const OBSCURED_REACH: f64 = 5.0;
+const OBSCURED_CHANCE: i64 = 20;
+const SOLID_FOG: &str = "solid_fog";
+const SOLID_FOG_SPEED: f64 = 5.0;
 /// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
 /// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's
 /// Truespeak and Martial Lore). "skill.*" is every skill, "check.<ability>"
@@ -2609,8 +2617,12 @@ impl Turn {
                 // the damage or modifiers it applies to each creature in it.
                 Some("area") => {
                     let whole = |k: &str| e.get(k).is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1));
+                    // With no effects, a cloud: at least one tag, no pulse, and
+                    // nothing that acts on entry or moves it.
+                    let cloud = e.get("tags").and_then(Value::as_array).is_some_and(|t| !t.is_empty())
+                        && ["pulse", "enter", "drift", "seek"].iter().all(|k| e.get(*k).is_none());
                     let subs = e.get("effects").and_then(Value::as_array).filter(|l| {
-                        !l.is_empty()
+                        (!l.is_empty() || cloud)
                             && l.iter().all(|x| {
                                 x.get("target") == Some(&json!("other"))
                                     && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod" | "entangle"))
@@ -3438,11 +3450,15 @@ impl Turn {
         }
         let darkvision = x.get("darkvision").and_then(Value::as_f64).unwrap_or(-1.0);
         let lit = |p: &Value| self.tagged(p, "light");
-        let clear = if distance > darkvision && !(lit(pa) && lit(pb)) {
-            self.clear(pa, pb, &["fog", "dark"])
-        } else {
-            self.clear(pa, pb, &["fog"])
-        };
+        // terrain.OBSCURING blocks sight beyond terrain.OBSCURED_REACH.
+        let mut blocked = vec!["fog"];
+        if distance > OBSCURED_REACH {
+            blocked.push(OBSCURING);
+        }
+        if distance > darkvision && !(lit(pa) && lit(pb)) {
+            blocked.push("dark");
+        }
+        let clear = self.clear(pa, pb, &blocked);
         distance <= x.get("sight").and_then(Value::as_f64).unwrap_or(f64::INFINITY) && clear
     }
     /// roster.Turn.within_sense: the sense reaches the creature on its plane.
@@ -3799,16 +3815,56 @@ impl Turn {
             .and_then(coords)
             .is_some_and(|f| f == self.pos(j))
     }
-    /// roster.Turn.concealment: total when located but unseen, none when
-    /// outlined, 20% in shadowy terrain.
+    /// roster.Turn.concealment: total when located but unseen; else the
+    /// highest of an obscuring zone within 5 feet, j's concealment
+    /// modifiers unless outlined (both ignored by an attacker that sees
+    /// through them), and shadowy terrain unless outlined.
     fn concealment(&self, i: usize, j: usize) -> i64 {
         if !self.sees(i, j) && self.pinpointed(i, j) {
             return 50;
         }
-        if self.outlined(j) {
-            return 0;
+        let mut chance = 0;
+        if !self.sees_through(i, j) {
+            if self.obscured(i, j) {
+                chance = OBSCURED_CHANCE;
+            }
+            if !self.outlined(j) {
+                chance = chance.max(self.mod_concealment(j));
+            }
         }
-        if self.tagged(&self.s["actors"][j]["position"], "shadowy") { 20 } else { 0 }
+        if self.outlined(j) {
+            return chance;
+        }
+        chance.max(if self.tagged(&self.s["actors"][j]["position"], "shadowy") { 20 } else { 0 })
+    }
+    /// abilities.mod_concealment: j's highest concealment modifier, else 0.
+    fn mod_concealment(&self, j: usize) -> i64 {
+        self.s["units"][j]["mods"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|m| m["stat"] == "concealment")
+            .filter_map(|m| m["value"].as_i64())
+            .max()
+            .unwrap_or(0)
+    }
+    /// roster.Turn.sees_through: i's true sight reaches j, or a seeing
+    /// sense finds it.
+    fn sees_through(&self, i: usize, j: usize) -> bool {
+        let true_sight = self.s["actors"][i].get("true_sight").and_then(Value::as_f64).unwrap_or(-1.0);
+        dist(self.pos(i), self.pos(j)) <= true_sight || self.sense_sees(i, j)
+    }
+    /// roster.Turn.obscured: an obscuring zone meets the line from i to j,
+    /// 5 feet or less long.
+    fn obscured(&self, i: usize, j: usize) -> bool {
+        i != j
+            && dist(self.pos(i), self.pos(j)) <= OBSCURED_REACH
+            && !self.clear(&self.s["actors"][i]["position"], &self.s["actors"][j]["position"], &[OBSCURING])
+    }
+    /// roster.Turn.fogbound: a movement speed from point `at`, 5 feet at
+    /// most inside solid fog.
+    fn fogbound(&self, at: &Value, speed: f64) -> f64 {
+        if self.tagged(at, SOLID_FOG) { speed.min(SOLID_FOG_SPEED) } else { speed }
     }
     /// roster.Turn.struck: an unseen attacker's hit reveals it to the
     /// creature struck (its square when close, else only its presence).
@@ -4883,6 +4939,7 @@ impl Turn {
             }
             // terrain.advance: one leg, bisected to the allowance when short.
             let rate = if start[2] != 0.0 || end[2] != 0.0 { fly } else { speed };
+            let rate = self.fogbound(&self.s["actors"][i]["position"], rate);
             if !(rate > 0.0) {
                 return reject("movement mode unavailable");
             }
@@ -5056,7 +5113,7 @@ impl Turn {
                 let from = self.s["actors"][i]["position"].clone();
                 let kinds_se = (kinds(&from), kinds(dest));
                 let fly = end[2] != 0.0 || start[2] != 0.0;
-                let speed = self.travel(i, fly);
+                let speed = self.fogbound(&from, self.travel(i, fly));
                 let feet = self.cost(&from, dest)?;
                 if speed == 0.0 && feet != 0.0 {
                     return reject("unavailable movement");
@@ -6683,6 +6740,10 @@ impl Turn {
         // The kernel's maps are sorted: the reference stores the effects in
         // that key order.
         let occupant = e.get("pulse") == Some(&json!("occupant"));
+        if e["effects"].as_array().is_some_and(Vec::is_empty) {
+            // A cloud (abilities.validate_area): its tags only, no owner or pulse.
+            return self.lay_zone(i, at, &field, None).map(|_| ());
+        }
         let mut extra = json!({"owner": i, "effects": e["effects"].clone()});
         if occupant {
             extra["pulse"] = json!("occupant");

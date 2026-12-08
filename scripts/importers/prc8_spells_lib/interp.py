@@ -1557,6 +1557,19 @@ BUILTINS["EffectDamageIncrease"] = _mod("bonus", 1, 0, 1)
 BUILTINS["EffectDamageDecrease"] = _mod("bonus", -1, 0, 1)
 
 
+@builtin("EffectConcealment")
+def _concealment(run, a):
+    """EffectConcealment(nPercentage, nMissType=MISS_CHANCE_TYPE_NORMAL): a
+    miss chance on the holder (prc_inc_effect.nss:414-418), the engine's
+    "concealment" modifier (abilities.CONCEALMENT_MOD). A miss type other
+    than normal (vs ranged or vs melee) is kept for emit.mod_effects to refuse."""
+    prim = dict(k="mod", stat="concealment", sign=1, value=_arg(a, 0))
+    kind = _arg(a, 1)
+    if kind is not None and not (kind == 0 or (isinstance(kind, Sym) and kind.name == "MISS_CHANCE_TYPE_NORMAL")):
+        prim["miss_type"] = kind
+    return Eff([prim])
+
+
 def _skill_mod(sign):
     """EffectSkillIncrease/Decrease(nSkill, nValue): emit.mod_effects maps the
     skill (a skills.2da row or SKILL_* constant) to an engine skill."""

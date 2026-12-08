@@ -812,7 +812,7 @@
  "spell|Complete Mage|Caustic Smoke": {
   "sha256": "04275c89b06ccc9066be3ccb1f03787ed7ffaf932e6310f2a593cfeea8b86467",
   "spell_level": 3,
-  "gap": "needs primitive: concealment inside an area"
+  "gap": "needs primitive: a penalty that lasts while inside an area and 2 rounds after"
  },
  "spell|Complete Mage|Channeled Lifetheft": {
   "sha256": "501a950ed6391702074c082089d41013b341ed207eda578b68fa358757437885",
@@ -862,7 +862,7 @@
  "spell|Complete Mage|Choking Cobwebs": {
   "sha256": "31494d0f7c9b3223d6273d87eb3501d3000fbcca0b5c9d0ef5af8bc650e80155",
   "spell_level": 7,
-  "gap": "needs primitive: concealment inside an area"
+  "gap": "needs primitive: a condition that lasts while inside an area and 1 round after"
  },
  "spell|Complete Mage|Climbing Tree": {
   "sha256": "3445b8eded0003ca839374491c236d699052eafc15e187fcd4f1e5e662a731f8",
@@ -1468,7 +1468,7 @@
  "spell|Complete Mage|Towering Thunderhead": {
   "sha256": "ac3acf98221b3f0a6299b0d9f935cc85ed22aeb1a412024be4183543abbf6d04",
   "spell_level": 9,
-  "gap": "needs primitive: concealment inside an area"
+  "gap": "needs primitive: wind wall inside an area"
  },
  "spell|Complete Mage|Toxic Tongue": {
   "sha256": "47f6a831658f5995617d021b8c217e75f1e644856835b3b9cfd926adf39143e3",
@@ -1979,7 +1979,7 @@
  "spell|Races of the Dragon|Gnome Blight": {
   "sha256": "91ebf1c44bef773f0e573d3e31cd1c0d0c6409c199c5fa78308991b8923e5834",
   "spell_level": 2,
-  "gap": "needs primitive: concealment inside an area"
+  "gap": "needs primitive: a condition that lasts while inside an area and 1d4+1 rounds after"
  },
  "spell|Races of the Dragon|Hoard Life": {
   "sha256": "19bac4a4eed36c4dee4d8ba6c6efa250939f825ca280717fac848f51348ac5fd",
@@ -2216,7 +2216,7 @@
  "spell|SRD 3.5|Acid Fog": {
   "sha256": "5e4ae634fbb8bf8a06f1e0b36274b9b1ca1f896cd9697676bff857c3a7fc71f7",
   "spell_level": 6,
-  "gap": "needs primitive: solid fog (5-ft. speed and concealment)"
+  "gap": "needs primitive: solid fog's -2 melee attack and damage and its block on ranged weapon attacks"
  },
  "spell|SRD 3.5|Air Walk": {
   "sha256": "58409906f4c704ae9bca873102e53da8582a0d6e29cb5dc70caf294d7e32411d",
@@ -2473,36 +2473,6 @@
   "sha256": "c74601ba523c8de6f13310c7bc1c7139032497f2d5a9c1b7811218a6f07b2fd9",
   "spell_level": 3,
   "gap": "needs primitive: blinking (miss chance on both sides)"
- },
- "spell|SRD 3.5|Blur": {
-  "sha256": "b4cf8a8eca6c4c324b4080e711bae1a2bf523a15a4dcac9c24c1246a2bea6ef4",
-  "spell_level": 2,
-  "rule": {
-   "time": "main",
-   "verbal": true,
-   "effects": [
-    {
-     "op": "mod",
-     "stat": "phase",
-     "value": 20,
-     "group": "codex.blur.phase",
-     "until": "end",
-     "turns": {
-      "$turns": {
-       "per": 1,
-       "every": 1,
-       "unit": 10
-      }
-     }
-    }
-   ]
-  },
-  "params": [
-   "level",
-   "spell_level",
-   "concentration",
-   "cost"
-  ]
  },
  "spell|SRD 3.5|Break Enchantment": {
   "sha256": "e53a87c9414f4e38dc21b001bc20136952b22da0191c8caf65a8455c722f96c9",
@@ -3249,9 +3219,9 @@
    "effects": [
     {
      "op": "mod",
-     "stat": "phase",
+     "stat": "concealment",
      "value": 50,
-     "group": "codex.displacement.phase",
+     "group": "codex.displacement.concealment",
      "until": "end",
      "turns": {
       "$turns": {
@@ -3604,7 +3574,42 @@
  "spell|SRD 3.5|Fog Cloud": {
   "sha256": "c5d6134801e037143213f4f49895607d177765dbe0a2401e3cbec2392a32ebb4",
   "spell_level": 2,
-  "gap": "needs primitive: concealment inside an area"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "radius": 20,
+     "rounds": {
+      "$turns": {
+       "per": 10,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "center": "other",
+     "effects": [],
+     "tags": [
+      "obscuring"
+     ],
+     "max_range": {
+      "$range": "medium"
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "a centre at any point in range: the fog is centred on the target",
+   "dispersal by wind"
+  ]
  },
  "spell|SRD 3.5|Forbiddance": {
   "sha256": "433178783e9b99873b11a122fea86560d476168a5ebaea91484fac14d613f5cc",
@@ -4843,7 +4848,38 @@
  "spell|SRD 3.5|Obscuring Mist": {
   "sha256": "3252ea69835057e1adcadf1645a297c19802b9c17e70dead713c2bd606c29386",
   "spell_level": 1,
-  "gap": "needs primitive: concealment inside an area"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "radius": 20,
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     },
+     "center": "self",
+     "effects": [],
+     "tags": [
+      "obscuring"
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "dispersal by wind and burning away by fire"
+  ]
  },
  "spell|SRD 3.5|Open/Close": {
   "sha256": "1b2c9a9e08805ce1395df3ba7f82d828bfe7cd3534cd7e2ec2306362037fdfbd",
