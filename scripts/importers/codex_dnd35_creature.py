@@ -302,9 +302,18 @@ def _repair_index():
     return corpus, index
 
 
+# The next stat block's anchor: a block is cut there, so a field whose label
+# the scan lost in this block is never read from the next creature's block.
+_NEXT_BLOCK = re.compile(r"(?m)Hit Dice:?\s*\d+d\d+|^\s*hp\s+\d+\s*\(\d+\s*HD\)")
+
+
 def _block(text, offset, names):
     """The block around an anchor: from the heading line naming the row (up
-    to ten lines back), or four lines back when none does, for 4200 chars."""
+    to ten lines back), or four lines back when none does, to the next stat
+    block's Hit Dice / hp line, at most 4200 chars."""
+    line_end = text.find("\n", offset)
+    nxt = _NEXT_BLOCK.search(text, line_end if line_end >= 0 else len(text))
+    end = nxt.start() if nxt else len(text)
     lines_start = offset
     starts = []
     for _ in range(10):
@@ -316,9 +325,9 @@ def _block(text, offset, names):
     for s in starts:
         line = text[s:text.find("\n", s)]
         if _name_key(line) in names:
-            return text[s:s + 4200], True
+            return text[s:min(s + 4200, end)], True
     s = starts[min(3, len(starts) - 1)] if starts else offset
-    return text[s:s + 4200], False
+    return text[s:min(s + 4200, end)], False
 
 
 def find_repair(row):

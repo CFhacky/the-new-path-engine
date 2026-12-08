@@ -31651,74 +31651,6 @@
   },
   "params": []
  },
- "creature|MM1|Lich, 11Th-Level Human Wizard": {
-  "sha256": "e52d23651019aa842096dc82001eaa365944809661ec0fe91969efea7d12357b",
-  "rule": {
-   "name": "Lich, 11Th-Level Human Wizard",
-   "system": "35",
-   "hp": 74,
-   "ac": 23,
-   "touch": 14,
-   "dr": 0,
-   "sr": 0,
-   "defense": 0,
-   "initiative": 3,
-   "bab": 5,
-   "saves": {
-    "fort": 8,
-    "ref": 8,
-    "will": 7
-   },
-   "attributes": {
-    "str": 23,
-    "dex": 12,
-    "con": 17,
-    "int": 16,
-    "wis": 17,
-    "cha": 14
-   },
-   "hd": 11,
-   "abilities": {
-    "Masterwork light crossbow (ranged)": {
-     "time": "main",
-     "effects": [
-      {
-       "op": "profile",
-       "accuracy": 9,
-       "dice": "1d8",
-       "bonus": 0,
-       "critical": 19,
-       "multiplier": 2,
-       "ranged": true,
-       "max_range": 800,
-       "offsets": [
-        0
-       ]
-      }
-     ]
-    }
-   },
-   "omitted": [
-    "Touch: needs primitive: attack damage type negative/positive energy",
-    "alternative full attack: quarterstaff +5 melee (1d6)",
-    "alternative full attack: dagger +5 melee (1d4/ 19-20)",
-    "masterwork light crossbow: range increment 80 ft. penalties are not modelled",
-    "special attack: Damaging touch",
-    "special attack: fear aura",
-    "special attack: paralyzing touch",
-    "special attack: spells",
-    "special quality: +4 turn resistance"
-   ]
-  },
-  "actor": {
-   "speed": 30
-  },
-  "params": [],
-  "repair": {
-   "sha256": "031ed639f0e514add4f2ae2bd619651cd92d37e16305562f4853c9d5ddb480e7",
-   "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 24471"
-  }
- },
  "creature|MM1|Merfolk, 1St-Level Warrior": {
   "sha256": "22c183bbec7def9818f19048f66be9dcf7946ec98ed5b8e8badd0398627848b2",
   "rule": {
@@ -32256,95 +32188,6 @@
    "reach": 15
   },
   "params": []
- },
- "creature|MM1|Vampire, 5Th-Level Human Fighter": {
-  "sha256": "a6121b77cc9b440b23bc8a51b9b871653af4f99f7d2692376f06cf85721b13bd",
-  "rule": {
-   "name": "Vampire, 5Th-Level Human Fighter",
-   "system": "35",
-   "hp": 32,
-   "ac": 23,
-   "touch": 13,
-   "dr": 0,
-   "sr": 20,
-   "defense": 0,
-   "initiative": 7,
-   "bab": 5,
-   "saves": {
-    "fort": 9,
-    "ref": 7,
-    "will": 6
-   },
-   "attributes": {
-    "str": 20,
-    "dex": 17,
-    "con": 21,
-    "int": 10,
-    "wis": 21,
-    "cha": 24
-   },
-   "hd": 5,
-   "abilities": {
-    "Slam": {
-     "time": "main",
-     "effects": [
-      {
-       "op": "profile",
-       "accuracy": 11,
-       "dice": "1d6",
-       "bonus": 9,
-       "critical": 20,
-       "multiplier": 2,
-       "power_category": "natural",
-       "offsets": [
-        0
-       ]
-      }
-     ]
-    }
-   },
-   "omitted": [
-    "Slam: plus energy drain",
-    "alternative full attack: +1 spiked chain +13 melee (2d4+12)",
-    "alternative full attack: masterwork shortbow +9 ranged (1d6/x3) VAMPIRE Unicorn Celes",
-    "special attack: — Turn undead 13/day",
-    "special attack: smite evil",
-    "special attack: spells",
-    "special quality: Darkvision 60 ft.",
-    "special quality: darkvision 60 ft.",
-    "special quality: immunity to evil",
-    "special quality: spell-like abilities",
-    "special quality: immunity to poison",
-    "special quality: charm",
-    "special quality: and compulsion",
-    "special quality: low-light vision",
-    "special quality: magic circle poison",
-    "special quality: charm",
-    "special quality: and compulsion",
-    "special quality: against evil",
-    "special quality: cold 10",
-    "special quality: and electricity 10",
-    "special quality: low-light vision",
-    "special quality: scent",
-    "special quality: wild empathy scent",
-    "special quality: spell-like abilities",
-    "special quality: wild empathy",
-    "DR 10/magic"
-   ],
-   "resistance": {
-    "acid": 10,
-    "cold": 10,
-    "electricity": 10
-   }
-  },
-  "actor": {
-   "speed": 30
-  },
-  "params": [],
-  "repair": {
-   "sha256": "585ccf2e6a9ee98ccbd89f89903b6b67e8c4229aa678cd8da310a31f07629ffd",
-   "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 35685"
-  }
  },
  "creature|MM1|Warrior": {
   "sha256": "cb834c341dbc122609fe3747fa14bb9308cc949b17d4d95d3d0c4614dc812c95",
@@ -35379,7 +35222,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "acb3a16f139cc12d20564ed7ff597cbca51bf31e318d6d7d5d2777cd2532f71e",
+   "sha256": "a12acc87c14959564135b4b779993cdf711c6ee9d4ce4d48ca8e408659c29e5c",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 7245"
   }
  },
@@ -35643,104 +35486,6 @@
    "reach": 15
   },
   "params": []
- },
- "creature|MM2|Gravorg": {
-  "sha256": "dcd9d92b6bb03cb712c48fea0fbe7dbe64d20914b2763e0c4ab817b87cbd1307",
-  "rule": {
-   "name": "Gravorg",
-   "system": "35",
-   "hp": 85,
-   "ac": 16,
-   "touch": 8,
-   "dr": 0,
-   "sr": 19,
-   "defense": 0,
-   "initiative": 3,
-   "bab": 10,
-   "saves": {
-    "fort": 12,
-    "ref": 4,
-    "will": 4
-   },
-   "attributes": {
-    "str": 19,
-    "dex": 8,
-    "con": 17,
-    "int": 2,
-    "wis": 13,
-    "cha": 8
-   },
-   "hd": 10,
-   "abilities": {
-    "Claws": {
-     "time": "main",
-     "effects": [
-      {
-       "op": "profile",
-       "accuracy": 13,
-       "dice": "1d6",
-       "bonus": 4,
-       "critical": 20,
-       "multiplier": 2,
-       "power_category": "natural",
-       "offsets": [
-        0
-       ]
-      }
-     ]
-    },
-    "Full Attack": {
-     "time": "main",
-     "full_round": true,
-     "effects": [
-      {
-       "op": "profile",
-       "accuracy": 13,
-       "dice": "1d6",
-       "bonus": 4,
-       "critical": 20,
-       "multiplier": 2,
-       "power_category": "natural",
-       "offsets": [
-        0,
-        0
-       ]
-      },
-      {
-       "op": "profile",
-       "accuracy": 8,
-       "dice": "1d8",
-       "bonus": 2,
-       "critical": 20,
-       "multiplier": 2,
-       "power_category": "natural",
-       "offsets": [
-        0
-       ]
-      }
-     ]
-    }
-   },
-   "omitted": [
-    "base attack +10 derived from 10 HD and the creature type (3.0 block prints none)",
-    "special attack: Death fog",
-    "special attack: improved grab",
-    "special attack: swallow whole",
-    "special quality: Darkvision 60 ft.",
-    "special quality: low-light : Reverse gravity vision",
-    "special quality: Ref +6",
-    "special quality: Will +4",
-    "DR 5/+1"
-   ]
-  },
-  "actor": {
-   "speed": 10
-  },
-  "params": [],
-  "repair": {
-   "sha256": "73f5fe33792c5e293a82c1aa471f501d8d3d87067bcc35375d7a5e4d0dd6f68b",
-   "source": "_text/D&D 3.5e/Core/Monster Manual II_text.md line 16137"
-  }
  },
  "creature|MM2|Gre": {
   "sha256": "b88f9522c1be7a9542cfaa52988d47239115c812896159367a13da4f8f633d73",
@@ -36241,7 +35986,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "c789c6932b8391f190a13d4aa35b2a8d72733d7e7463360ffdf3dc880e26faf1",
+   "sha256": "d26a8370583f04f56ad0f2a0c417b1649c8e3b509dbe37c1d5f36676af13a917",
    "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 37374"
   }
  },
@@ -39119,7 +38864,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "e617a75468dd720fd1f4910eefbbb35d0fcd7eb14fadd08407b8f76a292277eb",
+   "sha256": "9c3171a978e75117c647b4a33e7da4fcc73eaaabcb7a59c00d963580ebe9c3d6",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 32042"
   }
  },
@@ -40449,81 +40194,6 @@
   },
   "params": []
  },
- "creature|MM2|—— .Bladelhing": {
-  "sha256": "296d86418c6a8cf3aabeb2ba47242d2b1e4b7de7b3dad7b50420dca1bfb17a1a",
-  "rule": {
-   "name": "—— .Bladelhing",
-   "system": "35",
-   "hp": 4,
-   "ac": 15,
-   "touch": 11,
-   "dr": 0,
-   "sr": 0,
-   "defense": 0,
-   "initiative": 5,
-   "bab": 1,
-   "saves": {
-    "fort": 6,
-    "ref": 6,
-    "will": 2
-   },
-   "attributes": {
-    "str": 21,
-    "dex": 15,
-    "con": 14,
-    "int": 2,
-    "wis": 12,
-    "cha": 7
-   },
-   "hd": 1,
-   "abilities": {
-    "Claw": {
-     "time": "main",
-     "effects": [
-      {
-       "op": "profile",
-       "accuracy": 1,
-       "dice": "1d6",
-       "bonus": 0,
-       "critical": 20,
-       "multiplier": 2,
-       "power_category": "natural",
-       "offsets": [
-        0
-       ]
-      }
-     ]
-    }
-   },
-   "omitted": [
-    "base attack +1 derived from 1 HD and the creature type (3.0 block prints none)",
-    "alternative full attack: longsword +1 melee",
-    "special attack: Razor storm",
-    "special quality: immuni- ties",
-    "special quality: outsider traits ‘ort +2",
-    "special quality: Ref +3",
-    "special quality: Will +2 Str 11",
-    "special quality: Dex 13",
-    "special quality: Con 11",
-    "special quality: Int 10",
-    "special quality: Wis 10",
-    "special quality: Cha 10",
-    "DR 5/+1"
-   ],
-   "resistance": {
-    "cold": 5,
-    "fire": 5
-   }
-  },
-  "actor": {
-   "speed": 30
-  },
-  "params": [],
-  "repair": {
-   "sha256": "dfd4c738ba13b09d9cd338dd42fdb72c90500948851925076a861a6f172c9003",
-   "source": "_text/D&D 3.5e/Core/Monster Manual II_text.md line 4335"
-  }
- },
  "creature|MM2|——Ormyrr": {
   "sha256": "ea2197856797fd33c3f0cbf4f3f2a8920b575337c0a6860e5afa6df05aa313d6",
   "rule": {
@@ -40793,7 +40463,7 @@
   },
   "params": [],
   "repair": {
-   "sha256": "557720d2fcfb4a97e13647d8b26aab7127ab8f0ba6189d661b632ec6991d9b5d",
+   "sha256": "c8e7fac622b1f259ae81c231032bebd668a7fc19b809456fa73c5863ed0b1f3a",
    "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 23692"
   }
  },
@@ -45307,6 +44977,110 @@
    "speed": 50
   },
   "params": []
+ },
+ "creature|MM3|Sser Bonedrinker": {
+  "sha256": "52f5df7ce5fd17f7d07ebd5997b2ad953fbf772a7356c548bcc614841743fb33",
+  "rule": {
+   "name": "Sser Bonedrinker",
+   "system": "35",
+   "hp": 59,
+   "ac": 16,
+   "touch": 15,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 3,
+   "saves": {
+    "fort": 2,
+    "ref": 6,
+    "will": 6
+   },
+   "attributes": {
+    "str": 15,
+    "dex": 18,
+    "int": 8,
+    "wis": 12,
+    "cha": 15
+   },
+   "hd": 7,
+   "abilities": {
+    "Tentacle": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 0,
+       "dice": "1d6",
+       "bonus": 1,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "special attack: Bonedrink",
+    "special attack: improved grab",
+    "special attack: pounce",
+    "special quality: Darkvision 60 ft.",
+    "special quality: fire 5",
+    "special quality: and sonic 5",
+    "special quality: scent",
+    "special quality: undead traits",
+    "special quality: unholy toughness",
+    "no Con score (nonability)"
+   ],
+   "resistance": {
+    "cold": 5,
+    "fire": 5,
+    "sonic": 5
+   }
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "d3686ddbc9b888c6c8c9359a368b974afcf055b6ff3bfbe8a84678596c9c75e5",
+   "source": "_text/D&D 3.5e/Core/Monster Manual III.md line 2872"
+  }
  },
  "creature|MM3|Ssvaklor": {
   "sha256": "9b76745dab04b337a92455a54a8d6cecf4bc63e90556bc53dd7a5181cb2e2591",

@@ -767,6 +767,15 @@ def recovered_rows(path):
 REPAIR_FOLDERS = ("_text/Dragon Magazine", "_md")
 
 
+def _issue_scan(file, issue):
+    """True when a sourcebook file is a scan of the given Dragon issue. A
+    class reprinted (and revised) in a later book is another entry: the
+    Complete Warrior darkwood stalker is not the Dragon #292 one."""
+    stem = Path(file).stem.casefold()
+    return issue is not None and bool(re.search(
+        r"dragon[ _]magazine[ _#]*0*" + str(int(issue)) + r"(?![0-9])", stem))
+
+
 def repair(path):
     """Find another scan of each prestige class whose level table the
     recovered text lost (the owner's Dragon Magazine OCR): the text from the
@@ -785,6 +794,8 @@ def repair(path):
         name, f = row["name"], row.get("f") or {}
         hit = None
         for file, text in corpus.items():
+            if not _issue_scan(file, f.get("issue")):
+                continue
             start = 0
             while hit is None:
                 i = text.find(name.upper(), start)

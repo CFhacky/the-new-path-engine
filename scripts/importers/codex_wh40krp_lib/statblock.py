@@ -115,7 +115,13 @@ def body_armour(text):
         return 0
     found = []
     for pattern in (r"\bBody\s*(\d+)", r"\bAll\s*(\d+)", r"\b(\d+)\s*All\b",
-                    r"\bAll\s+Locations?\s*(\d+)", r"\bBody\s*:\s*(\d+)"):
+                    r"\bAll\s+Locations?\s*(\d+)", r"\bBody\s*:\s*(\d+)",
+                    # "(Arms, Body, Legs 4)": one value after a list of locations.
+                    r"\bBody(?:\s*,\s*(?:Arms?|Legs?|Head))+\s*(\d+)",
+                    # "(6 Body, 4 Arms, 4 Legs)": the value before the location.
+                    r"\b(\d+)\s+Body\b",
+                    # "Machine (20)": the Machine trait's armour on every location.
+                    r"\bMachine\s*\(\s*(\d+)\s*\)"):
         found += [int(x) for x in re.findall(pattern, t, re.I)]
     if not found:
         return None
