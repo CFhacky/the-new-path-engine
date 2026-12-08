@@ -29,7 +29,7 @@ def dumps(x):
 class Vendor(unittest.TestCase):
     def test_every_file_matches_the_pinned_upstream(self):
         meta = ot.upstream()
-        self.assertEqual(meta["repository"], "https://github.com/GrognardsFromHell/OpenTemple")
+        self.assertEqual(meta["url"], "https://github.com/GrognardsFromHell/OpenTemple")
         self.assertEqual(meta["commit"], "07632977120a3c35dae0c3f8e755935112dc3eb8")
         on_disk = {p.relative_to(ot.VENDOR).as_posix() for p in ot.VENDOR.rglob("*")
                    if p.is_file() and p.name != "UPSTREAM.json"}

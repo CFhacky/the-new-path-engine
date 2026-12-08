@@ -44,29 +44,31 @@ FILES = (
 
 def build(checkout, commit, commit_date):
     checkout = Path(checkout)
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    # vendor/opentemple is shared with the copy from #212 (the D20 core and
+    # Data/rules): add this converter's files on top and keep the rest.
+    meta_path = OUT / "UPSTREAM.json"
+    existing = json.loads(meta_path.read_text(encoding="utf8")) if meta_path.exists() else {}
+    if existing and existing.get("commit") != commit:
+        raise SystemExit(f"vendor/opentemple is pinned at {existing['commit']}; re-vendor all of it")
     rels = list(FILES)
     for pattern in GLOBS:
         rels += [p.relative_to(checkout).as_posix() for p in checkout.glob(pattern)]
-    files = {}
+    files = dict(existing.get("files", {}))
     for rel in sorted(set(rels)):
         target = OUT / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(checkout / rel, target)
         files[rel] = hashlib.sha256(target.read_bytes()).hexdigest()
-    upstream = dict(
-        repository="https://github.com/GrognardsFromHell/OpenTemple",
+    upstream = dict(existing) or dict(
+        url="https://github.com/GrognardsFromHell/OpenTemple",
         commit=commit,
-        commit_date=commit_date,
-        fetched="2026-12-08",
-        license="Vendored by owner decision regardless of licence.",
-        note="Files copied unmodified (sha256 below) by scripts/opentemple_vendor.py. "
-             "Scripts/Spells is the Co8 script assembly the game loads "
-             "(Core/Config/GameConfig.cs ScriptAssemblyName = \"Scripts\").",
-        files=files,
+        licence="none",
+        note="Copied verbatim on the owner's instruction (vendored regardless of licence). "
+             "Do not edit; re-vendor from upstream.",
     )
-    (OUT / "UPSTREAM.json").write_text(json.dumps(upstream, indent=2) + "\n", encoding="utf8")
+    upstream["files"] = dict(sorted(files.items()))
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "UPSTREAM.json").write_text(json.dumps(upstream, indent=2) + "\n", encoding="utf8", newline="\n")
     return upstream
 
 
