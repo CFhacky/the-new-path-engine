@@ -5283,21 +5283,46 @@
     "fel": 31
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 9,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
-    "t": null,
+    "t": [
+     "+",
+     2
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 5,
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Primitive and/or improvised hand weapons",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "d65911a5b76588572c51ba2953634ab13e80a04d6d7ac40fa1fa94d8d09cea66",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 101 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|alcian saboteur base profile": {
@@ -5318,21 +5343,43 @@
     "fel": 45
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 3,
+   "armour": 0,
+   "weapons": [
+    {
+     "name": "Æthéme blade",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "E",
+     "pen": 1,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "3868c79bb1979f5a52a14fd0442fc6c6cfa4a3babf3a437873de82e0021580cd",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 43 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|beastmaster hunter": {
@@ -5394,21 +5441,59 @@
     "fel": 20
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Veil of pain",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "crippling",
+      "flexible",
+      "toxic"
+     ]
+    },
+    {
+     "name": "vicious claws",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 1,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "toxic"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "369969d6e11b9d42c171438d997e959fac99f6af4cb2df479fe7e8538edd46a3",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 92 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|council agent": {
@@ -5429,21 +5514,55 @@
     "fel": 41
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 3,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
+   "weapons": [
+    {
+     "name": "Power knife",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 5,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field"
+     ]
+    },
+    {
+     "name": "hand cannon",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 2,
+     "range": 35.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
+   "dodge": 10,
+   "parry": 0,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "54a4cad82b6870aa832958c50b89f1bde94b09ec6d2a0c1066d4a88f3ab19355",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 85 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|creos": {
@@ -5706,21 +5825,41 @@
     "fel": 62
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 19,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 3,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
+   "weapons": [
+    {
+     "name": "Hand cannon",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 2,
+     "range": 35.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
+   "dodge": 20,
+   "parry": 20,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "e8762e128c02e63dff7c3bf3fe515b55c72997fe3a226a478bee2d9187c33956",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 104 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|demagogue of mammon": {
@@ -5741,21 +5880,46 @@
     "fel": 34
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
-    "t": null,
+    "t": [
+     "+",
+     3
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 6,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Primitive and/or improvised hand weapons",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "1bb103647c3f1b33dd1f73e13589c804c13cbe9e0254095b058eea21d55009a3",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 101 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|evoked member": {
@@ -5776,21 +5940,59 @@
     "fel": 40
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 14,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 3,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Stub rifle",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 120.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "accurate",
+      "other quality"
+     ]
+    },
+    {
+     "name": "chain dagger",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b180a2dce650e505d0ac78079a87c58dada505f2fc6993fc447b93b780b4094a",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 104 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|flesh shaper prot g": {
@@ -5811,21 +6013,58 @@
     "fel": 40
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 13,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 3,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Stub rifle",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 1,
+     "range": 120.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "accurate",
+      "other quality"
+     ]
+    },
+    {
+     "name": "chain dagger",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
-   "parry": null,
+   "parry": 0,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "0c53aa5d6ff241815524c2d0659aed774c63e313689ef74ef2e60d532b9dd79c",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 104 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|haemodryad": {
@@ -5907,21 +6146,187 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 32,
+   "move": [
+    6.0,
+    12.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "+",
+     7
+    ],
+    "t": [
+     "+",
+     6
+    ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Two power fists",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 30,
+     "kind": "E",
+     "pen": 9,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field",
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "Weapon 2",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "E",
+     "pen": 6,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "flame",
+      "spray"
+     ]
+    },
+    {
+     "name": "combi-bolter",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 4,
+     "range": 80.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing",
+      "twin linked"
+     ]
+    },
+    {
+     "name": "multi-melta",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 16,
+     "kind": "E",
+     "pen": 12,
+     "range": null,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "melta"
+     ]
+    },
+    {
+     "name": "plasma cannon",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "E",
+     "pen": 10,
+     "range": 150.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "maximal",
+      "overheats"
+     ]
+    },
+    {
+     "name": "power scourge†",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 26,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "flexible",
+      "power field",
+      "tearing",
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "reaper autocannon",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "I",
+     "pen": 6,
+     "range": 300.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable",
+      "twin linked"
+     ]
+    },
+    {
+     "name": "thunder hammer",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 25,
+     "kind": "E",
+     "pen": 9,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "power field",
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "twin-linked heavy bolter",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "X",
+     "pen": 5,
+     "range": 150.0,
+     "single": false,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "twin-linked lascannon",
+     "dice": 5,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "E",
+     "pen": 10,
+     "range": 300.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "proven"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "beca91068da1d6622dcc331a6ed2637d22453155ceb867ce789bbd6f7df2b7e2",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 108 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|heldrake": {
@@ -6406,21 +6811,58 @@
     "fel": 40
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 4,
+   "armour": 5,
+   "weapons": [
+    {
+     "name": "Inferno pistol",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "E",
+     "pen": 12,
+     "range": 10.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "melta"
+     ]
+    },
+    {
+     "name": "power rapier with duellist’s grip",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "556b4492aebba602f1f3d6a2eb5c260fc8981bce4aef1ac4108de27242c4c2ca",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 121 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|pirate scum": {
@@ -6826,14 +7268,14 @@
     "fel": null
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 108,
    "move": null,
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 16,
    "armour": null,
    "weapons": [],
    "dodge": null,
@@ -6841,6 +7283,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "88bc7abf67e1f531ad89c984363623d1294e0be96543bd2701720e1ea87399c8",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 90 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|troupe master": {
@@ -7089,21 +7535,54 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 22,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
-    "ag": null
+    "s": [
+     "+",
+     4
+    ],
+    "t": [
+     "+",
+     4
+    ],
+    "ag": [
+     "+",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
+   "total_tb": 10,
+   "armour": 10,
+   "weapons": [
+    {
+     "name": "Two lightning claws",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 16,
+     "kind": "E",
+     "pen": 8,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "power field",
+      "proven"
+     ]
+    }
+   ],
+   "dodge": 20,
+   "parry": 20,
+   "swift_attack": true,
+   "lightning_attack": true,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "647de335d6bc32ce37fb66610518bf50012950616afec059b86a290f91860ec0",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 110 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of excess|wych": {
@@ -7124,15 +7603,21 @@
     "fel": 46
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 14,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "+",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 3,
+   "armour": 4,
    "weapons": [
     {
      "name": "Poisoned Arena Blade",
@@ -7242,11 +7727,15 @@
      ]
     }
    ],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
+   "dodge": 20,
+   "parry": 20,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b62fcc71023c1d341526ec41b91505869f21994afc20aae1522b0537a939405c",
+   "source": "Warhammer/40K Roleplay/Black Crusade/Rulebooks/Black Crusade - Tome of Excess.pdf page 96 (text layer)"
   }
  },
  "wh40krp_adversary|black crusade tome of fate|aetehk the watcher": {
@@ -11624,21 +12113,69 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 6,
+   "weapons": [
+    {
+     "name": "Combat shotgun",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "scatter"
+     ]
+    },
+    {
+     "name": "hand cannon",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 2,
+     "range": 35.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    },
+    {
+     "name": "shock maul",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "shocking"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "fcd079cbc5b55f8cc1f720594570082c1fcad2c2992653f534d1e655a93836c3",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 337 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|aristarchus the seer": {
@@ -11659,21 +12196,57 @@
     "fel": 39
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Compact laspistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "E",
+     "pen": 0,
+     "range": 15.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    },
+    {
+     "name": "knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "3d54f98d93ade986f9d71668a12f267f53627e2977fd28bb381dad3d1c6f4db6",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 390 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|ashleen thugs": {
@@ -11694,8 +12267,11 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -11703,12 +12279,59 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Club",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 1.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "stub revolver",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "d05396f0528f6c58d14b60414a23dbf4a1b450d709a71744bdcd3accb943b871",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 390 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|astropath": {
@@ -11729,8 +12352,11 @@
     "fel": 25
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 8,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -11738,12 +12364,32 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Staff",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "73b2fb232751a54f4c69ff880be345bf6cb11160348c88f23f4bd9147dbfd0d0",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 337 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|bloodletters": {
@@ -11764,21 +12410,59 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 8,
+   "armour": 6,
+   "weapons": [
+    {
+     "name": "Great axe",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 4,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "Claws and teeth",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "primitive",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "039d42e6a63585ce79d58f1c0a0f7744e208e4e97692125c8ca5d86483a8aacc",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 352 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|bounty hunter": {
@@ -11879,21 +12563,55 @@
     "fel": 39
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 16,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 0,
+   "weapons": [
+    {
+     "name": "Mono knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 2,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": []
+    },
+    {
+     "name": "lasgun",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "E",
+     "pen": 0,
+     "range": 100.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "a86d206dd279f24b1e1b209a61203276e68a19732250cd02c456b8d1a9fd707e",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 391 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|brother severus": {
@@ -11914,21 +12632,71 @@
     "fel": 22
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Mono axe",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "unbalanced"
+     ]
+    },
+    {
+     "name": "laspistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "E",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    },
+    {
+     "name": "knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "aa15fcbbbff0cb5b729976d44b706cdc12c70d1e2bfc40edf3ae2649f71a43d0",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 391 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|charnel daemon": {
@@ -12003,8 +12771,11 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -12018,6 +12789,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "a005c4d9374019a8de0e14cdf363dcef23b2b759bfd747fa1fb240833ca5e448",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 339 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|combat servitor": {
@@ -12186,8 +12961,11 @@
     "fel": 28
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -12195,12 +12973,43 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Sacrificial blade",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "96f05e8266d6cf6aebb725e614612ac658acc8ad771ff675f075162d115cff7f",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 338 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|cult magus": {
@@ -12221,21 +13030,55 @@
     "fel": 39
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Sacrificial blade",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "77827f47ecf3e153aa638cb02c6a7d3ab56670f29443b67a90ea3453f76c6079",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 338 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|daemonettes": {
@@ -12310,21 +13153,44 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Claws and teeth",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "tearing"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "378daca7a566356b4177248fee9f2059b68a2f279a98dd088d304d921ea79c0f",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 353 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|dissolute noble": {
@@ -12345,21 +13211,84 @@
     "fel": 35
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "compact stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "I",
+     "pen": 0,
+     "range": 15.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    },
+    {
+     "name": "compact laspistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "E",
+     "pen": 0,
+     "range": 15.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    },
+    {
+     "name": "power sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "5625cc31a0af8de5d82d49c9603710aa5a8ada8475098582ef9e1eba5d7515c8",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 340 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|dreg": {
@@ -12380,8 +13309,11 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -12389,12 +13321,32 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Improvised",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "unbalanced"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "1ba7e139300d7c8caa9e07ed5923d92782e6e6eaeb9ea8c403c47a32dfe11268",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 339 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|enforcer": {
@@ -12415,21 +13367,55 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Club",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "088a953c9e74ac09c7e4d8ce38df56ce813d5a0ba1538e110090b6bbe4d07f5b",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 340 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|entertainer": {
@@ -12503,8 +13489,11 @@
     "fel": 38
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -12512,12 +13501,31 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "08e13a0f23bbaa7480a727560c9bd5713d6d8b467374d0f035600126dc597102",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 392 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|fanatic voicer": {
@@ -12538,8 +13546,11 @@
     "fel": 23
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -12547,12 +13558,73 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "cleaver",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "unbalanced"
+     ]
+    },
+    {
+     "name": "shotgun",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable",
+      "scatter"
+     ]
+    },
+    {
+     "name": "autopistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": false,
+     "melee": false,
+     "qualities": []
+    },
+    {
+     "name": "lasgun",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "E",
+     "pen": 0,
+     "range": 35.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b602d3cc69dadad73bc7818a0fc33eb0ca9d5f496e315519a962b105866d2685",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 392 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|furies": {
@@ -12573,21 +13645,44 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Claws and teeth",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "18c1079c0f7a1746ebc73566ceb0ac00ffa4ece94192a5f230296364d89499c4",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 353 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|furnace worker": {
@@ -12608,21 +13703,43 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 0,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "cd0356b28f1baf12cc59ee366bff14a27ec2223cda6c4a402f4fc9e367bb362b",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 341 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|gun servitor": {
@@ -12643,21 +13760,57 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    1.0,
+    2.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 0,
+   "weapons": [
+    {
+     "name": "Fist",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "twin autoguns",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 0,
+     "range": 90.0,
+     "single": false,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "49f63dfdf5f84ea5ddb9db7db13c5106831cdd15016feafb36429ddad555bddd",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 341 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|heavy": {
@@ -12678,8 +13831,11 @@
     "fel": 20
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -12687,12 +13843,47 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Brass knuckles",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "unbalanced"
+     ]
+    },
+    {
+     "name": "chainsword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "ca8de15105af4e56fbbe6e75eada084187c357ba66b9856590a35e9811e65756",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 341 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|hedrodal": {
@@ -12713,21 +13904,46 @@
     "fel": 13
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 30,
+   "move": [
+    1.0,
+    2.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "x",
+     2
+    ],
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Claws and Fangs",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "6121d51749aca55c1b9d44a0c842f6b0c59301486340b7d07e646d602bc73d1a",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 359 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|heretek": {
@@ -12853,21 +14069,44 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Claws and teeth",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "bb4eb0908bbe44126f22ae8839e9c0f7d51554dcc59f82e82aef318f77b6a08f",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 352 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|kerred smyk": {
@@ -12888,21 +14127,43 @@
     "fel": 35
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Compact laspistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "E",
+     "pen": 0,
+     "range": 15.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "09c1c01523f6503648b5981ce54a2ede8c888af98ffec5dfd73a7a5967e137c0",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 390 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|kill squad trooper": {
@@ -13153,8 +14414,11 @@
     "fel": 35
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -13168,6 +14432,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "52f6ccc2556e3a45bc6b9c03d960808c2fb8ed151a41710dea2c3cc6bdf3551b",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 343 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|missionary abbot orland skae": {
@@ -13253,8 +14521,11 @@
     "fel": 20
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -13262,12 +14533,31 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Club",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b7805b0f6b80a8d9f31e99ef8de1f5a91d4aa7c2f00bb6d46bae6665961724d6",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 343 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|mutant abomination": {
@@ -13288,8 +14578,11 @@
     "fel": 15
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 17,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -13297,12 +14590,46 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Axe",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "unbalanced"
+     ]
+    },
+    {
+     "name": "stub revolver",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "acc893bc6a310288b1f2b33b74186208cc5681b48932aa696b85e10ccf402146",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 343 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|plaguebearers": {
@@ -13323,21 +14650,59 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 20,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Claws and teeth",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive",
+      "tearing"
+     ]
+    },
+    {
+     "name": "sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "toxic"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "2e808b4b7ae779388c83ad70acd7eaba1c643027dcfafa0260094ec02b2e79b3",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 355 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|rating": {
@@ -13358,21 +14723,43 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 0,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "70ced8089f946c06b88326390ad3a9b76e29b1b88f60fb57679b36cfaf4c872a",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 343 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|recidivist": {
@@ -13393,21 +14780,53 @@
     "fel": 40
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Compact autopistol with man-stopper rounds",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "I",
+     "pen": 3,
+     "range": 15.0,
+     "single": false,
+     "melee": false,
+     "qualities": []
+    },
+    {
+     "name": "mono- knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "267506808a719c3cdc6ecfd7a47aeb1c34cd97c6438d002950c709644d85db31",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 344 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|repair servitor": {
@@ -13428,21 +14847,47 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    1.0,
+    2.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "x",
+     2
+    ],
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 0,
+   "weapons": [
+    {
+     "name": "Fist",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 15,
+     "kind": "E",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b76187db3253289f3e3a1fcc4c1028c927f9b4a049f21d2c6ab439bd4ecd1602",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 342 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|scribe": {
@@ -13528,8 +14973,11 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -13537,12 +14985,43 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "bf3c75eb678cf7e1203e28e34b25889ee1a0c23f180794027a145f2c842210c2",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 344 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|sebek the purser": {
@@ -13563,21 +15042,43 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 9,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 0,
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 0,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b560c4b5f8f6ad23af0f2243e17ee3470bad780abe19be52fd19175b05fd3ec8",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 390 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|servitor drone": {
@@ -13598,21 +15099,43 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    1.0,
+    2.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 0,
+   "weapons": [
+    {
+     "name": "Fist",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "007dde6c535b1f635326f51c9817fb8380cc83235afb4fbbb793c0bb99bf0fc2",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 345 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|skulker": {
@@ -13633,8 +15156,11 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -13642,12 +15168,41 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Mono-knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": []
+    },
+    {
+     "name": "compact silenced stub automatic",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "I",
+     "pen": 0,
+     "range": 15.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
+   "dodge": 10,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "49d4ee98fc917637d3f1c103c4d00891bf478ea027318b006507f63efa3d4d67",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 345 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|slaughterman": {
@@ -13721,8 +15276,11 @@
     "fel": 28
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -13730,12 +15288,71 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 0,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality"
+     ]
+    },
+    {
+     "name": "a club",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 1.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "rarely a rifle 390",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 150.0,
+     "single": true,
+     "melee": false,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "b274118ae41c7f4479621df196fe803996ebf16ee6ad84fe9afb69fc1f6e6a97",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 391 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|tech adept": {
@@ -13756,21 +15373,57 @@
     "fel": 20
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Chain axe",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "laspistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "E",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "06f549250c49dbfaa65c311d5f9fc940076ec8739df6a8abe3b44669556038a9",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 346 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|the skae thing": {
@@ -13791,21 +15444,46 @@
     "fel": 60
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 37,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "x",
+     2
+    ],
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Brute strength",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 10,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "09c85181112cea2e22dc87dd087dc14a6a4db8fbfee741b93ed9951a870f924f",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 392 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|warchief kos ke": {
@@ -13826,21 +15504,101 @@
     "fel": 31
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 16,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Sabre",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "other quality",
+      "primitive"
+     ]
+    },
+    {
+     "name": "laspistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "E",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    },
+    {
+     "name": "pump shotgun",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable",
+      "scatter"
+     ]
+    },
+    {
+     "name": "knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "2x stub revolvers",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "I",
+     "pen": 0,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "95ed919bfd3fe5d14ffe8eb10d1ca5a28257a3921e249a7014f64c1268e20e88",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - Core Rulebook.pdf.pdf page 391 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy core rulebook|witch": {
@@ -21060,8 +22818,11 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 3,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -21090,6 +22851,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "798a801daf29825c39ff4d9c62200f644f6ebac177a45e73af331b611b106637",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - The Inquisitor's Handbook.pdf page 193 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy the inquisitor s handbook|cyber mastiff": {
@@ -21110,21 +22875,41 @@
     "fel": null
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 8,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 6,
+   "weapons": [
+    {
+     "name": "Bite",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "c4fe8f35780187fe2bfe7dff676a513f84f369d30e1d2f5e906b68a6e5ba2eb4",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - The Inquisitor's Handbook.pdf page 144 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy the inquisitor s handbook|ghiliam": {
@@ -21145,8 +22930,11 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 8,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -21154,12 +22942,45 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
+   "weapons": [
+    {
+     "name": "Rusted knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 0,
+     "range": 3.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "primitive"
+     ]
+    },
+    {
+     "name": "sharpened teeth",
+     "dice": 1,
+     "faces": 5,
+     "bonus": -1,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "84bf9c0320a04f087bee5fa94fcdd1b0439538f2dc10f964f096b0346ae635c4",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - The Inquisitor's Handbook.pdf page 168 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy the inquisitor s handbook|guardian skull": {
@@ -21230,21 +23051,43 @@
     "fel": 20
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 4,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "34fde97a38ef1134a22c00034a0d125af693fe3a8332a0417f3bcb5ae60408f6",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - The Inquisitor's Handbook.pdf page 142 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy the inquisitor s handbook|monotask skull": {
@@ -21265,7 +23108,7 @@
     "fel": null
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 4,
    "move": null,
    "unnatural": {
     "s": null,
@@ -21274,12 +23117,31 @@
    },
    "total_tb": null,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 10,
+     "bonus": -3,
+     "kind": "I",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "064edf3239975f0da4d25a3615868edbc9148fd717add50a7909039ead9fc87d",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - The Inquisitor's Handbook.pdf page 146 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy the inquisitor s handbook|praetorian battle servitor": {
@@ -21300,21 +23162,49 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 20,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "x",
+     2
+    ],
+    "t": [
+     "x",
+     2
+    ],
     "ag": null
    },
    "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "armour": 7,
+   "weapons": [
+    {
+     "name": "Unarmed",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 10,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "03be1f214a0215b2ac5abdfc6a0e1500337ecbce418b04968a56778a0ad7fef4",
+   "source": "Warhammer/40K Roleplay/Dark Heresy/Rulebooks/Dark Heresy - The Inquisitor's Handbook.pdf page 142 (text layer)"
   }
  },
  "wh40krp_adversary|dark heresy the inquisitor s handbook|psyber eagle": {
@@ -28938,14 +30828,14 @@
     "fel": null
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 95,
    "move": null,
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
    "weapons": [],
    "dodge": null,
@@ -28953,6 +30843,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "1231c2f8e57c80a0625af31aedaf1924df4469f44e4bd525b5f78130e154a926",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 16 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|archon": {
@@ -29339,21 +31233,58 @@
     "fel": 47
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 20,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 4,
    "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
+   "weapons": [
+    {
+     "name": "Bolt pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 4,
+     "range": 30.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "power sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 5,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "power field"
+     ]
+    }
+   ],
+   "dodge": 0,
+   "parry": 10,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "bbf75e54df5fcda13f6c6e06500ac158b38b48b5e2cdacb223ac26a0e62b7438",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 32 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|gargantuan squiggoth": {
@@ -29444,21 +31375,81 @@
     "fel": 39
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 27,
+   "move": [
+    7.0,
+    14.0
+   ],
    "unnatural": {
     "s": null,
-    "t": null,
-    "ag": null
+    "t": [
+     "+",
+     3
+    ],
+    "ag": [
+     "+",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
+   "total_tb": 7,
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Flesh gauntlet",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "felling",
+      "toxic"
+     ]
+    },
+    {
+     "name": "scissorhand",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp",
+      "tearing",
+      "toxic"
+     ]
+    },
+    {
+     "name": "stinger pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 1,
+     "kind": "R",
+     "pen": 3,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "felling",
+      "toxic"
+     ]
+    }
+   ],
+   "dodge": 0,
+   "parry": 0,
+   "swift_attack": true,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "70054e2499d72efe24630cb8c1763975b36df3349f8fd898d48e38e66ab49f28",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 87 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|hekatrix bloodbride": {
@@ -29629,14 +31620,14 @@
     "fel": 44
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 12,
    "move": null,
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 3,
    "armour": null,
    "weapons": [],
    "dodge": null,
@@ -29644,6 +31635,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "3be6af856d8affc6245d53447221c89a7e04613fb7f3b3724cca6819377c10ab",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 90 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|incubus": {
@@ -29664,21 +31659,89 @@
     "fel": 30
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 16,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "+",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
+   "total_tb": 4,
+   "armour": 8,
+   "weapons": [
+    {
+     "name": "Klaive",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "E",
+     "pen": 8,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field"
+     ]
+    },
+    {
+     "name": "Weapon 2",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field"
+     ]
+    },
+    {
+     "name": "Weapon 3",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 16,
+     "kind": "E",
+     "pen": 8,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "power field",
+      "unwieldy"
+     ]
+    },
+    {
+     "name": "a bloodstone",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "E",
+     "pen": 7,
+     "range": 10.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "spray"
+     ]
+    }
+   ],
+   "dodge": 0,
+   "parry": 20,
+   "swift_attack": true,
+   "lightning_attack": true,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "ca0bf88622aa93075bc6e0b3a7922b0f7c52b6639963f53fc3dfac451f1a627d",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 91 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|kabalite trueborn": {
@@ -29699,21 +31762,161 @@
     "fel": 49
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 13,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "+",
+     3
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
+   "total_tb": 4,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Poisoned blade",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "toxic"
+     ]
+    },
+    {
+     "name": "Eldar plasma grenades",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "E",
+     "pen": 4,
+     "range": 12.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "shocking"
+     ]
+    },
+    {
+     "name": "Good Craftsmanship splinter pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable",
+      "toxic"
+     ]
+    },
+    {
+     "name": "Good Craftsmanship mono sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    },
+    {
+     "name": "Shardcarbine",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 0,
+     "range": 60.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "storm",
+      "toxic"
+     ]
+    },
+    {
+     "name": "Shredder",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 2,
+     "range": 40.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "reliable",
+      "tearing"
+     ]
+    },
+    {
+     "name": "Blaster",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "E",
+     "pen": 4,
+     "range": 75.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "lance"
+     ]
+    },
+    {
+     "name": "Splinter cannon",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 4,
+     "range": 150.0,
+     "single": false,
+     "melee": false,
+     "qualities": [
+      "toxic"
+     ]
+    },
+    {
+     "name": "Dark lance",
+     "dice": 3,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "E",
+     "pen": 4,
+     "range": null,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "lance"
+     ]
+    }
+   ],
+   "dodge": 10,
+   "parry": 10,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "de6331e144ad8b7821e534efcc19eaa1de20554cc02470aeea36d5124b926c32",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 79 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|killa kan": {
@@ -29829,14 +32032,14 @@
     "fel": 6
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 16,
    "move": null,
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 3,
    "armour": null,
    "weapons": [],
    "dodge": null,
@@ -29844,6 +32047,10 @@
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "59a3881a1b54baeedeab9217225819e4fa8b0c7517592fd8a58f7061766406b1",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 102 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|kroot mercenary": {
@@ -30485,21 +32692,72 @@
     "fel": 38
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 18,
+   "move": [
+    3.0,
+    6.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
-   "parry": null,
+   "total_tb": 3,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Bolt pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "X",
+     "pen": 4,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "chainsword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced",
+      "tearing"
+     ]
+    },
+    {
+     "name": "3 Frag Grenades",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "X",
+     "pen": 0,
+     "range": 9.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "blast"
+     ]
+    }
+   ],
+   "dodge": 0,
+   "parry": 10,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "98887c05bb1c94a1a5186949bc8c3876bc1e7b28cfbef8689d5eeb615bd7f6e7",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 31 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|severan dominate lieutenant": {
@@ -30910,8 +33168,11 @@
     "fel": 51
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 23,
+   "move": [
+    10.0,
+    20.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
@@ -30920,14 +33181,14 @@
      3
     ]
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 4,
+   "armour": 3,
    "weapons": [
     {
      "name": "Paired wych knives",
      "dice": 1,
      "faces": 5,
-     "bonus": 6,
+     "bonus": 7,
      "kind": "R",
      "pen": 0,
      "range": null,
@@ -30938,17 +33199,20 @@
      ]
     },
     {
-     "name": "wych knife",
+     "name": "agoniser",
      "dice": 1,
-     "faces": 15,
-     "bonus": 6,
+     "faces": 10,
+     "bonus": 7,
      "kind": "E",
-     "pen": 0,
+     "pen": 6,
      "range": null,
      "single": null,
      "melee": true,
      "qualities": [
-      "balanced"
+      "flexible",
+      "power field",
+      "shocking",
+      "tearing"
      ]
     },
     {
@@ -30969,7 +33233,7 @@
      "name": "shardnet",
      "dice": 1,
      "faces": 5,
-     "bonus": 4,
+     "bonus": 5,
      "kind": "R",
      "pen": 0,
      "range": null,
@@ -30983,7 +33247,7 @@
      "name": "impaler",
      "dice": 1,
      "faces": 10,
-     "bonus": 4,
+     "bonus": 5,
      "kind": "R",
      "pen": 0,
      "range": null,
@@ -30997,7 +33261,7 @@
      "name": "two razorflails",
      "dice": 1,
      "faces": 10,
-     "bonus": 6,
+     "bonus": 7,
      "kind": "R",
      "pen": 2,
      "range": null,
@@ -31011,7 +33275,7 @@
      "name": "two hydra gauntlets",
      "dice": 1,
      "faces": 10,
-     "bonus": 4,
+     "bonus": 5,
      "kind": "R",
      "pen": 0,
      "range": null,
@@ -31037,11 +33301,15 @@
      ]
     }
    ],
-   "dodge": null,
-   "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
+   "dodge": 20,
+   "parry": 20,
+   "swift_attack": true,
+   "lightning_attack": true,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "8efff4cd9a3061d77545a5a6ab88d857e9a5195ba9b0dd1960e990988d8baa0c",
+   "source": "Warhammer/40K Roleplay/Only War/Rulebooks/Only War - Enemies of the Imperium.pdf page 85 (text layer)"
   }
  },
  "wh40krp_adversary|only war enemies of the imperium|ur ghul": {
@@ -35374,21 +37642,63 @@
     "fel": 6
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 19,
+   "move": [
+    8.0,
+    16.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "x",
+     2
+    ],
+    "t": [
+     "x",
+     2
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 6,
+   "armour": 6,
+   "weapons": [
+    {
+     "name": "Implanted chainblades",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 12,
+     "kind": "R",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "razorstorm launcher",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 0,
+     "range": 15.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "tearing"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "1327268db03f60997c1a6b1dafff7acb33fe52173e3d87e6a4bc190d0da1f57d",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - Stars of Inequity.pdf page 83 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader stars of inequity|sanger krin": {
@@ -40732,21 +43042,28 @@
     "fel": 54
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 22,
+   "move": [
+    6.0,
+    12.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
+   "total_tb": 3,
+   "armour": 6,
    "weapons": [],
    "dodge": null,
    "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
+   "swift_attack": true,
+   "lightning_attack": true,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "f85cee59a85bdee67b6ccc32ad8ae2e5cbc48247ac64b61987ab6ac47ca51c47",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 120 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|archon zaergarn kul": {
@@ -40997,21 +43314,57 @@
     "fel": 31
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 3,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Mono-sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced"
+     ]
+    },
+    {
+     "name": "bonding knife",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": null,
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "aadfecd46ee8fee5c30bb374bab1d4b01deae3824ef02235b40250f2162b5646",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 129 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|captain anja shen": {
@@ -41032,21 +43385,57 @@
     "fel": 36
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 15,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Mono-sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced"
+     ]
+    },
+    {
+     "name": "concealed digi-laser",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "E",
+     "pen": 7,
+     "range": 3.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "reliable"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "6c8808c4245753a64eb36a9e2fd4f598177acb6c976640a12d1f38de7889fe8e",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 130 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|chrono gladiator": {
@@ -41067,21 +43456,50 @@
     "fel": 22
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 16,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "x",
+     2
+    ],
+    "t": [
+     "x",
+     2
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 6,
+   "armour": 3,
+   "weapons": [
+    {
+     "name": "Multiple sets of implanted talons",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp",
+      "toxic"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "d0e68c430e0042e8430cea2bd5e19ea3462d9719175dd5af8fb1ef821b907c1b",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 133 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|clawed fiend": {
@@ -41102,21 +43520,64 @@
     "fel": 5
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 38,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "x",
+     2
+    ],
+    "t": [
+     "x",
+     2
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 8,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Claws",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "R",
+     "pen": 1,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "tail claw",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 0,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "flexible",
+      "tearing"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "97793e332ecb41c7e8d6ccaf6fe4d6de609de04eb0a565829089ebc4f7b282de",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 135 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|cronos parasite engine": {
@@ -41193,21 +43654,65 @@
     "fel": 1
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 55,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
+    "s": [
+     "x",
+     2
+    ],
+    "t": [
+     "x",
+     3
+    ],
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 15,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Augmented bite",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 14,
+     "kind": "R",
+     "pen": 4,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing",
+      "toxic"
+     ]
+    },
+    {
+     "name": "maw-mounted liquiﬁer gun†",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "E",
+     "pen": 2,
+     "range": 20.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "flame",
+      "toxic"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
-   "natural_armour": false
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "2a4bcc5f301c0b1cccfd271e6a3865227207b815ac76a281b6e8723c6a4b956a",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 134 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|grotesque": {
@@ -41228,21 +43733,52 @@
     "fel": 8
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 40,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
-    "s": null,
-    "t": null,
-    "ag": null
+    "s": [
+     "x",
+     3
+    ],
+    "t": [
+     "x",
+     2
+    ],
+    "ag": [
+     "x",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 10,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Cleaver",
+     "dice": 2,
+     "faces": 10,
+     "bonus": 14,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "unbalanced"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "6d329ec16025612ad3fa66ecf91bc9d8dbde72b8a1e95561c81425fb9b2a63ff",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 128 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|haemonculus drecarus": {
@@ -41320,21 +43856,72 @@
     "fel": 36
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 13,
+   "move": [
+    6.0,
+    12.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "x",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Splinter pistol",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 30.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "toxic"
+     ]
+    },
+    {
+     "name": "wych knife",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp"
+     ]
+    },
+    {
+     "name": "unarmed attacks",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
+   "dodge": 20,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "e2f91b7a3fb10464f836641ccb28d619d7368d08585a23b082e05da1fc70996c",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 125 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|hellion": {
@@ -41436,21 +44023,76 @@
     "fel": 44
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "x",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Shardcarbine",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 4,
+     "kind": "R",
+     "pen": 3,
+     "range": 60.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "storm",
+      "toxic"
+     ]
+    },
+    {
+     "name": "Best Craftsmanship mono- sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 5,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced"
+     ]
+    },
+    {
+     "name": "3 Eldar plasma grenades",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 8,
+     "kind": "E",
+     "pen": 4,
+     "range": 12.0,
+     "single": null,
+     "melee": false,
+     "qualities": [
+      "blast",
+      "shocking"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "861295fd8609b34cc44903a0823c7e2969acbd4b23b1ad4349af83a444922114",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 124 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|kabalite warrior": {
@@ -41471,21 +44113,58 @@
     "fel": 28
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 10,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "x",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Splinter riﬂe",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 80.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "toxic"
+     ]
+    },
+    {
+     "name": "mono-blade",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "4e28b622a9cf8a0a6e5b13668e9630f8644376f7a6e3b3cc3678a88c44a1d6a7",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 123 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|khymera": {
@@ -41573,21 +44252,41 @@
     "fel": 18
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    2.0,
+    4.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 3,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Rusty mechadendrites",
+     "dice": 1,
+     "faces": 5,
+     "bonus": -1,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": []
+    }
+   ],
    "dodge": null,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "82560466e6be99082d2a8b58a04a5400101db4582400e696915654af8108d9f9",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 130 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|nashrik hakh": {
@@ -41608,21 +44307,60 @@
     "fel": 28
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 16,
+   "move": [
+    5.0,
+    10.0
+   ],
    "unnatural": {
-    "s": null,
+    "s": [
+     "x",
+     2
+    ],
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
+   "total_tb": 4,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Mono-sword",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 10,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "balanced"
+     ]
+    },
+    {
+     "name": "beak",
+     "dice": 1,
+     "faces": 5,
+     "bonus": 10,
+     "kind": "R",
+     "pen": 0,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "primitive"
+     ]
+    }
+   ],
    "dodge": null,
    "parry": null,
-   "swift_attack": false,
+   "swift_attack": true,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "ce34733beaa55f8d98cdcf359f52974d25e4d8d723d008483ef3241ea5d15e55",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 132 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|neija tromean": {
@@ -41699,21 +44437,54 @@
     "fel": 10
    },
    "split_cells": [],
-   "wounds": null,
+   "wounds": 10,
    "move": null,
    "unnatural": {
     "s": null,
     "t": null,
     "ag": null
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "Beak",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 3,
+     "kind": "R",
+     "pen": 1,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing"
+     ]
+    },
+    {
+     "name": "wings",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "razor sharp"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
-   "swift_attack": false,
-   "lightning_attack": false,
-   "natural_armour": false
+   "swift_attack": true,
+   "lightning_attack": true,
+   "natural_armour": true
+  },
+  "repair": {
+   "sha256": "378f47f8dec9319867aec4a6eb11c13faf2a88c0eb68aab83945390923b1ae4c",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 135 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|reaver": {
@@ -42057,21 +44828,50 @@
     "fel": 12
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 19,
+   "move": [
+    4.0,
+    8.0
+   ],
    "unnatural": {
     "s": null,
-    "t": null,
-    "ag": null
+    "t": [
+     "x",
+     2
+    ],
+    "ag": [
+     "x",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 8,
+   "armour": 2,
+   "weapons": [
+    {
+     "name": "talons and injector-claws",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 6,
+     "kind": "R",
+     "pen": 2,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "tearing",
+      "toxic"
+     ]
+    }
+   ],
+   "dodge": 0,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "917faf901378f0c052c8ce94df9f3878a52721c33f5b8071dee22c6913e02a91",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 127 (text layer)"
   }
  },
  "wh40krp_adversary|rogue trader the soul reaver|wych": {
@@ -42165,21 +44965,63 @@
     "fel": 46
    },
    "split_cells": [],
-   "wounds": null,
-   "move": null,
+   "wounds": 12,
+   "move": [
+    6.0,
+    12.0
+   ],
    "unnatural": {
     "s": null,
     "t": null,
-    "ag": null
+    "ag": [
+     "x",
+     2
+    ]
    },
-   "total_tb": null,
-   "armour": null,
-   "weapons": [],
-   "dodge": null,
+   "total_tb": 3,
+   "armour": 4,
+   "weapons": [
+    {
+     "name": "Skyboard-mounted splinter pods",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 2,
+     "kind": "R",
+     "pen": 3,
+     "range": 50.0,
+     "single": true,
+     "melee": false,
+     "qualities": [
+      "storm",
+      "toxic"
+     ]
+    },
+    {
+     "name": "agoniser lash",
+     "dice": 1,
+     "faces": 10,
+     "bonus": 7,
+     "kind": "R",
+     "pen": 6,
+     "range": null,
+     "single": null,
+     "melee": true,
+     "qualities": [
+      "flexible",
+      "shocking",
+      "tearing"
+     ]
+    }
+   ],
+   "dodge": 10,
    "parry": null,
    "swift_attack": false,
    "lightning_attack": false,
    "natural_armour": false
+  },
+  "repair": {
+   "sha256": "3aec260063dadeda39482334d8e8a7c71eaf3c8c552d3ecd05814198c238394e",
+   "source": "Warhammer/40K Roleplay/Rogue Trader/Rulebooks/Rogue Trader - The Soul Reaver.pdf page 126 (text layer)"
   }
  }
 }

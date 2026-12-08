@@ -57,6 +57,12 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
+if __package__:
+    from . import _source_repair
+else:  # pragma: no cover - script use
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import _source_repair
+
 NAME = "codex_recovered_other"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "codex_recovered_other"
@@ -668,10 +674,12 @@ def validate_progression(rule):
 # --------------------------------------------------------------------------
 
 
-def convert(row, prestige_names=()):
+def convert(row, prestige_names=(), repair=None):
     """The table entry for one recovered row. prestige_names holds every
     prestige_class name in the export (context()), so a level table under
-    another class's heading is not read as this class's."""
+    another class's heading is not read as this class's. ``repair`` is a
+    private source-repair entry (_source_repair): another scan of the class's
+    magazine pages, read only when the row's own text fails on a source defect."""
     family, f, full = row["fam"], row.get("f") or {}, row.get("full")
     edition = _scripts("rule_sources").edition(row["sys"])
     entry = dict(edition=edition, sha256=sha(full), fields_sha256=fields_sha(f))
@@ -700,7 +708,17 @@ def convert(row, prestige_names=()):
             else:
                 raise Unsupported(gurps_modifier_gap(f))
         elif family == "prestige_class":
-            rule = prestige_progression(row["name"], f, full, set(prestige_names) | {row["name"]})
+            names = set(prestige_names) | {row["name"]}
+            try:
+                rule = prestige_progression(row["name"], f, full, names)
+            except Unsupported as exc:
+                if not (exc.tag.startswith("source:") and _source_repair.applies(repair, full)):
+                    raise
+                try:
+                    rule = prestige_progression(row["name"], f, repair["text"], names)
+                except Unsupported:
+                    raise exc from None
+                entry["repair"] = _source_repair.receipt(repair)
             validate_progression(rule)
             entry.update(kind="class_progression", rule=rule)
         elif family == "teatd_realm":
@@ -746,10 +764,54 @@ def recovered_rows(path):
     return out, shared
 
 
+REPAIR_FOLDERS = ("_text/Dragon Magazine", "_md")
+
+
+def repair(path):
+    """Find another scan of each prestige class whose level table the
+    recovered text lost (the owner's Dragon Magazine OCR): the text from the
+    class's upper-case heading on, kept only when the same table reader reads
+    a full progression from it. Written to the private store."""
+    rows, _ = recovered_rows(path)
+    names = set(context(path))
+    corpus = _source_repair.corpus(REPAIR_FOLDERS)
+    found = {}
+    for key, row in rows:
+        if row["fam"] != "prestige_class":
+            continue
+        entry = convert(row, names)
+        if not (entry.get("gap") or "").startswith("source:"):
+            continue
+        name, f = row["name"], row.get("f") or {}
+        hit = None
+        for file, text in corpus.items():
+            start = 0
+            while hit is None:
+                i = text.find(name.upper(), start)
+                if i < 0:
+                    break
+                start = i + 1
+                window = text[i:i + 9000]
+                try:
+                    validate_progression(prestige_progression(name, f, window, names | {name}))
+                except (Unsupported, ValueError):
+                    continue
+                hit = _source_repair.entry(row.get("full") or "", window,
+                                           f"{_source_repair.relative(file)} line "
+                                           f"{_source_repair.line_of(text, i)}")
+            if hit:
+                break
+        if hit:
+            found[key] = hit
+    _source_repair.save(NAME, found)
+    return found
+
+
 def build(path):
     rows, shared = recovered_rows(path)
     names = context(path)
-    table = {key: convert(row, names) for key, row in rows}
+    repairs = _source_repair.load(NAME)
+    table = {key: convert(row, names, repairs.get(key)) for key, row in rows}
     taken = set()
     for key, entry in table.items():
         if entry.get("kind") == "creature":
@@ -955,7 +1017,11 @@ def main(argv=None):
     p.add_argument("--build", action="store_true", help="regenerate the committed table")
     p.add_argument("--check", action="store_true", help="compare the table with an export")
     p.add_argument("--markdown", action="store_true")
+    p.add_argument("--repair", action="store_true",
+                   help="find other scans of damaged level tables (private store)")
     args = p.parse_args(argv)
+    if args.repair:
+        print(f"repaired {len(repair(args.export or EXPORT))}")
     if args.build:
         build(args.export or EXPORT)
     if args.check:
