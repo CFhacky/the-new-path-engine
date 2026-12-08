@@ -351,6 +351,21 @@ OUT_OF_TURN = {
 
 # dr_bonus locations the card's torso DR includes (creature_card).
 TORSO_DR = {"torso", "all"}
+# DR a record's notes state against some damage types only, beyond its
+# features: Reflex and Nanoweave "DR+8 vs. piercing and cutting", "12 DR
+# against piercing and cutting attacks". The same gap as a specialized
+# dr_bonus feature (Monocrys), so the record does not convert with it dropped.
+DR_NOTE = re.compile(r"\bDR\b[^;]*?\b(?:vs\.?|against)\s", re.IGNORECASE)
+
+
+def dr_note(row):
+    """The notes' statement of DR against particular damage types, or None."""
+    for field in ("notes", "local_notes"):
+        text = str(row.get(field) or "")
+        m = DR_NOTE.search(text)
+        if m:
+            return text.strip()
+    return None
 
 
 def dr_feature(feature, amount):
@@ -413,6 +428,9 @@ def feature_effects(row, level, group):
     if dr:
         if type(dr) is not int or dr < 0:
             raise Unsupported("source: fractional or negative DR", str(dr))
+        note = dr_note(row)
+        if note:
+            raise Unsupported("needs primitive: DR against one damage type", note)
         effects.append(dict(op="mod", stat="dr", value=dr, until="encounter", group=f"{group}.dr"))
     return effects, omitted
 

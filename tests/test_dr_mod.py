@@ -107,15 +107,29 @@ class KernelDR(unittest.TestCase):
                 self.assertEqual([m["stat"] for m in played[0][0]["units"][0]["mods"]], ["dr"])
 
     def test_negative_dr_refused_alike(self):
-        state = taped(scene(0, owlbear({"Ward": WARD}), owlbear(change=rename)), [{}])
-        bad = copy.deepcopy(state)
-        bad["units"][0]["mods"].append(
-            dict(stat="dr", value=-3, group="x", until="encounter", expiry=0))
-        ref = refusal(r.step, copy.deepcopy(bad), {})
+        # A state whose card DR plus "dr" mods is negative (validated rules
+        # cannot write one) is refused by both engines at the first armor
+        # step: transitions.rs ArmorDamage and fused_round.armor_damage. The
+        # reference plays without the kernel's transitions behind it.
+        state = taped(scene(0, owlbear(), owlbear(change=rename)), [{}] * 30)
+        for unit in state["units"]:
+            unit["mods"].append(dict(stat="dr", value=-50, group="x", until="encounter", expiry=0))
+
+        def play(step):
+            s, logs = copy.deepcopy(state), []
+            for _ in range(30):
+                reason = refusal(step, copy.deepcopy(s), {})
+                if reason[0] is not None:
+                    return logs, reason
+                s, log = step(s, {})
+                logs.append(dumps(log))
+            return logs, None
+
+        ref = play(r.step)
         with bridge.native(self.exe, "replay"):
-            kern = refusal(bridge.turn, copy.deepcopy(bad), {})
-        self.assertEqual(ref[1], kern[1])
-        self.assertEqual(ref[0] is None, kern[0] is None)
+            kern = play(bridge.turn)
+        self.assertEqual(ref, kern)
+        self.assertEqual(ref[1], ("invalid armor damage", True))
 
 
 if __name__ == "__main__":

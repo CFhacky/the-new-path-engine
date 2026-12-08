@@ -133,12 +133,12 @@ Each row is tagged with the first gap it hits (`python scripts/importers/other_e
 | 22 | initiative modifier | 5 | Roaring; Eager; Warning |
 | 23 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
 | 24 | specific weapon (enhancement and weapon powers not emitted) | 2 | Quarterstaff of alacrity; Runestaff Of Power |
-| 26 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
-| 27 | source: special ability named only (effect in summary prose) | 1 | Vampire Hide Armor |
-| 28 | unknown skill Perform (Sing) | 1 | Harmonizing |
-| 29 | source: structured effects omit the ability-check modifier its summary states | 1 | Armbands Of Might |
-| 30 | source: structured effects omit the AC bonus its summary states | 1 | Mantle Of The Predator |
-| 31 | modifier target WEAPONPROF=Unarmed Strike | 1 | Amulet of Mighty Fists |
+| 25 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
+| 26 | source: special ability named only (effect in summary prose) | 1 | Vampire Hide Armor |
+| 27 | unknown skill Perform (Sing) | 1 | Harmonizing |
+| 28 | source: structured effects omit the ability-check modifier its summary states | 1 | Armbands Of Might |
+| 29 | source: structured effects omit the AC bonus its summary states | 1 | Mantle Of The Predator |
+| 30 | modifier target WEAPONPROF=Unarmed Strike | 1 | Amulet of Mighty Fists |
 
 Many of the "no structured record" rows are Codex names damaged by OCR, such as "Back, Soit Cannot Bea" or "Ects, Immune To", which no source can match.
 

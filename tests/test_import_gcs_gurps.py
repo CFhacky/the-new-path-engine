@@ -135,15 +135,16 @@ class Conversion(unittest.TestCase):
                          [dict(op="mod", stat="dr", value=3, until="encounter",
                                group="gcs.damage resistance.dr")])
         self.assertIn("DR -3 on eye (the engine's DR is the torso's)", rec["omitted"])
-        rules, _ = g.compile_gear("Reflex Vest")
-        self.assertEqual(rules["Reflex Vest"]["effects"][0]["value"], 4)
         # Hooves' DR is on the feet only: the Trample attack converts alone.
         rules, rec = g.compile_trait("Hooves")
         self.assertEqual([e["op"] for r in rules.values() for e in r["effects"]], ["profile"])
         self.assertIn("DR +1 on foot (the engine's DR is the torso's)", rec["omitted"])
 
     def test_gaps_are_named(self):
+        # Reflex states its extra DR+8 vs. piercing and cutting only in its
+        # notes: the same gap as Monocrys's specialized dr_bonus feature.
         for name, tag in (("Monocrys Vest", "needs primitive: DR against one damage type"),
+                          ("Reflex Vest", "needs primitive: DR against one damage type"),
                           ("Reflex Gloves", "needs primitive: hit-location DR"),
                           ("Mail, Light", "source: DR only on optional coverage modifiers "
                                           "(no coverage chosen)")):
