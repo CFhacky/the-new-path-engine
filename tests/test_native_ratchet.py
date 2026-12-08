@@ -402,7 +402,7 @@ def run(exe, scenes=None, log=None):
                     if planner is None:  # a pit scene
                         mode = name.split(":")[0]
                         planner = cl.pit_planner(mode, PIT_TURNS)
-                    trace, _, _ = cl.record(build(), planner, setup=dict(scene=label))
+                    trace, _, _ = cl.record(build(), planner, setup=dict(scene=label), step=r.step)
                     initial = build()
             except Exception as exc:  # noqa: BLE001
                 problems.append(f"{label}: the reference recording failed: {type(exc).__name__}: {exc}")

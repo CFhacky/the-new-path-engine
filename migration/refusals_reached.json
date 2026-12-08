@@ -11,7 +11,7 @@
    "withdrawal": null
   },
   "campaign:retsu-fresh": {
-   "spiritual-sense": "actor key senses"
+   "spiritual-sense": "actor key invisible"
   },
   "committed": {
    "duel-0.trace.json": null,
@@ -100,7 +100,7 @@
    "measured": null
   },
   "pit:dark-zone": {
-   "measured": "state key zones"
+   "measured": null
   },
   "pit:delay-stun": {
    "measured": null
@@ -124,26 +124,26 @@
    "measured": null
   },
   "roster:scene": {
-   "preserve_concealment": "state key preserve_concealment",
+   "preserve_concealment": null,
    "scene.json": null
   },
   "roster:toward": {
-   "toward-actor": "declaration toward",
-   "toward-point": "declaration toward"
+   "toward-actor": null,
+   "toward-point": null
   },
   "roster:zones": {
-   "dark-zone-duel": "state key zones"
+   "dark-zone-duel": null
   },
   "sensing:invisible": {
    "hearing=False": "actor key invisible",
-   "hearing=True": "state key hearing",
+   "hearing=True": "actor key invisible",
    "unseen-adjacent": "actor key invisible"
   },
   "sensing:senses": {
-   "blindsense": "actor key senses",
-   "blindsight": "actor key senses",
-   "scent": "actor key senses",
-   "tremorsense": "actor key senses"
+   "blindsense": "actor key invisible",
+   "blindsight": "actor key invisible",
+   "scent": "actor key invisible",
+   "tremorsense": "actor key invisible"
   },
   "spells": {
    "Acid Splash": null,
@@ -157,16 +157,16 @@
    "Ray of Frost": null
   },
   "spells:cone": {
-   "Burning Hands": "cone effect",
-   "Cone of Cold": "cone effect"
+   "Burning Hands": null,
+   "Cone of Cold": null
   },
   "spells:cone-walled": {
-   "Burning Hands": "state key zones",
-   "Cone of Cold": "state key zones"
+   "Burning Hands": null,
+   "Cone of Cold": null
   },
   "spells:silenced": {
-   "Acid Splash": "state key zones",
-   "Cure Critical Wounds": "state key zones"
+   "Acid Splash": null,
+   "Cure Critical Wounds": null
   }
  }
 }

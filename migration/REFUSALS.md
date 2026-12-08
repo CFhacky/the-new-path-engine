@@ -11,12 +11,12 @@ prints them with line numbers. Reference lines are in `scripts/` unless a path i
 
 ## Scopes
 
-- **M2 port (in flight)**: the reference implements it; one of the six in-flight Milestone 2 branches ports it and removes its pairs from the ratchet pin when it merges
 - **M2 port**: the reference implements it; a later Milestone 2 package (WP2-WP4) or an unassigned port covers it
 - **M2 explicit refusal**: stays refused in Milestone 2 by design, with the reason given
 - **owner ruling**: needs an owner decision (port in Milestone 2 or defer to Milestone 4); current behaviour kept
 - **input guard**: malformed or inconsistent input the reference never produces; not a mechanics gap
 - **per value**: a templated site whose concrete reasons carry their own scope (listed under the class)
+- **reference failure**: the reference stops with a Python error other than ValueError (TypeError, KeyError, StopIteration) instead of a rule outcome; the kernel refuses rather than imitate the crash
 
 ## Reached by the ratchet grid
 
@@ -31,17 +31,11 @@ prints the scene refusals that are gone), set those scenes to null in the pin (o
 with `--write`), then run `python migration/refusals.py write`. When two branches each
 shrink the pin, the later merge keeps only the refusals both still reach.
 
-Scene families: 29. Scenes: 110, 19 refusing. Pinned (family, reason) pairs: 11.
+Scene families: 29. Scenes: 110, 8 refusing. Pinned (family, reason) pairs: 3.
 
 | Reason | Scene families | Class | Scope | Owner |
 | --- | --- | --- | --- | --- |
-| `actor key invisible` | sensing:invisible | actor-keys | M2 port (in flight) | perception/senses branch |
-| `actor key senses` | campaign:retsu-fresh, sensing:senses | actor-keys | M2 port (in flight) | perception/senses branch |
-| `cone effect` | spells:cone | cone | M2 port (in flight) | cone/narrow flags branch |
-| `declaration toward` | roster:toward | declarations | M2 port (in flight) | toward/shadow branch |
-| `state key hearing` | sensing:invisible | state-keys | M2 port (in flight) | perception/senses branch |
-| `state key preserve_concealment` | roster:scene | state-keys | M2 port (in flight) | zones/concealment branch |
-| `state key zones` | pit:dark-zone, roster:zones, spells:cone-walled, spells:silenced | state-keys | M2 port (in flight) | zones/concealment branch |
+| `actor key invisible` | campaign:retsu-fresh, sensing:invisible, sensing:senses | actor-keys | M2 port | residual of the merged perception/senses port (unassigned) |
 
 ## Classes
 
@@ -53,16 +47,11 @@ A state key the kernel does not admit (turn.rs STATE_KEYS). The turn stops befor
 
 | Reason | Scope | Owner | Reference |
 | --- | --- | --- | --- |
-| `state key zones` | M2 port (in flight) | zones/concealment branch | roster.py:451 (start writes it), 565 (terrain.active), 1673 (a new zone) |
-| `state key preserve_concealment` | M2 port (in flight) | zones/concealment branch | roster.py:946, 2280-2286 |
-| `state key hearing` | M2 port (in flight) | perception/senses branch | roster.py:593, 1915 |
-| `state key heard` | M2 port (in flight) | perception/senses branch | roster.py:690, 720 (written), 2226 (read) |
-| `state key fixes` | M2 port (in flight) | perception/senses branch | roster.py:581 (read), 693, 757 (written) |
 | `state key played` | owner ruling | WP7 (Retsu rehearsal scope) | examples/roster/rehearsal.py:32; not a roster.py key |
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `state key {k}` | 1 | `state key hearing` (sensing:invisible); `state key preserve_concealment` (roster:scene); `state key zones` (pit:dark-zone, roster:zones, spells:cone-walled, spells:silenced) |
+| `new` | `state key {k}` | 1 | no |
 
 ### actor-keys
 
@@ -72,36 +61,23 @@ An actor option roster.start accepts (roster.py:208-213) that the kernel does no
 
 | Reason | Scope | Owner | Reference |
 | --- | --- | --- | --- |
-| `actor key senses` | M2 port (in flight) | perception/senses branch | roster.py:277-278 (validated), 588-589 (merged with card senses) |
-| `actor key invisible` | M2 port (in flight) | perception/senses branch | roster.py:772 |
-| `actor key perceived` | M2 port (in flight) | perception/senses branch | roster.py:216 |
-| `actor key sight` | M2 port (in flight) | perception/senses branch | roster.py:272 |
-| `actor key true_sight` | M2 port (in flight) | perception/senses branch | roster.py:272 |
-| `actor key known` | M2 port (in flight) | perception/senses branch | roster.py:340-341 |
-| `actor key audible` | M2 port (in flight) | perception/senses branch | roster.py:275-276 |
-| `actor key plane` | M2 port (in flight) | relocate/plane branch | roster.py:266 (validated), 804-805, 2167 |
-| `actor key sustain` | M2 port (in flight) | sustain branch | roster.py:299 (validated) |
-| `actor key occupied_half` | owner ruling | unassigned: no in-flight branch names it | roster.py:279-281 (validated) |
+| `actor key invisible` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:211 (accepted), 772 (ordinary invisibility); the kernel admits the senses and hearing that act on it, not the flag itself |
+| `actor key perceived` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:216 |
+| `actor key sight` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:272 |
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `actor key {k}` | 1 | `actor key invisible` (sensing:invisible); `actor key senses` (campaign:retsu-fresh, sensing:senses) |
+| `new` | `actor key {k}` | 1 | `actor key invisible` (campaign:retsu-fresh, sensing:invisible, sensing:senses) |
 
 ### declarations
 
 Scope: **per value**.
 
-A declaration key roster.step accepts (turn.rs DECLARATIONS) outside SUPPORTED_DECLARATIONS.
-
-| Reason | Scope | Owner | Reference |
-| --- | --- | --- | --- |
-| `declaration toward` | M2 port (in flight) | toward/shadow branch | roster.py:1108-1122 |
-| `declaration shadow` | M2 port (in flight) | toward/shadow branch | roster.py:1151-1152 |
-| `declaration note_scent` | M2 port (in flight) | perception/senses branch (assumed by the work plan) | roster.py:700-716, 1908 |
+A declaration key roster.step accepts (turn.rs DECLARATIONS) outside SUPPORTED_DECLARATIONS. Every declaration is supported since the toward/shadow and perception ports merged, so the site is latent.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `turn` | `declaration {k}` | 1 | `declaration toward` (roster:toward) |
+| `turn` | `declaration {k}` | 1 | no |
 
 ### modifier-groups
 
@@ -112,7 +88,7 @@ Modifier groups the reference reads by name that the kernel has not ported (on a
 | Reason | Scope | Owner | Reference |
 | --- | --- | --- | --- |
 | `modifier group faerie fire` | M2 port | WP4 (field abilities) | roster.py:568 |
-| `modifier group invisibility` | M2 port (in flight) | perception/senses branch | roster.py:844, 949 |
+| `modifier group invisibility` | M2 port | residual of the merged perception/senses port (unassigned) | roster.py:844, 949 |
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -127,7 +103,7 @@ Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STA
 
 | Reason | Scope | Owner | Reference |
 | --- | --- | --- | --- |
-| `modifier stat invisible` | M2 port (in flight) | perception/senses branch | abilities.py:284; roster.py:772 |
+| `modifier stat invisible` | M2 port | residual of the merged perception/senses port (unassigned) | abilities.py:284; roster.py:772 |
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -138,11 +114,7 @@ Modifier stats in abilities.MODS (abilities.py:283) outside the kernel's MOD_STA
 
 Scope: **per value**.
 
-Effect ops in abilities.OPS (abilities.py:447) that the kernel's base_effect does not run.
-
-| Reason | Scope | Owner | Reference |
-| --- | --- | --- | --- |
-| `relocate effect` | M2 port (in flight) | relocate/plane branch | abilities.py:678 (validated), 2403 |
+Effect ops in abilities.OPS (abilities.py:447) that the kernel's base_effect does not run. The relocate op runs since the relocate/plane port merged.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -150,19 +122,9 @@ Effect ops in abilities.OPS (abilities.py:447) that the kernel's base_effect doe
 
 ### defender-flags
 
-Scope: **per value**.
+Scope: **input guard**.
 
-Defender native flags that must be false on the kernel turn. encounter_handoff.py:56 carries the injury fields between encounters.
-
-| Reason | Scope | Owner | Reference |
-| --- | --- | --- | --- |
-| `defender all_out` | M2 port | WP2 | fused_round.py:266, 652 |
-| `defender is_mob` | M2 port | WP2 | fused_round.py:1016 |
-| `defender leader_down` | M2 port | WP2 | fused_round.py:1142 (record shape) |
-| `defender no_head` | M2 port | WP2 | fused_round.py:241 |
-| `defender no_neck` | M2 port | WP2 | fused_round.py:241 |
-| `defender no_brain` | M2 port | WP2 | fused_round.py:205-214 |
-| `defender critical_immune` | M2 port (in flight) | cone/narrow flags branch | roster.py:155 |
+fused_round.Defender flags all_out, is_mob, leader_down, no_head, no_neck, no_brain and critical_immune (fused_round.py:205-214, 241, 266, 652, 1016, 1142; roster.py:155) are carried and read by the kernel since the merged defender-flags/stance and narrow ports. Python reads them by truthiness; the reference writes only booleans, so only a non-boolean flag is refused. encounter_handoff.py:56 carries the injury fields between encounters.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -170,10 +132,9 @@ Defender native flags that must be false on the kernel turn. encounter_handoff.p
 
 ### stance
 
-Scope: **M2 port**.
-Owner: WP2.
+Scope: **input guard**.
 
-A fused stance or stance_defense_delta on the defender record: fused_round.py:392, 457-468, 876.
+A fused stance (a name or null) and an integer stance_defense_delta are admitted since the merged defender-flags/stance port (fused_round.py:392, 457-468, 876: Defender.declare_stance folds the price into defense_value); only a malformed record is refused.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -181,10 +142,9 @@ A fused stance or stance_defense_delta on the defender record: fused_round.py:39
 
 ### statuses
 
-Scope: **M2 port**.
-Owner: WP3.
+Scope: **input guard**.
 
-Unit statuses other than 'disarmed': abilities.py:1900-1903 (needs_status, blocked_status). examples/characters/exhibition.py:67 is the data case.
+Unit statuses are admitted as a list of names (abilities.py:1900-1903 needs_status and blocked_status run on the kernel since the merged parity/summons ports); only a unit without a list of strings is refused, a shape abilities.unit never writes.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -193,49 +153,14 @@ Unit statuses other than 'disarmed': abilities.py:1900-1903 (needs_status, block
 
 ### dream
 
-Scope: **owner ruling**.
-Owner: WP3 (port, or scope out to Milestone 4).
+Scope: **input guard**.
 
-Dream records: roster.py:825-837.
+Dream records run on the kernel (roster.py:825-837, 851-853, 909-918). A dream record with keys or values roster never writes is refused, and a dream_call without an opponent is rejected by abilities.validate (abilities.py:707-708, 'dream needs an opponent').
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `check_unit` | `dream state` | 1 | no |
 | `base_effect` | `dream without an opponent` | 1 | no |
-
-### summons
-
-Scope: **M2 port**.
-Owner: WP3.
-
-roster.py:447 (one record per summoned actor), 536-545 (the first pending summons).
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `summon` | `more than one pending summons` | 1 | no |
-| `summon` | `summoning rules other than one` | 1 | no |
-
-### roster-size
-
-Scope: **M2 port**.
-Owner: WP3.
-
-roster.start accepts any roster of two or more (roster.py:165).
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `new` | `roster size other than two to four creatures` | 1 | no |
-
-### conditional-provoke
-
-Scope: **M2 port**.
-Owner: WP3.
-
-roster.py:1346-1354, 1580 (provoke_action with conditional).
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `before_action` | `conditional provoking action` | 1 | no |
 
 ### field-ability
 
@@ -267,66 +192,59 @@ Action-table rows beyond the six the kernel prices (turn.rs PROVOKING); roster.p
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `provoke_threats` | `provoking action {reason}` | 1 | no |
+| `provoke_threats_as` | `provoking action {reason}` | 1 | no |
 
 ### cone
 
-Scope: **M2 port (in flight)**.
-Owner: cone/narrow flags branch.
+Scope: **input guard**.
 
-roster.py:1939 cone_effect.
+roster.py:2038-2040 and 1939 cone_effect run on the kernel for an energy cone. A cone on any other op is refused: abilities.validate_effect rejects it as an unknown effect field (abilities.py:489-501, 577-578).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `effect` | `cone effect` | 1 | `cone effect` (spells:cone) |
+| `effect` | `cone effect` | 1 | no |
 
-### touch-ac
+### touch-ac-shape
 
-Scope: **M2 port (in flight)**.
-Owner: cone/narrow flags branch.
+Scope: **input guard**.
 
-A card without touch AC (the 5e translation omits it); the reference fails on a touch attack against it.
+A touch AC other than a whole number: abilities.validate rejects it (abilities.py:1532-1534, integer(c['touch'], 0)).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `check_sheet` | `touch AC` | 1 | no |
+
+### touch-ac
+
+Scope: **reference failure**.
+
+A card without touch AC (the 5e translation omits it) attacked with a touch effect: the reference reads c['touch'] (abilities.py:2532) and fails with KeyError.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
 | `swing` | `touch AC` | 1 | no |
 
 ### area
 
-Scope: **M2 port (in flight)**.
-Owner: cone/narrow flags branch (the work plan assigns 'area' to it; confirm on merge).
+Scope: **input guard**.
 
-roster.Turn.effect for a radius (the burst).
+roster.Turn.effect for a radius (roster.py:2041-2068) runs on the kernel. A radius or limit other than a number is rejected by abilities.validate_effect (abilities.py:669-675).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `burst` | `area radius` | 1 | no |
+| `burst` | `area limit` | 1 | no |
+
+### area-failures
+
+Scope: **reference failure**.
+
+An area whose secondary target needs a value it lacks: the reference reads e['value'] (roster.py:2060-2061) and fails with KeyError. An area with no bound opponent: the reference reads self.people[None] for center 'other' (roster.py:2042-2043, TypeError); the kernel refuses every unbound area rather than run the center 'self' case, which only a self-targeted action with no visible opponent reaches and which is not ported (turn.rs prepare_action).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `burst` | `area without a target` | 1 | no |
-| `burst` | `area radius` | 1 | no |
-| `burst` | `area limit` | 1 | no |
 | `burst` | `area without a value` | 1 | no |
-
-### senses-card
-
-Scope: **M2 port (in flight)**.
-Owner: perception/senses branch.
-
-roster.py:588-589 merges card and actor senses.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `check_sheet` | `senses other than scent` | 1 | no |
-
-### landing
-
-Scope: **M2 port (in flight)**.
-Owner: zones/concealment branch.
-
-roster.py:1039-1047: check_landing tests terrain.clear over the zones.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `check_landing` | `landing over terrain` | 1 | no |
 
 ### receipts
 
@@ -366,6 +284,102 @@ Dice protocol: the kernel draws from a retained tape or the reference's seeded g
 | `new` | `dice index` | 1 | no |
 | `die` | `d{n} without a retained tape` | 1 | no |
 | `die` | `d0 without a retained tape` | 1 | no |
+
+### scene-records
+
+Scope: **input guard**.
+
+State records the merged zones, perception, relocate/plane, sustain and roster ports admit, in a shape roster.start or the reference's own validators reject: zone record terrain.py:82-100 (terrain.validate, called by roster.py:162 and 1672); preserve_concealment actors roster.py:2287-2293 ('unknown concealed actor'); roster shape roster.py:165 ('one sheet per actor', two or more actors); actor known identities roster.py:340-341 ('unknown identity'); actor plane roster.py:265-268 ('invalid actor plane'); occupied half extents roster.py:279-281; sustain record roster.py:298-310 ('unknown scene ability', 'sustain needs an action', a.integer on rounds, range and cl, abilities.validate_effect). The reference writes fixes only as finite points (roster.py:693, 757) and ongoing entries only as {name, target, left} (roster.py:1656-1658), so any other shape is input it never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `zone record` | 1 | no |
+| `new` | `fixes` | 1 | no |
+| `new` | `preserve_concealment actors` | 1 | no |
+| `new` | `roster shape` | 1 | no |
+| `new` | `actor known identities` | 1 | no |
+| `new` | `actor plane` | 1 | no |
+| `new` | `occupied half extents` | 1 | no |
+| `new` | `sustain record` | 2 | no |
+| `new` | `ongoing record` | 1 | no |
+
+### sheet-records
+
+Scope: **input guard**.
+
+Card records the merged perception, flags and relocate ports read, in a shape the sheet compiler rejects: card senses sensing.py:79-91 (validate_senses, called by sheets.py:584); native traits abilities.py:1268-1271 ('unsupported native traits'); displacement protection record abilities.py:916-948 (validate_displacement_protections); slow fall other than a number abilities.py:1069-1071 (a.integer on slow_fall_ft).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_sheet` | `card senses` | 1 | no |
+| `check_sheet` | `native traits` | 1 | no |
+| `relocate` | `displacement protection record` | 2 | no |
+| `check_landing` | `slow fall other than a number` | 1 | no |
+
+### effect-records
+
+Scope: **input guard**.
+
+Effect and actor values the merged relocate, cone and shadow ports read, in a shape the reference validators reject: relocation record abilities.py:678-702; cone length abilities.py:661-664 (a.integer(e['cone'], 1)); non-numeric shadow_step roster.py:272-273 (a.integer on shadow_step).
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `prepare_action` | `non-numeric shadow_step` | 1 | no |
+| `cone` | `cone length` | 1 | no |
+| `relocate` | `relocation record` | 1 | no |
+
+### key-order
+
+Scope: **input guard**.
+
+The turn request's key_order (the reference's order of the summons mapping and of each sheet's summoning rules, which JSON objects do not keep) as kernel_bridge._key_order (kernel_bridge.py:259-280) writes it: summons keys equal to the state's, one list of summoning rules per sheet. A malformed order is refused; there is no reference behaviour to port.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `key_order` | `key order` | 6 | no |
+
+### summon-rule-order
+
+Scope: **M2 explicit refusal**.
+
+roster.Turn.summon takes the sheet's first summoning rule in dict order (roster.py:540-541), an order the kernel's JSON maps do not keep. kernel_bridge sends it as key_order summon_rules (kernel_bridge.py:274); a direct caller that omits it for a sheet with several summoning rules is refused rather than guessing.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `summon` | `summoning rules without their sheet order` | 1 | no |
+
+### infinite-distance
+
+Scope: **M2 explicit refusal**.
+
+Across planes roster.Turn.distance is math.inf (roster.py:808-810) and the reference logs it in the event; JSON has no infinity (serde would write null), so the kernel refuses rather than emit a different event.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `prepare_action` | `infinite distance in event` | 1 | no |
+
+### reference-failures
+
+Scope: **reference failure**.
+
+States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone without an aim reads self.people[None] (TypeError) at roster.py:1940.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `summon` | `summoning without a summoning rule` | 1 | no |
+| `fire` | `sustained spell without a target` | 1 | no |
+| `cone` | `cone without an aim` | 1 | no |
+
+### hidden-senses
+
+Scope: **M2 port**.
+Owner: unassigned residual of the merged perception/senses port.
+
+roster.Turn.notice, listen, sense_locates and sense_sees (roster.py:592-760) act on unseen enemies. The merged port runs senses only while no zone can hide a creature (no solid, opaque, fog or dark zone); senses with a sight-blocking zone stay refused until the unseen-enemy paths are ported.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `senses with sight-blocking zones` | 1 | no |
 
 ### state-shape
 
@@ -456,20 +470,20 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_sheet` | `rule timing on {name}` | 1 | no |
 | `check_sheet` | `rule numbers on {name}` | 1 | no |
 | `check_sheet` | `rule {name} without effects` | 1 | no |
-| `check_sheet` | `effect on {name}` | 1 | no |
-| `check_sheet` | `effects nested too deeply on {name}` | 1 | no |
-| `check_sheet` | `nested {op} on {name}` | 1 | no |
-| `check_sheet` | `{op} record on {name}` | 1 | no |
-| `check_sheet` | `summon record on {name}` | 1 | no |
-| `check_sheet` | `profile flag {k} on {name}` | 1 | no |
-| `check_sheet` | `ranged profile numbers on {name}` | 1 | no |
-| `check_sheet` | `profile key {k} on {name}` | 1 | no |
-| `check_sheet` | `paid slot on {name}` | 1 | no |
-| `check_sheet` | `deflectable on {name}` | 1 | no |
-| `check_sheet` | `{k} on {name}` | 1 | no |
-| `check_sheet` | `nonlethal packets on {name}` | 1 | no |
-| `check_sheet` | `dice expression on {name}` | 1 | no |
-| `check_sheet` | `profile numbers on {name}` | 1 | no |
+| `check_effects` | `effect on {name}` | 1 | no |
+| `check_effects` | `effects nested too deeply on {name}` | 1 | no |
+| `check_effects` | `nested {op} on {name}` | 1 | no |
+| `check_effects` | `{op} record on {name}` | 1 | no |
+| `check_effects` | `summon record on {name}` | 1 | no |
+| `check_effects` | `profile flag {k} on {name}` | 1 | no |
+| `check_effects` | `ranged profile numbers on {name}` | 1 | no |
+| `check_effects` | `profile key {k} on {name}` | 1 | no |
+| `check_effects` | `paid slot on {name}` | 1 | no |
+| `check_effects` | `deflectable on {name}` | 1 | no |
+| `check_effects` | `{k} on {name}` | 1 | no |
+| `check_effects` | `nonlethal packets on {name}` | 1 | no |
+| `check_effects` | `dice expression on {name}` | 1 | no |
+| `check_effects` | `profile numbers on {name}` | 1 | no |
 
 ### unit-shape
 
@@ -528,6 +542,7 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 | `declare_ready` | `unhashable Ready trigger` | 1 | no |
 | `transition` | `form declaration other than a name` | 1 | no |
 | `select` | `spell resistance check` | 1 | no |
+| `fire` | `spell resistance` | 1 | no |
 | `effect` | `effect without an op` | 1 | no |
 | `effect` | `disarm effect` | 1 | no |
 | `effect` | `disarm without an opponent` | 1 | no |
@@ -558,11 +573,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 215.
+Sites: 240.
 
-- M2 port (in flight): 9
-- M2 port: 9
-- M2 explicit refusal: 13
-- owner ruling: 2
-- input guard: 173
-- per value: 9
+- M2 port: 3
+- M2 explicit refusal: 15
+- input guard: 208
+- per value: 8
+- reference failure: 6
