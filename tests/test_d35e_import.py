@@ -413,6 +413,11 @@ class Bestiary(unittest.TestCase):
         full = card["abilities"]["Full Attack"]
         self.assertTrue(full["full_round"])
         self.assertEqual([e["offsets"] for e in full["effects"]], [[0, 0], [0]])
+        self.assertEqual(card["attributes"], dict(cha=10, con=21, dex=12, int=2, str=21, wis=12))
+        self.assertEqual(card["hd"], 5)
+        zombie, _ = d.creature_card("Human Commoner Zombie", defense=10)
+        self.assertNotIn("con", zombie["attributes"])  # nonability, not 0
+        self.assertIn("no Con score (nonability)", zombie["omitted"])
         devil, gaps = d.creature_card("Barbed Devil", defense=10)
         self.assertEqual(devil["resistance"], {"fire": "immune", "acid": 10, "cold": 10})
         self.assertIn("DR 10/good", devil["omitted"])

@@ -1328,9 +1328,17 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         "initiative": int(attrs["init"]["total"]),
         "bab": int(attrs["bab"]["total"]),
         "saves": {k: int(saves[k]["total"]) for k in ("fort", "ref", "will")},
+        # D35E stored score totals, in the sheet's own attributes field. D35E
+        # stores a nonability ("—") as 0; it is left out and listed below, so
+        # nothing derives a modifier from it.
+        "attributes": {k: int(v["total"]) for k, v in sorted(creature["data"]["abilities"].items())
+                       if int(v["total"])},
+        "hd": int(attrs["hd"]["total"]),
         "abilities": abilities,
         "omitted": omitted,
     }
+    card["omitted"] += ["no " + k.capitalize() + " score (nonability)"
+                        for k in sorted(creature["data"]["abilities"]) if k not in card["attributes"]]
     if resistance:
         card["resistance"] = resistance
     if immunities:
