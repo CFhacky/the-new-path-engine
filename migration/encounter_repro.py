@@ -26,6 +26,14 @@ Divergence from the archive is measured two ways:
 Usage, from the repository root:
 
     python migration/encounter_repro.py retsu --count 24 --start 5000
+    python migration/encounter_repro.py force_dragon --count 24 --start 5000
+
+Force dragon: Arik's compiled measured card against the published adult
+force dragon (``examples/characters/force-dragon.json``) from the archived
+F002 entry, fresh resources, 140 feet apart. ``DRAGON_OMITTED`` lists what the
+fresh run lacks, beginning with every spell the archived dragon cast. The
+archived dragon dice live in the frozen vault run, so only outcomes are
+compared.
 """
 
 import argparse, collections, copy, json, math, os, sys
@@ -37,6 +45,7 @@ import characters, pit, roster as r  # noqa: E402
 import owner_settings as osx  # noqa: E402
 
 RETSU_SHEET = ROOT / "examples/characters/retsu.json"
+DRAGON_SHEET = ROOT / "examples/characters/force-dragon.json"
 # The archived Retsu rehearsal (REPLAYS.md; examples/roster/rehearsal.py).
 ARCHIVED = dict(
     start_round=3,
@@ -57,35 +66,63 @@ OMITTED = [
 ]
 
 
-def cards():
-    return [pit.prepare("bound", "default")[0], characters.compile_files([RETSU_SHEET])]
-
-
-def people(reports):
-    out = pit.actors([reports[0], pit.prepare("bound", "default")[1]], GAP)
-    out[1] = dict(
+# The archived F002 force dragon run (REPLAYS.md): fresh resources, both
+# airborne, 140 ft apart; Arik won in five rounds at 168/196, dragon -16/877.
+DRAGON_ARCHIVED = dict(
+    start_round=1, end_round=5, winner="Arik", arik_hp=[196, 168], dragon_hp=[877, -16], dice=371,
+)
+DRAGON_GAP = 140
+DRAGON_OMITTED = [
+    "the dragon's breath, crush, tail sweep, frightful presence, spells (time stop, haste, mirror image, true seeing, spell turning, forcecage) and spell-like abilities",
+    "Arik's 196-HP F002 sheet with Storm Form and Tempest drawn: the fresh run uses the compiled measured card",
+    "flight, altitude, Hover and Flyby Attack; distance is along one line",
+    "the archived adapter's defense bounds, reduced Dodge and deferred injury",
+]
+# name: (Arik's pit mode, opponent sheet, opponent actor, archived HP entry or None).
+ENCOUNTERS = {
+    "retsu": ("bound", RETSU_SHEET, dict(
         id="Retsu", team="Retsu", living=True, position=[GAP, 0, 0], speed=40,
         regeneration=20, regen_start=2,
-    )
+    ), ARCHIVED["retsu_hp"][0]),
+    "force_dragon": ("measured", DRAGON_SHEET, dict(
+        id="Force", team="Force", living=True, position=[DRAGON_GAP, 0, 0], speed=60, reach=15,
+    ), None),
+}
+
+
+def cards(name="retsu"):
+    mode, sheet, _, _ = ENCOUNTERS[name]
+    return [pit.prepare(mode, "default")[0], characters.compile_files([sheet])]
+
+
+def people(reports, name="retsu"):
+    mode, _, opponent, _ = ENCOUNTERS[name]
+    gap = opponent["position"][0]
+    out = pit.actors([reports[0], pit.prepare(mode, "default")[1]], gap)
+    out[1] = dict(opponent)
     return out
 
 
-def setup(reports, seed, tape=None):
-    s = r.start(reports, people(reports), seed, True)
-    s["units"][1]["native"]["hp"] = ARCHIVED["retsu_hp"][0]
-    pit.settings(s, None, None, None, None, {"Arik": "veteran", "Retsu": "veteran"})
+def setup(reports, seed, tape=None, name="retsu"):
+    s = r.start(reports, people(reports, name), seed, True)
+    entry = ENCOUNTERS[name][3]
+    if entry is not None:
+        s["units"][1]["native"]["hp"] = entry
+    other = ENCOUNTERS[name][2]["id"]
+    pit.settings(s, None, None, None, None, {"Arik": "veteran", other: "veteran"})
     if tape is not None:
         s.update(tape=[list(f) for f in tape], cursor=0)
     return s
 
 
-def bout(reports, seed, tape=None, limit=120):
+def bout(reports, seed, tape=None, limit=120, name="retsu"):
     """One fresh run: final state, turn logs and, on a tape, where it stopped."""
-    s = setup(reports, seed, tape)
+    s = setup(reports, seed, tape, name)
+    mode = ENCOUNTERS[name][0]
     logs, stopped = [], None
     while not s["winner"] and s["index"] < limit:
         t = r.Turn(copy.deepcopy(s))
-        plan = pit.choose(t, "bound", logs)
+        plan = pit.choose(t, mode, logs)
         try:
             s, log = r.step(s, plan)
         except ValueError as e:
@@ -97,7 +134,7 @@ def bout(reports, seed, tape=None, limit=120):
     return s, logs, stopped
 
 
-def summary(state, logs):
+def summary(state, logs, name="retsu"):
     rounds = 1 + max((l["round"] for l in logs), default=0) - 1
     used = collections.Counter(
         (e["actor"], e["ability"]) for l in logs for e in l["events"] if "ability" in e
@@ -106,10 +143,10 @@ def summary(state, logs):
         winner=state["winner"],
         rounds=rounds,
         hp=[u["native"]["hp"] for u in state["units"]],
-        retsu_heals=used[(1, "Kaido heal")],
+        retsu_heals=used[(1, "Kaido heal")] if name == "retsu" else None,
         arik_damaged=state["units"][0]["native"]["hp"] < state["units"][0]["native"].get("max_hp", 0)
         or any(e.get("actor") == 1 and e.get("damage_dealt", 0) > 0 for l in logs for e in l["events"]),
-        abilities={f"{['Arik', 'Retsu'][a]}: {n}": k for (a, n), k in sorted(used.items())},
+        abilities={f"{state['actors'][a]['id']}: {n}": k for (a, n), k in sorted(used.items())},
     )
 
 
@@ -130,6 +167,27 @@ def outcomes(count=24, start=5000):
         arik_untouched=rate(sum(not x["arik_damaged"] for x in rows.values())),
         retsu_healed_once=rate(sum(x["retsu_heals"] == ARCHIVED["retsu_heals"] for x in rows.values())),
         within_archived_rounds=rate(sum(x["rounds"] <= archived_rounds for x in rows.values())),
+        rounds=dict(sorted(collections.Counter(x["rounds"] for x in rows.values()).items())),
+        per_seed=rows,
+    )
+
+
+def dragon_outcomes(count=24, start=5000):
+    reports = cards("force_dragon")
+    rows = {}
+    for seed in range(start, start + count):
+        state, logs, _ = bout(reports, seed, name="force_dragon")
+        rows[seed] = summary(state, logs, "force_dragon")
+    n = len(rows)
+    rate = lambda k: dict(count=k, interval=osx.wilson(k, n))
+    return dict(
+        archived=DRAGON_ARCHIVED,
+        omitted=DRAGON_OMITTED,
+        seeds=n,
+        arik_wins=rate(sum(x["winner"] == "Arik" for x in rows.values())),
+        dragon_wins=rate(sum(x["winner"] == "Force" for x in rows.values())),
+        within_archived_rounds=rate(sum(x["rounds"] <= DRAGON_ARCHIVED["end_round"] for x in rows.values())),
+        dragon_damage_taken=sorted(877 - x["hp"][1] for x in rows.values()),
         rounds=dict(sorted(collections.Counter(x["rounds"] for x in rows.values()).items())),
         per_seed=rows,
     )
@@ -160,13 +218,13 @@ def dice_divergence(path, seed=0):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("encounter", choices=["retsu"])
+    p.add_argument("encounter", choices=sorted(ENCOUNTERS))
     p.add_argument("--count", type=int, default=24)
     p.add_argument("--start", type=int, default=5000)
     a = p.parse_args()
-    out = outcomes(a.count, a.start)
+    out = (outcomes if a.encounter == "retsu" else dragon_outcomes)(a.count, a.start)
     out.pop("per_seed")
     journal = os.environ.get("NEW_PATH_RETSU_JOURNAL")
-    if journal:
+    if journal and a.encounter == "retsu":
         out["dice"] = dice_divergence(journal)
     print(json.dumps(out, indent=2))

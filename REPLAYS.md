@@ -30,7 +30,9 @@ Both dragon runs substitute New Path strike resolution inside the original scena
 | Retsu heals once (archive: one heal) | 0/24 (0.00–0.14): her policy holds the heal until a quarter of her maximum, and Arik takes her from above it to below 0 in one turn |
 | Ends within the archived seven rounds | 24/24, in 2–4 rounds |
 
-On the archived dice (private journal, `NEW_PATH_RETSU_JOURNAL`) the fresh run diverges at once: it uses 1 of the 230 retained faces before it asks for a die the archive did not roll. The kernel turn plays the same fresh bouts. The dragon encounters have no fresh run yet. [Tests](tests/test_encounter_repro.py)
+On the archived dice (private journal, `NEW_PATH_RETSU_JOURNAL`) the fresh run diverges at once: it uses 1 of the 230 retained faces before it asks for a die the archive did not roll. The kernel turn plays the same fresh bouts.
+
+`migration/encounter_repro.py force_dragon` plays the F002 situation (fresh resources, 140 ft apart) with Arik's compiled measured card against the published adult force dragon (`examples/characters/force-dragon.json`, SRD 3.5 epic, with the archived translation's Parry 17 and Dodge 13). Its full natural routine is the dragon's only action: every spell the archived dragon cast (time stop, haste, mirror image, true seeing, spell turning, forcecage), its breath and its flight are omitted (`DRAGON_OMITTED`). On seeds 5000–5023 Arik never wins (0/24, 0.00–0.14; archive: Arik in five rounds at 168/196, dragon −16/877). Against AC 64 and DR 15 his measured card deals 12–33 damage before the routine kills him in 5–10 rounds; the archived Arik fought with Storm Form, Tempest and the adapter's defense bounds. The archived dragon dice stay in the frozen vault run, so only outcomes are compared. The kernel turn plays the same fresh bouts. The Intervention (Arauthator) has no fresh run yet. [Tests](tests/test_encounter_repro.py)
 
 ## Reproduce
 

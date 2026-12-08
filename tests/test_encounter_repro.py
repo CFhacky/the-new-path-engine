@@ -54,27 +54,48 @@ class FreshRetsu(unittest.TestCase):
             self.assertIn(row["winner"], ("Arik", "Retsu", None), seed)
 
 
+class FreshForceDragon(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.report = er.dragon_outcomes(COUNT, START)
+
+    def test_outcomes_against_the_archived_f002_endpoint(self):
+        rep = self.report
+        self.assertTrue(rep["omitted"])
+        self.assertEqual(rep["archived"]["winner"], "Arik")
+        for key in ("arik_wins", "dragon_wins", "within_archived_rounds"):
+            low, high = rep[key]["interval"]
+            self.assertLessEqual(low, rep[key]["count"] / COUNT, key)
+            self.assertGreaterEqual(high, rep[key]["count"] / COUNT, key)
+        self.assertEqual(rep["arik_wins"]["count"] + rep["dragon_wins"]["count"]
+                         + sum(x["winner"] is None for x in rep["per_seed"].values()), COUNT)
+        self.assertEqual(len(rep["dragon_damage_taken"]), COUNT)
+
+
 @unittest.skipUnless(NATIVE, "native kernel not built")
-class FreshRetsuOnTheKernel(unittest.TestCase):
+class FreshRunsOnTheKernel(unittest.TestCase):
     def test_kernel_turn_plays_the_same_fresh_bouts(self):
         exe = kernel()
-        reports = er.cards()
-        for seed in (START, START + 1):
-            start = er.setup(reports, seed)
-            walk, plans, dice = copy.deepcopy(start), [], []
-            while not walk["winner"] and walk["index"] < 120:
-                plan = er.pit.choose(er.r.Turn(copy.deepcopy(walk)), "bound", [])
-                walk, log = er.r.step(walk, plan)
-                plans.append(plan)
-                dice += log["dice"]
-            taped = dict(copy.deepcopy(start), tape=[list(d) for d in dice], cursor=0)
-            python, native = copy.deepcopy(taped), copy.deepcopy(taped)
-            with self.subTest(seed=seed), bridge.native(exe, "replay"):
-                for plan in plans:
-                    python, a = er.r.step(python, plan)
-                    native, b = bridge.turn(native, plan)
-                    self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
-                    self.assertEqual(json.dumps(python, sort_keys=True), json.dumps(native, sort_keys=True))
+        for name in sorted(er.ENCOUNTERS):
+            reports, mode = er.cards(name), er.ENCOUNTERS[name][0]
+            for seed in (START, START + 1):
+                start = er.setup(reports, seed, name=name)
+                walk, plans, dice = copy.deepcopy(start), [], []
+                while not walk["winner"] and walk["index"] < 120:
+                    plan = er.pit.choose(er.r.Turn(copy.deepcopy(walk)), mode, [])
+                    walk, log = er.r.step(walk, plan)
+                    plans.append(plan)
+                    dice += log["dice"]
+                taped = dict(copy.deepcopy(start), tape=[list(d) for d in dice], cursor=0)
+                python, native = copy.deepcopy(taped), copy.deepcopy(taped)
+                with self.subTest(encounter=name, seed=seed), bridge.native(exe, "replay"):
+                    for plan in plans:
+                        python, x = er.r.step(python, plan)
+                        native, y = bridge.turn(native, plan)
+                        self.assertEqual(json.dumps(x, sort_keys=True), json.dumps(y, sort_keys=True))
+                        self.assertEqual(
+                            json.dumps(python, sort_keys=True), json.dumps(native, sort_keys=True)
+                        )
 
 
 @unittest.skipUnless(JOURNAL, "private Retsu journal not supplied (NEW_PATH_RETSU_JOURNAL)")
