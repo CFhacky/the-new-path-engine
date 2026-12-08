@@ -14,7 +14,7 @@ and ``examples/roster/replay.py``):
   ``step=roster.step``) reproduces the Python reference, byte for byte where a
   committed artifact exists;
 - raises ``kernel_bridge.Unsupported`` where the kernel does not cover the
-  state (zones), never falling back.
+  state (an invisible actor), never falling back.
 """
 
 import contextlib
@@ -61,12 +61,14 @@ def kernel_at(path):
     return mock.patch.dict(os.environ, {bridge.KERNEL_ENV: str(path)})
 
 
-def zoned_manifest(folder):
+def zoned_manifest(folder, invisible=False):
     data = json.loads(SCENE.read_text(encoding="utf8"))
     for actor in data["actors"]:
         actor["sheet"] = str(SCENE.parent / actor["sheet"])
     data["zones"] = ZONES
-    path = Path(folder) / "zoned.json"
+    if invisible:
+        data["actors"][0]["invisible"] = True
+    path = Path(folder) / ("unported.json" if invisible else "zoned.json")
     path.write_text(json.dumps(data), encoding="utf8")
     return path
 
@@ -196,10 +198,17 @@ class KernelDefault(unittest.TestCase):
             k, p = (json.loads(x.read_text(encoding="utf8")) for x in outs)
             self.assertEqual(dumps(k), dumps(p))
             self.assertEqual(outs[1].read_text(encoding="utf8"), json.dumps(python, indent=2))
+            # Zoned scenes run on the kernel too, identically.
             zoned = zoned_manifest(folder)
-            r.run(zoned, 60, 0, True, python=True)
-            with self.assertRaisesRegex(bridge.Unsupported, "zones"):
-                r.run(zoned, 60, 0, True)
+            with bridge.counting() as seen:
+                kernel = r.run(zoned, 60, 0, True)
+            self.assertKernel(seen)
+            self.assertEqual(dumps(kernel), dumps(r.run(zoned, 60, 0, True, python=True)))
+            # An unported state refuses loudly instead of falling back.
+            unported = zoned_manifest(folder, invisible=True)
+            r.run(unported, 60, 0, True, python=True)
+            with mock.patch.object(r, "step", side_effect=AssertionError("Python fallback")),                     self.assertRaisesRegex(bridge.Unsupported, "invisible"):
+                r.run(unported, 60, 0, True)
 
     def test_pit(self):
         cards = pit.prepare("measured", "default")
@@ -207,9 +216,8 @@ class KernelDefault(unittest.TestCase):
             native = pit.fight(cards, "measured", "default", 5, 0)
         self.assertKernel(seen)
         self.assertEqual(dumps(native), dumps(pit.fight(cards, "measured", "default", 5, 0, kernel=False)))
-        pit.fight(cards, "measured", "default", 5, 0, zones=ZONES, kernel=False)
-        with self.assertRaisesRegex(bridge.Unsupported, "zones"):
-            pit.fight(cards, "measured", "default", 5, 0, zones=ZONES)
+        self.assertEqual(dumps(pit.fight(cards, "measured", "default", 5, 0, zones=ZONES)),
+                         dumps(pit.fight(cards, "measured", "default", 5, 0, zones=ZONES, kernel=False)))
         with tempfile.TemporaryDirectory() as folder:
             runs = {}
             for side, extra in (("kernel", []), ("python", ["--python"])):
