@@ -274,8 +274,9 @@ def _key_order(state):
     """The mapping orders roster reads and the kernel's sorted maps lose.
 
     roster.Turn walks ``summons`` in insertion order (which pending creature
-    a casting takes, arrivals, Concentration) and summons with the sheet's
-    first summoning rule. roster.Turn.notice walks each actor's senses in
+    a casting takes, arrivals, Concentration) and summons with the rule that
+    fired (the sheet's first summoning rule when an effect does not name
+    it). roster.Turn.notice walks each actor's senses in
     ``roster.Turn.senses`` order (the card's, then the scene actor's).
     None when the state has neither; the kernel checks what it is sent.
     """
