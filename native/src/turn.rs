@@ -989,6 +989,17 @@ fn integer(v: &Value, low: i64, high: i64) -> R<i64> {
     }
 }
 
+/// roster.Turn.held for a summons record in the state at `round`: the
+/// last `concentration` rounds before `until` are the linger, not held.
+fn held_record(r: &Value, round: i64) -> bool {
+    let Some(linger) = r.get("concentration").and_then(Value::as_i64) else {
+        return false;
+    };
+    r["state"] == json!("active")
+        && r["from"].as_i64().is_some_and(|f| f <= round)
+        && r["until"].as_i64().is_some_and(|u| round < u - linger)
+}
+
 /// `NdM[+K]` as `fused_round.roll_dice_expr` reads it.
 fn parse_dice(expr: &str) -> Option<(i64, i64, i64)> {
     let s = expr.trim();
@@ -1963,7 +1974,13 @@ impl Turn {
                         "failed" | "active" | "dismissed" => want.extend(["rule", "from", "duration", "until"]),
                         _ => return unsupported("summons record"),
                     }
-                    let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int));
+                    // SUMMON_CONCENTRATION: a held creature's release rounds,
+                    // null once its caster stops concentrating.
+                    if st != "pending" && r.contains_key("concentration") {
+                        want.push("concentration");
+                    }
+                    let ints_ok = ["from", "duration", "until"].iter().all(|k| r.get(*k).map_or(true, is_int))
+                        && r.get("concentration").map_or(true, |c| c.is_null() || (is_int(c) && c.as_i64().is_some_and(|n| n >= 0)));
                     let caster = ids.iter().position(|x| x == by).unwrap_or(0);
                     let spell_ok = r.get("rule").map_or(true, |rule| {
                         rule.as_str().is_some_and(|rule| state["actors"][caster]["spells"].get(rule).is_some())
@@ -2173,7 +2190,7 @@ impl Turn {
         }
         let mut watch = vec![None; n];
         for r in s.get("summons").and_then(Value::as_object).into_iter().flat_map(|m| m.values()) {
-            if r["state"] == json!("casting") {
+            if r["state"] == json!("casting") || held_record(r, round) {
                 if let Some(k) = ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
                     watch[k] = Some(Vec::new());
                 }
@@ -2608,7 +2625,17 @@ impl Turn {
                     continue;
                 }
                 Some("summon") => {
-                    if e.keys().any(|k| k != "op" && k != "duration") {
+                    // abilities.validate_effect: SUMMON_COUNT (int or dice)
+                    // and SUMMON_CONCENTRATION (release rounds).
+                    let count_ok = e.get("count").map_or(true, |c| match c {
+                        Value::String(x) => parse_dice(x).is_some(),
+                        c => is_int(c) && c.as_i64().is_some_and(|n| n >= 1),
+                    });
+                    let linger_ok = e.get("concentration").map_or(true, |c| is_int(c) && c.as_i64().is_some_and(|n| n >= 0));
+                    if e.keys().any(|k| !matches!(k.as_str(), "op" | "duration" | "count" | "concentration"))
+                        || !count_ok
+                        || !linger_ok
+                    {
                         return unsupported(format!("summon record on {name}"));
                     }
                     continue;
@@ -4634,15 +4661,25 @@ impl Turn {
         if self.s["actors"][i]["spells"].get(rule).is_none() {
             return unsupported("summoning without a spell record");
         }
-        let key = &pending[0];
+        // roster.Turn.summon: SUMMON_COUNT pending creatures, one by default.
+        let mut count = 1;
+        if let Some(c) = e.get("count") {
+            count = self.roll_value(c)?;
+            self.event(json!({"actor": i, "summon_count": count}));
+        }
         let from = self.round + 1;
-        let r = &mut self.s["summons"][key];
-        r["state"] = json!("casting");
-        r["rule"] = json!(rule);
-        r["from"] = json!(from);
-        r["duration"] = e["duration"].clone();
+        for key in pending.iter().take(count.max(0) as usize) {
+            let r = &mut self.s["summons"][key];
+            r["state"] = json!("casting");
+            r["rule"] = json!(rule);
+            r["from"] = json!(from);
+            r["duration"] = e["duration"].clone();
+            if let Some(c) = e.get("concentration") {
+                r["concentration"] = c.clone();
+            }
+            self.event(json!({"actor": i, "summoning": key, "arrives": from}));
+        }
         self.watch[i] = Some(Vec::new());
-        self.event(json!({"actor": i, "summoning": key, "arrives": from}));
         Ok(())
     }
 
@@ -4698,7 +4735,9 @@ impl Turn {
             // roster.Turn.complete_summons re-reads present() per record.
             if self.present(i) && !self.disabled(i) {
                 let r = &mut self.s["summons"][&key];
-                let until = r["from"].as_i64().unwrap_or(0) + r["duration"].as_i64().unwrap_or(0);
+                let until = r["from"].as_i64().unwrap_or(0)
+                    + r["duration"].as_i64().unwrap_or(0)
+                    + r.get("concentration").and_then(Value::as_i64).unwrap_or(0);
                 r["state"] = json!("active");
                 r["until"] = json!(until);
                 self.event(json!({"actor": i, "summoned": key, "until": until}));
@@ -4712,13 +4751,14 @@ impl Turn {
     /// roster.Turn.casting_concentration: damage while a 1-round casting is
     /// under way, DC 10 + damage + spell level.
     fn casting_concentration(&mut self) -> R<()> {
+        self.release_concentration();
         let records: Vec<(String, Value)> = self
             .summon_keys
             .iter()
             .map(|k| (k.clone(), self.s["summons"][k.as_str()].clone()))
             .filter(|(_, r)| r["state"] == json!("casting"))
             .collect();
-        for (key, r) in &records {
+        for (_key, r) in &records {
             let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
                 continue;
             };
@@ -4735,16 +4775,99 @@ impl Turn {
                 }
                 self.event(e);
                 if total < dc {
-                    self.s["summons"][key]["state"] = json!("failed");
-                    self.event(json!({"actor": i, "summon_failed": key, "reason": "concentration"}));
+                    // The casting is lost with every creature it brings.
+                    for other in self.summon_keys.clone() {
+                        let lost = &self.s["summons"][other.as_str()];
+                        if lost["by"] == r["by"] && lost["state"] == json!("casting") {
+                            self.s["summons"][other.as_str()]["state"] = json!("failed");
+                            self.event(json!({"actor": i, "summon_failed": other, "reason": "concentration"}));
+                        }
+                    }
                     break;
                 }
             }
         }
+        self.held_concentration()?;
+        let round = self.round;
         for (_, r) in self.s.get("summons").and_then(Value::as_object).cloned().unwrap_or_default() {
-            if r["state"] == json!("casting") {
+            if r["state"] == json!("casting") || held_record(&r, round) {
                 if let Some(k) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) {
                     self.watch[k] = Some(Vec::new());
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// roster.Turn.held.
+    fn held(&self, key: &str) -> bool {
+        self.s.get("summons").and_then(|m| m.get(key)).is_some_and(|r| held_record(r, self.round))
+    }
+
+    /// roster.Turn.release_summons: the creature stays the rule's concentration
+    /// rounds more, within its limit.
+    fn release_summons(&mut self, i: usize, key: &str, reason: &str) {
+        let round = self.round;
+        let r = &mut self.s["summons"][key];
+        let until = r["until"].as_i64().unwrap_or(0).min(round + r["concentration"].as_i64().unwrap_or(0));
+        r["until"] = json!(until);
+        r["concentration"] = Value::Null;
+        self.event(json!({"actor": i, "released": key, "until": until, "reason": reason}));
+    }
+
+    /// roster.Turn.release_concentration: a killed caster, or one that fired
+    /// a main-time rule on its own turn, stops concentrating.
+    fn release_concentration(&mut self) {
+        let me = json!(self.i);
+        let acted = self.events.iter().any(|e| {
+            e.get("actor") == Some(&me) && e.get("ability").is_some() && e.get("time") == Some(&json!("main"))
+        });
+        for key in self.summon_keys.clone() {
+            if !self.held(&key) {
+                continue;
+            }
+            let by = self.s["summons"][key.as_str()]["by"].clone();
+            let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == by.as_str()) else {
+                continue;
+            };
+            if !self.alive(i) {
+                self.release_summons(i, &key, "killed");
+            } else if i == self.i && acted {
+                self.release_summons(i, &key, "action");
+            }
+        }
+    }
+
+    /// roster.Turn.held_concentration: damage to a concentrating caster,
+    /// DC 10 + damage + spell level; a failure releases all it holds.
+    fn held_concentration(&mut self) -> R<()> {
+        for key in self.summon_keys.clone() {
+            if !self.held(&key) {
+                continue;
+            }
+            let r = self.s["summons"][key.as_str()].clone();
+            let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
+                continue;
+            };
+            let rule = r["rule"].as_str().unwrap_or("").to_string();
+            let spell = self.s["actors"][i]["spells"][&rule].clone();
+            let (level, bonus) = (spell["level"].as_i64().unwrap_or(0), spell["concentration"].as_i64().unwrap_or(0));
+            for damage in self.watch[i].take().unwrap_or_default() {
+                let dc = 10 + damage + level;
+                let skill_mod = self.skill_mod(i, "concentration");
+                let total = self.die(20)? + bonus + skill_mod;
+                let mut e = json!({"actor": i, "concentration": total, "dc": dc, "maintained": rule});
+                if skill_mod != 0 {
+                    e["skill_mod"] = json!(skill_mod);
+                }
+                self.event(e);
+                if total < dc {
+                    for other in self.summon_keys.clone() {
+                        if self.s["summons"][other.as_str()]["by"] == r["by"] && self.held(&other) {
+                            self.release_summons(i, &other, "concentration");
+                        }
+                    }
+                    break;
                 }
             }
         }

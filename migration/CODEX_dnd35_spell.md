@@ -77,7 +77,6 @@ descriptions or OCR text with no usable mechanics.
 | energy burst | 6 |
 | energy cone | 5 |
 | heal | 5 |
-| summon | 4 |
 | debuff | 3 |
 | area | 2 |
 | dot | 1 |

@@ -505,12 +505,76 @@ class Turn(a.Turn):
         self.watch_castings()
 
     def watch_castings(self):
-        for record in self.s.get("summons", {}).values():
-            if record["state"] == "casting":
+        for key, record in self.s.get("summons", {}).items():
+            if record["state"] == "casting" or self.held(key):
                 self.d[self.ids.index(record["by"])].watch = []
 
+    def held(self, key):
+        """A creature its caster is still concentrating on: active, within
+        the concentration rounds (its last ``concentration`` rounds are the
+        linger after the limit, when nobody concentrates), and not yet
+        released (SUMMON_CONCENTRATION)."""
+        record = self.s.get("summons", {}).get(key)
+        return bool(
+            record and record["state"] == "active" and record.get("concentration") is not None
+            and record["from"] <= self.round < record["until"] - record["concentration"]
+        )
+
+    def release_summons(self, i, key, reason):
+        """The caster stops concentrating: the creature stays the summoning
+        rule's ``concentration`` rounds more, within its limit."""
+        record = self.s["summons"][key]
+        record["until"] = min(record["until"], self.round + record["concentration"])
+        record["concentration"] = None
+        self.events.append(dict(actor=i, released=key, until=record["until"], reason=reason))
+
+    def release_concentration(self):
+        """OpenTemple's sp-Concentrating ends when its caster is killed
+        (SpellEffects.cs:68 SIG_Killed) or takes an action that breaks
+        concentration (SpellEffectCallbacks2.cs:4369-4407, OnSequenceConcentrating):
+        casting a spell or attacking, which TemplePlus flags because
+        "active concentration requires a standard action", not moving
+        (D20ActionDef.cs:842-849). Here: a main-time rule its caster fires
+        on its own turn."""
+        acted = any(
+            e.get("actor") == self.i and "ability" in e and e.get("time") == "main"
+            for e in self.events
+        )
+        for key, record in self.s.get("summons", {}).items():
+            if not self.held(key):
+                continue
+            i = self.ids.index(record["by"])
+            if not self.alive(i):
+                self.release_summons(i, key, "killed")
+            elif i == self.i and acted:
+                self.release_summons(i, key, "action")
+
+    def held_concentration(self):
+        """Damage to a concentrating caster: a Concentration check against
+        DC 10 + damage + spell level, failure ending its concentration on
+        every creature it holds (SpellEffectCallbacks.cs:4047-4066,
+        ConcentratingOnDamage2)."""
+        for key, record in self.s.get("summons", {}).items():
+            if not self.held(key):
+                continue
+            i = self.ids.index(record["by"])
+            spell = self.people[i]["spells"][record["rule"]]
+            for damage in vars(self.d[i]).pop("watch", []):
+                dc = 10 + damage + spell["level"]
+                skill_mod = self.skill_mod(i, "concentration")
+                total = self.die(20) + spell["concentration"] + skill_mod
+                event = dict(actor=i, concentration=total, dc=dc, maintained=record["rule"])
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
+                if total < dc:
+                    for other, held in self.s["summons"].items():
+                        if held["by"] == record["by"] and self.held(other):
+                            self.release_summons(i, other, "concentration")
+                    break
+
     def casting_concentration(self):
-        """Damage while a 1-round casting is under way: DC 10 + damage + spell level."""
+        """Damage while a 1-round casting is under way: DC 10 + damage + spell
+        level. A failure loses the casting and every creature it brings."""
+        self.release_concentration()
         for key, record in self.s.get("summons", {}).items():
             if record["state"] != "casting":
                 continue
@@ -523,9 +587,12 @@ class Turn(a.Turn):
                 event = dict(actor=i, concentration=total, dc=dc, interrupted=record["rule"])
                 self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
                 if total < dc:
-                    record["state"] = "failed"
-                    self.events.append(dict(actor=i, summon_failed=key, reason="concentration"))
+                    for other, lost in self.s["summons"].items():
+                        if lost["by"] == record["by"] and lost["state"] == "casting":
+                            lost["state"] = "failed"
+                            self.events.append(dict(actor=i, summon_failed=other, reason="concentration"))
                     break
+        self.held_concentration()
         self.watch_castings()
 
     def die(self, n):
@@ -552,18 +619,28 @@ class Turn(a.Turn):
         )
 
     def summon(self, i, e):
+        """The casting brings the first ``count`` pending creatures declared
+        for this caster (SUMMON_COUNT; one by default), in the encounter's
+        summons order; fewer when fewer are left."""
         pending = [k for k, v in self.s.get("summons", {}).items()
                    if v["by"] == self.ids[i] and v["state"] == "pending"]
         require(pending, "no declared creature to summon")
-        record = self.s["summons"][pending[0]]
         # The rule that fired (abilities.Turn.fire names it), else the
         # sheet's first summoning rule.
         rule = e.get("_rule") or next(n for n, r in self.rules[i].items()
                                       if any(x["op"] == "summon" for x in r["effects"]))
-        record.update(state="casting", rule=rule, **{"from": self.round + 1},
-                      duration=e["duration"])
+        count = 1
+        if "count" in e:
+            count = a.roll(e["count"])
+            self.events.append(dict(actor=i, summon_count=count))
+        for key in pending[:count]:
+            record = self.s["summons"][key]
+            record.update(state="casting", rule=rule, **{"from": self.round + 1},
+                          duration=e["duration"])
+            if "concentration" in e:
+                record["concentration"] = e["concentration"]
+            self.events.append(dict(actor=i, summoning=key, arrives=record["from"]))
         self.d[i].watch = []
-        self.events.append(dict(actor=i, summoning=pending[0], arrives=record["from"]))
 
     def dismiss(self, i, e):
         """End the caster's active creature from rule ``e["rule"]``: the first
@@ -586,7 +663,8 @@ class Turn(a.Turn):
             if record["from"] > self.round:
                 continue
             if self.present(i) and not self.disabled(i):
-                record.update(state="active", until=record["from"] + record["duration"])
+                record.update(state="active", until=record["from"] + record["duration"]
+                              + (record.get("concentration") or 0))
                 self.events.append(dict(actor=i, summoned=key, until=record["until"]))
             else:
                 record["state"] = "failed"

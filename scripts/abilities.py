@@ -913,7 +913,7 @@ def target_matches(card, m):
         not by_alignment
         or any(x in m["alignments"] for x in alignment_components(card["alignment"])))
 EXTRA = {
-    "summon": {"duration"},
+    "summon": {"duration", "count", "concentration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
              "seek"},
     # Damage over time (Turn.afflict, Turn.dot_tick).
@@ -1273,6 +1273,15 @@ def validate_effect(e, pools, depth=0):
         integer(e["dc"])
     if op == "summon":
         integer(e["duration"], 1)
+        # SUMMON_COUNT: how many declared creatures one casting brings, an
+        # int or dice (D35E summoning-roll-tables formulas "1d3", "1d4+1").
+        if "count" in e:
+            require(type(e["count"]) is not int or e["count"] >= 1, "invalid summon count")
+            amount(e["count"])
+        # SUMMON_CONCENTRATION: rounds the creatures stay once the caster
+        # stops concentrating (Turn.release_concentration).
+        if "concentration" in e:
+            integer(e["concentration"], 0)
     if TYPE_FILTERS[0] in e or TYPE_FILTERS[1] in e or TYPE_FILTERS[2] in e:
         validate_type_filters(e, pools, depth)
     if op == "dismiss":

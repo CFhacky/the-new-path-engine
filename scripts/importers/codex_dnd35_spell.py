@@ -199,7 +199,9 @@ def scope_of(rule):
     for e in rule["effects"]:
         who = "enemy" if e.get("target") == "other" else "caster"
         if e["op"] == "summon":
-            parts.append("one creature the encounter declares")
+            n = e.get("count", 1)
+            parts.append(("one creature" if n == 1 else f"{n} creatures") + " the encounter declares"
+                         + (" while the caster concentrates" if "concentration" in e else ""))
         elif e["op"] == "profile":
             n = len(e.get("offsets", [0]))
             kind = "ranged touch" if e.get("ranged") else "melee touch"

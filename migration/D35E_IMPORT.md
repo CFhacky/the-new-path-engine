@@ -322,43 +322,43 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 79 | duration 1 round./level (D) | 1 | Expansion |
 | 80 | duration 10 min./level or until used | 1 | Fire Seeds |
 | 81 | duration 1d4+1 rounds (apparent time); see text | 1 | Time Stop |
-| 82 | duration Concentration + 2 rounds | 1 | Summon Swarm |
-| 83 | duration Concentration +1 hour/ level (D) | 1 | Mirage Arcana |
-| 84 | duration Instantaneous and 1 hour; see text | 1 | Assimilate |
-| 85 | duration Instantaneous/10 minutes per HD of subject; see text | 1 | Death Knell |
-| 86 | duration One day/level | 1 | Gentle Repose |
-| 87 | duration Permanent | 1 | Temporal Stasis |
-| 88 | fast healing | 1 | Fast Healing |
-| 89 | flat attack damage | 1 | Gibbering Mouther |
-| 90 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
-| 91 | formula variable @classes.monk.level | 1 | Monk |
-| 92 | formula variable @classes.psicrystal.level | 1 | Psicrystal |
-| 93 | formula variable @classes.wizardFamiliar.level | 1 | Wizard Familiar |
-| 94 | formula variable @item.levels | 1 | Animal Companion |
-| 95 | missing common buff | 1 | Hide from Undead |
-| 96 | modifier PCGen COMBAT.TOHIT-SECONDARY | 1 | Multiattack |
-| 97 | modifier PCGen COMBAT.TOHIT-SHORTRANGE | 1 | Point Blank Shot |
-| 98 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
-| 99 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
-| 100 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
-| 101 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
-| 102 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
-| 103 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
-| 104 | modifier PCGen SLOTS.LIST | 1 | Additional Magic Item Space |
-| 105 | modifier PCGen SPELLKNOWN.%LIST | 1 | Spell Knowledge |
-| 106 | modifier PCGen VISION.Darkvision | 1 | Improved Darkvision |
-| 107 | modifier PCGen WEAPONPROF=%LIST.DAMAGE | 1 | Epic Weapon Specialization |
-| 108 | modifier attack. | 1 | Frightened (Scare) |
-| 109 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
-| 110 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
-| 111 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
-| 112 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
-| 113 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
-| 114 | ranged healing of allies | 1 | Heal, Mass |
-| 115 | set of combat.ac | 1 | Dying |
-| 116 | skill group by PCGen type | 1 | Epic Reputation |
-| 117 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
-| 118 | spell slot modifier | 1 | Improved Spell Capacity |
+| 82 | duration Concentration +1 hour/ level (D) | 1 | Mirage Arcana |
+| 83 | duration Instantaneous and 1 hour; see text | 1 | Assimilate |
+| 84 | duration Instantaneous/10 minutes per HD of subject; see text | 1 | Death Knell |
+| 85 | duration One day/level | 1 | Gentle Repose |
+| 86 | duration Permanent | 1 | Temporal Stasis |
+| 87 | fast healing | 1 | Fast Healing |
+| 88 | flat attack damage | 1 | Gibbering Mouther |
+| 89 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
+| 90 | formula variable @classes.monk.level | 1 | Monk |
+| 91 | formula variable @classes.psicrystal.level | 1 | Psicrystal |
+| 92 | formula variable @classes.wizardFamiliar.level | 1 | Wizard Familiar |
+| 93 | formula variable @item.levels | 1 | Animal Companion |
+| 94 | missing common buff | 1 | Hide from Undead |
+| 95 | modifier PCGen COMBAT.TOHIT-SECONDARY | 1 | Multiattack |
+| 96 | modifier PCGen COMBAT.TOHIT-SHORTRANGE | 1 | Point Blank Shot |
+| 97 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
+| 98 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
+| 99 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
+| 100 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
+| 101 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
+| 102 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
+| 103 | modifier PCGen SLOTS.LIST | 1 | Additional Magic Item Space |
+| 104 | modifier PCGen SPELLKNOWN.%LIST | 1 | Spell Knowledge |
+| 105 | modifier PCGen VISION.Darkvision | 1 | Improved Darkvision |
+| 106 | modifier PCGen WEAPONPROF=%LIST.DAMAGE | 1 | Epic Weapon Specialization |
+| 107 | modifier attack. | 1 | Frightened (Scare) |
+| 108 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
+| 109 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
+| 110 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
+| 111 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
+| 112 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
+| 113 | ranged healing of allies | 1 | Heal, Mass |
+| 114 | set of combat.ac | 1 | Dying |
+| 115 | skill group by PCGen type | 1 | Epic Reputation |
+| 116 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
+| 117 | spell slot modifier | 1 | Improved Spell Capacity |
+| 118 | summon: the caster has no control over the summoned swarm | 1 | Summon Swarm |
 | 119 | turn undead | 1 | Extra Turning |
 
 Features left out of converted creatures (each creature counted once per feature, listed in its card's `omitted`):

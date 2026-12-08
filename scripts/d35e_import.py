@@ -854,9 +854,13 @@ SPELL_PACKS = ("spells", "spell-like-abilities", "powers")
 
 
 def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
-                  pack_name="spells"):
+                  pack_name="spells", summon_from=None):
     """Same contract as scripts/combat_spells.compile_spell, from the vendored
-    D35E record. Raises Unsupported with a primitive tag for gaps."""
+    D35E record. Raises Unsupported with a primitive tag for gaps.
+
+    ``summon_from`` names one of a summoning record's lower-level roll tables
+    (its ``data.summon`` rows): the rule then summons that table's count
+    formula of creatures (SUMMON_COUNT) instead of one from its own table."""
     entry = records(pack_name).get(rule_key(name))
     if entry is None:
         raise KeyError(f"no D35E {pack_name} entry {name}")
@@ -888,6 +892,11 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         # caster's next turn (roster Turn.summon / complete_summons).
         if attack is not None or dc is not None:
             raise ValueError("a summoning spell takes no attack bonus or save DC")
+        if "no control over its target" in (data.get("description") or {}).get("value", ""):
+            # Summon Swarm (packs/spells.db): "The caster has no control over
+            # its target or direction of travel"; the engine's summoned
+            # creature fights for its caster's side.
+            raise Unsupported("summon: the caster has no control over the summoned swarm")
         rounds = duration_rounds(data.get("spellDuration"), level)
         if rounds < 1:
             # Summon Monster II-IX (packs/spells.db:577-584) read
@@ -899,8 +908,23 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             raise Unsupported("source: summoning record lists no components")
         effects, extra = [dict(op="summon", duration=rounds)], {}
         scope = "one creature the encounter declares from the spell's own roll table"
+        lower = summon_tables(entry)[1]
+        if summon_from is not None:
+            formulas = dict(lower)
+            if summon_from not in formulas:
+                raise ValueError(f"{entry['name']} has no {summon_from} roll table")
+            count = formulas[summon_from]
+            if not count or not re.fullmatch(r"[1-9][0-9]?d[1-9][0-9]{0,3}([+-][0-9]{1,5})?|[1-9]",
+                                             count):
+                raise Unsupported("summon count " + (count or "blank"))
+            effects[0]["count"] = int(count) if count.isdigit() else count
+            scope = (f"{count} creatures of one kind the encounter declares"
+                     f" from the {summon_from} table")
+            lower = [(entry["name"], "1")] + [x for x in lower if x[0] != summon_from]
         omitted = [f"{formula or 'blank'} creatures from the {name} table"
-                   for name, formula in summon_tables(entry)[1]]
+                   for name, formula in lower]
+    elif summon_from is not None:
+        raise ValueError("summon_from needs a summoning spell")
     elif data["damage"]["parts"]:
         effects, extra, scope = damage_effects(entry, level, dc)
         uses_attack = any(e["op"] == "profile" for e in effects)
