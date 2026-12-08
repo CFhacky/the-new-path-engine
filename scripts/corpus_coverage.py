@@ -8,10 +8,10 @@ from pathlib import Path
 import sys
 
 if __package__:
-    from . import combat_spells, field_spells, rule_sources, transcribed
+    from . import combat_spells, d35e_import, field_spells, rule_sources, transcribed
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from scripts import combat_spells, field_spells, rule_sources, transcribed
+    from scripts import combat_spells, d35e_import, field_spells, rule_sources, transcribed
 
 
 def coverage(rows):
@@ -55,6 +55,13 @@ def coverage(rows):
         else:
             actual = hashlib.sha256(full.encode()).hexdigest()
             status = "source_matches_adapter" if actual == expected else "source_differs_from_adapter"
+        if (
+            status in ("needs_adapter", "missing_full_text")
+            and edition == "35"
+            and d35e_import.codex_converted(family, row.get("book"), name)
+        ):
+            # Executable through the vendored D35E record (scripts/d35e_import.py).
+            status = "d35e_converted"
         counts[edition, family][status] += 1
         results.append(dict(edition=edition, family=family, name=name,
                             book=row.get("book"), page=row.get("page"), status=status))

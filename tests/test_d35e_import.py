@@ -1,0 +1,266 @@
+"""The vendored D35E packs and their deterministic conversion to engine rules."""
+
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
+
+import characters  # noqa: E402
+import combat_spells  # noqa: E402
+import d35e_import as d  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+import roster as r  # noqa: E402
+from native_gate import NATIVE, kernel  # noqa: E402
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+class Vendor(unittest.TestCase):
+    def test_every_pack_matches_the_pinned_upstream(self):
+        meta = d.upstream()
+        self.assertEqual(meta["commit"], "54b36da4d194ab732c8a03d6762a468c362f2b08")
+        self.assertTrue((d.VENDOR / "LICENSE.txt").is_file())
+        for name in meta["packs"]:
+            rows = d.pack(name.removesuffix(".db"))
+            self.assertIsInstance(rows, tuple, name)
+        self.assertEqual(len(d.pack("spells")), 673)
+        self.assertEqual(len(d.pack("bestiary")), 645)
+        for path in d.PACKS.iterdir():
+            self.assertLess(path.stat().st_size, 50 * 1024 * 1024, path.name)
+
+
+class Formulas(unittest.TestCase):
+    def test_d35e_roll_syntax(self):
+        env = d.environment(12)
+        cases = {
+            "(min(10, @cl))d6": "10d6",
+            "4d8+min(20,@cl)": "4d8+12",
+            "(@cl*2)d6": "24d6",
+            "1d8+(min(@cl, 5))*@critMult": "1d8+5",
+            "(min(5,floor(@cl/2)))d8": "5d8",
+            "10*(min(15, @cl))": 120,
+            "min(15,(@cl))d6": "12d6",
+            "1d4+1": "1d4+1",
+            "max(3,(@cl))": 12,
+            "-2": -2,
+        }
+        for text, expected in cases.items():
+            self.assertEqual(d.evaluate(text, env), expected, text)
+
+    def test_refusals(self):
+        env = d.environment(5)
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.evaluate("1d6+@abilities.str.mod", env)
+        self.assertEqual(ctx.exception.tag, "formula variable @abilities.str.mod")
+        with self.assertRaises(d.Unsupported):
+            d.evaluate("1d6+1d8", env)
+        for bad in ("1d6*1d6", "2d", "min(1", "foo(2)"):
+            with self.assertRaises(d.FormulaError, msg=bad):
+                d.evaluate(bad, env)
+
+
+class Conversion(unittest.TestCase):
+    def test_fireball_is_a_burst_at_range(self):
+        rule, receipt = d.compile_spell(
+            "Fireball", 12, spell_level=3, concentration=15, cost={"slot1": 1}, dc=16
+        )
+        self.assertEqual(
+            rule["effects"],
+            [dict(op="energy", value="10d6", kind="fire", target="other", sr=True, cl=12,
+                  save="ref", dc=16, half=True, radius=20, center="other", max_range=880)],
+        )
+        self.assertEqual(rule["time"], "main")
+        self.assertTrue(rule["verbal"])
+        self.assertEqual(receipt["source"], "vendor/d35e/packs/spells.db@54b36da4d194")
+
+    def test_agrees_with_the_existing_adapters(self):
+        """Where an SRD adapter already exists the D35E conversion matches its
+        effect, so the two sources cross-check each other."""
+        for name in ("Cure Light Wounds", "Cure Serious Wounds", "Burning Hands",
+                     "Cone of Cold", "Ray of Frost"):
+            for level in (3, 9, 17):
+                params = dict(level=level, spell_level=1, concentration=4, cost={"slot1": 1})
+                if name in combat_spells.CONES:
+                    params["dc"] = 15
+                if name in combat_spells.RAYS:
+                    params["attack"] = 5
+                ours, _ = d.compile_spell(name, **params)
+                theirs, _ = combat_spells.compile_spell(name, **params)
+                a, b = ours["effects"][0], theirs["effects"][0]
+                for key in ("op", "value", "kind", "cone", "save", "dc", "half", "sr", "cl",
+                            "dice", "damage_kind", "max_range", "ray_cl", "touch", "ranged"):
+                    self.assertEqual(a.get(key), b.get(key), (name, level, key))
+
+    def test_every_entry_converts_or_names_its_gap(self):
+        results = d.convert_spells()
+        self.assertEqual(len(results), 673)
+        converted = [x for x in results if x["status"] == "converted"]
+        self.assertGreaterEqual(len(converted), 18)
+        for x in results:
+            if x["status"] != "converted":
+                self.assertTrue(x["tag"], x["name"])
+
+    def test_refuses_unrecorded_scaling(self):
+        with self.assertRaises(ValueError):
+            d.compile_spell("Scorching Ray", 7, spell_level=2, concentration=4,
+                            cost={"slot1": 1}, attack=3)
+
+
+def duel(sheet, seed):
+    report = characters.compile_files([sheet])
+    assert report["ready"], report["errors"]
+    hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+    state = r.start(
+        [report, hob],
+        [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30, living=True),
+         dict(id="Hob", team="b", position=[10, 0, 0], speed=30, standard=["Longsword"],
+              flat_footed=True,
+              dodge_override=dict(value=0, label="spell fixture: target has no Dodge"))],
+        seed, scoped=True,
+    )
+    state["order"] = [0, 1]
+    for u in state["units"]:
+        u["native"]["hp"] = 60
+    state["units"][0]["native"]["hp"] = 6
+    return state
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelParity(unittest.TestCase):
+    """Every converted spell compiles on a sheet and its first turn is the same
+    on the Python reference and the kernel."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def test_converted_spells_match_on_the_kernel(self):
+        base = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+        tmp = ROOT / "tests" / "_d35e_sheet.json"
+        try:
+            for item in d.convert_spells():
+                if item["status"] != "converted":
+                    continue
+                label = "D35E " + item["name"]
+                sheet = copy.deepcopy(base)
+                sheet["abilities"][label] = {"d35e": item["name"], "params": item["params"]}
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                plan = {"main": label}
+                for seed in range(3):
+                    with self.subTest(spell=item["name"], seed=seed):
+                        state = duel(tmp, seed)
+                        _, live = r.step(copy.deepcopy(state), plan)
+                        state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+                        a, la = r.step(copy.deepcopy(state), plan)
+                        self.assertTrue(
+                            any(e.get("ability") == label for e in la["events"]), la["events"]
+                        )
+                        with bridge.native(self.exe, "replay"):
+                            b, lb = bridge.turn(copy.deepcopy(state), plan)
+                        self.assertEqual(dumps(la), dumps(lb))
+                        self.assertEqual(dumps(a), dumps(b))
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def test_feats_and_buffs_match_on_the_kernel(self):
+        """Each converted feat or active buff is held by both units: its
+        modifiers bear on the hobgoblin's attack and the evoker's defense."""
+        sheets = [json.loads((CONTROLS / n).read_text(encoding="utf8"))
+                  for n in ("evoker.json", "hobgoblin-warrior.json")]
+        tmp = [ROOT / "tests" / f"_d35e_unit{k}.json" for k in range(2)]
+        try:
+            for pack_name, convert in (("feats", d.convert_feats),
+                                       ("commonbuffs", d.convert_buffs)):
+                for item in convert():
+                    if item["status"] != "converted":
+                        continue
+                    for sheet, path in zip(sheets, tmp):
+                        sheet = copy.deepcopy(sheet)
+                        sheet["abilities"]["D35E " + item["name"]] = {
+                            "d35e": item["name"], "pack": pack_name, "params": item["params"]}
+                        path.write_text(json.dumps(sheet), encoding="utf8")
+                    reports = [characters.compile_files([p]) for p in tmp]
+                    for report in reports:
+                        self.assertTrue(report["ready"], report["errors"])
+                    for seed in range(3):
+                        with self.subTest(pack=pack_name, entry=item["name"], seed=seed):
+                            state = r.start(
+                                copy.deepcopy(reports),
+                                [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+                                      living=True,
+                                      dodge_override=dict(value=0, label="fixture: no Dodge")),
+                                 dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                      standard=["Longsword"])],
+                                seed, scoped=True,
+                            )
+                            state["order"] = [1, 0]
+                            for u in state["units"]:
+                                u["native"]["hp"] = 60
+                                groups = {m["group"] for m in u["mods"]}
+                                self.assertTrue(any(g.startswith("d35e.") for g in groups))
+                            _, live = r.step(copy.deepcopy(state), {})
+                            state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+                            a, la = r.step(copy.deepcopy(state), {})
+                            with bridge.native(self.exe, "replay"):
+                                b, lb = bridge.turn(copy.deepcopy(state), {})
+                            self.assertEqual(dumps(la), dumps(lb))
+                            self.assertEqual(dumps(a), dumps(b))
+        finally:
+            for p in tmp:
+                p.unlink(missing_ok=True)
+
+
+class Report(unittest.TestCase):
+    def test_import_report_matches_the_converter(self):
+        text = (ROOT / "migration" / "D35E_IMPORT.md").read_text(encoding="utf8")
+        start = text.index("<!-- generated: python scripts/d35e_import.py --markdown -->")
+        body = text[text.index("\n", start) + 1:text.index("<!-- end generated -->")]
+        expected = d.markdown({name: f() for name, f in sorted(d.CONVERTERS.items())})
+        self.assertEqual(body.rstrip("\n"), expected)
+
+
+class Modifiers(unittest.TestCase):
+    def test_feat_changes_become_encounter_modifiers(self):
+        rule, receipt = d.compile_modifier("feats", "Epic Reflexes")
+        self.assertEqual(rule, dict(time="initial", effects=[
+            dict(op="mod", stat="ref", value=4, group="d35e.epic reflexes.ref",
+                 until="encounter")]))
+        self.assertEqual(receipt["activation"], "passive")
+
+    def test_buff_formulas_read_the_caster_level(self):
+        rule, _ = d.compile_modifier("commonbuffs", "Barkskin", level=12)
+        self.assertEqual(rule["effects"][0]["value"], 5)
+        rule, _ = d.compile_modifier("commonbuffs", "Shield of Faith", level=12)
+        self.assertEqual(rule["effects"][0]["value"], 4)
+
+    def test_gaps_are_named(self):
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_modifier("feats", "Improved Initiative")
+        self.assertEqual(ctx.exception.tag, "initiative modifier")
+        with self.assertRaises(d.Unsupported) as ctx:
+            d.compile_modifier("feats", "Power Attack")
+        self.assertEqual(ctx.exception.tag, d.PROSE)
+
+    def test_condition_names_bind_to_engine_state(self):
+        scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")
+                          for n in ("roster.py", "abilities.py"))
+        kernel_src = (ROOT / "native" / "src" / "turn.rs").read_text(encoding="utf8")
+        results = d.convert_conditions()
+        self.assertEqual(len(results), 38)
+        for x in results:
+            if x["status"] == "converted":
+                state = x["receipt"]["engine_state"]
+                self.assertIn('"' + state + '"', scripts, x["name"])
+                self.assertIn('"' + state + '"', kernel_src, x["name"])
+
+
+if __name__ == "__main__":
+    unittest.main()
