@@ -13,7 +13,7 @@ The D35E system's own packs (github.com/Rughalt/D35E, master `54b36da4d194ab732c
 - **Range units.** Close, medium, long, feet, touch and personal.
 - **Durations.** Fixed or per-level rounds, minutes and hours.
 - **Actions.** `rsak` and `msak` become touch attack profiles. A ray takes SR through `ray_cl`. `heal` becomes a self heal. `spellsave` becomes energy with a save.
-- **Buffs.** A spell's `specialActions` that create a `commonbuffs` record bring that buff's `changes` in as `mod` effects. Attack maps to `accuracy`, damage to `bonus`, the AC subtypes to `ac`, and saves to `fort`, `ref` and `will`, each lasting the spell's duration.
+- **Buffs.** A spell's `specialActions` that create a `commonbuffs` record bring that buff's `changes` in as `mod` effects. Attack maps to `accuracy`, damage to `bonus`, the AC subtypes to `ac`, saves to `fort`, `ref` and `will`, and ability scores to `str` ... `cha` (see "Ability scores"), each lasting the spell's duration.
 
 Converted spells use the same cast contract as `scripts/combat_spells.py`: explicit caster level, spell level, Concentration, a slot cost, and an attack bonus or save DC when the spell needs one. A sheet asks for one like this:
 
@@ -92,6 +92,27 @@ A `mod` effect may carry `bonus`, its bonus type. The modifiers active on one st
 ### Common buffs that are conditions
 
 A common buff named after a D35E condition (Blinded, Dazzled, Stunned and the others in the conditions pack) carries only part of the condition in its `changes`: Dazzled's are the Search and Spot penalties, without the −1 on attack rolls its own description states, and Blinded's are thirteen skill penalties, without the −2 AC, the lost Dexterity bonus or half speed. Such a buff, and a spell that creates it, compiles as the condition (`d35e_import.condition_buff`): Dazzled gives accuracy −1 and the two skill penalties, Blinded is refused with the condition's own reason ("loses Dexterity bonus to AC"), and a condition bound to engine state (Stunned, Invisible) is refused as "source: condition bound to engine state".
+
+## Ability scores
+
+An ability-score change is an ordinary `mod` record (scripts/abilities.py `ABILITIES`):
+
+- `{op: "mod", stat: "str"|"dex"|"con"|"int"|"wis"|"cha", value: N}` adds N to the score (dice allowed, as for any `mod`). The D35E converter keeps rolled changes out: `1d6` and `-1d6` alike are refused as `dice modifier` (Touch of Idiocy, Weaken), never read as 0.
+- `{op: "mod", stat: "<ability>_set", value: N}` replaces the score (D35E change type `replace`, module/actor/entity.js:2990-2992): total = N + the added changes. N is a whole number, 0 or more, and cannot be halved. Several replacements keep the highest (`_parseChange`, :323-350).
+
+Cards carry fused totals, so each derived value moves by the change in the ability modifier, `max(-5, floor((score - 10) / 2))` (:2999-3004 `modDiffs`), against the card's base `attributes`:
+
+| Score | Derived values (both engines) | D35E source |
+|---|---|---|
+| Str | melee attack, damage (profile `ability_terms`); the trip and hold attacker's total (`bonus`, as CMB) and the holder's escape DC (as CMD); the escapee's total, the trip defense and the hold defense (card `grapple` or BAB + Str); disarm | item/entity.js:2445-2450, 2616-2619; actor :3041-3048 |
+| Dex | AC and touch AC (capped by card `max_dex`; while the defender loses Dexterity only a negative modifier counts), Reflex, ranged attack, trip, initiative (initial rules, Python start only) | actor :1991-2003, :3051, :3054-3056 |
+| Con | Fortitude; max HP by delta x `hd`, current HP moved by the same amount and capped by the new maximum, reversed when the change ends (`con_hp` on the unit) | actor :776-779, :2008-2014 |
+| Wis | Will | config.js:61-65 |
+| Int | Warblade Battle Clarity / Cunning | |
+
+A profile records the abilities its fused attack and damage used as `ability_terms: {attack, damage, halves}`; `halves` is the damage multiplier x 2 (a negative modifier is never multiplied). Natural attacks roll at x1 primary, x0.5 secondary and x1.5 as the only natural attack: rollDamage starts from 1 (item/entity.js:2601-2607) and reads the item's `damageMult` only through the attack dialog, which omits that field for natural attacks (templates/apps/attack-roll-dialog.html:299); the -1 every bestiary natural attack carries is read only by rollEffect (:2550). Other attacks keep the item's `damageMult`. The bestiary converter writes it. A profile without it takes Strength in melee and Dexterity at range for the attack roll, and its damage is refused as `missing damage ability` while Strength is changed. A modifier whose base score (or, for Constitution, `hd`) is missing is refused as `missing base score` in both engines, never defaulted to 10. The hand control sheets carry no scores, so test_d35e_import checks that refusal (spells on both engines; initial modifiers at start, which only the reference runs) and tests/test_ability_scores.py plays every converted D35E score entry on bestiary cards in both engines.
+
+D35E's own Helpless and Paralyzed set flags that zero the modifier and skip the recompute (:1110-1131, :1818-1863); the SRD gives Dexterity 0 a -5 modifier, which the replacement form follows. Arcanum's Set Dex 0 / Str 0 (Helpless, Paralyzed) and Set Con 0 (Dead) need a helpless or dead state the engine does not have, so those conditions are refused as `helpless state` / `dead state`. An arcanum `Add` to a score must appear in the SRD sentence with its sign (Ability Drained's -1 placeholder is refused). Penalty-type changes lower the score by their absolute value (:389-409); `buff_effects` still groups changes per source, not by bonus type. Racial and template changes are already folded into bestiary scores: applied as rules to a bestiary card they count twice.
 
 ## Bestiary
 
@@ -224,7 +245,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 3 | speed modifier | 44 | Boots of Striding and Springing; Burst; Dwarf, Deep; Dwarf, Hill |
 | 4 | ranged weapon attack | 42 | Acorns; Adamantine Dagger; Assassin's Dagger; Blowgun |
 | 5 | weapon enhancement or extra damage | 34 | Chaosbringer; Everwhirling Chain; Finaldeath; Flame Tongue |
-| 6 | buff without changes | 33 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
+| 6 | buff without changes | 30 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
 | 7 | hit point or miscellaneous modifier | 23 | Backstabber; Desecrate (Enemy, Alter); Desecrate (Enemy, No Alter); Displacement |
 | 8 | PCGen variable bonus | 21 | Automatic Quicken Spell; Automatic Silent Spell; Automatic Still Spell; Blinding Speed |
 | 9 | spell resistance modifier | 16 | Celestial Creature; Diamond Soul; Elf, Drow; Familiar Spell Resistance |
@@ -246,57 +267,57 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 25 | casting time 1 immediate | 4 | Empty Mind; Empty Mind; Grip of Iron; Mental Barrier |
 | 26 | casting time 1 minute | 4 | Dweomer of Transference; Minor Creation; Prying Eyes; Prying Eyes, Greater |
 | 27 | conditional bonus | 4 | Epic Speed; Float; Form of Doom; Two-Weapon Defense |
-| 28 | modifier attack.babattack | 4 | Divine Power; Divine Power; Transformation; Transformation |
-| 29 | swarm damage | 4 | Bat Swarm; Locust Swarm; Rat Swarm; Ruin Swarm |
-| 30 | untyped damage | 4 | Horrid Wilting; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
-| 31 | action restriction | 3 | Dazed; Disabled; Petrified |
-| 32 | attack action msak | 3 | Greater Shadow; Produce Flame (Melee); Quivering Palm |
-| 33 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
-| 34 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
-| 35 | loses Dexterity bonus to AC | 3 | Blinded; Blinded; Cowering |
-| 36 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
-| 37 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
-| 38 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
-| 39 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
-| 40 | casting time 24 hour | 2 | Hallow; Hallow |
-| 41 | damage type negative levels | 2 | Energy Drain; Enervation |
-| 42 | duration 1 min./level (D) for a creature; 1 hour/level (D) for an object | 2 | Metamorphosis; Metamorphosis, Greater |
-| 43 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
-| 44 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
-| 45 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
-| 46 | helpless state | 2 | Helpless; Paralyzed |
-| 47 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
-| 48 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
-| 49 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
-| 50 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
-| 51 | negative ability score replacement | 2 | Skeleton; Zombie |
-| 52 | partial save | 2 | Shout; Shout, Greater |
-| 53 | ability score modifier | 1 | Shaken |
-| 54 | area buff of allies | 1 | Invisibility Sphere |
-| 55 | area template cube | 1 | Fire Storm |
-| 56 | area template ray | 1 | Lightning Bolt |
-| 57 | attack action rsak | 1 | Produce Flame (Ranged) |
-| 58 | attack action spellsave | 1 | Sunbeam |
-| 59 | attack damage type Ability Damage | 1 | Draining Touch |
-| 60 | attack damage type fire | 1 | Flame Blade |
-| 61 | attack roll with an area | 1 | Polar Ray |
-| 62 | buff level formula | 1 | Aid |
-| 63 | casting time 1  | 1 | Energy Ray |
-| 64 | casting time 1 full | 1 | Crown Of Glory |
-| 65 | casting time 1 hour | 1 | Antipathy |
-| 66 | casting time 3 full | 1 | Regenerate |
-| 67 | casting time free | 1 | Feather Fall |
-| 68 | condition flag ability_damaged | 1 | Ability Damaged |
-| 69 | condition flag combat.attack | 1 | Nauseated |
-| 70 | condition flag combat.checked | 1 | Checked |
-| 71 | condition flag combat.dying | 1 | Stable |
-| 72 | condition flag combat.grappled | 1 | Pinned |
-| 73 | condition flag combat.immune_nonmagical_attack | 1 | Incorporeal |
-| 74 | condition flag prone | 1 | Knocked Down |
-| 75 | condition flag state.turned | 1 | Turned |
-| 76 | damage type fire/divine | 1 | Flame Strike |
-| 77 | dead state | 1 | Dead |
-| 78 | dice modifier | 1 | Ray of Enfeeblement |
+| 28 | dice modifier | 4 | Ray of Enfeeblement; Touch of Idiocy; Touch of Idiocy; Weaken |
+| 29 | modifier attack.babattack | 4 | Divine Power; Divine Power; Transformation; Transformation |
+| 30 | swarm damage | 4 | Bat Swarm; Locust Swarm; Rat Swarm; Ruin Swarm |
+| 31 | untyped damage | 4 | Horrid Wilting; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
+| 32 | action restriction | 3 | Dazed; Disabled; Petrified |
+| 33 | attack action msak | 3 | Greater Shadow; Produce Flame (Melee); Quivering Palm |
+| 34 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
+| 35 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
+| 36 | loses Dexterity bonus to AC | 3 | Blinded; Blinded; Cowering |
+| 37 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
+| 38 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
+| 39 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
+| 40 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
+| 41 | casting time 24 hour | 2 | Hallow; Hallow |
+| 42 | damage type negative levels | 2 | Energy Drain; Enervation |
+| 43 | duration 1 min./level (D) for a creature; 1 hour/level (D) for an object | 2 | Metamorphosis; Metamorphosis, Greater |
+| 44 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
+| 45 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
+| 46 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
+| 47 | helpless state | 2 | Helpless; Paralyzed |
+| 48 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
+| 49 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
+| 50 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
+| 51 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
+| 52 | negative ability score replacement | 2 | Skeleton; Zombie |
+| 53 | partial save | 2 | Shout; Shout, Greater |
+| 54 | ability score modifier | 1 | Shaken |
+| 55 | area buff of allies | 1 | Invisibility Sphere |
+| 56 | area template cube | 1 | Fire Storm |
+| 57 | area template ray | 1 | Lightning Bolt |
+| 58 | attack action rsak | 1 | Produce Flame (Ranged) |
+| 59 | attack action spellsave | 1 | Sunbeam |
+| 60 | attack damage type Ability Damage | 1 | Draining Touch |
+| 61 | attack damage type fire | 1 | Flame Blade |
+| 62 | attack roll with an area | 1 | Polar Ray |
+| 63 | buff level formula | 1 | Aid |
+| 64 | casting time 1  | 1 | Energy Ray |
+| 65 | casting time 1 full | 1 | Crown Of Glory |
+| 66 | casting time 1 hour | 1 | Antipathy |
+| 67 | casting time 3 full | 1 | Regenerate |
+| 68 | casting time free | 1 | Feather Fall |
+| 69 | condition flag ability_damaged | 1 | Ability Damaged |
+| 70 | condition flag combat.attack | 1 | Nauseated |
+| 71 | condition flag combat.checked | 1 | Checked |
+| 72 | condition flag combat.dying | 1 | Stable |
+| 73 | condition flag combat.grappled | 1 | Pinned |
+| 74 | condition flag combat.immune_nonmagical_attack | 1 | Incorporeal |
+| 75 | condition flag prone | 1 | Knocked Down |
+| 76 | condition flag state.turned | 1 | Turned |
+| 77 | damage type fire/divine | 1 | Flame Strike |
+| 78 | dead state | 1 | Dead |
 | 79 | duration 1 round./level (D) | 1 | Expansion |
 | 80 | duration 10 min./level or until used | 1 | Fire Seeds |
 | 81 | duration 1d4+1 rounds (apparent time); see text | 1 | Time Stop |
@@ -459,5 +480,4 @@ For the engine, the high-value structured gaps are:
 
 - applying a buff to an ally at range, which needs an ally target for `mod` (the engine's `other` means opponent)
 - negative-energy damage that heals undead
-- ability-score modifiers
 - damage that repeats over a duration

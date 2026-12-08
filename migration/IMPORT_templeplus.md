@@ -114,7 +114,7 @@ The tables between the generated markers come from `python scripts/importers/tem
 | spells (sagenlicht) | 75 | 1 | 74 |
 | spells (co8infra) | 108 | 0 | 108 |
 | spells (kotbfixes) | 1 | 0 | 1 |
-| sp-* conditions | 369 | 16 | 353 |
+| sp-* conditions | 369 | 15 | 354 |
 
 | Rank | Spell gap | Entries | Examples |
 |---:|---|---:|---|
@@ -195,4 +195,4 @@ PRC8 (vendor/prc8, `2das/spells.2da`) also implements 14 of the 18 rows, and it 
 - **Area spells.** The engine's areas reach enemies only. A ToEE `is_friendly` test whose friendly branch does nothing is the same semantics. If the friendly branch does something, the spell needs a primitive for buffing allies in an area.
 - **One roll, several effects.** Engine saves and SR rolls belong to single effects. A spell whose one save or SR roll decides several modifiers, or decides damage and a condition together (Frost Breath), cannot be encoded without a primitive that shares the roll. Mods only have `declare`, and that is limited to maneuver pools.
 - **Range for modifiers.** A `mod` effect has no `max_range`. Ranged modifier spells depend on the roster's per-unit `ranges`.
-- **Creature types.** The engine has no target creature type, so every living-only, undead-only or humanoid-only spell is a gap. Twenty-seven spells wait on this one primitive. It is the largest single unlock for this source.
+- **Creature types.** A type test on the target forks the trace into `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)). Disrupt Undead and Searing Light convert this way. Spells still blocked on a type fork fail on another gap after it, or test the caster's type.

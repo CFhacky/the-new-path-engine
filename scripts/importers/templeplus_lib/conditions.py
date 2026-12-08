@@ -234,6 +234,10 @@ class Body:
             return -inner if isinstance(inner, int) else ("neg", inner)
         if isinstance(node, ast.Name):
             if node.id in self.local:
+                # A local the tracer could not compute (sp-Sirines Grace's
+                # Charisma-modifier deflection bonus) is no value.
+                if self.local[node.id] is None:
+                    raise Gap("idiom: computed bonus")
                 return self.local[node.id]
             v = self.names.get(node.id)
             if isinstance(v, int):
