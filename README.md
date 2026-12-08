@@ -6,6 +6,10 @@ This repository holds resolvers, self-contained harvesters, generated mechanical
 indices, tests, stable runtime-control documents, and explicitly dated Notion
 mirror snapshots. It does **not** hold live campaign canon or mutable session state.
 
+For every New Path campaign record you create or update in Notion, open the [New Path Notion recordkeeping standard](https://app.notion.com/p/430e821484b08148b6f0dc50ed9b7d00) and use its section for that record type. It preserves the existing databases and points to the narrower handoff format when an agent exchanges work.
+
+When an assistant saves or resumes a New Path GM handoff, open the [handoff format](docs/runtime-control/GM_HANDOFF_FORMAT.md) before reading or writing the shared packet. Hosted chats can use the [shared GM handoff format](https://app.notion.com/p/430e821484b081069f11d7c27860a638) in Notion.
+
 For GM assistants, the [GM tools](docs/runtime-control/GM_TOOLS.md) include
 [NPC memory and on-demand DMG procedures](docs/runtime-control/GM_SCENES.md).
 Use them when a player engages a civilian, an NPC has a reason to act, or a
