@@ -42,9 +42,11 @@ import sys
 import tempfile
 
 if __package__:
+    from . import _source_repair
     from .codex_wh40krp_lib import idioms, statblock
 else:  # pragma: no cover - script use
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import _source_repair
     from codex_wh40krp_lib import idioms, statblock
 
 NAME = "codex_wh40krp"
@@ -470,15 +472,142 @@ def fight_sheet(name):
     return report, actor, notes
 
 
-def build_adversaries(rows):
+def build_adversaries(rows, repairs=None):
+    """{row key: parsed stat block}. A block whose Wounds line the export lost
+    is read again from its private source repair (the book PDF's own text
+    layer in reading order, _source_repair) when one was found for exactly
+    this row text; the entry then records that repair's receipt."""
+    if repairs is None:
+        repairs = _source_repair.load(NAME)
     out = {}
     for r in rows:
         if r["fam"] != "wh40krp_adversary" or not r.get("full"):
             continue
-        out[row_key(r["fam"], r["book"], r["name"])] = dict(
-            name=r["name"], book=r["book"], page=r.get("page"), sha256=digest(r["full"]),
-            stats=statblock.parse(r.get("f") or {}, r["full"]))
+        k = row_key(r["fam"], r["book"], r["name"])
+        stats = statblock.parse(r.get("f") or {}, r["full"])
+        entry = dict(name=r["name"], book=r["book"], page=r.get("page"), sha256=digest(r["full"]),
+                     stats=stats)
+        item = repairs.get(k)
+        if stats.get("wounds") is None and _source_repair.applies(item, r["full"]):
+            fixed = statblock.parse(r.get("f") or {}, item["text"])
+            if fixed.get("wounds") is not None:
+                entry["stats"] = fixed
+                entry["repair"] = _source_repair.receipt(item)
+        out[k] = entry
     return dict(sorted(out.items()))
+
+
+# ---------------------------------------------------------------------------
+# Source repair: the book PDF's text layer, in reading order
+# ---------------------------------------------------------------------------
+#
+# The Codex export reads a 40K stat block's page in drawing order, and in
+# several books (Dark Heresy core, Only War: Enemies of the Imperium, Tome of
+# Excess, The Soul Reaver) the Movement / Wounds / Armour / Weapons lines of
+# the profile box land outside the row. The owner's PDF of the same book has a
+# text layer; read column by column (left, then right, top to bottom) it gives
+# the block in printed order. The repair is that run of lines from the row's
+# profile heading to the next profile heading. It is the same creature only
+# when its characteristic row holds the row's own characteristics, in order.
+
+PDF_FOLDER = _source_repair.SOURCEBOOKS / "Warhammer" / "40K Roleplay"
+
+
+def _book_pdf(book):
+    want = re.sub(r"[^a-z0-9]+", " ", book.replace(":", " - ").casefold()).split()
+    best = None
+    for pdf in PDF_FOLDER.rglob("*.pdf"):
+        name = re.sub(r"[^a-z0-9]+", " ", pdf.stem.casefold()).split()
+        if all(w in name for w in want) and (best is None or len(pdf.stem) < len(best.stem)):
+            best = pdf
+    return best
+
+
+def _reading_lines(page):
+    mid = page.rect.width / 2
+    out = []
+    for block in page.get_text("dict")["blocks"]:
+        for line in block.get("lines", []):
+            text = "".join(span["text"] for span in line["spans"]).strip()
+            if text:
+                column = 0 if line["bbox"][0] < mid - 10 else 1
+                out.append((column, round(line["bbox"][1]), line["bbox"][0], text))
+    return [x[3] for x in sorted(out)]
+
+
+def _profile_run(lines, start):
+    """Lines from a profile heading up to (not including) the next profile's
+    characteristic header."""
+    seen = 0
+    for n in range(start, len(lines)):
+        if re.match(r"^WS\b", lines[n]):
+            seen += 1
+            if seen == 2:
+                # Back up over the next creature's heading lines.
+                cut = n
+                while cut > start and not re.search(r"\d|:", lines[cut - 1]) and cut > n - 3:
+                    cut -= 1
+                return lines[start:cut]
+    return lines[start:start + 80]
+
+
+def _same_creature(fields, text):
+    """True when the text's first characteristic numbers are the row's own."""
+    want = [str(statblock.number(fields.get(k))).zfill(2) for k in statblock.CHARACTERISTICS
+            if statblock.number(fields.get(k)) is not None]
+    if len(want) < 5:
+        return False
+    got = re.findall(r"(?<![\d/])\d{2,3}(?![\d/])", "\n".join(text.split("\n")[:20]))
+    it = iter(got)
+    return all(any(g == w for g in it) for w in want)
+
+
+def repair(export):
+    """Store a PDF-text repair for every adversary row whose block lost Wounds."""
+    import fitz  # PyMuPDF, only when building from the owner's sourcebooks
+
+    rule_sources = _scripts("rule_sources")
+    found, docs, pdfs, ordered = {}, {}, {}, {}
+    for r in rule_sources.exported(export):
+        if r.get("fam") != "wh40krp_adversary" or not r.get("full"):
+            continue
+        fields = r.get("f") or {}
+        if statblock.parse(fields, r["full"]).get("wounds") is not None:
+            continue
+        if r["book"] not in pdfs:
+            pdfs[r["book"]] = _book_pdf(r["book"])
+        pdf = pdfs[r["book"]]
+        if pdf is None:
+            continue
+        if pdf not in docs:
+            doc = fitz.open(str(pdf))
+            docs[pdf] = (doc, [re.sub(r"\s+", " ", p.get_text()).casefold() for p in doc])
+        doc, texts = docs[pdf]
+        name = re.sub(r"\s+", " ", r["name"]).strip().casefold()
+        for i, page in enumerate(doc):
+            if name not in texts[i]:
+                continue
+            if "wounds" not in texts[i] and (i + 1 >= len(doc) or "wounds" not in texts[i + 1]):
+                continue
+            for j in (i, i + 1):
+                if j < len(doc) and (pdf, j) not in ordered:
+                    ordered[pdf, j] = _reading_lines(doc[j])
+            lines = ordered[pdf, i] + ordered.get((pdf, i + 1), [])
+            hit = None
+            for n, ln in enumerate(lines):
+                if ln.casefold().startswith(name):
+                    run = _profile_run(lines, n)
+                    text = "\n".join(run)
+                    if _same_creature(fields, text) and re.search(r"\bWounds\s*:?\s*\d+", text):
+                        hit = text
+                        break
+            if hit:
+                k = row_key(r["fam"], r["book"], r["name"])
+                found[k] = _source_repair.entry(
+                    r["full"], hit, f"{_source_repair.relative(pdf)} page {i + 1} (text layer)")
+                break
+    _source_repair.save(NAME, found)
+    return found
 
 
 # ---------------------------------------------------------------------------
@@ -720,8 +849,12 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--build", type=Path, help="rewrite adversaries.json from the private export")
     p.add_argument("--check", type=Path, help="verify committed sha256 receipts against the export")
+    p.add_argument("--repair", type=Path, help="find PDF-text repairs for blocks that lost Wounds")
     args = p.parse_args(argv)
     rule_sources = _scripts("rule_sources")
+    if args.repair:
+        found = repair(args.repair)
+        print(f"repaired {len(found)} (store {_source_repair.path(NAME)})")
     if args.build:
         rows = list(rule_sources.exported(args.build))
         ADVERSARIES.write_text(json.dumps(build_adversaries(rows), indent=1, ensure_ascii=False)

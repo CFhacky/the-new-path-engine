@@ -46,7 +46,8 @@ class Tables(unittest.TestCase):
         self.assertEqual(len(creatures), 853)
         self.assertEqual(len(rules), 752 + 766)
         allowed = {"sha256", "page", "gap", "st", "dx", "iq", "ht", "hp", "move", "dodge", "pd",
-                   "dr", "reach", "hp_from", "damage_from", "attacks"}
+                   "dr", "reach", "hp_from", "damage_from", "attacks", "filled_from_table",
+                   "repair"}
         for k, e in creatures.items():
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", k)
             self.assertLessEqual(set(e), allowed, k)
@@ -65,13 +66,17 @@ class Tables(unittest.TestCase):
     def test_committed_tables_are_the_parser_output(self):
         import rule_sources
         creatures, rules = g.tables()
+        repairs = g._source_repair.load(g.NAME)
         for row in rule_sources.exported(EXPORT):
             if row.get("fam") not in g.FAMILIES or not row.get("full"):
                 continue
             k = g.key(row["fam"], row.get("book"), row["name"])
             build = g.creature_entry if row["fam"] == "gurps3e_creature" else g.rule_entry
             table = creatures if row["fam"] == "gurps3e_creature" else rules
-            self.assertEqual(json.loads(json.dumps(build(row))), table[k], k)
+            if "repair" in table[k] and k not in repairs:
+                continue  # the private repair store is not on this machine
+            args = (row, repairs.get(k)) if build is g.creature_entry else (row,)
+            self.assertEqual(json.loads(json.dumps(build(*args))), table[k], k)
 
 
 class StatBlock(unittest.TestCase):

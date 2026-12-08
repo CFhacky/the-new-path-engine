@@ -197,6 +197,8 @@ def compile_entry(entry, params=None):
         scope=entry.get("scope", "always"),
         params={k: params[k] for k in entry.get("params", [])},
     )
+    if entry.get("repair"):
+        receipt["repair"] = entry["repair"]
     for k in ("omits", "needs", "prerequisites"):
         if entry.get(k):
             receipt[k] = entry[k]

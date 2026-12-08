@@ -185,7 +185,38 @@ def parse_prerequisites(text, feat_names):
 
 
 # ------------------------------------------------------------------ build
-def build(rows):
+UA_SCAN = "_md/Unearthed_Arcana.md"
+
+
+def repair(rows):
+    """Private source repairs for translated rows the export has no text for:
+    the trait's own section of the owner's Unearthed Arcana scan, from its
+    heading line to the end of its Roleplaying Ideas paragraph."""
+    sys.path.insert(0, str(ROOT / "scripts" / "importers"))
+    import _source_repair
+
+    path = _source_repair.SOURCEBOOKS / UA_SCAN
+    text = path.read_text(encoding="utf8", errors="replace") if path.exists() else ""
+    found = {}
+    for r in rows:
+        key = row_key(r.get("fam"), r.get("book"), r["name"])
+        spec = translations.T.get(key)
+        if r.get("fam") not in FAMILIES or r.get("full") or not spec or "heading" not in spec:
+            continue
+        m = re.search(rf"(?m)^{re.escape(spec['heading'])}\s*$", text)
+        if not m:
+            continue
+        end = re.search(r"Roleplaying Ideas:.*?(?:\n\s*\n|\Z)", text[m.start():], re.S)
+        section = text[m.start():m.start() + (end.end() if end else 1500)]
+        if "Benefit:" not in section or "Drawback:" not in section:
+            continue
+        found[key] = _source_repair.entry("", section, f"{UA_SCAN} line "
+                                          f"{_source_repair.line_of(text, m.start())}")
+    _source_repair.save("codex_dnd35_feat", found)
+    return found
+
+
+def build(rows, repairs=None):
     feat_names = {}
     srd = json.loads((ROOT / "scripts" / "feats_srd35.json").read_text(encoding="utf8"))
     for v in srd.values():
@@ -209,8 +240,14 @@ def build(rows):
         if seen[key] > 1:
             table[key] = dict(sha256=None, gap="source: duplicate row title in the export")
             continue
+        item = (repairs or {}).get(key)
         if key in translations.T and text:
             entry.update(translations.T[key])
+        elif key in translations.T and item and item.get("row_sha256") == digest(""):
+            entry.update(translations.T[key])
+            # The export row has no text: the receipt is the scan section's.
+            entry["sha256"] = digest(item["text"])
+            entry["repair"] = dict(sha256=entry["sha256"], source=item["source"])
         else:
             entry["gap"] = translations.G.get(key) or classify(text)
         table[key] = entry
@@ -231,7 +268,13 @@ def main(argv=None):
     sys.path.insert(0, str(ROOT / "scripts"))
     import rule_sources
 
-    table = build(list(rule_sources.exported(argv[0])))
+    sys.path.insert(0, str(ROOT / "scripts" / "importers"))
+    import _source_repair
+
+    rows = list(rule_sources.exported(argv[0]))
+    if "--repair" in argv:
+        print(f"repaired {len(repair(rows))}")
+    table = build(rows, _source_repair.load("codex_dnd35_feat"))
     write(table)
     converted = sum(1 for v in table.values() if "rule" in v)
     print(f"{len(table)} rows, {converted} translated -> {TABLE.relative_to(ROOT)}")
