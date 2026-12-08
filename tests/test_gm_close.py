@@ -17,6 +17,62 @@ class CloseTests(unittest.TestCase):
         self.assertEqual([item["status"] for item in result["record"]["entries"]], ["confirmed", "plan"])
         self.assertIn("[[CHAR:Example]]", result["record"]["entries"][0]["excerpt"])
 
+    def test_compact_clock_is_source_metadata_and_never_a_deed_or_plan(self):
+        from scripts.gm_close import milestone
+        heading = "Session 5 - Detour"
+        header = "XGM-005 · Universe 2 · Surface lane · Test quay · 10:00 surface clock"
+        section = (f"## {heading}\nSource: rehearsal\n{header}\n[[LOC:Quay]]\n"
+                   "### Proposed\n- A return might follow.\n\n"
+                   "Hand off at the counter, 10:00. Next action pending.")
+        master = "# Other chapter\n\n" + section
+        q = dict(session="XGM-005", heading=heading, source="Rehearsal", master_markdown=master)
+        p = reconcile_session_close(**q)["record"]
+        self.assertEqual(p["session_clock"], {"line": 5, "excerpt": header})
+        self.assertEqual(p["range"], [3, 10])
+        self.assertEqual(p["tags"], ["[[LOC:Quay]]"])
+        self.assertEqual([(x["line"], x["status"]) for x in p["entries"]], [(8, "plan")])
+        # Retain an older caller's explicit claim for audit; display the source
+        # header only once, as chronology with an absolute source line reference.
+        claims = [{"excerpt": header, "area": "Other", "status": "confirmed"}] + p["entries"]
+        r = reconcile_session_close(**q, claims=claims)["record"]
+        rendered = milestone(1, [("xgm-005", r)])
+        self.assertEqual(rendered.count(header), 1)
+        self.assertIn("L5 · " + header, rendered.split("### Confirmed in play")[0])
+        self.assertNotIn("Hand off", rendered)
+        for bad in (header.replace("XGM-005", "XGM-004"), header.replace("10:00", "24:60"),
+                    header.replace("Universe 2", "Universe 1"), "An offer might be made at 10:00."):
+            rejected = section.replace(header, bad) + "\n" + header
+            self.assertNotIn("session_clock", reconcile_session_close(**(q | {"master_markdown": rejected}))["record"])
+
+    def test_old_and_versioned_native_clocks_replay_without_rewriting_old_indexes(self):
+        import json
+        from scripts.gm_close import milestone, save_close
+        from scripts.gm_shared_close import plan, state
+        heading = "Session 5 - Detour"
+        header = "XGM-005 · Universe 2 · Surface lane · 09:47 surface clock"
+        q = dict(session="XGM-005", heading=heading, source="Rehearsal",
+                 master_markdown=f"# {heading}\n{header}\nA played action.", played=True, reviewed=True,
+                 universe="Universe 2", claims=[dict(excerpt=header, area="Other", status="confirmed")])
+        p = reconcile_session_close(**q)["record"]
+        old = {k: v for k, v in p.items() if k != "session_clock"}
+        self.assertEqual(save_close("xgm-005", old, [])["status"], "closed")
+        self.assertEqual(reconcile_session_close(**q, save=True)["status"], "already_closed")
+        changed = q | {"master_markdown": q["master_markdown"].replace("A played action.", "A different action.")}
+        self.assertEqual(reconcile_session_close(**changed, save=True)["status"], "conflict")
+
+        def native(req):
+            return "U2J 000001 " + json.dumps(req) + "\nU2 CLOSE CURSOR 000001"
+
+        legacy = native(q)
+        self.assertEqual(state(legacy)[1][0][1], old)
+        self.assertEqual(plan("test", legacy, "xgm-005", p)["status"], "already_closed")
+        self.assertIn("**Other**", milestone(1, state(legacy)[1]))
+        new = native(q | {"clock_metadata_version": 1})
+        self.assertEqual(state(new)[1][0][1], p)
+        self.assertNotIn("**Other**", milestone(1, state(new)[1]))
+        altered = p | {"source": "different"}
+        self.assertEqual(plan("test", legacy, "xgm-005", altered)["status"], "conflict")
+
     def test_explicit_universe_one_and_unplayed_headings_never_increment_close_count(self):
         for heading, expected in [("Universe 1 Session 9", "out_of_scope"), ("Session 9 Prep", "needs_review")]:
             result = reconcile_session_close("S009", heading, "fixture", master_markdown=f"# {heading}\nA plan.",

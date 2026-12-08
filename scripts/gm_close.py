@@ -63,6 +63,27 @@ def candidate_lines(lines, first):
     return candidates
 
 
+def compact_session_clock(lines, first, session):
+    """Find the session's exact clock in its preamble, never in narrative or prep."""
+    for number, line in enumerate(lines[1:], first + 2):
+        if HEADING.match(line):
+            break
+        fields = [field.strip() for field in line.strip().split("·")]
+        if (len(fields) >= 3 and fields[0].casefold() == session.casefold()
+                and fields[1].casefold() == "universe 2"
+                and re.fullmatch(r"(?:[01]?\d|2[0-3]):[0-5]\d(?: [\w-]+)* clock", fields[-1], re.I)):
+            return {"line": number, "excerpt": line.strip()}
+    return None
+
+
+def same_review(prior, current):
+    # A legacy receipt lacks derived clock metadata. Its fingerprint and all
+    # reviewed fields must still match. Never amend the original receipt.
+    if "session_clock" not in prior and "session_clock" in current:
+        current = {k: v for k, v in current.items() if k != "session_clock"}
+    return prior == current
+
+
 def receipt_data(changes, rolls, findings, session):
     writes, dice = {}, {}
     for entry in changes:
@@ -154,12 +175,15 @@ def inspect_close(lines, first, claims, changes, rolls, session):
 def milestone(window, rows):
     parts = [f"# Universe 2 milestone index — window {window}", ""]
     for key, data in rows:
+        clock = data.get("session_clock")
+        clock_line = [f"L{clock['line']} · {clock['excerpt']}"] if clock else []
         parts.extend([f"## {key} — {data['heading']}", "",
                       f"{data['source']} · lines {data['range'][0]}–{data['range'][1]}", "",
-                      *data.get("chronology", []), " ".join(data["tags"]), ""])
+                      *data.get("chronology", []), *clock_line, " ".join(data["tags"]), ""])
         for status, heading in (("confirmed", "Confirmed in play"), ("plan", "Future plans")):
             parts.extend([f"### {heading}", ""])
-            group = [e for e in data["entries"] if e["status"] == status]
+            group = [e for e in data["entries"] if e["status"] == status
+                     and not (clock and e["line"] == clock["line"])]
             for entry in group:
                 parts.append(f"- **{entry['area']}** · L{entry['line']} · {entry['excerpt']}")
                 if entry.get("confirmation_source"):
@@ -210,7 +234,7 @@ def save_close(key, record, effects):
         """)
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT seq, record FROM closes WHERE session=?", (key,)).fetchone()
-        if row and json.loads(row[1]) != record:
+        if row and not same_review(json.loads(row[1]), record):
             return {"status": "conflict", "error": "This session already has a different close; review the prior receipt"}
         if row:
             seq, status = row[0], "already_closed"
@@ -290,6 +314,9 @@ def reconcile_session_close(session: str, heading: str, source: str, claims: lis
               "chronology": [line.strip() for line in lines if re.match(
                   r"^\s*\**(?:in-world date|timeline|day|date|phase)\**:", line, re.I)][:12],
               "effect_ids": sorted(effects)}
+    clock = compact_session_clock(lines, first, session)
+    if clock:
+        record["session_clock"] = clock
     if not save:
         return {"status": "review" if findings else "preview", "session": session, "record": record,
                 "findings": findings, "candidates": candidates}
