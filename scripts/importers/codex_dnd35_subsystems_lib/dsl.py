@@ -125,6 +125,23 @@ def energy(value, kind="physical", save=None, dc=None, half=False, radius=None, 
     return e
 
 
+def dot(value, kind, rounds=None, group=None, save=None, dc=None, ends=None, now=False):
+    """Damage over time on the target: ``value`` of ``kind`` at the start of
+    each of its turns for ``rounds`` turns (abilities.validate_dot)."""
+    e = dict(op="dot", target="other", value=value, kind=kind)
+    if rounds is not None:
+        e["rounds"] = rounds
+    if save:
+        e.update(save=save, dc=dc)
+    if ends:
+        e["ends"] = dict(ends)
+    if now:
+        e["now"] = True
+    if group:
+        e["group"] = group
+    return e
+
+
 def heal(value):
     return dict(op="heal", value=value)
 

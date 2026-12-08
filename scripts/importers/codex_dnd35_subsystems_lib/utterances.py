@@ -19,6 +19,7 @@ G_EXTRA_ACTION = "needs primitive: extra action or feat granted for a turn"
 G_SR = "needs primitive: spell resistance granted as an effect"
 G_ITEM = "needs primitive: object or item effects"
 G_HEAL_COND = "needs primitive: removing conditions or ongoing effects"
+G_HEAL_REPEAT = "needs primitive: healing that repeats each round"
 G_WARD = "needs primitive: target cannot be attacked (sanctuary-style ward)"
 G_TERRAIN = "needs primitive: terrain, cover or area control"
 G_TEMPLATE = "needs primitive: creature template"
@@ -49,23 +50,23 @@ T = {
     "Suppress Weapon": gap(G_ITEM), "Suppress Item": gap(G_ITEM),
     "Transmute Weapon": gap(G_ITEM), "Metamagic Catalyst": gap(G_ITEM),
     "Seize Item": gap("needs primitive: disarm"), "Inertia Surge": gap(G_MOVE),
-    "Universal Aptitude": gap(G_UTILITY), "Word of Nurturing, Minor": gap(G_CONTINUING),
+    "Universal Aptitude": gap(G_UTILITY), "Word of Nurturing, Minor": gap(G_HEAL_REPEAT),
     "Archer's Eye": gap(G_MISS), "Archer’s Eye": gap(G_MISS),
     "Hidden Truth": gap(G_INFO), "Silent Caster": gap(G_SPELLS),
     "Speed of the Zephyr": gap(G_MOVE), "Temporal Twist": gap(G_EXTRA_ACTION),
-    "Word of Nurturing, Lesser": gap(G_CONTINUING), "Accelerated Attack": gap(G_EXTRA_ACTION),
+    "Word of Nurturing, Lesser": gap(G_HEAL_REPEAT), "Accelerated Attack": gap(G_EXTRA_ACTION),
     "Energy Negation": gap(G_ENERGY_RES), "Incarnation of Angels": gap(G_TEMPLATE),
     "Seek the Sky": gap(G_REFERS), "Speed of the Zephyr, Greater": gap(G_REFERS),
     "Temporal Spiral": gap(G_EXTRA_ACTION), "Vision Sharpened": gap(G_SENSES),
-    "Word of Nurturing, Moderate": gap(G_CONTINUING), "Breath of Cleansing": gap(G_REROLL),
+    "Word of Nurturing, Moderate": gap(G_HEAL_REPEAT), "Breath of Cleansing": gap(G_REROLL),
     "Caster Lens": gap(G_SPELLS), "Confounding Resistance": gap(G_UTILITY),
     "Magic Contraction": gap(G_SR), "Morale Boost": gap(G_FEAR), "Spell Rebirth": gap(G_SPELLS),
-    "Word of Bolstering": gap(G_ABILITY), "Word of Nurturing, Potent": gap(G_CONTINUING),
+    "Word of Bolstering": gap(G_ABILITY), "Word of Nurturing, Potent": gap(G_HEAL_REPEAT),
     "Eldritch Attraction": gap(G_MOVE), "Energy Negation, Greater": gap(G_ENERGY_RES),
     "Essence of Lifespark": gap(G_NEGLEVEL), "Sensory Focus": gap(G_SENSES),
-    "Ward of Peace": gap(G_WARD), "Word of Nurturing, Critical": gap(G_CONTINUING),
+    "Ward of Peace": gap(G_WARD), "Word of Nurturing, Critical": gap(G_HEAL_REPEAT),
     "Breath of Recovery": gap(G_HEAL_COND), "Ether Reforged": gap(G_UTILITY),
-    "Singular Mind": gap(G_HEAL_COND), "Word of Nurturing, Greater": gap(G_CONTINUING),
+    "Singular Mind": gap(G_HEAL_COND), "Word of Nurturing, Greater": gap(G_HEAL_REPEAT),
     "Fog from the Void": gap(G_REFERS), "Shield of the Landscape": gap(G_TERRAIN),
     "Shockwave": gap(G_NONLETHAL), "Energy Vortex": gap(G_CONTINUING),
     "Speak Rock to Mud": gap(G_REFERS), "Transform the Landscape": gap(G_TERRAIN),

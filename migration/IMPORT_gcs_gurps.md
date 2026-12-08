@@ -14,6 +14,7 @@ The converter reads only structured GCS fields: weapons (damage base, `thr`/`sw`
 | range `A/B` in yards, or `xN` times ST | `ranged`, `max_range` = B in feet; half-damage range and Acc listed as omitted |
 | `attribute_bonus` to dodge, parry and block by one amount | encounter `mod defense` (the engine adds it to whichever active defense is chosen) |
 | `attribute_bonus` to dodge alone | encounter `mod dodge` |
+| `dr_bonus` on `torso` or `all`, no specialization | encounter `mod dr`, amounts summed (the card's DR is GCS's torso `calc.dr.all`); DR on other locations only is listed as omitted; notes stating more DR against some damage types (Reflex "vs. piercing and cutting") are a gap like a specialized feature |
 | skill (difficulty `attr/E\|A\|H\|VH`, points) | `native_check` (3d6) at attribute + difficulty + points (B170) |
 | technique (default, difficulty A or H, limit) | `native_check` at default + points, capped at the limit |
 | spell with a weapon (missile, jet, melee spells) | `native_check` against the spell skill whose success fires the weapon's `profile`; energy paid as rule `fatigue`; damage `/point` multiplied by the energy |
@@ -85,10 +86,11 @@ Top gap reasons (`python scripts/importers/gcs_gurps.py --markdown` prints the f
 |---|---:|
 | source: effect only in description (no feature, weapon or other structured field) | 798 |
 | source: no GCS record of this name | 496 |
-| needs primitive: DR modifier | 53 |
 | needs primitive: situational modifier | 44 |
 | needs primitive: skill modifier | 43 |
+| source: DR only on optional coverage modifiers (no coverage chosen) | 33 |
 | needs primitive: reaction modifier | 26 |
+| needs primitive: DR against one damage type | 14 |
 | needs primitive: sense or check modifier | 10 |
 | source: GCS statblock is from another book | 10 |
 | needs primitive: multi-second casting (2 sec) | 7 |
@@ -98,4 +100,4 @@ What the counts mean:
 
 - **Effect only in description.** 483 spells and 311 traits have no structured effect in GCS at all. GCS stores a spell's class, cost, time and college, and a trait's cost, but describes what it does in the book. No converter of this source can execute them.
 - **No GCS record of this name.** Most of these (437) are Natural Encyclopedia and Creatures of the Night animals that GCS does not ship.
-- **DR modifier.** This is the most valuable missing primitive. 20 Low-Tech and Ultra-Tech armor rows and Damage Resistance itself wait on it, and so do the armor materials whose DR sits on optional coverage modifiers. A `mod` stat for DR (the sheet `dr` field) would convert the armor rows directly.
+- **DR modifier.** `mod dr` (abilities DR_MOD) converts Damage Resistance itself; Hooves' foot DR is listed as omitted. Still gaps: 33 Low-Tech armor materials whose DR sits only on optional coverage modifiers (no coverage is chosen in the record), the Ultra-Tech Monocrys, Reflex and Nanoweave rows whose extra DR is against piercing and cutting only (a specialized feature or the record's notes; engine profiles carry no GURPS damage type), and rows whose DR covers other locations only (gloves, trousers, Nictitating Membrane; the engine has no hit locations).

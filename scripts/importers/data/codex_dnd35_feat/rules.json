@@ -110,7 +110,7 @@
   "sha256": "b53f242adbf1b01651479d3618726198041fd5aa0678bc29d2b5319199c448a3"
  },
  "epic_feat|Epic Level Handbook|Damage Reduction": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "covered elsewhere (D35E)",
   "prerequisites": {
    "epic": true,
    "review": 1
@@ -2406,7 +2406,7 @@
   "sha256": "72a4cb36100765bac4e16ba6d7a1f0f385ad21338d7b0165ba2fc4b843ed3bdd"
  },
  "feat|Complete_Champion|EVIL DEVOTION": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
   "sha256": "c5a5161d61aaebb5667182b575d9026259ff39248565759190f4bd797ab86445"
  },
  "feat|Complete_Champion|FIRE DEVOTION": {
@@ -2425,7 +2425,7 @@
   "sha256": "0a10f3d3d6bb968ab240d05f40a1c9177d03cba777f2743332dfeeb6811ed0b2"
  },
  "feat|Complete_Champion|GOOD DEVOTION": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
   "sha256": "b7e3b89ed4ef75ae7b26436ea504e493b48c8b4424e98c9d497d8f9b18531e63"
  },
  "feat|Complete_Champion|HEALING DEVOTION": {
@@ -3350,7 +3350,7 @@
   "sha256": "75193170001782bff14464df4afe14d344ee600ac44cfd2c1137b2b2b122e214"
  },
  "feat|Complete_Mage|FEY SKIN": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: DR bypass (cold iron; owner ruling pending)",
   "prerequisites": {
    "review": 2
   },
@@ -3604,7 +3604,7 @@
   "sha256": "8643b53b05777a062c4cc4a15d8bd966fa37b2a9bdbcac685df7523f2e486104"
  },
  "feat|Complete_Mage|TOUGHENING TRANSMUTATION": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: trigger on casting a spell",
   "prerequisites": {
    "review": 1
   },
@@ -5544,11 +5544,24 @@
   "sha256": "1ea08412ff6f1fce2799d47e4cbc1544af4def8ef56a99cce07b1eaa67571cbb"
  },
  "feat|Complete_Warrior|Damage Reduction": {
-  "gap": "needs primitive: damage reduction modifier",
+  "kind": "modifier",
+  "omits": "DR from items or nonpermanent magic should not stack: the engine adds all DR mods",
   "prerequisites": {
    "abilities": {
     "con": 21
    }
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.damage_reduction.dr",
+     "op": "mod",
+     "stat": "dr",
+     "until": "encounter",
+     "value": 3
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "25d4c85fdf2377ba1e4a3c6be670c248570b3e0a7513b82c52952f8916e001b2"
  },
@@ -5810,7 +5823,7 @@
   "sha256": "a98873ec77a55bdd428d45701933bde6ee3077d745e5f191a77e84f96e33c410"
  },
  "feat|Complete_Warrior|GREATER RESILIENCY": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: raise an existing DR (bypass stacking; owner ruling pending)",
   "prerequisites": {
    "review": 1
   },
@@ -6355,7 +6368,7 @@
   "sha256": "17b2daefb6a104c272edde203b9c6813af5fdc7c88afc15a133d02b58a61bfa9"
  },
  "feat|Dragon_Magic|DRACONIC ARMOR": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: trigger on casting a spell",
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1
@@ -6946,7 +6959,7 @@
   "sha256": "ee853acd4c578969f92ddb593f6cf303e5fcb3929f8303c60ad08bbb39240435"
  },
  "feat|Expanded_Psionics_Handbook|MENTAL RESISTANCE": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: DR against psionic attacks only",
   "prerequisites": {
    "review": 1
   },
@@ -8148,9 +8161,27 @@
   "sha256": "9d8b0f4d8b44f9286a08e805fde42ec27e7c1114b641aea545dd2e39faa048a8"
  },
  "feat|PHB2|DIVINE ARMOR": {
-  "gap": "needs primitive: damage reduction modifier",
+  "kind": "activated",
+  "needs": [
+   "turn_undead"
+  ],
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "cost": {
+    "turn_undead": 1
+   },
+   "effects": [
+    {
+     "group": "codex.divine_armor.dr",
+     "op": "mod",
+     "stat": "dr",
+     "until": "start",
+     "value": 5
+    }
+   ],
+   "time": "swift"
   },
   "sha256": "43464e3eac50f9628d19395becf85cf3048dd78b6cee5881ffdd9602c66107cd"
  },
@@ -8705,7 +8736,7 @@
   "sha256": "cbb4cc5150f7fbb09e768203c948dc906e577998dbceb9e8b0301a4d45debe1b"
  },
  "feat|PHB2|TWO-WEAPON REND": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: two-weapon fighting",
   "prerequisites": {
    "abilities": {
     "dex": 15
@@ -8761,7 +8792,7 @@
   "sha256": "2288dd97c069cef90567d49fddb6d4f8415f34f2a53c9cd0132f5d357a4f91cb"
  },
  "feat|PHB2|WATER SPLITTING STONE": {
-  "gap": "needs primitive: damage reduction modifier",
+  "gap": "needs primitive: DR bypass (owner ruling pending)",
   "prerequisites": {
    "abilities": {
     "dex": 13,

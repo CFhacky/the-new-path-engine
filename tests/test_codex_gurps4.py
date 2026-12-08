@@ -160,7 +160,7 @@ class Contract(unittest.TestCase):
         import fight
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            fight.main(["dog-g4", "vs", "giant-spider-g4", "--seed", "1"])
+            fight.main(["dog-g4", "vs", "giant-spider-g4", "--seed", "1", "--python"])
         self.assertIn("Winner:", out.getvalue())
         listing = io.StringIO()
         with contextlib.redirect_stdout(listing):

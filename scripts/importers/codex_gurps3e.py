@@ -126,7 +126,9 @@ def rule_entry(row):
         if spec:
             entry["spell"] = copy.deepcopy(spec)
             entry["params"] = dict(buff=["skill"], level_buff=["skill", "level"],
-                                   heal=["skill", "energy"]).get(spec["kind"],
+                                   heal=["skill", "energy"],
+                                   resisted=["skill", "energy"] if "energy" in spec
+                                   else ["skill"]).get(spec["kind"],
                                                                  ["skill", "energy", "attack"])
         else:
             entry["gap"] = translate.spell_gap(name, row.get("f"))
@@ -137,6 +139,9 @@ def rule_entry(row):
             entry["params"] = ["st", "attack", "usage"]
         elif name in translate.SHIELDS:
             entry["defense"] = copy.deepcopy(translate.SHIELDS[name])
+            entry["params"] = []
+        elif name in translate.ARMOR:
+            entry["armor"] = copy.deepcopy(translate.ARMOR[name])
             entry["params"] = []
         elif name in translate.CASTS:
             entry["casts"] = copy.deepcopy(translate.CASTS[name])
@@ -378,6 +383,8 @@ def creature_card(name, *, fused, book=None):
         "saves": {kk: int(v) for kk, v in fused["saves"].items()},
         "abilities": abilities,
         "omitted": omitted,
+        # The resisting attributes of a resisted spell (abilities.Turn.quick_contest).
+        "native_attributes": {k: e[k] for k in ("st", "dx", "iq", "ht") if type(e.get(k)) is int},
         "notes": [f"GURPS 3e ST {e['st']}, DX {e['dx']}, IQ {e.get('iq')}, HT {e['ht']}, "
                   f"hit points {e['hp']} ({e['hp_from']}), Move {e.get('move')}, "
                   f"Dodge {e['dodge']} + PD {e['pd']}, DR {e['dr']}",
@@ -466,6 +473,24 @@ def spell_rule(name, spec, *, skill, energy=None, level=None, attack=0):
         raise ValueError("spell skill required")
     omitted = list(spec.get("omitted", []))
     kind = spec["kind"]
+    if kind == "resisted":
+        # The quick contest is the spell roll: skill against the subject's
+        # resisting attribute (translate.py, Resisted Spells).
+        scale = 1
+        if "energy" in spec:
+            lo, hi = spec["energy"]
+            if type(energy) is not int or not lo <= energy <= hi:
+                raise ValueError(f"energy must be {lo} to {hi}")
+            scale = energy
+        else:
+            energy = spec["cost"]
+        effects = [dict(op="mod", target="other", stat=stat, value=value * scale, until="encounter",
+                        group=f"g3.{slug(name)}.{stat}") for stat, value in spec["effects"]]
+        rule = dict(time="main", manual=True, fatigue=energy,
+                    effects=[dict(op="quick_contest", target="other", skill=skill,
+                                  resist=spec["resist"], effects=effects)])
+        validate_rule(rule)
+        return rule, energy, omitted
     if kind == "buff":
         energy = spec["cost"]
         effects = [dict(op="mod", stat=stat, value=value, until="encounter",
@@ -533,6 +558,20 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
                        skill=cast["skill"], energy=spent,
                        omitted=list(cast.get("omitted", [])) + omitted)
         return {f"{row_name}: {cast['spell']}": rule}, receipt
+    if "armor" in entry:
+        # Worn armor: PD as the defense modifier, DR as a dr modifier.
+        spec = entry["armor"]
+        group = f"g3.{slug(row_name)}"
+        effects = [dict(op="mod", stat="defense", value=spec["pd"], until="encounter",
+                        group=group + ".pd")] if spec["pd"] else []
+        effects.append(dict(op="mod", stat="dr", value=spec["dr"], until="encounter",
+                            group=group + ".dr"))
+        rule = dict(time="initial", effects=effects)
+        validate_rule(rule)
+        receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                       sha256=entry["sha256"], name=row_name, pd=spec["pd"], dr=spec["dr"],
+                       omitted=list(spec.get("omitted", [])))
+        return {row_name: rule}, receipt
     if "defense" in entry:
         spec = entry["defense"]
         rule = dict(time="initial", effects=[dict(op="mod", stat="defense", value=spec["pd"],

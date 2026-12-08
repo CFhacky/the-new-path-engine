@@ -186,6 +186,7 @@ Each bonus becomes a D35E-style change row. The rows then go through the same mo
 | `COMBAT\|AC` | ac |
 | `COMBAT\|DAMAGE` (melee and ranged together) | bonus |
 | `SAVE\|ALL/Fortitude/Reflex/Will` | fort, ref, will |
+| `DR\|-` (damage reduction with no bypass; epic Damage Reduction) | dr (abilities DR_MOD) |
 
 A bonus with a `PRE` prerequisite, a `%CHOICE`, a PCGen variable (for example `PowerAttackMax` or `FeatDodgeBonus`), or a target the engine has no stat for is tagged, never guessed. The receipt records the PCGen commit and a digest of the merged tokens.
 
@@ -210,7 +211,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | damage-types | 22 | 0 | 22 | 0 |
 | documentation | 3 | 0 | 3 | 0 |
 | enhancements | 88 | 0 | 74 | 14 |
-| feats | 388 | 32 | 299 | 57 |
+| feats | 388 | 33 | 299 | 56 |
 | item-roll-tables | 4 | 0 | 4 | 0 |
 | itembuffs | 2 | 2 | 0 | 0 |
 | items | 133 | 2 | 131 | 0 |
@@ -230,7 +231,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | spell-like-abilities | 62 | 3 | 50 | 9 |
 | spell-school-domain | 43 | 2 | 41 | 0 |
 | spellItems | 7 | 0 | 2 | 5 |
-| spells | 674 | 40 | 398 | 236 |
+| spells | 674 | 50 | 387 | 237 |
 | srd-rules | 4 | 0 | 4 | 0 |
 | summon | 224 | 198 | 26 | 0 |
 | summoning-roll-tables | 46 | 0 | 46 | 0 |
@@ -321,25 +322,25 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 79 | duration 1 round./level (D) | 1 | Expansion |
 | 80 | duration 10 min./level or until used | 1 | Fire Seeds |
 | 81 | duration 1d4+1 rounds (apparent time); see text | 1 | Time Stop |
-| 82 | duration Concentration +1 hour/ level (D) | 1 | Mirage Arcana |
-| 83 | duration Instantaneous and 1 hour; see text | 1 | Assimilate |
-| 84 | duration Instantaneous/10 minutes per HD of subject; see text | 1 | Death Knell |
-| 85 | duration One day/level | 1 | Gentle Repose |
-| 86 | duration Permanent | 1 | Temporal Stasis |
-| 87 | fast healing | 1 | Fast Healing |
-| 88 | flat attack damage | 1 | Gibbering Mouther |
-| 89 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
-| 90 | formula variable @classes.monk.level | 1 | Monk |
-| 91 | formula variable @classes.psicrystal.level | 1 | Psicrystal |
-| 92 | formula variable @classes.wizardFamiliar.level | 1 | Wizard Familiar |
-| 93 | formula variable @item.levels | 1 | Animal Companion |
-| 94 | missing common buff | 1 | Hide from Undead |
-| 95 | modifier PCGen COMBAT.TOHIT-SECONDARY | 1 | Multiattack |
-| 96 | modifier PCGen COMBAT.TOHIT-SHORTRANGE | 1 | Point Blank Shot |
-| 97 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
-| 98 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
-| 99 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
-| 100 | modifier PCGen DR.- | 1 | Damage Reduction |
+| 82 | duration Concentration + 2 rounds | 1 | Summon Swarm |
+| 83 | duration Concentration +1 hour/ level (D) | 1 | Mirage Arcana |
+| 84 | duration Instantaneous and 1 hour; see text | 1 | Assimilate |
+| 85 | duration Instantaneous/10 minutes per HD of subject; see text | 1 | Death Knell |
+| 86 | duration One day/level | 1 | Gentle Repose |
+| 87 | duration Permanent | 1 | Temporal Stasis |
+| 88 | fast healing | 1 | Fast Healing |
+| 89 | flat attack damage | 1 | Gibbering Mouther |
+| 90 | formula variable @classes.dwarvenDefender.level | 1 | Dwarven Defender |
+| 91 | formula variable @classes.monk.level | 1 | Monk |
+| 92 | formula variable @classes.psicrystal.level | 1 | Psicrystal |
+| 93 | formula variable @classes.wizardFamiliar.level | 1 | Wizard Familiar |
+| 94 | formula variable @item.levels | 1 | Animal Companion |
+| 95 | missing common buff | 1 | Hide from Undead |
+| 96 | modifier PCGen COMBAT.TOHIT-SECONDARY | 1 | Multiattack |
+| 97 | modifier PCGen COMBAT.TOHIT-SHORTRANGE | 1 | Point Blank Shot |
+| 98 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
+| 99 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
+| 100 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
 | 101 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
 | 102 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
 | 103 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
@@ -417,7 +418,7 @@ Converted documentation: none.
 
 Converted enhancements: none.
 
-Converted feats: Acrobatic, Agile, Alertness, Animal Affinity, Armor Skin, Athletic, Autonomous, Deceitful, Deft Hands, Diligent, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Charisma, Great Constitution, Great Dexterity, Great Fortitude, Great Intelligence, Great Strength, Great Wisdom, Improved Natural Armor, Investigator, Iron Will, Lightning Reflexes, Magical Aptitude, Negotiator, Nimble Fingers, Persuasive, Psionic Affinity, Self-Sufficient, Stealthy.
+Converted feats: Acrobatic, Agile, Alertness, Animal Affinity, Armor Skin, Athletic, Autonomous, Damage Reduction, Deceitful, Deft Hands, Diligent, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Charisma, Great Constitution, Great Dexterity, Great Fortitude, Great Intelligence, Great Strength, Great Wisdom, Improved Natural Armor, Investigator, Iron Will, Lightning Reflexes, Magical Aptitude, Negotiator, Nimble Fingers, Persuasive, Psionic Affinity, Self-Sufficient, Stealthy.
 
 Converted item-roll-tables: none.
 
@@ -457,7 +458,7 @@ Converted spell-school-domain: Artifice Domain, Community Domain.
 
 Converted spellItems: none.
 
-Converted spells: Acid Splash, Aid, Alter Self, Armor Of Darkness, Barkskin, Bear's Endurance, Bull's Strength, Burning Hands, Cat's Grace, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Disguise Self, Divine Favor, Eagle's Splendor, Epic Mage Armor, Find Traps, Fireball, Foresight, Fox's Cunning, Heal, Heroism, Heroism, Greater, Mage Armor, Magic Vestment, Owl's Wisdom, Polymorph, Ray of Frost, Reduce Animal, Resistance, Righteous Might, Scorching Ray, Shapechange, Shatter, Shield, Shield of Faith, Sound Burst.
+Converted spells: Acid Splash, Aid, Alter Self, Armor Of Darkness, Barkskin, Bear's Endurance, Bull's Strength, Burning Hands, Cat's Grace, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Disguise Self, Divine Favor, Eagle's Splendor, Epic Mage Armor, Find Traps, Fireball, Foresight, Fox's Cunning, Heal, Heroism, Heroism, Greater, Mage Armor, Magic Vestment, Owl's Wisdom, Polymorph, Ray of Frost, Reduce Animal, Resistance, Righteous Might, Scorching Ray, Shapechange, Shatter, Shield, Shield of Faith, Sound Burst, Summon Monster I, Summon Nature's Ally I, Summon Nature's Ally II, Summon Nature's Ally III, Summon Nature's Ally IV, Summon Nature's Ally IX, Summon Nature's Ally V, Summon Nature's Ally VI, Summon Nature's Ally VII, Summon Nature's Ally VIII.
 
 Converted srd-rules: none.
 

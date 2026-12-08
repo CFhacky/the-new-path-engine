@@ -4167,6 +4167,57 @@
    "plant life withers"
   ]
  },
+ "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellscape": {
+  "sha256": "e9139afa163f2a239badf3278765fd41b14297f826e48a67440ec5fba7b3caab",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 120,
+     "rounds": 600,
+     "pulse": "occupant",
+     "tags": [
+      "rough"
+     ],
+     "max_range": 500,
+     "effects": [
+      {
+       "op": "energy",
+       "value": "12d6",
+       "kind": "fire",
+       "target": "other",
+       "save": "fort",
+       "dc": "$dc",
+       "half": true
+      }
+     ]
+    }
+   ],
+   "manual": true,
+   "verbal": true
+  },
+  "params": [
+   {
+    "name": "dc",
+    "input": "dc"
+   }
+  ],
+  "activation": "spell",
+  "scope": "Burning Hell form: 120-ft. area on an enemy in range for up to an hour; each enemy that starts its turn inside saves or takes fire damage; difficult terrain",
+  "needs_cost": true,
+  "spell_level": 9,
+  "omitted": [
+   "the Frozen Hell and Poisonous Hell forms are not compiled: the rule is the Burning Hell form",
+   "the spell ignores resistance to acid, cold, fire and poison",
+   "visibility in the area is reduced to 10 feet",
+   "creatures on the caster's side inside the area are not affected (engine areas strike enemies)",
+   "the spell ends early if the caster's concentration breaks",
+   "flammable objects are incinerated"
+  ]
+ },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Flame": {
   "sha256": "883ba1eccdd61bce0edeaf6566a8dad048d5478ca80d258f6b3ff99563153d70",
   "rule": {
