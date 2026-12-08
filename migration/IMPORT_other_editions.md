@@ -2,7 +2,7 @@
 
 `scripts/importers/other_editions.py` is a plug-in converter (see `scripts/importers/__init__.py`) for the Codex families that had no coded source: D&D 3.5 creatures and magic items outside the SRD packs, Warhammer roleplay (WFRP 2e and the 40K roleplay lines), the Warhammer wargames, AD&D 2e, GURPS 3e and D&D 4e. It reads only vendored structured data, never prose, and uses no LLM translation. Every Codex row it is asked about either compiles to a rule in the `scripts/abilities.py` vocabulary, or gets a per-row gap that names the missing primitive or the missing source.
 
-The result is small, and the reasons are measurable. 19 Codex rows become executable: 15 magic items and 4 epic items. Structured public sources were found and vendored for about 2,500 more rows, but their effects are either written only in prose or need resolution primitives the engine does not have: d100 characteristic tests, per-location armour points, and natural attack records for non-SRD monsters.
+The result is small, and the reasons are measurable. 13 Codex rows become executable: 10 magic items and 3 epic items. Structured public sources were found and vendored for about 2,500 more rows, but their effects are either written only in prose or need resolution primitives the engine does not have: d100 characteristic tests, per-location armour points, and natural attack records for non-SRD monsters.
 
 ## Search (8 December 2026)
 
@@ -53,9 +53,15 @@ A Codex row that names an item family takes every `+N` variant. The DMG ring row
     rule, receipt = oe.compile_item("Protection", bonus=3, book="Dungeon Master's Guide v3.5")
     sheet["abilities"]["Ring of Protection +3"] = rule
 
-The converted rows are Cloak of Resistance (+1 to +5), Bracers of Armor (+1 to +8), Protection (ring, +1 to +10), Luck Blade, Robe of Stars, Stone of Good Luck and Bracers of Defenselessness from the DMG. From the Magic Item Compendium: Agility, Stamina, Parrying, Cat's-Eye Brooch, Cloak of Soulbound Resistance, Vest of the Archmagi and Runestaff of Power. Sword of the Diplomat comes from the Arms and Equipment Guide. From the Epic Level Handbook: Quarterstaff of Alacrity, Cloak of Epic Resistance (+6 to +10), Amulet of Epic Natural Armor (+6 to +10) and Bracers of Epic Armor (+11 to +15).
+The converted rows are Cloak of Resistance (+1 to +5), Bracers of Armor (+1 to +8), Protection (ring, +1 to +5), Robe of Stars and Stone of Good Luck from the DMG. From the Magic Item Compendium: Agility, Stamina, Cat's-Eye Brooch, Cloak of Soulbound Resistance and Vest of the Archmagi (+8 AC from its typed armor bonus, +5 on saves). From the Epic Level Handbook: Cloak of Epic Resistance (+6 to +10), Amulet of Epic Natural Armor (+6 to +10) and Bracers of Epic Armor (+11 to +15).
 
-The receipt's scope says what the rule leaves out. Only the record's typed modifiers are applied. Anything its source states only in prose, such as a vest's spell resistance, is not.
+The receipt's scope says what the rule leaves out. Only the record's typed modifiers are applied. Anything its source states only in prose, such as the vest's caster level bonus or the luckstone's bonus on skill checks, is not.
+
+An item is refused, not converted, when its typed modifiers are only part of what it does in a fight:
+
+- A specific weapon (tricalc `damage`, or a D35E weapon record with an enhancement): its enhancement bonus and weapon powers are not item modifiers, so a rule holding only its save or AC bonus would leave the weapon out. Luck Blade (+2 short sword), Quarterstaff of Alacrity (+5/+5 speed), Sword of the Diplomat (+3 defending) and Runestaff of Power (+2 quarterstaff) are refused for this.
+- A cursed item: Bracers of Defenselessness act as bracers of armor +5 until the curse triggers in play, then give -5 AC. An encounter-long -5 is wrong before the trigger.
+- A record whose summary states an AC bonus its typed effects omit: the Magic Item Compendium's Parrying grants +1 insight to AC and saves, but its tricalc effects carry only the saves.
 
 ## Verification
 
@@ -64,8 +70,9 @@ The receipt's scope says what the rule leaves out. Only the record's typed modif
 - checks each vendor folder against its pinned URL, commit and file list, and loads every file through the digest check
 - unit-tests the modifier mapping and its refusals
 - tests family rows, bonus selection, binding to the row's own book, the plug-in contract and named gaps
-- compiles and validates every converted row and every `+N` variant: 46 rules from 19 rows
-- gives each of the 46 rules to both the evoker and the hobgoblin control sheets, and plays the hobgoblin's opening turn for three seeds on the Python reference and on the Rust kernel. Logs and states must be identical. That is 138 turns, all identical.
+- refuses the partial items above by name, and checks the vest's AC
+- compiles and validates every converted row and every `+N` variant: 40 rules from 13 rows
+- gives each of the 40 rules to both the evoker and the hobgoblin control sheets, and plays the hobgoblin's opening turn for three seeds on the Python reference and on the Rust kernel. Logs and states must be identical. That is 120 turns, all identical.
 
 ## Coverage before and after
 
@@ -73,8 +80,8 @@ The receipt's scope says what the rule leaves out. Only the record's typed modif
 
 | Family | Rows | Executable before | Executable after | Rows matched to a vendored record |
 |---|---:|---:|---:|---:|
-| 35 magic_item | 1,454 | 0 | 15 | 1,106 |
-| 35 epic_item | 153 | 0 | 4 | 73 |
+| 35 magic_item | 1,454 | 0 | 10 | 1,106 |
+| 35 epic_item | 153 | 0 | 3 | 73 |
 | 35 creature (not D35E) | 1,208 | 0 | 0 | 428 |
 | 35 epic_monster (not D35E) | 31 | 0 | 0 | 21 |
 | wh40krp_talent | 840 | 0 | 0 | 527 |
@@ -93,7 +100,7 @@ The receipt's scope says what the rule leaves out. Only the record's typed modif
 | gurps3e_creature / item / spell | 853 / 783 / 766 | 0 | 0 | 0 |
 | dnd4e_creature | 64 | 0 | 0 | 0 |
 
-Total executable Codex rows rise by 19. In corpus_coverage, magic_item reads `missing_full_text 1439, other_editions_converted 15`, and epic_item reads `missing_full_text 149, other_editions_converted 4`. Every other family keeps its counts and now carries a per-row `gap`.
+Total executable Codex rows rise by 13. In corpus_coverage, magic_item reads `missing_full_text 1444, other_editions_converted 10`, and epic_item reads `missing_full_text 150, other_editions_converted 3`. Every other family keeps its counts and now carries a per-row `gap`.
 
 ## Gap reasons
 
@@ -124,11 +131,14 @@ Each row is tagged with the first gap it hits (`python scripts/importers/other_e
 | 21 | damage reduction | 14 | Exoskeleton Armor; Zombie Hide Armor; Shirt Of Angels |
 | 22 | speed modifier | 8 | Quickness; Boots Of Skating; Boots Of The Unending Journey |
 | 23 | initiative modifier | 5 | Roaring; Eager; Warning |
-| 24 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
-| 25 | source: special ability named only (effect in summary prose) | 3 | Vampire Hide Armor; Dagger Of Defiance; Rod Of Freedom |
-| 26 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
-| 27 | modifier target WEAPONPROF (weapon-specific bonus) | 2 | Amulet of Mighty Fists; Bracers of Archery, Greater |
-| 28 | hit point or miscellaneous modifier | 1 | Sword of the Mammoth |
+| 24 | specific weapon (enhancement and weapon powers not emitted) | 4 | Quarterstaff of alacrity; Runestaff Of Power; Luck Blade; Sword of the Diplomat |
+| 25 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
+| 26 | source: special ability named only (effect in summary prose) | 3 | Vampire Hide Armor; Dagger Of Defiance; Rod Of Freedom |
+| 27 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
+| 28 | modifier target WEAPONPROF (weapon-specific bonus) | 2 | Amulet of Mighty Fists; Bracers of Archery, Greater |
+| 29 | source: structured effects omit the AC bonus its summary states | 1 | Parrying |
+| 30 | conditional modifier (cursed item) | 1 | Bracers of Defenselessness |
+| 31 | hit point or miscellaneous modifier | 1 | Sword of the Mammoth |
 
 Many of the "no structured record" rows are Codex names damaged by OCR, such as "Back, Soit Cannot Bea" or "Ects, Immune To", which no source can match.
 
