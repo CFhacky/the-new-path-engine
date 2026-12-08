@@ -274,8 +274,8 @@ const DECLARATIONS: [&str; 23] = [
     "drop_item",
     "note_scent",
 ];
-const SUPPORTED_DECLARATIONS: [&str; 20] = [
-    "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
+const SUPPORTED_DECLARATIONS: [&str; 22] = [
+    "toward", "shadow", "stride", "exit", "main", "swift", "target", "power_attack", "expertise", "move", "path", "ready", "withdraw", "tumble",
     "tumble_order", "accelerated_tumble", "form", "drop_item", "retrieve", "purge_group", "dodge_target", "flanking",
 ];
 /// abilities.action_evidence("drop an item"): the pinned action-table row's receipt.
@@ -445,6 +445,14 @@ fn real(v: &Value) -> Option<f64> {
 fn coords(v: &Value) -> Option<P> {
     match v.as_array().map(Vec::as_slice) {
         Some([x, y, z]) => Some([real(x)?, real(y)?, real(z)?]),
+        _ => None,
+    }
+}
+
+/// roster.point: exactly three finite numbers, booleans refused.
+fn point(v: &Value) -> Option<P> {
+    match v.as_array().map(Vec::as_slice) {
+        Some([x, y, z]) => Some([x.as_f64()?, y.as_f64()?, z.as_f64()?]),
         _ => None,
     }
 }
@@ -2922,6 +2930,53 @@ impl Turn {
         if self.condition(i).as_deref() == Some("staggered") && plan.contains_key("stride") {
             return reject("staggered: extra move action unavailable");
         }
+        // roster.prepare_action: `toward` turns a straight-line advance into
+        // the route (terrain.advance over no zones), which the move block runs.
+        if let Some(toward) = plan.get("toward").cloned() {
+            if ["move", "path", "shadow", "stride"].iter().any(|k| plan.contains_key(*k)) {
+                return reject("choose one route");
+            }
+            let unit = &self.s["units"][i];
+            if unit.get("held_by").is_some() || unit.get("holding").is_some() || self.moved {
+                return reject("movement unavailable");
+            }
+            let speed = self.travel(i, false);
+            let Some(end) = point(&toward) else {
+                return reject("expected finite [x,y,z]");
+            };
+            let fly = self.travel(i, true);
+            let start = self.pos(i);
+            // terrain.route: without flight the goal must share the start's height.
+            if fly == 0.0 && end[2] != start[2] {
+                return reject("no route on supplied graph");
+            }
+            // terrain.advance: one leg, bisected to the allowance when short.
+            let rate = if start[2] != 0.0 || end[2] != 0.0 { fly } else { speed };
+            if !(rate > 0.0) {
+                return reject("movement mode unavailable");
+            }
+            let path = if dist(start, end) <= 1.0 * rate {
+                json!([toward])
+            } else {
+                let (mut low, mut high) = (0.0f64, 1.0f64);
+                for _ in 0..50 {
+                    let mid = (low + high) / 2.0;
+                    let p: P = std::array::from_fn(|c| start[c] + (end[c] - start[c]) * mid);
+                    if dist(start, p) <= 1.0 * rate {
+                        low = mid;
+                    } else {
+                        high = mid;
+                    }
+                }
+                if low != 0.0 {
+                    let p: Vec<f64> = (0..3).map(|c| start[c] + (end[c] - start[c]) * low).collect();
+                    json!([p])
+                } else {
+                    json!([])
+                }
+            };
+            plan.insert("path".into(), path);
+        }
         // roster.prepare_action: a stride maneuver pays for an extra move
         // with the swift action, fired now against the chosen opponent.
         let stride = plan.get("stride").filter(|v| truthy(v)).cloned();
@@ -2951,6 +3006,25 @@ impl Turn {
             }
             self.paying_stride = false;
             plan.insert("swift".into(), json!("pass"));
+        }
+        // roster.prepare_action: Shadow Step spends the swift action to
+        // teleport between dark points. The kernel carries no zones, so no
+        // point is dark and every declaration ends at "requires darkness".
+        if let Some(shadow) = plan.get("shadow") {
+            let Some(dest) = point(shadow) else {
+                return reject("expected finite [x,y,z]");
+            };
+            let step = self.s["actors"][i].get("shadow_step").cloned().unwrap_or(json!(0));
+            let Some(step) = real(&step) else {
+                return unsupported("non-numeric shadow_step");
+            };
+            if !(self.swift && plan.get("swift").map_or(true, |v| v == "pass") && step > 0.0) {
+                return reject("swift unavailable");
+            }
+            if dist(self.pos(i), dest) > step {
+                return reject("shadow distance");
+            }
+            return reject("requires darkness");
         }
         if plan.contains_key("move") || plan.contains_key("path") {
             if plan.contains_key("move") && plan.contains_key("path") {
