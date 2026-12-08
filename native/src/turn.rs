@@ -247,16 +247,44 @@ const FORM_KEYS: &[&str] = &[
     "limb", "lost", "free_hand", "protected", "auto", "choices", "grips", "switch_hp", "item",
     "item_source", "draw_action", "draw_source", "stow_action", "stow_source", "switch_main",
 ];
-/// skill_check.ACTIONS_TABLE rows the slice can provoke with (provokes_aoo True).
-const PROVOKING: [&str; 7] = [
-    PASSAGE,
+/// skill_check.ACTIONS_TABLE rows whose provokes_aoo is True, in table order
+/// (tests/test_native_summons_roster.py keeps this list equal to the table).
+const PROVOKING: [&str; 30] = [
+    "attack (ranged)",
+    "attack (unarmed)",
     CASTING,
-    "move more than 5 feet",
-    "sheathe a weapon",
-    "pick up an item",
-    "stand up from prone",
+    "control a frightened mount",
+    "coup de grace attack",
     "disarm foe",
+    "drink a potion",
+    "escape from entanglement",
+    "full attack (ranged)",
+    "full attack (unarmed)",
+    "light a torch with flint and steel",
+    "light a torch with a tindertwig",
+    "load light or hand crossbow",
+    "load a heavy or repeating crossbow",
+    "lock or unlock a weapon in a locked gauntlet",
+    "mount a creature or dismount",
+    "move a heavy object",
+    "move more than 5 feet",
+    "pick up an item",
+    "prepare oil for throwing",
+    "read a scroll",
+    "retrieve a stowed item",
+    "run",
+    "sheathe a weapon",
+    "stabilize a dying creature (using heal skill)",
+    "stand up from prone",
+    "stow item",
+    "sunder a weapon (attack)",
+    "use spell-like ability",
+    "use touch spell on up to six allies",
 ];
+/// skill_check.ACTIONS_TABLE rows whose provokes_aoo is "varies": they
+/// provoke only as a conditional action (one with an opportunity_exemption
+/// the actor lacks the receipt for).
+const PROVOKING_VARIES: [&str; 1] = ["grapple foe (grab, grapple, damage, or pin)"];
 const CASTING: &str = "cast a spell (1 action casting time)";
 /// roster.Turn.provoke_threats: a failed Tumble through an enemy's space.
 const PASSAGE: &str = "failed occupied Tumble";
@@ -737,7 +765,9 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
         .get_mut("turn")
         .and_then(Value::as_object_mut)
         .ok_or("turn request needs a state and a plan")?;
-    if turn.keys().any(|k| !matches!(k.as_str(), "state" | "plan" | "checkpoints" | "echo_static" | "keep_sheets" | "kept_sheets")) {
+    if turn.keys().any(|k| {
+        !matches!(k.as_str(), "state" | "plan" | "checkpoints" | "echo_static" | "keep_sheets" | "kept_sheets" | "key_order")
+    }) {
         return Err("unknown turn request field".into());
     }
     // Checkpoints are recorded unless the caller declines them (nothing is
@@ -787,7 +817,10 @@ pub fn resolve(mut v: Value) -> Result<Value, String> {
         Some(Value::Object(m)) => m,
         Some(_) => return Err("a declaration must be a mapping".into()),
     };
-    let mut reply = run(state, Rc::clone(&sheets), plan, capture);
+    // The kernel's mappings are sorted; the reference walks some of them in
+    // insertion order. The caller names that order where it decides play.
+    let order = turn.remove("key_order").unwrap_or(Value::Null);
+    let mut reply = run(state, Rc::clone(&sheets), plan, capture, order);
     if let Some(state) = reply.get_mut("state").and_then(Value::as_object_mut) {
         if echo {
             // The turn is over, so only the cache can still share the sheets.
@@ -814,8 +847,8 @@ thread_local! {
 /// State keys a turn reads but never writes.
 pub const STATIC_KEYS: &[&str] = &["sheets", "tape", "bundles"];
 
-pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: bool) -> Value {
-    let mut t = match Turn::new(state, sheets) {
+pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: bool, order: Value) -> Value {
+    let mut t = match Turn::new(state, sheets, order) {
         Ok(t) => t,
         Err(Stop::Unsupported(why)) => return json!({ "unsupported": why }),
         Err(Stop::Rejected(why)) => return json!({"rejected": why, "checkpoints": []}),
@@ -946,6 +979,12 @@ struct Turn {
     pair: Option<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
+    /// The `summons` keys in the reference's mapping order (key_order
+    /// "summons"; roster.start's actor order when the caller names none).
+    summon_keys: Vec<String>,
+    /// Each sheet's summoning rules in the sheet's rule order (key_order
+    /// "summon_rules"), when the caller names it.
+    summon_rules: Option<Vec<Vec<String>>>,
     /// A sense on some sheet (roster.Turn.sensing_active).
     sensing: bool,
     /// roster.Turn.bind's `dream` alias: whose record in `dreams` each
@@ -961,7 +1000,7 @@ struct Turn {
 }
 
 impl Turn {
-    fn new(mut s: Value, sheets: Rc<Value>) -> R<Turn> {
+    fn new(mut s: Value, sheets: Rc<Value>, key_order: Value) -> R<Turn> {
         let sh: &Value = &sheets;
         let state = match s.as_object() {
             Some(m) => m,
@@ -1038,8 +1077,10 @@ impl Turn {
         let n = units;
         let mut sorted = order.clone();
         sorted.sort_unstable();
-        if !(2..=4).contains(&n) || actors != n || sheet_count != n || sorted != (0..n).collect::<Vec<_>>() {
-            return unsupported("roster size other than two to four creatures");
+        // roster.start: at least two creatures, one sheet, unit and order
+        // slot each. Nothing in the turn bounds the roster from above.
+        if n < 2 || actors != n || sheet_count != n || sorted != (0..n).collect::<Vec<_>>() {
+            return unsupported("roster shape");
         }
         let index = match state.get("index").and_then(Value::as_u64) {
             Some(x) => x,
@@ -1518,6 +1559,7 @@ impl Turn {
                 }
             }
         }
+        let (summon_keys, summon_rules) = Turn::key_order(&s, sh, &ids, key_order)?;
         // roster.Turn.sensing_active: hearing, or a sense on any card or
         // actor (the sheets, actors and units counts agree).
         let sensing = s.get("hearing").is_some_and(truthy)
@@ -1554,6 +1596,8 @@ impl Turn {
             purge_selection: None,
             flanking_pair: None,
             watch,
+            summon_keys,
+            summon_rules,
             sensing,
             partner: vec![None; n],
             hp_owner,
@@ -1577,6 +1621,77 @@ impl Turn {
             declaration: None,
             moved: false,
         })
+    }
+
+    /// The turn request's "key_order": the reference's order of the
+    /// `summons` mapping and of each sheet's summoning rules. roster walks
+    /// `summons` in insertion order (which pending creature a casting
+    /// takes, and the order of arrivals and Concentration checks) and takes
+    /// the sheet's first summoning rule. Without "summons", the order is
+    /// roster.start's (actor order); without "summon_rules", a sheet with
+    /// more than one summoning rule cannot summon.
+    fn key_order(s: &Value, sheets: &Value, ids: &[String], order: Value) -> R<(Vec<String>, Option<Vec<Vec<String>>>)> {
+        let names = |v: &Value| -> Option<Vec<String>> {
+            v.as_array()?.iter().map(|x| x.as_str().map(String::from)).collect()
+        };
+        let order = match order {
+            Value::Null => Map::new(),
+            Value::Object(m) if m.keys().all(|k| matches!(k.as_str(), "summons" | "summon_rules")) => m,
+            _ => return unsupported("key order"),
+        };
+        let mut present: Vec<String> =
+            s.get("summons").and_then(Value::as_object).map(|m| m.keys().cloned().collect()).unwrap_or_default();
+        let keys = match order.get("summons") {
+            None => {
+                present.sort_by_key(|k| ids.iter().position(|x| x == k));
+                present
+            }
+            Some(v) => {
+                let Some(keys) = names(v) else {
+                    return unsupported("key order");
+                };
+                let mut sorted = keys.clone();
+                sorted.sort();
+                present.sort();
+                if sorted != present {
+                    return unsupported("key order");
+                }
+                keys
+            }
+        };
+        let rules = match order.get("summon_rules") {
+            None => None,
+            Some(v) => {
+                let lists: Option<Vec<Vec<String>>> = v.as_array().and_then(|l| l.iter().map(names).collect());
+                let Some(lists) = lists else {
+                    return unsupported("key order");
+                };
+                if lists.len() != ids.len() {
+                    return unsupported("key order");
+                }
+                for (k, list) in lists.iter().enumerate() {
+                    let mut want: Vec<String> = sheets[k]["rules"]
+                        .as_object()
+                        .map(|r| {
+                            r.iter()
+                                .filter(|(_, r)| {
+                                    r["effects"].as_array().is_some_and(|x| x.iter().any(|x| x["op"] == json!("summon")))
+                                })
+                                .map(|(n, _)| n.clone())
+                                .collect()
+                        })
+                        .unwrap_or_default();
+                    let mut got = list.clone();
+                    want.sort();
+                    got.sort();
+                    if want != got {
+                        return unsupported("key order");
+                    }
+                }
+                Some(lists)
+            }
+        };
+        Ok((keys, rules))
     }
 
     fn check_sheet(sheet: &Value) -> R<()> {
@@ -1961,8 +2076,10 @@ impl Turn {
         {
             return unsupported("grapple hold");
         }
-        // Disarmed is the one status the kernel carries (an opening's result).
-        if !u.get("statuses").and_then(Value::as_array).is_some_and(|l| l.iter().all(|x| x == "disarmed")) {
+        // Statuses are names (an opening's result, or one an encounter
+        // handoff carries in). Only "disarmed" changes play beyond the
+        // needs_status, blocked_status and opening checks, as in the reference.
+        if !u.get("statuses").and_then(Value::as_array).is_some_and(|l| l.iter().all(Value::is_string)) {
             return unsupported("statuses");
         }
         if !u.get("spent").is_some_and(|s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
@@ -3168,37 +3285,44 @@ impl Turn {
     /// roster.Turn.summon: the declared creature starts arriving next round.
     fn summon(&mut self, i: usize, e: &Value) -> R<()> {
         let me = json!(self.ids[i]);
+        // roster.Turn.summon: the first pending creature in the mapping's
+        // order, and the sheet's first summoning rule (whichever rule fired).
         let pending: Vec<String> = self
-            .s
-            .get("summons")
-            .and_then(Value::as_object)
-            .map(|m| {
-                m.iter()
-                    .filter(|(_, r)| r["by"] == me && r["state"] == json!("pending"))
-                    .map(|(k, _)| k.clone())
-                    .collect()
+            .summon_keys
+            .iter()
+            .filter(|k| {
+                let r = &self.s["summons"][k.as_str()];
+                r["by"] == me && r["state"] == json!("pending")
             })
-            .unwrap_or_default();
+            .cloned()
+            .collect();
         if pending.is_empty() {
             return reject("no declared creature to summon");
         }
-        if pending.len() > 1 {
-            return unsupported("more than one pending summons");
-        }
-        let rules: Vec<String> = self.sheets[i]["rules"]
-            .as_object()
-            .map(|r| {
-                r.iter()
-                    .filter(|(_, r)| {
-                        r["effects"].as_array().is_some_and(|x| x.iter().any(|x| x["op"] == json!("summon")))
+        let rule = match &self.summon_rules {
+            Some(lists) => lists[i].first().cloned(),
+            None => {
+                let rules: Vec<String> = self.sheets[i]["rules"]
+                    .as_object()
+                    .map(|r| {
+                        r.iter()
+                            .filter(|(_, r)| {
+                                r["effects"].as_array().is_some_and(|x| x.iter().any(|x| x["op"] == json!("summon")))
+                            })
+                            .map(|(k, _)| k.clone())
+                            .collect()
                     })
-                    .map(|(k, _)| k.clone())
-                    .collect()
-            })
-            .unwrap_or_default();
-        let [rule] = rules.as_slice() else {
-            return unsupported("summoning rules other than one");
+                    .unwrap_or_default();
+                match rules.as_slice() {
+                    [rule] => Some(rule.clone()),
+                    _ => return unsupported("summoning rules without their sheet order"),
+                }
+            }
         };
+        let Some(rule) = rule else {
+            return unsupported("summoning without a summoning rule");
+        };
+        let rule = &rule;
         if self.s["actors"][i]["spells"].get(rule).is_none() {
             return unsupported("summoning without a spell record");
         }
@@ -3218,19 +3342,16 @@ impl Turn {
     fn complete_summons(&mut self, i: usize) {
         let me = json!(self.ids[i]);
         let keys: Vec<String> = self
-            .s
-            .get("summons")
-            .and_then(Value::as_object)
-            .map(|m| {
-                m.iter()
-                    .filter(|(_, r)| {
-                        r["by"] == me && r["state"] == json!("casting") && r["from"].as_i64().is_some_and(|f| f <= self.round)
-                    })
-                    .map(|(k, _)| k.clone())
-                    .collect()
+            .summon_keys
+            .iter()
+            .filter(|k| {
+                let r = &self.s["summons"][k.as_str()];
+                r["by"] == me && r["state"] == json!("casting") && r["from"].as_i64().is_some_and(|f| f <= self.round)
             })
-            .unwrap_or_default();
+            .cloned()
+            .collect();
         for key in keys {
+            // roster.Turn.complete_summons re-reads present() per record.
             if self.present(i) && !self.disabled(i) {
                 let r = &mut self.s["summons"][&key];
                 let until = r["from"].as_i64().unwrap_or(0) + r["duration"].as_i64().unwrap_or(0);
@@ -3248,11 +3369,11 @@ impl Turn {
     /// under way, DC 10 + damage + spell level.
     fn casting_concentration(&mut self) -> R<()> {
         let records: Vec<(String, Value)> = self
-            .s
-            .get("summons")
-            .and_then(Value::as_object)
-            .map(|m| m.iter().filter(|(_, r)| r["state"] == json!("casting")).map(|(k, r)| (k.clone(), r.clone())).collect())
-            .unwrap_or_default();
+            .summon_keys
+            .iter()
+            .map(|k| (k.clone(), self.s["summons"][k.as_str()].clone()))
+            .filter(|(_, r)| r["state"] == json!("casting"))
+            .collect();
         for (key, r) in &records {
             let Some(i) = self.ids.iter().position(|x| Some(x.as_str()) == r["by"].as_str()) else {
                 continue;
@@ -3962,7 +4083,26 @@ impl Turn {
         candidates: Option<usize>,
         tumble: bool,
     ) -> R<Vec<i64>> {
-        if !PROVOKING.contains(&reason) {
+        self.provoke_threats_as(mover, origin, provoked, reason, candidates, tumble, false)
+    }
+
+    /// provoke_threats with roster's `conditional` argument: a conditional
+    /// action (roster.Turn.provoke_action for a rule with an
+    /// opportunity_exemption) may also name a "varies" row of the table.
+    #[allow(clippy::too_many_arguments)]
+    fn provoke_threats_as(
+        &mut self,
+        mover: usize,
+        origin: P,
+        provoked: &mut Vec<usize>,
+        reason: &str,
+        candidates: Option<usize>,
+        tumble: bool,
+        conditional: bool,
+    ) -> R<Vec<i64>> {
+        // roster.provoke_threats: a failed occupied Tumble provokes as a
+        // table row that does.
+        if !(reason == PASSAGE || PROVOKING.contains(&reason) || conditional && PROVOKING_VARIES.contains(&reason)) {
             return unsupported(format!("provoking action {reason}"));
         }
         let mut damage = Vec::new();
@@ -4213,12 +4353,11 @@ impl Turn {
                     reason = None;
                 }
             }
-            if exemption.is_some() && reason.is_some() {
-                return unsupported("conditional provoking action");
-            }
             if let Some(reason) = reason {
+                // roster.Turn.provoke_action(i, reason, bool(exemption)).
                 let at = self.pos(i);
-                let damage = self.provoke_threats(i, at, &mut Vec::new(), &reason, None, false)?;
+                let damage =
+                    self.provoke_threats_as(i, at, &mut Vec::new(), &reason, None, false, exemption.is_some())?;
                 let active = self.present(i) && !self.disabled(i) && !self.done();
                 if !active {
                     self.event(json!({"cancelled": name, "actor": i, "reason": "opportunity"}));
