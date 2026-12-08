@@ -1224,6 +1224,10 @@ def validate_effect(e, pools, depth=0):
         require(e.get("target", "self") == "self", "restore only supports own pools")
     if op in ("heal", "mod", "restore", "replace_ac", "dodge_ac", "energy"):
         amount(e["value"], negative=op == "mod")
+        # halve() floors: -7 would halve to -4, where 3.5 halves ability damage
+        # to 3. Not needed by any converted row, so refused rather than guessed.
+        require(not (e.get("half") and isinstance(e["value"], str) and e["value"].startswith("-")),
+                "half of a negative dice value (ability damage) is not supported")
     if op == "dodge_ac":
         integer(e["value"], 1)
     if op == "heal" and "from_pool" in e:

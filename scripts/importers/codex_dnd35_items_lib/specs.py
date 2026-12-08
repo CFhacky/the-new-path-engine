@@ -16,6 +16,8 @@ Entry fields (all optional):
                 uses (per day) or charges (no reset), time, effects, and
                 optional when / free
     staff:    True: compile the row's "<spell> (N charges[, DC N])" list
+    ocr:      [(misread, reading)] corrections to the staff list, checked
+              against the alternate DMG scan in I:/Sourcebooks
     omit:     [text] what the row states that the rules leave out, and why
     gap:      the reason the row does not convert (overrides everything)
 """
@@ -130,8 +132,11 @@ SPECS = {
                                                    "energy resistance modifier)"]),
     MIC + "Belt Of Priestly Might": dict(omit=["+2 enhancement bonus to Strength (needs "
                                                "primitive: ability score modifier)"]),
-    MIC + "Owlfeather Armor": dict(omit=["the +1 leather armor itself (armor item: max Dex and "
-                                         "check penalty)", "skill bonuses and activated powers"]),
+    # The row runs on into Serpent Armor, whose Reflex bonus is not this item's.
+    MIC + "Owlfeather Armor": dict(worn=[("skill.listen", 2), ("skill.move_silently", 2)],
+                                   omit=["the +1 leather armor itself (armor item: max Dex and "
+                                         "check penalty)", "activated powers (Wisdom, Spot "
+                                         "in shadowy illumination, flight)"]),
     MIC + "Rogue’S Vest": dict(omit=["Hide and Move Silently bonus (skill modifier)"]),
     MIC + "Beetle Elixir": dict(omit=["darkvision"]),
     MIC + "Electric Eel Elixir": dict(omit=["the once-only electric touch"]),
@@ -271,3 +276,7 @@ DMG_STAFFS = ("Charming", "Conjuration", "Defense", "Earth and Stone", "Enchantm
               "Necromancy", "Power", "Woodlands", "Swarming Insects")
 for _name in DMG_STAFFS:
     SPECS.setdefault(DMG + _name, {})["staff"] = True
+# Charge counts and a spell name the Codex scan misreads (the alternate DMG
+# scan reads 1, 1 and Disintegrate).
+SPECS[DMG + "Transmutation"]["ocr"] = [("(i charge)", "(1 charge)"), ("(4 charge)", "(1 charge)"),
+                                       ("Distmlegntle", "Disintegrate")]

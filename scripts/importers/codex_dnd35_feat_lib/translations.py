@@ -366,8 +366,9 @@ add("feat|Expanded_Psionics_Handbook|GREATER PSIONIC ENDOWMENT",
 add("feat|Expanded_Psionics_Handbook|POWER PENETRATION",
     meta("penetration", 0, cost={FOCUS: 1}, value=4))
 add("feat|Expanded_Psionics_Handbook|GREATER POWER PENETRATION",
-    meta("penetration", 0, cost={FOCUS: 1}, value=4,
-         omits="stacking with Power Penetration on one manifestation (each expends the focus)"))
+    # Its +4 stacks with Power Penetration's +4 (its prerequisite): one
+    # alteration of +8, as an alteration applies once.
+    meta("penetration", 0, cost={FOCUS: 1}, value=8))
 
 G.update({
     "feat|SRD 3.5|Still Spell": "needs primitive: somatic components (casting while bound or grappled)",
@@ -409,7 +410,7 @@ add("feat|Complete_Adventurer|Epic Reputation",
     skills("Epic Reputation", 4, "bluff", "diplomacy", "gather_information", "intimidate", "perform"))
 add("feat|Dragon_Magic|INITIATE OF LENDYS",
     skills("Initiate of Lendys", 1, "gather_information", "sense_motive", bonus="competence",
-           omits="the class skills it adds (a sheet total)"))
+           omits="the class skills it adds (a sheet total); the spells it adds to the cleric list"))
 
 
 def chosen_skill(name, value):

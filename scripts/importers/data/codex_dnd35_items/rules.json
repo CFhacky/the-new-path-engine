@@ -1934,8 +1934,10 @@
    ]
   },
   "enhancement": 2,
-  "kind": "weapon+worn",
-  "omitted": [],
+  "kind": "weapon",
+  "omitted": [
+   "skill bonus (needs converter: item effects besides its skill bonus (vision))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -1955,18 +1957,6 @@
      }
     ],
     "time": "main"
-   },
-   "Claws of the Leopard (worn)": {
-    "effects": [
-     {
-      "group": "cx.claws_of_the_leopard.skill.climb",
-      "op": "mod",
-      "stat": "skill.climb",
-      "until": "encounter",
-      "value": 10
-     }
-    ],
-    "time": "initial"
    }
   },
   "sha256": "4f43d4cb7ad460e1842b2c2495f45c817a8f0e78bbe772da7d0fc1eb7ebeb0e0"
@@ -5763,8 +5753,10 @@
    ]
   },
   "enhancement": 1,
-  "kind": "weapon+worn",
-  "omitted": [],
+  "kind": "weapon",
+  "omitted": [
+   "skill bonus (needs converter: item effects besides its skill bonus (per day))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -5784,18 +5776,6 @@
      }
     ],
     "time": "main"
-   },
-   "Songblade (worn)": {
-    "effects": [
-     {
-      "group": "cx.songblade.skill.perform",
-      "op": "mod",
-      "stat": "skill.perform",
-      "until": "encounter",
-      "value": 2
-     }
-    ],
-    "time": "initial"
    }
   },
   "sha256": "9f5a10d165ecd53d8ec08698c1f42595ecdecab2cf667da125a3693eb5eeef60"
@@ -5992,8 +5972,10 @@
    ]
   },
   "enhancement": 2,
-  "kind": "weapon+worn",
-  "omitted": [],
+  "kind": "weapon",
+  "omitted": [
+   "skill bonus (needs converter: item effects besides its skill bonus (attack))"
+  ],
   "params": {
    "attack": 5,
    "damage_bonus": 2
@@ -6013,18 +5995,6 @@
      }
     ],
     "time": "main"
-   },
-   "Staff of Balance (worn)": {
-    "effects": [
-     {
-      "group": "cx.staff_of_balance.skill.balance",
-      "op": "mod",
-      "stat": "skill.balance",
-      "until": "encounter",
-      "value": 10
-     }
-    ],
-    "time": "initial"
    }
   },
   "sha256": "aefaa913c1cb7b2d8f89446a0cf0795416f56a644eda3130f7bc37a3892e7d02"
@@ -9243,9 +9213,10 @@
   "derive": {},
   "kind": "staff",
   "omitted": [
+   "Expeditious retreat (speed modifier)",
    "Blink (buff without changes)",
    "Baleful polymorph (source: effect only in description)",
-   "Distmlegntle (source: no converted spell record)",
+   "Disintegrate (physical damage from a spell)",
    "staff charges: 50 (DMG staff rule); the sheet tracks recharging",
    "activating a staff provokes attacks of opportunity (the engine's provoking-magic rule needs casting data a staff does not have)"
   ],
@@ -9260,7 +9231,7 @@
    "Alter Self": {
     "adaptive_use": true,
     "cost": {
-     "cx_transmutation": 4
+     "cx_transmutation": 1
     },
     "effects": [
      {
@@ -13048,7 +13019,7 @@
   "kind": "worn",
   "omitted": [
    "the +1 leather armor itself (armor item: max Dex and check penalty)",
-   "skill bonuses and activated powers"
+   "activated powers (Wisdom, Spot in shadowy illumination, flight)"
   ],
   "params": {},
   "pools": {},
@@ -13068,13 +13039,6 @@
       "stat": "skill.move_silently",
       "until": "encounter",
       "value": 2
-     },
-     {
-      "group": "cx.owlfeather_armor.ref",
-      "op": "mod",
-      "stat": "ref",
-      "until": "encounter",
-      "value": 1
      }
     ],
     "time": "initial"
@@ -14589,39 +14553,39 @@
   "sha256": "3ea2cd9e4b6058d59b1221eb0272c24af55a42563bb2f5ec774736b826b16b7a"
  },
  "magic_item|Magic Item Compendium|Shirt Of Angels": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "f447321df32f8e1dad14110af6bd48720e8cd69bda474d522b147c146a940de5"
  },
  "magic_item|Magic Item Compendium|Shirt Of Bone": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "340551d239cce7196aea61fc200ab617a632e15ab00be27871f4445b7cb8412c"
  },
  "magic_item|Magic Item Compendium|Shirt Of Chains": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "b6067466421e1b9932d67b2bfac6e00e20814c45cc8f8b83c29ac389a6e6b56b"
  },
  "magic_item|Magic Item Compendium|Shirt Of Demonskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "70c1d99507d6c5a198d31ee27dafc0011475078f120ab579967a3a680dc21868"
  },
  "magic_item|Magic Item Compendium|Shirt Of Ironskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "d4740fe21de8150ce8750af4715b0ff3fca2d30db5bc332fe2d2c01f30537c8c"
  },
  "magic_item|Magic Item Compendium|Shirt Of Resilience": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "fcec6da626c67f28d7e68643caee5b8e0073cca9ab2be3c3d098f68a687dfa69"
  },
  "magic_item|Magic Item Compendium|Shirt Of Slaadskin": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "f24a275baec3cf8699ca2122d34b337ee1a492e9a2cd6b3baae712ff88317277"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Fey": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "b1393bc6d2cdf19b2bc3360cd92327ed5103f5f57cf2dc03f77e68c2a908ceae"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Inevitable": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "fe43d4d3123dda8a123eb291bfac2247990c11707850cb6ee31f5f9b047ca0fb"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Leech": {
@@ -14629,11 +14593,11 @@
   "sha256": "f8bb177d28638b5c719d2c13ec46709085367dbb210833abcbf24195beed0aa5"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Moon": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "e8479df73ba5e33bd1fca35e4b8d2cce6932a75bc74028011610870115bd1929"
  },
  "magic_item|Magic Item Compendium|Shirt Of The Treant": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "26f764d76642a5ba2c1d67db270390f26b46f2d41ea39422e63290c430e6fc74"
  },
  "magic_item|Magic Item Compendium|Shirt Of Wraith Stalking": {
@@ -14641,7 +14605,7 @@
   "sha256": "8ad5fc73d233e9828b8b6cfe1525cb7e13c7234ba4f16e2e2ea8774ae3986c15"
  },
  "magic_item|Magic Item Compendium|Shroud Of Scales": {
-  "gap": "needs primitive: damage reduction modifier",
+  "owner": "other_editions",
   "sha256": "7dc08571aa0f0b5d174bca775aaee17c80b509ac12cd3d100f0bf7beae222429"
  },
  "magic_item|Magic Item Compendium|Silkslick Belt": {

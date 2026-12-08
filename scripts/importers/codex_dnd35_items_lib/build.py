@@ -359,9 +359,16 @@ def compile_row(row, spec):
             spec = dict(spec, worn_range=(1, int(ranged.group(1))))
             kinds.append("worn")
             bonuses = None
-    if bonuses and spec.get("worn") is None and not rules and all(
-            st.startswith("skill.") for st, _ in bonuses):
-        skill_only(text, [sentence for _, _, sentence in found])
+    if bonuses and spec.get("worn") is None and all(st.startswith("skill.") for st, _ in bonuses):
+        try:
+            skill_only(text, [sentence for _, _, sentence in found])
+        except Gap as exc:
+            # A weapon whose text also states other effects keeps its
+            # weapon rule; the skill bonus is not read alone.
+            if not rules:
+                raise
+            omit.append("skill bonus (" + str(exc) + ")")
+            bonuses = None
     if bonuses:
         seen, uniq = set(), []
         for s, v in bonuses:
@@ -398,7 +405,10 @@ def compile_row(row, spec):
     cl = None
     if spec.get("staff"):
         try:
-            srules, spools, sderive, cl = staff_rules(text, name, omit)
+            staff_text = text
+            for wrong, right in spec.get("ocr", ()):
+                staff_text = staff_text.replace(wrong, right)
+            srules, spools, sderive, cl = staff_rules(staff_text, name, omit)
         except Gap as exc:
             if not rules:
                 raise

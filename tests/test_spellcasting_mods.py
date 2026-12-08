@@ -70,6 +70,8 @@ class Validation(unittest.TestCase):
         a.validate_effect(WEAKEN["effects"][0], {})
         with self.assertRaisesRegex(ValueError, "invalid dice"):
             a.validate_effect(dict(PLAIN["effects"][0], value="-1d6"), {})
+        with self.assertRaisesRegex(ValueError, "half of a negative dice value"):
+            a.validate_effect(dict(WEAKEN["effects"][0], half=True), {})
 
     def test_empower_adds_half_the_dice(self):
         with f.seeded(3):

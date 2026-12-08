@@ -179,7 +179,7 @@ def validate_rule(rule, pools):
             if set(rule) - {"time", "effects", "source"}:
                 raise ValueError("initial effects cannot consume actions or resources")
             if not (e.get("op") == "mod" and not set(e) - {"op", "stat", "value", "until",
-                                                           "turns", "group"}
+                                                           "turns", "group", "bonus"}
                     and type(e.get("value")) is int and e.get("until") in ("end", "encounter")):
                 raise ValueError("initial effects require fixed self modifiers")
         if e["op"] in ("substitute", "save_bonus") and rule["time"] != "pre_save":

@@ -6974,7 +6974,7 @@
  },
  "feat|Dragon_Magic|INITIATE OF LENDYS": {
   "kind": "modifier",
-  "omits": "the class skills it adds (a sheet total)",
+  "omits": "the class skills it adds (a sheet total); the spells it adds to the cleric list",
   "prerequisites": {
    "class_level": {
     "Cleric": 3
@@ -7306,9 +7306,8 @@
    },
    "op": "penetration",
    "slots": 0,
-   "value": 4
+   "value": 8
   },
-  "omits": "stacking with Power Penetration on one manifestation (each expends the focus)",
   "prerequisites": {
    "review": 1
   },

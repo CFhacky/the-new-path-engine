@@ -86,13 +86,13 @@ be identical on the Python reference and the Rust kernel. With
 <!-- generated: python scripts/importers/codex_dnd35_items.py -->
 | Family | Distinct rows | Converted here | Kept by other_editions | Gap named |
 |---|---:|---:|---:|---:|
-| magic_item | 1449 | 276 | 62 | 1111 |
+| magic_item | 1449 | 276 | 74 | 1099 |
 | epic_item | 130 | 4 | 12 | 114 |
 
 | Rule kind | Rows |
 |---|---:|
 | weapon | 201 |
-| worn | 39 |
+| worn | 36 |
 | activated | 26 |
 | property | 14 |
 | staff | 11 |
@@ -104,8 +104,8 @@ be identical on the Python reference and the Rust kernel. With
 | armor item (max Dex and check penalty) | 85 |
 | needs primitive: skill modifier | 63 |
 | needs primitive: critical-hit damage rider | 54 |
-| needs primitive: damage reduction modifier | 48 |
 | needs primitive: speed modifier | 43 |
+| needs primitive: damage reduction modifier | 36 |
 | needs primitive: summoned creature | 32 |
 | needs primitive: line area | 24 |
 | needs primitive: ability damage or drain | 24 |

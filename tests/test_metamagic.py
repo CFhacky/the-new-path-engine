@@ -69,6 +69,13 @@ class Sheet(unittest.TestCase):
             importers.compile_sheet_entry(name, dict(raw, params=dict(params, spell_level=base + 1)), "35")
 
 
+class FeatRows(unittest.TestCase):
+    def test_greater_power_penetration_stacks_with_its_prerequisite(self):
+        from scripts.importers import codex_dnd35_feat as feats
+        alteration, slots, cost = feats.metamagic("GREATER POWER PENETRATION", "Expanded_Psionics_Handbook")
+        self.assertEqual((alteration, slots, cost), ({"op": "penetration", "value": 8}, 0, {"psionic_focus": 1}))
+
+
 class Initiative(unittest.TestCase):
     def test_initiative_mods_add_by_bonus_type(self):
         report = {"card": {"initiative": 3, "dex": 12}}
