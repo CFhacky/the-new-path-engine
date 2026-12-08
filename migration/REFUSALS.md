@@ -399,6 +399,19 @@ Perception runs on the kernel against unseen creatures since the invisibility po
 | `senses_in_order` | `sense order` | 1 | no |
 | `sheet_skill` | `card skills` | 1 | no |
 
+### damage-over-time
+
+Scope: **input guard**.
+
+Damage over time runs on the kernel (abilities.py Turn.afflict and Turn.dot_tick, roster.py Turn.paired). abilities.validate_dot admits only an amount, a type, rounds of 0 or more, a boolean now, saved_rounds with a save, and an ending save {save, dc}; a unit's dots record (source, group, value, kind, left > 0 or null, optional ends) or an effect of any other shape, or a source index outside the scene, is refused.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_unit` | `damage over time record` | 1 | no |
+| `afflict` | `damage over time rounds` | 1 | no |
+| `afflict` | `damage over time effect` | 1 | no |
+| `dot_tick` | `damage over time source` | 1 | no |
+
 ### ability-scores
 
 Scope: **input guard**.
@@ -628,10 +641,10 @@ abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one rol
 
 ## Totals
 
-Sites: 264.
+Sites: 268.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 234
+- input guard: 238
 - per value: 5
 - reference failure: 8

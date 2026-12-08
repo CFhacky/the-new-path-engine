@@ -1,6 +1,6 @@
 """Seeded multi-actor encounters on the shared character resolver."""
 
-import argparse, json, math, random
+import argparse, contextlib, json, math, random
 from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
@@ -1054,6 +1054,17 @@ class Turn(a.Turn):
             if e["op"] == "guard" and dist > x.get("reach", 5):
                 return self.reject("guard range")
         return super().eligible(i, name)
+
+    @contextlib.contextmanager
+    def paired(self, i, j):
+        """A damage-over-time tick: the source and its target face each other,
+        as a burst's targets do (Turn.effect)."""
+        old = getattr(self, "pair", None)
+        self.pair = {i: j, j: i}
+        try:
+            yield
+        finally:
+            self.pair = old
 
     def bind(self, i, j):
         self.target = j

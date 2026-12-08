@@ -219,6 +219,8 @@ const UNIT_KEYS: &[&str] = &[
     "assessed",
     "dodge_override",
     "ongoing",
+    // abilities.Turn.afflict: damage-over-time records.
+    "dots",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
 ];
@@ -717,6 +719,30 @@ fn activity_kind(record: Option<&Value>) -> Option<&'static str> {
 }
 
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
+/// One abilities.Turn.afflict record.
+fn dot_record(r: &Value) -> bool {
+    let Some(r) = r.as_object() else {
+        return false;
+    };
+    let ends_ok = r.get("ends").map_or(true, ending_save);
+    r.len() == 5 + usize::from(r.contains_key("ends"))
+        && r.get("source").is_some_and(Value::is_u64)
+        && r.get("group").and_then(Value::as_str).is_some_and(|g| !g.is_empty())
+        && r.get("value").is_some_and(|v| is_int(v) || v.is_string())
+        && r.get("kind").and_then(Value::as_str).is_some_and(|k| !k.is_empty())
+        && r.get("left").is_some_and(|l| l.is_null() || l.as_i64().is_some_and(|n| n > 0))
+        && ends_ok
+}
+
+/// A damage-over-time ending save: {"save": fort|ref|will, "dc": int}.
+fn ending_save(v: &Value) -> bool {
+    v.as_object().is_some_and(|o| {
+        o.len() == 2
+            && o.get("save").and_then(Value::as_str).is_some_and(|k| matches!(k, "fort" | "ref" | "will"))
+            && o.get("dc").is_some_and(is_int)
+    })
+}
+
 fn truthy(v: &Value) -> bool {
     match v {
         Value::Null => false,
@@ -2522,6 +2548,14 @@ impl Turn {
                 return unsupported("grapple hold");
             }
         }
+        // Damage over time (abilities.Turn.afflict): source, group, value,
+        // kind, rounds left (null until an ending save) and the ending save.
+        if let Some(dots) = u.get("dots") {
+            let ok = dots.as_array().is_some_and(|l| !l.is_empty() && l.iter().all(dot_record));
+            if !ok {
+                return unsupported("damage over time record");
+            }
+        }
         // Stunning Fist targets found immune: [target index, declaration name]
         // pairs, appended by the strike and read by the adaptive withhold.
         let pair = |p: &Value| p.as_array().is_some_and(|p| p.len() == 2 && p[0].is_u64() && p[1].is_string());
@@ -3985,6 +4019,7 @@ impl Turn {
                 self.effect(i, &hold["pulse"])?;
             }
         }
+        self.dot_tick(i)?;
         if !skipped && !self.done() {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
@@ -6669,6 +6704,9 @@ impl Turn {
                 self.save(j, kind, dc, &contexts)?
             }
         };
+        if op == "dot" {
+            return self.afflict(i, j, e, saved);
+        }
         if op == "adapt" {
             // abilities.Turn.effect: the actor reads the foe when the foe's
             // save succeeds; repeated reads stack.
@@ -7024,6 +7062,118 @@ impl Turn {
 
     /// abilities.Turn.save: the pre-save window, a substitute, the d20 with
     /// sovereignty's favour, then the save window's pass or reroll.
+    /// abilities.Turn.afflict: damage over time on j. A successful save
+    /// negates it or leaves saved_rounds; one record per group.
+    fn afflict(&mut self, i: usize, j: usize, e: &Value, saved: bool) -> R<()> {
+        let rounds = match e.get("rounds") {
+            None => Value::Null,
+            Some(n) if n.as_i64().is_some_and(|n| n >= 0) => n.clone(),
+            Some(_) => return unsupported("damage over time rounds"),
+        };
+        let ends = e.get("ends").cloned();
+        let value = e.get("value").cloned().unwrap_or(Value::Null);
+        let kind = e.get("kind").cloned().unwrap_or(Value::Null);
+        let group = e.get("group").cloned().unwrap_or(json!("dot"));
+        let now = e.get("now").cloned().unwrap_or(json!(false));
+        if !(is_int(&value) || value.is_string())
+            || !kind.as_str().is_some_and(|k| !k.is_empty())
+            || !group.as_str().is_some_and(|g| !g.is_empty())
+            || !now.is_boolean()
+            || (rounds.is_null() && ends.is_none())
+            || ends.as_ref().is_some_and(|x| !ending_save(x))
+            || e.get("saved_rounds").is_some_and(|n| n.as_i64().is_none())
+        {
+            return unsupported("damage over time effect");
+        }
+        let rounds = if saved {
+            match e.get("saved_rounds") {
+                None => return Ok(()),
+                Some(n) => n.clone(),
+            }
+        } else {
+            rounds
+        };
+        let mut record = json!({"source": i, "group": group, "value": value, "kind": kind, "left": rounds});
+        if let Some(x) = ends {
+            record["ends"] = x;
+        }
+        let unit = self.s["units"][j].as_object_mut().expect("validated unit");
+        let mut dots: Vec<Value> = unit
+            .remove("dots")
+            .and_then(|d| d.as_array().cloned())
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|r| r["group"] != group)
+            .collect();
+        if rounds.is_null() || rounds.as_i64().is_some_and(|n| n > 0) {
+            dots.push(record);
+        }
+        if !dots.is_empty() {
+            unit.insert("dots".into(), Value::Array(dots));
+        }
+        self.event(json!({"actor": i, "target": j, "effect": "dot", "group": group, "rounds": rounds}));
+        if now == json!(true) {
+            self.effect(i, &json!({"op": "energy", "target": "other", "value": value, "kind": kind}))?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.dot_tick: at the start of j's turn each record rolls
+    /// its ending save, then deals its packet as the source's energy and
+    /// counts down, source and target paired (roster.Turn.paired).
+    fn dot_tick(&mut self, j: usize) -> R<()> {
+        let dots = self.s["units"][j].as_object_mut().and_then(|u| u.remove("dots"));
+        let mut keep = Vec::new();
+        for record in dots.and_then(|d| d.as_array().cloned()).unwrap_or_default() {
+            if self.done() || !self.present(j) {
+                keep.push(record);
+                continue;
+            }
+            let source = record["source"].as_u64().map(|s| s as usize).filter(|&s| s < self.ids.len());
+            let Some(source) = source else {
+                return unsupported("damage over time source");
+            };
+            let old = self.pair;
+            self.pair = Some((source, j));
+            if let Some(ends) = record.get("ends") {
+                let kind = ends["save"].as_str().unwrap_or("").to_string();
+                let dc = ends["dc"].as_i64().unwrap_or(0);
+                let ended = self.save(j, &kind, dc, &[]);
+                match ended {
+                    Err(err) => {
+                        self.pair = old;
+                        return Err(err);
+                    }
+                    Ok(true) => {
+                        self.pair = old;
+                        self.event(json!({"actor": j, "dot_ended": record["group"]}));
+                        continue;
+                    }
+                    Ok(false) => {}
+                }
+            }
+            let left = record["left"].as_i64().map(|n| n - 1);
+            self.event(json!({"actor": j, "dot": record["group"], "source": source, "left": left}));
+            let packet = json!({"op": "energy", "target": "other", "value": record["value"], "kind": record["kind"]});
+            let dealt = self.effect(source, &packet);
+            self.pair = old;
+            dealt?;
+            if left.map_or(true, |n| n > 0) {
+                let mut next = record.clone();
+                next["left"] = json!(left);
+                keep.push(next);
+            }
+        }
+        let unit = self.s["units"][j].as_object_mut().expect("validated unit");
+        if let Some(added) = unit.remove("dots").and_then(|d| d.as_array().cloned()) {
+            keep.extend(added);
+        }
+        if !keep.is_empty() {
+            unit.insert("dots".into(), Value::Array(keep));
+        }
+        Ok(())
+    }
+
     fn save(&mut self, j: usize, k: &str, dc: i64, contexts: &[Value]) -> R<bool> {
         let sheets = Rc::clone(&self.sheets);
         let card = &sheets[j]["card"];

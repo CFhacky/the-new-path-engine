@@ -217,6 +217,12 @@
    "reference": "Perception runs on the kernel against unseen creatures since the invisibility port. roster.start reads perceived as actor ids (roster.py:211, 773); the reference writes heard only as observer -> {id: bearing record} (roster.py:690, 720); the bridge sends each actor's sense order (kernel_bridge.py key_order), which notice walks (roster.py:700-724); sheet_skill reads card skills as a mapping (roster.py:647-651). Any other shape is refused."
   },
   {
+   "id": "damage-over-time",
+   "match": "^damage\\ over\\ time\\ (?:record|rounds|effect|source)$",
+   "scope": "input guard",
+   "reference": "Damage over time runs on the kernel (abilities.py Turn.afflict and Turn.dot_tick, roster.py Turn.paired). abilities.validate_dot admits only an amount, a type, rounds of 0 or more, a boolean now, saved_rounds with a save, and an ending save {save, dc}; a unit's dots record (source, group, value, kind, left > 0 or null, optional ends) or an effect of any other shape, or a source index outside the scene, is refused."
+  },
+  {
    "id": "ability-scores",
    "match": "^(?:Constitution\\ HP\\ offset|ability\\ terms\\ on\\ \\{name\\})$",
    "scope": "input guard",

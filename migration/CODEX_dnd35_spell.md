@@ -66,18 +66,19 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1772 | 74 | 1698 |
+| spell | 1772 | 77 | 1695 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
 | buff | 85 |
+| ray | 7 |
 | energy single | 7 |
 | energy burst | 6 |
 | energy cone | 5 |
 | heal | 5 |
-| ray | 5 |
 | debuff | 3 |
+| dot | 1 |
 
 | Gap | Rows |
 |---|---:|
@@ -91,7 +92,7 @@ descriptions or OCR text with no usable mechanics.
 | needs primitive: wall (persistent area of effect) | 47 |
 | needs primitive: damage form outside the energy vocabulary | 46 |
 | needs primitive: epic spell effect | 39 |
-| needs primitive: ability damage | 36 |
+| needs primitive: ability damage | 37 |
 | needs primitive: dispel magic | 35 |
 | needs primitive: spell resistance grant | 31 |
 | needs primitive: teleport | 30 |
@@ -103,7 +104,7 @@ descriptions or OCR text with no usable mechanics.
 | needs primitive: damage reduction | 22 |
 | epic seed spell: needs primitive: epic spell development | 20 |
 | needs primitive: fear conditions | 20 |
-| needs primitive: damage on later rounds | 20 |
 | needs primitive: illusion | 19 |
 | casting time: immediate action | 18 |
+| needs primitive: entangled or grappled condition | 17 |
 <!-- end generated -->

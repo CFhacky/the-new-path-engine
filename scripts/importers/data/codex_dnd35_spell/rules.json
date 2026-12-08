@@ -777,12 +777,12 @@
  "spell|Complete Mage|Bloodletting": {
   "sha256": "9b589ab634f241768968ae0862f9eb6be4f10e6fcb2432f44b5522299778d908",
   "spell_level": 1,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: weapon charged until its next damaging hit"
  },
  "spell|Complete Mage|Boiling Blood": {
   "sha256": "e2ac71ac629f0845030980b556dbdf1df7c28d8e846b532acc25dbdd5a3033ef",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: immunity of creatures immune to critical hits"
  },
  "spell|Complete Mage|Bothersome Babble": {
   "sha256": "05ea7b1a004096bc75523df6a1bcb669f8dab500f235cbf47bba7d3e783a58fa",
@@ -902,7 +902,7 @@
  "spell|Complete Mage|Deadly Lahar": {
   "sha256": "53e90b384007263cf7fa0439c51b8e7a90713183b61f4d49f4dd93dc06fd0e11",
   "spell_level": 8,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: damage over time on every creature in an area"
  },
  "spell|Complete Mage|Deadly Sunstroke": {
   "sha256": "b8281d6bd59436006730894d6619a6339180a594213b7210e7f974165c52f1c0",
@@ -1118,7 +1118,7 @@
  "spell|Complete Mage|Interminable Echo": {
   "sha256": "5310fce1b7d23456076a07872f5073cb27287630d1823908da8912ebfc62fa25",
   "spell_level": 4,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: one save or SR roll for several effects"
  },
  "spell|Complete Mage|Jet Of Steam": {
   "sha256": "293ef2c00a79680e9489378c9b18ffdb465e9b123e91cc697e382d1f08bcd235",
@@ -1218,7 +1218,7 @@
  "spell|Complete Mage|Painful Echoes": {
   "sha256": "c0c44130109a76cd9374b4ccd23aa4c1597edd87cf469f789229d9ff60583286",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: save each round against that round's damage"
  },
  "spell|Complete Mage|Pall Of Twilight": {
   "sha256": "2deba7b00888e421657f57e68872ae5ed621b70fb235f6ab9cfab05b24b89303",
@@ -1228,7 +1228,7 @@
  "spell|Complete Mage|Phantasmal Strangler": {
   "sha256": "bda0627bb62916f9a56556cd47c4e6026fe526f823e1a8c583846c945e5f0052",
   "spell_level": 3,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: phantasm grappling its subject"
  },
  "spell|Complete Mage|Prickling Torment": {
   "sha256": "b82325240b060a5c9a47fed6380f26612e2840d268d4c15759568409358c76ee",
@@ -2003,7 +2003,7 @@
  "spell|Races of the Dragon|Power Word Pain": {
   "sha256": "ca28995323095416b44a566aa253d46c8a8d1538250973af42633df60216a292",
   "spell_level": 1,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: duration set by the target's current hit points"
  },
  "spell|Races of the Dragon|Power Word Petrify": {
   "sha256": "9d1232eda16481a61236beee3a305aa173f7e12e546fde1ca890fa2f9256e8bc",
@@ -2118,7 +2118,49 @@
  "spell|SRD 3.5|Acid Arrow": {
   "sha256": "403ac86daeda418195b0a4164a9b78e822772a8c3cf2ccd38fca1b9e60291456",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": "2d4",
+     "fury": false,
+     "touch": true,
+     "damage_kind": "acid",
+     "ranged": true,
+     "max_range": {
+      "$range": "long"
+     },
+     "shoot_into_melee": true,
+     "on_hit": [
+      {
+       "op": "dot",
+       "target": "other",
+       "value": "2d4",
+       "kind": "acid",
+       "rounds": {
+        "$per": {
+         "per": 1,
+         "every": 3,
+         "max": 6,
+         "min": 0
+        }
+       },
+       "group": "codex.acid_arrow"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack"
+  ]
  },
  "spell|SRD 3.5|Acid Fog": {
   "sha256": "5e4ae634fbb8bf8a06f1e0b36274b9b1ca1f896cd9697676bff857c3a7fc71f7",
@@ -6446,7 +6488,7 @@
  "spell|Spell Compendium|Blackfire": {
   "sha256": "e02d06fcd29ec0ace8257e2a063514ac7840ef83f6a276e495fec04de48c715c",
   "spell_level": 8,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: ability damage"
  },
  "spell|Spell Compendium|Blacklight": {
   "sha256": "48ed1a8c460c8da47566ac66294a0075b745b3fcf4dbc9014fafe557577aeafa",
@@ -7115,7 +7157,7 @@
  "spell|Spell Compendium|Creeping Cold, Greater": {
   "sha256": "cfe5c060ab0cbe8ead5cb04a90a0051ce10775f1924224e1a52462656fdd79c9",
   "spell_level": 4,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: damage that changes each round"
  },
  "spell|Spell Compendium|Critical Strike": {
   "sha256": "f3af350ee663aaf1b6ebaddf94dde4879e26e531bf58bf457113b868136222d7",
@@ -7700,7 +7742,7 @@
  "spell|Spell Compendium|Emerald Flame Fist": {
   "sha256": "9b2974eb4cc574290c1582d7e8723bc64a84e21a0d6e3354d31811fe7ead8418",
   "spell_level": 7,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: full-round action that ends an ongoing effect"
  },
  "spell|Spell Compendium|Energized Shield": {
   "sha256": "9c68070db7f24a8ae703743a3871296b2f46f62d4bb2a8977f459ce4f6e5c79d",
@@ -8330,7 +8372,7 @@
  "spell|Spell Compendium|Ghoul Gauntlet": {
   "sha256": "1074a75055f50afa00277f6ebf9f951538a67b1ad7a3d741b8ee8d3f919d0980",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: transformation at 0 hit points"
  },
  "spell|Spell Compendium|Ghoul Gesture": {
   "sha256": "2c388d9930081e5c2958a2b17590bb3e4f052187510c496bce0bfdc7aa1a5dd9",
@@ -8534,7 +8576,7 @@
  "spell|Spell Compendium|Heartfire": {
   "sha256": "920e6f575ffe31b486516efeab6ff8cf0a08e76c0137c8f40bad99a02cd5a855",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: damage over time on every creature in an area"
  },
  "spell|Spell Compendium|Heat Drain": {
   "sha256": "a581d95fef152b72f9e11ff60d03ba135d1674ab6a830f402e7c5a972dc993f4",
@@ -8820,7 +8862,7 @@
  "spell|Spell Compendium|Inferno": {
   "sha256": "54803dc57b8ccfd1f11fef1f00ea58f4f37cab07c74bbb38983520682558ef51",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: damage that changes each round"
  },
  "spell|Spell Compendium|Infestation Of Maggots": {
   "sha256": "afaa6154b639a16a3ebb6c89a1156b2b0c2920112067377926cc0ed2049d980a",
@@ -9948,12 +9990,65 @@
  "spell|Spell Compendium|Ray Of Flame": {
   "sha256": "46e33f187e00889a11c01b36736a3633f5b9599ab09bb00a38f60dbbc7873fd9",
   "spell_level": 1,
-  "gap": "needs primitive: damage on later rounds"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$attack",
+     "dice": {
+      "$dice": {
+       "n": {
+        "$per": {
+         "per": 1,
+         "every": 2,
+         "max": 5
+        }
+       },
+       "d": 6
+      }
+     },
+     "fury": false,
+     "touch": true,
+     "damage_kind": "fire",
+     "ranged": true,
+     "max_range": {
+      "$range": "close"
+     },
+     "shoot_into_melee": true,
+     "ray_cl": "$level",
+     "on_hit": [
+      {
+       "op": "dot",
+       "target": "other",
+       "value": "1d6",
+       "kind": "fire",
+       "save": "ref",
+       "dc": "$dc",
+       "ends": {
+        "save": "ref",
+        "dc": 15
+       },
+       "group": "codex.ray_of_flame"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "attack",
+   "dc"
+  ]
  },
  "spell|Spell Compendium|Ray Of Ice": {
   "sha256": "07b890c7535190f49f6724e92671a7bca4bb6c24ade07eadcff6d242bb9752a0",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: held in place on a failed save"
  },
  "spell|Spell Compendium|Ray Of Light": {
   "sha256": "c71ac5f061cf936e5c57c08eadeec96e1abbde8260388545cea24708af799acf",
@@ -10562,7 +10657,7 @@
  "spell|Spell Compendium|Shard Storm": {
   "sha256": "4534c17849646534843b4ba5588f5bf63e1957eabfdbb0663265c93f94a63394",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: area of continuing damage (walls, zones)"
  },
  "spell|Spell Compendium|Share Husk": {
   "sha256": "7be2582a920b6ed391c422572064b2af739a8d45a099c589bea7a2c39c6ced45",
@@ -10705,7 +10800,37 @@
  "spell|Spell Compendium|Shroud Of Flame": {
   "sha256": "882e35d1339cac5ce79913cf02f8e39cedc3e5c298f36f25dd2fe6d5ab01de16",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "dot",
+     "target": "other",
+     "value": "2d6",
+     "kind": "fire",
+     "now": true,
+     "rounds": {
+      "$per": {
+       "per": 1,
+       "every": 1,
+       "shift": 1,
+       "min": 0
+      }
+     },
+     "sr": true,
+     "cl": "$level",
+     "group": "codex.shroud_of_flame"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ]
  },
  "spell|Spell Compendium|Shroud Of Undeath": {
   "sha256": "569020141f11bc11319ee6f0ecd2628a287c14997ffaff02484eb54bb17d0ecf",
@@ -11675,7 +11800,7 @@
  "spell|Spell Compendium|Vitriolic Sphere": {
   "sha256": "506235ed3977785e0085ed4322f3d10d17c376c304aaa2675a043c80cc7584a6",
   "spell_level": 5,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: damage over time on every creature in an area"
  },
  "spell|Spell Compendium|Voice Of The Dragon": {
   "sha256": "5e37e7538d2b09349420e64c05237257a4c948c28273aa0c35478a37d28f64b0",
@@ -11904,7 +12029,7 @@
  "spell|Spell Compendium|Winter’S Embrace": {
   "sha256": "a75df39483eee76ff9e8e00d4ab44f41d0b207ee584b9bfa12ad29e84928d108",
   "spell_level": 2,
-  "gap": "needs primitive: damage on later rounds"
+  "gap": "needs primitive: save each round against that round's damage"
  },
  "spell|Spell Compendium|Wither Limb": {
   "sha256": "05e1b78ab8bbab142ac4865f8f90dc5767186a7722306e8711384ccd562f2507",

@@ -472,7 +472,7 @@
   "sha256": "b6834ae4611d5e34f67df7d30f2b207af64911d8d7c03a6ba281451f7760d19e"
  },
  "mystery|Tome of Magic (Shadow Magic)|Black Fire": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: damage over time on every creature in an area",
   "sha256": "d0a86e7ff8ae54eb947d0a46da71a7e4404f768864d88a87eb4653b6b8f0d508"
  },
  "mystery|Tome of Magic (Shadow Magic)|Bolster": {
@@ -820,7 +820,7 @@
   "sha256": "d60e525974703d3b729b92d682ac4015675bb1c0ea081d649429a7c44b7f33d9"
  },
  "power|Complete Psionic|Energy Emanation": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: damage over time on every creature in an area",
   "sha256": "4a9ced6579a69ecefa32c694e2f4f250ad3a810b3d5339ace106fef5a5ec00e7"
  },
  "power|Complete Psionic|Energy Manipulation": {
@@ -2392,7 +2392,7 @@
   "sha256": "10e15b9ec46b52eb4552829cf6b3c44291cfd80f7d51d89d461ad2fa7a11a7cd"
  },
  "utterance|Tome of Magic (Truename Magic)|Energy Vortex": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: damage over time on every creature in an area",
   "sha256": "9b43926dcd97716225ef4fb4242f37aa3fd10a1e8148646fd9917b958c596830"
  },
  "utterance|Tome of Magic (Truename Magic)|Essence of Lifespark": {
@@ -2540,27 +2540,27 @@
   "sha256": "b3f3b89891fac5e659d3180ab0f50d77d9b7ee156d85ac96fea2d8db987fd688"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Critical": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: healing that repeats each round",
   "sha256": "9cdff76d7bc17f0c6eab0335908e27ed9e607582c0dc31e64cecbe7e20625767"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Greater": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: healing that repeats each round",
   "sha256": "ad0bb1523e8dde0061ee55a0e4324de919e2fcfa87d52bd6cbac7a0078bc5293"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Lesser": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: healing that repeats each round",
   "sha256": "b85a605aeecb0a7de0d1f56d39c3220a9b0c90ea9970dc73417e2b95be4984f3"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Minor": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: healing that repeats each round",
   "sha256": "d380b901bc289cdde0a8428debdcc19f8ebf8ce09b5cf4b32302edeb8d2cb347"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Moderate": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: healing that repeats each round",
   "sha256": "04ca8a8422a24158d6115812419f59aef7c7749a33ca10473ab8a2441f8f5843"
  },
  "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Potent": {
-  "gap": "needs primitive: damage that repeats each round",
+  "gap": "needs primitive: healing that repeats each round",
   "sha256": "7290bfedc7830a39dffe8bc73131b358f078f637782d4a1e0182bd178ed8d06e"
  },
  "vestige|Tome of Magic (Pact Magic)|Acererak": {

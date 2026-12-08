@@ -2,6 +2,7 @@
 Authority: Talent Catalog 37ce821484b081d3ab92fb245a10f9a1. Definitions are inputs.
 """
 
+import contextlib
 from copy import deepcopy
 from dataclasses import asdict
 import hashlib
@@ -652,6 +653,7 @@ OPS = {
     "summon",
     "dismiss",
     "area",
+    "dot",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
           "only", "except", "by_type"}
@@ -704,6 +706,8 @@ def type_matches(record, m):
 EXTRA = {
     "summon": {"duration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse"},
+    # Damage over time (Turn.afflict, Turn.dot_tick).
+    "dot": {"value", "kind", "rounds", "now", "saved_rounds", "ends", "group"},
     "dismiss": {"rule", "range"},
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
@@ -867,6 +871,38 @@ def validate_area(e, pools, depth):
         validate_effect(sub, pools, depth + 1)
 
 
+DOT_SAVES = ("fort", "ref", "will")
+
+
+def validate_dot(e):
+    """Damage over time: ``value`` of ``kind`` dealt at the start of each of
+    the target's turns for ``rounds`` turns (PRC8 nw_s0_acidarrow.nss:96-148,
+    OpenTemple D20ActionSystem.cs:3505-3510 with SpellEffectCallbacks.cs:4681).
+    ``now`` deals one packet on application (OpenTemple SpellEffects.cs:3249,
+    AcidDamage at ConditionAdd). ``saved_rounds`` is the duration a successful
+    application save leaves (the save is partial, not negating). ``ends``
+    {"save", "dc"} is a save each tick, before the damage, that ends the effect
+    on a success (pcgen-rsrd psionics/rsrd_spells.lst:378); without ``rounds``
+    only that save ends it."""
+    amount(e["value"])
+    require(isinstance(e.get("kind"), str) and e["kind"], "damage over time requires a type")
+    require(e.get("target") == "other", "damage over time requires an opponent")
+    require(not e.get("half"), "damage over time cannot be halved")
+    require("rounds" in e or "ends" in e, "damage over time requires rounds or an ending save")
+    if "rounds" in e:
+        integer(e["rounds"], 0)
+    require(type(e.get("now", False)) is bool, "now must be boolean")
+    if "saved_rounds" in e:
+        require("save" in e and "rounds" in e, "saved_rounds requires a save and rounds")
+        integer(e["saved_rounds"], 0, e["rounds"])
+    if "ends" in e:
+        ends = e["ends"]
+        require(isinstance(ends, dict) and set(ends) == {"save", "dc"}
+                and ends["save"] in DOT_SAVES, "invalid ending save")
+        integer(ends["dc"])
+    require(isinstance(e.get("group", "dot"), str) and e.get("group", "dot"), "invalid group")
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
@@ -1017,6 +1053,8 @@ def validate_effect(e, pools, depth=0):
         )
     if op == "remove":
         require(bool(e["group"]), "missing group")
+    if op == "dot":
+        validate_dot(e)
     if op == "mod":
         require(isinstance(e["stat"], str) and modifier_stat(e["stat"]), "unknown modifier")
         if e["stat"] in ABILITY_SET:
@@ -2777,6 +2815,9 @@ class Turn:
             if not f.d20_success(x, x + e["cl"], sr, False):
                 return
         saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
+        if op == "dot":
+            self.afflict(i, j, e, bool(saved))
+            return
         if op == "adapt":
             if saved:
                 self.u[i]["mods"].append(
@@ -2886,6 +2927,62 @@ class Turn:
                 u["mods"].append(record)
             self.sync_scores(j)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
+
+    def afflict(self, i, j, e, saved):
+        """Damage over time on j. A successful save negates it, or leaves
+        ``saved_rounds``. One record per group: a second application replaces
+        the first, as an unstacked modifier does."""
+        rounds = e.get("rounds")
+        if saved:
+            if "saved_rounds" not in e:
+                return
+            rounds = e["saved_rounds"]
+        group = e.get("group", "dot")
+        record = dict(group=group, kind=e["kind"], left=rounds, source=i, value=e["value"])
+        if "ends" in e:
+            # Keys in sorted order: the kernel's records print the same.
+            record = dict(ends=dict(dc=e["ends"]["dc"], save=e["ends"]["save"]), **record)
+        dots = [r for r in self.u[j].get("dots", []) if r["group"] != group]
+        if rounds is None or rounds > 0:
+            dots.append(record)
+        if dots:
+            self.u[j]["dots"] = dots
+        else:
+            self.u[j].pop("dots", None)
+        self.events.append(dict(actor=i, target=j, effect="dot", group=group, rounds=rounds))
+        if e.get("now"):
+            self.effect(i, dict(op="energy", target="other", value=e["value"], kind=e["kind"]))
+
+    def paired(self, i, j):
+        """Bind i and j as each other's opponent for a damage-over-time tick."""
+        return contextlib.nullcontext()
+
+    def dot_tick(self, j):
+        """Start of j's turn: each damage-over-time record, in order, rolls its
+        ending save, then deals its packet as the source's energy and counts
+        down. Nothing ticks once the fight is over."""
+        dots = self.u[j].pop("dots", [])
+        keep = []
+        for record in dots:
+            if self.done() or not self.present(j):
+                keep.append(record)
+                continue
+            source = record["source"]
+            with self.paired(source, j):
+                ends = record.get("ends")
+                if ends and self.save(j, ends["save"], ends["dc"]):
+                    self.events.append(dict(actor=j, dot_ended=record["group"]))
+                    continue
+                left = record["left"]
+                left = None if left is None else left - 1
+                self.events.append(dict(actor=j, dot=record["group"], source=source, left=left))
+                self.effect(source, dict(op="energy", target="other", value=record["value"],
+                                         kind=record["kind"]))
+            if left is None or left > 0:
+                keep.append(dict(record, left=left))
+        keep += self.u[j].pop("dots", [])
+        if keep:
+            self.u[j]["dots"] = keep
 
     def creature_type_gate(self, j, e):
         """only / except / by_type against creature j: (go on, replacement)."""
@@ -3699,6 +3796,7 @@ class Turn:
                     self.effect(i, hold["pulse"])
                 else:
                     self.effect(i, hold["pulse"])
+            self.dot_tick(i)
             if not skipped and not self.done():
                 spent_main = self.prepare_action(plan)
                 desired = plan.get("form", self.form(i).get("auto"))
