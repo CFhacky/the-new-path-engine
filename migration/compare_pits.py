@@ -1,4 +1,11 @@
-"""Require complete Python/native equality for the scoped pit fixtures."""
+"""Require complete Python/native equality for the scoped pit fixtures.
+
+A transition-level check: each fight runs on the Python roster resolver
+(``pit.fight(kernel=False)``, the reference), once alone and once with its
+scheduler and critical transitions answered by the kernel, and the two must be
+equal. Whole kernel turns (the default step) are compared with the reference by
+``migration/release_check.py`` and ``tests/test_native_seeded.py``.
+"""
 
 import argparse, sys, json
 from collections import Counter
@@ -47,7 +54,7 @@ def run(exe, count, weapon_disarm=False):
         cards = pit.prepare(mode, "default", weapon_disarm=weapon_disarm)
 
         def fight(seed):
-            return pit.fight(cards, mode, "default", 5, seed)
+            return pit.fight(cards, mode, "default", 5, seed, kernel=False)
 
         wins, monk = Counter(), Counter()
         checkpoints = 0

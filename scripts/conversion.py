@@ -204,18 +204,21 @@ def compile_row(edition, row, overlay=None):
 def first_turn(reports, actors, seed=0, scoped=True, plan=None, step=None):
     """Start the roster and take its first turn: ``(state, next_state, log)``.
 
-    ``step`` defaults to ``roster.step``; pass the kernel turn to run it on
-    the Rust kernel. Raises ValueError when a sheet is not ready.
+    ``step`` defaults to the kernel turn (``kernel_bridge.default_step``),
+    which fails closed without a kernel executable and raises
+    ``kernel_bridge.Unsupported`` outside the kernel's slice; pass
+    ``step=roster.step`` for the explicit Python rollback. Raises ValueError
+    when a sheet is not ready.
     """
     if __package__:
-        from . import roster
+        from . import kernel_bridge, roster
     else:
-        import roster
+        import kernel_bridge, roster
     for r in reports:
         if not r["ready"]:
             raise ValueError("unresolved sheet " + str(r["errors"]))
     state = roster.start(copy.deepcopy(reports), actors, seed, scoped=scoped)
-    after, log = (step or roster.step)(copy.deepcopy(state), plan or {})
+    after, log = (step or kernel_bridge.default_step)(copy.deepcopy(state), plan or {})
     return state, after, log
 
 

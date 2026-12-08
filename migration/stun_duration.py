@@ -1,4 +1,10 @@
-"""Compare the ruled stun duration with the unratified alternative."""
+"""Compare the ruled stun duration with the unratified alternative.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 import sys
 from collections import Counter
@@ -31,7 +37,7 @@ def run():
                 adaptive=True,
                 trace=True,
                 revision=2,
-                stun_duration=mode,
+                stun_duration=mode, kernel=False
             )
             outcomes.append(state["winner"])
             tally[state["winner"]] += 1

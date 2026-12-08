@@ -27,7 +27,7 @@ TRACE, INITIAL = None, None
 
 def setUpModule():
     global TRACE, INITIAL
-    TRACE, _, INITIAL = cl.sample(extra=cl.SAMPLE_REJECTIONS)
+    TRACE, _, INITIAL = cl.sample(extra=cl.SAMPLE_REJECTIONS, step=cl.r.step)
 
 
 def events(trace):
@@ -96,16 +96,16 @@ class Replay(unittest.TestCase):
     def test_recorded_dice_replay_every_event(self):
         records = sum(len(a["events"]) for a in TRACE["attempts"] if a["kind"] == "turn")
         self.assertEqual(
-            cl.replay(TRACE, INITIAL),
+            cl.replay(TRACE, INITIAL, step=cl.r.step),
             dict(diverged=False, events=records, cursor=len(TRACE["tape"])),
         )
 
     def test_live_seed_replays_from_its_retained_dice(self):
         setup = dict(cl.SAMPLE, seed=cl.live_seed())
         trace, _, initial = cl.record(
-            cl.pit_state(setup), cl.pit_planner(setup["mode"], 4), setup=setup
+            cl.pit_state(setup), cl.pit_planner(setup["mode"], 4), setup=setup, step=cl.r.step
         )
-        self.assertFalse(cl.replay(trace, initial)["diverged"])
+        self.assertFalse(cl.replay(trace, initial, step=cl.r.step)["diverged"])
 
     def first_attack(self):
         for k, a in enumerate(TRACE["attempts"]):
@@ -119,7 +119,7 @@ class Replay(unittest.TestCase):
         bad = copy.deepcopy(TRACE)
         n, v = bad["tape"][x["cursor"]]
         bad["tape"][x["cursor"]] = [n, v % n + 1]
-        result = cl.replay(bad, INITIAL)
+        result = cl.replay(bad, INITIAL, step=cl.r.step)
         self.assertTrue(result["diverged"])
         self.assertEqual((result["attempt"], result["cursor"]), (k, x["cursor"]))
         self.assertEqual(result["path"][0], "dice")
@@ -144,11 +144,11 @@ class Replay(unittest.TestCase):
     def test_surplus_die_and_changed_rejection_diverge(self):
         bad = copy.deepcopy(TRACE)
         bad["tape"].append([20, 3])
-        self.assertEqual(cl.replay(bad, INITIAL)["error"], f"unused dice at {len(TRACE['tape'])}")
+        self.assertEqual(cl.replay(bad, INITIAL, step=cl.r.step)["error"], f"unused dice at {len(TRACE['tape'])}")
         bad = copy.deepcopy(TRACE)
         costly = [a for a in bad["attempts"] if a["kind"] == "rejected"][1]
         costly["dice_drawn_in_discarded_copy"][1][1] = 1
-        result = cl.replay(bad, INITIAL)
+        result = cl.replay(bad, INITIAL, step=cl.r.step)
         self.assertTrue(result["diverged"])
         self.assertEqual(result["cursor"], 0)
 
@@ -157,7 +157,7 @@ class Replay(unittest.TestCase):
             with self.subTest(stem):
                 trace = json.loads((SAMPLE / f"{stem}.trace.json").read_text(encoding="utf8"))
                 build = cl.BUILDERS[trace["setup"]["fixture"]]
-                self.assertFalse(cl.replay(trace, build(trace["setup"]))["diverged"])
+                self.assertFalse(cl.replay(trace, build(trace["setup"]), step=cl.r.step)["diverged"])
                 command = f"python scripts/combat_log.py verify migration/combat_log/{stem}.trace.json"
                 self.assertEqual(
                     (SAMPLE / f"{stem}.md").read_text(encoding="utf8"),

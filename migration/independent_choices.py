@@ -17,7 +17,9 @@ audit then records the following for each actor:
   success on Arik's form and on Arik's next main decision;
 * each Wall of Blades replacement against the AC of the attack it guarded.
 
-It never changes a sheet, a policy or a rule. Usage, from the repository root:
+It never changes a sheet, a policy or a rule. Reference run: the bouts step
+the Python roster resolver (``roster.Turn.run``), the rollback reference, not
+the default kernel turn. Usage, from the repository root:
 
     python migration/independent_choices.py --count 24 --start 5000
 """

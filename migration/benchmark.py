@@ -1,4 +1,10 @@
-"""Reproducible simulation baseline. Excludes imports, compilation and report rendering."""
+"""Reproducible simulation baseline. Excludes imports, compilation and report rendering.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 import argparse, cProfile, hashlib, json, platform, pstats, statistics, sys, time
 from pathlib import Path
@@ -13,7 +19,7 @@ def run(mode, count, repeats):
     def sample():
         rows = []
         for seed in range(count):
-            state, log = pit.fight(sheets, mode, "default", 5, seed)
+            state, log = pit.fight(sheets, mode, "default", 5, seed, kernel=False)
             rows.append(
                 [
                     state["winner"],

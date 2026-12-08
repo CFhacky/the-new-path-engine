@@ -1,4 +1,10 @@
-"""Generate a reproducible Phase 4 inventory from the actual compiled pit sheets."""
+"""Generate a reproducible Phase 4 inventory from the actual compiled pit sheets.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 from pathlib import Path
 from collections import Counter
@@ -73,7 +79,7 @@ def observations(cards):
     counts = [{name: Counter() for name in report["rules"]} for report in cards]
     for seed in range(5000, 5025):
         _, logs = pit.fight(
-            cards, "measured", "default", 5, seed, adaptive=True, trace=True, revision=2
+            cards, "measured", "default", 5, seed, adaptive=True, trace=True, revision=2, kernel=False
         )
         for turn in logs:
             for event in turn["events"]:

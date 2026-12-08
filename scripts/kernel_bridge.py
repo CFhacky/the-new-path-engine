@@ -1,7 +1,19 @@
-"""Scoped scheduler selection for simulations and archived replays."""
+"""Scoped scheduler selection for simulations and archived replays.
 
+The kernel turn is the default step. ``session`` opens the release kernel
+(``native/target/release/new-path-kernel[.exe]``, or the executable named by
+``NEW_PATH_KERNEL``) and ``default_step`` runs one roster turn on it. Both
+fail closed with ``KernelMissing`` when there is no executable: nothing falls
+back to the Python roster silently. The Python roster (``roster.step``) stays
+the reference, reached only by an explicit rollback (``--python`` on the
+command lines, ``kernel=False`` or ``step=roster.step`` in code).
+"""
+
+from collections import Counter
 import itertools
 import json
+import os
+from pathlib import Path
 import subprocess
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -13,6 +25,76 @@ else:
 
 start = initiative.start
 _backend = ContextVar("scheduler", default=None)
+# A Counter receiving the transitions of every kernel turn (``counting``).
+_counting = ContextVar("kernel transition counts", default=None)
+
+KERNEL_ENV = "NEW_PATH_KERNEL"
+NATIVE = Path(__file__).resolve().parents[1] / "native"
+RELEASE = NATIVE / "target" / "release" / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
+ROLLBACK = "pass --python (or step=roster.step) for the Python reference rollback"
+
+
+class KernelMissing(FileNotFoundError):
+    """No kernel executable where the default step looks for one.
+
+    The default step fails closed: it never falls back to the Python roster."""
+
+
+def executable(path=None, build=False):
+    """The kernel executable: ``path``, else ``$NEW_PATH_KERNEL``, else the release build.
+
+    With ``build`` a missing release build is built first
+    (``cargo build --locked --release``). Raises ``KernelMissing`` when there
+    is still no executable."""
+    if path is not None:
+        chosen = Path(path)
+    elif os.environ.get(KERNEL_ENV):
+        chosen = Path(os.environ[KERNEL_ENV])
+    else:
+        chosen = RELEASE
+        if build and not chosen.is_file():
+            subprocess.run(["cargo", "build", "--locked", "--release"], cwd=NATIVE, check=True)
+    if not chosen.is_file():
+        raise KernelMissing(
+            f"no kernel executable at {chosen}: build it with "
+            f"`cd native && cargo build --locked --release` or set {KERNEL_ENV}; {ROLLBACK}"
+        )
+    return chosen.resolve()
+
+
+@contextmanager
+def session(scope="simulation", path=None, build=False):
+    """The kernel for the default step.
+
+    Reuses the kernel already open in this context (``native``); otherwise
+    opens ``executable(path, build)`` for the block. Fails closed with
+    ``KernelMissing``."""
+    if _backend.get() is not None and path is None:
+        yield
+        return
+    with native(executable(path, build), scope):
+        yield
+
+
+def default_step(state, plan=None):
+    """One roster turn on the kernel: ``roster.step``'s contract.
+
+    Uses the open kernel session, or opens one for this turn alone. Raises
+    ``KernelMissing`` without a kernel and ``Unsupported`` outside the
+    kernel's slice; it never falls back to the Python roster."""
+    with session():
+        return turn(state, plan)
+
+
+@contextmanager
+def counting():
+    """A Counter of the kernel transitions every kernel turn in the block used."""
+    seen = Counter()
+    token = _counting.set(seen)
+    try:
+        yield seen
+    finally:
+        _counting.reset(token)
 
 
 @contextmanager
@@ -134,6 +216,12 @@ _ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "phys
 _MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry"))
 # combat_log prints a strike's defense options in the reference's order.
 _DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
+# roster.Turn.begin_effects queues a sustained spell in one key order.
+_ONGOING = dict.fromkeys(("name", "target", "left"))
+# and records its spell resistance roll in one key order.
+_SPELL = dict.fromkeys(("actor", "spell", "roll", "cl", "sr"))
+# abilities.Turn.fire builds a choice record (trace_choices) in this order.
+_DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
 
 
 class _Every(list):
@@ -150,8 +238,53 @@ class _Every(list):
         return self.item
 
 
-def _reference(state, plan):
-    """The input state, extended with templates for records a turn may add."""
+def _unit_reference(u, added):
+    """A unit's key order after a turn. roster.Turn.start_effects pops the
+    acting unit's ongoing spells and adds the survivors back last, after the
+    keys it ``added`` (bind's dreams); ``added`` is None for any other unit,
+    and for an actor that never reached it (absent)."""
+    if not isinstance(u, dict):
+        return u
+    if isinstance(u.get("mods"), list):
+        u = dict(u, mods=_Every(_MOD))
+    if added is not None:
+        u = {k: v for k, v in u.items() if k != "ongoing"}
+    # roster.Turn.bind creates dreams, then dream.
+    u = dict(u, dreams=u.get("dreams"), dream=u.get("dream"))
+    if added is not None:
+        u.update((k, None) for k in added if k not in u)
+    return dict(u, ongoing=_Every(_ONGOING))
+
+
+def _key_order(state):
+    """The mapping orders roster reads and the kernel's sorted maps lose.
+
+    roster.Turn walks ``summons`` in insertion order (which pending creature
+    a casting takes, arrivals, Concentration) and summons with the sheet's
+    first summoning rule. None when the state has no summons; the kernel
+    checks what it is sent.
+    """
+    if not isinstance(state, dict) or not isinstance(state.get("summons"), dict):
+        return None
+    order = {"summons": list(state["summons"])}
+    sheets = state.get("sheets")
+    if isinstance(sheets, list) and all(
+        isinstance(x, dict) and isinstance(x.get("rules"), dict) for x in sheets
+    ):
+        order["summon_rules"] = [
+            [
+                name for name, rule in x["rules"].items()
+                if isinstance(rule, dict) and isinstance(rule.get("effects"), list)
+                and any(isinstance(e, dict) and e.get("op") == "summon" for e in rule["effects"])
+            ]
+            for x in sheets
+        ]
+    return order
+
+
+def _reference(state, plan, started=None):
+    """The input state, extended with templates for records a turn may add.
+    ``started`` is the kernel's record of the turn-start effects, or None."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
     held.update(state.get("held") or {})
@@ -163,24 +296,27 @@ def _reference(state, plan):
     activity.update(state.get("activity") or {})
     units = state.get("units")
     if isinstance(units, list):
-        extra["units"] = [
-            dict(u, mods=_Every(_MOD)) if isinstance(u, dict) and isinstance(u.get("mods"), list) else u
-            for u in units
-        ]
+        actor = (started or {}).get("actor")
+        extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None)
+                          for k, u in enumerate(units)]
     return dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
                 **extra)
 
 
-def _events_like(value, plan):
+def _events_like(value, plan, state=None):
     """Order each declared Ready inside events as the declaration orders it,
-    and each strike's defense options as the reference prints them."""
+    each strike's defense options as the reference prints them, and each
+    choice record (``trace_choices``) as ``abilities.Turn.fire`` builds it."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     if isinstance(value, dict):
         if isinstance(value.get("events"), list):
-            value["events"] = [_events_like(e, plan) for e in value["events"]]
+            value["events"] = [_events_like(e, plan, state) for e in value["events"]]
         if isinstance(value.get("ready"), dict):
             value["ready"] = _like(value["ready"], ready)
         _defense_like(value)
+        value = _decision_like(value, state)
+        if "spell" in value and "roll" in value:
+            return _like(value, _SPELL)
     return value
 
 
@@ -189,6 +325,30 @@ def _defense_like(event):
     options = event.get("defense_options")
     if isinstance(options, dict) and "dodge_basis" in options:
         event["defense_options"] = _like(options, _DEFENSE)
+
+
+def _decision_like(event, state):
+    """A choice record in the reference's order.
+
+    ``abilities.Turn.fire`` lists ``rejected`` in the actor's policy order
+    (the card's ``policy``, else the sheet's rule order) and ``reasons`` in
+    ``legal`` order (``tactics.select`` ranks the legal choices in turn);
+    ``combat_log.markdown`` prints ``rejected`` in that order."""
+    if not (isinstance(event, dict) and "decision" in event and "legal" in event):
+        return event
+    event = _like(event, _DECISION)
+    sheets = state.get("sheets") if isinstance(state, dict) else None
+    actor = event.get("actor")
+    sheet = (sheets[actor] if isinstance(sheets, list) and isinstance(actor, int)
+             and 0 <= actor < len(sheets) and isinstance(sheets[actor], dict) else {})
+    rules = sheet.get("rules") if isinstance(sheet.get("rules"), dict) else {}
+    card = sheet.get("card") if isinstance(sheet.get("card"), dict) else {}
+    policy = card.get("policy", list(rules))
+    if isinstance(event.get("rejected"), dict) and isinstance(policy, list):
+        event["rejected"] = _like(event["rejected"], dict.fromkeys(policy))
+    if isinstance(event.get("reasons"), dict) and isinstance(event.get("legal"), list):
+        event["reasons"] = _like(event["reasons"], dict.fromkeys(event["legal"]))
+    return event
 
 
 def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
@@ -238,11 +398,13 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             keep = ', "keep_sheets": ' + json.dumps(token)
     texts = {k: json.dumps(v) for k, v in state.items()
              if not (keep and "kept_sheets" in keep and k == "sheets")} if isinstance(state, dict) else None
+    order = _key_order(state)
     if texts is None or not all(isinstance(k, str) for k in texts):
         if keep:
             raise ValueError("shared_sheets needs a state mapping with string keys")
         request = dict(version=1, scope=scope,
-                       turn=dict(state=state, plan=plan or {}, checkpoints=sink is not None))
+                       turn=dict(state=state, plan=plan or {}, checkpoints=sink is not None,
+                                 **({"key_order": order} if order else {})))
         line, texts = json.dumps(request), None
     else:
         line = "".join((
@@ -250,7 +412,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             ", ".join(f"{json.dumps(k)}: {v}" for k, v in texts.items()),
             '}, "plan": ', json.dumps(plan or {}),
             ', "checkpoints": ', "true" if sink is not None else "false",
-            ', "echo_static": false', keep or "", '}}',
+            ', "echo_static": false', keep or "",
+            ', "key_order": ' + json.dumps(order) if order else "", '}}',
         ))
     print(line, file=proc.stdin, flush=True)
     reply = json.loads(proc.stdout.readline())
@@ -260,18 +423,27 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
         raise Unsupported(reply["unsupported"])
     if counts is not None:
         counts.update(reply.get("transitions", {}))
+    if _counting.get() is not None:
+        _counting.get().update(reply.get("transitions", {}))
     plan = plan or {}
     if sink is not None:
         if "initial" not in sink:
             sink["initial"] = event_trace.frozen(state)
         if ordered:
             # event_trace.Events.record snapshots the units last.
-            reference = _reference(state, plan)
-            snapshot = {k: v for k, v in reference.items() if k != "units"}
-            snapshot["units"] = reference.get("units")
-            for point in reply["checkpoints"]:
-                point["state"] = _like(point["state"], snapshot)
-                point["payload"] = _events_like(point["payload"], plan)
+            # Checkpoints before start_effects keep the unit's ongoing key
+            # where it was; from it on, the acting unit's ongoing is last.
+            started = (reply.get("started") or {}).get("checkpoint")
+            snapshots = []
+            for begun in (None, reply.get("started")):
+                reference = _reference(state, plan, begun)
+                snapshot = {k: v for k, v in reference.items() if k != "units"}
+                snapshot["units"] = reference.get("units")
+                snapshots.append(snapshot)
+            for n, point in enumerate(reply["checkpoints"]):
+                after_start = started is not None and n >= started
+                point["state"] = _like(point["state"], snapshots[after_start])
+                point["payload"] = _events_like(point["payload"], plan, state)
         else:
             # combat_log.mod_text prints a modifier's keys in order, and
             # the defense options print as a mapping.
@@ -279,6 +451,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                 payload = point.get("payload")
                 if isinstance(payload, dict):
                     _defense_like(payload)
+                    # combat_log.markdown prints the rejected choices in order.
+                    point["payload"] = _decision_like(payload, state)
                 for unit in point["state"].get("units") or ():
                     mods = unit.get("mods") if isinstance(unit, dict) else None
                     if isinstance(mods, list):
@@ -297,11 +471,20 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
                     after[k] = state["sheets"]
                 elif k in texts:
                     after[k] = json.loads(texts[k])
+        # The summons mapping's order is data to roster (which pending
+        # creature a casting takes, arrivals, Concentration) and _key_order
+        # sends it back on the next turn: keep the caller's order, not the
+        # kernel's sorted echo. A turn never adds or removes a record.
+        if (isinstance(state, dict) and isinstance(state.get("summons"), dict)
+                and isinstance(after.get("summons"), dict)):
+            echoed = after["summons"]
+            after["summons"] = {k: echoed[k] for k in state["summons"] if k in echoed}
+            after["summons"].update((k, v) for k, v in echoed.items() if k not in after["summons"])
         for event in reply["log"].get("events") or ():
             if isinstance(event, dict):
                 _defense_like(event)
         return after, reply["log"]
-    reference = _reference(state, plan)
+    reference = _reference(state, plan, reply.get("started"))
     after = _like(reply["state"], reference)
     if texts is not None:
         static = {k: json.loads(texts[k]) for k in _STATIC if k in texts and not (keep and k == "sheets")}
@@ -309,7 +492,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             static["sheets"] = state["sheets"]
         after = {k: static[k] if k in static else after[k]
                  for k in [*reference, *after] if k in static or k in after}
-    return after, _events_like(reply["log"], plan)
+    return after, _events_like(reply["log"], plan, state)
 
 
 # The sheets each kernel process keeps (kernel_bridge.turn shared_sheets):

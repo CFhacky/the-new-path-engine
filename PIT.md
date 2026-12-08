@@ -73,6 +73,8 @@ Run from the repository root with Python 3.12. Supply fresh output directories. 
     python examples/characters/pit.py example --cases measured:default:5 --seed 2 --count 1
     python -m unittest discover -s tests
 
+The fights run on the Rust kernel turn by default and fail closed without the release kernel (`cd native && cargo build --locked --release`, or `NEW_PATH_KERNEL`); `--python` is the explicit rollback to the Python roster resolver.
+
 Each case records the sheets, starting actors, per-seed results and the first full event trace for each observed winner/disarm combination. Reproduce any other trace with its case, seed, critical setting and count one. The optional source directory accepts the prior open and sovereignty compiled pairs and their embedded source documents and overlays. Comparing the document-derived and repository inputs reproduced all 28,000 baseline and sweep records and their retained examples.
 
 Preparation codes use P for Pearl or D for Punishing, followed by four letters. W is Wall, F Focus, G Greater Insightful, S Surge, M Moment, Q Quicksilver and I Insightful. The remaining named baseline cases cover reserve retrieval, an initial control attempt, the alternative stance, a 30-foot mobile start and alternative Will defenses. All tallies are hypothetical.

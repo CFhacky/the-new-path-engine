@@ -2258,7 +2258,14 @@ def step(state, plan=None):
     return new, log
 
 
-def run(path, rounds, seed, scoped):
+def run(path, rounds, seed, scoped, *, python=False):
+    """Run a manifest to a winner or the round limit: ``dict(events, final)``.
+
+    Every turn runs on the Rust kernel turn (``kernel_bridge.turn``) in a
+    kernel session; a missing kernel raises ``kernel_bridge.KernelMissing``
+    and a state outside the kernel's slice raises
+    ``kernel_bridge.Unsupported``, with no Python fallback. ``python=True``
+    is the explicit rollback to the Python roster resolver."""
     require(rounds > 0, "positive round limit required")
     data = json.loads(path.read_text(encoding="utf8"))
     actors = data["actors"]
@@ -2324,25 +2331,53 @@ def run(path, rounds, seed, scoped):
         state["trace_choices"] = True
     history = []
     plans = data.get("plans", {})
-    for _ in range(rounds * len(actors)):
-        turn = Turn(state)
-        if turn.round > rounds:
-            break
-        plan = plans.get(str(turn.round), {}).get(turn.ids[turn.i], {})
-        history.append(turn.run(plan))
-        if state["winner"] is not None:
-            break
+    if python:
+        for _ in range(rounds * len(actors)):
+            turn = Turn(state)
+            if turn.round > rounds:
+                break
+            plan = plans.get(str(turn.round), {}).get(turn.ids[turn.i], {})
+            history.append(turn.run(plan))
+            if state["winner"] is not None:
+                break
+        return dict(events=history, final=state)
+    with clock.session():
+        for _ in range(rounds * len(actors)):
+            number, actor = upcoming(state)
+            if number > rounds:
+                break
+            plan = plans.get(str(number), {}).get(actor, {})
+            state, log = clock.turn(state, plan, shared_sheets=True)
+            history.append(log)
+            if state["winner"] is not None:
+                break
     return dict(events=history, final=state)
 
 
-if __name__ == "__main__":
+def upcoming(state):
+    """``(round, actor id)`` of the turn ``Turn(state)`` would run."""
+    timeline = state.get("timeline")
+    if timeline:
+        return timeline["round"], timeline["pending"][0]
+    i = state["order"][state["index"] % len(state["order"])]
+    return 1 + state["index"] // len(state["units"]), state["actors"][i]["id"]
+
+
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest", type=Path)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--rounds", type=int, default=60)
     p.add_argument("--scoped", action="store_true")
+    p.add_argument("--python", action="store_true",
+                   help="rollback: run the Python roster resolver instead of the kernel turn")
     p.add_argument("-o", type=Path, required=True)
-    args = p.parse_args()
-    result = run(args.manifest, args.rounds, args.seed, args.scoped)
+    args = p.parse_args(argv)
+    result = run(args.manifest, args.rounds, args.seed, args.scoped, python=args.python)
     with args.o.open("x", encoding="utf8") as stream:
         json.dump(result, stream, indent=2)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

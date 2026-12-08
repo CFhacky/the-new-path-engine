@@ -38,7 +38,7 @@ def dumps(x):
 
 def until_first_turn(compiled, seed):
     """Every turn up to the translated actor's first: [(state, plan, next, log)]."""
-    state, after, log = conversion.first_turn([compiled, HOB], ACTORS, seed)
+    state, after, log = conversion.first_turn([compiled, HOB], ACTORS, seed, step=r.step)
     turns = [(state, after, log)]
     while log["actor"] != 0 and after["winner"] is None:
         state = after
@@ -223,7 +223,7 @@ class Gurps4Native(unittest.TestCase):
 
     def test_roster_refuses_the_unreviewed_sheet(self):
         with self.assertRaisesRegex(ValueError, "unresolved sheet"):
-            conversion.first_turn([self.compiled, HOB], ACTORS)
+            conversion.first_turn([self.compiled, HOB], ACTORS, step=r.step)
         with self.assertRaises(ValueError):
             r.start([self.compiled, HOB], ACTORS, 0, scoped=True)
 
@@ -309,7 +309,7 @@ class PreparedParty(unittest.TestCase):
             # The prepared cards reload and take a first turn.
             cards = [characters.load(out / (x["id"] + ".json")) for x in index]
             _, after, log = conversion.first_turn(
-                cards, [dict(ACTORS[0]), dict(ACTORS[1], id="R")], 0
+                cards, [dict(ACTORS[0]), dict(ACTORS[1], id="R")], 0, step=r.step
             )
             self.assertFalse(log["skipped"])
             self.assertTrue(

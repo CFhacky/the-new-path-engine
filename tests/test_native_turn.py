@@ -192,7 +192,7 @@ class KernelTurn(unittest.TestCase):
             self.assertTrue(b[1], plan)
         # The recorded attempts agree too: no dice, no changes kept.
         for plan in plans:
-            a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+            a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
             with self.native():
                 b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
             self.assertIsNone(difference(a, b), plan)
@@ -243,10 +243,15 @@ class KernelTurn(unittest.TestCase):
         cases = [
             # The reference refuses with an interpreter-specific message.
             (state, {"move": [5, 0]}, "route point other than three numbers"),
-            (dict(state, zones=[]), {}, "state key zones"),
             # Without a tape the kernel rolls the reference's seeded dice
             # (test_native_seeded); a tape that is not a list is refused.
             (dict(state, tape={}), {}, "dice without a retained tape"),
+            # roster.start's shape: two or more creatures, one sheet, unit
+            # and order slot each, the order a permutation of them.
+            (dict(state, actors=state["actors"][:1], units=state["units"][:1],
+                  sheets=state["sheets"][:1], order=[0]), {}, "roster shape"),
+            (dict(state, order=[0, 0]), {}, "roster shape"),
+            (dict(state, order=[1]), {}, "roster shape"),
         ]
         with self.native():
             for s, plan, why in cases:
@@ -395,7 +400,7 @@ class KernelInterrupt(unittest.TestCase):
         for scene, (setup, plans) in SCENES.items():
             for seed in range(16):
                 setup_seed = dict(setup, seed=seed)
-                trace, _, _ = cl.record(build(setup_seed), planner(plans), setup=setup_seed)
+                trace, _, _ = cl.record(build(setup_seed), planner(plans), setup=setup_seed, step=cl.r.step)
                 with self.subTest(scene=scene, seed=seed), self.native():
                     try:
                         check = cl.replay(trace, build(setup_seed), step=bridge.turn)
@@ -646,7 +651,7 @@ class KernelSpellInterruption(unittest.TestCase):
                 self.assertEqual(expected, (why, True))
                 with self.native():
                     self.assertEqual(refusal(bridge.turn, state, plan), expected)
-                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
                 with self.native():
                     b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
                 self.assertIsNone(difference(a, b), plan)
@@ -724,7 +729,7 @@ class KernelSpellInterruption(unittest.TestCase):
         for scene, plans in scenes.items():
             for seed in range(16):
                 setup = dict(cl.OPPORTUNITY, seed=seed)
-                trace, _, _ = cl.record(cl.opportunity_state(setup), planner(plans), setup=setup)
+                trace, _, _ = cl.record(cl.opportunity_state(setup), planner(plans), setup=setup, step=cl.r.step)
                 rejected += sum(a["kind"] == "rejected" for a in trace["attempts"])
                 with self.subTest(scene=scene, seed=seed), self.native():
                     try:
@@ -940,7 +945,7 @@ class KernelMovement(unittest.TestCase):
                 self.assertEqual(expected, (why, True))
                 with self.native():
                     self.assertEqual(refusal(bridge.turn, state, plan), expected)
-                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
                 with self.native():
                     b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
                 self.assertIsNone(difference(a, b), plan)
@@ -989,7 +994,6 @@ class KernelMovement(unittest.TestCase):
         receipt = copy.deepcopy(base)
         receipt["sheets"][0]["feat_checks"] = [dict(name="Mobility", status="pass")]
         cases = [
-            (base, {"toward": [-20, 0, 0]}, "declaration toward"),
             (base, {"move": [1, 2]}, "route point other than three numbers"),
             (base, {"move": None}, "route point other than three numbers"),
             (by_form, {}, "opportunity rule"),
@@ -1249,7 +1253,7 @@ class KernelInjury(unittest.TestCase):
                     actual = refusal(bridge.turn, state, plan)
                 self.assertEqual(expected, (why, True))
                 self.assertEqual(actual, expected)
-                a, _ = cl.attempt(copy.deepcopy(state), plan, 0)
+                a, _ = cl.attempt(copy.deepcopy(state), plan, 0, step=cl.r.step)
                 with self.native():
                     b, _ = cl.attempt(copy.deepcopy(state), plan, 0, bridge.turn)
                 self.assertIsNone(difference(a, b))
@@ -1311,12 +1315,13 @@ class KernelInjury(unittest.TestCase):
                               s["units"][0].__setitem__("form", "guard"))
 
         cases = [
-            (unit(statuses=["prone"]), "statuses"),
+            # Statuses are names; any other value is outside the slice.
+            (unit(statuses=[5]), "statuses"),
             (unit(fatigue=-1), "fatigue"),
             (lambda s: s.__setitem__("stun_duration", "later"), "stun duration"),
             (mod(stat="invisible"), "modifier stat invisible"),
             (mod(stat="speed"), "modifier stat speed"),
-            (mod(group="faerie fire", stat="ac"), "modifier group faerie fire"),
+            (mod(group="invisibility", stat="ac"), "modifier group invisibility"),
             (lambda s: s["units"][0]["mods"].append({"stat": "ac", "value": 1}), "modifier record"),
             (unit(spent="Longsword"), "spent abilities"),
             (unit(cool={"Longsword": "soon"}), "cooldowns"),
