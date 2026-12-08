@@ -1,0 +1,38 @@
+{
+  "name": "Arauthator",
+  "system": "35",
+  "status": "test reconstruction from the archived Intervention, not canonical; fused active defenses from its native translation",
+  "scope": "Old white dragon / sorcerer 5 as the archived Intervention selected him. Full natural routine, AC, DR, SR and saves only.",
+  "source": "Archived Arauthator combat profile ARA-35-1 ('D&D 3.5e test reconstruction', canonical_campaign_change false), CFhacky/campaign-development-vault projects/archived/combat-records/arauthator/COMBAT_PROFILE_35.json at 5bcfc168f75f965f471ebf293ea1d39f9fc4bd8d, file sha256 4c11229a14f98a79cf01a5f12c835fe9e2cca11c8a51af7c3725c3262c32a118. Parry 11 and Dodge 9 from its native translation arauthator/GURPS_NATIVE.json, file sha256 6ca32ea94b5a6407c3afb3c7f8ec3bae19baa6254dc2cdee51b75423dee8c97e. Not an owner ruling.",
+  "reviewed": true,
+  "attributes": {"str": 29, "dex": 10, "con": 21, "int": 16, "wis": 13, "cha": 15},
+  "hp": 313,
+  "ac": 31,
+  "touch": 8,
+  "dr": 10,
+  "sr": 21,
+  "defense": 11,
+  "dodge": 9,
+  "initiative": 4,
+  "bab": 26,
+  "saves": {"fort": 20, "ref": 15, "will": 19},
+  "skills": {"Listen": 27, "Spot": 27, "Concentration": 34},
+  "abilities": {
+    "Full attack": {"time": "main", "effects": [
+      {"op": "profile", "accuracy": 33, "dice": "2d8", "bonus": 9},
+      {"op": "profile", "accuracy": 31, "dice": "2d6", "bonus": 4},
+      {"op": "profile", "accuracy": 31, "dice": "2d6", "bonus": 4},
+      {"op": "profile", "accuracy": 31, "dice": "1d8", "bonus": 4},
+      {"op": "profile", "accuracy": 31, "dice": "1d8", "bonus": 4},
+      {"op": "profile", "accuracy": 31, "dice": "2d6", "bonus": 13}
+    ]}
+  },
+  "omitted": [
+    "Breath weapon: 50-ft cone of cold, 8d6, Reflex DC 29, recharge 1d4 rounds",
+    "Crush, tail sweep, Snatch and frightful presence",
+    "Sorcerer spells at CL 10 and spell-like abilities",
+    "Flight (fly 200, poor), Hover, Flyby Attack, Wingover, burrow and swim; space 15 ft, reach 10 ft (bite 15 ft)",
+    "DR as 10/magic, immunity to cold, sleep and paralysis, fire vulnerability, blindsight and blindsense",
+    "Power Attack and the hovering four-attack routine"
+  ]
+}
