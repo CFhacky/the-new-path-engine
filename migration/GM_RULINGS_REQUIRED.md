@@ -14,6 +14,24 @@ Still open, unchanged:
 
 These questions do not block scheduler work. Label affected runs provisional.
 
+## Ratified 8 December 2026
+
+### Older combat runners on the roster and kernel turn (8 December 2026)
+
+Owner ruling, 8 December 2026, as passed to this work (the owner's verbatim words are still to be recorded here): the older combat runners go through the shared roster and the kernel turn; no combat path stays on Python-only orchestration.
+
+Implementation notes for the two-actor loop of `scripts/characters.py` (start, step, run). These are implementation choices, not owner rulings ([CHARACTERS.md](../CHARACTERS.md#first-run)):
+
+* It builds the pair with `roster.start` and steps it on the kernel turn by default, with `--python` as the explicit rollback to the Python roster reference.
+* The pair is placed 5 ft apart: one square, the space and natural reach of a Medium creature (PH 3.5 p.149, Table 8-4), as in the control duel.
+* Duel-resolver behaviour the roster lacks is refused, not approximated: the score goal (`--goal`), a fixed duel distance (`distance_ft`) and checkpoints written by the duel resolver.
+* A mutual knockout now scores as a draw (pending ruling, below). `characters.py run` flags each one: `mutual_knockouts` counts them and `pending_ruling` names the open question; `run_surface.py` adds a "mutual knockouts (pending ruling)" column to summary.csv.
+
+Still with the owner:
+
+* **Mutual knockout.** When both sides go down in one turn, the duel resolver gave the fight to the second sheet; the roster records a draw. `characters.py run` now records the draw and flags it as above. Confirm the draw, or rule otherwise for both.
+* **Score goal.** Should the roster gain the duel's score goal (a side concedes once the other has scored the goal), or does `--goal` stay refused?
+
 ## Ratified 7 December 2026
 
 The owner's words are quoted. No book text is involved, and no SHA-256 receipt changes.

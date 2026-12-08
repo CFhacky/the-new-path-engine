@@ -27,6 +27,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_native_pit.py -v
       - run: python -m unittest discover -s tests -p test_kernel_default.py -v
       - run: python -m unittest discover -s tests -p test_native_ratchet.py -v
+      - run: python -m unittest discover -s tests -p test_characters_kernel.py -v
       - run: python -m unittest discover -s tests -p test_native_translation.py -v
       - run: python -m unittest discover -s tests -p test_edition_intake.py -v
       - run: python -m unittest discover -s tests -p test_encounter_handoff.py -v

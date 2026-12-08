@@ -12,7 +12,7 @@ import surface
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def run(source, output, modes, count, seed):
+def run(source, output, modes, count, seed, python=False):
     source = source.resolve()
     output = output.resolve()
     if count < 1 or len(set(modes)) != len(modes):
@@ -32,7 +32,10 @@ def run(source, output, modes, count, seed):
     with (output / "summary.csv").open("w", newline="", encoding="utf8") as stream:
         writer = csv.writer(stream)
         writer.writerow(
-            ["mode", "seed", "count", "Arik", "Rilvyr", "draw", "disarms", "Arik wins after disarm"]
+            ["mode", "seed", "count", "Arik", "Rilvyr", "draw", "disarms", "Arik wins after disarm",
+             # Counted in "draw" by the roster; the duel resolver gave them
+             # to Rilvyr. Pending the owner (characters.MUTUAL_KNOCKOUT).
+             "mutual knockouts (pending ruling)"]
         )
         for mode in modes:
             surface.write(output, mode)
@@ -62,6 +65,8 @@ def run(source, output, modes, count, seed):
                     str(count),
                     "-o",
                     path,
+                    # characters.py runs on the kernel turn; --python is its rollback.
+                    *(["--python"] if python else []),
                 ],
                 check=True,
             )
@@ -76,6 +81,7 @@ def run(source, output, modes, count, seed):
                     *[data["results"].get(k, 0) for k in ("0", "1", "draw")],
                     data.get("openings", {}).get("1 disarmed changed", 0),
                     data.get("outcomes_after_change", {}).get("1 disarmed winner 0", 0),
+                    data.get("mutual_knockouts", 0),
                 ]
             )
             stream.flush()
@@ -89,5 +95,7 @@ if __name__ == "__main__":
     parser.add_argument("--modes", nargs="+", choices=surface.MODES, default=surface.MODES)
     parser.add_argument("--count", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--python", action="store_true",
+                        help="rollback: run the Python roster resolver instead of the kernel turn")
     args = parser.parse_args()
-    run(args.source, args.output, args.modes, args.count, args.seed)
+    run(args.source, args.output, args.modes, args.count, args.seed, args.python)
