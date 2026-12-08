@@ -81,6 +81,26 @@ class OrdinaryRecordTests(unittest.TestCase):
         self.assertEqual(check("## Opening rolls\n## Scene log\nCanon log: LOG-123")["status"], "outside_template")
         self.assertEqual(check("```markdown\n"+FORM+"```")["status"], "outside_template")
 
+    def test_explicitly_unplayed_referee_evidence_uses_authority_section(self):
+        audit = "Referee evidence (GM-only, not played) — The clerk later checked the order book."
+        wrong = FORM.replace("The keeper held the chain.", audit)
+        self.assertEqual(check(wrong)["errors"][0]["field"], "Confirmed in play")
+        fixed = FORM + "\n- " + audit
+        self.assertEqual(check(fixed)["status"], "valid_structure")
+        played = FORM.replace("The keeper held the chain.", "The keeper received and read a clerk's report. She was not told how the clerk learned it.")
+        self.assertEqual(check(played)["status"], "valid_structure")
+
+    def test_separate_audit_blocks_do_not_extend_an_effect_field(self):
+        note = FORM.replace("Effect receipt: None\nSupersedes:", "Effect receipt: None\n\n"
+                "Correction C1 — harbor bell time\n\n- Earlier claim: the bell sounded at noon.\n"
+                "- Corrected fact: the clock keeper later supplied a corrected time.\n\n"
+                "Evidence E1 — ledger entry (not played)\n\n- Effective time: Unknown.\n"
+                "- Learned: the keeper outside play.\n\nSupersedes:")
+        self.assertEqual(check(note)["status"], "valid_structure")
+        self.assertEqual(check(FORM.replace("Effect receipt: None", "Effect receipt: None<br />Correction (archive date): the filing spelling changed."))["status"], "valid_structure")
+        self.assertEqual(check(note.replace("Effect receipt: None", "Effect receipt: missing"))["status"], "invalid")
+        self.assertEqual(check(note.replace("Supersedes: None", "Effect receipt: None\nSupersedes: None"))["status"], "invalid")
+
     def test_cli_reads_source_without_writing(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "synthetic.md"
