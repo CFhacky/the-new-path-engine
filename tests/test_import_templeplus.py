@@ -24,6 +24,20 @@ def dumps(x):
     return json.dumps(x, sort_keys=True)
 
 
+# Creature types for the type-filtered spells (migration/CREATURE_TYPES.md).
+# The hobgoblin is "Medium Humanoid (Goblinoid)" (MM1 p.154, the control
+# sheet's source); the evoker is a constructed human. On odd seeds the target
+# is an undead fixture so the undead-only and by_type branches run too.
+EVOKER_TYPE = {"type": "humanoid", "subtypes": ["human"]}
+HOB_TYPE = {"type": "humanoid", "subtypes": ["goblinoid"]}
+UNDEAD_FIXTURE = {"type": "undead", "subtypes": []}
+
+
+def set_types(state, seed):
+    state["sheets"][0]["card"]["type"] = dict(EVOKER_TYPE)
+    state["sheets"][1]["card"]["type"] = dict(UNDEAD_FIXTURE if seed % 2 else HOB_TYPE)
+
+
 class Vendor(unittest.TestCase):
     def test_sources_are_pinned(self):
         self.assertEqual(sources.commit(sources.TEMPLEPLUS), "d3edcf22dffac09f1b67bfc3cecf4d3a911872fd")
@@ -68,14 +82,25 @@ class Tracer(unittest.TestCase):
     def test_unknown_calls_and_branches_are_refused(self):
         for body, tag in (
             ("    spell.caster.teleport_somewhere()\n", "idiom: spell.caster.teleport_somewhere"),
-            ("    if spell.target_list[0].obj.is_category_type(mc_type_undead):\n        pass\n",
-             "needs primitive: creature-type target restriction"),
             ("    while True:\n        pass\n", "idiom: while loop"),
         ):
             with self.assertRaises(interp.Unsupported) as ctx:
                 interp.trace("def OnSpellEffect(spell):\n" + body, caster_level=5, dc=12,
                              spell_level=1, projectile=False)
             self.assertEqual(ctx.exception.tag, tag)
+
+    def test_creature_type_test_forks_the_trace(self):
+        out = interp.trace("def OnSpellEffect(spell):\n"
+                           "    if spell.target_list[0].obj.is_category_type(mc_type_undead):\n"
+                           "        pass\n", caster_level=5, dc=12, spell_level=1, projectile=False)
+        self.assertEqual(out["cast"], [dict(event="fork", kind="type", who=0,
+                                            match={"types": ["undead"]}, yes=[], no=[])])
+        with self.assertRaises(interp.Unsupported) as ctx:
+            tp.atoms(interp.trace("def OnSpellEffect(spell):\n"
+                                  "    if spell.caster.is_category_type(mc_type_undead):\n"
+                                  "        pass\n", caster_level=5, dc=12, spell_level=1,
+                                  projectile=False)["cast"])
+        self.assertEqual(ctx.exception.tag, "idiom: creature type test on the caster")
 
 
 class Conversion(unittest.TestCase):
@@ -130,7 +155,7 @@ class Conversion(unittest.TestCase):
         # Existing adapters and D35E keep priority.
         self.assertFalse(tp.codex_converted("35", "spell", "SRD 3.5", "Ray of Frost"))
         self.assertEqual(tp.codex_gap("35", "spell", "Spell Compendium", "Vigor, Lesser"),
-                         "needs primitive: creature-type target restriction")
+                         "idiom: hook statement Assign")
 
     def test_report_matches_the_converter(self):
         text = (ROOT / "migration" / "IMPORT_templeplus.md").read_text(encoding="utf8")
@@ -203,6 +228,7 @@ class KernelParity(unittest.TestCase):
                             state["order"] = [0, 1]
                             for u in state["units"]:
                                 u["native"]["hp"] = 60
+                            set_types(state, seed)
                             plan = {"swift" if rule["time"] == "swift" else "main": label}
                             log = self.same_turn(state, plan)
                             self.assertTrue(any(e.get("ability") == label for e in log["events"]),

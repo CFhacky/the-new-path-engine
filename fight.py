@@ -44,6 +44,7 @@ from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
+from importers import codex_recovered_other  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -122,7 +123,8 @@ def d35e_sheet(pack, name):
 
 def print_d35e_notes():
     for name, notes in sorted(D35E_NOTES.items()):
-        print(f"D35E {name}: " + "; ".join(notes))
+        prefix = "" if name.startswith("Codex ") else "D35E "
+        print(f"{prefix}{name}: " + "; ".join(notes))
 
 
 def names():
@@ -180,6 +182,11 @@ def sheet(name, pit_cards):
     found = codex_other_editions.fighter(name)
     if found:
         return found
+    found = codex_recovered_other.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["Codex " + report["card"]["name"]] = notes
+        return report, actor
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
                      "or any D35E or Codex creature (python fight.py --list)")
 
@@ -329,6 +336,8 @@ def main(argv=None):
         print(f"\nCodex 3.5 creatures ({len(cx)}): " + ", ".join(cx))
         codex5e = sorted(codex_other_editions.fighter_names())
         print(f"\n5e Codex creatures ({len(codex5e)}): " + ", ".join(codex5e))
+        rec = sorted(codex_recovered_other.creature_names())
+        print(f"\nCodex AD&D 2e monsters and Warhammer units ({len(rec)}): " + ", ".join(rec))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
