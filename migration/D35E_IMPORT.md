@@ -233,15 +233,15 @@ Features left out of converted creatures (each creature counted once per feature
 | 18 | full attack: attack type misc | 1 |
 | 19 | full attack: more than 64 swings with one profile | 1 |
 
-Converted armors-and-shields: .
+Converted armors-and-shields: none.
 
 Converted bestiary: 599 creatures (see `--json`).
 
-Converted class-abilities: .
+Converted class-abilities: none.
 
-Converted classes: .
+Converted classes: none.
 
-Converted commonauras: .
+Converted commonauras: none.
 
 Converted commonbuffs: Bane, Barkskin, Bless, Divine Favor, Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Haste, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Mage Armor, Resistance, Shield, Shield of Faith, Slow.
 
@@ -249,27 +249,27 @@ Conditions bound to engine state: Flat-Footed, Grappling, Invisible, Prone, Stag
 
 Conditions with no engine state: Ability Damaged, Ability Drained, Blinded, Blown Away, Checked, Confused, Cowering, Dazed, Dazzled, Dead, Deafened, Disabled, Dying, Energy Drained, Entangled, Exhausted, Fascinated, Fatigued, Frightened, Helpless, Incorporeal, Knocked Down, Nauseated, Panicked, Paralyzed, Petrified, Pinned, Shaken, Sickened, Stable, Turned.
 
-Converted damage-types: .
+Converted damage-types: none.
 
-Converted documentation: .
+Converted documentation: none.
 
-Converted enhancements: .
+Converted enhancements: none.
 
 Converted feats: Armor Skin, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Fortitude, Improved Natural Armor, Iron Will, Lightning Reflexes.
 
-Converted item-roll-tables: .
+Converted item-roll-tables: none.
 
-Converted itembuffs: .
+Converted itembuffs: none.
 
-Converted items: .
+Converted items: none.
 
 Converted magic-items: Adamantine Battleaxe, Bracers of Armor +1, Bracers of Armor +2, Bracers of Armor +3, Bracers of Armor +4, Bracers of Armor +5, Bracers of Armor +6, Bracers of Armor +7, Bracers of Armor +8, Bracers of Defenselessness, Bracers of Epic Armor +11, Bracers of Epic Armor +12, Bracers of Epic Armor +13, Bracers of Epic Armor +14, Bracers of Epic Armor +15, Cloak of Epic Resistance +10, Cloak of Epic Resistance +6, Cloak of Epic Resistance +7, Cloak of Epic Resistance +8, Cloak of Epic Resistance +9, Cloak of Resistance +1, Cloak of Resistance +2, Cloak of Resistance +3, Cloak of Resistance +4, Cloak of Resistance +5, Luck Blade, Masterwork Cold Iron Longsword, Quarterstaff of Alacrity.
 
-Converted materials: .
+Converted materials: none.
 
-Converted minion-classes: .
+Converted minion-classes: none.
 
-Converted minions: .
+Converted minions: none.
 
 Converted natural-attacks: Bite, Claw, Gore, Hoof, Slam, Slap, Sting, Tail, Talon, Tentacle, Wing.
 
@@ -277,29 +277,29 @@ Converted powers: Inertial Armor.
 
 Converted racial-abilities: Chitin (No Type).
 
-Converted racial-hd: .
+Converted racial-hd: none.
 
-Converted racialfeatures: .
+Converted racialfeatures: none.
 
-Converted roll-tables: .
+Converted roll-tables: none.
 
-Converted sample-chars: .
+Converted sample-chars: none.
 
-Converted sample-macros: .
+Converted sample-macros: none.
 
-Converted scenes: .
+Converted scenes: none.
 
 Converted spell-like-abilities: Cure Serious Wounds.
 
-Converted spell-school-domain: .
+Converted spell-school-domain: none.
 
 Converted spells: Acid Splash, Barkskin, Burning Hands, Cone of Cold, Cure Critical Wounds, Cure Light Wounds, Cure Minor Wounds, Cure Moderate Wounds, Cure Serious Wounds, Divine Favor, Fireball, Heal, Mage Armor, Ray of Frost, Resistance, Scorching Ray, Shield, Shield of Faith.
 
-Converted srd-rules: .
+Converted srd-rules: none.
 
-Converted templates: .
+Converted templates: none.
 
-Converted traps: .
+Converted traps: none.
 
 Converted weapons-and-ammo: Armor Spikes, Bastard Sword, Battleaxe, Bayonet, Dire Flail, Dwarven Urgrosh, Dwarven Waraxe, Falchion, Flail, Gauntlet, Glaive, Gnome Hooked Hammer, Greataxe, Greatclub, Greatsword, Guisarme, Halberd, Handaxe, Heavy Flail, Heavy Mace, Heavy Pick, Kama, Kukri, Lance, Light Mace, Light Pick, Longspear, Longsword, Morningstar, Nunchaku, Orc Double Axe, Punching Dagger, Quarterstaff, Ranseur, Rapier, Sap, Scimitar, Scythe, Shield Spikes (Heavy), Shield Spikes (Light), Shortsword, Siangham, Sickle, Spiked Chain, Spiked Gauntlet, Two-Bladed Sword, Unarmed Strike, Warhammer, Whip.
 <!-- end generated -->

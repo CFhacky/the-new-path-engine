@@ -1415,7 +1415,7 @@ def markdown(all_results):
             lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
                       "", "Conditions with no engine state: " + ", ".join(missing) + "."]
         else:
-            lines += ["", f"Converted {pack_name}: " + ", ".join(names) + "."]
+            lines += ["", f"Converted {pack_name}: " + (", ".join(names) or "none") + "."]
     return chr(10).join(lines)
 
 
