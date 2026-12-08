@@ -83,8 +83,8 @@ one reaction item.
 | 8 | needs primitive: frightened condition |
 
 Converted creatures still list what their cards leave out (special
-abilities, legendary actions, reactions, halving resistances, recharge
-actions); the fight prints the list.
+abilities, legendary actions, reactions, halving resistances); a "Recharge
+X-6" action carries the engine's recharge-on-roll rule. The fight prints the list.
 
 ## How rows are converted
 

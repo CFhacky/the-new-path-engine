@@ -58,7 +58,8 @@ def action_evidence(name):
 
 
 def availability_blocker(name, rule, unit, card):
-    spent = name in unit["spent"]
+    # A recharge-on-roll ability waiting for its roll counts as spent.
+    spent = name in unit["spent"] or name in unit.get("recharging", ())
     cooldown = unit["cool"].get(name, 0)
     costs = rule.get("cost", {})
     required = card.get("reactions", 1) if rule.get("lock_prepared") else None
@@ -272,6 +273,58 @@ def commit_ability(name, rule, unit):
         unit["spent"].append(name)
     if expiry is not None:
         unit["cool"][name] = expiry
+
+
+# Recharge (rule key "recharge"), two shapes:
+#
+# {"roll": "1d6", "min": 5}: 5e "Recharge 5-6". The 5e SRD monster record
+# carries it as usage {"type": "recharge on roll", "dice": "1d6",
+# "min_value": 5} (vendor/5e-database/src/2014/en/5e-SRD-Monsters.json:794-798).
+# Using the ability empties it; at the start of each of the owner's turns
+# the dice are rolled for each empty one, and a roll of at least min
+# regains it. It starts the encounter charged.
+#
+# {"rounds": "1d4"}: the 3.5 breath weapon lock. PRC8 rolls the lock's die
+# when the breath is used (vendor/prc8/nwn/nwnprc/trunk/include/
+# prc_inc_breath.nss:233-243, nBaseRecharge defaults to d4) and lifts it
+# that many rounds later (spells/nw_s1_dragfire.nss:94-103, DelayCommand of
+# RoundsToSeconds(nRoundsUntilRecharge)): used on the owner's turn t, it is
+# usable again from turn t + rolled rounds. D35E's item record carries the
+# same formula ({"enabled": true, "formula": "1d4"} on the Dragon Turtle's
+# Breath Weapon item, vendor/d35e/packs/bestiary.db.gz line 554).
+def validate_recharge(spec):
+    r = spec["recharge"]
+    require(isinstance(r, dict) and set(r) in ({"roll", "min"}, {"rounds"}), "invalid recharge")
+    for k in ("roll", "rounds"):
+        if k in r:
+            require(isinstance(r[k], str) and DICE.fullmatch(r[k]), "invalid recharge dice")
+    if "min" in r:
+        integer(r["min"], 1)
+    require(not spec.get("cooldown"), "recharge and cooldown together")
+
+
+def recharge_after_use(i, name, rule, unit, events):
+    """Empty a recharge-on-roll ability, or roll a 3.5 lock, after its use."""
+    r = rule.get("recharge")
+    if not r:
+        return
+    if "rounds" in r:
+        n = roll(r["rounds"])
+        unit["cool"][name] = unit["turns"] + n
+        events.append(dict(actor=i, recharge=name, rounds=n))
+    else:
+        unit.setdefault("recharging", []).append(name)
+
+
+def recharge_rolls(i, rules, unit, events):
+    """Start of the owner's turn: one roll per empty recharge-on-roll ability."""
+    for name in list(unit.get("recharging", ())):
+        r = rules[name]["recharge"]
+        value = roll(r["roll"])
+        recharged = value >= r["min"]
+        events.append(dict(actor=i, recharge=name, roll=value, recharged=recharged))
+        if recharged:
+            unit["recharging"].remove(name)
 
 
 def power_exchange(amount, e):
@@ -611,6 +664,7 @@ KEYS = {
     "prepared",
     "free",
     "cooldown",
+    "recharge",
     "when",
     "requires",
     "source",
@@ -1773,6 +1827,8 @@ def validate(report):
                 "unknown condition",
             )
             integer(spec.get("cooldown", 0), 0)
+            if "recharge" in spec:
+                validate_recharge(spec)
             if "max_current_hp" in spec:
                 integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
@@ -1826,7 +1882,8 @@ def validate(report):
             if (
                 spec.get("free")
                 and spec.get("time") in ("before", "save", "hurt")
-                and not (spec.get("cost") or spec.get("prepared") or spec.get("cooldown"))
+                and not (spec.get("cost") or spec.get("prepared") or spec.get("cooldown")
+                         or spec.get("recharge"))
             ):
                 raise ValueError("free reactive effects need a limit")
             rules[name] = spec
@@ -2566,6 +2623,7 @@ class Turn:
                 w, bool(a.get("free")), i == self.i, bool(self.swift), bool(u["swift_debt"]),
                 u["reactions"])
         commit_ability(name, a, u)
+        recharge_after_use(i, name, a, u, self.events)
         if a.get("lock_prepared"):
             self.lock = True
         self.events.append(dict(actor=i, ability=name, time=w, cost=a.get("cost", {})))
@@ -3746,6 +3804,7 @@ class Turn:
             u["swift_debt"] = upkeep["swift_debt"]
             for k, n in zip(owned, upkeep["pools"]):
                 u["left"][k] = n
+            recharge_rolls(i, self.rules[i], u, self.events)
             skipped = actor.begin_own_turn() or self.disabled(i) or bool(self.mod(i, "forgo_turn"))
             if skipped and self.s.get("trace_choices"):
                 causes = ["incapacitated"] if actor.incapacitated else []

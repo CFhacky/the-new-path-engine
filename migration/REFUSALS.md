@@ -508,6 +508,7 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_sheet` | `provoking action on {name}` | 1 | no |
 | `check_sheet` | `cost on {name}` | 1 | no |
 | `check_sheet` | `cooldown on {name}` | 1 | no |
+| `check_sheet` | `recharge on {name}` | 1 | no |
 | `check_sheet` | `prepared on {name}` | 1 | no |
 | `check_sheet` | `rule timing on {name}` | 1 | no |
 | `check_sheet` | `rule numbers on {name}` | 1 | no |
@@ -548,6 +549,7 @@ The unit and opportunity records' shape as abilities.unit and roster.start write
 | `check_unit` | `prone flag` | 1 | no |
 | `check_unit` | `spent abilities` | 1 | no |
 | `check_unit` | `cooldowns` | 1 | no |
+| `check_unit` | `recharging abilities` | 1 | no |
 | `check_unit` | `pool balances` | 1 | no |
 | `check_unit` | `flat-footed flag` | 1 | no |
 | `check_unit` | `Power Attack amount` | 1 | no |
@@ -569,7 +571,10 @@ The unit and opportunity records' shape as abilities.unit and roster.start write
 | `check_unit` | `crippled limbs` | 1 | no |
 | `check_unit` | `critical turn state` | 1 | no |
 | `turn` | `unit record` | 1 | no |
+| `turn` | `recharging abilities` | 1 | no |
 | `turn` | `grapple hold` | 1 | no |
+| `fire` | `unit record` | 1 | no |
+| `fire` | `recharging abilities` | 1 | no |
 | `base_effect` | `grapple hold` | 1 | no |
 
 ### turn-shape
@@ -641,10 +646,10 @@ abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one rol
 
 ## Totals
 
-Sites: 268.
+Sites: 273.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 238
+- input guard: 243
 - per value: 5
 - reference failure: 8

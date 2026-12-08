@@ -30,12 +30,10 @@ def overlay(row, source):
         if "multiattack_type" in action:
             continue
         usage = action.get("usage") or {}
-        cost = None
+        cost = recharge = None
         if usage.get("type") == "recharge on roll":
-            gaps["needs primitive: recharge on roll"] += 1
-            omitted.append(f"{label}: recharge {usage.get('min_value')}-6")
-            continue
-        if usage.get("type") == "per day":
+            recharge = d.recharge_on_roll(usage)
+        elif usage.get("type") == "per day":
             pool = "5e " + label
             pools[pool] = dict(max=int(usage["times"]), reset="day")
             cost = {pool: 1}
@@ -68,6 +66,8 @@ def overlay(row, source):
             rule["needs_sight"] = True
         if cost:
             rule["cost"] = cost
+        if recharge:
+            rule["recharge"] = recharge
         abilities[label] = rule
     for action in row.get("actions", []):
         if "multiattack_type" not in action:

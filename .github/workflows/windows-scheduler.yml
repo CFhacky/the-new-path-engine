@@ -47,6 +47,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_ability_scores.py -v
       - run: python -m unittest discover -s tests -p test_dot.py -v
       - run: python -m unittest discover -s tests -p test_summon_converters.py -v
+      - run: python -m unittest discover -s tests -p test_recharge.py -v
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10
       - run: python migration/compare_pits.py native/target/release/new-path-kernel.exe --count 10 --weapon-disarm
       - run: python migration/release_check.py native/target/release/new-path-kernel.exe --count 10 --repeats 2

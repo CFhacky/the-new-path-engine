@@ -27,9 +27,12 @@ caller passes (D35E's weapon records); a ranged attack naming no known weapon
 is left out.
 
 A breath weapon is read from its fixed phrase ("60-foot cone ... 12d6 fire
-... Reflex DC 24 half"). Its 1d4-round recharge has no engine primitive; as on
-the reviewed force-dragon sheet it is spent from a once-per-encounter pool and
-the recharge is listed under omitted.
+... Reflex DC 24 half"). A rolled recharge ("once every 1d4 rounds") is the
+engine's rolled lock (rule "recharge": {"rounds": "1d4"}, abilities.
+validate_recharge, after PRC8 prc_inc_breath.nss:233-243). Any other usage (a
+fixed number of rounds, uses per day, or none printed) is spent from a
+once-per-encounter pool, as on the reviewed force-dragon sheet, and the usage
+is listed under omitted.
 
 Scanned books misread digits. A block is refused (with a "source:" gap) when
 its AC components do not sum to the total, a save is far above 2 + HD/2 plus
@@ -452,6 +455,9 @@ def derived_bab(text, hd):
 SPEED = re.compile(r"(\d+)\s*ft")
 
 
+DICE_ROUNDS = re.compile(r"[1-9]d[1-9][0-9]?")
+
+
 def breath_weapon(text, omitted, gaps):
     """An energy rule from the "Breath Weapon (Su)" paragraph, or None."""
     m = re.search(r"(?s)\bBreath Weapon \((?:Su|Ex)\):?(.{0,700}?)(?=\n[A-Z][A-Za-z' ]{2,40} "
@@ -484,10 +490,14 @@ def breath_weapon(text, omitted, gaps):
     rule = dict(time="main", needs_sight=True, cost={"breath": 1}, effects=[effect])
     usage = re.search(r"(?:once )?every (\d+d\d+|\d+) rounds?|(\d+)/day|once per day|"
                       r"(\d+) times per day", body)
+    if usage and usage[1] and DICE_ROUNDS.fullmatch(usage[1]):
+        del rule["cost"]
+        rule["recharge"] = dict(rounds=usage[1])
+        return rule
     omitted.append("breath weapon recharge "
                    + (usage[0] if usage else "(not stated)")
                    + " is not modelled; used at most once per encounter")
-    gaps["needs primitive: breath weapon recharge"] += 1
+    gaps["breath weapon: no rolled recharge printed (spent once per encounter)"] += 1
     return rule
 
 
@@ -694,7 +704,8 @@ def parse(text, name, dnd5e=None, ranges=None):
     breath = breath_weapon(text, omitted, gaps)
     if breath:
         abilities["Breath weapon"] = breath
-        pools["breath"] = dict(max=1, reset="encounter")
+        if "cost" in breath:
+            pools["breath"] = dict(max=1, reset="encounter")
     if not abilities:
         if attack_gaps:
             tag = sorted(attack_gaps.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]

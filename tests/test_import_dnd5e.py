@@ -157,7 +157,9 @@ class Monsters(unittest.TestCase):
         self.assertTrue(multi["full_round"])
         self.assertEqual([e["offsets"] for e in multi["effects"]], [[0], [0, 0]])
         self.assertEqual(overlay["resistance"], {"fire": "immune"})
-        self.assertEqual(gaps["needs primitive: recharge on roll"], 1)
+        # Recharge 5-6 (5e-database usage) is the engine's recharge on roll.
+        self.assertEqual(overlay["abilities"]["Fire Breath"]["recharge"], dict(roll="1d6", min=5))
+        self.assertNotIn("needs primitive: recharge on roll", gaps)
         self.assertEqual(actor, dict(speed=40, reach=15))
         report = d.creature_report("Adult Red Dragon")
         self.assertIn("sheet coverage has not been reviewed", report["errors"])

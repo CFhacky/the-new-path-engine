@@ -203,6 +203,8 @@ const UNIT_KEYS: &[&str] = &[
     "left",
     "spent",
     "cool",
+    // abilities.recharge_after_use: recharge-on-roll abilities awaiting their roll.
+    "recharging",
     "mods",
     "swift_debt",
     "reactions",
@@ -281,6 +283,7 @@ const PROFILE_KEYS: &[&str] = &[
 /// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
+    "recharge",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
@@ -2278,6 +2281,18 @@ impl Turn {
             if !rule.get("cooldown").map_or(true, |c| is_int(c) && c.as_i64().is_some_and(|c| c >= 0)) {
                 return unsupported(format!("cooldown on {name}"));
             }
+            // abilities.validate_recharge: {"roll": dice, "min": n >= 1} or {"rounds": dice}.
+            let dice = |d: Option<&Value>| d.and_then(Value::as_str).is_some_and(|d| parse_dice(d).is_some());
+            let recharge_ok = rule.get("recharge").map_or(true, |r| {
+                r.as_object().is_some_and(|r| match r.len() {
+                    2 => dice(r.get("roll")) && r.get("min").is_some_and(|m| is_int(m) && m.as_i64().is_some_and(|m| m >= 1)),
+                    1 => dice(r.get("rounds")),
+                    _ => false,
+                })
+            });
+            if !recharge_ok || (rule.get("recharge").is_some() && rule.get("cooldown").is_some_and(|c| c != &json!(0))) {
+                return unsupported(format!("recharge on {name}"));
+            }
             if !rule.get("prepared").map_or(true, Value::is_boolean) {
                 return unsupported(format!("prepared on {name}"));
             }
@@ -2597,6 +2612,9 @@ impl Turn {
         }
         if !u.get("cool").is_some_and(|c| c.as_object().is_some_and(|c| c.values().all(Value::is_i64))) {
             return unsupported("cooldowns");
+        }
+        if !u.get("recharging").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
+            return unsupported("recharging abilities");
         }
         if !u.get("left").is_some_and(|l| l.as_object().is_some_and(|l| l.values().all(is_int))) {
             return unsupported("pool balances");
@@ -3855,6 +3873,25 @@ impl Turn {
         self.s["units"][i]["swift_debt"] = up["swift_debt"].clone();
         for (name, n) in names.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
             self.set_left(i, &name, n);
+        }
+        // abilities.recharge_rolls: one roll per empty recharge-on-roll ability.
+        let waiting: Vec<String> = self.s["units"][i].get("recharging").and_then(Value::as_array)
+            .map(|l| l.iter().filter_map(Value::as_str).map(String::from).collect()).unwrap_or_default();
+        for name in waiting {
+            let r = self.sheets[i]["rules"][name.as_str()]["recharge"].clone();
+            let (Some(dice), Some(min)) = (r["roll"].as_str(), r["min"].as_i64()) else {
+                return unsupported("recharging abilities");
+            };
+            let value = self.roll(dice)?;
+            let recharged = value >= min;
+            self.event(json!({"actor": i, "recharge": name, "roll": value, "recharged": recharged}));
+            if recharged {
+                if let Some(list) = self.s["units"][i]["recharging"].as_array_mut() {
+                    if let Some(p) = list.iter().position(|x| x == &json!(name)) {
+                        list.remove(p);
+                    }
+                }
+            }
         }
         let skipped = self.begin_own_turn(i)? || self.disabled(i) || self.mod_sum(i, "forgo_turn") != 0;
         if skipped && self.trace {
@@ -5663,7 +5700,9 @@ impl Turn {
         // abilities.availability_blocker: spent, cooling down, short of a
         // pool, or (lock_prepared) short of the card's reactions.
         let costs = self.costs(k, name);
-        let spent = self.s["units"][k]["spent"].as_array().is_some_and(|s| s.contains(&json!(name)));
+        // A recharge-on-roll ability waiting for its roll counts as spent.
+        let spent = self.s["units"][k]["spent"].as_array().is_some_and(|s| s.contains(&json!(name)))
+            || self.s["units"][k].get("recharging").and_then(Value::as_array).is_some_and(|s| s.contains(&json!(name)));
         let cooldown = self.s["units"][k]["cool"].get(name).and_then(Value::as_i64).unwrap_or(0);
         let required = if flag("lock_prepared") {
             self.sheets[k]["card"].get("reactions").cloned().unwrap_or(json!(1))
@@ -6100,6 +6139,21 @@ impl Turn {
             }
             if !out[2].is_null() {
                 self.s["units"][k]["cool"][name.as_str()] = out[2].clone();
+            }
+        }
+        // abilities.recharge_after_use: roll a 3.5 lock, or empty a 5e recharge.
+        if let Some(r) = rule.get("recharge").cloned() {
+            if let Some(rounds) = r.get("rounds").and_then(Value::as_str) {
+                let n = self.roll(rounds)?;
+                let turns = self.s["units"][k]["turns"].as_i64().unwrap_or(0);
+                self.s["units"][k]["cool"][name.as_str()] = json!(turns + n);
+                self.event(json!({"actor": k, "recharge": name, "rounds": n}));
+            } else {
+                let Some(u) = self.s["units"][k].as_object_mut() else { return unsupported("unit record") };
+                match u.entry("recharging").or_insert_with(|| json!([])).as_array_mut() {
+                    Some(list) => list.push(json!(name)),
+                    None => return unsupported("recharging abilities"),
+                }
             }
         }
         if rule.get("lock_prepared") == Some(&json!(true)) {
