@@ -44,6 +44,7 @@ from importers import codex_warhammer_other  # noqa: E402
 from importers import recovered_gurps  # noqa: E402
 from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
+from importers import codex_wh40krp  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
 from importers import codex_recovered_other  # noqa: E402
@@ -207,6 +208,8 @@ CONVERTED_FIGHTERS = [
     # vestige fights as codex-<name> on the hobgoblin warrior control.
     ("", codex_dnd35_subsystems.fight_sheet, "Codex 3.5 subsystems", codex_dnd35_subsystems.fighter_index),
     ("GURPS 3e ", codex_gurps3e.fight_sheet, "GURPS 3e creatures", codex_gurps3e.creature_names),
+    ("40K ", lambda name: codex_wh40krp.fight_sheet(name) if name.endswith("-40k") else None,
+     "40K Roleplay adversaries", codex_wh40krp.creature_names),
     ("Codex ", codex_dnd35_creature.fight_sheet, "Codex 3.5 creatures", codex_dnd35_creature.creature_names),
     ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
     ("Codex ", codex_recovered_other.fight_sheet, "Codex AD&D 2e monsters and Warhammer units",

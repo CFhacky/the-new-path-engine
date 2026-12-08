@@ -7,6 +7,7 @@ load time, keeps its sheet position, and is usable by the automatic fighter.
 """
 
 import copy
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -17,7 +18,7 @@ import fight  # noqa: E402
 import characters  # noqa: E402
 import combat_log  # noqa: E402
 import roster as r  # noqa: E402
-from test_native_combat import NATIVE  # noqa: E402
+from test_native_combat import NATIVE, kernel  # noqa: E402
 
 MIX = ROOT / "examples" / "characters" / "controls" / "converted-mix.json"
 CONVERTED = ["Scintillating Sphere", "Orb of Fire", "Energy Ray", "Steely Strike"]
@@ -54,6 +55,7 @@ class ConverterSheets(unittest.TestCase):
 
     @unittest.skipUnless(NATIVE, "Rust kernel unavailable")
     def test_kernel_matches_reference_with_converted_sheet(self):
+        os.environ.setdefault("NEW_PATH_KERNEL", str(kernel()))
         for seed in (0, 1, 2):
             py = fight.run([str(MIX)], ["hobgoblin"], seed, python=True)
             rs = fight.run([str(MIX)], ["hobgoblin"], seed)
