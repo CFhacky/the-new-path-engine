@@ -4908,8 +4908,26 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Darkwood Stalker": {
    "edition": "35",
    "fields_sha256": "638bdfbb149da7680315ce085f0335313e3577c4e097f7efba4fde2f7eabfccc",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "e2152fc6195398284324abfb72d43874a1b3456451c55f1d6796fcb2856e81b9",
+    "source": "_md/_feats/Complete_Warrior.md line 2819"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 7,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "163bcd3f35a9dfd10c952aee808752e2b1183ac339b10b329fac48113a40d902"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deathstalker of Bhaal": {
@@ -5055,8 +5073,25 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ghost-Faced Killer": {
    "edition": "35",
    "fields_sha256": "d20bda01db798e477f811ec77e72da9e11cd8455985972c0550b158bebc29ec7",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "bbe12d217fe1bfeffb62fd8d92695b618d1fd851a53365cb9e5d6da955d67bee",
+    "source": "_md/_feats/Complete_Adventurer.md line 5988"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "a0cd47a38246e3c21db7cbe545e265e058baac077ce4e2042d64dafec6c5d33c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Gnome Giant-Killer": {
@@ -5104,8 +5139,25 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Hunter of the Dead": {
    "edition": "35",
    "fields_sha256": "858610933c94483a749d4839f60b3e8f8f840865ce059aca7322af52534fd01c",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "1235241d22f9ce3a38dfb01b9e73211d2b3fcdce27bab9465f1896162fe22277",
+    "source": "_md/_feats/Complete_Warrior.md line 5222"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "9aaf42fb0a0e14d5bc06eb31110ffce4bb13dc02d3cf5f59f15f9433989eddae"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Icesinger": {
@@ -5125,8 +5177,25 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Invisible Blade": {
    "edition": "35",
    "fields_sha256": "6e2118aab62fafb11d09208de3e73308a352a2416f5eac49bc2ee4bf4887f386",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "540addcd5346c2e5b829b1b8e90e2fb94b460b6890084cb347a8f2f154c7c936",
+    "source": "_md/_feats/Complete_Warrior.md line 5546"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "15175130b421f42302a8e09993f8ac78da723d392720ae0a198a54aca8687310"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Itinerant Warder of Yondalla": {
@@ -5257,15 +5326,50 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightcloak": {
    "edition": "35",
    "fields_sha256": "0b3dc1e8955ab79bd9ec23baf35ae78873ef54966153de2407df67573e9e1a54",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "a253487d75cecb4575351760ee03a58506c87acdcc2dc21e6e9927374e557d17",
+    "source": "_md/_feats/Complete_Divine.md line 24904"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "c9e8e8291b3750ebd4196303f5647312072885763b87b2cf4208718c6d5d977b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightsong Infiltrator": {
    "edition": "35",
    "fields_sha256": "f2f198055da2449b744791a0345f650705573e8812b837d86121505710c9371e",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4c0a35f4dae0347872ebb0175bc1b2f7aa453bb5f82dab69394d08cedf6b5e4e",
+    "source": "_md/_feats/Complete_Adventurer.md line 7136"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "43638451e845bfeafe75d69d3be84d33cdd667428e97847b8c50b57a8fd05ba5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Occult Slayer": {
@@ -5354,15 +5458,50 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Radiant Servant of Pelor": {
    "edition": "35",
    "fields_sha256": "a740294f63fc0398b5d2d7ead3388dea5c78c8626db730e70fabc7209052a763",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "71a026e576131bc17f375be3bdaf9156d7b04c451a8c21806f7017004013e34c",
+    "source": "_md/_feats/Complete_Divine.md line 6546"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 3,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "7db07d71f563e0ab9b8814f1044f5479f8f2d0604dfb2d643296b2e540e73c3c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Rage Mage": {
    "edition": "35",
    "fields_sha256": "4309859e2be410f1f0f3b59c6de030b939163ac23b3883dbd8f981ffc8348fec",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4f3502d494b6f8d995c9683a085e9ebd2473b5f308a6556719e9677bca11ab81",
+    "source": "_md/_feats/Complete_Warrior.md line 9033"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "poor"
+   },
    "sha256": "18e9fdf99685b6264a5e07b9a026870a37867168b007998c3177b06880c842bc"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ranger of the Night's Watch": {
@@ -5480,8 +5619,25 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Stonelord": {
    "edition": "35",
    "fields_sha256": "31a8693ba0ac92fafda776c6e58f5c0dfc395c34b23ee2a92902c3324ed0e232",
-   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "4aa2ca6ed9dab938ea8804bb5a7a613a8b722a71c8897d63b6670dc88ae347d9",
+    "source": "_md/_feats/Complete_Warrior.md line 10112"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "5143606c42b14671c8143c1a00f8a037a51742c348249592cb32695726fc524b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Sworn Slayer": {

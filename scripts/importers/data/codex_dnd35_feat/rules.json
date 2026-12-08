@@ -11970,19 +11970,152 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Abrasive": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Abrasive",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "8f57376515174dc6ed636e9af558763cfa17fd65e3a7e90e03b34a9ba6a0f1de",
+   "source": "_md/Unearthed_Arcana.md line 11820"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.abrasive.skill_intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.abrasive.skill_diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.abrasive.skill_bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "8f57376515174dc6ed636e9af558763cfa17fd65e3a7e90e03b34a9ba6a0f1de"
  },
  "feat|Unearthed_Arcana|Absent-Minded": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Absent-Minded",
+  "kind": "modifier",
+  "omits": "the bonus does not let a Knowledge skill be used untrained",
+  "repair": {
+   "sha256": "0c74e49fec99b2c9f928d1146e774550e283f94d391efb7d8de6e256748eaeb0",
+   "source": "_md/Unearthed_Arcana.md line 11834"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.absent_minded.skill_knowledge_arcana",
+     "op": "mod",
+     "stat": "skill.knowledge_arcana",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_dungeoneering",
+     "op": "mod",
+     "stat": "skill.knowledge_dungeoneering",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_engineering",
+     "op": "mod",
+     "stat": "skill.knowledge_engineering",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_geography",
+     "op": "mod",
+     "stat": "skill.knowledge_geography",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_history",
+     "op": "mod",
+     "stat": "skill.knowledge_history",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_local",
+     "op": "mod",
+     "stat": "skill.knowledge_local",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_nature",
+     "op": "mod",
+     "stat": "skill.knowledge_nature",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_nobility",
+     "op": "mod",
+     "stat": "skill.knowledge_nobility",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_planes",
+     "op": "mod",
+     "stat": "skill.knowledge_planes",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_psionics",
+     "op": "mod",
+     "stat": "skill.knowledge_psionics",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_knowledge_religion",
+     "op": "mod",
+     "stat": "skill.knowledge_religion",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.absent_minded.skill_spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.absent_minded.skill_listen",
+     "op": "mod",
+     "stat": "skill.listen",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "0c74e49fec99b2c9f928d1146e774550e283f94d391efb7d8de6e256748eaeb0"
  },
  "feat|Unearthed_Arcana|Accurate Jaunt": {
   "gap": "source: no full text in the export",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Aqqressive": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: initiative modifier (UA trait: +2 initiative, -1 AC)",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Bladeproof Skin": {
@@ -11990,7 +12123,7 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Brawler": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: unarmed-only attack and grapple modifier",
   "sha256": null
  },
  "feat|Unearthed_Arcana|COMBAT AWARENESS": {
@@ -11998,7 +12131,7 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Cautious": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: AC bonus only while fighting defensively; fear-save penalty",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Conductivity": {
@@ -12010,40 +12143,230 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Detached": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Detached",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "b954faa4af2bff170b034747889803ba5f0d123c9d9250818bbfd7c236164f75",
+   "source": "_md/Unearthed_Arcana.md line 11910"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.detached.will",
+     "op": "mod",
+     "stat": "will",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.detached.ref",
+     "op": "mod",
+     "stat": "ref",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "b954faa4af2bff170b034747889803ba5f0d123c9d9250818bbfd7c236164f75"
  },
  "feat|Unearthed_Arcana|Dishonest": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Dishonest",
+  "kind": "modifier",
+  "omits": "available only with the Reputation variant",
+  "repair": {
+   "sha256": "ce60933a1d5be630fcca95068f32414dfc20de17c1a65cae6cdf96d4b43a10a3",
+   "source": "_md/Unearthed_Arcana.md line 11919"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.dishonest.skill_bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.dishonest.skill_diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": -2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "ce60933a1d5be630fcca95068f32414dfc20de17c1a65cae6cdf96d4b43a10a3"
  },
  "feat|Unearthed_Arcana|Distinctive": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: Reputation checks (UA variant)",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Farsighted": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Farsighted",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "6805a89a92f6fd1b969fa99a2da3ec4192974db729c3b6b260ca20e7b89fba36",
+   "source": "_md/Unearthed_Arcana.md line 11962"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.farsighted.skill_spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.farsighted.skill_search",
+     "op": "mod",
+     "stat": "skill.search",
+     "until": "encounter",
+     "value": -2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "6805a89a92f6fd1b969fa99a2da3ec4192974db729c3b6b260ca20e7b89fba36"
  },
  "feat|Unearthed_Arcana|Focused": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Focused",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "2ed4fed9294e3cf824e015e1f983649960da77705e0fb4ed965833cda6bb4b4c",
+   "source": "_md/Unearthed_Arcana.md line 11974"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.focused.skill_concentration",
+     "op": "mod",
+     "stat": "skill.concentration",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.focused.skill_spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.focused.skill_listen",
+     "op": "mod",
+     "stat": "skill.listen",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "2ed4fed9294e3cf824e015e1f983649960da77705e0fb4ed965833cda6bb4b4c"
  },
  "feat|Unearthed_Arcana|Hardy": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Hardy",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "a04edf91f588b4b4bdacfc6d407af2f2284066b7f505d77b2c26aedbcb8f936b",
+   "source": "_md/Unearthed_Arcana.md line 11996"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.hardy.fort",
+     "op": "mod",
+     "stat": "fort",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.hardy.ref",
+     "op": "mod",
+     "stat": "ref",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "a04edf91f588b4b4bdacfc6d407af2f2284066b7f505d77b2c26aedbcb8f936b"
  },
  "feat|Unearthed_Arcana|Honest": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Honest",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "abd315af44c5be5fa58f1c36be05f23e08f9c86903ad8ef80f7a26deeca1f1c7",
+   "source": "_md/Unearthed_Arcana.md line 12013"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.honest.skill_diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.honest.skill_bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.honest.skill_sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "abd315af44c5be5fa58f1c36be05f23e08f9c86903ad8ef80f7a26deeca1f1c7"
  },
  "feat|Unearthed_Arcana|Inattentive": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: simple versus complex skill checks",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Lasygoing": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Easygoing",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "e72adaedfd03f151cd63b2e9bf0cb6285ffa5181e8e0276fd385862ee6824be2",
+   "source": "_md/Unearthed_Arcana.md line 11947"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.easygoing.skill_gather_information",
+     "op": "mod",
+     "stat": "skill.gather_information",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.easygoing.skill_intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.easygoing.skill_sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "e72adaedfd03f151cd63b2e9bf0cb6285ffa5181e8e0276fd385862ee6824be2"
  },
  "feat|Unearthed_Arcana|Life Leech": {
   "gap": "source: no full text in the export",
@@ -12058,19 +12381,151 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Musclebound": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Musclebound",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "e7f11041f28b60d8e9b41f573bae570db9d95b1b823c323e046a5b14e5fb4956",
+   "source": "_md/Unearthed_Arcana.md line 12076"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.musclebound.skill_climb",
+     "op": "mod",
+     "stat": "skill.climb",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.musclebound.skill_jump",
+     "op": "mod",
+     "stat": "skill.jump",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.musclebound.skill_swim",
+     "op": "mod",
+     "stat": "skill.swim",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.musclebound.check_str",
+     "op": "mod",
+     "stat": "check.str",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.musclebound.skill_balance",
+     "op": "mod",
+     "stat": "skill.balance",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_escape_artist",
+     "op": "mod",
+     "stat": "skill.escape_artist",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_hide",
+     "op": "mod",
+     "stat": "skill.hide",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_move_silently",
+     "op": "mod",
+     "stat": "skill.move_silently",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_open_lock",
+     "op": "mod",
+     "stat": "skill.open_lock",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_ride",
+     "op": "mod",
+     "stat": "skill.ride",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_sleight_of_hand",
+     "op": "mod",
+     "stat": "skill.sleight_of_hand",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_tumble",
+     "op": "mod",
+     "stat": "skill.tumble",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.skill_use_rope",
+     "op": "mod",
+     "stat": "skill.use_rope",
+     "until": "encounter",
+     "value": -2
+    },
+    {
+     "group": "codex.musclebound.check_dex",
+     "op": "mod",
+     "stat": "check.dex",
+     "until": "encounter",
+     "value": -2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "e7f11041f28b60d8e9b41f573bae570db9d95b1b823c323e046a5b14e5fb4956"
  },
  "feat|Unearthed_Arcana|Naturalized Denizen LSpelltouched]": {
   "gap": "source: no full text in the export",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Nearsighted": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Nearsighted",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "d8b6f64f06b6a3db2e67146b7e75f01360e9648897af0f4f629a9a0639682cf2",
+   "source": "_md/Unearthed_Arcana.md line 12091"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.nearsighted.skill_search",
+     "op": "mod",
+     "stat": "skill.search",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.nearsighted.skill_spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "d8b6f64f06b6a3db2e67146b7e75f01360e9648897af0f4f629a9a0639682cf2"
  },
  "feat|Unearthed_Arcana|Nightsighted": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: darkvision range",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Omniscient Whispers": {
@@ -12078,35 +12533,107 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Passionate": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Passionate",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "15fff031b83f0fa1b267f724f9589e6390d02c25a711a8de828f58e90e781dbe",
+   "source": "_md/Unearthed_Arcana.md line 12113"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.passionate.fort",
+     "op": "mod",
+     "stat": "fort",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.passionate.will",
+     "op": "mod",
+     "stat": "will",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "15fff031b83f0fa1b267f724f9589e6390d02c25a711a8de828f58e90e781dbe"
  },
  "feat|Unearthed_Arcana|Photosynthetic Skin": {
   "gap": "source: no full text in the export",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Plucky": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Plucky",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "ab7e5cc3aea490e10264ef3e52e26db99b2815f0a7d605a2cb1285ec8b9ac9e0",
+   "source": "_md/Unearthed_Arcana.md line 12126"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.plucky.will",
+     "op": "mod",
+     "stat": "will",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.plucky.fort",
+     "op": "mod",
+     "stat": "fort",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "ab7e5cc3aea490e10264ef3e52e26db99b2815f0a7d605a2cb1285ec8b9ac9e0"
  },
  "feat|Unearthed_Arcana|Polar Chill": {
   "gap": "source: no full text in the export",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Polite": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Polite",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "8411e2ef6d4e72defee2d60d47da3315d68500728972f79e610abf862cbf3221",
+   "source": "_md/Unearthed_Arcana.md line 12135"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.polite.skill_diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.polite.skill_intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": -2
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "8411e2ef6d4e72defee2d60d47da3315d68500728972f79e610abf862cbf3221"
  },
  "feat|Unearthed_Arcana|Quick": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: speed and hit points per level",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Reckless": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: melee-only attack and damage modifier",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Relentless": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: fatigue checks and exhaustion",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Renown (General)": {
@@ -12122,27 +12649,51 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Saddleborn": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Saddleborn",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "83a69ee0c538274927702ce088810f38dbecebb5ee9dc3913f0cbe759db251f3",
+   "source": "_md/Unearthed_Arcana.md line 12219"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.saddleborn.skill_ride",
+     "op": "mod",
+     "stat": "skill.ride",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.saddleborn.skill_handle_animal",
+     "op": "mod",
+     "stat": "skill.handle_animal",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "83a69ee0c538274927702ce088810f38dbecebb5ee9dc3913f0cbe759db251f3"
  },
  "feat|Unearthed_Arcana|Skinny": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: check modifier against bull rush and overrun only",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Slippery": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: grapple-escape-only modifier",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Slow": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: speed and hit points per level",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Specialized": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: one chosen Craft, Knowledge or Profession skill",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Speligifted": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: caster level by school",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Stench of the Dead": {
@@ -12150,12 +12701,43 @@
   "sha256": null
  },
  "feat|Unearthed_Arcana|Stout": {
-  "gap": "source: no full text in the export",
+  "gap": "needs primitive: check modifier against bull rush and overrun only",
   "sha256": null
  },
  "feat|Unearthed_Arcana|Suspicious": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Suspicious",
+  "kind": "modifier",
+  "repair": {
+   "sha256": "b8f9b407f310792633954220dd45b6c9810b2c237b814a28a487ec32a02e5fbf",
+   "source": "_md/Unearthed_Arcana.md line 12304"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.suspicious.skill_sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.suspicious.skill_diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.suspicious.skill_intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "b8f9b407f310792633954220dd45b6c9810b2c237b814a28a487ec32a02e5fbf"
  },
  "feat|Unearthed_Arcana|Talented Crafter": {
   "gap": "out of combat: item creation",
@@ -12165,8 +12747,47 @@
   "sha256": "3be00456ee58591ca780466b3c0c1cf80cb595a6bfeb5a64de629a380b75cfb1"
  },
  "feat|Unearthed_Arcana|Uncivilized": {
-  "gap": "source: no full text in the export",
-  "sha256": null
+  "heading": "Uncivilized",
+  "kind": "modifier",
+  "omits": "the bonus on wild empathy checks (a class feature)",
+  "repair": {
+   "sha256": "e7246907f8759c8aaf4db3bd859ed869265cdd81cd62bda6c5ccac870022efe0",
+   "source": "_md/Unearthed_Arcana.md line 12328"
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.uncivilized.skill_handle_animal",
+     "op": "mod",
+     "stat": "skill.handle_animal",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.uncivilized.skill_bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.uncivilized.skill_diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": -1
+    },
+    {
+     "group": "codex.uncivilized.skill_gather_information",
+     "op": "mod",
+     "stat": "skill.gather_information",
+     "until": "encounter",
+     "value": -1
+    }
+   ],
+   "time": "initial"
+  },
+  "sha256": "e7246907f8759c8aaf4db3bd859ed869265cdd81cd62bda6c5ccac870022efe0"
  },
  "feat|Unearthed_Arcana|Weapon Group": {
   "gap": "source: duplicate row title in the export",

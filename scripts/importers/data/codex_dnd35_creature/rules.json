@@ -638,6 +638,103 @@
   },
   "params": []
  },
+ "creature|Book of Exalted Deeds|Leskylor": {
+  "sha256": "df3f3377409d86f09e28cc6f169a545edd629a6019c197a4763b5dc8ac903007",
+  "rule": {
+   "name": "Leskylor",
+   "system": "35",
+   "hp": 51,
+   "ac": 19,
+   "touch": 9,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 4,
+   "bab": 6,
+   "saves": {
+    "fort": 8,
+    "ref": 5,
+    "will": 3
+   },
+   "attributes": {
+    "str": 22,
+    "dex": 11,
+    "con": 17,
+    "int": 15,
+    "wis": 13,
+    "cha": 14
+   },
+   "hd": 6,
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "2d6",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 80 ft.",
+    "special quality: Frost breath",
+    "special quality: improved grab",
+    "special quality: pounce",
+    "special quality: rake",
+    "special quality: spell-like abilities Darkvision 60 ft.",
+    "special quality: spell-like abilities"
+   ],
+   "resistance": {
+    "cold": "immune"
+   }
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
+  },
+  "params": []
+ },
  "creature|Book of Exalted Deeds|Owl Archon": {
   "sha256": "05484fc0f1ec4ef3355e787190dde09c55850e10ab64dfa92bf0c941fd85b4d9",
   "rule": {
@@ -887,6 +984,94 @@
     "special quality: deathless traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 20
+  },
+  "params": []
+ },
+ "creature|Book of Exalted Deeds|Rhek": {
+  "sha256": "8054a2897881579be3c02561429a17ccfcac824b5738fe9b88a9308a08dc1230",
+  "rule": {
+   "name": "Rhek",
+   "system": "35",
+   "hp": 42,
+   "ac": 23,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 5,
+   "saves": {
+    "fort": 8,
+    "ref": 4,
+    "will": 3
+   },
+   "attributes": {
+    "str": 19,
+    "dex": 10,
+    "con": 19,
+    "int": 10,
+    "wis": 15,
+    "cha": 15
+   },
+   "hd": 5,
+   "abilities": {
+    "Gore": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "1d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d10",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 3,
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d8",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "special quality: Powerful charge 2d8+8",
+    "special quality: smite chaos Detect chaos",
+    "special quality: darkvision 60 ft.",
+    "special quality: instant stability"
    ]
   },
   "actor": {
@@ -1454,6 +1639,105 @@
   },
   "params": []
  },
+ "creature|Book of Exalted Deeds|Three-Headed Leskylor": {
+  "sha256": "448d6cbbe049d02cab375711190b54f2a946689e7f401ea05cf44eb066babb1b",
+  "rule": {
+   "name": "Three-Headed Leskylor",
+   "system": "35",
+   "hp": 105,
+   "ac": 21,
+   "touch": 9,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 4,
+   "bab": 10,
+   "saves": {
+    "fort": 12,
+    "ref": 7,
+    "will": 4
+   },
+   "attributes": {
+    "str": 22,
+    "dex": 11,
+    "con": 21,
+    "int": 15,
+    "wis": 13,
+    "cha": 14
+   },
+   "hd": 10,
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 80 ft.",
+    "special quality: Frost breath",
+    "special quality: improved grab",
+    "special quality: pounce",
+    "special quality: rake",
+    "special quality: spell-like abilities Darkvision 90 ft.",
+    "special quality: spell-like abilities"
+   ],
+   "resistance": {
+    "cold": "immune"
+   }
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
+  },
+  "params": []
+ },
  "creature|Book of Exalted Deeds|Tulani": {
   "sha256": "ba1e4b11e7dfb1f3d42d576599603f88c56af4e12c222e74af6478399fb8194a",
   "rule": {
@@ -1730,6 +2014,72 @@
   },
   "params": []
  },
+ "creature|Book of Exalted Deeds|Winged Elephant Form": {
+  "sha256": "f525f336b477446f93bfea15f42930c4075383498663913f9d751eb162a98d8d",
+  "rule": {
+   "name": "Winged Elephant Form",
+   "system": "35",
+   "hp": 33,
+   "ac": 24,
+   "touch": 15,
+   "dr": 0,
+   "sr": 18,
+   "defense": 0,
+   "initiative": 1,
+   "bab": 6,
+   "saves": {
+    "fort": 6,
+    "ref": 6,
+    "will": 9
+   },
+   "attributes": {
+    "str": 10,
+    "dex": 13,
+    "con": 12,
+    "int": 17,
+    "wis": 18,
+    "cha": 17
+   },
+   "hd": 6,
+   "abilities": {
+    "Gore": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d3",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 60 ft.",
+    "attack entry: source: attack entry not in stat-block form",
+    "special quality: Psionics",
+    "special quality: spell-like abilities",
+    "special quality: summon celestial",
+    "special quality: trumpet Alternate form",
+    "special quality: immunity to",
+    "special quality: disease and poison",
+    "special quality: invulnerability",
+    "special quality: telepathy",
+    "DR 10/cold iron or evil"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": []
+ },
  "creature|Book of Vile Darkness|Baalzebul, Lord Of The Seventh": {
   "sha256": "4a9b31d6dbc4a6d11afeaf78362e94dd1d7444246c80cc8d87d56ae99a2ddcd0",
   "rule": {
@@ -1877,6 +2227,115 @@
   },
   "actor": {
    "speed": 30
+  },
+  "params": []
+ },
+ "creature|Book of Vile Darkness|Chasme (Tanar'Ri)": {
+  "sha256": "402953f77889efd4b8ade7f996e21205e3f116abd59613446f7264c3c7941890",
+  "rule": {
+   "name": "Chasme (Tanar'Ri)",
+   "system": "35",
+   "hp": 76,
+   "ac": 26,
+   "touch": 12,
+   "dr": 0,
+   "sr": 23,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 9,
+   "saves": {
+    "fort": 10,
+    "ref": 9,
+    "will": 8
+   },
+   "attributes": {
+    "str": 19,
+    "dex": 16,
+    "con": 18,
+    "int": 14,
+    "wis": 14,
+    "cha": 14
+   },
+   "hd": 9,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "1d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d6",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d6",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +9 derived from 9 HD and the creature type (3.0 block prints none)",
+    "fly speed 50 ft.",
+    "special quality: Drone",
+    "special quality: fear aura",
+    "special quality: spell-like abilities",
+    "special quality: wounding DR 20/+2",
+    "special quality: outsider traits",
+    "special quality: summon tanar'ri",
+    "special quality: tanar'ri traits",
+    "DR 20/+2"
+   ]
+  },
+  "actor": {
+   "speed": 30,
+   "reach": 10
   },
   "params": []
  },
@@ -2626,6 +3085,190 @@
   },
   "params": []
  },
+ "creature|Book of Vile Darkness|Mane (Tanar’Ri)": {
+  "sha256": "e436958c65c43a452e0873f0a9d209ce31ec76cce9a6647bd34c58b915548a80",
+  "rule": {
+   "name": "Mane (Tanar’Ri)",
+   "system": "35",
+   "hp": 4,
+   "ac": 14,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 1,
+   "saves": {
+    "fort": 2,
+    "ref": 2,
+    "will": -2
+   },
+   "attributes": {
+    "str": 10,
+    "dex": 10,
+    "con": 10,
+    "int": 3,
+    "wis": 3,
+    "cha": 3
+   },
+   "hd": 1,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d3",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d3",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 0,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +1 derived from 1 HD and the creature type (3.0 block prints none)",
+    "special quality: Acidic cloud",
+    "special quality: outsider traits",
+    "special quality: tanar'ri traits",
+    "DR 5/+1"
+   ]
+  },
+  "actor": {
+   "speed": 20
+  },
+  "params": []
+ },
+ "creature|Book of Vile Darkness|Slaughterking": {
+  "sha256": "0587009afe7daf493637cde337ff10e4e8b8c917c3750135535f8680a995e459",
+  "rule": {
+   "name": "Slaughterking",
+   "system": "35",
+   "hp": 171,
+   "ac": 33,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 8,
+   "bab": 13,
+   "saves": {
+    "fort": 11,
+    "ref": 10,
+    "will": 17
+   },
+   "attributes": {
+    "str": 28,
+    "dex": 18,
+    "con": 20,
+    "int": 20,
+    "wis": 19,
+    "cha": 21
+   },
+   "hd": 18,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 22,
+       "dice": "4d6",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 22,
+       "dice": "4d6",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "1d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +13 derived from 18 HD and the creature type (3.0 block prints none)",
+    "special quality: Kython weaponry",
+    "special quality: poison",
+    "special quality: poison spray Kython traits"
+   ]
+  },
+  "actor": {
+   "speed": 30,
+   "reach": 10
+  },
+  "params": []
+ },
  "creature|Book of Vile Darkness|The Hag Countess, Lord Of The Sixth": {
   "sha256": "0390e0eeb8584e6cc64cbff55dcf1ababfce46addc0fc80587b6df207c157885",
   "rule": {
@@ -3090,6 +3733,166 @@
    "resistance": {
     "cold": "immune",
     "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 15
+  },
+  "params": []
+ },
+ "creature|Draconomicon|Compunctions About Revealing Her Draconic Nature And": {
+  "sha256": "75b52c09e6c71aca415be55e70f31fdb9d66fc19c8c1dde5ac32dfd5e61d6c57",
+  "rule": {
+   "name": "Compunctions About Revealing Her Draconic Nature And",
+   "system": "35",
+   "hp": 459,
+   "ac": 39,
+   "touch": 6,
+   "dr": 0,
+   "sr": 29,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 34,
+   "saves": {
+    "fort": 26,
+    "ref": 19,
+    "will": 27
+   },
+   "attributes": {
+    "str": 35,
+    "dex": 10,
+    "con": 25,
+    "int": 26,
+    "wis": 27,
+    "cha": 26
+   },
+   "hd": 34,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 42,
+       "dice": "4d6",
+       "bonus": 12,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 42,
+       "dice": "4d6",
+       "bonus": 12,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 37,
+       "dice": "2d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 37,
+       "dice": "2d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 37,
+       "dice": "2d8",
+       "bonus": 18,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Breath weapon": {
+     "time": "main",
+     "needs_sight": true,
+     "cost": {
+      "breath": 1
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "value": "20d8",
+       "kind": "cold",
+       "target": "other",
+       "save": "ref",
+       "dc": 34,
+       "half": true,
+       "cone": 60
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "read from a one-paragraph NPC stat block (the first in the row)",
+    "fly speed 200 ft.",
+    "breath weapon recharge (not stated) is not modelled; used at most once per encounter",
+    "special attack: crush",
+    "special attack: frightful presence",
+    "special attack: rend",
+    "special attack: snatch",
+    "special attack: spell-like abilities",
+    "special attack: spells",
+    "special attack: tail sweep",
+    "special quality: alternate form",
+    "special quality: blindsense 60 ft.",
+    "special quality: cloudwalking",
+    "special quality: darkvision 120 ft.",
+    "special quality: cold",
+    "special quality: magic sleep effects",
+    "special quality: and paralysis",
+    "special quality: low-light vision",
+    "special quality: vulnerability to fire",
+    "DR 15/magic"
+   ],
+   "pools": {
+    "breath": {
+     "max": 1,
+     "reset": "encounter"
+    }
+   },
+   "resistance": {
+    "acid": "immune",
+    "cold": "immune"
    }
   },
   "actor": {
@@ -11878,6 +12681,63 @@
   },
   "actor": {
    "speed": 50
+  },
+  "params": []
+ },
+ "creature|Fiend_Folio|Enlarged Form": {
+  "sha256": "c82ab231635069829c8627fcbceaccd2cfc5954196b46205900f6dbe1ffbc808",
+  "rule": {
+   "name": "Enlarged Form",
+   "system": "35",
+   "hp": 37,
+   "ac": 16,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 7,
+   "bab": 2,
+   "saves": {
+    "fort": 5,
+    "ref": 7,
+    "will": 3
+   },
+   "attributes": {
+    "str": 18,
+    "dex": 16,
+    "con": 18,
+    "int": 11,
+    "wis": 9,
+    "cha": 11
+   },
+   "hd": 5,
+   "abilities": {
+    "Short sword": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "side-by-side block: column 2 of 2 (the row's heading)",
+    "special quality: Low-light vision",
+    "special quality: size change"
+   ]
+  },
+  "actor": {
+   "speed": 30,
+   "reach": 10
   },
   "params": []
  },
@@ -24084,6 +24944,69 @@
   },
   "params": []
  },
+ "creature|Libris_Mortis|Sample Lurking Terror": {
+  "sha256": "bc9a44c607878f6629b2acb318a3d4f81f028d1cb0400b9e4c299caa73475bf3",
+  "rule": {
+   "name": "Sample Lurking Terror",
+   "system": "35",
+   "hp": 110,
+   "ac": 24,
+   "touch": 15,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 9,
+   "bab": 9,
+   "saves": {
+    "fort": 5,
+    "ref": 12,
+    "will": 12
+   },
+   "attributes": {
+    "str": 21,
+    "dex": 20,
+    "int": 11,
+    "wis": 10,
+    "cha": 10
+   },
+   "hd": 17,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 14,
+       "dice": "1d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "read from a one-paragraph NPC stat block (the first in the row)",
+    "tongue: source: damage only in text",
+    "special attack: create spawn",
+    "special attack: improved grab",
+    "special attack: paralyzing touch",
+    "special quality: darkvision 90 ft.",
+    "special quality: deathly power +3",
+    "special quality: hide in plain sight",
+    "special quality: undead traits",
+    "no Con score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": []
+ },
  "creature|Libris_Mortis|Skin Kite": {
   "sha256": "ccb33795ebaf6341dc3893e8d4a4c6b1fc78f39cd4dfd570d131fab9aa7423dd",
   "rule": {
@@ -27092,6 +28015,96 @@
   },
   "params": []
  },
+ "creature|Lords_of_Madness|Of  Flesh": {
+  "sha256": "cb4df643dc36cbc7ebe71fccf2b47797fc4dc1c60af0be80c1a87108f28018ad",
+  "rule": {
+   "name": "Of  Flesh",
+   "system": "35",
+   "hp": 77,
+   "ac": 18,
+   "touch": 14,
+   "dr": 0,
+   "sr": 14,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 6,
+   "saves": {
+    "fort": 9,
+    "ref": 5,
+    "will": 15
+   },
+   "attributes": {
+    "str": 16,
+    "dex": 16,
+    "con": 18,
+    "int": 14,
+    "wis": 20,
+    "cha": 15
+   },
+   "hd": 9,
+   "abilities": {
+    "Tentacle": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d4",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 10,
+       "dice": "1d4",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "read from a one-paragraph NPC stat block (the first in the row)",
+    "climb speed 20 ft.",
+    "special attack: constrict 2d4+6",
+    "special attack: improved grab",
+    "special attack: poison",
+    "special attack: take spells",
+    "special attack: wear flesh",
+    "special quality: darkvision 60 ft.",
+    "special quality: rebuke undead",
+    "special quality: telepathy 100 ft.",
+    "DR 5/adamantine"
+   ],
+   "resistance": {
+    "cold": 5
+   }
+  },
+  "actor": {
+   "speed": 20,
+   "reach": 10
+  },
+  "params": []
+ },
  "creature|Lords_of_Madness|Overseer": {
   "sha256": "d26f4ec1f1118cd34ffa7be27befb0f420c53c7ceab4cbc41d199e4f13695963",
   "rule": {
@@ -28880,6 +29893,97 @@
   },
   "params": []
  },
+ "creature|MM1|Displacer Beast Pack Lord": {
+  "sha256": "b09f5f90866aacda0a8e87e94f82dcb6c555e48fc0d3377bed514b5f4ce697f0",
+  "rule": {
+   "name": "Displacer Beast Pack Lord",
+   "system": "35",
+   "hp": 203,
+   "ac": 17,
+   "touch": 9,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 1,
+   "bab": 18,
+   "saves": {
+    "fort": 16,
+    "ref": 14,
+    "will": 9
+   },
+   "attributes": {
+    "str": 26,
+    "dex": 13,
+    "con": 20,
+    "int": 5,
+    "wis": 12,
+    "cha": 8
+   },
+   "hd": 18,
+   "abilities": {
+    "Tentacle": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 25,
+       "dice": "1d8",
+       "bonus": 8,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 25,
+       "dice": "1d8",
+       "bonus": 8,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 19,
+       "dice": "2d6",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "side-by-side block: column 2 of 2 (the row's heading)",
+    "special quality: Darkvision 60 ft.",
+    "special quality: displacement",
+    "special quality: low-light vision",
+    "special quality: resistance to ranged attacks"
+   ]
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
+  },
+  "params": []
+ },
  "creature|MM1|Gauth": {
   "sha256": "c12c9cfa821fa497b2fe96c0bda03ff9ffc042ece17e34676a2aebf3203ef392",
   "rule": {
@@ -30547,6 +31651,74 @@
   },
   "params": []
  },
+ "creature|MM1|Lich, 11Th-Level Human Wizard": {
+  "sha256": "e52d23651019aa842096dc82001eaa365944809661ec0fe91969efea7d12357b",
+  "rule": {
+   "name": "Lich, 11Th-Level Human Wizard",
+   "system": "35",
+   "hp": 74,
+   "ac": 23,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 5,
+   "saves": {
+    "fort": 8,
+    "ref": 8,
+    "will": 7
+   },
+   "attributes": {
+    "str": 23,
+    "dex": 12,
+    "con": 17,
+    "int": 16,
+    "wis": 17,
+    "cha": 14
+   },
+   "hd": 11,
+   "abilities": {
+    "Masterwork light crossbow (ranged)": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "1d8",
+       "bonus": 0,
+       "critical": 19,
+       "multiplier": 2,
+       "ranged": true,
+       "max_range": 800,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Touch: needs primitive: attack damage type negative/positive energy",
+    "alternative full attack: quarterstaff +5 melee (1d6)",
+    "alternative full attack: dagger +5 melee (1d4/ 19-20)",
+    "masterwork light crossbow: range increment 80 ft. penalties are not modelled",
+    "special attack: Damaging touch",
+    "special attack: fear aura",
+    "special attack: paralyzing touch",
+    "special attack: spells",
+    "special quality: +4 turn resistance"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "031ed639f0e514add4f2ae2bd619651cd92d37e16305562f4853c9d5ddb480e7",
+   "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 24471"
+  }
+ },
  "creature|MM1|Merfolk, 1St-Level Warrior": {
   "sha256": "22c183bbec7def9818f19048f66be9dcf7946ec98ed5b8e8badd0398627848b2",
   "rule": {
@@ -30994,6 +32166,186 @@
   },
   "params": []
  },
+ "creature|MM1|Truly Horrid Umber Hulk": {
+  "sha256": "0bf6468380f81753dc82852c70e37db438b061a1f8f87fe1c86d32f691b8ed67",
+  "rule": {
+   "name": "Truly Horrid Umber Hulk",
+   "system": "35",
+   "hp": 270,
+   "ac": 22,
+   "touch": 8,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 15,
+   "saves": {
+    "fort": 17,
+    "ref": 6,
+    "will": 15
+   },
+   "attributes": {
+    "str": 36,
+    "dex": 10,
+    "con": 29,
+    "int": 10,
+    "wis": 13,
+    "cha": 15
+   },
+   "hd": 20,
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 26,
+       "dice": "3d6",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 26,
+       "dice": "3d6",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 24,
+       "dice": "4d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "side-by-side block: column 2 of 2 (the row's heading)",
+    "burrow speed 20 ft.",
+    "special attack: Confusing gaze",
+    "special quality: Darkvision 60 ft.",
+    "special quality: tremorsense 60 ft."
+   ]
+  },
+  "actor": {
+   "speed": 20,
+   "reach": 15
+  },
+  "params": []
+ },
+ "creature|MM1|Vampire, 5Th-Level Human Fighter": {
+  "sha256": "a6121b77cc9b440b23bc8a51b9b871653af4f99f7d2692376f06cf85721b13bd",
+  "rule": {
+   "name": "Vampire, 5Th-Level Human Fighter",
+   "system": "35",
+   "hp": 32,
+   "ac": 23,
+   "touch": 13,
+   "dr": 0,
+   "sr": 20,
+   "defense": 0,
+   "initiative": 7,
+   "bab": 5,
+   "saves": {
+    "fort": 9,
+    "ref": 7,
+    "will": 6
+   },
+   "attributes": {
+    "str": 20,
+    "dex": 17,
+    "con": 21,
+    "int": 10,
+    "wis": 21,
+    "cha": 24
+   },
+   "hd": 5,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "1d6",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "Slam: plus energy drain",
+    "alternative full attack: +1 spiked chain +13 melee (2d4+12)",
+    "alternative full attack: masterwork shortbow +9 ranged (1d6/x3) VAMPIRE Unicorn Celes",
+    "special attack: — Turn undead 13/day",
+    "special attack: smite evil",
+    "special attack: spells",
+    "special quality: Darkvision 60 ft.",
+    "special quality: darkvision 60 ft.",
+    "special quality: immunity to evil",
+    "special quality: spell-like abilities",
+    "special quality: immunity to poison",
+    "special quality: charm",
+    "special quality: and compulsion",
+    "special quality: low-light vision",
+    "special quality: magic circle poison",
+    "special quality: charm",
+    "special quality: and compulsion",
+    "special quality: against evil",
+    "special quality: cold 10",
+    "special quality: and electricity 10",
+    "special quality: low-light vision",
+    "special quality: scent",
+    "special quality: wild empathy scent",
+    "special quality: spell-like abilities",
+    "special quality: wild empathy",
+    "DR 10/magic"
+   ],
+   "resistance": {
+    "acid": 10,
+    "cold": 10,
+    "electricity": 10
+   }
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "585ccf2e6a9ee98ccbd89f89903b6b67e8c4229aa678cd8da310a31f07629ffd",
+   "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 35685"
+  }
+ },
  "creature|MM1|Warrior": {
   "sha256": "cb834c341dbc122609fe3747fa14bb9308cc949b17d4d95d3d0c4614dc812c95",
   "rule": {
@@ -31424,6 +32776,104 @@
   },
   "params": []
  },
+ "creature|MM2|= Egy": {
+  "sha256": "e92d258ff8c2a74655c0a898fa338c2e4b4889cdb4f08698f17b53dc5424cf49",
+  "rule": {
+   "name": "= Egy",
+   "system": "35",
+   "hp": 175,
+   "ac": 20,
+   "touch": 15,
+   "dr": 0,
+   "sr": 28,
+   "defense": 0,
+   "initiative": 6,
+   "bab": 13,
+   "saves": {
+    "fort": 11,
+    "ref": 13,
+    "will": 20
+   },
+   "attributes": {
+    "dex": 15,
+    "int": 16,
+    "wis": 17,
+    "cha": 17
+   },
+   "hd": 27,
+   "abilities": {
+    "Incorporeal touches": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 16,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 19,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "fire",
+         "value": "2d6"
+        }
+       ],
+       "touch": true,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 16,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 19,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "fire",
+         "value": "2d6"
+        }
+       ],
+       "touch": true,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +13 derived from 27 HD and the creature type (3.0 block prints none)",
+    "fly speed 60 ft.",
+    "no land speed: moves at its first listed speed, 60 ft.",
+    "incorporeal touches: plus energy drain",
+    "incorporeal touches: plus infuse",
+    "special attack: Energy drain",
+    "special attack: infuse",
+    "special quality: Fire subtytpe",
+    "special quality: incorporeal subtype",
+    "special quality: undead traits",
+    "OCR sign misread fixed: save Ref '413' read as +13",
+    "no Str score (nonability)",
+    "no Con score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 60
+  },
+  "params": []
+ },
  "creature|MM2|A Grizzly Mastodon Can Detect Approaching": {
   "sha256": "7f18f2d8186aeafed4b89527c0b9a148493c1ecb0df4f988e73bbf318f05b949",
   "rule": {
@@ -31536,6 +32986,258 @@
   },
   "params": []
  },
+ "creature|MM2|Abyssal Skulker": {
+  "sha256": "723f1c560e001ba6c6568a454987d42cd3c416c12141959340befba6c33b832b",
+  "rule": {
+   "name": "Abyssal Skulker",
+   "system": "35",
+   "hp": 11,
+   "ac": 15,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 2,
+   "saves": {
+    "fort": 4,
+    "ref": 5,
+    "will": 5
+   },
+   "attributes": {
+    "str": 10,
+    "dex": 15,
+    "con": 12,
+    "int": 13,
+    "wis": 14,
+    "cha": 9
+   },
+   "hd": 2,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d2",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d2",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +2 derived from 2 HD and the creature type (3.0 block prints none)",
+    "special quality: Outsider traits",
+    "OCR sign misread fixed: save Fort '44' read as +4"
+   ]
+  },
+  "actor": {
+   "speed": 40
+  },
+  "params": []
+ },
+ "creature|MM2|Adamantine Horror": {
+  "sha256": "f8f1652428a2c9451ba2ba63db322bd3d5c68c9fe6e896f5fcb39a87370ddae4",
+  "rule": {
+   "name": "Adamantine Horror",
+   "system": "35",
+   "hp": 88,
+   "ac": 28,
+   "touch": 15,
+   "dr": 0,
+   "sr": 22,
+   "defense": 0,
+   "initiative": 8,
+   "bab": 12,
+   "saves": {
+    "fort": 5,
+    "ref": 9,
+    "will": 12
+   },
+   "attributes": {
+    "str": 20,
+    "dex": 19,
+    "int": 17,
+    "wis": 24,
+    "cha": 21
+   },
+   "hd": 16,
+   "abilities": {
+    "Razor saw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d10",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +12 derived from 16 HD and the creature type (3.0 block prints none)",
+    "special quality: Spell-like abilities Construct traits",
+    "special quality: ` linked mind",
+    "special quality: spell vulnerability",
+    "no Con score (nonability)"
+   ],
+   "resistance": {
+    "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 50
+  },
+  "params": []
+ },
+ "creature|MM2|Adult Neogi": {
+  "sha256": "2cfe24f9071259c6a39fcb65a86481d8f23255a94ef6158e3f80591b14734651",
+  "rule": {
+   "name": "Adult Neogi",
+   "system": "35",
+   "hp": 18,
+   "ac": 17,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 3,
+   "saves": {
+    "fort": 0,
+    "ref": 4,
+    "will": 6
+   },
+   "attributes": {
+    "str": 6,
+    "dex": 17,
+    "con": 9,
+    "int": 15,
+    "wis": 14,
+    "cha": 16
+   },
+   "hd": 5,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d4",
+       "bonus": -2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d4",
+       "bonus": -2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d3",
+       "bonus": -2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "Light crossbow (ranged)": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 7,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 19,
+       "multiplier": 2,
+       "ranged": true,
+       "max_range": 800,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "climb speed 20 ft.",
+    "Bite: plus poison",
+    "light crossbow: range increment 80 ft. penalties are not modelled",
+    "special attack: Enslave",
+    "special attack: poison",
+    "special quality: Darkvision 60 ft.",
+    "special quality: neogi traits"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "e40a41f3585764b33b08a7ecfe7961dde951d7620786dffe373051b5e1e93c6a",
+   "source": "_text/D&D 3.5e/Monsters and Fiends/Lords of Madness.md line 8938"
+  }
+ },
  "creature|MM2|Age, Whichever Is Greater": {
   "sha256": "ea92c84bb66705f2ed0aa98b4d3854e3715e35e8efbc52e92a92ccb913fea4f3",
   "rule": {
@@ -31607,6 +33309,94 @@
     "special attack: Berserk rage",
     "special attack: trample 1d8+6",
     "special quality: Darkvision 60 ft."
+   ]
+  },
+  "actor": {
+   "speed": 30,
+   "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM2|Air Weird": {
+  "sha256": "e47fd39b015da3763920aba8b0197de0d957799b8946a542897718c2283cdf91",
+  "rule": {
+   "name": "Air Weird",
+   "system": "35",
+   "hp": 112,
+   "ac": 15,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 6,
+   "bab": 11,
+   "saves": {
+    "fort": 10,
+    "ref": 13,
+    "will": 11
+   },
+   "attributes": {
+    "str": 21,
+    "dex": 14,
+    "con": 17,
+    "int": 20,
+    "wis": 23,
+    "cha": 22
+   },
+   "hd": 15,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        -5,
+        -10
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +11 derived from 15 HD and the creature type (3.0 block prints none)",
+    "fly speed 60 ft.",
+    "special attack: Elemental command",
+    "special attack: spells",
+    "special quality: Air mastery",
+    "special quality: air pool",
+    "special quality: breathsense",
+    "special quality: elemental traits",
+    "special quality: prescience",
+    "special quality: regeneration 10",
+    "special quality: SR25",
+    "OCR sign misread fixed: save Ref '413' read as +13",
+    "DR 20/+2"
    ]
   },
   "actor": {
@@ -31967,6 +33757,77 @@
    "reach": 15
   },
   "params": []
+ },
+ "creature|MM2|Blackguard": {
+  "sha256": "c32a9e420f7e66ff771665ac04b64b21f5c7d47cf4b75bbfc494f8f762850b24",
+  "rule": {
+   "name": "Blackguard",
+   "system": "35",
+   "hp": 65,
+   "ac": 26,
+   "touch": 11,
+   "dr": 0,
+   "sr": 20,
+   "defense": 0,
+   "initiative": 5,
+   "bab": 5,
+   "saves": {
+    "fort": 8,
+    "ref": 4,
+    "will": 5
+   },
+   "attributes": {
+    "str": 21,
+    "dex": 13,
+    "int": 10,
+    "wis": 14,
+    "cha": 10
+   },
+   "hd": 10,
+   "abilities": {
+    "Touch": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "1d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +5 derived from 10 HD and the creature type (3.0 block prints none)",
+    "Touch: plus 1 point Con",
+    "alternative full attack: +3 greatsword +19/+14 melee",
+    "special attack: Abyssal blast",
+    "special quality: Aura of despair",
+    "special quality: dark blessing",
+    "special quality: detect good",
+    "special quality: immunities",
+    "special quality: poison use",
+    "special quality: summon mount",
+    "special quality: undead followers",
+    "special quality: undead traits",
+    "DR 15/+1",
+    "no Con score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 20
+  },
+  "params": [],
+  "repair": {
+   "sha256": "db93db7d668418f31edc2a43e6a6d8d1097a38688d939b95e4f86ed4d49c56c9",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 30577"
+  }
  },
  "creature|MM2|Bone Naga": {
   "sha256": "480acc45925f677e0f5c5c7719308f88524cdabfad40dc1e0eb2e55e1bbc10a2",
@@ -32363,6 +34224,68 @@
   },
   "params": []
  },
+ "creature|MM2|Corollax": {
+  "sha256": "91e6d7f8b0cc278fbd804ff948e968a37b1357429080c473f08647c708163baf",
+  "rule": {
+   "name": "Corollax",
+   "system": "35",
+   "hp": 5,
+   "ac": 17,
+   "touch": 15,
+   "dr": 0,
+   "sr": 12,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 1,
+   "saves": {
+    "fort": 2,
+    "ref": 5,
+    "will": 2
+   },
+   "attributes": {
+    "str": 1,
+    "dex": 17,
+    "con": 11,
+    "int": 2,
+    "wis": 14,
+    "cha": 16
+   },
+   "hd": 1,
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d3",
+       "bonus": -5,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +1 derived from 1 HD and the creature type (3.0 block prints none)",
+    "fly speed 60 ft.",
+    "special attack: Color spray",
+    "special quality: Darkvision 60 ft.",
+    "special quality: low-light vision",
+    "OCR sign misread fixed: save Fort '42' read as +2",
+    "DR 5/silver"
+   ]
+  },
+  "actor": {
+   "speed": 10,
+   "reach": 2
+  },
+  "params": []
+ },
  "creature|MM2|Corpse 'Gatherer": {
   "sha256": "7ea39a82c9384b754ebe985a8db908078453e1b4ede2bf368a143bdf9cbf84fc",
   "rule": {
@@ -32445,6 +34368,119 @@
   "actor": {
    "speed": 40,
    "reach": 20
+  },
+  "params": []
+ },
+ "creature|MM2|Corpse Tearer": {
+  "sha256": "db9b6afc7cc73f28de86a227be4b0d36cc62b25c0b4977201abea82cbb56f57b",
+  "rule": {
+   "name": "Corpse Tearer",
+   "system": "35",
+   "hp": 406,
+   "ac": 33,
+   "touch": 5,
+   "dr": 0,
+   "sr": 39,
+   "defense": 0,
+   "initiative": -1,
+   "bab": 28,
+   "saves": {
+    "fort": 24,
+    "ref": 15,
+    "will": 21
+   },
+   "attributes": {
+    "str": 36,
+    "dex": 9,
+    "con": 26,
+    "int": 17,
+    "wis": 20,
+    "cha": 19
+   },
+   "hd": 28,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 37,
+       "dice": "4d6",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 37,
+       "dice": "4d6",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 35,
+       "dice": "2d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 35,
+       "dice": "2d8",
+       "bonus": 19,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +28 derived from 28 HD and the creature type (3.0 block prints none)",
+    "fly speed 90 ft.",
+    "swim speed 50 ft.",
+    "burrow speed 50 ft.",
+    "Bite: plus energy drain",
+    "special quality: Breath weapon",
+    "special quality: crush 4d6+19",
+    "special quality: energy drain",
+    "special quality: spell-like abilities",
+    "special quality: spells",
+    "special quality: tail sweep 2d6+19 Blindsight 120 ft.",
+    "special quality: immunities",
+    "special quality: keen senses",
+    "DR 30/43"
+   ]
+  },
+  "actor": {
+   "speed": 60,
+   "reach": 15
   },
   "params": []
  },
@@ -32702,6 +34738,486 @@
   },
   "params": []
  },
+ "creature|MM2|Dire Elephant": {
+  "sha256": "9a8bf367e91e19ea3d18b934f2e8e8be9a1e7b68b20d87512b8065614f208b6b",
+  "rule": {
+   "name": "Dire Elephant",
+   "system": "35",
+   "hp": 290,
+   "ac": 10,
+   "touch": 6,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 15,
+   "saves": {
+    "fort": 22,
+    "ref": 12,
+    "will": 14
+   },
+   "attributes": {
+    "str": 40,
+    "dex": 11,
+    "con": 30,
+    "int": 2,
+    "wis": 15,
+    "cha": 7
+   },
+   "hd": 20,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 26,
+       "dice": "2d8",
+       "bonus": 15,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 26,
+       "dice": "2d8",
+       "bonus": 15,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 21,
+       "dice": "2d8",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +15 derived from 20 HD and the creature type (3.0 block prints none)",
+    "climb speed 10 ft.",
+    "alternative full attack: gore +26 melee",
+    "special quality: Trample 4d6+22 Low-light vision",
+    "special quality: scent"
+   ]
+  },
+  "actor": {
+   "speed": 30,
+   "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM2|Dire Elk": {
+  "sha256": "3a829d0dafbe049e6bf43a8f5c7c2a45088a215efc3ca21561064d8b0a33b821",
+  "rule": {
+   "name": "Dire Elk",
+   "system": "35",
+   "hp": 114,
+   "ac": 15,
+   "touch": 8,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 9,
+   "saves": {
+    "fort": 13,
+    "ref": 8,
+    "will": 8
+   },
+   "attributes": {
+    "str": 24,
+    "dex": 11,
+    "con": 20,
+    "int": 2,
+    "wis": 11,
+    "cha": 7
+   },
+   "hd": 12,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 14,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 14,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "2d4",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +9 derived from 12 HD and the creature type (3.0 block prints none)",
+    "alternative full attack: gore +14 melee",
+    "special quality: Trample 2d8+10 Low-light vision",
+    "special quality: scent"
+   ]
+  },
+  "actor": {
+   "speed": 50,
+   "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM2|Dragonflesh Golem": {
+  "sha256": "92d4b6fd1fab74fb2abc72f56427a06948c45106682b5157f0b62575818a9fa8",
+  "rule": {
+   "name": "Dragonflesh Golem",
+   "system": "35",
+   "hp": 165,
+   "ac": 23,
+   "touch": 9,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 22,
+   "saves": {
+    "fort": 10,
+    "ref": 10,
+    "will": 13
+   },
+   "attributes": {
+    "str": 22,
+    "dex": 11,
+    "int": 4,
+    "wis": 17,
+    "cha": 17
+   },
+   "hd": 30,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 27,
+       "dice": "2d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 27,
+       "dice": "2d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 22,
+       "dice": "1d8",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 22,
+       "dice": "1d6",
+       "bonus": 3,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 22,
+       "dice": "1d8",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +22 derived from 30 HD and the creature type (3.0 block prints none)",
+    "fly speed 120 ft.",
+    "special quality: Frightful presence Blindsight 150 ft.",
+    "special quality: construct traits",
+    "special quality: magic immunity",
+    "DR 15/+3",
+    "no Con score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM2|Earth Weird": {
+  "sha256": "d0a0a26ba9b2ef6c5d70bb7abfa04e953d6295a2cf40627a7dc62944b682a600",
+  "rule": {
+   "name": "Earth Weird",
+   "system": "35",
+   "hp": 112,
+   "ac": 15,
+   "touch": 11,
+   "dr": 0,
+   "sr": 25,
+   "defense": 0,
+   "initiative": 6,
+   "bab": 11,
+   "saves": {
+    "fort": 14,
+    "ref": 9,
+    "will": 14
+   },
+   "attributes": {
+    "str": 21,
+    "dex": 14,
+    "con": 17,
+    "int": 20,
+    "wis": 23,
+    "cha": 22
+   },
+   "hd": 15,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 15,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        -5,
+        -10
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +11 derived from 15 HD and the creature type (3.0 block prints none)",
+    "burrow speed 30 ft.",
+    "special quality: Elemental command",
+    "special quality: spells DR 20/+2",
+    "special quality: earth mastery",
+    "special quality: earth pool",
+    "special quality: elemental traits",
+    "special quality: prescience",
+    "special quality: regeneration 10",
+    "special quality: tremorsense",
+    "DR 20/+2"
+   ]
+  },
+  "actor": {
+   "speed": 30,
+   "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM2|Earth, Fire, Or Water Elemental": {
+  "sha256": "b163db5c68c3a5512f3fbfc8343448d3992243e3dc1122503ccdd39303a4cc9d",
+  "rule": {
+   "name": "Earth, Fire, Or Water Elemental",
+   "system": "35",
+   "hp": 324,
+   "ac": 24,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": -2,
+   "bab": 18,
+   "saves": {
+    "fort": 23,
+    "ref": 12,
+    "will": 8
+   },
+   "attributes": {
+    "str": 29,
+    "dex": 6,
+    "con": 28,
+    "int": 8,
+    "wis": 11,
+    "cha": 17
+   },
+   "hd": 24,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 23,
+       "dice": "2d8",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 23,
+       "dice": "2d8",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        -5,
+        -10,
+        -15
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +18 derived from 24 HD and the creature type (3.0 block prints none)",
+    "fly speed 60 ft.",
+    "no land speed: moves at its first listed speed, 60 ft.",
+    "special attack: Burn",
+    "special attack: drench",
+    "special attack: spell-like abilities",
+    "special attack: whirlwind",
+    "special quality: Defensive aura",
+    "special quality: elemental mastery",
+    "special quality: elemental traits",
+    "special quality: fire subtype",
+    "DR 15/+2"
+   ]
+  },
+  "actor": {
+   "speed": 60,
+   "reach": 10
+  },
+  "params": [],
+  "repair": {
+   "sha256": "6dab6f7aa1f99c8741890bc11f742ee99a7643e8758af1c790d61c3111044591",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 28275"
+  }
+ },
  "creature|MM2|El Eechwalker": {
   "sha256": "fb5d72db87e9045be8cd27c04145df7e5fcce3c235445f349b986968fefea3c6",
   "rule": {
@@ -32782,6 +35298,174 @@
    "speed": 30
   },
   "params": []
+ },
+ "creature|MM2|Electrum Horror": {
+  "sha256": "0f3153151b967ef3f4ab1daf74cec9d911c07762e10821fae0fa7701ad3a41fa",
+  "rule": {
+   "name": "Electrum Horror",
+   "system": "35",
+   "hp": 22,
+   "ac": 19,
+   "touch": 12,
+   "dr": 0,
+   "sr": 17,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 3,
+   "saves": {
+    "fort": 1,
+    "ref": 2,
+    "will": 3
+   },
+   "attributes": {
+    "str": 12,
+    "dex": 13,
+    "int": 5,
+    "wis": 14,
+    "cha": 5
+   },
+   "hd": 4,
+   "abilities": {
+    "Razor saw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 1,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Pressure dart (ranged)": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "2d4",
+       "bonus": 1,
+       "critical": 20,
+       "multiplier": 2,
+       "ranged": true,
+       "max_range": 100,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +3 derived from 4 HD and the creature type (3.0 block prints none)",
+    "pressure dart: range increment 20 ft. penalties are not modelled",
+    "special attack: =",
+    "special quality: | Construct traits",
+    "special quality: linked mind",
+    "special quality: spell vulnerability",
+    "no Con score (nonability)"
+   ],
+   "resistance": {
+    "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "acb3a16f139cc12d20564ed7ff597cbca51bf31e318d6d7d5d2777cd2532f71e",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 7245"
+  }
+ },
+ "creature|MM2|Facial Features, And A": {
+  "sha256": "7341e2e088776ee2e07e00f469e525b5cdf3b775edb66444d95ba6f97cfb20d1",
+  "rule": {
+   "name": "Facial Features, And A",
+   "system": "35",
+   "hp": 5,
+   "ac": 12,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 1,
+   "saves": {
+    "fort": 3,
+    "ref": 4,
+    "will": 2
+   },
+   "attributes": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 10,
+    "wis": 11,
+    "cha": 9
+   },
+   "hd": 1,
+   "abilities": {
+    "Sickle": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Dart (ranged)": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "ranged": true,
+       "max_range": 100,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +1 derived from 1 HD and the creature type (3.0 block prints none)",
+    "dart: range increment 20 ft. penalties are not modelled",
+    "special attack: Shatter",
+    "special quality: outsider traits"
+   ],
+   "resistance": {
+    "acid": 5,
+    "cold": 5,
+    "sonic": 5
+   }
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "67b08015231e0424f16fffa38d82e3eea50193c6ef122285905795a8d8cb9da2",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 24859"
+  }
  },
  "creature|MM2|Fire Weird": {
   "sha256": "37db62f31dcb5309d153ce481c0285fd569d2a282d1c493445353c885a8d3dd0",
@@ -32960,6 +35644,104 @@
   },
   "params": []
  },
+ "creature|MM2|Gravorg": {
+  "sha256": "dcd9d92b6bb03cb712c48fea0fbe7dbe64d20914b2763e0c4ab817b87cbd1307",
+  "rule": {
+   "name": "Gravorg",
+   "system": "35",
+   "hp": 85,
+   "ac": 16,
+   "touch": 8,
+   "dr": 0,
+   "sr": 19,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 10,
+   "saves": {
+    "fort": 12,
+    "ref": 4,
+    "will": 4
+   },
+   "attributes": {
+    "str": 19,
+    "dex": 8,
+    "con": 17,
+    "int": 2,
+    "wis": 13,
+    "cha": 8
+   },
+   "hd": 10,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "1d6",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "1d6",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 8,
+       "dice": "1d8",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +10 derived from 10 HD and the creature type (3.0 block prints none)",
+    "special attack: Death fog",
+    "special attack: improved grab",
+    "special attack: swallow whole",
+    "special quality: Darkvision 60 ft.",
+    "special quality: low-light : Reverse gravity vision",
+    "special quality: Ref +6",
+    "special quality: Will +4",
+    "DR 5/+1"
+   ]
+  },
+  "actor": {
+   "speed": 10
+  },
+  "params": [],
+  "repair": {
+   "sha256": "73f5fe33792c5e293a82c1aa471f501d8d3d87067bcc35375d7a5e4d0dd6f68b",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II_text.md line 16137"
+  }
+ },
  "creature|MM2|Gre": {
   "sha256": "b88f9522c1be7a9542cfaa52988d47239115c812896159367a13da4f8f633d73",
   "rule": {
@@ -33059,6 +35841,88 @@
   },
   "actor": {
    "speed": 5
+  },
+  "params": []
+ },
+ "creature|MM2|Great Fihyr": {
+  "sha256": "5ebbcec46ca458665d10b4bf915c334ac3e5ae39e8152806ca56219dca694cfd",
+  "rule": {
+   "name": "Great Fihyr",
+   "system": "35",
+   "hp": 88,
+   "ac": 18,
+   "touch": 12,
+   "dr": 0,
+   "sr": 10,
+   "defense": 0,
+   "initiative": 6,
+   "bab": 12,
+   "saves": {
+    "fort": 8,
+    "ref": 9,
+    "will": 14
+   },
+   "attributes": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 14,
+    "wis": 15,
+    "cha": 15
+   },
+   "hd": 16,
+   "abilities": {
+    "Bites": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "2d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 12,
+       "dice": "2d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "side-by-side block: column 2 of 2 (the row's heading)",
+    "base attack +12 derived from 16 HD and the creature type (3.0 block prints none)",
+    "fly speed 50 ft.",
+    "special attack: Emotion control",
+    "special attack: frightful presence",
+    "special quality: — Darkvision 60 ft",
+    "special quality: invisibility"
+   ]
+  },
+  "actor": {
+   "speed": 30
   },
   "params": []
  },
@@ -33240,6 +36104,146 @@
    "speed": 40
   },
   "params": []
+ },
+ "creature|MM2|Guard Bat": {
+  "sha256": "5481b842879672ed52eed01d4d861aac93139d5ad7f7532de50de8ad9dea8235",
+  "rule": {
+   "name": "Guard Bat",
+   "system": "35",
+   "hp": 30,
+   "ac": 20,
+   "touch": 15,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 6,
+   "bab": 3,
+   "saves": {
+    "fort": 7,
+    "ref": 10,
+    "will": 6
+   },
+   "attributes": {
+    "str": 17,
+    "dex": 22,
+    "con": 17,
+    "int": 2,
+    "wis": 14,
+    "cha": 7
+   },
+   "hd": 4,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +3 derived from 4 HD and the creature type (3.0 block prints none)",
+    "fly speed 60 ft.",
+    "Bite: plus wounding",
+    "special quality: Wounding Blindsight 120 ft.",
+    "special quality: immunities"
+   ]
+  },
+  "actor": {
+   "speed": 20
+  },
+  "params": []
+ },
+ "creature|MM2|Humanoid#2": {
+  "sha256": "383cc9763a2d075e789180ee46b9aab17f46af4b17d3a4080844d0297e0149eb",
+  "rule": {
+   "name": "Humanoid",
+   "system": "35",
+   "hp": 18,
+   "ac": 17,
+   "touch": 11,
+   "dr": 0,
+   "sr": 14,
+   "defense": 0,
+   "initiative": 5,
+   "bab": 4,
+   "saves": {
+    "fort": 1,
+    "ref": 5,
+    "will": 4
+   },
+   "attributes": {
+    "str": 11,
+    "dex": 13,
+    "con": 11,
+    "int": 12,
+    "wis": 10,
+    "cha": 12
+   },
+   "hd": 4,
+   "abilities": {
+    "Masterwork scimitar": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 18,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Masterwork longbow (ranged)": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d8",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 3,
+       "ranged": true,
+       "max_range": 1000,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "masterwork longbow: range increment 100 ft. penalties are not modelled",
+    "special attack: Spell-like abilities",
+    "special quality: Alternate form",
+    "special quality: darkvision 60 ft.",
+    "special quality: detect poison"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "c789c6932b8391f190a13d4aa35b2a8d72733d7e7463360ffdf3dc880e26faf1",
+   "source": "_text/D&D 3.5e/Core/Monster Manual I (Premium Edition).md line 37374"
+  }
  },
  "creature|MM2|Is The Equivalent Of A": {
   "sha256": "9914d9a388dda942c3747b8c667ef63f334b221498ec8abe84fc114f05d26962",
@@ -33695,6 +36699,275 @@
   },
   "params": []
  },
+ "creature|MM2|Legendary Ape": {
+  "sha256": "83068ee76272bf7184aea34d3a1f857d84f184105f19ff3f178a5355efd77720",
+  "rule": {
+   "name": "Legendary Ape",
+   "system": "35",
+   "hp": 97,
+   "ac": 19,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 9,
+   "saves": {
+    "fort": 11,
+    "ref": 11,
+    "will": 11
+   },
+   "attributes": {
+    "str": 30,
+    "dex": 17,
+    "con": 16,
+    "int": 2,
+    "wis": 17,
+    "cha": 11
+   },
+   "hd": 13,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 19,
+       "dice": "1d8",
+       "bonus": 10,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 19,
+       "dice": "1d8",
+       "bonus": 10,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 14,
+       "dice": "2d6",
+       "bonus": 5,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "side-by-side block: column 2 of 2 (the row's heading)",
+    "base attack +9 derived from 13 HD and the creature type (3.0 block prints none)",
+    "climb speed 20 ft.",
+    "special attack: Rend 2d8+15"
+   ]
+  },
+  "actor": {
+   "speed": 40
+  },
+  "params": []
+ },
+ "creature|MM2|Legendary Bear": {
+  "sha256": "7f9f593ca6c7386d16fa3b37141dbd56a22d05713393c2cbace3dfd78a2bb55a",
+  "rule": {
+   "name": "Legendary Bear",
+   "system": "35",
+   "hp": 230,
+   "ac": 21,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 15,
+   "saves": {
+    "fort": 19,
+    "ref": 14,
+    "will": 15
+   },
+   "attributes": {
+    "str": 36,
+    "dex": 15,
+    "con": 25,
+    "int": 2,
+    "wis": 16,
+    "cha": 13
+   },
+   "hd": 20,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 27,
+       "dice": "2d6",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 27,
+       "dice": "2d6",
+       "bonus": 13,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 22,
+       "dice": "4d6",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +15 derived from 20 HD and the creature type (3.0 block prints none)",
+    "special quality: Improved grab Low-light vision",
+    "special quality: scent"
+   ]
+  },
+  "actor": {
+   "speed": 50
+  },
+  "params": []
+ },
+ "creature|MM2|Legendary Tiger": {
+  "sha256": "08a6141dd187134f2c0601065eb760f300e4a3aed7bf758fc274fcd1c1ca8c5b",
+  "rule": {
+   "name": "Legendary Tiger",
+   "system": "35",
+   "hp": 299,
+   "ac": 23,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 4,
+   "bab": 19,
+   "saves": {
+    "fort": 22,
+    "ref": 19,
+    "will": 17
+   },
+   "attributes": {
+    "str": 33,
+    "dex": 18,
+    "con": 24,
+    "int": 2,
+    "wis": 15,
+    "cha": 11
+   },
+   "hd": 26,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 29,
+       "dice": "2d6",
+       "bonus": 11,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 29,
+       "dice": "2d6",
+       "bonus": 11,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 24,
+       "dice": "2d8",
+       "bonus": 5,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +19 derived from 26 HD and the creature type (3.0 block prints none)",
+    "special quality: Improved grab",
+    "special quality: pounce",
+    "special quality: rake 2d6+5 Low-light vision",
+    "special quality: scent"
+   ]
+  },
+  "actor": {
+   "speed": 50
+  },
+  "params": []
+ },
  "creature|MM2|Minotaur Of Legend": {
   "sha256": "ca6ef1a080369fedbe6585fbed30a604b0ecb611cb3e358f502fff309be64ca0",
   "rule": {
@@ -34032,6 +37305,163 @@
   "actor": {
    "speed": 20,
    "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM2|Mw Mooncale": {
+  "sha256": "ca69a661c8ec20f665ca0fcb7fba5346e61ee4c4a5bbcdb606920f9545e7e771",
+  "rule": {
+   "name": "Mw Mooncale",
+   "system": "35",
+   "hp": 190,
+   "ac": 25,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 15,
+   "saves": {
+    "fort": 16,
+    "ref": 14,
+    "will": 12
+   },
+   "attributes": {
+    "str": 18,
+    "dex": 16,
+    "con": 24,
+    "int": 21,
+    "wis": 21,
+    "cha": 11
+   },
+   "hd": 15,
+   "abilities": {
+    "Tentacle rakes": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 4,
+       "critical": 19,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 4,
+       "critical": 19,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "1d6",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +15 derived from 15 HD and the creature type (3.0 block prints none)",
+    "fly speed 150 ft.",
+    "special attack: Bite 2d8+6",
+    "special attack: improved grab",
+    "special attack: spell-like abilities",
+    "special quality: Blindsight 100 ft.",
+    "special quality: keen senses",
+    "DR 10/+1"
+   ]
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
+  },
+  "params": [],
+  "repair": {
+   "sha256": "1713707e2dcf9089421f7a216d11394a999fed0e69f379e4224631634747e585",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II_text.md line 19874"
+  }
+ },
+ "creature|MM2|Myconid Average Worker": {
+  "sha256": "dcfa443e524acd906267217dec763f3bee1bcc0f23b084b63de9c2339f5e5eec",
+  "rule": {
+   "name": "Myconid Average Worker",
+   "system": "35",
+   "hp": 11,
+   "ac": 13,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 1,
+   "saves": {
+    "fort": 4,
+    "ref": 2,
+    "will": 1
+   },
+   "attributes": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 10,
+    "wis": 13,
+    "cha": 13
+   },
+   "hd": 2,
+   "abilities": {
+    "2slams": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 2,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "side-by-side block: column 2 of 2 (the row's heading)",
+    "base attack +1 derived from 2 HD and the creature type (3.0 block prints none)"
+   ]
+  },
+  "actor": {
+   "speed": 20
   },
   "params": []
  },
@@ -34435,6 +37865,71 @@
   },
   "params": []
  },
+ "creature|MM2|Platinum Horror": {
+  "sha256": "63f4bab38f1ec8a81dc2d21a0d807f5c58d1978eca992cc16cedce4bf539daa4",
+  "rule": {
+   "name": "Platinum Horror",
+   "system": "35",
+   "hp": 66,
+   "ac": 25,
+   "touch": 14,
+   "dr": 0,
+   "sr": 20,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 9,
+   "saves": {
+    "fort": 4,
+    "ref": 7,
+    "will": 9
+   },
+   "attributes": {
+    "str": 16,
+    "dex": 17,
+    "int": 13,
+    "wis": 20,
+    "cha": 15
+   },
+   "hd": 12,
+   "abilities": {
+    "Razor saw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 13,
+       "dice": "1d12",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +9 derived from 12 HD and the creature type (3.0 block prints none)",
+    "special attack: Lightning bolt",
+    "special quality: | Construct traits",
+    "special quality: linked mind",
+    "special quality: spell vulnerability",
+    "no Con score (nonability)"
+   ],
+   "resistance": {
+    "electricity": "immune"
+   }
+  },
+  "actor": {
+   "speed": 40
+  },
+  "params": [],
+  "repair": {
+   "sha256": "4ee6e2af5d426219404ef89a794e4ca36883a4838bdd82918f9d1acedf6393bf",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 7267"
+  }
+ },
  "creature|MM2|Pt Forest Sloth": {
   "sha256": "0a3335f80e8c0805f5d1dd588d733a6ca63cf9831ffdf0e37909655c1f9f43cb",
   "rule": {
@@ -34685,6 +38180,258 @@
    "speed": 10
   },
   "params": []
+ },
+ "creature|MM2|Red Sundew": {
+  "sha256": "ac2017dec86c54d00acb01a2cf115ecc6668ff70ed913d8f0dd2338fe83a5af6",
+  "rule": {
+   "name": "Red Sundew",
+   "system": "35",
+   "hp": 142,
+   "ac": 11,
+   "touch": 7,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": -1,
+   "bab": 11,
+   "saves": {
+    "fort": 14,
+    "ref": 4,
+    "will": 6
+   },
+   "attributes": {
+    "str": 29,
+    "dex": 8,
+    "con": 21,
+    "int": 2,
+    "wis": 13,
+    "cha": 8
+   },
+   "hd": 15,
+   "abilities": {
+    "Slams": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +11 derived from 15 HD and the creature type (3.0 block prints none)",
+    "special attack: Improved grab",
+    "special attack: sticky acid",
+    "special quality: Immunities plant",
+    "special quality: blindsight"
+   ]
+  },
+  "actor": {
+   "speed": 20,
+   "reach": 15
+  },
+  "params": [],
+  "repair": {
+   "sha256": "9a6f2295704aa31ade5b12120e4d0c531cf77e401741dc678df1fb2642cbcdfb",
+   "source": "_text/Dragon Magazine/Dragon Magazine #292.md line 8543"
+  }
+ },
+ "creature|MM2|Remaining Area To Disrupt The Prey'S": {
+  "sha256": "57553d852bbbf398dc2b7a398173d7967c18cb5a620050fd186a04657f475afa",
+  "rule": {
+   "name": "Remaining Area To Disrupt The Prey'S",
+   "system": "35",
+   "hp": 102,
+   "ac": 16,
+   "touch": 8,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 9,
+   "saves": {
+    "fort": 12,
+    "ref": 4,
+    "will": 4
+   },
+   "attributes": {
+    "str": 29,
+    "dex": 10,
+    "con": 18,
+    "int": 3,
+    "wis": 11,
+    "cha": 6
+   },
+   "hd": 12,
+   "abilities": {
+    "Slams": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 16,
+       "dice": "2d4",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 16,
+       "dice": "2d4",
+       "bonus": 9,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "1d6",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +9 derived from 12 HD and the creature type (3.0 block prints none)",
+    "special attack: Death fog",
+    "special attack: improved grab",
+    "special attack: swallow whole 4",
+    "special quality: a plant traits",
+    "special quality: woodsense"
+   ],
+   "resistance": {
+    "acid": "immune"
+   }
+  },
+  "actor": {
+   "speed": 10,
+   "reach": 15
+  },
+  "params": [],
+  "repair": {
+   "sha256": "0c0796181f652b55e9da6e736c4df62e203b0d1e5d22d23940d6cc307b3aff52",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 17545"
+  }
+ },
+ "creature|MM2|Requires The Fabricate, Geas/Quest, And Polymorph": {
+  "sha256": "0b9ca1c5e1b2311b53844d49eb6303469f19823375ec54d32ab58885e25d7c5c",
+  "rule": {
+   "name": "Requires The Fabricate, Geas/Quest, And Polymorph",
+   "system": "35",
+   "hp": 39,
+   "ac": 17,
+   "touch": 10,
+   "dr": 0,
+   "sr": 20,
+   "defense": 0,
+   "initiative": 4,
+   "bab": 6,
+   "saves": {
+    "fort": 7,
+    "ref": 5,
+    "will": 7
+   },
+   "attributes": {
+    "str": 16,
+    "dex": 10,
+    "con": 14,
+    "int": 13,
+    "wis": 15,
+    "cha": 11
+   },
+   "hd": 6,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "1d8",
+       "bonus": 4,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +6 derived from 6 HD and the creature type (3.0 block prints none)",
+    "climb speed 20 ft.",
+    "special attack: Kiss of death",
+    "special attack: shout",
+    "special quality: improved tracking",
+    "special quality: jump",
+    "special quality: outsider traits",
+    "DR 10/+1"
+   ]
+  },
+  "actor": {
+   "speed": 40
+  },
+  "params": [],
+  "repair": {
+   "sha256": "c2c6db574b005b6affee36b802d5b9133c991ebfa46d9da252aaf6134d6a58f7",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 13175"
+  }
  },
  "creature|MM2|Rukarazyll": {
   "sha256": "4ce878f7d23b16b184302e14d4f0baa77915818c82b822efa1948236c804dc27",
@@ -35061,6 +38808,86 @@
   },
   "params": []
  },
+ "creature|MM2|Sun Giant": {
+  "sha256": "5c7d485e4c7080887dfcef202a093b7d10090ee488add5ccf0e72c4bff5fd90a",
+  "rule": {
+   "name": "Sun Giant",
+   "system": "35",
+   "hp": 149,
+   "ac": 20,
+   "touch": 10,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 9,
+   "saves": {
+    "fort": 15,
+    "ref": 6,
+    "will": 8
+   },
+   "attributes": {
+    "str": 37,
+    "dex": 14,
+    "con": 25,
+    "int": 15,
+    "wis": 18,
+    "cha": 14
+   },
+   "hd": 13,
+   "abilities": {
+    "Gargantuan longspear": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "2d8",
+       "bonus": 19,
+       "critical": 20,
+       "multiplier": 3,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "2d8",
+       "bonus": 19,
+       "critical": 20,
+       "multiplier": 3,
+       "offsets": [
+        0,
+        -5
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +9 derived from 13 HD and the creature type (3.0 block prints none)",
+    "rock: ranged attack: weapon range not known",
+    "special quality: Rock throwing",
+    "special quality: spell-like abilities Darkvision 60 ft.",
+    "special quality: fire subtype",
+    "special quality: rock catching",
+    "OCR sign misread fixed: save Fort '415' read as +15"
+   ]
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 15
+  },
+  "params": []
+ },
  "creature|MM2|Sylph": {
   "sha256": "4a3b2a6dbb74161a9f2e1688ad677ad02143e2a7f2bc2cca19b0c4a4b5b98458",
   "rule": {
@@ -35234,6 +39061,68 @@
   },
   "params": []
  },
+ "creature|MM2|Titanic Toad": {
+  "sha256": "e44b30c03a9e5642444505c95a687aa6f522e672a209fbd9e63ea1f1353cc403",
+  "rule": {
+   "name": "Titanic Toad",
+   "system": "35",
+   "hp": 312,
+   "ac": 26,
+   "touch": 6,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 0,
+   "bab": 18,
+   "saves": {
+    "fort": 24,
+    "ref": 14,
+    "will": 16
+   },
+   "attributes": {
+    "str": 37,
+    "dex": 10,
+    "con": 27,
+    "int": 1,
+    "wis": 14,
+    "cha": 4
+   },
+   "hd": 25,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 27,
+       "dice": "3d8",
+       "bonus": 19,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +18 derived from 25 HD and the creature type (3.0 block prints none)",
+    "special attack: Trample 3d8+19",
+    "special quality: Low-light vision"
+   ]
+  },
+  "actor": {
+   "speed": 20,
+   "reach": 20
+  },
+  "params": [],
+  "repair": {
+   "sha256": "e617a75468dd720fd1f4910eefbbb35d0fcd7eb14fadd08407b8f76a292277eb",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 32042"
+  }
+ },
  "creature|MM2|Twig Blight": {
   "sha256": "1a2645cec16b262db51e1fca663915afcff8865164fc6c7bdd02fddfe167c4fa",
   "rule": {
@@ -35308,6 +39197,67 @@
   },
   "actor": {
    "speed": 20
+  },
+  "params": []
+ },
+ "creature|MM2|Vampiric Ixitxachitl": {
+  "sha256": "95cf29f4f6ab847c88e10ee8d993f340a6bdd341ab4bae73601c47c572bb4b8e",
+  "rule": {
+   "name": "Vampiric Ixitxachitl",
+   "system": "35",
+   "hp": 11,
+   "ac": 16,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 1,
+   "saves": {
+    "fort": 1,
+    "ref": 3,
+    "will": 4
+   },
+   "attributes": {
+    "str": 12,
+    "dex": 16,
+    "con": 13,
+    "int": 12,
+    "wis": 13,
+    "cha": 7
+   },
+   "hd": 2,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d6",
+       "bonus": 1,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +1 derived from 2 HD and the creature type (3.0 block prints none)",
+    "swim speed 30 ft.",
+    "no land speed: moves at its first listed speed, 30 ft.",
+    "Bite: plus energy drain",
+    "special quality: Energy drain Darkvision 60 ft.",
+    "special quality: fast healing 5"
+   ]
+  },
+  "actor": {
+   "speed": 30
   },
   "params": []
  },
@@ -35435,6 +39385,186 @@
   },
   "actor": {
    "speed": 30
+  },
+  "params": []
+ },
+ "creature|MM2|Wortling": {
+  "sha256": "8bd80fe946173591a1e8d0ed09afeb0fb7bd0d2e4401b038a7738f3156609045",
+  "rule": {
+   "name": "Wortling",
+   "system": "35",
+   "hp": 13,
+   "ac": 16,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 6,
+   "bab": 2,
+   "saves": {
+    "fort": 3,
+    "ref": 3,
+    "will": 1
+   },
+   "attributes": {
+    "str": 15,
+    "dex": 14,
+    "con": 11,
+    "int": 2,
+    "wis": 11,
+    "cha": 6
+   },
+   "hd": 3,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d3",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 5,
+       "dice": "1d3",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +2 derived from 3 HD and the creature type (3.0 block prints none)",
+    "climb speed 15 ft.",
+    "claws: plus poison",
+    "special quality: Poison",
+    "special quality: swarming Partial immunity to piercing",
+    "special quality: plantmind",
+    "special quality: plant traits",
+    "special quality: woodsense",
+    "OCR sign misread fixed: AC component '41 size' read as +1 size",
+    "OCR sign misread fixed: save Fort '43' read as +3"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": []
+ },
+ "creature|MM2|Yagnoloth": {
+  "sha256": "3c580c967499e2bfd67860a9921010502bdba3a72377196407188208de22d960",
+  "rule": {
+   "name": "Yagnoloth",
+   "system": "35",
+   "hp": 85,
+   "ac": 21,
+   "touch": 11,
+   "dr": 0,
+   "sr": 25,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 10,
+   "saves": {
+    "fort": 11,
+    "ref": 9,
+    "will": 9
+   },
+   "attributes": {
+    "str": 30,
+    "dex": 14,
+    "con": 19,
+    "int": 15,
+    "wis": 15,
+    "cha": 16
+   },
+   "hd": 10,
+   "abilities": {
+    "Greatsword": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "2d6",
+       "bonus": 0,
+       "critical": 19,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 9,
+       "dice": "2d6",
+       "bonus": 0,
+       "critical": 19,
+       "multiplier": 2,
+       "offsets": [
+        0,
+        -5
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "1d6",
+       "bonus": 10,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "base attack +10 derived from 10 HD and the creature type (3.0 block prints none)",
+    "claw: plus stunning blow",
+    "alternative full attack: greataxe +9/+4 melee and claw +20 melee",
+    "special quality: Breath weapon",
+    "special quality: energy drain",
+    "special quality: shocking grasp",
+    "special quality: stunning blow DR 15/+1",
+    "special quality: outsider traits",
+    "special quality: muscular arm",
+    "special quality: yugoloth traits",
+    "DR 15/+1"
+   ]
+  },
+  "actor": {
+   "speed": 50,
+   "reach": 10
   },
   "params": []
  },
@@ -36223,6 +40353,177 @@
   },
   "params": []
  },
+ "creature|MM2|—Éloqakedaape": {
+  "sha256": "6bb54eeb3e963ffc8bb2326e9639d88226859c1292d1f314300a9905c3b602c8",
+  "rule": {
+   "name": "—Éloqakedaape",
+   "system": "35",
+   "hp": 26,
+   "ac": 16,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 4,
+   "saves": {
+    "fort": 5,
+    "ref": 6,
+    "will": 2
+   },
+   "attributes": {
+    "str": 11,
+    "dex": 14,
+    "con": 12,
+    "int": 3,
+    "wis": 12,
+    "cha": 5
+   },
+   "hd": 4,
+   "abilities": {
+    "Claws": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 4,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": -1,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +4 derived from 4 HD and the creature type (3.0 block prints none)",
+    "fly speed 40 ft.",
+    "climb speed 30 ft.",
+    "special attack: Improved grab",
+    "special quality: Darkvision 60 ft.",
+    "special quality: fast healing 3",
+    "special quality: low-light vision",
+    "special quality: scent",
+    "OCR sign misread fixed: initiative '42' read as +2",
+    "OCR sign misread fixed: AC component '42 Dex' read as +2 Dex",
+    "DR 5/silver"
+   ]
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": []
+ },
+ "creature|MM2|—— .Bladelhing": {
+  "sha256": "296d86418c6a8cf3aabeb2ba47242d2b1e4b7de7b3dad7b50420dca1bfb17a1a",
+  "rule": {
+   "name": "—— .Bladelhing",
+   "system": "35",
+   "hp": 4,
+   "ac": 15,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 5,
+   "bab": 1,
+   "saves": {
+    "fort": 6,
+    "ref": 6,
+    "will": 2
+   },
+   "attributes": {
+    "str": 21,
+    "dex": 15,
+    "con": 14,
+    "int": 2,
+    "wis": 12,
+    "cha": 7
+   },
+   "hd": 1,
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 1,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +1 derived from 1 HD and the creature type (3.0 block prints none)",
+    "alternative full attack: longsword +1 melee",
+    "special attack: Razor storm",
+    "special quality: immuni- ties",
+    "special quality: outsider traits ‘ort +2",
+    "special quality: Ref +3",
+    "special quality: Will +2 Str 11",
+    "special quality: Dex 13",
+    "special quality: Con 11",
+    "special quality: Int 10",
+    "special quality: Wis 10",
+    "special quality: Cha 10",
+    "DR 5/+1"
+   ],
+   "resistance": {
+    "cold": 5,
+    "fire": 5
+   }
+  },
+  "actor": {
+   "speed": 30
+  },
+  "params": [],
+  "repair": {
+   "sha256": "dfd4c738ba13b09d9cd338dd42fdb72c90500948851925076a861a6f172c9003",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II_text.md line 4335"
+  }
+ },
  "creature|MM2|——Ormyrr": {
   "sha256": "ea2197856797fd33c3f0cbf4f3f2a8920b575337c0a6860e5afa6df05aa313d6",
   "rule": {
@@ -36414,6 +40715,87 @@
    "speed": 30
   },
   "params": []
+ },
+ "creature|MM2|————Nimblewright": {
+  "sha256": "18e44aa4a2a88ab37b5e55b3e66727b107be5ae2d0acf4de3e739acf63887534",
+  "rule": {
+   "name": "————Nimblewright",
+   "system": "35",
+   "hp": 55,
+   "ac": 24,
+   "touch": 17,
+   "dr": 0,
+   "sr": 27,
+   "defense": 0,
+   "initiative": 7,
+   "bab": 7,
+   "saves": {
+    "fort": 3,
+    "ref": 10,
+    "will": 6
+   },
+   "attributes": {
+    "str": 19,
+    "dex": 24,
+    "int": 10,
+    "wis": 17,
+    "cha": 19
+   },
+   "hd": 10,
+   "abilities": {
+    "Rapier-hands": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "2d6",
+       "bonus": 4,
+       "critical": 12,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "2d6",
+       "bonus": 4,
+       "critical": 12,
+       "multiplier": 2,
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "base attack +7 derived from 10 HD and the creature type (3.0 block prints none)",
+    "special attack: Spell-like abilities",
+    "special attack: tripping thrust",
+    "special quality: Augmented critical",
+    "special quality: construct traits",
+    "special quality: vulnerabilities",
+    "no Con score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 40
+  },
+  "params": [],
+  "repair": {
+   "sha256": "557720d2fcfb4a97e13647d8b26aab7127ab8f0ba6189d661b632ec6991d9b5d",
+   "source": "_text/D&D 3.5e/Core/Monster Manual II.md line 23692"
+  }
  },
  "creature|MM2|—————Meenlock": {
   "sha256": "ea6169b12683faa4c24d8e6d09409645163c53f824c30c6593096cfb082ff043",
@@ -37648,6 +42030,70 @@
   },
   "params": []
  },
+ "creature|MM3|Dread Harpoon Spider": {
+  "sha256": "ed9e28dd6618e47ae5b95568d05dc358d96a9c3e4b1cf218d6e1d934b8f5d1fb",
+  "rule": {
+   "name": "Dread Harpoon Spider",
+   "system": "35",
+   "hp": 94,
+   "ac": 19,
+   "touch": 11,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 6,
+   "saves": {
+    "fort": 9,
+    "ref": 8,
+    "will": 7
+   },
+   "attributes": {
+    "str": 25,
+    "dex": 17,
+    "con": 23,
+    "int": 14,
+    "wis": 12,
+    "cha": 9
+   },
+   "hd": 9,
+   "abilities": {
+    "Bite": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "2d6",
+       "bonus": 7,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "climb speed 20 ft.",
+    "Bite: plus poison",
+    "fangs: ranged attack: weapon range not known",
+    "special quality: Harpooning",
+    "special quality: poison Darkvision 120 ft.",
+    "special quality: evasion",
+    "special quality: spines",
+    "special quality: web movement"
+   ]
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
+  },
+  "params": []
+ },
  "creature|MM3|Drowned": {
   "sha256": "5018cbec6b0fc87d67d59700c183cd11b01a9501532f115e7e5db4528b0b8283",
   "rule": {
@@ -37902,6 +42348,75 @@
   "actor": {
    "speed": 70,
    "reach": 15
+  },
+  "params": []
+ },
+ "creature|MM3|Glaistig Mindbender, 5Th-Level Sorcerer": {
+  "sha256": "41e0d501eab7d19190aff79629018d614583baa8562d8ed09292d693e3edd40a",
+  "rule": {
+   "name": "Glaistig Mindbender, 5Th-Level Sorcerer",
+   "system": "35",
+   "hp": 66,
+   "ac": 21,
+   "touch": 15,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 5,
+   "saves": {
+    "fort": 6,
+    "ref": 9,
+    "will": 14
+   },
+   "attributes": {
+    "str": 10,
+    "dex": 16,
+    "con": 16,
+    "int": 12,
+    "wis": 17,
+    "cha": 24
+   },
+   "hd": 6,
+   "abilities": {
+    "Dagger of venom": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d4",
+       "bonus": 1,
+       "critical": 20,
+       "multiplier": 2,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "swim speed 50 ft.",
+    "Dagger of venom: plus poison",
+    "bite: source: damage only in text",
+    "special quality: Beguiling song",
+    "special quality: blood drain",
+    "special quality: spell-like abilities",
+    "special quality: spells Damage reduction 5/cold iron",
+    "special quality: low-light vision",
+    "special quality: water breathing",
+    "special quality: water symbiosis",
+    "DR 5/cold iron"
+   ],
+   "resistance": {
+    "cold": 10,
+    "fire": 10
+   }
+  },
+  "actor": {
+   "speed": 30
   },
   "params": []
  },
@@ -38172,6 +42687,86 @@
   "actor": {
    "speed": 40,
    "reach": 15
+  },
+  "params": []
+ },
+ "creature|MM3|Greater Shadesteel Golem": {
+  "sha256": "8d9106e9a09631ae9a124b77bf8066fbb04be45d69468adf5af3885a846c6d08",
+  "rule": {
+   "name": "Greater Shadesteel Golem",
+   "system": "35",
+   "hp": 178,
+   "ac": 33,
+   "touch": 14,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 2,
+   "bab": 20,
+   "saves": {
+    "fort": 9,
+    "ref": 11,
+    "will": 9
+   },
+   "attributes": {
+    "str": 34,
+    "dex": 14,
+    "wis": 11,
+    "cha": 7
+   },
+   "hd": 27,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 31,
+       "dice": "2d10",
+       "bonus": 12,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 31,
+       "dice": "2d10",
+       "bonus": 12,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 30 ft.",
+    "special quality: Negative pulse wave Construct traits",
+    "special quality: darkvision 60 ft.",
+    "special quality: immunity to magic",
+    "special quality: low-light vision",
+    "DR 15/adamantine and magic",
+    "no Con score (nonability)",
+    "no Int score (nonability)"
+   ]
+  },
+  "actor": {
+   "speed": 30
   },
   "params": []
  },
@@ -38658,6 +43253,88 @@
   "actor": {
    "speed": 30,
    "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM3|Kenku Sneak, Ist-Level Rogue": {
+  "sha256": "2f30d4af5c9069acb61ca4aa691d59c533ebda3ba6410f35d0bc738d7bd81979",
+  "rule": {
+   "name": "Kenku Sneak, Ist-Level Rogue",
+   "system": "35",
+   "hp": 5,
+   "ac": 16,
+   "touch": 13,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 7,
+   "bab": 0,
+   "saves": {
+    "fort": -1,
+    "ref": 5,
+    "will": 1
+   },
+   "attributes": {
+    "str": 8,
+    "dex": 17,
+    "con": 8,
+    "int": 12,
+    "wis": 13,
+    "cha": 14
+   },
+   "hd": 1,
+   "abilities": {
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": -1,
+       "dice": "1d3",
+       "bonus": -1,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    "Shortbow (ranged)": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 3,
+       "dice": "1d6",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 3,
+       "ranged": true,
+       "max_range": 600,
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "alternative full attack: short sword -1 melee (1d6-1/19-20)",
+    "alternative full attack: sap -1 melee (id6-1 nonlethal)",
+    "shortbow: range increment 60 ft. penalties are not modelled",
+    "special quality: Sneak attack +1d6 Great ally",
+    "special quality: low-light vision",
+    "special quality: mimicry",
+    "special quality: trapfinding"
+   ]
+  },
+  "actor": {
+   "speed": 30
   },
   "params": []
  },
@@ -39767,6 +44444,83 @@
   },
   "params": []
  },
+ "creature|MM3|Protean Scourge": {
+  "sha256": "2d3d93586af31872f0a74ab75695ff6329cc8570d4f1417d748d898d2d62f2d9",
+  "rule": {
+   "name": "Protean Scourge",
+   "system": "35",
+   "hp": 110,
+   "ac": 23,
+   "touch": 13,
+   "dr": 0,
+   "sr": 24,
+   "defense": 0,
+   "initiative": 7,
+   "bab": 13,
+   "saves": {
+    "fort": 8,
+    "ref": 13,
+    "will": 12
+   },
+   "attributes": {
+    "str": 20,
+    "dex": 17,
+    "con": 19,
+    "int": 14,
+    "wis": 14,
+    "cha": 19
+   },
+   "hd": 13,
+   "abilities": {
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 18,
+       "dice": "2d6",
+       "bonus": 5,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      },
+      {
+       "op": "profile",
+       "accuracy": 16,
+       "dice": "1d8",
+       "bonus": 2,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "climb speed 10 ft.",
+    "alternative full attack: scythe +18/+13/+8 melee (2d4+7/x4) and gore +16 melee (1d8+2",
+    "special quality: Spells",
+    "special quality: split and poison"
+   ],
+   "resistance": {
+    "cold": 10,
+    "electricity": 10
+   }
+  },
+  "actor": {
+   "speed": 40
+  },
+  "params": []
+ },
  "creature|MM3|Ragewalker": {
   "sha256": "56fe0627bd6b468eb8bdde4c5dbff338d46b3752d235778bb7269fd5611d7a6d",
   "rule": {
@@ -40471,6 +45225,89 @@
   },
   "params": []
  },
+ "creature|MM3|Splinterwaif": {
+  "sha256": "45f20e6aab2adaf4ba3c551413ed29c3f0a13d086f70c367075f732603061422",
+  "rule": {
+   "name": "Splinterwaif",
+   "system": "35",
+   "hp": 12,
+   "ac": 17,
+   "touch": 15,
+   "dr": 0,
+   "sr": 7,
+   "defense": 0,
+   "initiative": 9,
+   "bab": 1,
+   "saves": {
+    "fort": 1,
+    "ref": 8,
+    "will": 5
+   },
+   "attributes": {
+    "str": 11,
+    "dex": 20,
+    "con": 12,
+    "int": 18,
+    "wis": 14,
+    "cha": 16
+   },
+   "hd": 2,
+   "abilities": {
+    "Claw": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 6,
+       "dice": "1d4",
+       "bonus": 0,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "climb speed 50 ft.",
+    "splinterspit: ranged attack: weapon range not known",
+    "special quality: Call brambles",
+    "special quality: sneak attack +2de",
+    "special quality: splinterspit",
+    "special quality: transformation Camouflage",
+    "special quality: low-light vision",
+    "special quality: superior woodland stride",
+    "DR 5/silver"
+   ]
+  },
+  "actor": {
+   "speed": 50
+  },
+  "params": []
+ },
  "creature|MM3|Ssvaklor": {
   "sha256": "9b76745dab04b337a92455a54a8d6cecf4bc63e90556bc53dd7a5181cb2e2591",
   "rule": {
@@ -40551,6 +45388,188 @@
   },
   "actor": {
    "speed": 40
+  },
+  "params": []
+ },
+ "creature|MM3|Storm Elemental, Huge": {
+  "sha256": "22a3d50e624b51f3d7903687491001314f6078729b1ef94f61cf0cb575d43af0",
+  "rule": {
+   "name": "Storm Elemental, Huge",
+   "system": "35",
+   "hp": 168,
+   "ac": 17,
+   "touch": 7,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 3,
+   "bab": 12,
+   "saves": {
+    "fort": 11,
+    "ref": 11,
+    "will": 5
+   },
+   "attributes": {
+    "str": 30,
+    "dex": 9,
+    "con": 22,
+    "int": 6,
+    "wis": 11,
+    "cha": 11
+   },
+   "hd": 16,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "2d6",
+       "bonus": 10,
+       "critical": 20,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "electricity",
+         "value": "2d6"
+        }
+       ],
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "2d6",
+       "bonus": 10,
+       "critical": 20,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "electricity",
+         "value": "2d6"
+        }
+       ],
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 100 ft.",
+    "special quality: Shock",
+    "special quality: thunder and lightning Air mastery",
+    "special quality: darkvision 60 ft.",
+    "special quality: electrical and sonic healing",
+    "special quality: elemental traits",
+    "DR 5/—"
+   ]
+  },
+  "actor": {
+   "speed": 50,
+   "reach": 15
+  },
+  "params": []
+ },
+ "creature|MM3|Storm Elemental, Large": {
+  "sha256": "0c6dfdd7157bc8adbb7f7701bb6663605abd77792b9598e2eda063ff0fb495cb",
+  "rule": {
+   "name": "Storm Elemental, Large",
+   "system": "35",
+   "hp": 68,
+   "ac": 16,
+   "touch": 9,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 4,
+   "bab": 6,
+   "saves": {
+    "fort": 6,
+    "ref": 6,
+    "will": 2
+   },
+   "attributes": {
+    "str": 22,
+    "dex": 11,
+    "con": 18,
+    "int": 6,
+    "wis": 11,
+    "cha": 11
+   },
+   "hd": 8,
+   "abilities": {
+    "Slam": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 11,
+       "dice": "1d8",
+       "bonus": 6,
+       "critical": 20,
+       "multiplier": 2,
+       "riders": [
+        {
+         "kind": "electricity",
+         "value": "1d8"
+        }
+       ],
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 80 ft.",
+    "special quality: Shock",
+    "special quality: thunder and lightning Air mastery",
+    "special quality: darkvision 60 ft.",
+    "special quality: electrical and sonic healing",
+    "special quality: elemental traits",
+    "DR 5/-"
+   ]
+  },
+  "actor": {
+   "speed": 40,
+   "reach": 10
   },
   "params": []
  },
@@ -40723,6 +45742,96 @@
   "actor": {
    "speed": 40,
    "reach": 10
+  },
+  "params": []
+ },
+ "creature|MM3|Ten-Headed Terror": {
+  "sha256": "b9a71729873ec30fbc958aa7cc62eee331b086ce3038d730ccfd33b5feb62c5f",
+  "rule": {
+   "name": "Ten-Headed Terror",
+   "system": "35",
+   "hp": 170,
+   "ac": 24,
+   "touch": 12,
+   "dr": 0,
+   "sr": 0,
+   "defense": 0,
+   "initiative": 7,
+   "bab": 15,
+   "saves": {
+    "fort": 12,
+    "ref": 11,
+    "will": 15
+   },
+   "attributes": {
+    "str": 21,
+    "dex": 16,
+    "con": 19,
+    "int": 5,
+    "wis": 12,
+    "cha": 8
+   },
+   "hd": 20,
+   "abilities": {
+    "Bites": {
+     "time": "main",
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "2d6",
+       "bonus": 5,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0
+       ]
+      }
+     ]
+    },
+    "Full Attack": {
+     "time": "main",
+     "full_round": true,
+     "effects": [
+      {
+       "op": "profile",
+       "accuracy": 20,
+       "dice": "2d6",
+       "bonus": 5,
+       "critical": 20,
+       "multiplier": 2,
+       "power_category": "natural",
+       "offsets": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   },
+   "omitted": [
+    "stat-block labels restored by position (the scan lost the label column); special attacks are read with the special qualities",
+    "fly speed 40 ft.",
+    "no land speed: moves at its first listed speed, 40 ft.",
+    "bites: plus poison",
+    "special quality: Kiss",
+    "special quality: poison",
+    "special quality: pounce",
+    "special quality: shriek Darkvision 60 ft.",
+    "special quality: fast healing 10"
+   ]
+  },
+  "actor": {
+   "speed": 40
   },
   "params": []
  },

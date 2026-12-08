@@ -58,7 +58,7 @@ class Table(unittest.TestCase):
 
     def test_table_holds_engine_values_and_receipts_only(self):
         allowed = {"edition", "sha256", "fields_sha256", "kind", "rule", "gap", "actor",
-                   "intake", "fighter"}
+                   "intake", "fighter", "repair"}
         for key, e in c.table_cache().items():
             self.assertLessEqual(set(e), allowed, key)
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", key)
@@ -86,9 +86,14 @@ class Table(unittest.TestCase):
         rows, _ = c.recovered_rows(EXPORT)
         names = c.context(EXPORT)
         table = c.table_cache()
+        from importers import _source_repair
+
+        repairs = _source_repair.load(c.NAME)
         for key, row in rows:
             want = {k: v for k, v in table[key].items() if k != "fighter"}
-            self.assertEqual(dumps(c.convert(row, names)), dumps(want), key)
+            if "repair" in want and key not in repairs:
+                continue  # the private repair store is not on this machine
+            self.assertEqual(dumps(c.convert(row, names, repairs.get(key))), dumps(want), key)
 
 
 class Parsers(unittest.TestCase):

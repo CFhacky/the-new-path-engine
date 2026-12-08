@@ -149,7 +149,41 @@ def _ht(raw):
     return got if got else (None, None)
 
 
+# Label and digit misreads the second pass undoes ("Speedlhdge", "PD/DR;",
+# "PDYDR", "I/1", "[5", "{1-15"): label shapes, and 1 read as I, l, t, |, [ or
+# { directly beside a digit or slash inside a stat value.
+_LABEL_FIXES = (
+    (re.compile(r"\b(Move|Speed)\s*[/lI1J|]?\s*[hD]\w{0,2}dge\b"), r"\1/Dodge"),
+    (re.compile(r"\bPD\s*[/YV]?\s*DR\s*[;:]+"), "PD/DR:"),
+    (re.compile(r"\b(ST|DX|IQ|HT)\s*;"), r"\1:"),
+)
+_STAT_VALUE = re.compile(r"(\b(?:ST|DX|IQ|HT|PD/DR|Move/Dodge|Speed/Dodge):\s*)([^\n]{0,14}?)"
+                         r"(?=\s+[A-Z][a-z]|\s*$)", re.M)
+
+
+def _ones(value):
+    return re.sub(r"[Il|t\[{](?=[\d/ -])|(?<=[\d/-])\s?[Il|t\[{]", lambda m: m[0].replace(
+        m[0].strip(), "1"), value)
+
+
+def _repaired(text):
+    for pattern, repl in _LABEL_FIXES:
+        text = pattern.sub(repl, text)
+    return _STAT_VALUE.sub(lambda m: m[1] + _ones(m[2]), text)
+
+
 def parse(full, fields=None):
+    """The block's numbers; a block with unreadable values is read once more
+    with the label and digit misreads of _repaired undone, and that reading
+    is kept when it reads more values."""
+    first = _parse(full, fields)
+    if not first["missing"]:
+        return first
+    second = _parse(_repaired(full[:1800]) + full[1800:], fields)
+    return second if len(second["missing"]) < len(first["missing"]) else first
+
+
+def _parse(full, fields=None):
     fields = fields or {}
     head = full[:1800]
     out, missing = {}, []
