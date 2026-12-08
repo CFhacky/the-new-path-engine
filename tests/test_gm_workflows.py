@@ -175,6 +175,47 @@ class EventTests(unittest.TestCase):
                 raise gm_tools.ProviderError("Network request failed")
         return page(SHEET, {"XP": notion_field("number", self.xp)})
 
+    def rendered_post(self, path, body=None, *, method=None, mode="canonical"):
+        raw = self.call(path, body, method=method)
+        if path != "/pages":
+            return raw
+        response = copy.deepcopy(raw)
+        part = response["properties"]["Summary"]["rich_text"][0]
+        part["plain_text"] = part["plain_text"].replace("\n", "<br />", 1)
+        response["url"] += "?pvs=204"
+        if mode == "missing":
+            self.log = None
+        elif mode == "literal":
+            self.log = copy.deepcopy(response)
+        elif mode == "wrong_page":
+            self.log = page(GATE, self.log["properties"])
+        return response
+
+    def test_rendered_post_queries_exact_plain_text_on_same_page_without_a_second_write(self):
+        confirmation = gm_recorder.record_campaign_change(self.rendered_post, self.event)["confirmation"]
+        first = gm_recorder.record_campaign_change(self.rendered_post, self.event, confirmation)
+        second = gm_recorder.record_campaign_change(self.rendered_post, self.event, confirmation)
+        self.assertEqual((first["status"], second["status"]), ("recorded", "already_recorded"))
+        self.assertEqual(first["url"], self.log["url"])
+        self.assertEqual((self.xp, self.patch_count, self.post_count), (125, 1, 1))
+
+    def assert_unverified_rendered_post(self, mode):
+        def call(path, body=None, *, method=None):
+            return self.rendered_post(path, body, method=method, mode=mode)
+        confirmation = gm_recorder.record_campaign_change(call, self.event)["confirmation"]
+        result = gm_recorder.record_campaign_change(call, self.event, confirmation)
+        self.assertNotIn(result["status"], ("recorded", "already_recorded"))
+        self.assertEqual((self.xp, self.patch_count, self.post_count), (125, 1, 1))
+
+    def test_rendered_post_with_no_canonical_row_needs_reconciliation(self):
+        self.assert_unverified_rendered_post("missing")
+
+    def test_rendered_post_with_literal_markup_is_not_an_authenticated_marker(self):
+        self.assert_unverified_rendered_post("literal")
+
+    def test_rendered_post_must_not_confirm_using_a_different_row(self):
+        self.assert_unverified_rendered_post("wrong_page")
+
     def test_ambiguous_patch_and_post_recover_without_repeating_either_write(self):
         preview = gm_recorder.record_campaign_change(self.call, self.event)
         self.assertEqual(preview["status"], "preview")
