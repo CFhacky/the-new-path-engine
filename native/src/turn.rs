@@ -6410,7 +6410,7 @@ impl Turn {
         loses_dodge || (flat_footed && !dex_denial_zero)
     }
 
-    /// abilities.Turn.cunning (no flanking declarations are supported).
+    /// abilities.Turn.cunning: flat-footed or the adjudicated flank, melee only.
     fn cunning(&self, i: usize, j: usize, e: &Value) -> i64 {
         if e.get("ranged").is_some_and(truthy) || e.get("check_bonus").is_some() {
             return 0;
@@ -7186,8 +7186,11 @@ impl Turn {
             let mut precision = 0;
             // SRD sneak attack: with precision_when, precision only against a
             // target denied its Dexterity bonus to AC or flanked by i.
+            // Flanking is a melee condition (SRD Combat), so a ranged strike
+            // counts only the denial.
             let sneak = e.get("precision").filter(|p| truthy(Some(p)) && !crit_immune).filter(|_| {
-                e.get("precision_when") != Some(&json!(PRECISION_WHEN)) || dex_denied || self.flanks(i, j)
+                e.get("precision_when") != Some(&json!(PRECISION_WHEN)) || dex_denied
+                    || (!ranged && self.flanks(i, j))
             });
             if substituted {
                 dmg_total = (dmg_rolls.iter().sum::<i64>() + e["check_bonus"].as_i64().unwrap_or(0)) * scale;

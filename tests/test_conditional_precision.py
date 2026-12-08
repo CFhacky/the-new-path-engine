@@ -58,7 +58,9 @@ def precision_riders(log):
     return [x for x in strike_event(log)["riders"] if x["kind"] == "precision"]
 
 
-# Each case: (defender changes, scene flags, plan extras, precision expected).
+# Each case: (defender changes, scene flags, plan extras, precision expected
+# [, extra profile keys]).
+RANGED = dict(ranged=True, max_range=60)
 CASES = {
     "flat-footed": (dict(), dict(flat_footed=True), {}, True),
     "uncanny dodge flat-footed": (dict(dex_denial_loss=0), dict(flat_footed=True), {}, False),
@@ -68,7 +70,22 @@ CASES = {
     "plain": (dict(), {}, {}, False),
     "critical immune flat-footed": (dict(traits={"critical_immune": True}), dict(flat_footed=True),
                                     dict(flanking="Mark"), False),
+    # Flanking is melee only (SRD Combat); a ranged strike counts only denial.
+    "ranged flanked": (dict(dodge=8), {}, dict(flanking="Mark"), False, RANGED),
+    "ranged flat-footed": (dict(dodge=8), dict(flat_footed=True), {}, True, RANGED),
+    "ranged uncanny dodge flanked": (dict(dodge=8, dex_denial_loss=0), dict(flat_footed=True),
+                                     dict(flanking="Mark"), False, RANGED),
+    "touch flanked": (dict(touch=10), {}, dict(flanking="Mark"), True, dict(touch=True)),
+    "touch plain": (dict(touch=10), {}, {}, False, dict(touch=True)),
+    # The best-pair alternate roll is gated the same way.
+    "best pair plain": (dict(), {}, {}, False, dict(best_pair=True)),
+    "best pair flanked": (dict(), {}, dict(flanking="Mark"), True, dict(best_pair=True)),
 }
+
+
+def gated(name):
+    profile = dict(CASES[name][4]) if len(CASES[name]) > 4 else {}
+    return rogue(precision="4d6", precision_when=GATE, **profile)
 
 
 class Validation(unittest.TestCase):
@@ -89,8 +106,8 @@ class Validation(unittest.TestCase):
 
 class Reference(unittest.TestCase):
     def run_case(self, name, seed):
-        changes, flags, extras, _ = CASES[name]
-        state = scene(rogue(precision="4d6", precision_when=GATE), mark(**changes), seed, **flags)
+        changes, flags, extras = CASES[name][:3]
+        state = scene(gated(name), mark(**changes), seed, **flags)
         _, log = r.step(state, dict(main="Strike", **extras))
         return log
 
@@ -105,7 +122,8 @@ class Reference(unittest.TestCase):
         return out
 
     def test_each_case(self):
-        for name, (*_, expected) in CASES.items():
+        for name, case in CASES.items():
+            expected = case[3]
             for seed, log in self.hits(name):
                 with self.subTest(name, seed=seed):
                     self.assertEqual(bool(precision_riders(log)), expected)
@@ -127,6 +145,16 @@ class Reference(unittest.TestCase):
             _, ungated = r.step(state, dict(main="Strike"))
             with self.subTest(seed=seed):
                 self.assertTrue(precision_riders(ungated))
+
+    def test_best_pair_withheld_draws_no_dice(self):
+        """Both best-pair rolls skip the precision dice on a plain target."""
+        for seed in range(8):
+            with self.subTest(seed=seed):
+                pair = r.step(scene(gated("best pair plain"), mark(), seed), dict(main="Strike"))[1]
+                bare = r.step(scene(rogue(best_pair=True), mark(), seed), dict(main="Strike"))[1]
+                self.assertEqual(pair["dice"], bare["dice"])
+                pairs = [x["damage_pairs"] for x in pair["events"] if "damage_pairs" in x]
+                self.assertTrue(all(p[0][1] == 0 and p[1][1] == 0 for p in pairs))
 
     def test_flat_footed_rolls_four_more_dice(self):
         for seed, log in self.hits("flat-footed"):
@@ -156,9 +184,9 @@ class Kernel(unittest.TestCase):
 
     def test_turns_match(self):
         seen = {True: 0, False: 0}
-        for name, (changes, flags, extras, expected) in CASES.items():
+        for name, (changes, flags, extras, expected, *_) in CASES.items():
             for seed in range(6):
-                state = scene(rogue(precision="4d6", precision_when=GATE), mark(**changes), seed, **flags)
+                state = scene(gated(name), mark(**changes), seed, **flags)
                 plans = [dict(main="Strike", **extras), {}, dict(main="Strike")]
                 sim, dice = copy.deepcopy(state), []
                 for plan in plans:

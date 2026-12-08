@@ -2649,13 +2649,15 @@ class Turn:
             def precision_applies():
                 # SRD sneak attack: with precision_when, precision only against
                 # a target denied its Dexterity bonus to AC or flanked by i.
+                # Flanking is a melee condition (SRD Combat), so a ranged
+                # strike counts only the denial.
                 return (
                     bool(e.get("precision"))
                     and not t.critical_immune
                     and (
                         e.get("precision_when") != PRECISION_WHEN
                         or dex_denied
-                        or self.flanks(i, j)
+                        or (not e.get("ranged") and self.flanks(i, j))
                     )
                 )
 
