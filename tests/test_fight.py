@@ -110,7 +110,7 @@ class Fight(unittest.TestCase):
 
     def test_any_converted_d35e_creature_fights(self):
         text = cli("arik", "owlbear", "--python")
-        self.assertIn("D35E Owlbear: hybrid defense 10 (fixture", text)
+        self.assertIn("D35E Owlbear: no hybrid parry (3.5 creature: AC only)", text)
         self.assertIn("Arik → Owlbear: attack", text)
         self.assertIn("Winner:", text)
         # A summon-pack creature, and a name a control sheet already takes.
