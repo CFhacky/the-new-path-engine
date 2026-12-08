@@ -49,7 +49,7 @@ These mappings are code that applies to every script. None of them is written fo
 | `EffectAbilityIncrease/Decrease(ABILITY_*, n)`, `EffectCurse(...)` | `mod` `str` ... `cha` (ability-score modifier, migration/D35E_IMPORT.md "Ability scores") |
 | `EffectStunned` | `mod` `skip` 1 and `ac` −2, the engine's Stunning Fist stun |
 | `EffectDazed` | `mod` `dazed` 1 (no actions, defenses kept) |
-| `EffectConcealment(n)` | `mod` `phase` n (the engine's percent miss chance against the unit) |
+| `EffectConcealment(n)` | `mod` `concealment` n (the engine's concealment miss chance, `abilities.CONCEALMENT_MOD`) |
 | `EffectInvisibility` normal / improved | `mod` `invisible`. Normal invisibility uses the engine group `invisibility`, which ends when its holder attacks. |
 | `EffectHeal(n)` on the initiator | `heal` |
 | Temporary duration on the initiator / on the opponent | until the start of its turn / through the end of the opponent's turns, in rounds of 6 seconds |

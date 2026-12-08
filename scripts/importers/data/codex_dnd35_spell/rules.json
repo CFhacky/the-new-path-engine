@@ -10727,9 +10727,9 @@
    "effects": [
     {
      "op": "mod",
-     "stat": "phase",
+     "stat": "concealment",
      "value": 20,
-     "group": "codex.shadow_form.phase",
+     "group": "codex.shadow_form.concealment",
      "until": "end",
      "turns": {
       "$turns": {

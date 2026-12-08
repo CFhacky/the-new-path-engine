@@ -4235,7 +4235,7 @@
     "effects": [
      {
       "op": "mod",
-      "stat": "phase",
+      "stat": "concealment",
       "until": "encounter",
       "value": 50
      }
@@ -4274,7 +4274,7 @@
     "effects": [
      {
       "op": "mod",
-      "stat": "phase",
+      "stat": "concealment",
       "until": "encounter",
       "value": 20
      }

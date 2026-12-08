@@ -584,7 +584,8 @@ def compile_effects(record, variant, setup, attack, rule_name):
                 value, stats = int(m[1]), ["bonus"]
             else:
                 value, stats = e.args[0], [BUFF_STATS[e.name]]
-                if e.name == "Concealment" and len(e.args) > 1 and                         e.args[1] != 0 and _sym(e.args[1]) != "MISS_CHANCE_TYPE_NORMAL":
+                if e.name == "Concealment" and len(e.args) > 1 and e.args[1] != 0 and \
+                        _sym(e.args[1]) != "MISS_CHANCE_TYPE_NORMAL":
                     raise Unsupported("needs primitive: miss chance against one attack kind")
                 if e.name == "AttackIncrease" and len(e.args) > 1 and \
                         _sym(e.args[1]) != "ATTACK_BONUS_MISC":
