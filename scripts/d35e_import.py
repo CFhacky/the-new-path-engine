@@ -347,7 +347,7 @@ SAVE = re.compile(r"^\s*(Fortitude|Reflex|Will)\s+(half|negates|partial)\b", re.
 SAVES = {"fortitude": "fort", "reflex": "ref", "will": "will"}
 
 
-KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy"}
+KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy", "electric": "electricity"}
 # Records whose structured damage is complete only up to a caster level: the
 # description adds further rays beyond it. Casts above the limit are refused.
 COMPLETE_TO_LEVEL = {"Scorching Ray": 6}
@@ -1328,9 +1328,17 @@ def creature_card(name, *, defense, pack_name="bestiary"):
         "initiative": int(attrs["init"]["total"]),
         "bab": int(attrs["bab"]["total"]),
         "saves": {k: int(saves[k]["total"]) for k in ("fort", "ref", "will")},
+        # D35E stored score totals, in the sheet's own attributes field. D35E
+        # stores a nonability ("—") as 0; it is left out and listed below, so
+        # nothing derives a modifier from it.
+        "attributes": {k: int(v["total"]) for k, v in sorted(creature["data"]["abilities"].items())
+                       if int(v["total"])},
+        "hd": int(attrs["hd"]["total"]),
         "abilities": abilities,
         "omitted": omitted,
     }
+    card["omitted"] += ["no " + k.capitalize() + " score (nonability)"
+                        for k in sorted(creature["data"]["abilities"]) if k not in card["attributes"]]
     if resistance:
         card["resistance"] = resistance
     if immunities:

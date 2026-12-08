@@ -6,7 +6,8 @@
     python fight.py rilvyr vs hobgoblin dire-rat --count 20
 
 Names before ``vs`` fight names after it. Without ``vs`` the first name fights
-the rest. ``python fight.py --list`` shows every name. Arik against Rilvyr is
+the rest. ``python fight.py --list`` shows every name, including every creature the
+D35E import converts (``python fight.py arik owlbear``). Arik against Rilvyr is
 the dated measured pit with its scripted choices; every other pairing uses
 each sheet's own policy. Turns run on the Rust kernel; a state the kernel
 refuses runs on the Python reference instead, and the output says so.
@@ -36,6 +37,7 @@ for extra in (ROOT / "scripts", ROOT / "examples" / "characters", ROOT / "exampl
 import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
+import d35e_import  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -61,6 +63,59 @@ EDITIONS = {
 # Owner-ratified scene terms, applied when a sheet carries the trigger unbound.
 RATIFIED = {"Death Throes": pit.ratified_death_throes}
 UNRESOLVED = re.compile(r"lethal trigger requires (?:spatial )?scene binding: (.+)")
+# Any creature the D35E import converts (bestiary first, then summon) fights
+# under its name in lower case with hyphens: owlbear, bear-brown, dire-rat-d35e
+# when a name above already takes it. D35E has no hybrid Parry and no sourced
+# 3.5 conversion is approved (GM_RULINGS_REQUIRED.md), so its defense is this
+# labelled fixture, and the fight prints it with the features the card leaves out.
+D35E_DEFENSE = 10
+D35E_NOTES = {}
+
+
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+
+
+def d35e_names():
+    """{fighter name: (pack, D35E name)} for every converted D35E creature."""
+    taken = {*CAMPAIGN, *FILES, *EDITIONS}
+    out = {}
+    for pack in d35e_import.CREATURE_PACKS:
+        for item in d35e_import.convert_bestiary(pack):
+            if item["status"] != "converted":
+                continue
+            key = slug(item["name"])
+            key = key + "-d35e" if key in taken else key
+            out.setdefault(key, (pack, item["name"]))
+    return out
+
+
+def d35e_lookup(name):
+    """(pack, D35E name) for a fighter name, without converting every creature."""
+    base = name[: -len("-d35e")] if name.endswith("-d35e") else name
+    for pack in d35e_import.CREATURE_PACKS:
+        for row in d35e_import.creatures(pack).values():
+            if slug(row["name"]) == base:
+                return pack, row["name"]
+    return None
+
+
+def d35e_sheet(pack, name):
+    try:
+        report = d35e_import.creature_report(name, defense=D35E_DEFENSE, reviewed=True,
+                                             pack_name=pack)
+    except d35e_import.Unsupported as exc:
+        raise SystemExit(f"D35E {name} does not convert: {exc}") from None
+    speed = d35e_import.creatures(pack)[d35e_import.rule_key(name)]["data"]["attributes"]["speed"]
+    land = int((speed.get("land") or {}).get("total") or 0)
+    notes = [f"hybrid defense {D35E_DEFENSE} (fixture: no sourced 3.5 conversion)"]
+    notes += [f"left out: {item}" for item in report["card"].get("omitted", [])]
+    return report, dict(speed=land or 30), notes
+
+
+def print_d35e_notes():
+    for name, notes in sorted(D35E_NOTES.items()):
+        print(f"D35E {name}: " + "; ".join(notes))
 
 
 def names():
@@ -88,7 +143,13 @@ def sheet(name, pit_cards):
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
-    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())}")
+    found = d35e_lookup(name)
+    if found:
+        report, actor, notes = d35e_sheet(*found)
+        D35E_NOTES[report["card"]["name"]] = notes
+        return report, actor
+    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
+                     "or any D35E creature (python fight.py --list)")
 
 
 def teams(fighters):
@@ -224,6 +285,8 @@ def main(argv=None):
     args = p.parse_args(argv)
     if args.list or not args.fighters:
         print("Fighters: " + ", ".join(names()))
+        d35e = sorted(d35e_names())
+        print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
@@ -231,6 +294,7 @@ def main(argv=None):
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
         if skipped:
             print("unresolved, skipped: " + "; ".join(skipped))
+        print_d35e_notes()
         print(f"{title}, seed {args.seed}, on the {engine}\n")
         print(combat_log.markdown(trace, f"{title}, seed {args.seed}") if args.markdown else prose(trace))
         print(f"\nWinner: {winner(trace, final)}")
@@ -245,6 +309,7 @@ def main(argv=None):
         skipped.update(unresolved)
     if skipped:
         print("unresolved, skipped: " + "; ".join(sorted(skipped)))
+    print_d35e_notes()
     print(f"{title}, seeds {args.seed}-{args.seed + args.count - 1}\n")
     print("| Winner | Fights | Share |\n|---|---:|---:|")
     for name, n in wins.most_common():

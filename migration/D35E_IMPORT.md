@@ -176,7 +176,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | spell-like-abilities | 62 | 2 | 50 | 10 |
 | spell-school-domain | 43 | 0 | 41 | 2 |
 | spellItems | 7 | 0 | 2 | 5 |
-| spells | 674 | 25 | 395 | 254 |
+| spells | 674 | 25 | 396 | 253 |
 | srd-rules | 4 | 0 | 4 | 0 |
 | summon | 224 | 198 | 26 | 0 |
 | summoning-roll-tables | 46 | 0 | 46 | 0 |
@@ -218,28 +218,28 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 30 | untyped damage | 4 | Horrid Wilting; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
 | 31 | action restriction | 3 | Dazed; Disabled; Petrified |
 | 32 | attack action msak | 3 | Greater Shadow; Produce Flame (Melee); Quivering Palm |
-| 33 | damage type electric | 3 | Call Lightning Storm; Lightning Bolt; Shocking Grasp |
-| 34 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
-| 35 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
-| 36 | formula variable @enhancement | 3 | Armor Class (Deflection); Armor Class (Other); Natural Armor Bonus |
-| 37 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
-| 38 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
-| 39 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
-| 40 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
-| 41 | casting time 24 hour | 2 | Hallow; Hallow |
-| 42 | damage type negative levels | 2 | Energy Drain; Enervation |
-| 43 | duration 1 min./level (D) for a creature; 1 hour/level (D) for an object | 2 | Metamorphosis; Metamorphosis, Greater |
-| 44 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
-| 45 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
-| 46 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
-| 47 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
-| 48 | loses Dexterity bonus to AC | 2 | Blinded; Cowering |
-| 49 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
-| 50 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
-| 51 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
-| 52 | partial save | 2 | Shout; Shout, Greater |
-| 53 | area buff of allies | 1 | Invisibility Sphere |
-| 54 | area template cube | 1 | Fire Storm |
+| 33 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
+| 34 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
+| 35 | formula variable @enhancement | 3 | Armor Class (Deflection); Armor Class (Other); Natural Armor Bonus |
+| 36 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
+| 37 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
+| 38 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
+| 39 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
+| 40 | casting time 24 hour | 2 | Hallow; Hallow |
+| 41 | damage type negative levels | 2 | Energy Drain; Enervation |
+| 42 | duration 1 min./level (D) for a creature; 1 hour/level (D) for an object | 2 | Metamorphosis; Metamorphosis, Greater |
+| 43 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
+| 44 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
+| 45 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
+| 46 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
+| 47 | loses Dexterity bonus to AC | 2 | Blinded; Cowering |
+| 48 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
+| 49 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
+| 50 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
+| 51 | partial save | 2 | Shout; Shout, Greater |
+| 52 | area buff of allies | 1 | Invisibility Sphere |
+| 53 | area template cube | 1 | Fire Storm |
+| 54 | area template ray | 1 | Lightning Bolt |
 | 55 | attack action rsak | 1 | Produce Flame (Ranged) |
 | 56 | attack action spellsave | 1 | Sunbeam |
 | 57 | attack damage type Ability Damage | 1 | Draining Touch |
@@ -296,8 +296,9 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 108 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
 | 109 | ranged healing of allies | 1 | Heal, Mass |
 | 110 | set of combat.ac | 1 | Dying |
-| 111 | spell slot modifier | 1 | Improved Spell Capacity |
-| 112 | turn undead | 1 | Extra Turning |
+| 111 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
+| 112 | spell slot modifier | 1 | Improved Spell Capacity |
+| 113 | turn undead | 1 | Extra Turning |
 
 Features left out of converted creatures (each creature counted once per feature, listed in its card's `omitted`):
 

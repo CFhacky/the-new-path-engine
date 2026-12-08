@@ -108,6 +108,18 @@ class Fight(unittest.TestCase):
         retsu = next(a for a in state["actors"] if a["id"] == "Retsu")
         self.assertEqual(retsu["senses"]["spiritual"]["range"], 60)
 
+    def test_any_converted_d35e_creature_fights(self):
+        text = cli("arik", "owlbear", "--python")
+        self.assertIn("D35E Owlbear: hybrid defense 10 (fixture", text)
+        self.assertIn("Arik → Owlbear: attack", text)
+        self.assertIn("Winner:", text)
+        # A summon-pack creature, and a name a control sheet already takes.
+        self.assertEqual(fight.d35e_lookup("fiendish-dire-rat"), ("summon", "Fiendish Dire Rat"))
+        self.assertEqual(fight.d35e_lookup("dire-rat-d35e"), ("bestiary", "Dire Rat"))
+        state, _ = fight.build(["hobgoblin"], ["barbed-devil"], 0)
+        self.assertIn("left out: DR 10/good", fight.D35E_NOTES["Barbed Devil"])
+        self.assertEqual(state["actors"][1]["speed"], 30)
+
     def test_unknown_names_list_the_choices(self):
         with self.assertRaises(SystemExit) as ctx:
             fight.build(["nobody"], ["hobgoblin"], 0)
