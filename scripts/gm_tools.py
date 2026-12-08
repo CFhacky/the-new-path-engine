@@ -24,6 +24,7 @@ if not __package__:
 from . import gm_evidence, gm_recorder, gm_rules
 from .gm_scene import SCENE_TOOLS
 from .gm_close import reconcile_session_close
+from .gm_nemesis import inspect_nemesis_npc
 from .gm_ordinary_writer import keep_gm_record, plan_gm_record
 from .gm_record_check import check as check_ordinary_record
 from .gm_impact import ruling_impact_report
@@ -383,6 +384,7 @@ def serve():
     server.add_tool(validate_gm_record)
     server.add_tool(plan_gm_record)
     server.add_tool(keep_gm_record)
+    server.add_tool(inspect_nemesis_npc)
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
     server.run(transport="stdio")
@@ -411,6 +413,7 @@ def main():
         "validate-gm-record": validate_gm_record,
         "plan-gm-record": plan_gm_record,
         "keep-gm-record": keep_gm_record,
+        "inspect-nemesis-npc": inspect_nemesis_npc,
         **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS)},
     }
     for name in extra:
