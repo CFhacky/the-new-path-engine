@@ -5208,10 +5208,9 @@ impl Turn {
             let status = o["status"].clone();
             let after = o["after_rounds"].as_i64().unwrap_or(0);
             let observed = self.s["units"][k].get("observed").and_then(Value::as_array).is_some_and(|l| l.contains(&json!(name)));
-            let contested = self.sheets[j]["card"].get("contests").and_then(|c| c.get(status.as_str().unwrap_or(""))).is_some();
             let protected = self.form(j).get("protected").and_then(Value::as_array).is_some_and(|p| p.contains(&status));
             let has = self.s["units"][j]["statuses"].as_array().is_some_and(|l| l.contains(&status));
-            if self.round - 1 < after || observed || !contested || protected || has || self.disabled(j) {
+            if self.round - 1 < after || observed || protected || has || self.disabled(j) {
                 return no("opening unavailable");
             }
         }
@@ -5573,11 +5572,23 @@ impl Turn {
         if let Some(o) = rule.get("opening") {
             let j = self.other(k).expect("eligible opening has a target");
             let status = o["status"].as_str().unwrap_or("").to_string();
-            let target = self.sheets[j]["card"]["contests"][status.as_str()].clone();
+            // Ruling 8 (#160): eligibility reads only what the actor sees; the
+            // opponent's contest entry is consulted here, when the attempt fires.
+            let target = self.sheets[j]["card"]
+                .get("contests")
+                .and_then(|c| c.get(status.as_str()))
+                .filter(|t| !t.is_null())
+                .cloned();
             let at = |key: &str| o[key].as_i64().unwrap_or(0);
             let unit = self.s["units"][k].as_object_mut().expect("validated unit");
             let observed = unit.entry("observed").or_insert_with(|| json!([]));
             observed.as_array_mut().expect("validated observed").push(json!(name));
+            // Nothing on the opponent answers this opening: the attempt spends
+            // the once-per-bout check without a roll, and the window chooses again.
+            let Some(target) = target else {
+                self.event(json!({"actor": k, "opening": status, "recognized": false, "absent": true, "slot_spent": false}));
+                return self.fire(k, window, None);
+            };
             let notice = self.die(20)? + at("notice");
             let mut seen = notice >= at("dc");
             self.event(json!({"actor": k, "opening": status, "notice": notice, "recognized": seen}));
