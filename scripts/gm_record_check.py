@@ -70,6 +70,11 @@ def parsed_fields(lines, names):
     fields, duplicates, where = {}, [], None
     norm = {x.casefold(): x for x in names}
     for line in lines:
+        if not line.strip() or re.match(r"^#{1,6}\s+", line):
+            # Notion separates blocks with a blank line. A later audit paragraph
+            # is not part of the preceding field value.
+            where = None
+            continue
         raw = re.sub(r"^[-*]\s+", "", line).strip()
         key, sep, val = raw.partition(":")
         if sep and key.strip().casefold() in norm:
@@ -77,6 +82,9 @@ def parsed_fields(lines, names):
             if where in fields:
                 duplicates.append(where)
             fields[where] = val.strip()
+        elif re.match(r"^(?:correction|amendment|evidence|filing history)\b", raw, re.I):
+            # A labeled audit line may follow a field via a Notion soft break.
+            where = None
         elif where and raw:
             fields[where] += " " + raw
     return fields, duplicates
