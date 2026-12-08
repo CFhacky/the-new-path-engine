@@ -63,7 +63,7 @@ idiom, one constant each in `codex_wh40krp_lib/idioms.py`:
 |---|---|---|
 | Wounds | HP = 5 x Wounds | owner's rate, midpoint |
 | Damage NdM+B | (2N)dM + 2B | same mean as x2; x2 gave the smallest hits-to-kill error (mean abs log ratio 0.48) against the 40K soak rule over core weapons and targets |
-| Armour (body) + Toughness Bonus (with Unnatural Toughness, or the block's Total TB) | DR | the 40K soak rule, on its own scale |
+| Armour (body) + Toughness Bonus (with Unnatural Toughness, or the block's Total TB, or the Daemonic trait's TB) | DR | the 40K soak rule, on its own scale |
 | Pen | not applied | no engine primitive for partial armour penetration: a weapon row with Pen > 0 is a gap; on a creature card the weapon is kept and Pen is listed under omitted |
 | WS / BS | attack bonus (C + 10) // 5 - 6 | a Standard Attack (+10) hits AC 15 with the 40K chance C + 10 per cent |
 | (every 40K creature) | AC 15, touch 15 | 40K hit chance ignores the target |
@@ -115,7 +115,7 @@ families was executable.
 
 | Family | Rows | Converted |
 |---|---:|---:|
-| wh40krp_adversary | 657 | 507 |
+| wh40krp_adversary | 657 | 505 |
 | wh40krp_weapon | 657 | 68 |
 | wh40krp_talent | 840 | 25 |
 | wh40krp_psychic | 420 | 3 |
@@ -168,6 +168,7 @@ families was executable.
 | wh40krp_psychic: needs primitive: Unnatural characteristic change | 4 | Life Leech; Iron Arm; Warptime |
 | wh40krp_weapon: needs primitive: keep-highest damage dice (Tearing) | 4 | Naval Pistol (Mars); Twin Lasgun; Auto-Stubber |
 | wh40krp_weapon: needs primitive: area weapon and burning (Flame) | 3 | Tox Spray; Flamers Burst; Q’Sal Soul Cannon |
+| wh40krp_adversary: source: characteristic row split in the export | 2 | Cursed Oracle; Administratum Adept |
 | wh40krp_adversary: source: no full-text stat block in the export | 2 | Murderfiend Servitor; Stigmartus Offi cer-Bishop |
 | wh40krp_weapon: needs primitive: area weapon (Blast) | 2 | Warp Cannon; Volonx Thunderclap |
 | wh40krp_weapon: needs primitive: automatic fire (degrees of success) | 2 | VI Crank Cannon; Thresher Support Gun |

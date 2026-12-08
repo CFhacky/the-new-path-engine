@@ -30,6 +30,14 @@ def characteristics(fields):
     return {k: number(fields.get(k)) for k in CHARACTERISTICS}
 
 
+def split_cells(fields):
+    """Characteristics whose cell is a lone unpadded digit. The 40K lines print
+    every characteristic as two digits ("05"), so a lone "2" is a two-digit
+    value the export split in two ("2 3" for 23), which shifts every later
+    column one place."""
+    return [k for k in CHARACTERISTICS if re.fullmatch(r"\s*\d\s*", str(fields.get(k) or ""))]
+
+
 def wounds(fields, full):
     w = number(fields.get("wounds"))
     if w is None and full:
@@ -88,8 +96,12 @@ def bonus(value, trait):
     return b * n if kind == "x" else b + n
 
 
-def total_tb(full):
+def total_tb(full, traits=""):
+    """The block's Total TB line, else the Daemonic trait's TB (the Daemonic
+    trait doubles TB, and blocks without a Total TB line state it there)."""
     m = re.search(r"Total TB\s*:?\s*(\d+)", full or "")
+    if not m:
+        m = re.search(r"\bDaemonic\s*\(\s*TB\s*(\d+)\s*\)", traits or "", re.I)
     return int(m[1]) if m else None
 
 
@@ -232,6 +244,11 @@ def skill_bonus(skills, name):
 def parse(fields, full):
     """Every stat the card idiom reads, from the index fields plus full text."""
     stats = characteristics(fields)
+    split = split_cells(fields)
+    if split:
+        # Every column from the first split cell on is shifted: unknown.
+        first = CHARACTERISTICS.index(split[0])
+        stats.update({k: None for k in CHARACTERISTICS[first:]})
     traits = field(full, "Traits") or fields.get("traits") or ""
     skills = field(full, "Skills") or fields.get("skills") or ""
     talents = field(full, "Talents") or fields.get("talents") or ""
@@ -244,11 +261,12 @@ def parse(fields, full):
     move = movement(fields, full)
     return dict(
         characteristics=stats,
+        split_cells=split,
         wounds=wounds(fields, full),
         move=list(move) if move else None,
         unnatural={k: unnatural(traits, label) for k, label in
                    (("s", "Strength"), ("t", "Toughness"), ("ag", "Agility"))},
-        total_tb=total_tb(full),
+        total_tb=total_tb(full, traits),
         armour=body_armour(armour_text),
         weapons=weapons(weapon_text),
         dodge=skill_bonus(skills, "Dodge"),

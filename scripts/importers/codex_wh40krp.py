@@ -238,6 +238,8 @@ def creature_card(entry):
     ch = s["characteristics"]
     if s.get("wounds") is None:
         raise Unsupported("source: no Wounds in the stat block")
+    if set(s.get("split_cells") or ()) - {"fel"}:
+        raise Unsupported("source: characteristic row split in the export")
     if ch.get("t") is None:
         raise Unsupported("source: no Toughness in the stat block")
     omitted = []

@@ -98,6 +98,26 @@ class StatBlock(unittest.TestCase):
         self.assertEqual(card["dodge"], idioms.defense(40))
         self.assertEqual(actor, dict(speed=20))
 
+    def test_daemonic_tb_without_total_tb_line(self):
+        block = self.BLOCK.replace("Traits: Unnatural Toughness (x2).", "Traits: Daemonic (TB 14), Fear 4.")
+        fields = dict(ws="81", bs="42", s="65", t="72", ag="69", int="65", per="75", wp="75", fel="75")
+        self.assertEqual(statblock.parse(fields, block)["total_tb"], 14)
+
+    def test_split_characteristic_row_is_refused(self):
+        # "22 2 3 24 ..." : a two-digit cell split in two shifts every later column.
+        fields = dict(ws="22", bs="2", s="3", t="24", ag="34", int="26", per="29", wp="25", fel="22")
+        s = statblock.parse(fields, self.BLOCK)
+        self.assertEqual(s["split_cells"], ["bs", "s"])
+        self.assertIsNone(s["characteristics"]["t"])
+        entry = dict(name="Split", book="Constructed", page=1, sha256="0" * 64, stats=s)
+        with self.assertRaises(c.Unsupported):
+            c.creature_card(entry)
+        # A split Fel cell (the last column) is blanked but does not block the card.
+        fields.update(bs="23", s="24", t="34", fel="4")
+        s = statblock.parse(fields, self.BLOCK)
+        self.assertIsNone(s["characteristics"]["fel"])
+        c.creature_card(dict(entry, stats=s))
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):

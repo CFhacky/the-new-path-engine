@@ -7,15 +7,19 @@
   "stats": {
    "characteristics": {
     "ws": 22,
-    "bs": 2,
-    "s": 3,
-    "t": 24,
-    "ag": 34,
-    "int": 26,
-    "per": 29,
-    "wp": 25,
-    "fel": 22
+    "bs": null,
+    "s": null,
+    "t": null,
+    "ag": null,
+    "int": null,
+    "per": null,
+    "wp": null,
+    "fel": null
    },
+   "split_cells": [
+    "bs",
+    "s"
+   ],
    "wounds": 5,
    "move": [
     2.0,
@@ -64,8 +68,11 @@
     "int": 34,
     "per": 38,
     "wp": 50,
-    "fel": 4
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 35,
    "move": [
     4.0,
@@ -122,8 +129,11 @@
     "int": 57,
     "per": 64,
     "wp": 69,
-    "fel": 7
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 105,
    "move": [
     14.0,
@@ -199,8 +209,11 @@
     "int": 30,
     "per": 30,
     "wp": 34,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 22,
    "move": [
     4.0,
@@ -256,8 +269,11 @@
     "int": 36,
     "per": 39,
     "wp": 38,
-    "fel": 3
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 18,
    "move": [
     4.0,
@@ -335,8 +351,11 @@
     "int": 26,
     "per": 33,
     "wp": 20,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 30,
    "move": [
     3.0,
@@ -407,8 +426,11 @@
     "int": 13,
     "per": 14,
     "wp": 28,
-    "fel": 0
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 35,
    "move": [
     7.0,
@@ -464,8 +486,11 @@
     "int": 22,
     "per": 31,
     "wp": 24,
-    "fel": 2
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 8,
    "move": [
     2.0,
@@ -528,10 +553,14 @@
     "t": 36,
     "ag": 35,
     "int": 45,
-    "per": 3,
-    "wp": 8,
-    "fel": 49
+    "per": null,
+    "wp": null,
+    "fel": null
    },
+   "split_cells": [
+    "per",
+    "wp"
+   ],
    "wounds": 12,
    "move": [
     2.0,
@@ -580,8 +609,11 @@
     "int": 13,
     "per": 14,
     "wp": 28,
-    "fel": 0
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 18,
    "move": [
     5.0,
@@ -635,6 +667,7 @@
     "wp": 60,
     "fel": 8
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -670,8 +703,11 @@
     "int": 45,
     "per": 33,
     "wp": 47,
-    "fel": 5
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 35,
    "move": [
     3.0,
@@ -738,6 +774,7 @@
     "wp": 11,
     "fel": 7
    },
+   "split_cells": [],
    "wounds": 5,
    "move": [
     6.0,
@@ -788,6 +825,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -847,8 +885,11 @@
     "int": 56,
     "per": 43,
     "wp": 70,
-    "fel": 2
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 232,
    "move": [
     6.0,
@@ -908,6 +949,7 @@
     "wp": 56,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     3.0,
@@ -984,6 +1026,7 @@
     "wp": 59,
     "fel": 56
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     8.0,
@@ -1039,6 +1082,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -1110,8 +1154,11 @@
     "int": 28,
     "per": 31,
     "wp": 25,
-    "fel": 2
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 10,
    "move": [
     3.0,
@@ -1190,6 +1237,7 @@
     "wp": 36,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 23,
    "move": [
     8.0,
@@ -1288,6 +1336,7 @@
     "wp": 35,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -1351,8 +1400,11 @@
     "int": 15,
     "per": 18,
     "wp": 40,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 20,
    "move": [
     6.0,
@@ -1408,6 +1460,7 @@
     "wp": 31,
     "fel": 44
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     8.0,
@@ -1477,6 +1530,7 @@
     "wp": 36,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     8.0,
@@ -1548,8 +1602,11 @@
     "int": 29,
     "per": 25,
     "wp": 22,
-    "fel": 4
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 14,
    "move": [
     2.0,
@@ -1615,8 +1672,11 @@
     "int": 18,
     "per": 23,
     "wp": 22,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 12,
    "move": [
     2.0,
@@ -1702,6 +1762,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -1773,8 +1834,11 @@
     "int": 11,
     "per": 38,
     "wp": 21,
-    "fel": 0
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 60,
    "move": [
     5.0,
@@ -1828,6 +1892,7 @@
     "wp": 52,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     5.0,
@@ -1894,8 +1959,11 @@
     "int": 30,
     "per": 30,
     "wp": 32,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 18,
    "move": [
     3.0,
@@ -1956,8 +2024,11 @@
     "int": 28,
     "per": 31,
     "wp": 35,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 20,
    "move": [
     3.0,
@@ -2030,6 +2101,7 @@
     "wp": 56,
     "fel": 37
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     3.0,
@@ -2067,6 +2139,7 @@
     "wp": 20,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     4.0,
@@ -2118,8 +2191,11 @@
     "int": 15,
     "per": 43,
     "wp": 40,
-    "fel": 0
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 15,
    "move": [
     8.0,
@@ -2173,6 +2249,7 @@
     "wp": 62,
     "fel": 61
    },
+   "split_cells": [],
    "wounds": 28,
    "move": [
     9.0,
@@ -2230,6 +2307,7 @@
     "wp": 44,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -2314,8 +2392,11 @@
     "int": 10,
     "per": 24,
     "wp": 10,
-    "fel": 0
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 13,
    "move": [
     2.0,
@@ -2373,8 +2454,11 @@
     "int": 35,
     "per": 43,
     "wp": 36,
-    "fel": 1
+    "fel": null
    },
+   "split_cells": [
+    "fel"
+   ],
    "wounds": 35,
    "move": [
     6.0,
@@ -2418,6 +2502,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 90,
    "move": [
     4.0,
@@ -2503,6 +2588,7 @@
     "wp": 54,
     "fel": 42
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     3.0,
@@ -2540,6 +2626,7 @@
     "wp": 30,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     6.0,
@@ -2630,6 +2717,7 @@
     "wp": 31,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     3.0,
@@ -2694,6 +2782,7 @@
     "wp": 25,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     2.0,
@@ -2786,6 +2875,7 @@
     "wp": 32,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 48,
    "move": [
     14.0,
@@ -2856,6 +2946,7 @@
     "wp": 30,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 4,
    "move": [
     3.0,
@@ -2893,6 +2984,7 @@
     "wp": 75,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 195,
    "move": [
     8.0,
@@ -2969,6 +3061,7 @@
     "wp": 50,
     "fel": 43
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -3042,6 +3135,7 @@
     "wp": 38,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 80,
    "move": [
     18.0,
@@ -3141,6 +3235,7 @@
     "wp": 56,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -3220,6 +3315,7 @@
     "wp": 36,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     3.0,
@@ -3279,6 +3375,7 @@
     "wp": 15,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     5.0,
@@ -3352,6 +3449,7 @@
     "wp": 38,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 48,
    "move": [
     14.0,
@@ -3454,6 +3552,7 @@
     "wp": 48,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 88,
    "move": [
     5.0,
@@ -3511,6 +3610,7 @@
     "wp": 29,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -3589,6 +3689,7 @@
     "wp": 32,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     3.0,
@@ -3741,6 +3842,7 @@
     "wp": 60,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 120,
    "move": [
     8.0,
@@ -3816,6 +3918,7 @@
     "wp": 15,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     4.0,
@@ -3870,6 +3973,7 @@
     "wp": 39,
     "fel": 17
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     5.0,
@@ -3927,6 +4031,7 @@
     "wp": 40,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     8.0,
@@ -4017,6 +4122,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     3.0,
@@ -4108,6 +4214,7 @@
     "wp": 36,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 48,
    "move": [
     4.0,
@@ -4151,6 +4258,7 @@
     "wp": 15,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     2.0,
@@ -4222,6 +4330,7 @@
     "wp": 18,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     4.0,
@@ -4339,6 +4448,7 @@
     "wp": 52,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": 32,
    "move": [
     8.0,
@@ -4407,6 +4517,7 @@
     "wp": 31,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     3.0,
@@ -4483,6 +4594,7 @@
     "wp": 53,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 160,
    "move": [
     10.0,
@@ -4555,6 +4667,7 @@
     "wp": 60,
     "fel": 47
    },
+   "split_cells": [],
    "wounds": 101,
    "move": [
     14.0,
@@ -4633,6 +4746,7 @@
     "wp": 35,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 8,
    "move": [
     3.0,
@@ -4701,6 +4815,7 @@
     "wp": 31,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     3.0,
@@ -4780,6 +4895,7 @@
     "wp": 38,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 37,
    "move": [
     4.0,
@@ -4852,6 +4968,7 @@
     "wp": 21,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -4923,6 +5040,7 @@
     "wp": 45,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     2.0,
@@ -4982,6 +5100,7 @@
     "wp": 30,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -5034,6 +5153,7 @@
     "wp": 20,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -5103,6 +5223,7 @@
     "wp": 15,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     4.0,
@@ -5161,6 +5282,7 @@
     "wp": 32,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5195,6 +5317,7 @@
     "wp": 45,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5229,6 +5352,7 @@
     "wp": 35,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     8.0,
@@ -5269,6 +5393,7 @@
     "wp": 45,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5303,6 +5428,7 @@
     "wp": 31,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5337,6 +5463,7 @@
     "wp": 20,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     1.0,
@@ -5374,6 +5501,7 @@
     "wp": 59,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 28,
    "move": [
     8.0,
@@ -5459,6 +5587,7 @@
     "wp": 37,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 52,
    "move": [
     14.0,
@@ -5576,6 +5705,7 @@
     "wp": 45,
     "fel": 62
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5610,6 +5740,7 @@
     "wp": 35,
     "fel": 34
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5644,6 +5775,7 @@
     "wp": 30,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5678,6 +5810,7 @@
     "wp": 45,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5712,6 +5845,7 @@
     "wp": 61,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -5772,6 +5906,7 @@
     "wp": 50,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -5806,6 +5941,7 @@
     "wp": 42,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 48,
    "move": [
     6.0,
@@ -5923,6 +6059,7 @@
     "wp": 55,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 38,
    "move": [
     7.0,
@@ -5994,6 +6131,7 @@
     "wp": 68,
     "fel": 42
    },
+   "split_cells": [],
    "wounds": 108,
    "move": [
     11.0,
@@ -6067,6 +6205,7 @@
     "wp": 75,
     "fel": 81
    },
+   "split_cells": [],
    "wounds": 190,
    "move": [
     17.0,
@@ -6145,6 +6284,7 @@
     "wp": 26,
     "fel": 19
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     2.0,
@@ -6198,6 +6338,7 @@
     "wp": 53,
     "fel": 60
    },
+   "split_cells": [],
    "wounds": 75,
    "move": [
     5.0,
@@ -6264,6 +6405,7 @@
     "wp": 38,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -6298,6 +6440,7 @@
     "wp": 24,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     2.0,
@@ -6380,6 +6523,7 @@
     "wp": 20,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     2.0,
@@ -6432,6 +6576,7 @@
     "wp": 25,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     10.0,
@@ -6487,6 +6632,7 @@
     "wp": 21,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     2.0,
@@ -6540,6 +6686,7 @@
     "wp": 38,
     "fel": 71
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     9.0,
@@ -6586,6 +6733,7 @@
     "wp": 51,
     "fel": 49
    },
+   "split_cells": [],
    "wounds": 8,
    "move": [
     2.0,
@@ -6639,6 +6787,7 @@
     "wp": 39,
     "fel": 17
    },
+   "split_cells": [],
    "wounds": 54,
    "move": [
     10.0,
@@ -6676,6 +6825,7 @@
     "wp": 66,
     "fel": null
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -6710,6 +6860,7 @@
     "wp": 60,
     "fel": 67
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     10.0,
@@ -6810,6 +6961,7 @@
     "wp": 60,
     "fel": 29
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     2.0,
@@ -6863,6 +7015,7 @@
     "wp": 69,
     "fel": 65
    },
+   "split_cells": [],
    "wounds": 29,
    "move": [
     10.0,
@@ -6935,6 +7088,7 @@
     "wp": 45,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -6969,6 +7123,7 @@
     "wp": 30,
     "fel": 46
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -7111,6 +7266,7 @@
     "wp": 65,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 70,
    "move": [
     5.0,
@@ -7185,6 +7341,7 @@
     "wp": 50,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     6.0,
@@ -7315,6 +7472,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 243,
    "move": [
     22.0,
@@ -7352,6 +7510,7 @@
     "wp": 36,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     4.0,
@@ -7426,6 +7585,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -7478,6 +7638,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 65,
    "move": [
     4.0,
@@ -7553,6 +7714,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     6.0,
@@ -7628,6 +7790,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 60,
    "move": [
     4.0,
@@ -7684,6 +7847,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -7744,6 +7908,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     6.0,
@@ -7817,6 +7982,7 @@
     "wp": 40,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     6.0,
@@ -7870,6 +8036,7 @@
     "wp": 34,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -7939,6 +8106,7 @@
     "wp": 45,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -8003,6 +8171,7 @@
     "wp": 21,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 8,
    "move": [
     2.0,
@@ -8055,6 +8224,7 @@
     "wp": 24,
     "fel": 24
    },
+   "split_cells": [],
    "wounds": null,
    "move": [
     2.0,
@@ -8108,6 +8278,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 6,
    "move": [
     8.0,
@@ -8163,6 +8334,7 @@
     "wp": 55,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -8237,6 +8409,7 @@
     "wp": 64,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     4.0,
@@ -8290,6 +8463,7 @@
     "wp": 35,
     "fel": 13
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     8.0,
@@ -8330,6 +8504,7 @@
     "wp": 70,
     "fel": 81
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     5.0,
@@ -8383,6 +8558,7 @@
     "wp": 50,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     4.0,
@@ -8473,6 +8649,7 @@
     "wp": 62,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": 36,
    "move": null,
    "unnatural": {
@@ -8522,6 +8699,7 @@
     "wp": 24,
     "fel": 24
    },
+   "split_cells": [],
    "wounds": 5,
    "move": [
     2.0,
@@ -8572,6 +8750,7 @@
     "wp": 22,
     "fel": 13
    },
+   "split_cells": [],
    "wounds": null,
    "move": [
     2.0,
@@ -8627,6 +8806,7 @@
     "wp": 60,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 60,
    "move": [
     4.0,
@@ -8744,6 +8924,7 @@
     "wp": 56,
     "fel": 50
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -8803,6 +8984,7 @@
     "wp": 56,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     6.0,
@@ -8849,6 +9031,7 @@
     "wp": 55,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 55,
    "move": [
     4.0,
@@ -8909,6 +9092,7 @@
     "wp": 50,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     4.0,
@@ -8969,6 +9153,7 @@
     "wp": 65,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -9006,6 +9191,7 @@
     "wp": 37,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -9072,6 +9258,7 @@
     "wp": 45,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -9150,6 +9337,7 @@
     "wp": 51,
     "fel": 34
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -9242,6 +9430,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 54,
    "move": [
     5.0,
@@ -9312,6 +9501,7 @@
     "wp": 25,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 3,
    "move": [
     2.0,
@@ -9364,6 +9554,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     12.0,
@@ -9455,6 +9646,7 @@
     "wp": 50,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     4.0,
@@ -9544,6 +9736,7 @@
     "wp": 40,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -9608,6 +9801,7 @@
     "wp": 38,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -9660,6 +9854,7 @@
     "wp": 35,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -9726,6 +9921,7 @@
     "wp": 40,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     3.0,
@@ -9763,6 +9959,7 @@
     "wp": 49,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -9819,6 +10016,7 @@
     "wp": 50,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": 24,
    "move": [
     5.0,
@@ -9923,6 +10121,7 @@
     "wp": 53,
     "fel": 60
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -9960,6 +10159,7 @@
     "wp": 50,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     4.0,
@@ -9973,7 +10173,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 7,
    "weapons": [
     {
@@ -10041,6 +10241,7 @@
     "wp": 35,
     "fel": 26
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -10105,6 +10306,7 @@
     "wp": 57,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 17,
    "move": [
     3.0,
@@ -10187,6 +10389,7 @@
     "wp": 48,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     3.0,
@@ -10266,6 +10469,7 @@
     "wp": 45,
     "fel": 37
    },
+   "split_cells": [],
    "wounds": 17,
    "move": [
     3.0,
@@ -10334,6 +10538,7 @@
     "wp": 60,
     "fel": 17
    },
+   "split_cells": [],
    "wounds": 36,
    "move": [
     2.0,
@@ -10405,6 +10610,7 @@
     "wp": 81,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": 180,
    "move": [
     5.0,
@@ -10418,7 +10624,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 21,
    "armour": null,
    "weapons": [
     {
@@ -10475,6 +10681,7 @@
     "wp": 30,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 5,
    "move": [
     3.0,
@@ -10525,6 +10732,7 @@
     "wp": 37,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     2.0,
@@ -10562,6 +10770,7 @@
     "wp": 38,
     "fel": 50
    },
+   "split_cells": [],
    "wounds": 37,
    "move": [
     4.0,
@@ -10617,6 +10826,7 @@
     "wp": 40,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -10627,7 +10837,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 6,
    "armour": null,
    "weapons": [
     {
@@ -10684,6 +10894,7 @@
     "wp": 40,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -10753,6 +10964,7 @@
     "wp": 77,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 43,
    "move": [
     5.0,
@@ -10812,6 +11024,7 @@
     "wp": 44,
     "fel": 2
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     3.0,
@@ -10865,6 +11078,7 @@
     "wp": 75,
     "fel": 26
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -10917,6 +11131,7 @@
     "wp": 37,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -10954,6 +11169,7 @@
     "wp": 40,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -11008,6 +11224,7 @@
     "wp": 30,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -11060,6 +11277,7 @@
     "wp": 61,
     "fel": 55
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     4.0,
@@ -11161,6 +11379,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     8.0,
@@ -11279,6 +11498,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     1.0,
@@ -11316,6 +11536,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 3,
    "move": [
     8.0,
@@ -11402,6 +11623,7 @@
     "wp": 33,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11436,6 +11658,7 @@
     "wp": 47,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11470,6 +11693,7 @@
     "wp": 25,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11504,6 +11728,7 @@
     "wp": 30,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11538,6 +11763,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11572,6 +11798,7 @@
     "wp": 35,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -11651,6 +11878,7 @@
     "wp": 42,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11685,6 +11913,7 @@
     "wp": 33,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11719,6 +11948,7 @@
     "wp": 50,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -11729,7 +11959,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 6,
    "weapons": [
     {
@@ -11772,6 +12002,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11806,6 +12037,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -11899,6 +12131,7 @@
     "wp": 45,
     "fel": 23
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -11952,6 +12185,7 @@
     "wp": 35,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -11986,6 +12220,7 @@
     "wp": 40,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12020,6 +12255,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -12030,7 +12266,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [
     {
@@ -12073,6 +12309,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12107,6 +12344,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12141,6 +12379,7 @@
     "wp": 20,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12175,6 +12414,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12209,6 +12449,7 @@
     "wp": 30,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     2.0,
@@ -12261,6 +12502,7 @@
     "wp": 43,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12295,6 +12537,7 @@
     "wp": 45,
     "fel": 23
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12329,6 +12572,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12363,6 +12607,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12397,6 +12642,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12431,6 +12677,7 @@
     "wp": 25,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12465,6 +12712,7 @@
     "wp": 79,
     "fel": 13
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12499,6 +12747,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     1.0,
@@ -12555,6 +12804,7 @@
     "wp": 50,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 6,
    "move": null,
    "unnatural": {
@@ -12602,6 +12852,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12636,6 +12887,7 @@
     "wp": 26,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12670,6 +12922,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -12722,6 +12975,7 @@
     "wp": 42,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     5.0,
@@ -12830,6 +13084,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     2.0,
@@ -12897,6 +13152,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -12931,6 +13187,7 @@
     "wp": 47,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     2.0,
@@ -12995,6 +13252,7 @@
     "wp": 25,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13029,6 +13287,7 @@
     "wp": 25,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13063,6 +13322,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13097,6 +13357,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13131,6 +13392,7 @@
     "wp": 35,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13165,6 +13427,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13199,6 +13462,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -13263,6 +13527,7 @@
     "wp": 25,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13297,6 +13562,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13331,6 +13597,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13365,6 +13632,7 @@
     "wp": 25,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13399,6 +13667,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -13451,6 +13720,7 @@
     "wp": 25,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13485,6 +13755,7 @@
     "wp": 35,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13519,6 +13790,7 @@
     "wp": 50,
     "fel": 60
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13553,6 +13825,7 @@
     "wp": 34,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -13587,6 +13860,7 @@
     "wp": 40,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 6,
    "move": null,
    "unnatural": {
@@ -13621,6 +13895,7 @@
     "wp": 43,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     5.0,
@@ -13673,6 +13948,7 @@
     "wp": 47,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 24,
    "move": [
     3.0,
@@ -13766,6 +14042,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -13776,7 +14053,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -13833,6 +14110,7 @@
     "wp": 28,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -13889,6 +14167,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -13958,6 +14237,7 @@
     "wp": 38,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     6.0,
@@ -14017,6 +14297,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -14027,7 +14308,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 0,
    "weapons": [
     {
@@ -14070,6 +14351,7 @@
     "wp": 42,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     5.0,
@@ -14150,6 +14432,7 @@
     "wp": 45,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -14219,6 +14502,7 @@
     "wp": 36,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     5.0,
@@ -14299,6 +14583,7 @@
     "wp": 35,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -14392,6 +14677,7 @@
     "wp": 67,
     "fel": 3
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     2.0,
@@ -14429,6 +14715,7 @@
     "wp": 35,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -14507,6 +14794,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     8.0,
@@ -14517,7 +14805,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -14559,6 +14847,7 @@
     "wp": 40,
     "fel": 9
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     7.0,
@@ -14572,7 +14861,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -14614,6 +14903,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     12.0,
@@ -14669,6 +14959,7 @@
     "wp": 7,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     2.0,
@@ -14722,6 +15013,7 @@
     "wp": 22,
     "fel": 24
    },
+   "split_cells": [],
    "wounds": 7,
    "move": [
     4.0,
@@ -14792,6 +15084,7 @@
     "wp": 34,
     "fel": 4
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -14856,6 +15149,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     6.0,
@@ -14866,7 +15160,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 0,
    "weapons": [
     {
@@ -14906,6 +15200,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -14916,7 +15211,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -14958,6 +15253,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     6.0,
@@ -15016,6 +15312,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     6.0,
@@ -15029,7 +15326,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [],
    "dodge": null,
@@ -15056,6 +15353,7 @@
     "wp": 44,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     3.0,
@@ -15123,6 +15421,7 @@
     "wp": 25,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     6.0,
@@ -15177,6 +15476,7 @@
     "wp": 15,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -15229,6 +15529,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 6,
    "move": [
     1.0,
@@ -15239,7 +15540,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 4,
    "armour": 0,
    "weapons": [
     {
@@ -15281,6 +15582,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -15347,6 +15649,7 @@
     "wp": 26,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -15433,6 +15736,7 @@
     "wp": 32,
     "fel": 34
    },
+   "split_cells": [],
    "wounds": 21,
    "move": [
     3.0,
@@ -15522,6 +15826,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     4.0,
@@ -15577,6 +15882,7 @@
     "wp": 40,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 19,
    "move": [
     10.0,
@@ -15630,6 +15936,7 @@
     "wp": 24,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     8.0,
@@ -15688,6 +15995,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -15701,7 +16009,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -15744,6 +16052,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     1.0,
@@ -15813,6 +16122,7 @@
     "wp": 50,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -15826,7 +16136,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 0,
    "weapons": [
     {
@@ -15868,6 +16178,7 @@
     "wp": 50,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -15935,6 +16246,7 @@
     "wp": 35,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -15987,6 +16299,7 @@
     "wp": 25,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 3,
    "move": [
     2.0,
@@ -16024,6 +16337,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -16080,6 +16394,7 @@
     "wp": 50,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -16090,7 +16405,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -16133,6 +16448,7 @@
     "wp": 54,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     2.0,
@@ -16146,7 +16462,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -16186,6 +16502,7 @@
     "wp": 47,
     "fel": 42
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     2.0,
@@ -16238,6 +16555,7 @@
     "wp": 45,
     "fel": 48
    },
+   "split_cells": [],
    "wounds": 21,
    "move": [
     5.0,
@@ -16303,6 +16621,7 @@
     "wp": 50,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 5,
    "move": [
     5.0,
@@ -16356,6 +16675,7 @@
     "wp": 40,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -16366,7 +16686,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -16409,6 +16729,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     2.0,
@@ -16478,6 +16799,7 @@
     "wp": 10,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 60,
    "move": [
     4.0,
@@ -16532,6 +16854,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     1.0,
@@ -16542,7 +16865,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 0,
    "weapons": [
     {
@@ -16584,6 +16907,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     8.0,
@@ -16594,7 +16918,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [
     {
@@ -16636,6 +16960,7 @@
     "wp": 40,
     "fel": 9
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     7.0,
@@ -16649,7 +16974,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": 0,
    "weapons": [
     {
@@ -16691,6 +17016,7 @@
     "wp": 40,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     6.0,
@@ -16704,7 +17030,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 0,
    "weapons": [
     {
@@ -16744,6 +17070,7 @@
     "wp": 9,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 19,
    "move": [
     2.0,
@@ -16754,7 +17081,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
    "weapons": [
     {
@@ -16794,6 +17121,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 6,
    "move": [
     1.0,
@@ -16804,7 +17132,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 4,
    "armour": 0,
    "weapons": [
     {
@@ -16846,6 +17174,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     8.0,
@@ -16856,7 +17185,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 4,
    "armour": 0,
    "weapons": [
     {
@@ -16899,6 +17228,7 @@
     "wp": 45,
     "fel": 23
    },
+   "split_cells": [],
    "wounds": 23,
    "move": [
     2.0,
@@ -16963,6 +17293,7 @@
     "wp": 25,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     3.0,
@@ -17016,6 +17347,7 @@
     "wp": 35,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -17066,6 +17398,7 @@
     "wp": 42,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": 17,
    "move": [
     3.0,
@@ -17145,6 +17478,7 @@
     "wp": 53,
     "fel": 51
    },
+   "split_cells": [],
    "wounds": 17,
    "move": [
     3.0,
@@ -17224,6 +17558,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     6.0,
@@ -17305,6 +17640,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -17342,6 +17678,7 @@
     "wp": 37,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -17445,6 +17782,7 @@
     "wp": 15,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     2.0,
@@ -17506,6 +17844,7 @@
     "wp": 50,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 36,
    "move": [
     5.0,
@@ -17564,6 +17903,7 @@
     "wp": 30,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     4.0,
@@ -17668,6 +18008,7 @@
     "wp": 58,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     3.0,
@@ -17727,6 +18068,7 @@
     "wp": 58,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     2.0,
@@ -17737,7 +18079,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
    "weapons": [],
    "dodge": null,
@@ -17764,6 +18106,7 @@
     "wp": 40,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -17856,6 +18199,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     2.0,
@@ -17911,6 +18255,7 @@
     "wp": 50,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -17948,6 +18293,7 @@
     "wp": 50,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -17985,6 +18331,7 @@
     "wp": 51,
     "fel": 12
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -17995,7 +18342,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 1,
    "weapons": [
     {
@@ -18049,6 +18396,7 @@
     "wp": 42,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -18113,6 +18461,7 @@
     "wp": 42,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     8.0,
@@ -18126,7 +18475,7 @@
      2
     ]
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [
     {
@@ -18169,6 +18518,7 @@
     "wp": 30,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -18236,6 +18586,7 @@
     "wp": 20,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     1.0,
@@ -18292,6 +18643,7 @@
     "wp": 59,
     "fel": 43
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     3.0,
@@ -18359,6 +18711,7 @@
     "wp": 50,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     3.0,
@@ -18412,6 +18765,7 @@
     "wp": 36,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -18464,6 +18818,7 @@
     "wp": 60,
     "fel": 49
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     3.0,
@@ -18528,6 +18883,7 @@
     "wp": 34,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     2.0,
@@ -18580,6 +18936,7 @@
     "wp": 25,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -18632,6 +18989,7 @@
     "wp": 42,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     4.0,
@@ -18684,6 +19042,7 @@
     "wp": 68,
     "fel": 37
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -18694,7 +19053,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [],
    "dodge": 10,
@@ -18721,6 +19080,7 @@
     "wp": 52,
     "fel": 49
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -18758,6 +19118,7 @@
     "wp": 31,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     3.0,
@@ -18834,6 +19195,7 @@
     "wp": 45,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     3.0,
@@ -18886,6 +19248,7 @@
     "wp": 33,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     2.0,
@@ -18988,6 +19351,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -19054,6 +19418,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -19107,6 +19472,7 @@
     "wp": 65,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 17,
    "move": [
     3.0,
@@ -19144,6 +19510,7 @@
     "wp": 48,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     5.0,
@@ -19212,6 +19579,7 @@
     "wp": 48,
     "fel": 17
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -19310,6 +19678,7 @@
     "wp": 52,
     "fel": 43
    },
+   "split_cells": [],
    "wounds": 19,
    "move": [
     4.0,
@@ -19362,6 +19731,7 @@
     "wp": 38,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     5.0,
@@ -19412,6 +19782,7 @@
     "wp": 37,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -19477,6 +19848,7 @@
     "wp": 40,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -19529,6 +19901,7 @@
     "wp": 52,
     "fel": 37
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     3.0,
@@ -19593,6 +19966,7 @@
     "wp": 25,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -19687,6 +20061,7 @@
     "wp": 72,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -19746,6 +20121,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -19796,6 +20172,7 @@
     "wp": 25,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     2.0,
@@ -19855,6 +20232,7 @@
     "wp": 35,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     2.0,
@@ -19941,6 +20319,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     6.0,
@@ -20040,6 +20419,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     9.0,
@@ -20116,6 +20496,7 @@
     "wp": 45,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     9.0,
@@ -20177,6 +20558,7 @@
     "wp": 25,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     2.0,
@@ -20233,6 +20615,7 @@
     "wp": 38,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -20243,7 +20626,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 6,
    "armour": 2,
    "weapons": [
     {
@@ -20317,6 +20700,7 @@
     "wp": 40,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -20393,6 +20777,7 @@
     "wp": 60,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     3.0,
@@ -20403,7 +20788,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 6,
    "armour": null,
    "weapons": [
     {
@@ -20459,6 +20844,7 @@
     "wp": 20,
     "fel": 33
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -20525,6 +20911,7 @@
     "wp": 25,
     "fel": 11
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -20579,6 +20966,7 @@
     "wp": 30,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -20671,6 +21059,7 @@
     "wp": 22,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -20720,6 +21109,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -20754,6 +21144,7 @@
     "wp": 20,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -20788,6 +21179,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 4,
    "move": null,
    "unnatural": {
@@ -20837,6 +21229,7 @@
     "wp": 35,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -20871,6 +21264,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -20905,6 +21299,7 @@
     "wp": 40,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -20939,6 +21334,7 @@
     "wp": 25,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 5,
    "move": null,
    "unnatural": {
@@ -20988,6 +21384,7 @@
     "wp": 21,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 8,
    "move": null,
    "unnatural": {
@@ -21022,6 +21419,7 @@
     "wp": 50,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     4.0,
@@ -21104,6 +21502,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 20,
    "move": null,
    "unnatural": {
@@ -21156,6 +21555,7 @@
     "wp": 24,
     "fel": 9
    },
+   "split_cells": [],
    "wounds": 11,
    "move": null,
    "unnatural": {
@@ -21229,6 +21629,7 @@
     "wp": 55,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 36,
    "move": [
     5.0,
@@ -21301,6 +21702,7 @@
     "wp": 52,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 48,
    "move": [
     5.0,
@@ -21387,6 +21789,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     10.0,
@@ -21443,6 +21846,7 @@
     "wp": 48,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     6.0,
@@ -21515,6 +21919,7 @@
     "wp": 55,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": 43,
    "move": [
     5.0,
@@ -21587,6 +21992,7 @@
     "wp": 40,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 23,
    "move": [
     3.0,
@@ -21639,6 +22045,7 @@
     "wp": 30,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 45,
    "move": [
     3.0,
@@ -21730,6 +22137,7 @@
     "wp": 30,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -21743,7 +22151,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [
     {
@@ -21798,6 +22206,7 @@
     "wp": 75,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 192,
    "move": [
     7.0,
@@ -21814,7 +22223,7 @@
     ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 12,
    "armour": 13,
    "weapons": [
     {
@@ -21874,6 +22283,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     4.0,
@@ -21978,6 +22388,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 100,
    "move": [
     5.0,
@@ -22048,6 +22459,7 @@
     "wp": 50,
     "fel": 27
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -22133,6 +22545,7 @@
     "wp": 65,
     "fel": 44
    },
+   "split_cells": [],
    "wounds": 90,
    "move": [
     12.0,
@@ -22222,6 +22635,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -22290,6 +22704,7 @@
     "wp": 30,
     "fel": 50
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -22303,7 +22718,7 @@
      2
     ]
    },
-   "total_tb": null,
+   "total_tb": 6,
    "armour": null,
    "weapons": [
     {
@@ -22345,6 +22760,7 @@
     "wp": 70,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 180,
    "move": [
     7.0,
@@ -22432,6 +22848,7 @@
     "wp": 36,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 75,
    "move": [
     6.0,
@@ -22504,6 +22921,7 @@
     "wp": 20,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 15,
    "move": null,
    "unnatural": {
@@ -22538,6 +22956,7 @@
     "wp": 60,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -22606,6 +23025,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     4.0,
@@ -22673,6 +23093,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 120,
    "move": [
     6.0,
@@ -22755,6 +23176,7 @@
     "wp": 61,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 273,
    "move": [
     4.0,
@@ -22771,7 +23193,7 @@
     ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 14,
    "armour": null,
    "weapons": [
     {
@@ -22829,6 +23251,7 @@
     "wp": 51,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -22896,6 +23319,7 @@
     "wp": 75,
     "fel": 50
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -22930,6 +23354,7 @@
     "wp": 75,
     "fel": 75
    },
+   "split_cells": [],
    "wounds": 180,
    "move": [
     8.0,
@@ -22943,7 +23368,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 14,
    "armour": null,
    "weapons": [
     {
@@ -23000,6 +23425,7 @@
     "wp": 45,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -23101,6 +23527,7 @@
     "wp": 10,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     8.0,
@@ -23154,6 +23581,7 @@
     "wp": 30,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     4.0,
@@ -23224,6 +23652,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     8.0,
@@ -23274,6 +23703,7 @@
     "wp": 40,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     5.0,
@@ -23357,6 +23787,7 @@
     "wp": 25,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 80,
    "move": [
     3.0,
@@ -23439,6 +23870,7 @@
     "wp": 51,
     "fel": 49
    },
+   "split_cells": [],
    "wounds": 41,
    "move": [
     5.0,
@@ -23511,6 +23943,7 @@
     "wp": 35,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -23564,6 +23997,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     6.0,
@@ -23640,6 +24074,7 @@
     "wp": 81,
     "fel": 54
    },
+   "split_cells": [],
    "wounds": 180,
    "move": [
     8.0,
@@ -23710,6 +24145,7 @@
     "wp": 35,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 28,
    "move": [
     8.0,
@@ -23794,6 +24230,7 @@
     "wp": 55,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     4.0,
@@ -23866,6 +24303,7 @@
     "wp": 45,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 28,
    "move": [
     6.0,
@@ -23995,6 +24433,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     4.0,
@@ -24154,6 +24593,7 @@
     "wp": 25,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -24240,6 +24680,7 @@
     "wp": 28,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     3.0,
@@ -24314,6 +24755,7 @@
     "wp": 40,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 55,
    "move": [
     4.0,
@@ -24387,6 +24829,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -24454,6 +24897,7 @@
     "wp": 30,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -24464,7 +24908,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 6,
    "armour": null,
    "weapons": [
     {
@@ -24516,6 +24960,7 @@
     "wp": 45,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 36,
    "move": [
     5.0,
@@ -24617,6 +25062,7 @@
     "wp": 30,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -24633,7 +25079,7 @@
     ],
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
    "weapons": [
     {
@@ -24690,6 +25136,7 @@
     "wp": 40,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -24743,6 +25190,7 @@
     "wp": 45,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     5.0,
@@ -24799,6 +25247,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     8.0,
@@ -24860,6 +25309,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     7.0,
@@ -24973,6 +25423,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     5.0,
@@ -25062,6 +25513,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     2.0,
@@ -25112,6 +25564,7 @@
     "wp": 30,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -25181,6 +25634,7 @@
     "wp": 50,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 80,
    "move": [
     12.0,
@@ -25197,7 +25651,7 @@
      2
     ]
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": 9,
    "weapons": [
     {
@@ -25239,6 +25693,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 160,
    "move": [
     4.0,
@@ -25310,6 +25765,7 @@
     "wp": 50,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 80,
    "move": [
     7.0,
@@ -25466,6 +25922,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 45,
    "move": [
     6.0,
@@ -25565,6 +26022,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     6.0,
@@ -25624,6 +26082,7 @@
     "wp": 30,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -25691,6 +26150,7 @@
     "wp": 60,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 32,
    "move": [
     3.0,
@@ -25747,6 +26207,7 @@
     "wp": 65,
     "fel": 60
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     6.0,
@@ -25820,6 +26281,7 @@
     "wp": 20,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     4.0,
@@ -25890,6 +26352,7 @@
     "wp": 20,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 20,
    "move": null,
    "unnatural": {
@@ -25943,6 +26406,7 @@
     "wp": 51,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -26014,6 +26478,7 @@
     "wp": 71,
     "fel": 66
    },
+   "split_cells": [],
    "wounds": 149,
    "move": [
     5.0,
@@ -26027,7 +26492,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 16,
    "armour": 11,
    "weapons": [
     {
@@ -26085,6 +26550,7 @@
     "wp": 50,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     5.0,
@@ -26122,6 +26588,7 @@
     "wp": 35,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -26201,6 +26668,7 @@
     "wp": 30,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 65,
    "move": [
     4.0,
@@ -26286,6 +26754,7 @@
     "wp": 35,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -26378,6 +26847,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 85,
    "move": [
     6.0,
@@ -26454,6 +26924,7 @@
     "wp": 40,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -26519,6 +26990,7 @@
     "wp": 25,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -26569,6 +27041,7 @@
     "wp": 45,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 24,
    "move": [
     2.0,
@@ -26606,6 +27079,7 @@
     "wp": 50,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     4.0,
@@ -26643,6 +27117,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     3.0,
@@ -26747,6 +27222,7 @@
     "wp": 52,
     "fel": 50
    },
+   "split_cells": [],
    "wounds": 23,
    "move": [
     5.0,
@@ -26784,6 +27260,7 @@
     "wp": 67,
     "fel": 42
    },
+   "split_cells": [],
    "wounds": 24,
    "move": [
     4.0,
@@ -26843,6 +27320,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     4.0,
@@ -26924,6 +27402,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 95,
    "move": [
     4.0,
@@ -27024,6 +27503,7 @@
     "wp": 50,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 175,
    "move": [
     1.0,
@@ -27125,6 +27605,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 180,
    "move": [
     7.0,
@@ -27199,6 +27680,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 220,
    "move": [
     8.0,
@@ -27304,6 +27786,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 46,
    "move": [
     6.0,
@@ -27357,6 +27840,7 @@
     "wp": 60,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     2.0,
@@ -27409,6 +27893,7 @@
     "wp": 51,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 24,
    "move": [
     3.0,
@@ -27446,6 +27931,7 @@
     "wp": 54,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 124,
    "move": [
     4.0,
@@ -27504,6 +27990,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 160,
    "move": [
     4.0,
@@ -27572,6 +28059,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 52,
    "move": null,
    "unnatural": {
@@ -27640,6 +28128,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 11,
    "move": [
     3.0,
@@ -27707,6 +28196,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 45,
    "move": [
     3.0,
@@ -27779,6 +28269,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     2.0,
@@ -27855,6 +28346,7 @@
     "wp": 35,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -27921,6 +28413,7 @@
     "wp": 65,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 180,
    "move": [
     4.0,
@@ -28015,6 +28508,7 @@
     "wp": 48,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 128,
    "move": [
     6.0,
@@ -28085,6 +28579,7 @@
     "wp": 50,
     "fel": 57
    },
+   "split_cells": [],
    "wounds": 24,
    "move": [
     6.0,
@@ -28188,6 +28683,7 @@
     "wp": 55,
     "fel": 60
    },
+   "split_cells": [],
    "wounds": 23,
    "move": [
     5.0,
@@ -28263,6 +28759,7 @@
     "wp": 50,
     "fel": 61
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     5.0,
@@ -28368,6 +28865,7 @@
     "wp": 52,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 160,
    "move": [
     4.0,
@@ -28439,6 +28937,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28473,6 +28972,7 @@
     "wp": 59,
     "fel": 57
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     8.0,
@@ -28643,6 +29143,7 @@
     "wp": 50,
     "fel": 29
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28677,6 +29178,7 @@
     "wp": 25,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": 80,
    "move": null,
    "unnatural": {
@@ -28731,6 +29233,7 @@
     "wp": 75,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28765,6 +29268,7 @@
     "wp": 60,
     "fel": 66
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28799,6 +29303,7 @@
     "wp": 30,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28833,6 +29338,7 @@
     "wp": 45,
     "fel": 47
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28867,6 +29373,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28901,6 +29408,7 @@
     "wp": 44,
     "fel": 3
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28935,6 +29443,7 @@
     "wp": 48,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -28969,6 +29478,7 @@
     "wp": 39,
     "fel": 48
    },
+   "split_cells": [],
    "wounds": 27,
    "move": [
     7.0,
@@ -29059,6 +29569,7 @@
     "wp": 40,
     "fel": 2
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     9.0,
@@ -29117,6 +29628,7 @@
     "wp": 31,
     "fel": 44
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29151,6 +29663,7 @@
     "wp": 39,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29185,6 +29698,7 @@
     "wp": 39,
     "fel": 49
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29219,6 +29733,7 @@
     "wp": 20,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29253,6 +29768,7 @@
     "wp": 40,
     "fel": 4
    },
+   "split_cells": [],
    "wounds": 95,
    "move": [
     6.0,
@@ -29312,6 +29828,7 @@
     "wp": 30,
     "fel": 6
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29346,6 +29863,7 @@
     "wp": 30,
     "fel": 19
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     8.0,
@@ -29398,6 +29916,7 @@
     "wp": 40,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     5.0,
@@ -29465,6 +29984,7 @@
     "wp": 25,
     "fel": 8
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29499,6 +30019,7 @@
     "wp": 39,
     "fel": 51
    },
+   "split_cells": [],
    "wounds": 28,
    "move": [
     5.0,
@@ -29587,6 +30108,7 @@
     "wp": 40,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29648,6 +30170,7 @@
     "wp": 58,
     "fel": 11
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     8.0,
@@ -29685,6 +30208,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29719,6 +30243,7 @@
     "wp": 35,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29753,6 +30278,7 @@
     "wp": 35,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -29828,6 +30354,7 @@
     "wp": 33,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     8.0,
@@ -29887,6 +30414,7 @@
     "wp": 37,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     9.0,
@@ -29956,6 +30484,7 @@
     "wp": 40,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -29990,6 +30519,7 @@
     "wp": 39,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -30024,6 +30554,7 @@
     "wp": 30,
     "fel": 39
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -30091,6 +30622,7 @@
     "wp": 26,
     "fel": 33
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -30184,6 +30716,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -30218,6 +30751,7 @@
     "wp": 23,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 23,
    "move": [
     10.0,
@@ -30375,6 +30909,7 @@
     "wp": 54,
     "fel": 51
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -30526,6 +31061,7 @@
     "wp": 29,
     "fel": 14
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -30560,6 +31096,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -30594,6 +31131,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     2.0,
@@ -30762,6 +31300,7 @@
     "wp": 25,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     3.0,
@@ -30799,6 +31338,7 @@
     "wp": 42,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     8.0,
@@ -30812,7 +31352,7 @@
      2
     ]
    },
-   "total_tb": null,
+   "total_tb": 8,
    "armour": null,
    "weapons": [
     {
@@ -30856,6 +31396,7 @@
     "wp": 43,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     5.0,
@@ -30939,6 +31480,7 @@
     "wp": 37,
     "fel": 33
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -30989,6 +31531,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 8,
    "move": [
     2.0,
@@ -31041,6 +31584,7 @@
     "wp": 45,
     "fel": 41
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     3.0,
@@ -31105,6 +31649,7 @@
     "wp": 30,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     4.0,
@@ -31172,6 +31717,7 @@
     "wp": 55,
     "fel": 23
    },
+   "split_cells": [],
    "wounds": 19,
    "move": [
     3.0,
@@ -31224,6 +31770,7 @@
     "wp": 18,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     2.0,
@@ -31276,6 +31823,7 @@
     "wp": 38,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -31354,6 +31902,7 @@
     "wp": 35,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -31432,6 +31981,7 @@
     "wp": 28,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     3.0,
@@ -31502,6 +32052,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 8,
    "move": [
     2.0,
@@ -31554,6 +32105,7 @@
     "wp": 35,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -31686,6 +32238,7 @@
     "wp": 30,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     1.0,
@@ -31738,6 +32291,7 @@
     "wp": 20,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 4,
    "move": null,
    "unnatural": {
@@ -31772,6 +32326,7 @@
     "wp": 42,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -31851,6 +32406,7 @@
     "wp": 45,
     "fel": 23
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     3.0,
@@ -31915,6 +32471,7 @@
     "wp": 64,
     "fel": 26
    },
+   "split_cells": [],
    "wounds": 17,
    "move": [
     6.0,
@@ -31999,6 +32556,7 @@
     "wp": 51,
     "fel": 62
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     3.0,
@@ -32065,6 +32623,7 @@
     "wp": 61,
     "fel": 45
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     6.0,
@@ -32135,6 +32694,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     6.0,
@@ -32145,7 +32705,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 6,
    "armour": 3,
    "weapons": [
     {
@@ -32187,6 +32747,7 @@
     "wp": 32,
     "fel": 15
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -32239,6 +32800,7 @@
     "wp": 55,
     "fel": 42
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -32305,6 +32867,7 @@
     "wp": 37,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     2.0,
@@ -32355,6 +32918,7 @@
     "wp": 40,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     5.0,
@@ -32395,6 +32959,7 @@
     "wp": 38,
     "fel": 34
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -32462,6 +33027,7 @@
     "wp": 30,
     "fel": 7
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     5.0,
@@ -32556,6 +33122,7 @@
     "wp": 30,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -32632,6 +33199,7 @@
     "wp": 40,
     "fel": 46
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -32727,6 +33295,7 @@
     "wp": 50,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     5.0,
@@ -32785,6 +33354,7 @@
     "wp": 41,
     "fel": 29
    },
+   "split_cells": [],
    "wounds": 56,
    "move": [
     5.0,
@@ -32877,6 +33447,7 @@
     "wp": 35,
     "fel": 20
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     3.0,
@@ -32943,6 +33514,7 @@
     "wp": 41,
     "fel": 66
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -33011,6 +33583,7 @@
     "wp": 51,
     "fel": 13
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -33064,6 +33637,7 @@
     "wp": 50,
     "fel": 56
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -33144,6 +33718,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -33210,6 +33785,7 @@
     "wp": 51,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     4.0,
@@ -33263,6 +33839,7 @@
     "wp": 79,
     "fel": 13
    },
+   "split_cells": [],
    "wounds": 80,
    "move": [
     3.0,
@@ -33276,7 +33853,7 @@
     "t": null,
     "ag": null
    },
-   "total_tb": null,
+   "total_tb": 10,
    "armour": null,
    "weapons": [
     {
@@ -33318,6 +33895,7 @@
     "wp": 63,
     "fel": 55
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -33417,6 +33995,7 @@
     "wp": 44,
     "fel": 33
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     3.0,
@@ -33454,6 +34033,7 @@
     "wp": 41,
     "fel": 9
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -33507,6 +34087,7 @@
     "wp": 37,
     "fel": 12
    },
+   "split_cells": [],
    "wounds": 55,
    "move": [
     4.0,
@@ -33577,6 +34158,7 @@
     "wp": 38,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -33642,6 +34224,7 @@
     "wp": 55,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 32,
    "move": [
     12.0,
@@ -33697,6 +34280,7 @@
     "wp": 45,
     "fel": 50
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     3.0,
@@ -33761,6 +34345,7 @@
     "wp": 50,
     "fel": 57
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -33853,6 +34438,7 @@
     "wp": 21,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 6,
    "move": [
     8.0,
@@ -33903,6 +34489,7 @@
     "wp": 38,
     "fel": 27
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     3.0,
@@ -33985,6 +34572,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     12.0,
@@ -34040,6 +34628,7 @@
     "wp": 22,
     "fel": 24
    },
+   "split_cells": [],
    "wounds": 8,
    "move": [
     4.0,
@@ -34154,6 +34743,7 @@
     "wp": 35,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -34206,6 +34796,7 @@
     "wp": 32,
     "fel": 29
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -34300,6 +34891,7 @@
     "wp": 28,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -34355,6 +34947,7 @@
     "wp": 45,
     "fel": 19
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     3.0,
@@ -34433,6 +35026,7 @@
     "wp": 45,
     "fel": 29
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     4.0,
@@ -34522,6 +35116,7 @@
     "wp": 56,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -34587,6 +35182,7 @@
     "wp": 49,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -34671,6 +35267,7 @@
     "wp": 40,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -34723,6 +35320,7 @@
     "wp": 35,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -34775,6 +35373,7 @@
     "wp": 28,
     "fel": 6
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -34809,6 +35408,7 @@
     "wp": 39,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     5.0,
@@ -34889,6 +35489,7 @@
     "wp": 36,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     4.0,
@@ -34941,6 +35542,7 @@
     "wp": 37,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 30,
    "move": [
     5.0,
@@ -35012,6 +35614,7 @@
     "wp": 49,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     5.0,
@@ -35105,6 +35708,7 @@
     "wp": 25,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -35191,6 +35795,7 @@
     "wp": 42,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     3.0,
@@ -35258,6 +35863,7 @@
     "wp": 30,
     "fel": 9
    },
+   "split_cells": [],
    "wounds": 6,
    "move": [
     2.0,
@@ -35311,6 +35917,7 @@
     "wp": 37,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     4.0,
@@ -35406,6 +36013,7 @@
     "wp": 42,
     "fel": 24
    },
+   "split_cells": [],
    "wounds": 35,
    "move": [
     5.0,
@@ -35506,6 +36114,7 @@
     "wp": 28,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -35561,6 +36170,7 @@
     "wp": 51,
     "fel": 40
    },
+   "split_cells": [],
    "wounds": 38,
    "move": [
     6.0,
@@ -35756,6 +36366,7 @@
     "wp": 65,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 145,
    "move": [
     8.0,
@@ -35811,6 +36422,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     4.0,
@@ -35861,6 +36473,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     2.0,
@@ -35913,6 +36526,7 @@
     "wp": 28,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -35982,6 +36596,7 @@
     "wp": 44,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 62,
    "move": [
     3.0,
@@ -36047,6 +36662,7 @@
     "wp": 23,
     "fel": 4
    },
+   "split_cells": [],
    "wounds": 48,
    "move": [
     5.0,
@@ -36120,6 +36736,7 @@
     "wp": 15,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     1.0,
@@ -36189,6 +36806,7 @@
     "wp": 55,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -36242,6 +36860,7 @@
     "wp": 45,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     5.0,
@@ -36322,6 +36941,7 @@
     "wp": null,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 24,
    "move": null,
    "unnatural": {
@@ -36371,6 +36991,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     5.0,
@@ -36480,6 +37101,7 @@
     "wp": 45,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     5.0,
@@ -36559,6 +37181,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     8.0,
@@ -36629,6 +37252,7 @@
     "wp": 15,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     4.0,
@@ -36685,6 +37309,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -36737,6 +37362,7 @@
     "wp": 22,
     "fel": 24
    },
+   "split_cells": [],
    "wounds": 7,
    "move": [
     3.0,
@@ -36820,6 +37446,7 @@
     "wp": 28,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -36875,6 +37502,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     4.0,
@@ -36925,6 +37553,7 @@
     "wp": 45,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     5.0,
@@ -36990,6 +37619,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     4.0,
@@ -37093,6 +37723,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 21,
    "move": [
     12.0,
@@ -37162,6 +37793,7 @@
     "wp": 33,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 41,
    "move": [
     6.0,
@@ -37221,6 +37853,7 @@
     "wp": 26,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -37306,6 +37939,7 @@
     "wp": null,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 20,
    "move": null,
    "unnatural": {
@@ -37355,6 +37989,7 @@
     "wp": 32,
     "fel": 34
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     3.0,
@@ -37458,6 +38093,7 @@
     "wp": null,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 40,
    "move": null,
    "unnatural": {
@@ -37508,6 +38144,7 @@
     "wp": 58,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 6,
    "move": [
     4.0,
@@ -37561,6 +38198,7 @@
     "wp": 34,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 22,
    "move": [
     3.0,
@@ -37666,6 +38304,7 @@
     "wp": 8,
     "fel": 14
    },
+   "split_cells": [],
    "wounds": 21,
    "move": [
     8.0,
@@ -37719,6 +38358,7 @@
     "wp": 32,
     "fel": 34
    },
+   "split_cells": [],
    "wounds": 21,
    "move": [
     3.0,
@@ -37824,6 +38464,7 @@
     "wp": 26,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -37924,6 +38565,7 @@
     "wp": 45,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -37974,6 +38616,7 @@
     "wp": 30,
     "fel": 25
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -38036,6 +38679,7 @@
     "wp": 23,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     4.0,
@@ -38103,6 +38747,7 @@
     "wp": 15,
     "fel": 3
    },
+   "split_cells": [],
    "wounds": 33,
    "move": [
     5.0,
@@ -38146,6 +38791,7 @@
     "wp": 26,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -38230,6 +38876,7 @@
     "wp": 30,
     "fel": 2
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     3.0,
@@ -38294,6 +38941,7 @@
     "wp": 30,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 54,
    "move": [
     3.0,
@@ -38350,6 +38998,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     4.0,
@@ -38400,6 +39049,7 @@
     "wp": 40,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     8.0,
@@ -38456,6 +39106,7 @@
     "wp": 48,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     5.0,
@@ -38535,6 +39186,7 @@
     "wp": 27,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": 9,
    "move": [
     3.0,
@@ -38611,6 +39263,7 @@
     "wp": null,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 8,
    "move": null,
    "unnatural": {
@@ -38660,6 +39313,7 @@
     "wp": 25,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 50,
    "move": [
     4.0,
@@ -38713,6 +39367,7 @@
     "wp": 29,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": 14,
    "move": [
     4.0,
@@ -38779,6 +39434,7 @@
     "wp": 26,
     "fel": 21
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     3.0,
@@ -38864,6 +39520,7 @@
     "wp": 23,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 25,
    "move": [
     4.0,
@@ -38969,6 +39626,7 @@
     "wp": 40,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     5.0,
@@ -39051,6 +39709,7 @@
     "wp": 42,
     "fel": 48
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     4.0,
@@ -39131,6 +39790,7 @@
     "wp": 32,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     4.0,
@@ -39209,6 +39869,7 @@
     "wp": 44,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     5.0,
@@ -39303,6 +39964,7 @@
     "wp": 23,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 28,
    "move": [
     8.0,
@@ -39374,6 +40036,7 @@
     "wp": 33,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     1.0,
@@ -39444,6 +40107,7 @@
     "wp": 50,
     "fel": 13
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -39497,6 +40161,7 @@
     "wp": 33,
     "fel": 12
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     4.0,
@@ -39561,6 +40226,7 @@
     "wp": 35,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     3.0,
@@ -39611,6 +40277,7 @@
     "wp": 50,
     "fel": 35
    },
+   "split_cells": [],
    "wounds": 10,
    "move": null,
    "unnatural": {
@@ -39661,6 +40328,7 @@
     "wp": 10,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -39714,6 +40382,7 @@
     "wp": 48,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     5.0,
@@ -39794,6 +40463,7 @@
     "wp": 40,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 20,
    "move": [
     4.0,
@@ -39850,6 +40520,7 @@
     "wp": 44,
     "fel": null
    },
+   "split_cells": [],
    "wounds": 70,
    "move": [
     6.0,
@@ -40007,6 +40678,7 @@
     "wp": 47,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     3.0,
@@ -40059,6 +40731,7 @@
     "wp": 59,
     "fel": 54
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40093,6 +40766,7 @@
     "wp": 59,
     "fel": 14
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     5.0,
@@ -40178,6 +40852,7 @@
     "wp": 31,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": 38,
    "move": [
     5.0,
@@ -40251,6 +40926,7 @@
     "wp": 61,
     "fel": 48
    },
+   "split_cells": [],
    "wounds": 16,
    "move": [
     5.0,
@@ -40320,6 +40996,7 @@
     "wp": 34,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40354,6 +41031,7 @@
     "wp": 42,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40388,6 +41066,7 @@
     "wp": 36,
     "fel": 22
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40422,6 +41101,7 @@
     "wp": 23,
     "fel": 5
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40456,6 +41136,7 @@
     "wp": 36,
     "fel": 2
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     5.0,
@@ -40511,6 +41192,7 @@
     "wp": 31,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40545,6 +41227,7 @@
     "wp": 22,
     "fel": 8
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40579,6 +41262,7 @@
     "wp": 49,
     "fel": 38
    },
+   "split_cells": [],
    "wounds": 18,
    "move": [
     7.0,
@@ -40635,6 +41319,7 @@
     "wp": 36,
     "fel": 36
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40669,6 +41354,7 @@
     "wp": 29,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 10,
    "move": null,
    "unnatural": {
@@ -40749,6 +41435,7 @@
     "wp": 36,
     "fel": 44
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40783,6 +41470,7 @@
     "wp": 31,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40817,6 +41505,7 @@
     "wp": 35,
     "fel": 1
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     6.0,
@@ -40883,6 +41572,7 @@
     "wp": 44,
     "fel": 18
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40917,6 +41607,7 @@
     "wp": 26,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -40951,6 +41642,7 @@
     "wp": 48,
     "fel": 23
    },
+   "split_cells": [],
    "wounds": 13,
    "move": [
     6.0,
@@ -41006,6 +41698,7 @@
     "wp": 23,
     "fel": 10
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -41040,6 +41733,7 @@
     "wp": 36,
     "fel": 30
    },
+   "split_cells": [],
    "wounds": 10,
    "move": [
     6.0,
@@ -41123,6 +41817,7 @@
     "wp": 47,
     "fel": 31
    },
+   "split_cells": [],
    "wounds": 55,
    "move": [
     5.0,
@@ -41197,6 +41892,7 @@
     "wp": 36,
     "fel": 32
    },
+   "split_cells": [],
    "wounds": 40,
    "move": [
     4.0,
@@ -41258,6 +41954,7 @@
     "wp": 47,
     "fel": 49
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -41292,6 +41989,7 @@
     "wp": 34,
     "fel": 29
    },
+   "split_cells": [],
    "wounds": 15,
    "move": [
     4.0,
@@ -41358,6 +42056,7 @@
     "wp": 36,
     "fel": 12
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
@@ -41392,6 +42091,7 @@
     "wp": 31,
     "fel": 28
    },
+   "split_cells": [],
    "wounds": 12,
    "move": [
     6.0,
@@ -41464,6 +42164,7 @@
     "wp": 42,
     "fel": 46
    },
+   "split_cells": [],
    "wounds": null,
    "move": null,
    "unnatural": {
