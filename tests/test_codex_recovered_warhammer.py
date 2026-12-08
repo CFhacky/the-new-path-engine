@@ -70,10 +70,38 @@ class Conversion(unittest.TestCase):
             if not ok:
                 self.assertTrue(gap and gap.startswith(GAP_PREFIXES), (row["name"], gap))
 
+    def test_primitive_follows_each_line_and_text_riders_gap(self):
+        """Primitive doubles Armour Points only in Dark Heresy, Rogue Trader
+        and Deathwatch; Only War and Black Crusade print Primitive (X), a
+        damage die cap. A quality or rule in a weapon's full text but not its
+        cells gaps it, in both 40K converters."""
+        from importers import codex_wh40krp as c
+        rows = {(r["book"], r["name"]): r for r in m.rows() if r["fam"] in ("wh40krp_weapon", "wh40krp_armour")}
+
+        def result(book, name):
+            return m.row_result(rows[book, name])
+
+        self.assertEqual(result("Only War — Core Rulebook", "Spear"),
+                         (False, "needs primitive: damage die cap (Primitive X)"))
+        self.assertTrue(result("Rogue Trader — Core Rulebook", "Spear")[0])
+        rule, _ = m.compile_row(rows["Only War — Core Rulebook", "Chainmail Suit"])
+        self.assertNotIn("primitive", rule["armour"])
+        rule, _ = m.compile_row(rows["Dark Heresy — The Inquisitor's Handbook", "Bone"])
+        self.assertIs(rule["armour"]["primitive"], True)  # "(Primitive) Armour" table
+        rule, _ = m.compile_row(rows["Dark Heresy — The Inquisitor's Handbook", "Bolo Knife"], **FIXTURE)
+        self.assertNotIn("primitive", rule["effects"][0])  # "Class: Melee (Primitive)" is a group
+        for book, name in (("Dark Heresy — The Radical's Handbook", "Mace of Judgement"),
+                           ("Dark Heresy — Ascension", "Executor Pistol (Needle)"),
+                           ("Dark Heresy — Ascension", "Neuro-Gauntlet"),
+                           ("Black Crusade — Core Rulebook", "Hand Cannon")):
+            with self.subTest(name=name):
+                self.assertFalse(result(book, name)[0])
+                self.assertFalse(c._result("wh40krp_weapon", book, name)[0])
+
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 176, "wh40krp_armour": 113, "wfrp_gear": 54,
+            "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
             "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 31})
 
     def test_only_recovered_rows_are_claimed(self):
@@ -256,7 +284,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 189)
+        self.assertEqual(count, 174)
 
     def test_converted_armour_fights_identically(self):
         """The evoker wears each armour (its DR) against the hobgoblin's
@@ -278,7 +306,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 154)
+        self.assertEqual(count, 153)
 
     def test_converted_mutations_fight_identically(self):
         """The hobgoblin bears each converted mutation: its natural attack is

@@ -66,7 +66,8 @@ idiom, one constant each in `codex_wh40krp_lib/idioms.py`:
 | Armour (body) + Toughness Bonus (with Unnatural Toughness, or the block's Total TB, or the Daemonic trait's TB) | DR | the 40K soak rule, on its own scale |
 | Pen | profile `pen`, on the 40K scale | reduces the target card's `armour` points (never its TB part), not below 0 (`fused_round.location_armour`) |
 | Armour by location (a block stating different values, e.g. "Body 4, Arms 3") | card `armour` = `{"points": {head, arms, body, legs}, "table": "40k"}`; DR counts the body | each hit rolls d100 on Table 7-7 (01-10 head, 11-30 arms, 31-70 body, 71-00 legs) and uses that location's points |
-| Primitive quality | profile `primitive` | the target's Armour Points doubled unless its armour is Primitive (Primitive armour gives half, round up, against other weapons) |
+| Primitive quality (Dark Heresy, Rogue Trader, Deathwatch) | profile `primitive` | the target's Armour Points doubled unless its armour is Primitive (Primitive armour gives half, round up, against other weapons) |
+| Primitive (X) (Only War, Black Crusade) | not applied | each damage die above X counts as X: no engine primitive yet; weapon rows stay gapped and adversary cards list it under omitted |
 | Tearing | not applied on the idiom scale | the engine has `drop_lowest` (recovered-text weapons use it); under doubled dice it has no ratified form |
 | WS / BS | attack bonus (C + 10) // 5 - 6 | a Standard Attack (+10) hits AC 15 with the 40K chance C + 10 per cent |
 | (every 40K creature) | AC 15, touch 15 | 40K hit chance ignores the target |
@@ -114,12 +115,16 @@ so a sheet writes `"Crushing Blow": {"wh40krp": "Crushing Blow", "family":
 
 Rows are the tracked Codex registry rows (`python -m
 scripts.importers.codex_wh40krp`). Before this converter no row of these
-families was executable.
+families was executable. Counted with the private export present: a weapon
+whose index cells convert is still gapped when its full text shows a quality
+the engine lacks, Primitive (X), or a rule in its description
+(`codex_wh40krp.full_text_gap`; the index's Special cell is often empty after
+an OCR column shift).
 
 | Family | Rows | Converted |
 |---|---:|---:|
 | wh40krp_adversary | 657 | 505 |
-| wh40krp_weapon | 657 | 186 |
+| wh40krp_weapon | 657 | 160 |
 | wh40krp_talent | 840 | 25 |
 | wh40krp_psychic | 420 | 3 |
 
@@ -129,7 +134,7 @@ families was executable.
 | wh40krp_talent: no combat effect: social, knowledge or technical test | 104 | Chem Geld; Disturbing Voice; Electro Graft Use |
 | wh40krp_talent: no engine effect: weapon proficiency (the engine has no untrained-weapon penalty) | 102 | Arms Master; Basic Weapon Training; Blademaster |
 | wh40krp_adversary: source: no Wounds in the stat block | 101 | Irradial Cogitator; Arbitrator; Astropath |
-| wh40krp_weapon: needs primitive: weapon parry modifier | 83 | Axe; Great Weapon; Hammer |
+| wh40krp_weapon: needs primitive: weapon parry modifier | 84 | Axe; Great Weapon; Hammer |
 | wh40krp_psychic: needs primitive: degrees-of-success riders | 79 | Personal Augury; Soul Sight; Mind Probe |
 | wh40krp_talent: no combat effect: skill or characteristic test modifier | 79 | Air of Authority; Assassin Strike; Binary Chatter |
 | wh40krp_talent: needs primitive: fear, pinning, frenzy, insanity or corruption | 72 | Armour of Contempt; Battle Rage; Dark Soul |
@@ -141,22 +146,23 @@ families was executable.
 | wh40krp_adversary: source: no weapon profile with damage | 46 | Logos Daemonis; Sinophian Bore Worm; Enslaver |
 | wh40krp_talent: needs primitive: charge action | 41 | Berserk Charge; Energy Cache; Hard Target |
 | wh40krp_psychic: needs converter: power with Penetration awaiting hand translation (profile pen exists; sustained, multi-hit and area powers do not fit one rule) | 38 | Psychic Blade; Precision Telekinesis; Force Shards |
+| wh40krp_weapon: needs primitive: weapon destruction on parry | 35 | Power Blade; Omnissian Axe (Sollex); Power Axe (Mezoa) |
 | wh40krp_psychic: needs primitive: area effect with 40K riders | 34 | Chameleon; Psychometry; Holocaust |
-| wh40krp_weapon: needs primitive: weapon destruction on parry | 34 | Power Blade; Omnissian Axe (Sollex); Power Axe (Mezoa) |
 | wh40krp_weapon: source: range cell not metres | 34 | Frag; Krak; Fire Bomb |
 | wh40krp_psychic: needs primitive: effects on allies | 32 | Inspiring Aura; Inspire; Delude |
 | wh40krp_talent: needs primitive: 40K reaction economy (extra or modified Parry and Dodge) | 30 | Counter-attack; Deflect Shot; Step Aside |
 | wh40krp_talent: needs primitive: initiative modifier | 29 | Lightning Reflexes; Rapid Reaction; Combat Formation |
 | wh40krp_talent: needs primitive: wound or damage rule outside the attack profile | 29 | Autosanguine; Catfall; Prosanguine |
 | wh40krp_psychic: needs primitive: 40K weapon quality on a power | 28 | Burning Fist; Call Flame; Wall of Fire |
-| wh40krp_weapon: needs primitive: weapon jam | 28 | Flintlock Pistol; Musket; Plasma Pistol (Ryza) |
 | wh40krp_talent: needs primitive: 40K critical damage | 27 | Crack Shot; Crippling Strike; Street Fighting |
 | wh40krp_weapon: source: damage cell not a plain NdM+B type | 27 | Sling; Brass Knuckles; Improvised |
 | wh40krp_talent: needs primitive: called shots (choosing the hit location; random locations exist) | 26 | Deadeye Shot; Precise Blow; Sharpshooter |
 | wh40krp_weapon: needs primitive: area weapon and burning (Flame) | 25 | Hand Flamer; Flamer; Hand Flamer (Mezoa) |
 | wh40krp_weapon: needs primitive: range-dependent damage (Scatter) | 25 | Shotgun; Pump-Action Shotgun; Combat Shotgun |
 | wh40krp_psychic: needs primitive: damage outside a single-target energy packet | 24 | Lucky; Cellular Control; Regenerate |
+| wh40krp_weapon: needs primitive: weapon jam | 24 | Flintlock Pistol; Musket; Plasma Pistol (Ryza) |
 | wh40krp_psychic: needs primitive: fear, pinning, insanity or corruption | 21 | Mind Scan; Terrify; Puppet Master |
+| wh40krp_weapon: needs primitive: damage die cap (Primitive X) | 19 | Hand Bow; Flintlock Pistol; Flintlock Musket |
 | wh40krp_weapon: needs primitive: automatic fire (degrees of success) | 17 | Heavy Stubber; Heavy Bolter; Heavy Stubber (Orthlack) |
 | wh40krp_talent: needs primitive: degrees-of-success riders | 15 | Catfall; Hotshot Pilot; Infused Knowledge |
 | wh40krp_talent: needs primitive: fatigue levels | 15 | Electrical Succour; Luminen Blast; Luminen Shock |
@@ -165,24 +171,26 @@ families was executable.
 | wh40krp_weapon: needs primitive: stun on hit (Shocking) | 12 | Shock Maul; Officer s Cutlass; Shock Glove |
 | wh40krp_weapon: needs primitive: toxin on hit (Toxic) | 12 | Needle Pistol; Needle Rifle; Dartcaster |
 | wh40krp_weapon: needs primitive: stun on hit (Concussive) | 11 | Hunting Lance; Cruciform of the Crusade; Ghibelline Shrieking Pistol |
-| wh40krp_weapon: needs primitive: unparryable attack | 10 | Flail; Electro-Flail; Groxwhip |
+| wh40krp_weapon: needs primitive: unparryable attack | 11 | Flail; Electro-Flail; Groxwhip |
 | wh40krp_psychic: no combat effect in the engine vocabulary | 9 | Call Item; Psychic Stench; Spectral Hands |
 | wh40krp_talent: needs primitive: armour or Toughness Bonus modifier | 9 | Decadence; Armour-Monger; Enemy |
 | wh40krp_psychic: no combat effect: Navigator or astropathic power | 7 | Astral Telepathy; Mental Bond; Flicker |
 | wh40krp_talent: needs converter: situational Penetration change (profile pen exists; All Out Attack, vehicle targets and once-per-combat rounds are not modelled) | 7 | Hammer Blow; Weapon-Tech; Double Team |
+| wh40krp_weapon: needs primitive: Penetration doubled at Short Range (Melta) | 6 | Digi-melta; Inferno Pistol; Legion Meltagun |
 | wh40krp_talent: needs primitive: Hordes (magnitude damage) | 5 | Storm of Iron; Whirlwind of Death; Hit and Run |
 | wh40krp_weapon: needs primitive: ignore Unnatural Toughness (Felling) | 5 | Long Las; Long-Las; Reaver Long Rifl e |
 | wh40krp_weapon: needs primitive: post-hit wound damage (Crippling) | 5 | Harpoon Gun; Axon Razor; Membrane Dagger |
 | wh40krp_weapon: needs primitive: psychic channelling (Force) | 5 | Force Staff; Force Rod; Staff of Change |
+| wh40krp_weapon: needs primitive: twin shot per hit (Storm) | 5 | Storm Bolter (Mars); Astartes Storm Bolter; Storm Bolter |
+| wh40krp_weapon: needs primitive: weapon side rule in its text | 5 | Hand Cannon; Hand Cannon; Hand Cannon |
 | wh40krp_weapon: source: Pen cell not a number | 5 | Spectre; Eviscerator; Midnight |
 | wh40krp_weapon: source: weapon quality ame | 5 | Flamer; Hand Flamer; Heavy Flamer |
 | wh40krp_weapon: source: weapon quality special | 5 | Flick Bow; Catechist; Force Axe |
 | wh40krp_psychic: needs primitive: Unnatural characteristic change | 4 | Life Leech; Iron Arm; Warptime |
-| wh40krp_weapon: needs primitive: Penetration doubled at Short Range (Melta) | 4 | Inferno Pistol; Legion Meltagun; Meltagun |
 | wh40krp_weapon: needs primitive: degrees-of-success riders (Razor Sharp doubles Pen) | 4 | Eviscerator; Flensing Blade; Chain Glaive |
 | wh40krp_weapon: needs primitive: fire every other round (Recharge) | 4 | Plasma Pistol; Plasma Gun; Kronos |
-| wh40krp_weapon: needs primitive: twin shot per hit (Storm) | 4 | Storm Bolter (Mars); Astartes Storm Bolter; Storm Bolter |
 | wh40krp_weapon: source: weapon quality aximal | 4 | Legion Plasma Gun; Legion Plasma Pistol; Plasma Gun |
+| wh40krp_weapon: needs primitive: bonus damage against daemons (Sanctified) | 3 | Purgatus Crossbow; Hellax Infernus; Malleus Psycannon |
 | wh40krp_weapon: needs primitive: minimum damage die (Proven) | 3 | Hell Hammer Lascannon; Cavalry Spear; Rod of Covenant (Ranged) |
 | wh40krp_adversary: source: characteristic row split in the export | 2 | Cursed Oracle; Administratum Adept |
 | wh40krp_adversary: source: no full-text stat block in the export | 2 | Murderfiend Servitor; Stigmartus Offi cer-Bishop |
@@ -196,13 +204,13 @@ families was executable.
 | wh40krp_weapon: needs primitive: alternate fire mode (Maximal) | 1 | Plasma Pistol |
 | wh40krp_weapon: needs primitive: bonus damage against daemons (Holy) | 1 | Daemon Pike |
 | wh40krp_weapon: needs primitive: ignore mundane armour (Warp Weapon) | 1 | Fang Dagger |
+| wh40krp_weapon: needs primitive: machine disruption field (Haywire) | 1 | Haywire Rifle |
 | wh40krp_weapon: needs primitive: variable damage multiplier (Unstable) | 1 | Morgauth Burn Caster |
 | wh40krp_weapon: source: weapon quality 1 5 n a | 1 | Laspistol |
 | wh40krp_weapon: source: weapon quality 1 6kg 200 | 1 | Fate Bringer |
 | wh40krp_weapon: source: weapon quality 10kg 2 | 1 | Nomad |
 | wh40krp_weapon: source: weapon quality 2 5kg 200 | 1 | Carnodon |
 | wh40krp_weapon: source: weapon quality 24 2full | 1 | Shotcannon |
-| wh40krp_weapon: source: weapon quality 4 5kg scarce | 1 | Warhammer |
 | wh40krp_weapon: source: weapon quality 8 5kg 100 | 1 | Armageddon |
 | wh40krp_weapon: source: weapon quality ast | 1 | Plasma Cannon |
 | wh40krp_weapon: source: weapon quality flexible shocking | 1 | Electro-Flail |
@@ -210,10 +218,7 @@ families was executable.
 | wh40krp_weapon: source: weapon quality living weapon | 1 | Snappa Gun |
 | wh40krp_weapon: source: weapon quality n a | 1 | Hellstrike Missiles |
 | wh40krp_weapon: source: weapon quality null | 1 | Sceptre of a Thousand Moons |
-| wh40krp_weapon: source: weapon quality reliable 2kg | 1 | Bow |
 | wh40krp_weapon: source: weapon quality reliable 40kg | 1 | Heavy Stubber M34 Autocannon |
 | wh40krp_weapon: source: weapon quality rld 5 | 1 | Ryza-pattern Plasma Gun |
 | wh40krp_weapon: source: weapon quality shock | 1 | Toxic Shock Blaster |
-| wh40krp_weapon: source: weapon quality unreliable 3kg | 1 | Flintlock Pistol |
-| wh40krp_weapon: source: weapon quality unreliable 7kg | 1 | Flintlock Musket |
 | wh40krp_weapon: source: weapon quality varies with loaded toxins | 1 | Æthéme Blade |

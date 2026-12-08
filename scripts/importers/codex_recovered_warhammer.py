@@ -160,6 +160,25 @@ NO_ENGINE_EFFECT = {"reliable", "accurate", "inaccurate", "innacurate", "ogryn p
 APPLIED = {"primitive": ("primitive", True), "armour piercing": ("pen", 1),
            "tearing": ("drop_lowest", 1), "impact": ("drop_lowest", 1)}
 FORTY_K_ONLY = {"primitive", "tearing"}
+# Lines whose Primitive quality is the Dark Heresy (1st edition) rule: the
+# target's Armour Points doubled unless its armour is Primitive too (Rogue
+# Trader and Deathwatch core word it the same way), and whose Primitive
+# armour gives half its AP (rounding up) against other weapons. Only War and
+# Black Crusade instead print "Primitive (X)", a cap on each damage die, and
+# give Primitive armour no halving rule.
+PRIMITIVE_AP_LINES = ("dark heresy", "rogue trader", "deathwatch")
+PRIMITIVE_CAP = re.compile(r"\bprimitive\s*[(\[]\s*\d", re.I)
+# A weapon's description paragraph that states a rule of its own (a test, a
+# penalty or bonus imposed, a quality granted, an effect ignored).
+WEAPON_SIDE_RULE = re.compile(
+    r"\bmust make\b|\bignor(?:es|ing)\b|\bstunned\b|\bFatigue\b|\bhalved\b"
+    r"|\bha(?:s|ve) the \w+ Quality\b|\bimposes? a [–-]\s?\d+ penalty\b"
+    r"|\bgrants? a \+\s?\d+ to\b", re.I)
+
+
+def primitive_ap_line(row):
+    """True when the row's book uses the Armour-Points form of Primitive."""
+    return fold(row.get("book")).startswith(PRIMITIVE_AP_LINES)
 FORTY_K_QUALITY = {
     "razor sharp": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)",
     "melta": "needs primitive: Penetration doubled at Short Range (Melta)",
@@ -201,6 +220,7 @@ FORTY_K_QUALITY = {
     "smoke": "needs primitive: smoke cloud (Smoke)",
     "haywire": "needs primitive: machine disruption field (Haywire)",
     "living weapon": "needs primitive: living weapon (Living Weapon)",
+    "sanctified": "needs primitive: bonus damage against daemons (Sanctified)",
 }
 WFRP_QUALITY = {
     "fast": "needs primitive: d100 Parry and Dodge modifier (Fast)",
@@ -271,21 +291,44 @@ def _check_qualities(names, table):
 def _entry_block(row):
     """The entry's own table row in the recovered text: the blank-line
     separated chunk that starts with its name, plus every "Class:" line."""
-    chunks = [c for c in re.split(r"\n\s*\n", row["full"]) if c.strip()]
-    name = fold(row["name"])
-    block = [c for c in chunks[1:] if fold(c.split("\n", 1)[0]) == name][:1]
+    block = _entry_chunk(row)
     block += re.findall(r"(?m)^\s*Class:.*$", row["full"])
     return "\n".join(block)
 
 
+def _chunks(row):
+    return [c for c in re.split(r"\n\s*\n", row["full"]) if c.strip()]
+
+
+def _entry_chunk(row):
+    """The entry's own table row: the first chunk after the header whose text
+    starts with its name (a long name can wrap over several lines)."""
+    name = fold(row["name"])
+    return [c for c in _chunks(row)[1:] if fold(c) == name or fold(c).startswith(name + " ")][:1]
+
+
+def weapon_side_rule(row):
+    """A rule the weapon's description paragraphs state beyond its table row
+    (a test, an imposed penalty or bonus, a quality granted, an effect
+    ignored), or None."""
+    entry = _entry_chunk(row)
+    prose = " ".join(" ".join(c.split()) for c in _chunks(row)[1:] if c not in entry)
+    return WEAPON_SIDE_RULE.search(prose)
+
+
 def text_qualities(row):
-    """40K qualities named in the entry's table row or class line."""
+    """40K qualities named in the entry's table row or class line. A
+    "Class: Melee (Primitive)" line names the weapon group a Weapon Training
+    talent covers, not the Primitive quality, so Primitive counts only from
+    the table row."""
     block = fold(_entry_block(row))
+    row_text = fold("\n".join(_entry_chunk(row)))
     found = []
     for q in sorted(set(FORTY_K_QUALITY) | NO_ENGINE_EFFECT | FORTY_K_ONLY):
         if q == "special":
             continue
-        if re.search(r"(?<![a-z])" + re.escape(q) + r"(?![a-z])", block):
+        where = row_text if q == "primitive" else block
+        if re.search(r"(?<![a-z])" + re.escape(q) + r"(?![a-z])", where):
             found.append(q)
     return found
 
@@ -329,6 +372,12 @@ def forty_k_weapon(row):
     # "Class:" line shows but the special cell lacks (an OCR split) applies.
     missing = [q for q in text_qualities(row) if q not in _split_joined(named, FORTY_K_QUALITY)]
     kept += _check_qualities(missing, FORTY_K_QUALITY)
+    if "primitive" in kept and (not primitive_ap_line(row) or PRIMITIVE_CAP.search(
+            clean(f.get("special")) + " " + _entry_block(row))):
+        raise Unsupported("needs primitive: damage die cap (Primitive X)", clean(f.get("special")))
+    side = weapon_side_rule(row)
+    if side:
+        raise Unsupported("needs primitive: weapon side rule in its text", side[0].casefold())
     bonus = int(m[4] or 0) * (-1 if m[3] == "-" else 1)
     if "tearing" in kept and int(m[1]) > 1 and fold(row.get("book")).startswith("dark heresy"):
         # Dark Heresy (1st edition) words Tearing "roll two dice for Damage
@@ -434,7 +483,11 @@ def _profile(parsed, attack, strength_bonus):
 ALL_LOCATIONS = {"head", "arms", "body", "legs"}
 ARMOUR_SIDE_RULE = re.compile(
     r"\b(tests?|penalty|bonus|agility|movement|halved?|doubled?|ignores?|counts as|"
-    r"strength|toughness|instead|except|only)\b", re.I)
+    r"strength|toughness|instead|except|only|warp weapon)\b", re.I)
+# A table caption naming Primitive armour (Dark Heresy: The Inquisitor's
+# Handbook prints its feral armour under "Feral And Feudal (Primitive) Armour"
+# with no category cell).
+PRIMITIVE_ARMOUR_TABLE = re.compile(r"primitive\)?\s*armour", re.I)
 
 
 ONE_LOCATION_EXCEPTION = re.compile(r"^(\d+)\s*\((\d+) on (head|arms|body|legs)\)$", re.I)
@@ -475,7 +528,13 @@ def _armour(row):
     # Text beyond the table row (a description paragraph) may add a rule:
     # anything naming a test, modifier or exception is not plain Armour Points.
     side = ARMOUR_SIDE_RULE.search(row["full"])
-    primitive = row["fam"] == "wh40krp_armour" and fold(f.get("category")) == "primitive armour"
+    # Only the Dark Heresy, Rogue Trader and Deathwatch lines give Primitive
+    # armour its half-AP rule; in Only War and Black Crusade it is ordinary
+    # armour.
+    caption = row["full"].lstrip().split("\n", 1)[0]
+    primitive = (row["fam"] == "wh40krp_armour" and primitive_ap_line(row)
+                 and (fold(f.get("category")) == "primitive armour"
+                      or bool(PRIMITIVE_ARMOUR_TABLE.search(caption[:120]))))
     if side and not (primitive and _primitive_armour_text_only(row["full"])):
         raise Unsupported("needs primitive: armour side rule in its text", side[0].casefold())
     points = {loc: ap if loc in named else 0 for loc in ("head", "arms", "body", "legs")}
@@ -959,7 +1018,8 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
             if row["fam"] == "wh40krp_weapon":
                 omitted.append("semi- and full-auto modes, clip and reload")
         return rule, receipt(row, kind="attack", damage_type=parsed["damage_type"],
-                             no_engine_effect=parsed["kept"], omitted=omitted)
+                             no_engine_effect=[q for q in parsed["kept"] if q not in APPLIED],
+                             omitted=omitted)
     if k == "armour":
         record = _armour(row)
         return dict(dr=armour_dr(record), armour=record), receipt(row, kind="armour")

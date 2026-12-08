@@ -101,6 +101,16 @@ NO_ENGINE_EFFECT = {"reliable", "inaccurate", "innacurate", "accurate", "ogryn p
 # Qualities a profile carries (abilities.py "primitive": the target's Armour
 # Points doubled unless its armour is Primitive too).
 APPLIED_QUALITIES = {"primitive"}
+# That Primitive rule is the Dark Heresy (1st edition), Rogue Trader and
+# Deathwatch one. Only War and Black Crusade print "Primitive (X)": each
+# damage die above X counts as X, a different rule the engine lacks.
+PRIMITIVE_AP_LINES = ("dark heresy", "rogue trader", "deathwatch")
+PRIMITIVE_CAP_GAP = "needs primitive: damage die cap (Primitive X)"
+
+
+def primitive_ap_line(book):
+    """True when the book's line uses the Armour-Points form of Primitive."""
+    return fold(book).startswith(PRIMITIVE_AP_LINES)
 QUALITY_GAPS = {
     "tearing": "needs converter: Tearing (drop_lowest) under the idiom table's doubled dice",
     "razor sharp": "needs primitive: degrees-of-success riders (Razor Sharp doubles Pen)",
@@ -191,6 +201,9 @@ def weapon_profile(w):
         base = fold(re.sub(r"\s*[\(\[].*", "", q))
         if not base:
             continue
+        if base == "primitive" and (re.search(r"[\(\[]\s*\d", q)
+                                    or not primitive_ap_line(w.get("book"))):
+            raise Unsupported(PRIMITIVE_CAP_GAP, q.strip())
         if base in NO_ENGINE_EFFECT or base in APPLIED_QUALITIES:
             qualities.append(base)
             continue
@@ -208,12 +221,45 @@ def _armour_terms(effect, pen, qualities):
         effect["primitive"] = True
 
 
+def _recovered_module():
+    if __package__:
+        from . import codex_recovered_warhammer
+    else:  # pragma: no cover - script use
+        import codex_recovered_warhammer
+    return codex_recovered_warhammer
+
+
+def full_text_gap(book, name):
+    """A gap the weapon's full text shows but its index cells miss (an OCR
+    shift can leave the Special cell empty): a quality named in its table row
+    that the engine lacks, Primitive (X), or a rule stated in its description.
+    None when the private export is absent or shows nothing more."""
+    rw = _recovered_module()
+    rows = (rw.recovered() or {}).get(("wh40krp_weapon", fold(book), fold(name)), [])
+    for row in rows:
+        names = rw.text_qualities(row) + [fold(re.sub(r"\s*[\(\[].*", "", q))
+                                          for q in re.split(r",\s*", rw.clean(row["f"].get("special")))]
+        gaps = {**rw.FORTY_K_QUALITY, **QUALITY_GAPS}
+        for q in names:
+            if q in gaps:
+                return gaps[q]
+        if "primitive" in names and (not primitive_ap_line(book) or rw.PRIMITIVE_CAP.search(
+                rw.clean(row["f"].get("special")) + " " + rw._entry_block(row))):
+            return PRIMITIVE_CAP_GAP
+        if rw.weapon_side_rule(row):
+            return "needs primitive: weapon side rule in its text"
+    return None
+
+
 def compile_weapon(name, *, characteristic, book=None):
     """(rule, receipt) for an armoury weapon wielded at WS (melee) or BS
     (ranged) ``characteristic``. Melee damage is the table damage; the
     wielder's Strength Bonus is the sheet's to add."""
     w = _weapon_record(name, book)
     dice, faces, bonus, ranged, metres, qualities, pen = weapon_profile(w)
+    gap = full_text_gap(w["book"], w["name"])
+    if gap:
+        raise Unsupported(gap)
     d, b = idioms.damage(dice, faces, bonus)
     effect = dict(op="profile", accuracy=idioms.attack(int(characteristic)), dice=d, bonus=b)
     if ranged:
@@ -277,6 +323,7 @@ def creature_card(entry):
             omitted.append("armour: body armour points not stated in the block, DR from TB only")
         armour = {"points": ap}
     abilities = {}
+    ap_primitive = primitive_ap_line(entry.get("book"))
     melee_offsets = [0, 0, 0] if s.get("lightning_attack") else [0, 0] if s.get("swift_attack") else [0]
     has_melee = False
     for w in s["weapons"]:
@@ -301,8 +348,13 @@ def creature_card(entry):
             has_melee = True
             if len(melee_offsets) > 1:
                 effect["offsets"] = list(melee_offsets)
-        _armour_terms(effect, w.get("pen") or 0, w.get("qualities", []))
-        for q in w.get("qualities", []):
+        qualities = list(w.get("qualities", []))
+        if "primitive" in qualities and not ap_primitive:
+            # Only War and Black Crusade: Primitive (X) caps each damage die.
+            qualities.remove("primitive")
+            omitted.append(f"{label}: Primitive (X) damage die cap not applied")
+        _armour_terms(effect, w.get("pen") or 0, qualities)
+        for q in qualities:
             if q not in NO_ENGINE_EFFECT and q not in APPLIED_QUALITIES:
                 omitted.append(f"{label}: {q} not applied")
         while label in abilities:
@@ -311,15 +363,18 @@ def creature_card(entry):
     if not abilities:
         raise Unsupported("source: no weapon profile with damage")
     if not has_melee and ch.get("ws") is not None and ch.get("s") is not None:
-        # The 40K core unarmed attack every creature has (1d5-3+SB, Primitive),
-        # so a gun-armed creature still fights in reach of a foe whose card has
-        # no hybrid Dodge to answer a ranged attack.
+        # The 40K core unarmed attack every creature has (1d5-3+SB; Primitive
+        # in the Dark Heresy, Rogue Trader and Deathwatch lines), so a
+        # gun-armed creature still fights in reach of a foe whose card has no
+        # hybrid Dodge to answer a ranged attack.
         sb = statblock.bonus(ch["s"], tuple(s["unnatural"]["s"]) if s["unnatural"].get("s") else None)
         d, b = idioms.damage(1, 5, sb - 3)
         abilities["Unarmed"] = dict(time="main", effects=[dict(
-            op="profile", accuracy=idioms.attack(ch["ws"]), dice=d, bonus=b, primitive=True,
-            power_category="unarmed", **({"offsets": list(melee_offsets)} if len(melee_offsets) > 1 else {}))])
-        omitted.append("Unarmed: core 40K unarmed attack added (Primitive)")
+            op="profile", accuracy=idioms.attack(ch["ws"]), dice=d, bonus=b,
+            power_category="unarmed", **({"primitive": True} if ap_primitive else {}),
+            **({"offsets": list(melee_offsets)} if len(melee_offsets) > 1 else {}))])
+        omitted.append("Unarmed: core 40K unarmed attack added"
+                       + (" (Primitive)" if ap_primitive else ""))
         has_melee = True
 
     # Melee first, then best expected damage, so a policy taking the first

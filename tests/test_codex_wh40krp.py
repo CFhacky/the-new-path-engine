@@ -85,7 +85,7 @@ class StatBlock(unittest.TestCase):
 
     def test_card(self):
         fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
-        entry = dict(name="Test Trooper", book="Constructed", page=1, sha256="0" * 64,
+        entry = dict(name="Test Trooper", book="Dark Heresy: Constructed", page=1, sha256="0" * 64,
                      stats=json.loads(json.dumps(statblock.parse(fields, self.BLOCK))))
         card, actor = c.creature_card(entry)
         self.assertEqual(card["hp"], 60)
@@ -100,6 +100,11 @@ class StatBlock(unittest.TestCase):
         self.assertFalse(any("Pen" in x for x in card["omitted"]))
         self.assertEqual(card["abilities"]["Bolt pistol"]["effects"][0]["pen"], 4)
         self.assertIs(card["abilities"]["Knife"]["effects"][0]["primitive"], True)
+        # Only War and Black Crusade print Primitive (X), a damage die cap:
+        # their Primitive weapons do not double Armour Points.
+        other, _ = c.creature_card(dict(entry, book="Black Crusade: Constructed"))
+        self.assertNotIn("primitive", other["abilities"]["Knife"]["effects"][0])
+        self.assertIn("Knife: Primitive (X) damage die cap not applied", other["omitted"])
         self.assertEqual(card["dodge"], idioms.defense(40))
         self.assertEqual(actor, dict(speed=20))
 
