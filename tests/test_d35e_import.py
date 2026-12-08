@@ -305,6 +305,13 @@ class Modifiers(unittest.TestCase):
 
 
 class Bestiary(unittest.TestCase):
+    def test_creature_report_compiles_like_a_sheet(self):
+        report = d.creature_report("Owlbear", defense=10, reviewed=True)
+        self.assertTrue(report["ready"], report["errors"])
+        self.assertIn("Full Attack", report["card"]["abilities"])
+        with self.assertRaises(KeyError):
+            d.creature_report("No Such Creature", defense=10)
+
     def test_size_scaled_damage_follows_d35e(self):
         self.assertEqual([d.size_die(1, 8, o) for o in range(-4, 5)],
                          ["1d2", "1d3", "1d4", "1d6", "1d8", "2d6", "3d6", "4d6", "6d6"])

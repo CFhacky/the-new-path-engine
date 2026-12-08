@@ -1199,6 +1199,23 @@ def creature_card(name, *, defense):
     return card, gaps
 
 
+def creature_report(name, *, defense, reviewed=False):
+    """Compile a bestiary creature the way characters.compile_files compiles
+    a sheet. defense (hybrid Parry) has no sourced 3.5 conversion, so the
+    caller names it; reviewed=True marks the card as accepted as converted
+    (its `omitted` list still says what it leaves out). Raises
+    Unsupported when the creature does not convert."""
+    import tempfile
+    import characters
+
+    card, _ = creature_card(name, defense=defense)
+    card["reviewed"] = reviewed
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "d35e-creature.json"
+        path.write_text(json.dumps(card), encoding="utf8")
+        return characters.compile_files([path])
+
+
 def convert_bestiary():
     if __package__:
         from .abilities import validate_effect
