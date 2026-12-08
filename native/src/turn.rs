@@ -2132,10 +2132,11 @@ impl Turn {
     /// The turn request's "key_order": the reference's order of the
     /// `summons` mapping and of each sheet's summoning rules. roster walks
     /// `summons` in insertion order (which pending creature a casting
-    /// takes, and the order of arrivals and Concentration checks) and takes
-    /// the sheet's first summoning rule. Without "summons", the order is
-    /// roster.start's (actor order); without "summon_rules", a sheet with
-    /// more than one summoning rule cannot summon.
+    /// takes, and the order of arrivals and Concentration checks). A summon
+    /// effect that does not name the rule that fired takes the sheet's first
+    /// summoning rule. Without "summons", the order is roster.start's (actor
+    /// order); without "summon_rules", such an effect on a sheet with more
+    /// than one summoning rule cannot summon.
     fn key_order(s: &Value, sheets: &Value, ids: &[String], order: Value) -> R<(Vec<String>, Option<Vec<Vec<String>>>)> {
         let names = |v: &Value| -> Option<Vec<String>> {
             v.as_array()?.iter().map(|x| x.as_str().map(String::from)).collect()
@@ -4371,7 +4372,7 @@ impl Turn {
     fn summon(&mut self, i: usize, e: &Value) -> R<()> {
         let me = json!(self.ids[i]);
         // roster.Turn.summon: the first pending creature in the mapping's
-        // order, and the sheet's first summoning rule (whichever rule fired).
+        // order, and the summoning rule that fired.
         let pending: Vec<String> = self
             .summon_keys
             .iter()
@@ -4384,9 +4385,13 @@ impl Turn {
         if pending.is_empty() {
             return reject("no declared creature to summon");
         }
-        let rule = match &self.summon_rules {
-            Some(lists) => lists[i].first().cloned(),
-            None => {
+        // The rule that fired (fire names it), else the sheet's first
+        // summoning rule.
+        let fired = e.get("_rule").and_then(Value::as_str).map(String::from);
+        let rule = match (&fired, &self.summon_rules) {
+            (Some(name), _) => Some(name.clone()),
+            (None, Some(lists)) => lists[i].first().cloned(),
+            (None, None) => {
                 let rules: Vec<String> = self.sheets[i]["rules"]
                     .as_object()
                     .map(|r| {
@@ -6461,6 +6466,10 @@ impl Turn {
             }
             if let (Some(group), true) = (&selected, e["op"] == json!("purge")) {
                 e["groups"] = json!([group]);
+            }
+            if e["op"] == json!("summon") {
+                // abilities.Turn.fire: the record keeps the rule that fired.
+                e["_rule"] = json!(name);
             }
             if rule.get("opening").is_some() {
                 let mut e = e.clone();

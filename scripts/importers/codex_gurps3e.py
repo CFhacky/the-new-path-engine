@@ -43,10 +43,11 @@ from functools import lru_cache
 from pathlib import Path
 
 if __package__:
-    from . import gcs_gurps
+    from . import _source_repair, gcs_gurps
     from .codex_gurps3e_lib import statblock, translate
 else:  # pragma: no cover - script use
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
+    import _source_repair
     import gcs_gurps
     from codex_gurps3e_lib import statblock, translate
 
@@ -86,10 +87,17 @@ def _scripts(name):
 # ---------------------------------------------------------------------------
 
 
-def creature_entry(row):
-    """Committed creature record for one export row: numbers only."""
+def creature_entry(row, repair=None):
+    """Committed creature record for one export row: numbers only. ``repair``
+    is a private source-repair entry (_source_repair): the creature's line in
+    the book's own Creature Table, used to fill values the block's OCR lost."""
     p = statblock.parse(row["full"], row.get("f"))
     entry = dict(sha256=digest(row["full"]), page=row.get("page"))
+    if p["missing"] and _source_repair.applies(repair, row["full"]):
+        filled = table_fill(p, repair["text"])
+        if filled:
+            entry["filled_from_table"] = filled
+            entry["repair"] = _source_repair.receipt(repair)
     if p["missing"]:
         entry["gap"] = "source: " + ", ".join(p["missing"]) + " not legible in the stat block (OCR)"
         return entry
@@ -145,15 +153,125 @@ def rule_entry(row):
     return entry
 
 
+# ---------------------------------------------------------------------------
+# Source repair: the Space Bestiary's Creature Table (pp. 106-110)
+# ---------------------------------------------------------------------------
+#
+# GURPS Space Bestiary prints every creature's numbers twice: in its block and
+# in the Creature Table at the back (Page, Creature, ST, DX, IQ, HT,
+# Speed/Dodge, PD/DR, Damage, Reach, Size). The scan of the PDF's text layer
+# loses different characters in each ("HT: 1 I" in the block is "11" in the
+# table). The table line is private book text: it is kept in the private
+# source-repair store, and a creature's lost values are filled from it only
+# when the table line is the same creature: its ST, DX and IQ equal every one
+# of those the block itself reads, and the block reads at least two.
+
+TABLE_PDF = _source_repair.SOURCEBOOKS / "GURPS" / "GURPS 3E" / "gurps 3e - space bestiary.pdf"
+TABLE_BOOK = "GURPS Space Bestiary (3e)"
+TABLE_FIELDS = ("st", "dx", "iq", "ht", "speed_dodge", "pd_dr", "damage", "reach", "size")
+
+
+def _table_record(text):
+    """{field: printed value} from a stored table line ("ST | DX | ... | Size")."""
+    vals = [v.strip() for v in text.split("\n")]
+    return dict(zip(TABLE_FIELDS, vals)) if len(vals) == len(TABLE_FIELDS) else None
+
+
+def table_fill(p, text):
+    """Fill p's missing values from a Creature Table line; the filled field
+    names, or [] when the line is not provably the same creature."""
+    rec = _table_record(text)
+    if rec is None:
+        return []
+    ident = [k for k in ("st", "dx", "iq") if p.get(k) is not None]
+    if len(ident) < 2 or any(statblock._first_int(rec[k]) != p[k] for k in ident):
+        return []
+    got = {}
+    ht, hits = statblock._ht(rec["ht"])
+    if ht is not None:
+        got["ht"], got["hp"] = ht, hits if hits is not None else ht
+    got["dx"] = statblock._first_int(rec["dx"]) if re.fullmatch(r"\d+", rec["dx"]) else None
+    sd = statblock.pair(rec["speed_dodge"], 99, 15)
+    if sd:
+        got["move"], got["dodge"] = sd
+    pd = statblock.pair(rec["pd_dr"], 10, 100)
+    if pd:
+        got["pd"], got["dr"] = pd
+    attacks = statblock.damage_list(rec["damage"])
+    filled = []
+    for k in p["missing"]:
+        if k == "damage" and attacks:
+            p["attacks"] = [dict(dice=n, adds=a, type=t) for n, a, t in attacks]
+            p["damage_from"] = "creature table"
+            filled.append(k)
+        elif k == "hp" and "hp" in got:
+            p["hp"] = got["hp"]
+            p["hp_from"] = "creature table"
+            filled.append(k)
+        elif k in got and got[k] is not None:
+            p[k] = got[k]
+            filled.append(k)
+            if k == "dodge" and p.get("move") is None:
+                p["move"] = got.get("move")
+            if k == "pd" and "dr" in got and p.get("dr") is None:
+                p["dr"] = got["dr"]
+            if k == "dr" and "pd" in got and p.get("pd") is None:
+                p["pd"] = got["pd"]
+    p["missing"] = [k for k in p["missing"] if k not in filled and p.get(k) is None
+                    and not (k == "damage" and p["attacks"])]
+    return filled if not p["missing"] else []
+
+
+def _table_lines():
+    """[(line, pdf page)] of the Creature Table pages of the PDF's text layer."""
+    import fitz  # PyMuPDF, only when building from the owner's sourcebooks
+
+    out = []
+    doc = fitz.open(str(TABLE_PDF))
+    for i, page in enumerate(doc):
+        text = page.get_text()
+        if i > 10 and ("Creature Table" in text or "CREATURE TABLE" in text):
+            out += [(ln.strip(), i + 1) for ln in text.split("\n")]
+    return out
+
+
+def repair(export):
+    """Store each damaged Space Bestiary row's Creature Table line (private)."""
+    rule_sources = _scripts("rule_sources")
+    lines = _table_lines() if TABLE_PDF.exists() else []
+    found = {}
+    names = {}
+    for n, (ln, _) in enumerate(lines):
+        names.setdefault(re.sub(r"[^a-z0-9]+", " ", ln.casefold()).strip(), []).append(n)
+    for row in rule_sources.exported(export):
+        if row.get("fam") != "gurps3e_creature" or row.get("book") != TABLE_BOOK or not row.get("full"):
+            continue
+        p = statblock.parse(row["full"], row.get("f"))
+        if not p["missing"]:
+            continue
+        hits = names.get(re.sub(r"[^a-z0-9]+", " ", row["name"].casefold()).strip(), [])
+        for n in hits:
+            vals = [ln for ln, _ in lines[n + 1:n + 1 + len(TABLE_FIELDS)]]
+            item = _source_repair.entry(row["full"], "\n".join(vals),
+                                        f"{_source_repair.relative(TABLE_PDF)} page {lines[n][1]} "
+                                        "(Creature Table)")
+            if table_fill(statblock.parse(row["full"], row.get("f")), item["text"]):
+                found[key(row["fam"], row.get("book"), row["name"])] = item
+                break
+    _source_repair.save(NAME, found)
+    return found
+
+
 def build(export):
     rule_sources = _scripts("rule_sources")
     creatures, rules = {}, {}
+    repairs = _source_repair.load(NAME)
     for row in rule_sources.exported(export):
         if row.get("fam") not in FAMILIES or not row.get("full"):
             continue
         k = key(row["fam"], row.get("book"), row["name"])
         if row["fam"] == "gurps3e_creature":
-            creatures[k] = creature_entry(row)
+            creatures[k] = creature_entry(row, repairs.get(k))
         else:
             rules[k] = rule_entry(row)
     DATA.mkdir(parents=True, exist_ok=True)
@@ -618,9 +736,13 @@ def markdown(results=None):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--build", type=Path, metavar="EXPORT", help="regenerate the tables")
+    p.add_argument("--repair", type=Path, metavar="EXPORT",
+                   help="find Creature Table lines for damaged blocks (private store)")
     p.add_argument("--verify", type=Path, metavar="EXPORT", help="check sha256 receipts")
     p.add_argument("--markdown", action="store_true")
     args = p.parse_args(argv)
+    if args.repair:
+        print(f"repaired {len(repair(args.repair))} (store {_source_repair.path(NAME)})")
     if args.build:
         print("creatures %d, spells and items %d" % build(args.build))
     if args.verify:

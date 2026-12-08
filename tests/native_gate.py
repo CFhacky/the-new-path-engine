@@ -23,8 +23,13 @@ def cargo(*args):
     subprocess.run(["cargo", "build", "--locked", *args], cwd=ROOT / "native", check=True)
 
 
-def kernel(release=False):
-    """Build the kernel and return its executable."""
+def kernel(release=True):
+    """Build the kernel and return its executable.
+
+    The release build by default: it is the binary fight.py and the bridge
+    run, and the suites that play whole fights take several times longer on
+    the unoptimized debug build. The kernel has no debug-only assertions.
+    """
     cargo(*(["--release"] if release else []))
     name = "new-path-kernel.exe" if os.name == "nt" else "new-path-kernel"
     return ROOT / "native" / "target" / ("release" if release else "debug") / name

@@ -90,6 +90,37 @@ def caster(route, name, level, spell_level):
     return report
 
 
+def two_summons(level=5):
+    """The control evoker with Summon Monster I and III (SRD route) and a
+    dismissal of the second."""
+    sheet = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+    staff = sheet["abilities"]["Quarterstaff"]
+    sheet["abilities"] = {
+        "Summon I": {"transcription": "Summon Monster I", "params": params(level, 1)},
+        "Summon III": {"transcription": "Summon Monster III", "params": params(level, 3)},
+        "Dismiss III": {"transcription": "Dismiss Summon Monster III",
+                        "params": dict(level=level, rule="Summon III")},
+        "Quarterstaff": staff,
+    }
+    sheet["pools"] = {"slot1": {"max": 3, "reset": "day"}, "slot3": {"max": 3, "reset": "day"}}
+    report = a.validate(sheets.compile_sheet([sheet]))
+    assert not report["errors"], report["errors"]
+    return report
+
+
+def cast_second_then_dismiss(state):
+    """Cast Summon III on the evoker's first turn and dismiss it on the
+    first turn after the creature has arrived."""
+    if acting(state) != "Evoker":
+        return {}
+    k = [x["id"] for x in state["actors"]].index("Evoker")
+    if state["units"][k]["turns"] == 0:
+        return {"main": "Summon III"}
+    if state.get("summons", {}).get("Rat", {}).get("state") == "active":
+        return {"main": "Dismiss III"}
+    return {}
+
+
 def scene(report, seed, gap=30):
     """The caster and a declared dire rat against a hobgoblin warrior."""
     import characters
@@ -145,7 +176,10 @@ class ConvertersAgree(unittest.TestCase):
             with self.subTest(name=name):
                 rule, receipt = compiled("codex", name, 9, sl)
                 self.assertEqual({k: v for k, v in rule.items() if k != "cost"}, expected(9))
-                self.assertEqual("omitted" in receipt, name != "Summon Undead I")
+                # Summon Undead I caps a summoned undead's Hit Dice at caster
+                # level + 1; II-V add their lower-level options.
+                self.assertEqual(len(receipt["omitted"]), 1 if name == "Summon Undead I" else 2)
+                self.assertIn("Hit Dice cap", receipt["omitted"][-1])
 
     def test_lower_level_options_are_listed_as_omitted(self):
         _, receipt = d.compile_spell("Summon Nature's Ally III", **params(5, 3))
@@ -199,6 +233,22 @@ class ReferenceSummons(unittest.TestCase):
                 self.assertEqual(record["duration"], level)
                 self.assertEqual(record["rule"], "Summon")
 
+    def test_the_rule_that_fired_owns_the_creature(self):
+        # A sheet with two summoning spells: the record names the one cast,
+        # so its spell level sets the Concentration DC and its dismissal ends it.
+        state = scene(two_summons(), seed=1)
+        events = []
+        for _ in range(12):
+            state, log = r.step(state, cast_second_then_dismiss(state))
+            events += log["events"]
+            if any("dismissed" in e for e in log["events"]):
+                break
+        record = state["summons"]["Rat"]
+        self.assertEqual(record["rule"], "Summon III")
+        self.assertEqual(record["duration"], 5)
+        self.assertEqual(record["state"], "dismissed")
+        self.assertTrue(any(e.get("dismissed") == "Rat" for e in events))
+
 
 @unittest.skipUnless(NATIVE, "Rust unavailable")
 class KernelSummonParity(unittest.TestCase):
@@ -208,35 +258,57 @@ class KernelSummonParity(unittest.TestCase):
 
     def parity(self, state, choose, limit=40):
         state = taped(state, choose, limit)
-        a_, b_, events = copy.deepcopy(state), copy.deepcopy(state), []
+        a_, b_, events, turns = copy.deepcopy(state), copy.deepcopy(state), [], []
         with bridge.native(self.exe, "replay"):
             for _ in range(limit):
                 if a_["winner"] is not None:
                     break
                 plan = choose(a_)
+                who, round_ = acting(a_), 1 + a_["index"] // len(a_["actors"])
                 a_, la = r.step(a_, plan)
                 b_, lb = bridge.turn(b_, plan)
                 self.assertEqual(dumps(la), dumps(lb))
                 self.assertEqual(dumps(a_), dumps(b_))
                 events += la["events"]
+                turns.append((who, round_, la["events"]))
         self.assertEqual(b_["cursor"], len(state["tape"]))
-        return a_, events
+        return a_, events, turns
 
     def test_converted_summons_match_turn_by_turn(self):
-        arrived = 0
+        arrived = expired = 0
         for route, name, level, sl in SCENES:
             report = caster(route, name, level, sl)
             for seed in range(3):
                 for gap in (30, 5):
                     with self.subTest(route=route, name=name, seed=seed, gap=gap):
-                        final, events = self.parity(scene(report, seed, gap), cast_once,
-                                                    limit=8 + 2 * level)
+                        # Long enough for the creature to arrive (round 2)
+                        # and leave (round 2 + level): three actors a round.
+                        final, events, turns = self.parity(
+                            scene(report, seed, gap), cast_once, limit=3 * (level + 4))
                         done = [e for e in events if "summoned" in e]
                         for e in done:
                             start = next(x["arrives"] for x in events if "summoning" in x)
                             self.assertEqual(e["until"], start + level)
+                            # The creature acts on no turn outside [arrival, until).
+                            rat = [x["id"] for x in final["actors"]].index("Rat")
+                            for who, round_, log in turns:
+                                if round_ < start or round_ >= e["until"]:
+                                    self.assertFalse(any(x.get("actor") == rat for x in log),
+                                                     (who, round_, log))
+                            if final["winner"] is None and turns[-1][1] > e["until"]:
+                                self.assertFalse(r.Turn(copy.deepcopy(final)).alive(rat))
+                                expired += 1
                         arrived += len(done)
         self.assertGreater(arrived, len(SCENES))
+        self.assertGreater(expired, 0)
+
+    def test_two_summoning_rules_match_turn_by_turn(self):
+        for seed in range(3):
+            with self.subTest(seed=seed):
+                final, events, _ = self.parity(scene(two_summons(), seed), cast_second_then_dismiss,
+                                               limit=24)
+                if any("summoned" in e for e in events):
+                    self.assertEqual(final["summons"]["Rat"]["rule"], "Summon III")
 
 
 if __name__ == "__main__":
