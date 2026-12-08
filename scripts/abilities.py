@@ -14,13 +14,13 @@ import secrets
 if __package__:
     from . import event_trace
     from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    from . import d35e_import
+    from . import d35e_import, opentemple_import
     from .sheets import integer
 else:
     import event_trace
     import fused_round as f
     import skill_check, transcribed, qualification, tactics, field_spells, combat_spells
-    import d35e_import
+    import d35e_import, opentemple_import
     from sheets import integer
 
 TIMES = {
@@ -1099,13 +1099,20 @@ def validate(report):
         if "warblade_preparation" in c:
             repertoire_sources = qualification.prepare_repertoire(c, c["warblade_preparation"])
         for label, raw in list(c.get("abilities", {}).items()):
-            if not (isinstance(raw, dict) and "d35e" in raw):
+            if isinstance(raw, dict) and "opentemple" in raw:
+                require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+                require(not set(raw) - {"opentemple", "params"}, "unexpected OpenTemple override")
+                rule, receipt, casting = opentemple_import.compile_entry(
+                    raw["opentemple"], **raw.get("params", {})
+                )
+            elif isinstance(raw, dict) and "d35e" in raw:
+                require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+                require(not set(raw) - {"d35e", "pack", "params"}, "unexpected D35E override")
+                rule, receipt, casting = d35e_import.compile_entry(
+                    raw.get("pack", "spells"), raw["d35e"], **raw.get("params", {})
+                )
+            else:
                 continue
-            require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
-            require(not set(raw) - {"d35e", "pack", "params"}, "unexpected D35E override")
-            rule, receipt, casting = d35e_import.compile_entry(
-                raw.get("pack", "spells"), raw["d35e"], **raw.get("params", {})
-            )
             c["abilities"][label] = rule
             report.setdefault("spell_sources", []).append(receipt)
             if casting:
