@@ -1054,11 +1054,10 @@ def validate_area(e, pools, depth):
 
     An area can move at each of its caster's later turn starts, before it
     acts: ``drift`` feet farther, along the ground, from where its caster
-    stood when it was cast (SRD Cloudkill: "its new point of origin, which
-    is 10 feet farther away from the point of origin where you cast the
-    spell", "rolling along the surface of the ground"), or, with ``seek``,
-    up to that many feet along the ground toward the nearest living
-    creature when none is inside (Spell Compendium Fire Spiders, left
+    stood when it was cast (SRD Cloudkill: each round its point of origin
+    moves 10 ft. farther from where it was cast, along the ground), or,
+    with ``seek``, up to that many feet along the ground toward the nearest
+    living creature when none is inside (Spell Compendium Fire Spiders, left
     undirected)."""
     integer(e["radius"], 1)
     integer(e["rounds"], 1)

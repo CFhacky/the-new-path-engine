@@ -1521,8 +1521,8 @@ struct Turn {
     caution: Vec<i64>,
     /// roster.Turn.pair: who faces whom during a Cleave swing.
     pair: Option<(usize, usize)>,
-    /// roster.Turn.enter_areas: the "turn" entry areas already entered.
-    entered_areas: Vec<usize>,
+    /// roster.Turn.enter_areas: the (area, creature) entries already made.
+    entered_areas: Vec<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
     /// The `summons` keys in the reference's mapping order (key_order
@@ -6763,8 +6763,8 @@ impl Turn {
 
     /// roster.Turn.enter_areas: a move segment `from`→`dest` that carries
     /// creature `i` into an entry area of a present enemy from outside it;
-    /// the owner applies the area's effects to `i`, once per area for
-    /// "turn" in this turn. The entry point needs a clear line from the
+    /// the owner applies the area's effects to `i`, once per area and
+    /// creature for "turn" in this turn. The entry point needs a clear line from the
     /// area's centre. Returns whether any area acted.
     fn enter_areas(&mut self, i: usize, from: &Value, dest: &Value) -> R<bool> {
         let mut acted = false;
@@ -6785,7 +6785,7 @@ impl Turn {
                 || !self.present(owner)
                 || !self.enemies(owner).contains(&i)
                 || !self.present(i)
-                || (mode == "turn" && self.entered_areas.contains(&index))
+                || (mode == "turn" && self.entered_areas.contains(&(index, i)))
             {
                 continue;
             }
@@ -6803,8 +6803,8 @@ impl Turn {
             if !self.clear(&json!([center[0], center[1], center[2]]), &at, &["solid", "barrier"]) {
                 continue;
             }
-            if !self.entered_areas.contains(&index) {
-                self.entered_areas.push(index);
+            if !self.entered_areas.contains(&(index, i)) {
+                self.entered_areas.push((index, i));
             }
             acted = true;
             let id = self.s["actors"][i]["id"].clone();

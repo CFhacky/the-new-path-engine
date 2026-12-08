@@ -1800,7 +1800,7 @@ class Turn(a.Turn):
         """A move segment from ``prev`` to ``dest`` that carries creature
         ``i`` into an entry area of a present enemy from outside it: the
         owner applies the area's effects to ``i`` (abilities.validate_area
-        ``enter``), once per area for "turn" in this turn. The entry point
+        ``enter``), once per area and creature for "turn" in this turn. The entry point
         needs a clear line from the area's centre, as a pulse's targets do.
         Returns whether any area acted."""
         entered = self.__dict__.setdefault("entered_areas", set())
@@ -1811,7 +1811,7 @@ class Turn(a.Turn):
             if (
                 mode is None or not zone["start"] <= self.round <= zone["end"]
                 or not self.present(owner) or i not in self.enemies(owner) or not self.present(i)
-                or (mode == "turn" and index in entered)
+                or (mode == "turn" and (index, i) in entered)
             ):
                 continue
             center = [(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]
@@ -1823,7 +1823,7 @@ class Turn(a.Turn):
             at = [a_ + span[0] * (b - a_) for a_, b in zip(prev, dest)]
             if not terrain.clear(self.zones, center, at, {"solid", "barrier"}):
                 continue
-            entered.add(index)
+            entered.add((index, i))
             acted = True
             self.events.append(dict(actor=owner, area=index, entered=self.ids[i]))
             self.area_apply(owner, zone, [i])
