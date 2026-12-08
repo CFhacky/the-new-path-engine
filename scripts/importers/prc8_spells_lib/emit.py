@@ -7,7 +7,7 @@ becomes energy with radius, save ref, half and sr". Anything else raises
 Unsupported with the idiom or primitive it lacks.
 """
 
-from . import interp
+from . import interp, sources
 from .interp import Dice, Loc, Obj, Saved, Scaled, Sym, U
 
 try:
@@ -27,12 +27,13 @@ ENERGY = {
     "DAMAGE_TYPE_FIRE": "fire", "DAMAGE_TYPE_COLD": "cold", "DAMAGE_TYPE_ACID": "acid",
     "DAMAGE_TYPE_ELECTRICAL": "electricity", "DAMAGE_TYPE_SONIC": "sonic",
     "DAMAGE_TYPE_FORCE": "force",
+    # Positive and negative energy: the engine's "positive" / "negative"
+    # energy kinds (OpenTemple DamageType.cs:22,25 PositiveEnergy, NegativeEnergy).
+    "DAMAGE_TYPE_POSITIVE": "positive", "DAMAGE_TYPE_NEGATIVE": "negative",
 }
 DAMAGE_GAPS = {
     "DAMAGE_TYPE_MAGICAL": "needs primitive: untyped magic damage",
     "DAMAGE_TYPE_DIVINE": "needs primitive: divine damage",
-    "DAMAGE_TYPE_NEGATIVE": "needs primitive: negative energy damage",
-    "DAMAGE_TYPE_POSITIVE": "needs primitive: positive energy damage",
     "DAMAGE_TYPE_BLUDGEONING": "physical damage from a spell",
     "DAMAGE_TYPE_PIERCING": "physical damage from a spell",
     "DAMAGE_TYPE_SLASHING": "physical damage from a spell",
@@ -297,12 +298,139 @@ def mod_effects(prim, rounds, *, group, target):
     return out
 
 
+# --- creature type ----------------------------------------------------------
+
+TYPE_HEAD = "target creature type"
+# OpenTemple's MonsterCategory names (Core/Systems/D20/MonsterCategory.cs:3-20),
+# the engine card "type" vocabulary (scripts/abilities.py CREATURE_TYPES).
+MONSTER_CATEGORIES = frozenset(
+    "aberration animal beast construct dragon elemental fey giant humanoid magical_beast "
+    "monstrous_humanoid ooze outsider plant shapechanger undead vermin".split())
+# Keys an area carries that a by_type branch, which replaces the effect on one
+# target already chosen, does not (abilities.validate_type_filters).
+PLACEMENT = ("radius", "center", "secondary", "limit")
+
+
+def engine_type(symbol):
+    """The engine type a RACIAL_TYPE_<X> symbol names, or None.
+
+    Only when <X> is, letter for letter, a row Label of PRC8's
+    race2das/racialtypes.2da (Undead, Construct, Magical_Beast, ...) and an
+    OpenTemple MonsterCategory name. The race rows (Dwarf, Human, ...) and
+    the Humanoid_* rows carry no type in that table (it has no type column),
+    so they are not mapped; the PRC racial type is the stored one
+    (MyPRCGetRacialType, include/prc_inc_racial.nss:17-42, rewrites it by
+    class level), never derived here."""
+    if not isinstance(symbol, str) or not symbol.startswith("RACIAL_TYPE_"):
+        return None
+    label = symbol[len("RACIAL_TYPE_"):]
+    labels = {r.get("Label", "").upper() for r in sources.twoda_table("racialtypes").values()}
+    if label in labels and label.lower() in MONSTER_CATEGORIES:
+        return label.lower()
+    return None
+
+
+def _type_literal(label):
+    return label[0] == TYPE_HEAD and len(label) == 2
+
+
+def typed(apps):
+    """Whether any application depends on the target's creature type."""
+    return any(_type_literal(label) for a in apps for label, _ in a["assume"])
+
+
+def _heal_on_target(apps):
+    """A class whose applications only heal the target: the engine heal on
+    the opponent (Close Wounds heals what is not undead)."""
+    out = []
+    for a in apps:
+        lit = literals(a)
+        if lit["other"] or lit["save"] or lit["touch"] or lit["sr"] is not None or (
+                target_of(a["obj"]) != "target"):
+            raise Unsupported("healing an enemy")
+        for p in a["prims"]:
+            if p["k"] != "heal":
+                raise Unsupported("healing an enemy")
+            out.append(dict(op="heal", target="other", value=dice_text(p["amount"])))
+    return out, dict(needs_sight=True), "single visible creature in range", set()
+
+
+def harmful_by_type(apps, row, level, *, attack, dc, key):
+    """Effects for applications that branch on the target's creature type
+    (``MyPRCGetRacialType(oTarget) == RACIAL_TYPE_UNDEAD``): each type the
+    script names, and every other type, is converted on its own, then joined
+    with the engine's only / except / by_type (scripts/abilities.py)."""
+    names = []
+    for a in apps:
+        for label, _ in a["assume"]:
+            if _type_literal(label) and label[1] not in names:
+                names.append(label[1])
+    kinds = {n: engine_type(n) for n in names}
+    if None in kinds.values():
+        raise Unsupported("condition: target creature type")
+
+    def holds(a, cls):
+        return all((label[1] == cls) == positive for label, positive in a["assume"]
+                   if _type_literal(label))
+
+    results = {}
+    for cls in names + [None]:
+        sub = [dict(a, assume=tuple(x for x in a["assume"] if not _type_literal(x[0])))
+               for a in apps if holds(a, cls)]
+        if not sub:
+            results[cls] = ([], {}, None, set())
+        elif all(p["k"] == "heal" for a in sub for p in a["prims"]):
+            results[cls] = _heal_on_target(sub)
+        else:
+            results[cls] = harmful(sub, row, level, attack=attack, dc=dc, key=key)
+    base = results[None]
+    branches, excluded = [], []
+    for n in names:
+        if results[n][0] == base[0]:
+            continue
+        if not results[n][0]:
+            excluded.append(kinds[n])
+        else:
+            branches.append((kinds[n], results[n]))
+    needs = set().union(*(r[3] for r in results.values()))
+    for _, r in [(None, base)] + branches:
+        if len(r[0]) > 1:
+            raise Unsupported("needs primitive: several effects under a creature type branch")
+    if base[0]:
+        effect, extra, scope = dict(base[0][0]), base[1], base[2]
+        if excluded:
+            effect["except"] = dict(types=sorted(set(excluded)))
+    else:
+        if not branches:
+            raise Unsupported("source: no combat effect in script")
+        first = branches.pop(0)
+        effect, extra, scope = dict(first[1][0][0]), first[1][1], first[1][2]
+        effect["only"] = dict(types=sorted({first[0]} | {k for k, _ in branches}))
+        branches = [(k, r) for k, r in branches if r[0][0] != first[1][0][0]]
+    alts = []
+    for kind, r in branches:
+        alt = dict(r[0][0])
+        if (alt["op"] == "profile") != (effect["op"] == "profile") or (
+                alt.get("target") != effect.get("target")):
+            raise Unsupported("needs primitive: creature type branch between unlike effects")
+        if "cone" in effect:
+            raise Unsupported("needs primitive: creature type branch on a cone")
+        for k in PLACEMENT:
+            alt.pop(k, None)
+        alts.append(dict(types=[kind], effect=alt))
+    if alts:
+        effect["by_type"] = alts
+    return [effect], extra, scope + " (by creature type)", needs
+
+
 # --- harmful spells ---------------------------------------------------------
 
 
 def harmful(apps, row, level, *, attack, dc, key):
     """Effects for applications on enemies. Returns (effects, extra, scope,
     needs) where needs lists the cast parameters the rule consumed."""
+    if typed(apps):
+        return harmful_by_type(apps, row, level, attack=attack, dc=dc, key=key)
     objs = {target_of(a["obj"]) for a in apps}
     if any(a.get("later") for a in apps):
         raise Unsupported("needs primitive: effect on a later round")

@@ -546,7 +546,54 @@ OPS = {
     "summon",
     "dismiss",
 }
-COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
+COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
+          "only", "except", "by_type"}
+# Creature types: OpenTemple's MonsterCategory
+# (vendor/opentemple/Core/Systems/D20/MonsterCategory.cs:3-20), the enum its
+# spell scripts test with IsMonsterCategory (ScriptExtensions.cs:1048-1058).
+# "beast" and "shapechanger" are its 3.0 leftovers, kept so its data loads.
+CREATURE_TYPES = frozenset(
+    "aberration animal beast construct dragon elemental fey giant humanoid magical_beast "
+    "monstrous_humanoid ooze outsider plant shapechanger undead vermin".split()
+)
+# Subtypes are open (OpenTemple MonsterSubtype.cs:6-35 lists 28, the D35E
+# bestiary records more: swarm, native, psionic ...): lower-case snake names.
+SUBTYPE = re.compile(r"[a-z][a-z_]*")
+TYPE_FILTERS = ("only", "except", "by_type")
+
+
+def validate_creature_type(record):
+    """A card's "type": {"type": <CREATURE_TYPES>, "subtypes": [names]}."""
+    require(
+        isinstance(record, dict)
+        and set(record) == {"type", "subtypes"}
+        and record["type"] in CREATURE_TYPES
+        and isinstance(record["subtypes"], list)
+        and all(isinstance(x, str) and SUBTYPE.fullmatch(x) for x in record["subtypes"])
+        and len(set(record["subtypes"])) == len(record["subtypes"]),
+        "invalid creature type",
+    )
+
+
+def validate_type_match(m):
+    """{"types": [...], "subtypes": [...]}: either list, not both empty."""
+    require(
+        isinstance(m, dict)
+        and set(m) <= {"types", "subtypes"}
+        and all(isinstance(m.get(k, []), list) for k in ("types", "subtypes"))
+        and (m.get("types") or m.get("subtypes"))
+        and all(x in CREATURE_TYPES for x in m.get("types", []))
+        and all(isinstance(x, str) and SUBTYPE.fullmatch(x) for x in m.get("subtypes", [])),
+        "invalid creature type match",
+    )
+
+
+def type_matches(record, m):
+    """spell_utils.checkCategoryType (TemplePlus scr/spell_utils.py:284) is an
+    any-of: the type is listed, or any of the creature's subtypes is."""
+    return record["type"] in m.get("types", ()) or any(
+        x in m.get("subtypes", ()) for x in record["subtypes"]
+    )
 EXTRA = {
     "summon": {"duration"},
     "dismiss": {"rule", "range"},
@@ -642,6 +689,35 @@ def amount(x):
     return x
 
 
+def validate_type_filters(e, pools, depth):
+    """only / except / by_type: the target's creature type decides whether,
+    and which, effect lands (see Turn.effect)."""
+    require(e["op"] not in ("guard", "summon", "dismiss", "disarm"),
+            "creature type filters need a targeted effect")
+    profile = e["op"] == "profile"
+    for key in ("only", "except"):
+        if key in e:
+            validate_type_match(e[key])
+    if "by_type" in e:
+        require("cone" not in e, "by_type cannot ride a cone: one roll covers every target")
+        branches = e["by_type"]
+        require(isinstance(branches, list) and branches, "by_type needs a list of branches")
+        for branch in branches:
+            require(isinstance(branch, dict) and isinstance(branch.get("effect"), dict),
+                    "by_type branch needs an effect")
+            validate_type_match({k: v for k, v in branch.items() if k != "effect"})
+            alt = branch["effect"]
+            require(
+                isinstance(alt.get("op"), str)
+                and (alt["op"] == "profile") == profile
+                and alt["op"] not in ("guard", "summon", "dismiss", "disarm", "dream_call")
+                and not set(alt) & {"radius", "cone", "reflect_tag", *TYPE_FILTERS}
+                and alt.get("target", "self") == e.get("target", "self"),
+                "by_type replaces the effect on the same target",
+            )
+            validate_effect(alt, pools, depth + 1)
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
@@ -670,6 +746,8 @@ def validate_effect(e, pools, depth=0):
         integer(e["dc"])
     if op == "summon":
         integer(e["duration"], 1)
+    if TYPE_FILTERS[0] in e or TYPE_FILTERS[1] in e or TYPE_FILTERS[2] in e:
+        validate_type_filters(e, pools, depth)
     if op == "dismiss":
         require(isinstance(e.get("rule"), str) and e["rule"], "dismissal names its summoning rule")
         integer(e["range"], 0)
@@ -856,7 +934,11 @@ def validate_effect(e, pools, depth=0):
             require(e["nonlethal_packets"] in (["base"], ["base", "fury"]),
                     "specify nonlethal base and optional Fury")
         if "damage_kind" in e:
-            require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic"},
+            # positive / negative: OpenTemple DamageType PositiveEnergy and
+            # NegativeEnergy (Core/Systems/D20/DamageType.cs:22,25), the
+            # energy op's kinds "positive" and "negative".
+            require(e["damage_kind"] in {"acid", "cold", "electricity", "fire", "force", "sonic",
+                                         "positive", "negative"},
                     "unsupported attack damage type")
         if "ray_cl" in e:
             integer(e["ray_cl"], 1)
@@ -1245,6 +1327,8 @@ def validate(report):
         integer(value, 0)
     integer(c.get("dex_denial_loss", 0), 0)
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
+    if "type" in c:
+        validate_creature_type(c["type"])
     try:
         validate_inventory(c.get("inventory", {}))
     except (ValueError, KeyError, TypeError) as exc:
@@ -2393,6 +2477,15 @@ class Turn:
         if (e.get("condition") or e.get("kind")) in self.c[j].get("effect_immunities", []):
             self.events.append(dict(actor=j, immune=e.get("condition") or e.get("kind")))
             return
+        if op != "profile" and ("only" in e or "except" in e or "by_type" in e):
+            # The target's creature type, before spell resistance and the
+            # save (OpenTemple HoldPerson.cs:122-155, CureLightWounds.cs:46-109):
+            # an unaffected target draws no dice. A profile is gated in profile.
+            go, alt = self.creature_type_gate(j, e)
+            if not go:
+                if alt is not None:
+                    self.effect(i, dict(alt, target=e.get("target", "self")))
+                return
         if op == "inspect_resistance":
             known = knowledge(self.c[j], self.form(j), d.critical_immune, self.mod(j, "sovereignty"))
             self.u[i].setdefault("assessed", {})[str(j)] = known
@@ -2572,8 +2665,33 @@ class Turn:
                 u["mods"].append(record)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
 
+    def creature_type_gate(self, j, e):
+        """only / except / by_type against creature j: (go on, replacement)."""
+        record = self.c[j].get("type")
+        require(record is not None, "creature type filter needs the target's creature type")
+        if "only" in e and not type_matches(record, e["only"]):
+            self.events.append(dict(actor=j, unaffected="only"))
+            return False, None
+        if "except" in e and type_matches(record, e["except"]):
+            self.events.append(dict(actor=j, unaffected="except"))
+            return False, None
+        for n, branch in enumerate(e.get("by_type", ())):
+            if type_matches(record, branch):
+                self.events.append(dict(actor=j, by_type=n))
+                return False, branch["effect"]
+        return True, None
+
     def profile(self, i, e):
         j = self.other(i)
+        if "only" in e or "except" in e or "by_type" in e:
+            # Disrupt Undead tests the type before its touch attack
+            # (TemplePlus Spell135); Searing Light picks its dice by type
+            # (Spell412), a diceless choice, so it is made before the roll.
+            go, alt = self.creature_type_gate(j, e)
+            if not go:
+                if alt is not None:
+                    self.profile(i, alt)
+                return
         t = self.d[j]
         u = self.u[j]
         c = self.c[j]

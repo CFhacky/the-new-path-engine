@@ -1492,11 +1492,55 @@ def creature_card(name, *, defense, pack_name="bestiary"):
     }
     card["omitted"] += ["no " + k.capitalize() + " score (nonability)"
                         for k in sorted(creature["data"]["abilities"]) if k not in card["attributes"]]
+    kind, why = creature_type(data)
+    if kind:
+        card["type"] = kind
+    else:
+        gaps[why] += 1
+        card["omitted"].append(why)
     if resistance:
         card["resistance"] = resistance
     if immunities:
         card["effect_immunities"] = sorted(set(immunities))
     return card, gaps
+
+
+# D35E.creatureTypes (Rughalt/D35E@54b36da4 module/config.js:1225-1241) to
+# OpenTemple's MonsterCategory names (vendor/opentemple/Core/Systems/D20/
+# MonsterCategory.cs:3-20), the engine's card "type" vocabulary.
+CREATURE_TYPES = {
+    "aberration": "aberration", "animal": "animal", "construct": "construct", "dragon": "dragon",
+    "fey": "fey", "humanoid": "humanoid", "magicalBeast": "magical_beast",
+    "monstrousHumanoid": "monstrous_humanoid", "ooze": "ooze", "outsider": "outsider",
+    "plant": "plant", "undead": "undead", "vermin": "vermin", "giant": "giant",
+    "elemental": "elemental",
+}
+
+
+def creature_type(data):
+    """The card's {"type", "subtypes"} from D35E's stored totals, or (None, gap).
+
+    data.attributes.creatureType is the actor's resolved type: race item,
+    then racial-HD class, then template-HD class (module/actor/entity.js:2257,
+    2272, 2276). Upstream defaults a race without one to "humanoid" (2257);
+    that default is not copied: a record without a type has none. Subtypes are
+    data.details.type, a comma list ("Chaotic, Extraplanar, Good"; "None" for
+    none). A token that is not one word ("Evil Chaotic or Lawful", "Augmented
+    Magical Beast") is not split into guesses."""
+    stored = data["attributes"].get("creatureType")
+    if stored not in CREATURE_TYPES:
+        return None, "creature type " + str(stored)
+    text = str(data.get("details", {}).get("type") or "").strip()
+    subtypes = []
+    for token in text.split(","):
+        token = token.strip()
+        if not token or token == "None":
+            continue
+        if not token.isalpha():
+            return None, "creature subtype " + token
+        if token.lower() not in subtypes:
+            subtypes.append(token.lower())
+    return {"type": CREATURE_TYPES[stored], "subtypes": subtypes}, None
 
 
 def creature_report(name, *, defense, reviewed=False, pack_name="bestiary"):

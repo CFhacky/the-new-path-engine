@@ -354,13 +354,16 @@ Features left out of converted creatures (each creature counted once per feature
 | 16 | full attack: ranged touch special attack | 4 |
 | 17 | full attack: attack type misc | 2 |
 | 18 | attack type racialAbility | 1 |
-| 19 | full attack: more than 64 swings with one profile | 1 |
-| 20 | movement mode burrow | 1 |
-| 21 | resistance damage-healing | 1 |
-| 22 | resistance damage-repair | 1 |
-| 23 | resistance energy-divine | 1 |
-| 24 | resistance energy-negative | 1 |
-| 25 | resistance energy-positive | 1 |
+| 19 | creature subtype Augmented Magical Beast | 1 |
+| 20 | creature subtype Evil Chaotic or Lawful | 1 |
+| 21 | creature subtype Outsider (Evil | 1 |
+| 22 | full attack: more than 64 swings with one profile | 1 |
+| 23 | movement mode burrow | 1 |
+| 24 | resistance damage-healing | 1 |
+| 25 | resistance damage-repair | 1 |
+| 26 | resistance energy-divine | 1 |
+| 27 | resistance energy-negative | 1 |
+| 28 | resistance energy-positive | 1 |
 
 Converted armors-and-shields: Tower Shield.
 

@@ -205,10 +205,10 @@
    "status": "unmatched"
   },
   "epic_spell|greater ruin": {
-   "gap": "needs primitive: positive energy damage",
-   "kind": null,
+   "gap": null,
+   "kind": "energy single save",
    "row": 4030,
-   "status": "unsupported"
+   "status": "converted"
   },
   "epic_spell|greater spell resistance": {
    "gap": "needs primitive: EffectSpellResistanceIncrease",
@@ -325,10 +325,10 @@
    "status": "unmatched"
   },
   "epic_spell|ruin": {
-   "gap": "needs primitive: positive energy damage",
-   "kind": null,
+   "gap": null,
+   "kind": "energy single save",
    "row": 4056,
-   "status": "unsupported"
+   "status": "converted"
   },
   "epic_spell|safe time": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -871,7 +871,7 @@
    "status": "unmatched"
   },
   "spell|armor of darkness": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectUltravision",
    "kind": null,
    "row": 2095,
    "status": "unsupported"
@@ -1993,7 +1993,7 @@
    "status": "unmatched"
   },
   "spell|chill touch": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectTurned",
    "kind": null,
    "row": 1791,
    "status": "unsupported"
@@ -2101,10 +2101,10 @@
    "status": "unmatched"
   },
   "spell|close wounds": {
-   "gap": "condition: target creature type",
-   "kind": null,
+   "gap": null,
+   "kind": "heal",
    "row": 1849,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|cloud of bewilderment": {
    "gap": "needs primitive: persistent area of effect",
@@ -2203,7 +2203,7 @@
    "status": "unmatched"
   },
   "spell|command undead": {
-   "gap": "condition: target creature type",
+   "gap": "condition: an ability score",
    "kind": null,
    "row": 2499,
    "status": "unsupported"
@@ -2335,13 +2335,13 @@
    "status": "unsupported"
   },
   "spell|control plants": {
-   "gap": "condition: target creature type",
+   "gap": "condition: distance",
    "kind": null,
    "row": 17237,
    "status": "unsupported"
   },
   "spell|control undead": {
-   "gap": "condition: target creature type",
+   "gap": "condition: target hit dice",
    "kind": null,
    "row": 28,
    "status": "unsupported"
@@ -2497,10 +2497,10 @@
    "status": "unmatched"
   },
   "spell|crumble": {
-   "gap": "condition: target creature type",
-   "kind": null,
+   "gap": null,
+   "kind": "energy single",
    "row": 512,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|crushing despair": {
    "gap": "needs primitive: area modifier",
@@ -2857,7 +2857,7 @@
    "status": "unmatched"
   },
   "spell|deep slumber": {
-   "gap": "effects on several target groups",
+   "gap": "source: target object not resolved",
    "kind": null,
    "row": 1802,
    "status": "unsupported"
@@ -3265,10 +3265,10 @@
    "status": "unmatched"
   },
   "spell|disrupt undead": {
-   "gap": "condition: target creature type",
-   "kind": null,
+   "gap": null,
+   "kind": "ranged touch",
    "row": 3675,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|disrupt undead, greater": {
    "gap": "effects on several target groups",
@@ -3385,7 +3385,7 @@
    "status": "unmatched"
   },
   "spell|dominate animal": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectCutsceneDominated",
    "kind": null,
    "row": 43,
    "status": "unsupported"
@@ -3517,13 +3517,13 @@
    "status": "unmatched"
   },
   "spell|drown": {
-   "gap": "condition: target creature type",
+   "gap": "physical damage from a spell",
    "kind": null,
    "row": 437,
    "status": "unsupported"
   },
   "spell|drown, mass": {
-   "gap": "condition: target creature type",
+   "gap": "physical damage from a spell",
    "kind": null,
    "row": 3182,
    "status": "unsupported"
@@ -3703,13 +3703,13 @@
    "status": "unmatched"
   },
   "spell|energy drain": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectTemporaryHitpoints",
    "kind": null,
    "row": 51,
    "status": "unsupported"
   },
   "spell|energy ebb": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectTemporaryHitpoints",
    "kind": null,
    "row": 2863,
    "status": "unsupported"
@@ -3745,7 +3745,7 @@
    "status": "unmatched"
   },
   "spell|enervation": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectTemporaryHitpoints",
    "kind": null,
    "row": 52,
    "status": "unsupported"
@@ -4327,10 +4327,10 @@
    "status": "unmatched"
   },
   "spell|flare": {
-   "gap": "condition: target creature type",
-   "kind": null,
+   "gap": null,
+   "kind": "debuff",
    "row": 416,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|flashburst": {
    "gap": "source: effect not resolved",
@@ -4927,7 +4927,7 @@
    "status": "unmatched"
   },
   "spell|halt undead": {
-   "gap": "condition: target creature type",
+   "gap": "condition: disjunctive condition",
    "kind": null,
    "row": 3434,
    "status": "unsupported"
@@ -5035,10 +5035,10 @@
    "status": "unmatched"
   },
   "spell|healing circle": {
-   "gap": "condition: target creature type",
-   "kind": null,
+   "gap": null,
+   "kind": "energy burst save",
    "row": 80,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|healing lorecall": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -5095,7 +5095,7 @@
    "status": "unmatched"
   },
   "spell|heart ripper": {
-   "gap": "condition: target creature type",
+   "gap": "condition: target hit dice",
    "kind": null,
    "row": 3666,
    "status": "unsupported"
@@ -5233,7 +5233,7 @@
    "status": "unmatched"
   },
   "spell|hold animal": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectParalyze",
    "kind": null,
    "row": 81,
    "status": "unsupported"
@@ -6043,7 +6043,7 @@
    "status": "unmatched"
   },
   "spell|life bolt": {
-   "gap": "condition: target creature type",
+   "gap": "effect on the caster as well as the enemy",
    "kind": null,
    "row": 3667,
    "status": "unsupported"
@@ -7051,7 +7051,7 @@
    "status": "unmatched"
   },
   "spell|night\u2019s caress": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectFrightened",
    "kind": null,
    "row": 2864,
    "status": "unsupported"
@@ -7471,19 +7471,19 @@
    "status": "unsupported"
   },
   "spell|planar binding": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectParalyze",
    "kind": null,
    "row": 128,
    "status": "unsupported"
   },
   "spell|planar binding, greater": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectParalyze",
    "kind": null,
    "row": 69,
    "status": "unsupported"
   },
   "spell|planar binding, lesser": {
-   "gap": "condition: target creature type",
+   "gap": "needs primitive: EffectParalyze",
    "kind": null,
    "row": 96,
    "status": "unsupported"
@@ -9211,7 +9211,7 @@
    "status": "unmatched"
   },
   "spell|slashing darkness": {
-   "gap": "condition: target creature type",
+   "gap": "healing an enemy",
    "kind": null,
    "row": 3164,
    "status": "unsupported"
@@ -9223,7 +9223,7 @@
    "status": "unsupported"
   },
   "spell|sleep": {
-   "gap": "effects on several target groups",
+   "gap": "source: target object not resolved",
    "kind": null,
    "row": 165,
    "status": "unsupported"
@@ -11359,7 +11359,7 @@
    "status": "unsupported"
   },
   "spell|whirling blade": {
-   "gap": "condition: unknown",
+   "gap": "condition: target creature type",
    "kind": null,
    "row": 3683,
    "status": "unsupported"

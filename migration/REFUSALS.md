@@ -578,12 +578,37 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 | `disarm_contest` | `disarm size` | 1 | no |
 | `sheet_tumble` | `Tumble total other than a whole number` | 1 | no |
 
+### creature-type-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_creature_type (abilities.py:500, 'invalid creature type'), the match lists (abilities.py:522, 'invalid creature type match'), and validate_type_filters (abilities.py:627-651: filters on guard/summon/dismiss/disarm, by_type list, branch effect, branch kind and placement). A card without a type is a rule outcome, not this class: both engines reject 'creature type filter needs the target's creature type'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `by_type on {name}` | 2 | no |
+| `creature_type_gate` | `card creature type` | 1 | no |
+| `creature_type_gate` | `creature type match {key}` | 1 | no |
+| `creature_type_gate` | `by_type branches` | 1 | no |
+| `creature_type_gate` | `by_type branch` | 2 | no |
+| `base_effect` | `creature type filter on {op}` | 1 | no |
+
+### by-type-cone
+
+Scope: **M2 explicit refusal**.
+
+abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `cone` | `by_type on a cone` | 1 | no |
+
 ## Totals
 
-Sites: 249.
+Sites: 258.
 
 - M2 port: 1
-- M2 explicit refusal: 15
-- input guard: 221
+- M2 explicit refusal: 16
+- input guard: 229
 - per value: 5
 - reference failure: 7

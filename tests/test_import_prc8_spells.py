@@ -120,6 +120,20 @@ class Extraction(unittest.TestCase):
         self.assertEqual(json.loads(p.INDEX.read_text(encoding="utf8")), p.build_index())
 
 
+# Creature types for the type-filtered spells (migration/CREATURE_TYPES.md).
+# The hobgoblin is "Medium Humanoid (Goblinoid)" (MM1 p.154, the control
+# sheet's source); the evoker is a constructed human. On odd seeds the target
+# is an undead fixture so the undead-only and by_type branches run too.
+EVOKER_TYPE = {"type": "humanoid", "subtypes": ["human"]}
+HOB_TYPE = {"type": "humanoid", "subtypes": ["goblinoid"]}
+UNDEAD_FIXTURE = {"type": "undead", "subtypes": []}
+
+
+def set_types(state, seed):
+    state["sheets"][0]["card"]["type"] = dict(EVOKER_TYPE)
+    state["sheets"][1]["card"]["type"] = dict(UNDEAD_FIXTURE if seed % 2 else HOB_TYPE)
+
+
 def duel(sheet, seed, label=None, receipt=None):
     report = characters.compile_files([sheet])
     assert report["ready"], report["errors"]
@@ -140,6 +154,7 @@ def duel(sheet, seed, label=None, receipt=None):
     for u in state["units"]:
         u["native"]["hp"] = 60
     state["units"][0]["native"]["hp"] = 6
+    set_types(state, seed)
     return state
 
 

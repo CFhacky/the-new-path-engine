@@ -128,8 +128,12 @@ class Parsing(unittest.TestCase):
     def test_touch_gated_reflex_damage_is_refused(self):
         """Sunbeam's 4d6 Reflex half lands only on a touch hit."""
         with self.assertRaises(ot.Unsupported) as cm:
-            ot.analyse(ot.rule_key("Sunbeam"))
+            ot.compile_spell("Sunbeam", 15, spell_level=7, concentration=5,
+                             cost={"slot1": 1}, dc=20)
         self.assertEqual(cm.exception.tag, "touch attack with a saving throw")
+        # Each creature-type arm (undead, plant, ooze, other) hits the same gap.
+        plans = ot.analyse(ot.rule_key("Sunbeam"))["plans"]
+        self.assertTrue(all(isinstance(plan, ot.Unsupported) for _, plan in plans))
 
     def test_cosmetic_handlers_are_not_gaps(self):
         """sp-Shield's TakingDamage callback only spawns a particle effect."""
@@ -248,6 +252,20 @@ class Conversion(unittest.TestCase):
         self.assertEqual(ours["effects"], theirs["effects"])
 
 
+# Creature types for the type-filtered spells (migration/CREATURE_TYPES.md).
+# The hobgoblin is "Medium Humanoid (Goblinoid)" (MM1 p.154, the control
+# sheet's source); the evoker is a constructed human. On odd seeds the target
+# is an undead fixture so the undead-only and by_type branches run too.
+EVOKER_TYPE = {"type": "humanoid", "subtypes": ["human"]}
+HOB_TYPE = {"type": "humanoid", "subtypes": ["goblinoid"]}
+UNDEAD_FIXTURE = {"type": "undead", "subtypes": []}
+
+
+def set_types(state, seed):
+    state["sheets"][0]["card"]["type"] = dict(EVOKER_TYPE)
+    state["sheets"][1]["card"]["type"] = dict(UNDEAD_FIXTURE if seed % 2 else HOB_TYPE)
+
+
 def duel(sheet, seed):
     report = characters.compile_files([sheet])
     assert report["ready"], report["errors"]
@@ -264,6 +282,7 @@ def duel(sheet, seed):
     for u in state["units"]:
         u["native"]["hp"] = 60
     state["units"][0]["native"]["hp"] = 6
+    set_types(state, seed)
     return state
 
 

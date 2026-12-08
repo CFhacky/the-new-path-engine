@@ -109,7 +109,7 @@ The tables between the generated markers come from `python scripts/importers/tem
 <!-- generated: python scripts/importers/templeplus.py --markdown -->
 | Source | Entries | Converted | Gap |
 |---|---:|---:|---:|
-| spells (tpgamefiles) | 132 | 24 | 108 |
+| spells (tpgamefiles) | 132 | 26 | 106 |
 | spells (sagenlicht) | 75 | 1 | 74 |
 | spells (co8infra) | 108 | 0 | 108 |
 | spells (kotbfixes) | 1 | 0 | 1 |
@@ -118,20 +118,20 @@ The tables between the generated markers come from `python scripts/importers/tem
 | Rank | Spell gap | Entries | Examples |
 |---:|---|---:|---|
 | 1 | source: no vendored spell metadata (range, area) | 30 | Align Weapon; Avasculate; Baleful Transposition; Electric Jolt |
-| 2 | needs primitive: creature-type target restriction | 27 | Bolt of Glory; Clutch of Orcus; Cure Light Wounds; Cure Moderate Wounds |
-| 3 | needs primitive: several chosen targets (Multi) | 23 | Aid, Mass; Align Weapon Mass; Arc Arch Hail of Arrows; Bard Fascinate |
-| 4 | idiom: spell object from game.obj_create.d20_status_init | 18 | Acid Fog; Acid Fog; Anarchic Storm; Axiomatic Storm |
-| 5 | idiom: reads a data file (summon tables) | 18 | Summon Monster I; Summon Monster II; Summon Monster III; Summon Monster IV |
-| 6 | needs primitive: equipped item check | 14 | Banishment; Bless Weapon Swift; Brambles; Checkmates Light |
-| 7 | needs cast parameter: radial menu choice | 12 | Blindness Deafness; Command; Demonhide; Energized Shield, Lesser |
-| 8 | idiom: dice.roll | 7 | Demon Dirge; Devil Blight; Goodberry; Love's Lament |
-| 9 | needs primitive: buff on allies in an area | 6 | Blessed Aim; Conviction Mass; Delay Poison; Divine Protection |
-| 10 | idiom: area without radius | 6 | Grease; Invisibility Sphere; Quench; Spike Stones |
-| 11 | casting time free action | 6 | Death Attack; Greater Mirror Image; Hezrou Stench; Rhinos Rush |
-| 12 | needs primitive: condition query | 6 | Distort Speech; Hunter's Eye; Insidious Rhythm; Inspirational Boost |
-| 13 | idiom: call to CalculateTargets | 4 | Blasphemy; Dictum; Holy Word; Word of Chaos |
-| 14 | idiom: branch on not target 0.d20_query_with_data() | 4 | Magic Circle against Chaos; Magic Circle against Evil; Magic Circle against Good; Magic Circle against Law |
-| 15 | idiom: spell.caster.get_deity | 4 | Faith Healing; Hand of Divinity; Spiritual Weapon; Weapon of the Deity |
+| 2 | needs primitive: several chosen targets (Multi) | 23 | Aid, Mass; Align Weapon Mass; Arc Arch Hail of Arrows; Bard Fascinate |
+| 3 | idiom: spell object from game.obj_create.d20_status_init | 18 | Acid Fog; Acid Fog; Anarchic Storm; Axiomatic Storm |
+| 4 | idiom: reads a data file (summon tables) | 18 | Summon Monster I; Summon Monster II; Summon Monster III; Summon Monster IV |
+| 5 | needs primitive: equipped item check | 14 | Banishment; Bless Weapon Swift; Brambles; Checkmates Light |
+| 6 | needs cast parameter: radial menu choice | 12 | Blindness Deafness; Command; Demonhide; Energized Shield, Lesser |
+| 7 | idiom: target 0.spell_heal | 8 | Cure Light Wounds; Cure Moderate Wounds; Cure Serious Wounds; Inflict Critical Wounds |
+| 8 | needs primitive: buff on allies in an area | 7 | Blessed Aim; Conviction Mass; Delay Poison; Divine Protection |
+| 9 | idiom: dice.roll | 7 | Demon Dirge; Devil Blight; Goodberry; Love's Lament |
+| 10 | needs primitive: creature-type target restriction | 6 | Bolt of Glory; Dominate Person; Draconic Might; Ray of Exhaustion |
+| 11 | idiom: area without radius | 6 | Grease; Invisibility Sphere; Quench; Spike Stones |
+| 12 | casting time free action | 6 | Death Attack; Greater Mirror Image; Hezrou Stench; Rhinos Rush |
+| 13 | needs primitive: condition query | 6 | Distort Speech; Hunter's Eye; Insidious Rhythm; Inspirational Boost |
+| 14 | idiom: call to CalculateTargets | 4 | Blasphemy; Dictum; Holy Word; Word of Chaos |
+| 15 | idiom: branch on not target 0.d20_query_with_data() | 4 | Magic Circle against Chaos; Magic Circle against Evil; Magic Circle against Good; Magic Circle against Law |
 <!-- end generated -->
 
 The spells column counts each spell number under the tree its primary script comes from. A Spell Compendium spell that is in both TemplePlus and Sagenlicht counts under `tpgamefiles`.

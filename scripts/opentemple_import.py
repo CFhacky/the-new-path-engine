@@ -1271,7 +1271,10 @@ def spec_digest(names):
 # --------------------------------------------------------------------------
 
 DAMAGE_TYPES = {"Fire": "fire", "Cold": "cold", "Electricity": "electricity", "Acid": "acid",
-                "Sonic": "sonic", "Force": "force"}
+                "Sonic": "sonic", "Force": "force",
+                # Core/Systems/D20/DamageType.cs:22,25: the engine's
+                # "positive" and "negative" energy kinds.
+                "PositiveEnergy": "positive", "NegativeEnergy": "negative"}
 SAVE_TYPES = {"reflex": "ref", "fortitude": "fort", "will": "will"}
 DAMAGE_ACTIONS = {"ReflexSaveAndDamage", "DealSpellDamage", "DealReducedSpellDamage"}
 
@@ -1340,16 +1343,53 @@ def analyse(key):
         raise Unsupported("death effect")
     if not acts:
         raise Unsupported(NO_EFFECT)
-    undead = [a for a in acts if any(lab[0] == "category" and "undead" in lab[1].split("/")
-                                     and v for lab, v in a["path"])]
-    for a in undead:
-        cats = next(lab[1] for lab, v in a["path"] if lab[0] == "category" and v)
-        omitted.append(cats.replace("/", " or ") + " branch")
-    acts = [a for a in acts if a not in undead]
+    kinds = []
     for a in acts:
         for lab, _ in a["path"]:
-            if lab[0] == "category" and "undead" not in lab[1].split("/"):
-                raise Unsupported("creature type condition", lab[1])
+            if lab[0] == "category":
+                kinds += [k for k in lab[1].split("/") if k not in kinds]
+    if not kinds:
+        return analyse_acts(acts, w, omitted)
+    # IsMonsterCategory (ScriptExtensions.cs:1048-1058) is an exact match of
+    # the creature's category; "undead/plant/ooze" is any of them (Sunburst.cs:60).
+    # Each named category, and every other one, is read on its own; the
+    # engine's only / except / by_type join them (compile_spell).
+    # The reading before the engine had creature types: the undead branches
+    # left out (listed under omitted), any other category a gap. It stands
+    # when the branches cannot be joined (plan), so nothing converted before
+    # is lost: Cure Light Wounds heals the caster and harms an undead target.
+    kept = [a for a in acts if not any(lab[0] == "category" and "undead" in lab[1].split("/")
+                                       and v for lab, v in a["path"])]
+    notes = [next(lab[1] for lab, v in a["path"] if lab[0] == "category" and v).replace("/", " or ")
+             + " branch" for a in acts if a not in kept]
+    try:
+        for a in kept:
+            for lab, _ in a["path"]:
+                if lab[0] == "category" and "undead" not in lab[1].split("/"):
+                    raise Unsupported("creature type condition", lab[1])
+        if not kept:
+            raise Unsupported(NO_EFFECT)
+        legacy = analyse_acts([dict(a, path=[(lab, v) for lab, v in a["path"] if lab[0] != "category"])
+                               for a in kept], w, list(omitted) + notes)
+    except Unsupported as exc:
+        legacy = exc
+    plans = []
+    for kind in kinds + [None]:
+        sub = [dict(a, path=[(lab, v) for lab, v in a["path"] if lab[0] != "category"])
+               for a in acts
+               if all((kind in lab[1].split("/")) == v for lab, v in a["path"] if lab[0] == "category")]
+        try:
+            plans.append((kind, analyse_acts(sub, w, list(omitted)) if sub else None))
+        except Unsupported as exc:
+            plans.append((kind, exc))
+    return dict(kind="by_type", plans=plans, omitted=sorted(set(omitted)), legacy=legacy)
+
+
+def analyse_acts(acts, w, omitted):
+    """analyse for the actions on one path of the creature type branches."""
+    names = {a["name"] for a in acts}
+    for a in acts:
+        for lab, _ in a["path"]:
             if lab[0] in ("cond", "loop", "touch-other"):
                 raise Unsupported("script loop" if lab[0] == "loop" else "script branch",
                                   " ".join(map(str, lab[1:]))[:80])
@@ -1551,17 +1591,41 @@ def lookup(name):
     return info
 
 
+def volley(result):
+    if result["kind"] == "buff" and len(result["conditions"]) == 1:
+        damage = condition_damage(result["conditions"][0][0])
+        if damage:
+            return dict(kind="volley", omitted=result["omitted"],
+                        source_conditions=result["conditions"], **damage)
+    return result
+
+
 def plan(name):
     """The analysis joined with its D35E rules record; raises Unsupported."""
     info = lookup(name)
     result = dict(analyse(rule_key(info["name"])))
-    if result["kind"] == "buff" and len(result["conditions"]) == 1:
-        damage = condition_damage(result["conditions"][0][0])
-        if damage:
-            result = dict(kind="volley", omitted=result["omitted"], **damage)
+    if result["kind"] == "by_type":
+        result["plans"] = [(k, volley(p) if isinstance(p, dict) else p) for k, p in result["plans"]]
+    else:
+        result = volley(result)
     meta = metadata(info["name"])
     if meta is None:
         raise Unsupported(NO_METADATA, "no SRD record for " + info["name"])
+    if result["kind"] == "by_type":
+        # Joined at the sample cast (sample_params); a branch that does not
+        # convert, or does not join, leaves the earlier reading with the
+        # reason listed under omitted.
+        level = max(5, 2 * int(meta["data"].get("level") or 0) - 1)
+        uses_attack, uses_dc = plan_needs(result)
+        try:
+            by_type_effects(info, result, meta, {}, level, attack=0 if uses_attack else None,
+                            dc=10 if uses_dc else None)
+        except Unsupported as exc:
+            legacy = result["legacy"]
+            if isinstance(legacy, Unsupported):
+                raise exc from None
+            result = volley(dict(legacy, omitted=sorted(set(
+                legacy.get("omitted", []) + ["creature type branches not joined (" + exc.tag + ")"]))))
     return info, result, meta
 
 
@@ -1570,8 +1634,123 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
     OpenTemple script. Raises Unsupported with a primitive tag for gaps."""
     info, p, meta = plan(name)
     check_contract(level, spell_level, concentration, cost)
+    rule = d35e_import.casting_rule(meta["data"], cost)
+    if p["kind"] == "by_type":
+        effects, scope, rounds, used_specs, omitted = by_type_effects(
+            info, p, meta, rule, level, attack=attack, dc=dc)
+    else:
+        effects, scope, rounds, used_specs, omitted = encode(info, p, meta, rule, level,
+                                                             attack=attack, dc=dc)
+    rule["effects"] = effects
+    receipt = dict(
+        name=info["name"],
+        level=level,
+        rounds=rounds,
+        source=SOURCE + info["file"] + "@" + upstream()["commit"][:12],
+        sha256=script_digest(info, used_specs),
+        activation="spell",
+        spell_level=spell_level,
+        concentration=concentration,
+        scope=scope,
+        spell_id=info["id"],
+        rules=dict(source=d35e_import.SOURCE + "spells.db@" + d35e_import.upstream()["commit"][:12],
+                   name=meta["name"], sha256=d35e_import.record_digest(meta)),
+    )
+    if used_specs:
+        receipt["conditions"] = [f"{n} ({specs()[n]['file']}:{specs()[n]['line']})"
+                                 for n in used_specs]
+    if omitted:
+        receipt["omitted"] = sorted(set(omitted))
+    return rule, receipt
+
+
+# Keys an area carries that a by_type branch, which replaces the effect on one
+# target already chosen, does not (abilities.validate_type_filters).
+PLACEMENT = ("radius", "center", "secondary", "limit")
+
+
+def plan_needs(p):
+    """(uses an attack bonus, uses a save DC) of one analysis."""
+    if p["kind"] == "by_type":
+        parts = [plan_needs(x) for _, x in p["plans"] if isinstance(x, dict)]
+        return any(a for a, _ in parts), any(d for _, d in parts)
+    return p["kind"] == "touch", p["kind"] == "energy" and bool(p["save"])
+
+
+def by_type_effects(info, p, meta, rule, level, *, attack, dc):
+    """One effect joining the creature type branches: the branch for every
+    other type is the effect, a named type that does nothing is ``except``,
+    one that does something else is a ``by_type`` replacement; with nothing
+    for other types, ``only`` the named types are affected."""
+    uses_attack, uses_dc = plan_needs(p)
+    if attack is not None and not uses_attack:
+        raise ValueError("this spell does not use an attack bonus")
+    if dc is not None and not uses_dc:
+        raise ValueError("this spell does not accept a save DC")
+    out, omitted, used = {}, list(p["omitted"]), []
+    rounds, scope, extras = 0, None, {}
+    for kind, sub in p["plans"]:
+        if isinstance(sub, Unsupported):
+            raise sub
+        if sub is None:
+            out[kind] = []
+            continue
+        local = {}
+        a, d = plan_needs(sub)
+        effects, sc, r, specs_, om = encode(info, sub, meta, local, level,
+                                            attack=attack if a else None, dc=dc if d else None)
+        out[kind] = effects
+        used += [n for n in specs_ if n not in used]
+        omitted += om
+        rounds = max(rounds, r)
+        extras[kind] = (local, sc)
+    base = out[None]
+    names = [k for k, _ in p["plans"] if k is not None]
+    branches, excluded = [], []
+    for kind in names:
+        if out[kind] == base:
+            continue
+        if not out[kind]:
+            excluded.append(kind)
+        else:
+            branches.append((kind, out[kind]))
+    for effects in [base] + [e for _, e in branches]:
+        if len(effects) > 1:
+            raise Unsupported("several effects under a creature type branch")
+    if base:
+        effect = dict(base[0])
+        local, scope = extras[None]
+        if excluded:
+            effect["except"] = dict(types=sorted(set(excluded)))
+    else:
+        if not branches:
+            raise Unsupported(NO_EFFECT)
+        first, effects = branches.pop(0)
+        effect = dict(effects[0])
+        local, scope = extras[first]
+        effect["only"] = dict(types=sorted({first} | {k for k, _ in branches}))
+        branches = [(k, e) for k, e in branches if e[0] != effects[0]]
+    alts = []
+    for kind, effects in branches:
+        alt = dict(effects[0])
+        if (alt["op"] == "profile") != (effect["op"] == "profile") or (
+                alt.get("target") != effect.get("target")):
+            raise Unsupported("creature type branch between unlike effects", kind)
+        if "cone" in effect:
+            raise Unsupported("creature type branch on a cone")
+        for k in PLACEMENT:
+            alt.pop(k, None)
+        alts.append(dict(types=[kind], effect=alt))
+    if alts:
+        effect["by_type"] = alts
+    rule.update(local)
+    return [effect], scope + " (by creature type)", rounds, used, omitted
+
+
+def encode(info, p, meta, rule, level, *, attack, dc):
+    """Effects for one analysis: (effects, scope, rounds, condition specs
+    used, omitted)."""
     data = meta["data"]
-    rule = d35e_import.casting_rule(data, cost)
     template = data.get("measureTemplate") or {}
     shape, size = template.get("type") or "", template.get("size")
     reach = d35e_import.spell_range(data, level)
@@ -1655,7 +1834,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         rule["needs_sight"] = True
         scope = "all missiles to one visible enemy"
         effects = [effect]
-        used_specs = [n for n, _ in analyse(rule_key(info["name"]))["conditions"]]
+        used_specs = [n for n, _ in p["source_conditions"]]
     elif kind == "heal":
         if dc is not None:
             raise ValueError("this spell does not accept a save DC")
@@ -1682,27 +1861,7 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
             raise Unsupported("instantaneous buff")
         omitted += more
         scope = "caster only (touch buffs applied to the caster)"
-    rule["effects"] = effects
-    receipt = dict(
-        name=info["name"],
-        level=level,
-        rounds=rounds,
-        source=SOURCE + info["file"] + "@" + upstream()["commit"][:12],
-        sha256=script_digest(info, used_specs),
-        activation="spell",
-        spell_level=spell_level,
-        concentration=concentration,
-        scope=scope,
-        spell_id=info["id"],
-        rules=dict(source=d35e_import.SOURCE + "spells.db@" + d35e_import.upstream()["commit"][:12],
-                   name=meta["name"], sha256=d35e_import.record_digest(meta)),
-    )
-    if used_specs:
-        receipt["conditions"] = [f"{n} ({specs()[n]['file']}:{specs()[n]['line']})"
-                                 for n in used_specs]
-    if omitted:
-        receipt["omitted"] = sorted(set(omitted))
-    return rule, receipt
+    return effects, scope, rounds, used_specs, omitted
 
 
 def script_digest(info, spec_names=()):
@@ -1802,9 +1961,10 @@ def sample_params(name, level=None):
     level = level or max(5, 2 * spell_level - 1)
     params = dict(level=level, spell_level=spell_level, concentration=level + 3,
                   cost={"slot1": 1})
-    if p["kind"] == "touch":
+    uses_attack, uses_dc = plan_needs(p)
+    if uses_attack:
         params["attack"] = level // 2 + 2
-    if p["kind"] == "energy" and p["save"]:
+    if uses_dc:
         params["dc"] = 13 + spell_level
     return params
 

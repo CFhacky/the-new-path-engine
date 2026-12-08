@@ -233,6 +233,18 @@
    "match": "^(?:Tumble\\ total\\ other\\ than\\ a\\ whole\\ number|disarm\\ effect|disarm\\ profile|disarm\\ size|disarm\\ without\\ an\\ opponent|effect\\ save\\ record|effect\\ without\\ an\\ op|energy\\ packets|energy\\ without\\ a\\ kind|form\\ declaration\\ other\\ than\\ a\\ name|grapple\\ bonus|grapple\\ hold|hold\\ recharge|modifier\\ group|non\\-scalar\\ window\\ choice|profile\\ dice|profile\\ key\\ \\{key\\}|profile\\ offsets|profile\\ scale|profile\\ without\\ a\\ target|purge\\ without\\ a\\ matching\\ condition|release\\ without\\ a\\ hold|restore\\ without\\ a\\ pool|spell\\ resistance|spell\\ resistance\\ check|spell\\ resistance\\ without\\ a\\ caster\\ level|summoning\\ without\\ a\\ spell\\ record|trip\\ follow\\-up|unhashable\\ Ready\\ trigger|unit\\ record|value\\ on\\ \\{op\\}\\ effect|value\\ other\\ than\\ an\\ int\\ or\\ dice|\\{op\\}\\ bonus|\\{op\\}\\ effect\\ without\\ a\\ target|\\{op\\}\\ record)$",
    "scope": "input guard",
    "reference": "Records the turn reads while resolving (effects, profiles, holds, Ready triggers, values) in a shape the reference never writes. A malformed record stops the turn instead of being misread."
+  },
+  {
+   "id": "creature-type-shapes",
+   "match": "^(?:card\\ creature\\ type|creature\\ type\\ match\\ \\{key\\}|by_type\\ branches|by_type\\ branch|by_type\\ on\\ \\{name\\}|creature\\ type\\ filter\\ on\\ \\{op\\})$",
+   "scope": "input guard",
+   "reference": "Shapes abilities.py validation rejects before a fight: validate_creature_type (abilities.py:500, 'invalid creature type'), the match lists (abilities.py:522, 'invalid creature type match'), and validate_type_filters (abilities.py:627-651: filters on guard/summon/dismiss/disarm, by_type list, branch effect, branch kind and placement). A card without a type is a rule outcome, not this class: both engines reject 'creature type filter needs the target's creature type'."
+  },
+  {
+   "id": "by-type-cone",
+   "match": "^by_type\\ on\\ a\\ cone$",
+   "scope": "M2 explicit refusal",
+   "reference": "abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run."
   }
  ]
 }

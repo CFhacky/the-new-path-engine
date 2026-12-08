@@ -67,6 +67,52 @@ fn dodge_override(v: &Value) -> bool {
             && o.get("label").and_then(Value::as_str).is_some_and(|l| !l.trim().is_empty())
     })
 }
+/// abilities.CREATURE_TYPES: OpenTemple MonsterCategory.cs:3-20.
+const CREATURE_TYPES: &[&str] = &[
+    "aberration", "animal", "beast", "construct", "dragon", "elemental", "fey", "giant", "humanoid",
+    "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
+];
+const TYPE_FILTERS: [&str; 3] = ["only", "except", "by_type"];
+
+/// abilities.SUBTYPE: a lower-case snake name.
+fn subtype_name(v: &Value) -> bool {
+    v.as_str().is_some_and(|s| {
+        s.chars().next().is_some_and(|c| c.is_ascii_lowercase())
+            && s.chars().all(|c| c.is_ascii_lowercase() || c == '_')
+    })
+}
+
+/// abilities.validate_creature_type.
+fn creature_type(v: &Value) -> bool {
+    let Some(m) = v.as_object() else { return false };
+    let Some(subs) = m.get("subtypes").and_then(Value::as_array) else { return false };
+    let mut seen: Vec<&str> = subs.iter().filter_map(Value::as_str).collect();
+    seen.sort_unstable();
+    seen.dedup();
+    m.len() == 2
+        && m.get("type").and_then(Value::as_str).is_some_and(|t| CREATURE_TYPES.contains(&t))
+        && subs.iter().all(subtype_name)
+        && seen.len() == subs.len()
+}
+
+/// abilities.validate_type_match.
+fn type_match_shape(v: &Value) -> bool {
+    let Some(m) = v.as_object() else { return false };
+    let list = |k: &str| m.get(k).map_or(Some(&[][..]), |x| x.as_array().map(Vec::as_slice));
+    let (Some(types), Some(subs)) = (list("types"), list("subtypes")) else { return false };
+    m.keys().all(|k| k == "types" || k == "subtypes")
+        && !(types.is_empty() && subs.is_empty())
+        && types.iter().all(|t| t.as_str().is_some_and(|t| CREATURE_TYPES.contains(&t)))
+        && subs.iter().all(subtype_name)
+}
+
+/// abilities.type_matches: the type is listed, or any subtype is.
+fn type_matches(record: &Value, m: &Value) -> bool {
+    let listed = |k: &str, x: &Value| m.get(k).and_then(Value::as_array).is_some_and(|l| l.contains(x));
+    listed("types", &record["type"])
+        || record["subtypes"].as_array().is_some_and(|s| s.iter().any(|x| listed("subtypes", x)))
+}
+
 fn reject<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Rejected(why.into()))
 }
@@ -131,6 +177,8 @@ const CARD_KEYS: &[&str] = &[
     "policy", "forms", "initial_form",
     // Copied into the native record by roster.start (abilities.unit).
     "traits",
+    // abilities.validate_creature_type; read by the only/except/by_type gate.
+    "type",
 ];
 const UNIT_KEYS: &[&str] = &[
     "prone",
@@ -204,6 +252,7 @@ const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
     "requires_limb", "riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
+    "only", "except", "by_type",
     "op",
     "accuracy",
     "dice",
@@ -1928,6 +1977,7 @@ impl Turn {
             && card.get("classes").map_or(true, ints)
             && card.get("warblade_features").map_or(true, strings)
             && card.get("effect_immunities").map_or(true, strings)
+            && card.get("type").map_or(true, creature_type)
             && card.get("natural_limits").map_or(true, Value::is_boolean)
             && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
@@ -2167,6 +2217,20 @@ impl Turn {
                     Some(Value::Array(subs)) => queue.extend(subs.iter().map(|s| (s, depth + 1))),
                     Some(_) => return unsupported(format!("{k} on {name}")),
                 }
+            }
+            // abilities.validate_type_filters: a profile's by_type branches
+            // are profiles, checked like the list's own.
+            match e.get("by_type") {
+                None => {}
+                Some(Value::Array(branches)) => {
+                    for b in branches {
+                        match b.get("effect") {
+                            Some(alt) if alt.get("op") == Some(&json!("profile")) => queue.push((alt, depth + 1)),
+                            _ => return unsupported(format!("by_type on {name}")),
+                        }
+                    }
+                }
+                Some(_) => return unsupported(format!("by_type on {name}")),
             }
             if !e
                 .get("nonlethal_packets")
@@ -5951,6 +6015,10 @@ impl Turn {
     /// but the caster (allies too) inside the cone in turn order, one damage
     /// roll for them all, then the ordinary effect against each.
     fn cone(&mut self, i: usize, e: &Value) -> R<()> {
+        // abilities.validate_type_filters: one roll covers every target.
+        if e.get("by_type").is_some() {
+            return unsupported("by_type on a cone");
+        }
         let Some(aim) = self.other(i) else {
             return unsupported("cone without an aim");
         };
@@ -5989,6 +6057,55 @@ impl Turn {
         }
         self.pair = old;
         Ok(())
+    }
+
+    /// abilities.Turn.creature_type_gate: None to go on, Some(None) when
+    /// creature j is unaffected, Some(Some(effect)) for a by_type branch.
+    fn creature_type_gate(&mut self, j: usize, e: &Value, profile: bool) -> R<Option<Option<Value>>> {
+        let record = self.sheets[j]["card"].get("type").cloned();
+        let Some(record) = record else {
+            return reject("creature type filter needs the target's creature type");
+        };
+        if !creature_type(&record) {
+            return unsupported("card creature type");
+        }
+        for key in ["only", "except"] {
+            if let Some(m) = e.get(key) {
+                if !type_match_shape(m) {
+                    return unsupported(format!("creature type match {key}"));
+                }
+                if type_matches(&record, m) != (key == "only") {
+                    self.event(json!({"actor": j, "unaffected": key}));
+                    return Ok(Some(None));
+                }
+            }
+        }
+        let Some(branches) = e.get("by_type") else {
+            return Ok(None);
+        };
+        let Some(branches) = branches.as_array().filter(|b| !b.is_empty()) else {
+            return unsupported("by_type branches");
+        };
+        for (n, branch) in branches.iter().enumerate() {
+            let Some(alt) = branch.get("effect").filter(|a| a.is_object()) else {
+                return unsupported("by_type branch");
+            };
+            let mut shape = branch.clone();
+            shape.as_object_mut().expect("branch record").remove("effect");
+            if !type_match_shape(&shape)
+                || alt.get("op").and_then(Value::as_str).map_or(true, |o| {
+                    (o == "profile") != profile || matches!(o, "guard" | "summon" | "dismiss" | "disarm" | "dream_call")
+                })
+                || ["radius", "cone", "reflect_tag", "only", "except", "by_type"].iter().any(|k| alt.get(*k).is_some())
+            {
+                return unsupported("by_type branch");
+            }
+            if type_matches(&record, &shape) {
+                self.event(json!({"actor": j, "by_type": n}));
+                return Ok(Some(Some(alt.clone())));
+            }
+        }
+        Ok(None)
     }
 
     /// abilities.Turn.effect: the target, reflection, immunity, spell
@@ -6031,6 +6148,22 @@ impl Turn {
         if immune {
             self.event(json!({"actor": j, "immune": tag}));
             return Ok(());
+        }
+        if op != "profile" && TYPE_FILTERS.iter().any(|k| e.get(*k).is_some()) {
+            // abilities.Turn.effect: the target's creature type, before spell
+            // resistance and the save; an unaffected target draws no dice.
+            // A profile is gated in profile.
+            if matches!(op.as_str(), "guard" | "summon" | "dismiss" | "disarm") {
+                return unsupported(format!("creature type filter on {op}"));
+            }
+            match self.creature_type_gate(j, e, false)? {
+                None => {}
+                Some(None) => return Ok(()),
+                Some(Some(mut alt)) => {
+                    alt["target"] = e.get("target").cloned().unwrap_or(json!("self"));
+                    return self.effect(i, &alt);
+                }
+            }
         }
         match op.as_str() {
             "inspect_resistance" => {
@@ -6767,6 +6900,14 @@ impl Turn {
         self.end_ordinary_invisibility(i, "attack");
         if self.dream(i)["engaged"] != json!(true) && self.dream_rounds(i, j) >= 3 {
             self.set_dream(i, "active", json!(false));
+        }
+        if TYPE_FILTERS.iter().any(|k| e.get(*k).is_some()) {
+            // abilities.Turn.profile: the opponent's creature type first.
+            match self.creature_type_gate(j, e, true)? {
+                None => {}
+                Some(None) => return Ok(()),
+                Some(Some(alt)) => return self.profile(i, &alt, opportunity),
+            }
         }
         if e.get("requires_limb").is_some_and(|l| !l.is_null() && self.crippled(i, l)) {
             return Ok(());
