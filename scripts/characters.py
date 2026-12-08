@@ -363,6 +363,14 @@ DUEL_ONLY = {
 PRE_RULING = ("checkpoint from the duel resolver (abilities.start): since the owner "
               "ruling of 8 December 2026 the two-actor loop runs on the roster; "
               "regenerate it with `characters.py start`")
+# Flagged, not refused, pending the owner: when both sides go down in one turn
+# the duel resolver (abilities.Turn.done) gave the fight to the second sheet,
+# while the roster (roster.Turn.done) records "draw". run keeps the roster's
+# record and counts every such fight under ``mutual_knockouts`` so a summary
+# never moves them from the second sheet's column to the draw column silently.
+MUTUAL_KNOCKOUT = ("mutual knockout: both sides went down in one turn; the roster records "
+                   "a draw where the duel resolver gave the fight to the second sheet "
+                   "(sheet 1); still with the owner, see migration/GM_RULINGS_REQUIRED.md")
 PYTHON_HELP = "rollback: run the Python roster resolver instead of the kernel turn"
 
 
@@ -429,6 +437,7 @@ def run_pair(reports, seed, count, rounds, goal=0, python=False):
     uses = Counter()
     openings = Counter()
     changed_wins = Counter()
+    mutual = 0
     log = []
     with nullcontext() if python else kernel_bridge.session():
         for each in range(seed, seed + count):
@@ -463,6 +472,9 @@ def run_pair(reports, seed, count, rounds, goal=0, python=False):
             for key in changed:
                 changed_wins[key + " winner " + str(state["winner"])] += 1
             counts["draw" if state["winner"] is None else str(state["winner"])] += 1
+            # A round-limit draw leaves winner None; only roster.Turn.done
+            # writes "draw", when no side is left standing.
+            mutual += state["winner"] == "draw"
     result = dict(
         names=[r["card"]["name"] for r in reports],
         scope=[r["card"].get("scope") for r in reports],
@@ -477,6 +489,8 @@ def run_pair(reports, seed, count, rounds, goal=0, python=False):
         results=counts,
         uses=uses,
     )
+    if mutual:
+        result.update(mutual_knockouts=mutual, pending_ruling=[MUTUAL_KNOCKOUT])
     if transitions:
         result["transitions"] = transitions
     if openings:

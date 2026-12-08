@@ -32,7 +32,10 @@ def run(source, output, modes, count, seed, python=False):
     with (output / "summary.csv").open("w", newline="", encoding="utf8") as stream:
         writer = csv.writer(stream)
         writer.writerow(
-            ["mode", "seed", "count", "Arik", "Rilvyr", "draw", "disarms", "Arik wins after disarm"]
+            ["mode", "seed", "count", "Arik", "Rilvyr", "draw", "disarms", "Arik wins after disarm",
+             # Counted in "draw" by the roster; the duel resolver gave them
+             # to Rilvyr. Pending the owner (characters.MUTUAL_KNOCKOUT).
+             "mutual knockouts (pending ruling)"]
         )
         for mode in modes:
             surface.write(output, mode)
@@ -78,6 +81,7 @@ def run(source, output, modes, count, seed, python=False):
                     *[data["results"].get(k, 0) for k in ("0", "1", "draw")],
                     data.get("openings", {}).get("1 disarmed changed", 0),
                     data.get("outcomes_after_change", {}).get("1 disarmed winner 0", 0),
+                    data.get("mutual_knockouts", 0),
                 ]
             )
             stream.flush()
