@@ -192,6 +192,9 @@ const CARD_KEYS: &[&str] = &[
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
     "type",
+    // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
+    // modifier changes (Strength and Toughness Bonus deltas).
+    "characteristics",
 ];
 const UNIT_KEYS: &[&str] = &[
     "prone",
@@ -236,6 +239,8 @@ const UNIT_KEYS: &[&str] = &[
     "dots",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
+    // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
+    "tb_dr",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -289,6 +294,7 @@ const PROFILE_KEYS: &[&str] = &[
     "ray_cl",
     "nonlethal_packets",
     "ability_terms",
+    "sb_damage",
 ];
 /// abilities.KEYS the kernel turn reads. `requires` is a sheet-time
 /// dependency that no turn reads.
@@ -348,7 +354,8 @@ const STACKING_BONUSES: &[&str] = &["untyped", "dodge", "penalty"];
 fn mod_stat(stat: &str) -> R<()> {
     let known = MOD_STATS.contains(&stat)
         || stat.strip_prefix("skill.").is_some_and(|n| n == "*" || SKILL_NAMES.contains(&n))
-        || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a));
+        || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a))
+        || characteristic_of(stat).is_some();
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
 /// abilities.ABILITIES: scores an ability modifier changes.
@@ -437,7 +444,45 @@ fn check_ability_mod(card: &Value, stat: &str) -> R<()> {
             card_hd(card)?;
         }
     }
+    if let Some(k) = characteristic_of(stat) {
+        base_characteristic(card, k)?;
+    }
     Ok(())
+}
+/// abilities.CHARACTERISTICS: WFRP 2e / 40K Roleplay d100 characteristics.
+const CHARACTERISTICS: [&str; 8] = ["ws", "bs", "s", "t", "ag", "int", "wp", "fel"];
+/// abilities.MISSING_CHARACTERISTIC.
+const MISSING_CHARACTERISTIC: &str = "missing base characteristic";
+/// abilities.characteristic_of: the characteristic a "char.<k>",
+/// "char.sb" or "char.tb" stat changes.
+fn characteristic_of(stat: &str) -> Option<&str> {
+    match stat.strip_prefix("char.")? {
+        "sb" => Some("s"),
+        "tb" => Some("t"),
+        k => CHARACTERISTICS.contains(&k).then_some(k),
+    }
+}
+/// abilities.base_characteristic: never a default.
+fn base_characteristic(card: &Value, k: &str) -> R<i64> {
+    match card.get("characteristics").and_then(|c| c.get(k)) {
+        Some(v) if is_int(v) => Ok(v.as_i64().unwrap_or(0)),
+        _ => reject(MISSING_CHARACTERISTIC),
+    }
+}
+/// abilities.characteristic_bonus_delta: the change of the tens digit
+/// (vendor/deathwatch-foundry apostate-paragon.json:134) plus the changes
+/// to the bonus itself.
+fn characteristic_bonus_delta(card: &Value, mods: &Value, k: &str) -> R<i64> {
+    let rows = |stat: String| -> Vec<&Value> {
+        mods.as_array().into_iter().flatten().filter(|m| m["stat"] == json!(stat)).collect()
+    };
+    let value = rows(format!("char.{k}"));
+    let bonus = rows(format!("char.{k}b"));
+    if value.is_empty() && bonus.is_empty() {
+        return Ok(0);
+    }
+    let base = base_characteristic(card, k)?;
+    Ok((base + mod_total(value.into_iter())).div_euclid(10) + mod_total(bonus.into_iter()) - base.div_euclid(10))
 }
 /// abilities.dex_ac_term (D35E entity.js:1991-2003).
 fn dex_ac_term(card: &Value, modifier: i64, denied: bool) -> i64 {
@@ -1819,6 +1864,9 @@ impl Turn {
             if !unit.get("con_hp").map_or(true, Value::is_i64) {
                 return unsupported("Constitution HP offset");
             }
+            if !unit.get("tb_dr").map_or(true, Value::is_i64) {
+                return unsupported("Toughness Bonus DR offset");
+            }
             // roster.Turn.begin_effects: each sustained spell still running,
             // in the order it is resumed at the caster's turn start.
             if let Some(ongoing) = unit.get("ongoing") {
@@ -2176,6 +2224,11 @@ impl Turn {
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
             && card.get("max_dex").map_or(true, is_int)
+            && card.get("characteristics").map_or(true, |c| {
+                c.as_object().is_some_and(|c| {
+                    c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
+                })
+            })
             && card.get("reactions").map_or(true, is_int)
             && card.get("per_swing_power_cap").map_or(true, int_or_null)
             && card.get("survival_pool").map_or(true, |p| p.as_str().is_some_and(|p| card["pools"].get(p).is_some()))
@@ -2496,6 +2549,9 @@ impl Turn {
                 || !e.get("multiplier").map_or(true, |m| m.as_i64().is_some_and(|m| m >= 1))
             {
                 return unsupported(format!("profile numbers on {name}"));
+            }
+            if !e.get("sb_damage").map_or(true, Value::is_boolean) {
+                return unsupported(format!("sb_damage on {name}"));
             }
             // abilities.validate_effect: ability_terms names the attack and
             // damage abilities, with whole damage halves.
@@ -2983,8 +3039,48 @@ impl Turn {
         let now = score_modifier(effective_score(card, mods, k)?);
         Ok(ability_damage(now, halves) - ability_damage(base, halves))
     }
-    /// abilities.sync_con_hp (D35E entity.js:2008-2014).
+    /// abilities.Turn.characteristic_damage: the Strength Bonus delta a
+    /// profile with sb_damage takes.
+    fn characteristic_damage(&self, i: usize, e: &Value) -> R<i64> {
+        let mods = &self.s["units"][i]["mods"];
+        let modified = mods.as_array().into_iter().flatten().any(|m| m["stat"] == json!("char.s") || m["stat"] == json!("char.sb"));
+        if !modified {
+            return Ok(0);
+        }
+        let Some(adds) = e.get("sb_damage") else {
+            return reject("missing damage characteristic");
+        };
+        if truthy(adds) { characteristic_bonus_delta(&self.sheets[i]["card"], mods, "s") } else { Ok(0) }
+    }
+    /// abilities.Turn.sync_scores: sync_con_hp, then sync_tb_dr.
     fn sync_scores(&mut self, k: usize) -> R<()> {
+        self.sync_con_hp(k)?;
+        self.sync_tb_dr(k)
+    }
+    /// abilities.sync_tb_dr: a Toughness Bonus change moves DR.
+    fn sync_tb_dr(&mut self, k: usize) -> R<()> {
+        let want = characteristic_bonus_delta(&self.sheets[k]["card"], &self.s["units"][k]["mods"], "t")?;
+        let have = self.s["units"][k].get("tb_dr").and_then(Value::as_i64).unwrap_or(0);
+        let diff = want - have;
+        if diff == 0 {
+            return Ok(());
+        }
+        let dr = self.ni(k, "dr") + diff;
+        if dr < 0 {
+            return reject("damage reduction below 0");
+        }
+        self.set_nat(k, "dr", json!(dr));
+        if let Some(u) = self.s["units"][k].as_object_mut() {
+            if want != 0 {
+                u.insert("tb_dr".into(), json!(want));
+            } else {
+                u.remove("tb_dr");
+            }
+        }
+        Ok(())
+    }
+    /// abilities.sync_con_hp (D35E entity.js:2008-2014).
+    fn sync_con_hp(&mut self, k: usize) -> R<()> {
         let want = con_hp(&self.sheets[k]["card"], &self.s["units"][k]["mods"])?;
         let have = self.s["units"][k].get("con_hp").and_then(Value::as_i64).unwrap_or(0);
         let diff = want - have;
@@ -7811,7 +7907,7 @@ impl Turn {
         };
         let expertise = self.s["units"][i].get("expertise").and_then(Value::as_i64).unwrap_or(0);
         let accuracy = e["accuracy"].as_i64().unwrap_or(0);
-        let strength_damage = if substituted { 0 } else { self.ability_damage(i, e)? };
+        let strength_damage = if substituted { 0 } else { self.ability_damage(i, e)? + self.characteristic_damage(i, e)? };
         let ability_attack = self.ability_attack(i, e)?;
         let bonus = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(
             close + accuracy - exchange - expertise + delta + self.mod_sum(i, "accuracy") + ability_attack - penalty

@@ -25,10 +25,33 @@ SKIP = (f"no private Codex export with recovered text at {m.export_path()} "
         "(set NEW_PATH_CODEX_EXPORT); book text is never in the repository")
 GAP_PREFIXES = ("needs primitive: ", "needs converter: ", "source: ", "no combat rule: ")
 FIXTURE = dict(attack=5, strength_bonus=3)  # labelled fixture wielder: attack +5, SB 3
+# Labelled fixture d100 profile for a mutant: every characteristic 41 (bonus
+# 4), so the least roll of any converted change keeps DR at or above 0.
+CHARACTERISTICS = dict.fromkeys(("ws", "bs", "s", "t", "ag", "int", "wp", "fel"), 41)
 
 
 def dumps(x):
     return json.dumps(x, sort_keys=True)
+
+
+def least_rolls(row, gains=1):
+    """The least legal roll of each characteristic change of a mutation."""
+    ranges = m.characteristic_ranges(m.parse_mutation(row), gains)
+    return {k: least for k, (least, _) in ranges.items()}
+
+
+def mutant(base, fragment):
+    """The control sheet bearing a mutation: the fixture characteristics,
+    DR 4 for the Toughness Bonus of T 41, and the sheet's own d20 attacks
+    marked as adding no Strength Bonus."""
+    sheet = copy.deepcopy(base)
+    sheet["characteristics"] = dict(CHARACTERISTICS)
+    sheet["dr"] = sheet.get("dr", 0) + 4
+    for rule in sheet["abilities"].values():
+        for e in rule.get("effects", []):
+            if e.get("op") == "profile":
+                e.setdefault("sb_damage", False)
+    return m.apply_fragment(sheet, fragment)
 
 
 def converted(kind):
@@ -51,7 +74,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 59, "wh40krp_armour": 29, "wfrp_gear": 17,
-            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 3})
+            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 31})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -73,13 +96,14 @@ class Conversion(unittest.TestCase):
                       and x["book"].startswith("Dark Heresy") and "Core" in x["book"])
         rule, receipt = m.compile_row(lasgun, **FIXTURE)
         self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=3,
-                                                multiplier=1, ranged=True, max_range=1312)])
+                                                multiplier=1, sb_damage=False, ranged=True,
+                                                max_range=1312)])
         self.assertEqual(receipt["text_source"], "recovered")
         self.assertEqual(len(receipt["sha256"]), 64)
         hand = next(x for x in m.rows() if x["name"] == "Hand Weapon")
         rule, _ = m.compile_row(hand, **FIXTURE)
         self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=3,
-                                                multiplier=1)])
+                                                multiplier=1, sb_damage=True)])
         plate = next(x for x in m.rows() if x["name"] == "Full Plate Armour")
         self.assertEqual(m.compile_row(plate)[0], {"dr": 5})
 
@@ -96,14 +120,16 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 3)
+        self.assertEqual(len(rows), 31)
         try:
             for row in rows:
-                sheet = m.apply_fragment(copy.deepcopy(base), m.compile_row(row, **FIXTURE)[0])
+                fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
+                sheet = mutant(base, fragment)
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 report = characters.compile_files([tmp])
                 self.assertTrue(report["ready"], (row["name"], report["errors"]))
-                self.assertEqual(report["card"]["dr"], sheet.get("dr", base.get("dr", 0)))
+                self.assertEqual(report["card"]["dr"], sheet["dr"])
+                self.assertEqual(set(receipt["characteristics"]), set(least_rolls(row)))
         finally:
             tmp.unlink(missing_ok=True)
 
@@ -247,12 +273,13 @@ class KernelParity(unittest.TestCase):
         count = 0
         try:
             for row in converted("mutation"):
-                fragment, _ = m.compile_row(row, **FIXTURE)
-                sheet = m.apply_fragment(copy.deepcopy(self.base), fragment)
+                fragment, _ = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
+                sheet = mutant(self.base, fragment)
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 hob = characters.compile_files([tmp])
                 self.assertTrue(hob["ready"], hob["errors"])
-                label = next(iter(fragment.get("abilities", {})), "Longsword")
+                label = next((k for k, rule in fragment.get("abilities", {}).items()
+                              if rule["time"] == "main"), "Longsword")
                 with self.subTest(mutation=row["name"], book=row["book"]):
                     logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0)
                     self.assertTrue(any(e.get("ability") == label for e in logs[0]["events"]),
@@ -260,7 +287,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 3)
+        self.assertEqual(count, 31)
 
 
 def invented(effect, fear="0"):
@@ -276,10 +303,12 @@ class MutationParser(unittest.TestCase):
         row = invented("A stubby horn of glass pokes out of the chin. You may make attacks with "
                        "this horn. A successful hit deals SB-2 Damage.")
         self.assertEqual(m.parse_mutation(row),
-                         dict(dr=0, attack=dict(strength_bonus=True, bonus=-2, per_gain=0)))
+                         dict(dr=0, attack=dict(strength_bonus=True, bonus=-2, per_gain=0),
+                              characteristics=[]))
         fragment, receipt = m.compile_row(row, **FIXTURE)
         self.assertEqual(fragment["abilities"]["Test Growth"]["effects"],
-                         [dict(op="profile", accuracy=5, dice="1d10", bonus=1, multiplier=1)])
+                         [dict(op="profile", accuracy=5, dice="1d10", bonus=1, multiplier=1,
+                               sb_damage=True)])
         self.assertEqual(receipt["kind"], "mutation")
         with self.assertRaises(ValueError):
             m.compile_row(row, **FIXTURE, gains=2)
@@ -302,8 +331,11 @@ class MutationParser(unittest.TestCase):
             "Gain 1 Armour Point to all locations.": ("1", "Fear points"),
             "You may attack with this spur. It deals SB Damage and has the Precise Quality.":
                 ("0", "critical value modifier (Precise)"),
-            "Gain +1d10% to your Agility Characteristic.": ("0", "characteristic modifier"),
-            "You gain the Natural Weapons Talent.": ("0", "Natural Weapons talent"),
+            "Increase your Attacks Characteristic by +1.": ("0", "secondary characteristic"),
+            "Permanently halve your Agility Characteristic.": ("0", "halved, averaged or set"),
+            "Gain +1d10% to your Agility Characteristic.": ("2", "Fear points"),
+            "You gain the Natural Weapons Talent. Your claws deal SB-1 Damage.":
+                ("0", "Natural Weapons talent with a stated damage"),
             "The ears turn a faint violet colour.": ("0", "descriptive"),
             "You may attack with this tongue.": ("0", "without a stated damage"),
             "Gain 1 Armour Point to all locations. You must pass a Toughness Test each dawn.":
@@ -314,6 +346,44 @@ class MutationParser(unittest.TestCase):
                 with self.assertRaises(m.Unsupported) as caught:
                     m.parse_mutation(invented(effect, fear))
                 self.assertIn(gap, caught.exception.tag)
+
+    def test_natural_weapons_talent_is_a_hand_weapon(self):
+        # vendor/wfrp2e-foundry/packs/talents.db:108 and weapons.db:18: SB damage.
+        row = invented("Talons grow from the knuckles. You gain the Natural Weapons Talent.")
+        fragment, receipt = m.compile_row(row, **FIXTURE)
+        self.assertEqual(fragment["abilities"]["Test Growth"]["effects"],
+                         [dict(op="profile", accuracy=5, dice="1d10", bonus=3, multiplier=1,
+                               sb_damage=True)])
+        self.assertIn("natural weapons cannot parry or be disarmed (Natural Weapons talent)",
+                      receipt["omitted"])
+
+    def test_characteristic_changes_take_the_sheet_roll(self):
+        row = invented("The spine hunches. Reduce your Weapon Skill, Ballistic Skill, and Strength "
+                       "Characteristics by -1d10%, and your Fellowship Characteristic by -5%. "
+                       "Gain +2d10% to your Toughness Characteristic each time you gain this "
+                       "mutation.")
+        parsed = m.parse_mutation(row)
+        self.assertEqual(m.characteristic_ranges(parsed), {
+            "ws": (-10, -1), "bs": (-10, -1), "s": (-10, -1), "fel": (-5, -5), "t": (2, 20)})
+        self.assertEqual(m.characteristic_ranges(parsed, 3)["t"], (6, 60))
+        rolls = dict(ws=-4, bs=-1, s=-10, t=13)
+        fragment, receipt = m.compile_row(row, rolls=rolls)
+        rule = fragment["abilities"]["Test Growth (characteristics)"]
+        self.assertEqual(rule["time"], "initial")
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"]],
+                         [("char.ws", -4), ("char.bs", -1), ("char.s", -10), ("char.fel", -5),
+                          ("char.t", 13)])
+        self.assertEqual(receipt["characteristics"], dict(rolls, fel=-5))
+        self.assertIn("d100 tests against the changed characteristics", receipt["omitted"])
+        fragment, _ = m.compile_row(row, rolls=dict(rolls, t=40), gains=2)
+        with self.assertRaisesRegex(ValueError, "roll for t"):
+            m.compile_row(row, rolls=dict(rolls, t=21))
+        with self.assertRaisesRegex(ValueError, "roll for ws"):
+            m.compile_row(row, rolls=dict(t=5))
+        with self.assertRaisesRegex(ValueError, "does not change"):
+            m.compile_row(row, rolls=dict(rolls, ag=3))
+        with self.assertRaisesRegex(m.Unsupported, "sign contradicts"):
+            m.parse_mutation(invented("Reduce your Agility Characteristic by +1d10%."))
 
 
 if __name__ == "__main__":

@@ -416,6 +416,8 @@ def modifier_stat(stat):
         return tail == "*" or tail in SKILL_NAMES
     if head == "check":
         return tail == "*" or tail in ABILITIES
+    if head == "char":
+        return tail in CHARACTERISTICS or tail in CHARACTERISTIC_BONUSES
     return False
 
 
@@ -502,6 +504,9 @@ def check_ability_mod(card, stat):
         if k == "con":
             hd = card.get("hd")
             require(type(hd) is int and hd >= 0, MISSING_SCORE)
+    k = characteristic_of(stat)
+    if k:
+        base_characteristic(card, k)
 
 
 def sync_con_hp(card, unit, d):
@@ -541,6 +546,69 @@ def ability_damage(modifier, halves):
     """D35E module/item/entity.js:2616-2619: floor(mod x damageMult); a
     negative modifier is never multiplied."""
     return modifier if modifier < 0 else modifier * halves // 2
+
+
+# WFRP 2e / 40K Roleplay characteristics (tests/test_wfrp_characteristics.py).
+# ``{op: mod, stat: "char.<k>", value: N}`` adds N to the d100 characteristic
+# k (a "characteristic" modifier in vendor/deathwatch-foundry, e.g.
+# src/packs-source/armor/histories/arm.json:14-17; a talent's "bonus"
+# target in vendor/wfrp2e-foundry/packs/talents.db:51, Very Strong +5 S);
+# "char.sb" / "char.tb" add to the Strength or Toughness Bonus itself. The
+# bonus is the characteristic's tens digit ("a creature with Strength 41
+# normally has a 4 Strength Bonus", vendor/deathwatch-foundry/src/
+# packs-source/enemies/chaos/apostate-paragon.json:134 and :157). The card
+# carries fused totals, as for ability scores: a WFRP profile's damage
+# already holds the base Strength Bonus and the card's DR the base Toughness
+# Bonus with its Armour Points (Wounds lost are "calculated after any
+# deductions for Toughness Bonus or Armour Points", Old World Bestiary p.112,
+# Treemen), so each moves by the change of its bonus. The other six change
+# only d100 tests, which the engine has none of.
+CHARACTERISTICS = ("ws", "bs", "s", "t", "ag", "int", "wp", "fel")
+CHARACTERISTIC_BONUSES = ("sb", "tb")
+MISSING_CHARACTERISTIC = "missing base characteristic"
+
+
+def characteristic_of(stat):
+    """The characteristic a "char.<k>" (or "char.sb"/"char.tb") stat changes."""
+    head, dot, tail = str(stat).partition(".")
+    if head != "char" or not dot:
+        return None
+    return {"sb": "s", "tb": "t"}.get(tail, tail if tail in CHARACTERISTICS else None)
+
+
+def base_characteristic(card, k):
+    value = card.get("characteristics", {}).get(k)
+    require(type(value) is int, MISSING_CHARACTERISTIC)
+    return value
+
+
+def characteristic_bonus_delta(card, mods, k):
+    """The change of the Strength (k="s") or Toughness (k="t") Bonus: the
+    tens digit of the characteristic under its modifiers plus the modifiers
+    to the bonus itself, less the base tens digit. Zero, and no base needed,
+    while neither is modified."""
+    value = [m for m in mods if m["stat"] == "char." + k]
+    bonus = [m for m in mods if m["stat"] == "char." + k + "b"]
+    if not value and not bonus:
+        return 0
+    base = base_characteristic(card, k)
+    return (base + mod_total(value)) // 10 + mod_total(bonus) - base // 10
+
+
+def sync_tb_dr(card, unit, d):
+    """A Toughness Bonus change moves the defender's DR, as a Constitution
+    change moves HP (sync_con_hp); ``tb_dr`` records the offset applied so
+    an expiry reverses it."""
+    want = characteristic_bonus_delta(card, unit["mods"], "t")
+    diff = want - unit.get("tb_dr", 0)
+    if not diff:
+        return
+    require(d.dr + diff >= 0, "damage reduction below 0")
+    d.dr += diff
+    if want:
+        unit["tb_dr"] = want
+    else:
+        unit.pop("tb_dr", None)
 
 
 DICE = re.compile(r"([1-9][0-9]?)d([1-9][0-9]{0,3})([+-][0-9]{1,5})?")
@@ -804,6 +872,7 @@ EXTRA = {
     "restore": {"pool", "value"},
     "profile": {
         "ability_terms",
+        "sb_damage",
         "contact",
         "flurry_slots",
         "power_category",
@@ -1199,6 +1268,8 @@ def validate_effect(e, pools, depth=0):
                      or type(terms.get("halves")) is int and -20 <= terms["halves"] <= 20),
                 "ability_terms names an attack and damage ability with whole damage halves",
             )
+        require(isinstance(e.get("sb_damage", False), bool),
+                "sb_damage says whether damage adds the Strength Bonus")
         amount(e["dice"])
         require(isinstance(e["dice"], str), "profile needs dice")
         integer(e.get("critical", 20), 1, 20)
@@ -1526,6 +1597,12 @@ def validate(report):
         integer(c.get("stunned_dex_loss", 0), 0)
         if "max_dex" in c:
             integer(c["max_dex"], 0)
+        if "characteristics" in c:
+            require(isinstance(c["characteristics"], dict)
+                    and set(c["characteristics"]) <= set(CHARACTERISTICS),
+                    "characteristics names WS, BS, S, T, Ag, Int, WP and Fel")
+            for value in c["characteristics"].values():
+                integer(value, 0)
         features = c.get("warblade_features", [])
         require(isinstance(features, list), "expected Warblade feature list")
         for feature in features:
@@ -2140,8 +2217,10 @@ def unit(report):
         conceded=False,
         turns=0,
     )
-    # An initial Constitution modifier moves HP before the encounter opens.
+    # An initial Constitution modifier moves HP before the encounter opens,
+    # an initial Toughness change DR.
     sync_con_hp(c, unit, base)
+    sync_tb_dr(c, unit, base)
     unit["native"] = asdict(base)
     return unit
 
@@ -2258,6 +2337,17 @@ class Turn:
 
     def sync_scores(self, i):
         sync_con_hp(self.c[i], self.u[i], self.d[i])
+        sync_tb_dr(self.c[i], self.u[i], self.d[i])
+
+    def characteristic_damage(self, i, e):
+        """The Strength Bonus delta a WFRP profile's damage takes
+        (characteristic_bonus_delta). A profile that does not say whether
+        it adds the Strength Bonus is refused while Strength is modified."""
+        mods = self.u[i]["mods"]
+        if not any(m["stat"] in ("char.s", "char.sb") for m in mods):
+            return 0
+        require("sb_damage" in e, "missing damage characteristic")
+        return characteristic_bonus_delta(self.c[i], mods, "s") if e["sb_damage"] else 0
 
     def disabled(self, i):
         return (self.d[i].incapacitated or self.mod(i, "skip") > 0
@@ -3507,7 +3597,8 @@ class Turn:
                     precise = self.feat_receipt(i, "Precise Shot")
                 except ValueError:
                     melee_penalty = 4
-            strength_damage = 0 if substituted else self.ability_damage(i, e)
+            strength_damage = (0 if substituted
+                               else self.ability_damage(i, e) + self.characteristic_damage(i, e))
             bonus = (
                 close
                 + e["accuracy"]

@@ -423,6 +423,17 @@ abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_eff
 | `new` | `Constitution HP offset` | 1 | no |
 | `check_effects` | `ability terms on {name}` | 1 | no |
 
+### wfrp-characteristics
+
+Scope: **input guard**.
+
+abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effect requires a profile's sb_damage to be a boolean when the sheet compiles (tests/test_wfrp_characteristics.py); the kernel refuses a state the reference never produces.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `Toughness Bonus DR offset` | 1 | no |
+| `check_effects` | `sb_damage on {name}` | 1 | no |
+
 ### state-shape
 
 Scope: **input guard**.
@@ -657,10 +668,10 @@ Shapes abilities.py validation rejects before a fight: validate_quick_contest (a
 
 ## Totals
 
-Sites: 275.
+Sites: 277.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 245
+- input guard: 247
 - per value: 5
 - reference failure: 8
