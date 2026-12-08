@@ -63,6 +63,18 @@
       "expected_count": 517
     },
     {
+      "id": "dnd4e_creature",
+      "systems": [
+        "D&D 4e"
+      ],
+      "scope": "labeled",
+      "harvester": "scripts/dnd4e_creature_harvest.py",
+      "json": "reference/dnd4e_creature_index.json",
+      "markdown": "reference/dnd4e_creature_index.md",
+      "entry_path": "sources[].monsters",
+      "expected_count": 64
+    },
+    {
       "id": "dnd5e_item",
       "systems": [
         "D&D 5e"

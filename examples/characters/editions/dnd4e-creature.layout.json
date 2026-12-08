@@ -1,0 +1,54 @@
+{
+ "system": "4e",
+ "source": "reference/dnd4e_creature_index.json monster rows (scripts/dnd4e_creature_harvest.py)",
+ "fields": {
+  "name": [
+   "name"
+  ],
+  "attributes.str": [
+   "str"
+  ],
+  "attributes.dex": [
+   "dex"
+  ],
+  "attributes.con": [
+   "con"
+  ],
+  "attributes.int": [
+   "int"
+  ],
+  "attributes.wis": [
+   "wis"
+  ],
+  "attributes.cha": [
+   "cha"
+  ],
+  "hp": [
+   "hp"
+  ],
+  "ac": [
+   "ac"
+  ],
+  "parameters.fe_level": [
+   "level"
+  ],
+  "parameters.fe_fortitude": [
+   "fortitude"
+  ],
+  "parameters.fe_reflex": [
+   "reflex"
+  ],
+  "parameters.fe_will": [
+   "will"
+  ],
+  "parameters.fe_initiative": [
+   "initiative"
+  ],
+  "parameters.fe_melee_bonus": [
+   "melee_bonus"
+  ],
+  "parameters.fe_melee_damage_bonus": [
+   "melee_damage_bonus"
+  ]
+ }
+}
