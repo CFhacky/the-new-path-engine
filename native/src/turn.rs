@@ -115,6 +115,8 @@ const CARD_KEYS: &[&str] = &[
     "name", "system", "status", "scope", "source", "reviewed", "hp", "max_hp", "ac", "touch",
     "dr", "sr", "defense", "initiative", "bab", "saves", "skills", "abilities", "omitted", "pools",
     "policy", "forms", "initial_form",
+    // Copied into the native record by roster.start (abilities.unit).
+    "traits",
 ];
 const UNIT_KEYS: &[&str] = &[
     "prone",
@@ -507,6 +509,20 @@ fn pysum(items: &[(f64, bool)]) -> f64 {
         f += c;
     }
     f
+}
+
+/// terrain.within_cone: a 90-degree cone from `origin` toward `aim`.
+/// `math.hypot` and `math.dist` share CPython's vector norm, so `dist` gives
+/// both lengths; the projection adds as Python's `sum` does, with a product
+/// an int only when all its coordinates are.
+fn within_cone(origin: P, aim: P, point: P, ko: [bool; 3], ka: [bool; 3], kp: [bool; 3], length: f64) -> bool {
+    let axis_length = dist(aim, origin);
+    let distance = dist(point, origin);
+    let items: Vec<(f64, bool)> = (0..3)
+        .map(|c| ((aim[c] - origin[c]) * (point[c] - origin[c]), ko[c] && ka[c] && kp[c]))
+        .collect();
+    let projection = pysum(&items);
+    axis_length > 0.0 && distance <= length && projection >= axis_length * distance / std::f64::consts::SQRT_2
 }
 
 /// roster.range_entry; `ka`, `kb`, `kc` mark the integer coordinates of
@@ -1346,19 +1362,34 @@ impl Turn {
             return unsupported(format!("card key {k}"));
         }
         if let Some(senses) = card.get("senses") {
-            // Scent only: with every creature in plain sight it locates nothing
-            // new (roster.Turn.notice and sense_sees), but it turns on the
-            // activity record.
+            // sensing.validate_senses. With every creature in plain sight (no
+            // invisibility, perception lists, planes, zones or hearing in the
+            // slice) a sense locates nothing new (roster.Turn.notice and
+            // sense_sees); it only turns on the activity record.
             let ok = senses.as_object().is_some_and(|x| {
                 x.iter().all(|(k, v)| {
-                    k == "scent"
-                        && v.as_object().is_some_and(|v| {
-                            v.keys().all(|k| k == "range" || k == "source") && v.get("range").is_some_and(Value::is_number)
-                        })
+                    let Some(v) = v.as_object() else { return false };
+                    let range = v.get("range").is_some_and(|r| r.is_number() && r.as_f64().is_some_and(|r| r >= 0.0));
+                    if !range {
+                        return false;
+                    }
+                    if ["blindsight", "blindsense", "tremorsense", "scent"].contains(&k.as_str()) {
+                        return v.keys().all(|k| ["range", "source", "hearing"].contains(&k.as_str()));
+                    }
+                    // str(source).strip(): only a string source is checked
+                    // here; anything else stays refused.
+                    let sourced = v.get("source").and_then(Value::as_str).is_some_and(|s| !s.trim().is_empty());
+                    let determines = v
+                        .get("determines")
+                        .and_then(Value::as_str)
+                        .is_some_and(|d| ["presence", "direction", "location", "sight"].contains(&d));
+                    sourced
+                        && determines
+                        && v.keys().all(|k| ["range", "source", "determines", "line_of_effect"].contains(&k.as_str()))
                 })
             });
             if !ok {
-                return unsupported("senses other than scent");
+                return unsupported("senses other than sensing.validate_senses accepts");
             }
         }
         if !card.get("sr").map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|v| v >= 0)) {
@@ -1426,6 +1457,16 @@ impl Turn {
         // attack against it is then refused where the reference would fail.
         if !card.get("touch").map_or(true, is_int) {
             return unsupported("touch AC");
+        }
+        // abilities.unit copies traits into the native record at roster.start
+        // only; the turn reads the native flags (abilities.validate shape).
+        let traits_ok = card.get("traits").map_or(true, |t| {
+            t.as_object().is_some_and(|t| {
+                t.iter().all(|(k, v)| ["no_brain", "no_head", "no_neck", "critical_immune"].contains(&k.as_str()) && v.is_boolean())
+            })
+        });
+        if !traits_ok {
+            return unsupported("native traits");
         }
         if !card.get("bab").is_some_and(Value::is_i64) {
             return unsupported("base attack bonus");
@@ -1792,8 +1833,13 @@ impl Turn {
         if !f("nonlethal").is_u64() {
             return unsupported("nonlethal damage");
         }
+        // Every read site mirrors these flags (the strike's composite
+        // critical immunity and All-Out gate, the location rerolls, the
+        // declared-stun immunity); is_mob and leader_down pass through
+        // unread. Python reads them by truthiness and the kernel as booleans,
+        // so anything but a boolean stays refused.
         for k in ["all_out", "is_mob", "no_head", "no_neck", "no_brain", "critical_immune", "leader_down"] {
-            if f(k) != json!(false) {
+            if !f(k).is_boolean() {
                 return unsupported(format!("defender {k}"));
             }
         }
@@ -2095,8 +2141,9 @@ impl Turn {
             .filter(|&j| self.present(j) && self.team(j) != self.team(k))
             .collect()
     }
-    /// roster.Turn.sees: with no terrain, senses, planes or invisibility in
-    /// the slice, every present creature is seen.
+    /// roster.Turn.sees: with no terrain, perception lists, planes or
+    /// invisibility in the slice, every present creature is seen before any
+    /// sense is consulted.
     fn sees(&self, _a: usize, _b: usize) -> bool {
         true
     }
@@ -3778,6 +3825,18 @@ impl Turn {
         }
         let effects: &[Value] = rule["effects"].as_array().map_or(&[], Vec::as_slice);
         for e in effects {
+            // roster.eligible checks a cone first, per effect; positions
+            // compare as Python lists (5 == 5.0).
+            if e.get("cone").is_some_and(truthy) {
+                let (a, b) = (&self.s["actors"][j]["position"], &self.s["actors"][k]["position"]);
+                let same = match (coords(a), coords(b)) {
+                    (Some(p), Some(q)) => p == q,
+                    _ => a == b,
+                };
+                if same {
+                    return no("cone requires a nonzero direction");
+                }
+            }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
                 Some("energy") if max_range.is_some_and(|m| distance > m) => {
@@ -4405,7 +4464,10 @@ impl Turn {
             _ => {}
         }
         if e.get("cone").is_some() {
-            return unsupported("cone effect");
+            if op != "energy" {
+                return unsupported("cone effect");
+            }
+            return self.cone(i, e);
         }
         if op == "energy" && e.get("radius").is_some() {
             return self.burst(i, e);
@@ -4459,6 +4521,50 @@ impl Turn {
             count += 1;
             if count as f64 >= limit {
                 break;
+            }
+        }
+        self.pair = old;
+        Ok(())
+    }
+
+    /// roster.Turn.cone_effect: aimed at the opponent, every present creature
+    /// but the caster (allies too) inside the cone in turn order, one damage
+    /// roll for them all, then the ordinary effect against each.
+    fn cone(&mut self, i: usize, e: &Value) -> R<()> {
+        let Some(aim) = self.other(i) else {
+            return unsupported("cone without an aim");
+        };
+        let length = match e.get("cone") {
+            Some(v) if v.is_number() => v.as_f64().unwrap_or(0.0),
+            _ => return unsupported("cone length"),
+        };
+        let where_ = |t: &Turn, k: usize| (t.pos(k), kinds(&t.s["actors"][k]["position"]));
+        let (origin, ko) = where_(self, i);
+        let (target, ka) = where_(self, aim);
+        let order: Vec<usize> = self.s["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
+            .unwrap_or_default();
+        let targets: Vec<usize> = order
+            .into_iter()
+            .filter(|&j| {
+                let (point, kp) = where_(self, j);
+                j != i && self.present(j) && within_cone(origin, target, point, ko, ka, kp, length)
+            })
+            .collect();
+        let value = self.roll_value(&e["value"])?;
+        let ids: Vec<Value> = targets.iter().map(|&j| json!(self.ids[j])).collect();
+        self.event(json!({"actor": i, "cone": e["cone"], "damage_roll": value, "targets": ids}));
+        let mut packet = e.clone();
+        packet["value"] = json!(value);
+        packet.as_object_mut().expect("effect record").remove("cone");
+        let old = self.pair;
+        for j in targets {
+            self.pair = Some((i, j));
+            let result = self.base_effect(i, &packet, "energy");
+            if result.is_err() {
+                self.pair = old;
+                return result;
             }
         }
         self.pair = old;
