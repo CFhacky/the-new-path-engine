@@ -78,10 +78,7 @@
   "gap": "out of combat: item creation",
   "prerequisites": {
    "epic": true,
-   "review": 8,
-   "skills": {
-    "Kr edge arcane)": 28
-   }
+   "review": 9
   },
   "sha256": "479835269387c18e7119f7d1c74f527d22ace0413547428906634cf0c0ac3366"
  },
@@ -135,10 +132,7 @@
   "gap": "needs primitive: favored-enemy condition",
   "prerequisites": {
    "epic": true,
-   "review": 2,
-   "skills": {
-    "Wildecness Lon": 30
-   }
+   "review": 3
   },
   "sha256": "5531b5be4037d26071b2271ef052837faba59bdb89ea453366dd73649cf3cb42"
  },
@@ -256,10 +250,7 @@
    "feats": [
     "Dodge"
    ],
-   "review": 2,
-   "skills": {
-    "Fumble": 20
-   }
+   "review": 3
   },
   "rule": {
    "cost": {
@@ -977,10 +968,9 @@
   "gap": "needs primitive: movement",
   "prerequisites": {
    "epic": true,
-   "review": 2,
+   "review": 3,
    "skills": {
-    "Search": 25,
-    "Spo": 25
+    "Search": 25
    }
   },
   "sha256": "520a66917a7c7f32e5961e8ebb55e18b37825e40f0d1de9848c6b5406792c483"
@@ -1283,10 +1273,7 @@
  "feat|Complete_Adventurer|DISGUISE SPELL": {
   "gap": "needs primitive: spellcasting or manifesting modifier",
   "prerequisites": {
-   "review": 1,
-   "skills": {
-    "Perform (any)": 9
-   }
+   "review": 2
   },
   "sha256": "4cd0fb15bfaf108f31eba8fbe5fa49827fea43c9369327395f48844a75eff216"
  },
@@ -1427,10 +1414,7 @@
  "feat|Complete_Adventurer|GREEN EAR": {
   "gap": "needs primitive: bardic music",
   "prerequisites": {
-   "review": 1,
-   "skills": {
-    "Perform (any)": 10
-   }
+   "review": 2
   },
   "sha256": "4d3694594b41308b973dbcdc48d18a2c376a5f91ef1629ae04aed41b624c5791"
  },
@@ -1679,10 +1663,7 @@
  "feat|Complete_Adventurer|SUBSONICS": {
   "gap": "needs primitive: bardic music",
   "prerequisites": {
-   "review": 1,
-   "skills": {
-    "Perform (any)": 10
-   }
+   "review": 2
   },
   "sha256": "02d0d6c717d8cd1af3fcec717fdb05525f2162a720dd61bb88165330066ae3a5"
  },
@@ -1693,9 +1674,7 @@
  "feat|Complete_Adventurer|VERSATILE PERFORMER": {
   "gap": "needs primitive: bardic music",
   "prerequisites": {
-   "skills": {
-    "Perform (any)": 5
-   }
+   "review": 1
   },
   "sha256": "a263e32dad801202fbd53617f3c581101362283aa6fcf480f04c11be4a3ce79e"
  },
@@ -2511,9 +2490,7 @@
  "feat|Complete_Champion|KNOWLEDGE DEVOTION": {
   "gap": "out of combat: item creation",
   "prerequisites": {
-   "skills": {
-    "Knowledge (any)": 5
-   }
+   "review": 1
   },
   "sha256": "e8a61b9d63ff4016212b166e535fcc0cb36635902ac0bb2742007686d669888c"
  },
@@ -3501,10 +3478,7 @@
  "feat|Complete_Mage|METAMAGIC SPELL TRIGGER": {
   "gap": "needs primitive: metamagic or metapsionic alteration",
   "prerequisites": {
-   "review": 1,
-   "skills": {
-    "Use Magic Device 15 ranks or Spellcraft": 15
-   }
+   "review": 2
   },
   "sha256": "d64c49a614a6c32ead264f2e230b161ae3a433ee6efbaa9cd224c93aa9e3ec9c"
  },
@@ -4560,9 +4534,7 @@
  "feat|Complete_Scoundrel|Collector of Stories": {
   "gap": "needs primitive: skill modifier",
   "prerequisites": {
-   "skills": {
-    "Knowledge (any)": 5
-   }
+   "review": 1
   },
   "sha256": "2c4a57194c3308256ac53b62cefb4aba33aefd1ae04601eca5428b70ab800dad"
  },
@@ -4724,8 +4696,8 @@
  "feat|Complete_Scoundrel|False Theurgy": {
   "gap": "needs review: no combat mechanic recognised",
   "prerequisites": {
+   "review": 1,
    "skills": {
-    "Bluff or Sleight of Hand": 8,
     "Spellcraft": 8
    }
   },
@@ -8247,9 +8219,7 @@
  "feat|PHB2|ELVEN SPELL LORE": {
   "gap": "needs primitive: spellcasting or manifesting modifier",
   "prerequisites": {
-   "skills": {
-    "Int": 17
-   }
+   "review": 1
   },
   "sha256": "6583ffa5ab4267d1af5cf5212e0025a067324939bdd0021177ec5a24a43e02d6"
  },

@@ -126,6 +126,24 @@ def prerequisite_text(text):
     return " ".join(m.group(1).split()) if m else None
 
 
+# 3.5 skills (PHB, Expanded Psionics Handbook, Tome of Magic). A ranks item
+# naming anything else (OCR damage such as "Fumble", "Knowledge (any)", "X or
+# Y") is left for review rather than recorded as a skill the sheet must have.
+SKILLS = frozenset(s.casefold() for s in (
+    "Appraise", "Autohypnosis", "Balance", "Bluff", "Climb", "Concentration", "Craft",
+    "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery",
+    "Gather Information", "Handle Animal", "Heal", "Hide", "Intimidate", "Jump", "Knowledge",
+    "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Psicraft", "Ride",
+    "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot",
+    "Survival", "Swim", "Truespeak", "Tumble", "Use Magic Device", "Use Psionic Device",
+    "Use Rope"))
+
+
+def skill_name_ok(name):
+    m = re.fullmatch(r"([A-Za-z' ]+?)(?: \(([a-z' ]+)\))?", name)
+    return bool(m) and m.group(1).casefold() in SKILLS and m.group(2) not in ("any",)
+
+
 def parse_prerequisites(text, feat_names):
     """Machine-checkable prerequisites in prc8_feats.check_prerequisites form.
     Items that do not parse are counted under ``review``."""
@@ -150,7 +168,7 @@ def parse_prerequisites(text, feat_names):
             out["character_level"] = int(m.group(1))
             continue
         m = re.fullmatch(r"([A-Z][\w ()']+?) (\d{1,2}) ranks?", item)
-        if m:
+        if m and skill_name_ok(m.group(1).strip()):
             out.setdefault("skills", {})[m.group(1).strip()] = int(m.group(2))
             continue
         m = re.fullmatch(r"(\w+) level (\d{1,2})\w*", item, re.I)

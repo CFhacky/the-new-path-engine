@@ -173,6 +173,11 @@ class Prerequisites(unittest.TestCase):
         self.assertEqual(build.parse_prerequisites(text, names), {
             "abilities": {"dex": 13}, "feats": ["Dodge", "Mobility"], "bab": 4,
             "skills": {"Tumble": 5}})
+        # OCR-damaged or open-ended skill names go to review, not to a skill
+        # no sheet can have.
+        text = "Prerequisites: Dodge, Fumble 20 ranks, Knowledge (any) 5 ranks, Spot 4 ranks.\nBenefit: x"
+        self.assertEqual(build.parse_prerequisites(text, names), {
+            "feats": ["Dodge"], "skills": {"Spot": 4}, "review": 2})
 
     def test_checks_against_a_sheet(self):
         entry = dict(c.table()["feat|SRD 3.5|Greater Weapon Focus"])
