@@ -76,6 +76,13 @@ class Derivation(unittest.TestCase):
         self.assertEqual(a.characteristic_bonus_delta(card, [mod("char.ws", 30)], "s"), 0)
         with self.assertRaisesRegex(ValueError, "missing base characteristic"):
             a.characteristic_bonus_delta({}, [mod("char.sb", 1)], "s")
+        # Neither a characteristic nor its bonus goes below 0: T 15 less 20
+        # is refused, not given a Toughness Bonus of -1.
+        low = {"characteristics": {"t": 15}}
+        self.assertEqual(a.characteristic_bonus_delta(low, [mod("char.t", -15)], "t"), -1)
+        for mods in ([mod("char.t", -20)], [mod("char.tb", -2)]):
+            with self.assertRaisesRegex(ValueError, "characteristic below 0"):
+                a.characteristic_bonus_delta(low, mods, "t")
 
     def test_stats_and_card_validation(self):
         for k in a.CHARACTERISTICS + ("sb", "tb"):
@@ -193,6 +200,9 @@ class KernelCharacteristics(unittest.TestCase):
                      "missing base characteristic")
         self.refused(scene(0, owlbear({"Wither": WITHER}, wfrp()), owlbear(change=wfrp(dr=1))),
                      {"main": "Wither"}, "damage reduction below 0")
+        frail = lambda card: card.update(characteristics={"s": 38, "t": 12}, dr=6)  # noqa: E731
+        self.refused(scene(0, owlbear({"Wither": WITHER}, wfrp()), owlbear(change=frail)),
+                     {"main": "Wither"}, "characteristic below 0")
         # Bite says nothing of the Strength Bonus while Strength is changed.
         self.refused(scene(0, owlbear({"Strong": STRONG}, wfrp()), owlbear()), {"main": "Bite"},
                      "missing damage characteristic")

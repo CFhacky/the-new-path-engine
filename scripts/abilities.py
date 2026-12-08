@@ -592,7 +592,13 @@ def characteristic_bonus_delta(card, mods, k):
     if not value and not bonus:
         return 0
     base = base_characteristic(card, k)
-    return (base + mod_total(value)) // 10 + mod_total(bonus) - base // 10
+    # A characteristic and its bonus are never below 0 (a percentage and its
+    # tens digit); a change that would take either there is refused rather
+    # than given a negative bonus the fused DR or damage never held.
+    total = base + mod_total(value)
+    now = total // 10 + mod_total(bonus)
+    require(total >= 0 and now >= 0, "characteristic below 0")
+    return now - base // 10
 
 
 def sync_tb_dr(card, unit, d):

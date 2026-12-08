@@ -482,7 +482,14 @@ fn characteristic_bonus_delta(card: &Value, mods: &Value, k: &str) -> R<i64> {
         return Ok(0);
     }
     let base = base_characteristic(card, k)?;
-    Ok((base + mod_total(value.into_iter())).div_euclid(10) + mod_total(bonus.into_iter()) - base.div_euclid(10))
+    // abilities.characteristic_bonus_delta: neither the characteristic nor
+    // its bonus goes below 0.
+    let total = base + mod_total(value.into_iter());
+    let now = total.div_euclid(10) + mod_total(bonus.into_iter());
+    if total < 0 || now < 0 {
+        return reject("characteristic below 0");
+    }
+    Ok(now - base.div_euclid(10))
 }
 /// abilities.dex_ac_term (D35E entity.js:1991-2003).
 fn dex_ac_term(card: &Value, modifier: i64, denied: bool) -> i64 {
