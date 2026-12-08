@@ -1,0 +1,303 @@
+"""Codex rows with recovered text (scripts/importers/codex_recovered_other.py).
+
+Runs from the committed table. When the owner's private Codex export is on
+this machine (CODEX_EXPORT, or the default private path), the sha256 receipts
+and the conversion itself are also checked against it; without it those tests
+skip. The strings below are made up for the parsers, not taken from any book.
+"""
+
+import copy
+import json
+import os
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
+
+import abilities  # noqa: E402
+import characters  # noqa: E402
+import importers  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+import roster as r  # noqa: E402
+from importers import codex_recovered_other as c  # noqa: E402
+from native_gate import NATIVE, kernel  # noqa: E402
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+EXPORT = Path(os.environ.get("CODEX_EXPORT",
+                             ROOT.parent / "private" / "codex-build" / "engine_data.json"))
+HAVE_EXPORT = EXPORT.is_file()
+NO_EXPORT = "private Codex export not on this machine (set CODEX_EXPORT to check it)"
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+def converted(kind):
+    return [(k, e) for k, e in sorted(c.table_cache().items())
+            if e.get("kind") == kind and c.valid(k)]
+
+
+class Table(unittest.TestCase):
+    def test_counts(self):
+        counts, _ = c.summary()
+        rows = {f: counts[f]["rows"] for f in counts}
+        self.assertEqual(rows, {"ad2e_monster": 96, "prestige_class": 114,
+                                "terms_and_affixes": 143, "teatd_realm": 55,
+                                "whfb_wargame": 73, "wh40k_wargame": 18})
+        done = {f: counts[f]["converted"] for f in counts}
+        self.assertGreaterEqual(done["ad2e_monster"], 49)
+        self.assertGreaterEqual(done["whfb_wargame"], 55)
+        self.assertGreaterEqual(done["wh40k_wargame"], 7)
+        self.assertGreaterEqual(done["terms_and_affixes"], 6)
+        self.assertEqual(done.get("prestige_class", 0), 0)
+        self.assertEqual(done.get("teatd_realm", 0), 0)
+
+    def test_table_holds_engine_values_and_receipts_only(self):
+        allowed = {"edition", "sha256", "fields_sha256", "kind", "rule", "gap", "actor",
+                   "intake", "fighter"}
+        for key, e in c.table_cache().items():
+            self.assertLessEqual(set(e), allowed, key)
+            self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", key)
+            self.assertTrue(e.get("rule") or e.get("gap"), key)
+            if e.get("rule") is None:
+                self.assertTrue(e["gap"].startswith(("needs primitive:", "source:",
+                                                     "setting lore:")), key)
+        # The only free text a card carries is the fixture label and scope.
+        for key, e in converted("creature"):
+            for note in e["rule"]["notes"]:
+                self.assertLess(len(note), 200, key)
+
+    def test_rows_that_already_had_text_are_left_out(self):
+        self.assertEqual(c._table()["shared_with_texted_rows"],
+                         ["whfb_wargame|Armybook_8ed - Vampire Counts|Spirit Horde"])
+        self.assertIsNone(c.codex_gap("whfb", "whfb_wargame", "Armybook_8ed - Vampire Counts",
+                                      "Spirit Horde"))
+
+    @unittest.skipUnless(HAVE_EXPORT, NO_EXPORT)
+    def test_receipts_match_the_export(self):
+        self.assertEqual(c.check(EXPORT), [])
+
+    @unittest.skipUnless(HAVE_EXPORT, NO_EXPORT)
+    def test_committed_table_is_the_converter_output(self):
+        rows, _ = c.recovered_rows(EXPORT)
+        table = c.table_cache()
+        for key, row in rows:
+            want = {k: v for k, v in table[key].items() if k != "fighter"}
+            self.assertEqual(dumps(c.convert(row)), dumps(want), key)
+
+
+class Parsers(unittest.TestCase):
+    def test_adnd2_attack_routines(self):
+        self.assertEqual(c.adnd2_attacks("3", "1d4/1d4/2d6+1")[0],
+                         [("1d4", 0), ("1d4", 0), ("2d6", 1)])
+        self.assertEqual(c.adnd2_attacks("2", "1d8")[0], [("1d8", 0), ("1d8", 0)])
+        self.assertEqual(c.adnd2_attacks("5", "1d6 (x4)/2d6")[0],
+                         [("1d6", 0)] * 4 + [("2d6", 0)])
+        read, notes = c.adnd2_attacks("1 or 2", "By weapon or 1d10/1d10")
+        self.assertEqual(read, [("1d10", 0), ("1d10", 0)])
+        self.assertTrue(notes)
+        with self.assertRaisesRegex(c.Unsupported, "wielded weapon"):
+            c.adnd2_attacks("1", "By weapon")
+        with self.assertRaisesRegex(c.Unsupported, "disagree"):
+            c.adnd2_attacks("3", "1d4/1d6")
+
+    def test_adnd2_hit_points_and_fused_values(self):
+        self.assertEqual(c.adnd2_hp("3+3"), 16)
+        self.assertEqual(c.adnd2_hp("90 hp"), 90)
+        self.assertEqual(c.adnd2_hp("5"), 22)
+        with self.assertRaises(c.Unsupported):
+            c.adnd2_hp("3d10 to 8d10")
+        overlay, actor = c.adnd2_overlay(dict(
+            armor_class="-2", thac0="13", hit_dice="8+4", no_of_attacks="3",
+            damage_attack="1d4+4/1d4+4/2d6", movement="18", special_attacks="Nil",
+            special_defenses="Nil", magic_resistance="35%"))
+        self.assertEqual((overlay["ac"], overlay["bab"], overlay["hp"]), (22, 7, 40))
+        self.assertEqual(overlay["saves"], dict(fort=2, ref=2, will=2))
+        self.assertEqual(actor, dict(speed=45))
+        self.assertIn("magic resistance (2e MR is not 3.5 SR)", overlay["omitted"])
+        full = overlay["abilities"]["Full attack (3 attacks)"]["effects"]
+        self.assertEqual([(e["dice"], e["bonus"], e["accuracy"]) for e in full],
+                         [("1d4", 4, 7), ("1d4", 4, 7), ("2d6", 0, 7)])
+
+    def test_wargame_profiles(self):
+        card, actor = c.tabletop_card({"profile": "M 4 WS 4 BS 4 S 4 T 4 W 1 I 4 A 1 Ld 8 Sv 3+"},
+                                      "wh40k")
+        self.assertEqual((card["hp"], card["ac"], card["bab"]), (65, 19, 3))
+        self.assertEqual(actor, dict(speed=30))
+        self.assertEqual(c.parse_profile("c1 4 c2 3 c3 3 c4 3 c5 3 c6 1 c7 3 c8 1 c9 7")["Ld"], "7")
+        self.assertEqual(c.parse_profile(
+            "c1 6 c2 5 c3 5 c4 3 c5 3 c6 1 c7 7 c8 1 c9 1 c10 0")["Ld"], "10")
+        with self.assertRaisesRegex(c.Unsupported, "vehicle"):
+            c.tabletop_card({"profile": "BS 4 Front 11 Side 11 Rear 10"}, "wh40k")
+        with self.assertRaisesRegex(c.Unsupported, "random or variable T"):
+            c.tabletop_card({"profile": "M 6 WS 3 S 4 T D3 W 2 A 1"}, "whfb")
+
+    def test_affixes_read_their_number_or_name_their_gap(self):
+        patch, kind = c.dmg_affix("Shock", "Made-up text: it deals an extra 2d4 points of "
+                                  "electriciry damage.")
+        self.assertEqual((kind, patch), ("weapon", {"riders": [{"kind": "electricity",
+                                                                "value": "2d4"}]}))
+        with self.assertRaisesRegex(c.Unsupported, "unreadable"):
+            c.dmg_affix("Flaming", "deals an extra id6 points of fire damage")
+        patch, kind = c.dmg_affix("Fire Resistance", "Made up. The armor absorbs the first 7 "
+                                  "points of fire damage. Fire Resistance, Improved: absorbs "
+                                  "the first 9 points of fire damage.")
+        self.assertEqual((kind, patch), ("armor", {"resistance": {"fire": 7}}))
+        with self.assertRaisesRegex(c.Unsupported, "unreadable"):
+            c.dmg_affix("Acid Resistance", "Acid Resistance, Improved: absorbs the first 20 "
+                        "points of acid damage.")
+        with self.assertRaisesRegex(c.Unsupported, "alignment-conditional"):
+            c.dmg_affix("Holy", "")
+        self.assertIn("(+20%)", c.gurps_modifier_gap({"cost": "+20%"}))
+        self.assertIn("limitation", c.gurps_modifier_gap({"cost": "-10%/level"}))
+
+
+class Rules(unittest.TestCase):
+    def test_every_converted_creature_compiles(self):
+        families = Counter()
+        for key, e in converted("creature"):
+            report, actor = c.creature_report(key)
+            self.assertTrue(report["ready"], (key, report["errors"]))
+            self.assertGreaterEqual(actor["speed"], 5)
+            for rule in report["card"]["abilities"].values():
+                for effect in rule["effects"]:
+                    abilities.validate_effect(effect, set())
+            families[key.split("|")[0]] += 1
+        self.assertEqual(set(families), {"ad2e_monster", "whfb_wargame", "wh40k_wargame"})
+
+    def test_every_affix_validates_on_a_weapon_or_a_card(self):
+        kinds = Counter()
+        for key, e in converted("weapon") + converted("armor"):
+            if e["kind"] == "weapon":
+                abilities.validate_effect(c.apply_weapon(c.REFERENCE_PROFILE, e["rule"]), set())
+            else:
+                card = c.apply_armor({"resistance": {}}, e["rule"])
+                self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
+            kinds[e["kind"]] += 1
+        self.assertEqual(kinds, Counter(weapon=1, armor=5))
+
+    def test_plugin_contract(self):
+        dmg = ("35", "terms_and_affixes", "Dungeon Masters Guide v3.5")
+        self.assertTrue(c.codex_converted(*dmg, "Shock"))
+        self.assertIsNone(c.codex_gap(*dmg, "Shock"))
+        self.assertIn("alignment-conditional", c.codex_gap(*dmg, "Holy"))
+        self.assertFalse(c.codex_converted("gurps4", *dmg[1:], "Shock"))
+        self.assertIsNone(c.codex_gap("35", "terms_and_affixes", "No Book", "Shock"))
+        self.assertIn(c, importers.converters())
+        status, gap = importers.status(*dmg, "Fire Resistance")
+        self.assertEqual((status, gap), ("codex_recovered_other_converted", None))
+        self.assertEqual(c.affix(*dmg[1:], "Fire Resistance"),
+                         ("armor", {"resistance": {"fire": 10}}))
+        _, gap = importers.status("ad&d 2e", "ad2e_monster",
+                                  "Planescape Monstrous Compendium Appendix II", "Rager")
+        self.assertIn("codex_recovered_other: source: armor class not a fixed value", gap)
+
+    def test_fight_sheet_hook(self):
+        report, actor, notes = c.fight_sheet("guardinal-ursinal-ad2e")
+        self.assertTrue(report["ready"], report["errors"])
+        self.assertEqual(report["card"]["system"], "adnd2")
+        self.assertEqual(notes[0], c.FIXTURE_ADND2_LABEL)
+        self.assertIsNone(c.fight_sheet("no-such-creature-ad2e"))
+        self.assertIn("daemon-prince-whfb", c.creature_names())
+
+
+def same_turn(test, exe, state, plan):
+    _, live = r.step(copy.deepcopy(state), plan)
+    state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+    a, la = r.step(copy.deepcopy(state), plan)
+    with bridge.native(exe, "replay"):
+        b, lb = bridge.turn(copy.deepcopy(state), plan)
+    test.assertEqual(dumps(la), dumps(lb))
+    test.assertEqual(dumps(a), dumps(b))
+    return la
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelParity(unittest.TestCase):
+    """Converted rows on the Python reference and the Rust kernel: identical
+    logs and states for the same dice tape."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+
+    def test_creature_cards_match_on_the_kernel(self):
+        """Every ability of every converted creature against the control
+        hobgoblin, for two seeds."""
+        hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        turns = Counter()
+        for key, _ in converted("creature"):
+            report, actor = c.creature_report(key)
+            for label in report["card"]["abilities"]:
+                for seed in range(2):
+                    with self.subTest(creature=key, ability=label, seed=seed):
+                        state = r.start(
+                            [copy.deepcopy(report), copy.deepcopy(hob)],
+                            [dict(id="Beast", team="a", position=[0, 0, 0],
+                                  speed=actor["speed"]),
+                             dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                  standard=["Longsword"])],
+                            seed, scoped=True,
+                        )
+                        state["order"] = [0, 1]
+                        state["units"][1]["native"]["hp"] = 200
+                        log = same_turn(self, self.exe, state, {"main": label})
+                        self.assertTrue(any(e.get("ability") == label for e in log["events"]))
+                turns[key.split("|")[0]] += 1
+        self.assertEqual(set(turns), {"ad2e_monster", "whfb_wargame", "wh40k_wargame"})
+
+    def test_affixes_match_on_the_kernel(self):
+        """The Shock rider on the hobgoblin's longsword against an evoker who
+        wears each resistance patch (plus a test-only 1d6 rider of the patch's
+        energy, so every resistance meets damage of its kind)."""
+        hob = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        evoker = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
+        (_, shock), = converted("weapon")
+        armors = converted("armor")
+        tmp = [ROOT / "tests" / f"_rec_unit{k}.json" for k in range(2)]
+        hits = Counter()
+        try:
+            for key, armor in [(None, None)] + armors:
+                riders = [copy.deepcopy(shock["rule"])]
+                if armor:
+                    (kind, _), = armor["rule"]["resistance"].items()
+                    riders.append({"riders": [{"kind": kind, "value": "1d6"}]})
+                weapon = copy.deepcopy(hob)
+                profile = weapon["abilities"]["Longsword"]["effects"][0]
+                for patch in riders:
+                    profile = c.apply_weapon(profile, patch)
+                weapon["abilities"]["Longsword"]["effects"][0] = profile
+                wearer = c.apply_armor(evoker, armor["rule"]) if armor else copy.deepcopy(evoker)
+                tmp[0].write_text(json.dumps(wearer), encoding="utf8")
+                tmp[1].write_text(json.dumps(weapon), encoding="utf8")
+                reports = [characters.compile_files([p]) for p in tmp]
+                for report in reports:
+                    self.assertTrue(report["ready"], (key, report["errors"]))
+                for seed in range(4):
+                    with self.subTest(armor=key, seed=seed):
+                        state = r.start(
+                            copy.deepcopy(reports),
+                            [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30,
+                                  living=True,
+                                  dodge_override=dict(value=0, label="fixture: no Dodge")),
+                             dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                  standard=["Longsword"])],
+                            seed, scoped=True,
+                        )
+                        state["order"] = [1, 0]
+                        for u in state["units"]:
+                            u["native"]["hp"] = 60
+                        log = same_turn(self, self.exe, state, {"main": "Longsword"})
+                        hits[key] += "electricity" in dumps(log)
+        finally:
+            for p in tmp:
+                p.unlink(missing_ok=True)
+        self.assertGreater(sum(hits.values()), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
