@@ -39,6 +39,7 @@ import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
 from importers import dnd5e, gcs_gurps  # noqa: E402
+from importers import recovered_gurps  # noqa: E402
 from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
@@ -179,6 +180,7 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = found
         D35E_NOTES["GURPS " + report["card"]["name"]] = notes
+    found = recovered_gurps.fight_sheet(name)
     # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
     # vestige fights as codex-<name> on the hobgoblin warrior control.
     found = codex_dnd35_subsystems.fight_sheet(name)
