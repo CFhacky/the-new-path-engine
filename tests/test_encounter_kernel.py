@@ -162,6 +162,54 @@ class KernelDefault(unittest.TestCase):
             self.assertEqual(event["attacker_state"],
                              dict(old["attacker_state"], stance=None))
 
+    @contextlib.contextmanager
+    def routed(self, extra):
+        """The default command line runs on the kernel turn; ``--python`` runs
+        no kernel transition and never calls the kernel turn."""
+        if not extra:
+            with bridge.counting() as seen:
+                yield
+            self.assertGreater(sum(seen.values()), 0, "no kernel transitions")
+            return
+        with bridge.counting() as seen,                 mock.patch.object(bridge, "turn", side_effect=AssertionError("kernel turn")):
+            yield
+        self.assertEqual(sum(seen.values()), 0)
+
+    def test_routine_stops_once_the_target_drops(self):
+        """The roster ends an iterative routine at the strike that drops the
+        struck participant; the remaining iteratives are never rolled. Kernel
+        and rollback agree."""
+        full = [16, 16, 11, 6, 1]  # bab 16 with haste: the hasted strike, then +16/+11/+6/+1
+        stopped = 0
+        for seed in range(30):
+            event = self.both(dict(seed=seed, state=[dict(name="a", hp=100), dict(name="b", hp=6)],
+                                   turns=[dict(attacker=dict(name="a", bab=16, haste=True),
+                                               targets=["b"])]))["events"][0]
+            log = event["strike_log"]
+            mods = [s["to_hit_mod"] for s in log]
+            self.assertEqual(mods, full[:len(mods)])
+            hp = [s.get("target_hp_after") for s in log]
+            drop = next((i for i, v in enumerate(hp) if v is not None and v <= 0), None)
+            if drop is None:
+                self.assertEqual(len(log), len(full))
+                continue
+            self.assertEqual(len(log), drop + 1, "strikes after the target dropped")
+            self.assertLessEqual(event["defenders"]["b"]["hp"], 0)
+            stopped += drop + 1 < len(full)
+        self.assertGreater(stopped, 0, "no seed dropped the target mid-routine")
+
+    def test_seed_stream_is_pinned(self):
+        """Seeds name the roster stream: sha256("{seed}/{index}")[:6] per turn.
+        Seeds recorded before the roster runner do not reproduce (COMBAT.md);
+        this pins the current stream so a further change is not silent."""
+        self.assertEqual([encounter.scene_seed(5, 0), encounter.scene_seed(5, 1)],
+                         [96028789071284, 203251805812082])
+        event = self.both(dict(seed=5, state=[dict(name="a"), dict(name="b", hp=200)],
+                               turns=[dict(attacker=dict(name="a", bab=11), targets=["b"])]))
+        self.assertEqual(event["events"][0]["dice"],
+                         [[20, 10], [6, 3], [6, 2], [6, 3], [20, 4], [6, 2], [6, 6], [6, 2],
+                          [20, 13], [6, 2], [6, 3], [6, 5]])
+
     def test_command_lines(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "input.json"
@@ -169,7 +217,7 @@ class KernelDefault(unittest.TestCase):
             outs = []
             for extra in ([], ["--python"]):
                 out = io.StringIO()
-                with contextlib.redirect_stdout(out):
+                with contextlib.redirect_stdout(out), self.routed(extra):
                     self.assertEqual(encounter.main([str(path), *extra]), 0)
                 outs.append(json.loads(out.getvalue()))
             self.assertEqual(dumps(outs[0]), dumps(outs[1]))
@@ -177,7 +225,7 @@ class KernelDefault(unittest.TestCase):
         rounds = []
         for extra in ([], ["--python"]):
             out = io.StringIO()
-            with contextlib.redirect_stdout(out):
+            with contextlib.redirect_stdout(out), self.routed(extra):
                 f.main(["--attacker", "K", "--bab", "16", "--weapon-dice", "1d10", "--weapon-bonus", "8",
                         "--target", "G", "--target-ac", "15", "--target-defense-value", "11",
                         "--target-dr", "1", "--target-hp", "40", "--seed", "3", "--json-output", *extra])
@@ -211,7 +259,13 @@ class KernelDefault(unittest.TestCase):
             "morale": (dict(name="b", is_mob=True, mob_count=4, mob_starting_count=20), ["b"]),
             "is down": (dict(name="b", hp=0), ["b"]),
         }
-        payloads = {k: dict(seed=1, state=state, turns=[t]) for k, t in cases.items()}
+        payloads = {}
+        # A staggered actor (nonlethal equal to hp) gets one standard action on
+        # the roster turn; the declared full routine is refused, not a ValueError.
+        payloads["a is staggered"] = dict(
+            seed=1, state=[dict(name="a", hp=20, nonlethal=20), dict(name="b", hp=50)],
+            turns=[dict(attacker=dict(name="a", bab=11), targets=["b"])])
+        payloads.update({k: dict(seed=1, state=state, turns=[t]) for k, t in cases.items()})
         for k, (record, targets) in special.items():
             payloads[k] = dict(seed=1, state=[dict(name="a"), record],
                                turns=[dict(attacker=dict(name="a"), targets=targets)])
@@ -224,6 +278,9 @@ class KernelDefault(unittest.TestCase):
         # A mob below every threshold still runs (no morale test is due).
         self.both(dict(seed=1, state=[dict(name="a"), dict(name="b", is_mob=True, mob_count=19,
                                                            mob_starting_count=20)],
+                       turns=[dict(attacker=dict(name="a"), targets=["b"])]))
+        # A staggered participant can still be struck.
+        self.both(dict(seed=1, state=[dict(name="a"), dict(name="b", hp=20, nonlethal=20)],
                        turns=[dict(attacker=dict(name="a"), targets=["b"])]))
 
 

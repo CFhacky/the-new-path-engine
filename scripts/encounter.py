@@ -226,6 +226,13 @@ def _turn(turn, records, step, seed):
         if unit.hp <= 0 or unit.nonlethal_condition() == "unconscious":
             refuse(f"{name} is down (0 HP or below, or unconscious): the roster turn ends the "
                    "encounter when a side is down")
+    if combat.Defender(**records[actor]).nonlethal_condition() == "staggered":
+        # The roster lets a staggered actor take one standard action (3.5e PH
+        # p. 146, nonlethal damage); the declaration compiles a full-attack routine,
+        # and whether it becomes a single standard-action strike is the
+        # owner's call (GM_RULINGS_REQUIRED.md, 8 December 2026).
+        refuse(f"{actor} is staggered: the roster turn allows one standard action and the "
+               "scene declares a full routine")
     state = scene(records[actor], records[struck], profile, bab, seed)
     after, log = step(state, dict(target=struck, main="strike"))
     records[actor] = after["units"][0]["native"]
