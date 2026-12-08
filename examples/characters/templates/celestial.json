@@ -1,0 +1,20 @@
+{
+  "name": "Celestial",
+  "kind": "inherited",
+  "source": {"book": "MM1", "page": 31, "start": "CREATING A CELESTIAL CREATURE", "end": "Level Adjustment: Same as the base creature +2.",
+    "sha256": "a58a15f18dc87130013df1558929d19e59098b70efe774357b18219be2580027"},
+  "base_types": ["aberration", "animal", "dragon", "fey", "giant", "humanoid", "magical beast", "monstrous humanoid", "plant", "vermin"],
+  "alignments": ["lawful good", "neutral good", "chaotic good", "lawful neutral", "neutral", "chaotic neutral"],
+  "becomes": {"animal": "magical beast", "vermin": "magical beast"},
+  "resist": ["acid", "cold", "electricity"],
+  "bands": [
+    {"min_hd": 1, "resistance": 5, "dr": null},
+    {"min_hd": 4, "resistance": 5, "dr": "5/magic"},
+    {"min_hd": 8, "resistance": 10, "dr": "5/magic"},
+    {"min_hd": 12, "resistance": 10, "dr": "10/magic"}
+  ],
+  "sr": {"plus_hd": 5, "max": 25},
+  "darkvision": 60,
+  "smite": {"name": "Smite Evil", "per_day": 1, "against": "evil"},
+  "int_minimum": 3
+}

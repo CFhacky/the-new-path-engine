@@ -23,7 +23,7 @@
   },
   "omitted": [
     "Filth fever: its 1d3-day incubation falls outside the encounter",
-    "The celestial or fiendish template for a Summon Monster I creature; the pinned SRD spell text does not carry the creature table",
+    "No template on the base sheet: scripts/creature_templates.py applies the MM1 celestial or fiendish template. The pinned SRD Summon Monster I text carries no creature table, so the encounter declares which template a summoned creature takes",
     "Climb, Hide, Spot, swim and low-light vision"
   ]
 }
