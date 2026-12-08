@@ -39,6 +39,9 @@ import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
 from importers import recovered_gurps  # noqa: E402
+from importers import codex_dnd35_subsystems  # noqa: E402
+from importers import codex_gurps3e  # noqa: E402
+from importers import codex_other_editions  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -151,10 +154,21 @@ def sheet(name, pit_cards):
         D35E_NOTES[report["card"]["name"]] = notes
         return report, actor
     found = recovered_gurps.fight_sheet(name)
+    # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
+    # vestige fights as codex-<name> on the hobgoblin warrior control.
+    found = codex_dnd35_subsystems.fight_sheet(name)
     if found:
         report, actor, notes = found
         D35E_NOTES[report["card"]["name"]] = notes
         return report, actor
+    found = codex_gurps3e.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["GURPS 3e " + report["card"]["name"]] = notes
+        return report, actor
+    found = codex_other_editions.fighter(name)
+    if found:
+        return found
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
                      "or any D35E creature (python fight.py --list)")
 
@@ -294,6 +308,12 @@ def main(argv=None):
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())
         print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+        codex = sorted(codex_dnd35_subsystems.fighter_index())
+        print(f"\nCodex 3.5 subsystems ({len(codex)}): " + ", ".join(codex))
+        g3 = sorted(codex_gurps3e.creature_names())
+        print(f"\nGURPS 3e creatures ({len(g3)}): " + ", ".join(g3))
+        codex5e = sorted(codex_other_editions.fighter_names())
+        print(f"\n5e Codex creatures ({len(codex5e)}): " + ", ".join(codex5e))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
