@@ -38,6 +38,7 @@ import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
+from importers import codex_warhammer_other  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -148,6 +149,11 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = d35e_sheet(*found)
         D35E_NOTES[report["card"]["name"]] = notes
+        return report, actor
+    found = codex_warhammer_other.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["Warhammer " + report["card"]["name"]] = notes
         return report, actor
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
                      "or any D35E creature (python fight.py --list)")
@@ -288,6 +294,8 @@ def main(argv=None):
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())
         print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+        warhammer = sorted(codex_warhammer_other.creature_names())
+        print(f"\nWarhammer creatures and units ({len(warhammer)}): " + ", ".join(warhammer))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
