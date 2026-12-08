@@ -44,6 +44,8 @@ non-energy riders) is listed under the card's ``omitted``.
 from collections import Counter
 import re
 
+from . import ocr
+
 
 class Unsupported(ValueError):
     def __init__(self, tag, detail=""):
@@ -525,7 +527,21 @@ def mode_of(alt, mode=None):
 
 def parse(text, name, dnd5e=None, ranges=None):
     """(card, actor settings, gap counter) for one Codex creature row. A
-    5e-format block converts only when the 5e import module is passed."""
+    5e-format block converts only when the 5e import module is passed. A
+    block refused for a source defect is read once more with the checked
+    sign-misread fixes of ocr.py."""
+    try:
+        return _parse(text, name, dnd5e, ranges, False)
+    except Unsupported as exc:
+        if not exc.tag.startswith("source:"):
+            raise
+        try:
+            return _parse(text, name, dnd5e, ranges, True)
+        except Unsupported:
+            raise exc from None
+
+
+def _parse(text, name, dnd5e, ranges, fix_ocr):
     if not text or not text.strip():
         raise Unsupported("source: no full text")
     text = normalise(text)
@@ -535,10 +551,26 @@ def parse(text, name, dnd5e=None, ranges=None):
             raise Unsupported("source: 5e-format stat block in a 3.5 book")
         from . import fifth
         return fifth.parse(text, name, dnd5e)
-    if kind is None:
-        raise Unsupported("source: stat-block labels unreadable (OCR or layout)")
     omitted, gaps = [], Counter()
+    fixes = []
+    if kind is None:
+        from . import inline, positional
+        relabelled = positional.relabel(text)
+        if relabelled is not None:
+            omitted.append("stat-block labels restored by position (the scan lost the label "
+                           "column); special attacks are read with the special qualities")
+        else:
+            relabelled = inline.relabel(text)
+            if relabelled is None:
+                raise Unsupported("source: stat-block labels unreadable (OCR or layout)")
+            omitted.append("read from a one-paragraph NPC stat block (the first in the row)")
+        text, kind = relabelled, "old"
     if kind == "old":
+        from . import columns
+        chosen = columns.choose(text, name)
+        if chosen is not None:
+            text, note = chosen
+            omitted.append(note or "side-by-side block: the column the row's heading names")
         f = fields(text, OLD_LABELS, True)
         hd_m = re.search(r"(\d+(?:/\d+)?)\s*d\s*(\d+)[^(]*\(\s*(?:(\d+)\s*hp\b|hp\s+(\d+))",
                          _flat(f["Hit Dice"]))
@@ -550,7 +582,10 @@ def parse(text, name, dnd5e=None, ranges=None):
         hd = hd_m[1]
         hd = 1 if "/" in hd else int(hd)
         hp = int(hd_m[3] or hd_m[4])
-        init = signed(r"^\s*([+-]\s?\d+)", _flat(f.get("Initiative", "")), "initiative")
+        init_text = _flat(f.get("Initiative", ""))
+        if fix_ocr:
+            init_text = ocr.initiative(init_text, f.get("Abilities", ""), fixes)
+        init = signed(r"^\s*([+-]\s?\d+)", init_text, "initiative")
         ac_text = _flat(f.get("Armor Class", f.get("AC", "")))
         base = (f.get("Base Attack/Grapple") or f.get("Base Attack/Crapple")
                 or f.get("Base Attack"))
@@ -559,11 +594,19 @@ def parse(text, name, dnd5e=None, ranges=None):
             omitted.append("base attack +%d derived from %d HD and the creature type (3.0 block "
                            "prints none)" % (bab, hd))
         else:
+            if fix_ocr:
+                base = ocr.base_attack(_flat(base), fixes)
             bab = signed(r"^\s*([+-]\d+)", _flat(base), "base attack")
         attack_text = f.get("Attack") or f.get("Attacks") or ""
         ranged_text = ""
         full_text = f.get("Full Attack") or attack_text
-        damage = damage_table(f["Damage"]) if "Damage" in f else {}
+        damage_field = f.get("Damage")
+        if fix_ocr:
+            attack_text = ocr.damage_dice(ocr.attack_bonuses(_flat(attack_text), fixes), fixes)
+            full_text = ocr.damage_dice(ocr.attack_bonuses(_flat(full_text), fixes), fixes)
+            if damage_field:
+                damage_field = ocr.damage_dice(_flat(damage_field), fixes)
+        damage = damage_table(damage_field) if damage_field else {}
         reach_text = _flat(f.get("Space/Reach") or f.get("Face/Reach") or "")
         rm = re.search(r"/\s*(\d+)\s*ft", reach_text)
         reach = int(rm[1]) if rm else 5
@@ -613,8 +656,12 @@ def parse(text, name, dnd5e=None, ranges=None):
     if parts:
         comps = [c.strip() for c in parts[1].split(",") if c.strip()]
         values = [re.match(r"^([+-]\d+)\b", c) for c in comps]
-        if all(values) and 10 + sum(int(v[1]) for v in values) != ac:
+        if not (fix_ocr and ocr.ac_components(ac, comps, fixes)) and (
+                all(values) and 10 + sum(int(v[1]) for v in values) != ac):
             raise Unsupported("source: AC components disagree with the total (OCR)")
+    if fix_ocr:
+        top = max([(v - 10) // 2 for v in scores.values()] or [0])
+        saves_text = ocr.saves(saves_text, 2 + hd // 2 + top + 12, fixes)
     fort = signed(r"Fort\.?\s+([+-]\d+)", saves_text, "saves")
     ref = signed(r"Ref\.?\s+([+-]\d+)", saves_text, "saves")
     will = signed(r"Will\.?\s+([+-]\d+)", saves_text, "saves")
@@ -714,6 +761,7 @@ def parse(text, name, dnd5e=None, ranges=None):
             continue  # on the card as sr / resistance, or listed as DR below
         gaps["special quality"] += 1
         omitted.append("special quality: " + item)
+    omitted += ["OCR sign misread fixed: " + x for x in fixes]
     for d in sorted({x.rstrip(".,") for x in dr_m}):
         gaps["damage reduction"] += 1
         omitted.append("DR " + d)
