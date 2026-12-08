@@ -52,6 +52,16 @@ A state key the kernel does not admit (turn.rs STATE_KEYS). The turn stops befor
 | --- | --- | --- | --- |
 | `new` | `state key {k}` | 1 | no |
 
+### checkpoint-format
+
+Scope: **input guard**.
+
+A checkpoint whose state key format is not this release's "new-path-encounter/1" (turn.rs FORMAT): another release's encounter state. The reference never writes another stamp.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `new` | `unsupported checkpoint format` | 1 | no |
+
 ### actor-keys
 
 Scope: **per value**.
