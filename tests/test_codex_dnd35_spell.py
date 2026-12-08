@@ -161,6 +161,9 @@ def duel(sheet, seed, label, receipt):
     assert report["ready"], report["errors"]
     report.setdefault("castings", {})[label] = c.casting(receipt)
     hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+    # The SRD hobgoblin's scores: an entanglement's Dexterity penalty needs a
+    # base score (abilities.check_ability_mod), which the control card omits.
+    hob["card"]["attributes"] = dict(str=13, dex=11, con=12, int=10, wis=9, cha=8)
     state = r.start(
         [report, hob],
         [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30, living=True),

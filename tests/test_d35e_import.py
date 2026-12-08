@@ -425,7 +425,7 @@ class Modifiers(unittest.TestCase):
         self.assertEqual(ctx.exception.tag, "ability score modifier")
         tags = {r["name"]: r.get("tag") for r in d.convert_conditions()}
         self.assertEqual(tags["Blinded"], "loses Dexterity bonus to AC")
-        self.assertEqual(sum(t is None for t in tags.values()), 10)
+        self.assertEqual(sum(t is None for t in tags.values()), 11)
 
     def test_condition_names_bind_to_engine_state(self):
         scripts = "".join((ROOT / "scripts" / n).read_text(encoding="utf8")

@@ -679,12 +679,6 @@ class Turn(a.Turn):
                 return True
         return False
 
-    def sheet_skill(self, i, skill):
-        matches = [v for k, v in self.c[i].get("skills", {}).items()
-                   if k.strip().casefold() == skill.casefold()]
-        require(len(matches) <= 1, "ambiguous " + skill + " totals")
-        return a.integer(matches[0]) if matches else None
-
     def listen(self, i):
         """Free Listen check each round against unseen enemies (SRD Invisibility)."""
         for j in self.enemies(i):
@@ -1139,7 +1133,7 @@ class Turn(a.Turn):
             else:
                 self.flanking_pair = (i, j)
                 self.events.append(dict(actor=i, adjudicated_flank=self.ids[j]))
-        if "held_by" in self.u[i] or "holding" in self.u[i]:
+        if a.immobile(self.u[i]) or "holding" in self.u[i]:
             require(not set(plan).intersection({"path", "move", "shadow"}), "held movement")
         if self.u[i].get("prone", False):
             require(
@@ -1160,18 +1154,22 @@ class Turn(a.Turn):
                 not set(plan).intersection({"move", "path", "shadow", "stride"}), "choose one route"
             )
             require(
-                "held_by" not in self.u[i] and "holding" not in self.u[i] and not self.moved,
+                not a.immobile(self.u[i]) and "holding" not in self.u[i] and not self.moved,
                 "movement unavailable",
             )
             speed = travel.get("speed", x.get("speed", 0))
             if any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
                 speed += min(speed, 30)
+            fly = travel.get("fly", x.get("fly", 0))
+            if "entangled" in self.u[i]:
+                # SRD Entangled: half speed.
+                speed, fly = speed / 2, fly / 2
             plan["path"] = terrain.advance(
                 self.zones,
                 x["position"],
                 point(plan["toward"]),
                 speed,
-                travel.get("fly", x.get("fly", 0)),
+                fly,
             )
         stride = plan.get("stride")
         stride_used_for_route = False
@@ -1267,6 +1265,8 @@ class Turn(a.Turn):
                 speed = travel.get(mode, x.get(mode, 0))
                 if mode == "speed" and any(m["group"] == "haste.extra" for m in self.u[i]["mods"]):
                     speed += min(speed, 30)
+                if "entangled" in self.u[i]:
+                    speed = speed / 2
                 feet = terrain.cost(self.zones, prev, dest)
                 require(speed or not feet, "unavailable movement")
                 budget += feet / (speed or 1)
@@ -1774,6 +1774,9 @@ class Turn(a.Turn):
                 for effect in zone["effects"]:
                     if self.present(j):
                         self.pair = {i: j, j: i}
+                        if effect["op"] == "entangle" and "rounds" not in effect:
+                            # It lasts while the area does (Turn.entangle_tick).
+                            effect = dict(effect, zone=index)
                         super().effect(i, effect)
         finally:
             self.pair = prior
@@ -1883,7 +1886,7 @@ class Turn(a.Turn):
             if damage > 0 and not self.concentration_check(i, name, damage):
                 return False
             if w == "move":
-                if "held_by" in self.u[i] or self.u[i].get("prone"):
+                if a.immobile(self.u[i]) or self.u[i].get("prone"):
                     return False
                 continue
             old_manual = self.window.get("manual", False)

@@ -252,15 +252,19 @@ class _Then(_Every):
         return self.head[i] if i < len(self.head) else self.item
 
 
-def _unit_reference(u, added):
+def _unit_reference(u, added, entangled_first=False):
     """A unit's key order after a turn. roster.Turn.start_effects pops the
     acting unit's ongoing spells and adds the survivors back last, after the
     keys it ``added`` (bind's dreams); ``added`` is None for any other unit,
-    and for an actor that never reached it (absent)."""
+    and for an actor that never reached it (absent). A unit the turn
+    entangled before it had dreams (the kernel's "entangled_first": an area
+    reached it unbound) holds the record before bind's keys."""
     if not isinstance(u, dict):
         return u
     if isinstance(u.get("mods"), list):
         u = dict(u, mods=_Every(_MOD))
+    if entangled_first and "entangled" not in u:
+        u = dict(u, entangled=None)
     if added is not None:
         u = {k: v for k, v in u.items() if k != "ongoing"}
     # roster.Turn.bind creates dreams, then dream.
@@ -323,9 +327,10 @@ def _sense_order(state):
     return out if found else None
 
 
-def _reference(state, plan, started=None):
+def _reference(state, plan, started=None, entangled_first=()):
     """The input state, extended with templates for records a turn may add.
-    ``started`` is the kernel's record of the turn-start effects, or None."""
+    ``started`` is the kernel's record of the turn-start effects, or None;
+    ``entangled_first`` the kernel's units entangled before their dreams."""
     ready = plan.get("ready") if isinstance(plan.get("ready"), dict) else _READY
     held = {x["id"]: ready for x in state.get("actors", []) if isinstance(x, dict) and "id" in x}
     held.update(state.get("held") or {})
@@ -338,7 +343,8 @@ def _reference(state, plan, started=None):
     units = state.get("units")
     if isinstance(units, list):
         actor = (started or {}).get("actor")
-        extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None)
+        extra["units"] = [_unit_reference(u, started.get("added", ()) if k == actor else None,
+                                          k in entangled_first)
                           for k, u in enumerate(units)]
     out = dict(state, timeline=state.get("timeline") or _TIMELINE, held=held, activity=activity,
                **extra)
@@ -493,7 +499,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             started = (reply.get("started") or {}).get("checkpoint")
             snapshots = []
             for begun in (None, reply.get("started")):
-                reference = _reference(state, plan, begun)
+                reference = _reference(state, plan, begun, reply.get("entangled_first", ()))
                 snapshot = {k: v for k, v in reference.items() if k != "units"}
                 snapshot["units"] = reference.get("units")
                 snapshots.append(snapshot)
@@ -553,7 +559,7 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
             if isinstance(event, dict):
                 _defense_like(event)
         return after, reply["log"]
-    reference = _reference(state, plan, reply.get("started"))
+    reference = _reference(state, plan, reply.get("started"), reply.get("entangled_first", ()))
     after = _like(reply["state"], reference)
     if texts is not None:
         static = {k: json.loads(texts[k]) for k in _STATIC if k in texts and not (keep and k == "sheets")}

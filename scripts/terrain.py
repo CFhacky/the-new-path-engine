@@ -93,7 +93,7 @@ def validate(zones):
                 type(z.get("owner")) is int and z["owner"] >= 0
                 and isinstance(z.get("effects"), list) and z["effects"]
                 and all(isinstance(e, dict) and e.get("target") == "other"
-                        and e.get("op") in ("energy", "mod") for e in z["effects"])
+                        and e.get("op") in ("energy", "mod", "entangle") for e in z["effects"])
                 and "radius" in z and "start" in z and "end" in z
                 and z.get("pulse", "occupant") == "occupant",
                 "invalid persistent area",

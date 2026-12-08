@@ -237,6 +237,8 @@ const UNIT_KEYS: &[&str] = &[
     "ongoing",
     // abilities.Turn.afflict: damage-over-time records.
     "dots",
+    // abilities.Turn.entangle: the entangled condition or a grapple by an effect.
+    "entangled",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
     // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
@@ -808,6 +810,86 @@ fn ending_save(v: &Value) -> bool {
     })
 }
 
+/// abilities.ESCAPES: the checks that end an entanglement.
+const ESCAPES: [&str; 3] = ["str", "escape_artist", "grapple"];
+
+/// abilities.validate_escape: escape checks and their DCs (1 or more).
+fn escape_checks(v: &Value) -> bool {
+    v.as_object().is_some_and(|o| {
+        !o.is_empty() && o.iter().all(|(k, dc)| ESCAPES.contains(&k.as_str()) && is_int(dc) && dc.as_i64().is_some_and(|n| n >= 1))
+    })
+}
+
+/// abilities.validate_entangle; a pulse is checked as a nested effect.
+fn entangle_shape(e: &Map<String, Value>) -> bool {
+    const KEYS: [&str; 20] = [
+        "op", "target", "rounds", "escape", "anchored", "grapple", "pulse", "partial", "group", "reflect_tag",
+        "condition", "contexts", "save", "dc", "half", "sr", "cl", "only", "except", "by_type",
+    ];
+    let flag = |v: Option<&Value>| v.map_or(true, Value::is_boolean);
+    let ok = e.keys().all(|k| KEYS.contains(&k.as_str()))
+        && e.get("target") == Some(&json!("other"))
+        && !e.get("half").is_some_and(truthy)
+        && e.get("rounds").map_or(true, |n| is_int(n) && n.as_i64().is_some_and(|n| n >= 1))
+        && e.get("group").map_or(true, |g| g.as_str().is_some_and(|g| !g.is_empty()));
+    if !ok {
+        return false;
+    }
+    if e.contains_key("grapple") {
+        return e.get("grapple").is_some_and(is_int)
+            && !["escape", "anchored", "partial"].iter().any(|k| e.contains_key(*k))
+            && e.get("pulse").map_or(true, Value::is_object);
+    }
+    !e.contains_key("pulse")
+        && flag(e.get("anchored"))
+        && e.get("escape").map_or(true, escape_checks)
+        && e.get("partial").map_or(true, |p| {
+            e.contains_key("save")
+                && p.as_object().is_some_and(|p| {
+                    !p.is_empty()
+                        && p.keys().all(|k| k == "anchored" || k == "escape")
+                        && flag(p.get("anchored"))
+                        && p.get("escape").map_or(true, escape_checks)
+                })
+        })
+}
+
+/// One abilities.Turn.entangle record: its source, group, rounds left (null
+/// without, or bound to the area that laid it), and either the condition
+/// (anchored, escape checks) or the effect's grapple bonus and pulse.
+fn entangled_record(r: &Value) -> bool {
+    let Some(o) = r.as_object() else {
+        return false;
+    };
+    let base = o.get("source").is_some_and(Value::is_u64)
+        && o.get("group").and_then(Value::as_str).is_some_and(|g| !g.is_empty())
+        && o.get("left").is_some_and(|l| l.is_null() || (is_int(l) && l.as_i64().is_some_and(|n| n >= 1)))
+        && o.get("zone").map_or(true, Value::is_u64);
+    if !base {
+        return false;
+    }
+    if o.contains_key("grapple") {
+        o.keys().all(|k| matches!(k.as_str(), "grapple" | "group" | "left" | "pulse" | "source" | "zone"))
+            && o.get("grapple").is_some_and(is_int)
+            && o.get("pulse").map_or(true, Value::is_object)
+    } else {
+        o.keys().all(|k| matches!(k.as_str(), "anchored" | "escape" | "group" | "left" | "source" | "zone"))
+            && o.get("anchored").is_some_and(Value::is_boolean)
+            && o.get("escape").map_or(true, escape_checks)
+    }
+}
+
+/// abilities.immobile: held in a grapple, or anchored or grappled by an effect.
+fn immobile(u: &Value) -> bool {
+    u.get("held_by").is_some()
+        || u.get("entangled").is_some_and(|r| r.get("anchored") == Some(&json!(true)) || r.get("grapple").is_some())
+}
+
+/// abilities.grappled: held by a creature or grappled by an effect.
+fn grappled(u: &Value) -> bool {
+    u.get("held_by").is_some() || u.get("entangled").is_some_and(|r| r.get("grapple").is_some())
+}
+
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
 fn truthy(v: &Value) -> bool {
     match v {
@@ -1103,7 +1185,7 @@ fn valid_zone(z: &Value) -> bool {
         let effects_ok = m.get("effects").and_then(Value::as_array).is_some_and(|l| {
             !l.is_empty()
                 && l.iter().all(|e| {
-                    e.get("target") == Some(&json!("other")) && matches!(e.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                    e.get("target") == Some(&json!("other")) && matches!(e.get("op").and_then(Value::as_str), Some("energy" | "mod" | "entangle"))
                 })
         });
         if !(m.get("owner").is_some_and(|o| is_int(o) && o.as_u64().is_some())
@@ -1270,6 +1352,9 @@ pub fn run(state: Value, sheets: Rc<Value>, plan: Map<String, Value>, capture: b
             if let Some((actor, n, added)) = t.started.take() {
                 reply.insert("started".into(), json!({"actor": actor, "checkpoint": n, "added": added}));
             }
+            if !t.entangled_first.is_empty() {
+                reply.insert("entangled_first".into(), json!(std::mem::take(&mut t.entangled_first)));
+            }
             Value::Object(reply)
         }
         Err(Stop::Rejected(why)) => {
@@ -1338,6 +1423,9 @@ struct Turn {
     /// recorded before it, and the unit keys it added; None when it never
     /// ran (the reply's "started").
     started: Option<(usize, usize, Vec<String>)>,
+    /// Units entangled this turn before they had dreams: roster inserts the
+    /// record before bind's keys there (the reply's "entangled_first").
+    entangled_first: Vec<usize>,
     /// Record checkpoints (event_trace capture); off when nobody reads them.
     capture: bool,
     depth: u32,
@@ -2068,6 +2156,7 @@ impl Turn {
             dice: Vec::new(),
             checkpoints: Vec::new(),
             started: None,
+            entangled_first: Vec::new(),
             capture: true,
             depth: 0,
             swift: false,
@@ -2463,7 +2552,7 @@ impl Turn {
                         !l.is_empty()
                             && l.iter().all(|x| {
                                 x.get("target") == Some(&json!("other"))
-                                    && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                                    && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod" | "entangle"))
                                     && ["radius", "cone", "packets", "max_range", "reflect_tag"].iter().all(|k| x.get(*k).is_none())
                             })
                     });
@@ -2482,6 +2571,17 @@ impl Turn {
                         return unsupported(format!("area record on {name}"));
                     };
                     queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    continue;
+                }
+                // abilities.validate_entangle: the condition, or a grapple by
+                // an effect with its pulse.
+                Some("entangle") => {
+                    if !entangle_shape(e) {
+                        return unsupported(format!("entangle record on {name}"));
+                    }
+                    if let Some(p) = e.get("pulse") {
+                        queue.push((p, depth + 1));
+                    }
                     continue;
                 }
                 // Every other op is resolved, or refused, by Turn::effect.
@@ -2659,6 +2759,10 @@ impl Turn {
             if !ok {
                 return unsupported("damage over time record");
             }
+        }
+        // The entangled condition or a grapple by an effect (abilities.Turn.entangle).
+        if !u.get("entangled").map_or(true, entangled_record) {
+            return unsupported("entanglement record");
         }
         // Stunning Fist targets found immune: [target index, declaration name]
         // pairs, appended by the strike and read by the adaptive withhold.
@@ -2862,8 +2966,17 @@ impl Turn {
         coords(&self.s["actors"][k]["position"]).unwrap_or([0.0; 3])
     }
     /// roster.Turn.travel: the form's mobility, flight modifiers, and haste's
-    /// extra speed on the ground.
+    /// extra speed on the ground; an entangled creature moves at half speed
+    /// (SRD Entangled; roster.Turn.prepare_action).
     fn travel(&self, k: usize, fly: bool) -> f64 {
+        let speed = self.base_travel(k, fly);
+        if self.s["units"][k].get("entangled").is_some() {
+            speed / 2.0
+        } else {
+            speed
+        }
+    }
+    fn base_travel(&self, k: usize, fly: bool) -> f64 {
         let x = &self.s["actors"][k];
         let form = self.s["units"][k]["form"].as_str().unwrap_or("");
         let mobility = x.get("mobility").and_then(|m| m.get(form)).cloned().unwrap_or(json!({}));
@@ -4114,6 +4227,9 @@ impl Turn {
             self.s["units"][i]["power_attack"] = declared.clone();
             self.event(json!({"actor": i, "power_attack_declaration": declared, "source": receipt}));
         }
+        // abilities.Turn.entangle_tick: the entanglements this actor laid,
+        // before its persistent areas act.
+        self.entangle_tick(i)?;
         // roster.Turn.start_effects: each sustained spell resumes on its
         // target; one out of range or sight still spends its round. The
         // survivors are queued again one by one, after anything cast meanwhile.
@@ -4637,7 +4753,7 @@ impl Turn {
             }
         }
         let unit = &self.s["units"][i];
-        if (unit.get("held_by").is_some() || unit.get("holding").is_some())
+        if (immobile(unit) || unit.get("holding").is_some())
             && ["path", "move", "shadow"].iter().any(|k| plan.contains_key(*k))
         {
             return reject("held movement");
@@ -4670,7 +4786,7 @@ impl Turn {
                 return reject("choose one route");
             }
             let unit = &self.s["units"][i];
-            if unit.get("held_by").is_some() || unit.get("holding").is_some() || self.moved {
+            if immobile(unit) || unit.get("holding").is_some() || self.moved {
                 return reject("movement unavailable");
             }
             let speed = self.travel(i, false);
@@ -5528,7 +5644,7 @@ impl Turn {
                 return Ok(false);
             }
             if w == "move" {
-                if self.s["units"][i].get("held_by").is_some() || self.s["units"][i].get("prone") == Some(&json!(true)) {
+                if immobile(&self.s["units"][i]) || self.s["units"][i].get("prone") == Some(&json!(true)) {
                     return Ok(false);
                 }
                 continue;
@@ -5742,10 +5858,10 @@ impl Turn {
         if flag("holding") && self.s["units"][k].get("holding").map(|h| h["target"].clone()) != Some(json!(j)) {
             return no("holding target");
         }
-        if flag("held") && self.s["units"][k].get("held_by").is_none() {
+        if flag("held") && !self.escapable(k) {
             return no("not held");
         }
-        if flag("requires_free") && (self.s["units"][k].get("held_by").is_some() || self.s["units"][k].get("holding").is_some()) {
+        if flag("requires_free") && (grappled(&self.s["units"][k]) || self.s["units"][k].get("holding").is_some()) {
             return no("grapple restriction");
         }
         if flag("stride") && !self.paying_stride {
@@ -6527,7 +6643,13 @@ impl Turn {
             for e in &effects {
                 if self.present(j) {
                     self.pair = Some((i, j));
-                    let result = self.effect(i, e);
+                    // An entanglement without rounds lasts while the area does
+                    // (roster.Turn.area_tick, Turn::entangle_tick).
+                    let mut e = e.clone();
+                    if e["op"] == json!("entangle") && e.get("rounds").is_none() {
+                        e["zone"] = json!(index);
+                    }
+                    let result = self.effect(i, &e);
                     if result.is_err() {
                         self.pair = old;
                         return result;
@@ -6808,6 +6930,9 @@ impl Turn {
             }
         }
         match op.as_str() {
+            // One entanglement at a time: a creature already entangled is not
+            // entangled again and rolls nothing (abilities.Turn.effect).
+            "entangle" if self.s["units"][j].get("entangled").is_some() => return Ok(()),
             "inspect_resistance" => {
                 // A private record of the target's resistances, kept on the
                 // inspecting unit by target index; no roll, no dice.
@@ -6826,6 +6951,10 @@ impl Turn {
                 return Ok(());
             }
             "release" => {
+                // Not held by a creature: an escape from an entanglement.
+                if self.s["units"][j].get("held_by").is_none() {
+                    return self.escape(j);
+                }
                 // An escape: Strength against the holder's DC.
                 let Some(owner) = self.s["units"][j].get("held_by").and_then(Value::as_u64).map(|o| o as usize)
                     .filter(|&o| o < self.ids.len()) else {
@@ -6874,12 +7003,7 @@ impl Turn {
                     plain = strength.max(dexterity);
                     (strength + self.check_mod(j, "str")).max(dexterity + self.check_mod(j, "dex"))
                 } else {
-                    let card = &self.sheets[j]["card"];
-                    let defense = match card.get("grapple") {
-                        Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))?
-                            + self.ability(j, "str")?,
-                        None => card["bab"].as_i64().unwrap_or(0) + strength,
-                    };
+                    let defense = self.grapple_defense(j)?;
                     let recharge = e["recharge"].as_str().ok_or_else(|| Stop::Unsupported("hold recharge".into()))?.to_string();
                     let until = turns + self.roll(&recharge)? + 1;
                     self.s["units"][i]["hold_until"] = json!(until);
@@ -6964,6 +7088,9 @@ impl Turn {
         };
         if op == "dot" {
             return self.afflict(i, j, e, saved);
+        }
+        if op == "entangle" {
+            return self.entangle(i, j, e, saved);
         }
         if op == "adapt" {
             // abilities.Turn.effect: the actor reads the foe when the foe's
@@ -7316,6 +7443,198 @@ impl Turn {
             return self.warblade_bonus(i, "Battle Cunning");
         }
         0
+    }
+
+    /// abilities.Turn.grapple_defense: the card's grapple bonus, else its
+    /// base attack bonus and Strength modifier, moving with its Strength.
+    fn grapple_defense(&self, j: usize) -> R<i64> {
+        let card = &self.sheets[j]["card"];
+        Ok(match card.get("grapple") {
+            Some(g) => g.as_i64().ok_or_else(|| Stop::Unsupported("grapple bonus".into()))? + self.ability(j, "str")?,
+            None => card["bab"].as_i64().unwrap_or(0) + self.ability_mod(j, "str") + self.ability(j, "str")?,
+        })
+    }
+
+    /// abilities.Turn.entangle: the entangled condition, or a grapple by an
+    /// effect, on j. A successful save negates it or leaves the partial
+    /// condition; a grapple lands when the effect wins an opposed grapple
+    /// check outright. The condition's attack and Dexterity penalties are
+    /// modifiers of the record's group.
+    fn entangle(&mut self, i: usize, j: usize, e: &Value, saved: bool) -> R<()> {
+        if saved && e.get("partial").is_none() {
+            return Ok(());
+        }
+        let group = e.get("group").cloned().unwrap_or(json!("entangle"));
+        let left = if e.get("zone").is_some() { Value::Null } else { e.get("rounds").cloned().unwrap_or(Value::Null) };
+        let mut record = Map::new();
+        if let Some(g) = e.get("grapple") {
+            let Some(bonus) = g.as_i64() else {
+                return unsupported("entangle grapple");
+            };
+            let x = self.die(20)? + bonus;
+            let y = self.die(20)? + self.grapple_defense(j)?;
+            self.event(json!({"actor": i, "contest": "entangle", "target": j, "total": x, "opposed": y}));
+            if x <= y {
+                return Ok(());
+            }
+            record.insert("grapple".into(), g.clone());
+            if let Some(p) = e.get("pulse") {
+                record.insert("pulse".into(), p.clone());
+            }
+        } else {
+            let partial = if saved { e.get("partial") } else { None };
+            let pick = |k: &str| partial.and_then(|p| p.get(k)).or(e.get(k)).cloned();
+            record.insert("anchored".into(), pick("anchored").unwrap_or(json!(false)));
+            if let Some(x) = pick("escape") {
+                record.insert("escape".into(), x);
+            }
+        }
+        record.insert("group".into(), group.clone());
+        record.insert("left".into(), left.clone());
+        record.insert("source".into(), json!(i));
+        if let Some(z) = e.get("zone") {
+            record.insert("zone".into(), z.clone());
+        }
+        let grapple = record.contains_key("grapple");
+        let anchored = grapple || record.get("anchored") == Some(&json!(true));
+        if self.s["units"][j].get("dreams").is_none() && !self.entangled_first.contains(&j) {
+            self.entangled_first.push(j);
+        }
+        self.s["units"][j]["entangled"] = Value::Object(record);
+        self.event(json!({"actor": i, "target": j, "effect": "entangle", "group": group, "anchored": anchored, "rounds": left}));
+        if !grapple {
+            for (stat, value) in [("accuracy", -2), ("dex", -4)] {
+                let m = json!({"op": "mod", "target": "other", "stat": stat, "value": value, "group": group,
+                               "until": "encounter", "stack": true});
+                self.effect(i, &m)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.escapable: held, or entangled with a way out.
+    fn escapable(&self, k: usize) -> bool {
+        let u = &self.s["units"][k];
+        u.get("held_by").is_some()
+            || u.get("entangled").is_some_and(|r| r.get("grapple").is_some() || r.get("escape").is_some_and(truthy))
+    }
+
+    /// abilities.Turn.escape_bonus: Strength with its check modifiers, Escape
+    /// Artist (the sheet's total, untrained the Dexterity modifier) with its
+    /// skill modifiers, or a grapple check.
+    fn escape_bonus(&self, j: usize, k: &str) -> R<i64> {
+        match k {
+            "str" => Ok(self.ability_mod(j, "str") + self.ability(j, "str")? + self.check_mod(j, "str")),
+            "escape_artist" => {
+                let total = match self.sheet_skill(j, "Escape Artist")? {
+                    Some(t) => t,
+                    None => self.ability_mod(j, "dex"),
+                };
+                Ok(total + self.ability(j, "dex")? + self.skill_mod(j, "escape_artist"))
+            }
+            _ => self.grapple_defense(j),
+        }
+    }
+
+    /// abilities.Turn.escape: from a grapple by an effect, an opposed grapple
+    /// check j wins outright; otherwise one d20 on the listed check with the
+    /// best margin over its DC (ties to the earlier of ESCAPES).
+    fn escape(&mut self, j: usize) -> R<()> {
+        let Some(r) = self.s["units"][j].get("entangled").cloned() else {
+            return unsupported("release without a hold");
+        };
+        if let Some(g) = r.get("grapple") {
+            let Some(g) = g.as_i64() else {
+                return unsupported("entanglement record");
+            };
+            let x = self.die(20)? + self.grapple_defense(j)?;
+            let y = self.die(20)? + g;
+            self.event(json!({"actor": j, "escape": x, "opposed": y}));
+            if x > y {
+                self.end_entangle(j)?;
+            }
+            return Ok(());
+        }
+        let mut best: Option<(&str, i64, i64)> = None;
+        for k in ESCAPES {
+            if let Some(dc) = r.get("escape").and_then(|x| x.get(k)).and_then(Value::as_i64) {
+                let bonus = self.escape_bonus(j, k)?;
+                if best.map_or(true, |(_, b, d)| bonus - dc > b - d) {
+                    best = Some((k, bonus, dc));
+                }
+            }
+        }
+        let Some((k, bonus, dc)) = best else {
+            return unsupported("release without a hold");
+        };
+        let total = self.die(20)? + bonus;
+        self.event(json!({"actor": j, "escape": total, "dc": dc, "check": k}));
+        if total >= dc {
+            self.end_entangle(j)?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.end_entangle: the record and its modifiers go.
+    fn end_entangle(&mut self, j: usize) -> R<()> {
+        let r = self.s["units"][j].as_object_mut().and_then(|u| u.remove("entangled")).unwrap_or(Value::Null);
+        let group = r["group"].clone();
+        let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
+        self.s["units"][j]["mods"] = Value::Array(mods.into_iter().filter(|m| m["group"] != group).collect());
+        self.sync_scores(j)?;
+        self.event(json!({"actor": j, "entangle_ended": group}));
+        Ok(())
+    }
+
+    /// abilities.Turn.entangle_tick: at the start of i's turn each
+    /// entanglement it laid counts down, or ends with its area, and each
+    /// grapple by an effect makes its grapple check, applying its pulse on a
+    /// success; creatures in index order.
+    fn entangle_tick(&mut self, i: usize) -> R<()> {
+        for j in 0..self.n {
+            let Some(r) = self.s["units"][j].get("entangled").cloned() else {
+                continue;
+            };
+            if r["source"].as_u64() != Some(i as u64) || self.done() || !self.present(j) {
+                continue;
+            }
+            let ended = if let Some(z) = r.get("zone") {
+                let end = z
+                    .as_u64()
+                    .and_then(|z| self.s.get("zones").and_then(|l| l.get(z as usize)))
+                    .and_then(|z| z.get("end"))
+                    .and_then(Value::as_i64);
+                let Some(end) = end else {
+                    return unsupported("entanglement zone");
+                };
+                end < self.round
+            } else if let Some(left) = r["left"].as_i64() {
+                self.s["units"][j]["entangled"]["left"] = json!(left - 1);
+                left - 1 == 0
+            } else {
+                false
+            };
+            if ended {
+                self.end_entangle(j)?;
+                continue;
+            }
+            if let Some(pulse) = r.get("pulse") {
+                let Some(g) = r["grapple"].as_i64() else {
+                    return unsupported("entanglement record");
+                };
+                let x = self.die(20)? + g;
+                let y = self.die(20)? + self.grapple_defense(j)?;
+                self.event(json!({"actor": i, "contest": "entangle", "target": j, "total": x, "opposed": y}));
+                if x > y {
+                    let old = self.pair;
+                    self.pair = Some((i, j));
+                    let done = self.effect(i, pulse);
+                    self.pair = old;
+                    done?;
+                }
+            }
+        }
+        Ok(())
     }
 
     /// abilities.Turn.afflict: damage over time on j. A successful save

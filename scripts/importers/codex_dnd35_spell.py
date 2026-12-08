@@ -204,6 +204,10 @@ def scope_of(rule):
             n = len(e.get("offsets", [0]))
             kind = "ranged touch" if e.get("ranged") else "melee touch"
             parts.append(f"{kind} attack" + (f" x{n}" if n > 1 else ""))
+        elif e["op"] == "area":
+            parts.append(f"{e['radius']}-ft.-radius area on the "
+                         + ("enemy" if e.get("center") == "other" else "caster")
+                         + " (" + ", ".join(dict.fromkeys(x["op"] for x in e["effects"])) + ")")
         elif "cone" in e:
             parts.append(f"{e['cone']}-ft. cone")
         elif "radius" in e:
@@ -270,7 +274,7 @@ def compile_entry(name, level, *, spell_level, concentration, cost, attack=None,
         rule["provokes"] = "cast a spell (1 action casting time)"
     validate_rule(rule, cost)
     family_, book_, name_ = k.split("|", 2)
-    rounds = max([e.get("turns", 0) for e in rule["effects"]] + [0])
+    rounds = max([e.get("rounds" if e["op"] == "area" else "turns", 0) for e in rule["effects"]] + [0])
     receipt = dict(
         name=name_,
         book=book_,

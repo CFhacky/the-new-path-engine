@@ -66,7 +66,7 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1755 | 81 | 1674 |
+| spell | 1755 | 83 | 1672 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
@@ -79,6 +79,7 @@ descriptions or OCR text with no usable mechanics.
 | heal | 5 |
 | summon | 4 |
 | debuff | 3 |
+| area | 2 |
 | dot | 1 |
 
 | Gap | Rows |
@@ -106,6 +107,6 @@ descriptions or OCR text with no usable mechanics.
 | needs primitive: fear conditions | 20 |
 | needs primitive: illusion | 19 |
 | casting time: immediate action | 18 |
-| needs primitive: entangled or grappled condition | 17 |
 | needs primitive: healing another creature | 16 |
+| needs primitive: one save or SR roll for several effects | 16 |
 <!-- end generated -->

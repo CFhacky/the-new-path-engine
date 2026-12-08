@@ -54,9 +54,9 @@ Common buffs are the state a spell leaves behind, not the spell itself, so they 
 
 The parity test gives each converted feat and buff to both the evoker and the hobgoblin, then plays the hobgoblin's opening attack on both engines.
 
-D35E conditions are journal pages with no structured payload. Seven are bound by name to the engine state that already represents them: `flat_footed`, `prone`, `staggered`, `stun`, `unconscious`, `invisible` and the `hold` grapple. A test checks that each key exists in both the Python reference and native/src/turn.rs. This is a name binding, not a proof of every clause of the condition.
+D35E conditions are journal pages with no structured payload. Eight are bound by name to the engine state that already represents them: `flat_footed`, `prone`, `staggered`, `stun`, `unconscious`, `invisible`, the `hold` grapple and `entangled` (abilities.Turn.entangle). A test checks that each key exists in both the Python reference and native/src/turn.rs. This is a name binding, not a proof of every clause of the condition.
 
-The other 31 go through severeon/arcanum-srd-3.5e (commit `5bdf50cf8ed979b607985bc208f0a424c88170d7`, 8 May 2026), which codes 36 of the 38 SRD conditions as operation lists such as `{op: Add, path: combat.ac, value: -2}`. `vendor/arcanum-srd/` holds the 38 condition files, the operation and constraint schemas and the README, unmodified with a SHA-256 each. It also holds `conditions.json`, the frontmatter without the machine-written `enrichment` block, derived by `scripts/arcanum_vendor.py`. Upstream has no licence file, and its README claims OGL; it is vendored on the owner's decision.
+The other 30 go through severeon/arcanum-srd-3.5e (commit `5bdf50cf8ed979b607985bc208f0a424c88170d7`, 8 May 2026), which codes 36 of the 38 SRD conditions as operation lists such as `{op: Add, path: combat.ac, value: -2}`. `vendor/arcanum-srd/` holds the 38 condition files, the operation and constraint schemas and the README, unmodified with a SHA-256 each. It also holds `conditions.json`, the frontmatter without the machine-written `enrichment` block, derived by `scripts/arcanum_vendor.py`. Upstream has no licence file, and its README claims OGL; it is vendored on the owner's decision.
 
 A condition converts to encounter modifiers when every operation is an `Add` to AC, attack rolls, saves, skills or ability checks. Each value must also be confirmed by the SRD sentence in D35E's journal for that condition, because arcanum's lists contain errors. That check rejects four: Sickened is coded as −2 AC, but the SRD says −2 on attacks, weapon damage, saves, skills and ability checks; Deafened is coded as −4 Will, but the SRD says −4 initiative; Fascinated is coded as −4 on Strength- and Dexterity-based skills, but the SRD says −4 on skill checks made as reactions; Panicked is coded the same way, but the SRD says −2 on all skill checks. Dazzled, Energy Drained and Frightened convert. Shaken stays refused on arcanum's `abilities.*.score −2`, which the SRD does not state. Every other condition has at least one operation the engine lacks: ability scores, speed, losing the Dexterity bonus to AC, action restrictions, or a state flag. Each is tagged with its first such operation, and those tags count in the ranked table.
 
@@ -206,8 +206,8 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | class-abilities | 136 | 1 | 105 | 30 |
 | classes | 33 | 0 | 31 | 2 |
 | commonauras | 11 | 4 | 5 | 2 |
-| commonbuffs | 263 | 70 | 160 | 33 |
-| conditions | 38 | 10 | 7 | 21 |
+| commonbuffs | 263 | 70 | 161 | 32 |
+| conditions | 38 | 11 | 7 | 20 |
 | damage-types | 22 | 0 | 22 | 0 |
 | documentation | 3 | 0 | 3 | 0 |
 | enhancements | 88 | 0 | 74 | 14 |
@@ -243,8 +243,8 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 |---:|---|---:|---|
 | 1 | buff on an ally at range | 103 | Animal Growth; Animate Rope; Bane; Bear's Endurance, Mass |
 | 2 | armor item (max Dex and check penalty) | 48 | Absorbing Shield; Adamantine Breastplate; Antimagic Armor; Armor of Arrow Attraction |
-| 3 | speed modifier | 44 | Boots of Striding and Springing; Burst; Dwarf, Deep; Dwarf, Hill |
-| 4 | ranged weapon attack | 42 | Acorns; Adamantine Dagger; Assassin's Dagger; Blowgun |
+| 3 | ranged weapon attack | 42 | Acorns; Adamantine Dagger; Assassin's Dagger; Blowgun |
+| 4 | speed modifier | 42 | Boots of Striding and Springing; Burst; Dwarf, Deep; Dwarf, Hill |
 | 5 | weapon enhancement or extra damage | 34 | Chaosbringer; Everwhirling Chain; Finaldeath; Flame Tongue |
 | 6 | buff without changes | 30 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
 | 7 | hit point or miscellaneous modifier | 23 | Backstabber; Desecrate (Enemy, Alter); Desecrate (Enemy, No Alter); Displacement |
@@ -406,11 +406,11 @@ Converted commonauras: Desecrate (Ally, Alter), Desecrate (Ally, No Alter), Pray
 
 Converted commonbuffs: Aid, Alertness (Familiar), Alertness (Psicrystal), Animal Growth, Animal Growth (Gargantuan to Colossal), Animal Growth (Huge to Gargantuan), Animal Growth (Large to Huge), Animal Growth (Medium to Large), Animal Growth (Small to Medium), Animal Growth (Tiny to Small), Augmented Summon, Bane, Barkskin, Bat Familiar, Bear's Endurance, Bless, Bull's Strength, Cat Familiar, Cat's Grace, Cloak of Chaos, Dazzled, Death Knell, Defensive Stance, Defensive Stance Winded, Disguise Self, Divine Favor, Doom, Eagle's Splendor, Enlarge Person, Enraged, Fatigue, Fox's Cunning, Frightened (Cause Fear), Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Heroes' Feast, Heroism, Heroism, Greater, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Lizard Familiar, Lullaby, Mage Armor, Magic Vestment, Mind Fog - Effect, Outburst, Owl's Wisdom, Pain, Panicked (Eyebite), Panicked (Fear), Prayer (Negative), Prayer (Positive), Rat Familiar, Raven Familiar, Reduce Animal, Reduce Person, Resistance, Righteous Might (Negative), Righteous Might (Positive), Shaken (Fear), Shaken (Scare), Shield, Shield Other, Shield of Faith, Sickened (Eyebite), Snake Familiar, Weasel Familiar.
 
-Conditions bound to engine state: Flat-Footed, Grappling, Invisible, Prone, Staggered, Stunned, Unconscious.
+Conditions bound to engine state: Entangled, Flat-Footed, Grappling, Invisible, Prone, Staggered, Stunned, Unconscious.
 
 Conditions converted to encounter modifiers: Dazzled, Energy Drained, Frightened.
 
-Conditions not executable, with the first arcanum operation the engine lacks: Ability Damaged (condition flag ability_damaged); Ability Drained (source: arcanum disagrees with SRD text); Blinded (loses Dexterity bonus to AC); Blown Away (source: arcanum condition without operations); Checked (condition flag combat.checked); Confused (source: arcanum condition without operations); Cowering (loses Dexterity bonus to AC); Dazed (action restriction); Dead (dead state); Deafened (source: arcanum disagrees with SRD text); Disabled (action restriction); Dying (set of combat.ac); Entangled (speed modifier); Exhausted (speed modifier); Fascinated (source: arcanum disagrees with SRD text); Fatigued (speed modifier); Helpless (helpless state); Incorporeal (condition flag combat.immune_nonmagical_attack); Knocked Down (condition flag prone); Nauseated (condition flag combat.attack); Panicked (source: arcanum disagrees with SRD text); Paralyzed (helpless state); Petrified (action restriction); Pinned (condition flag combat.grappled); Shaken (ability score modifier); Sickened (source: arcanum disagrees with SRD text); Stable (condition flag combat.dying); Turned (condition flag state.turned).
+Conditions not executable, with the first arcanum operation the engine lacks: Ability Damaged (condition flag ability_damaged); Ability Drained (source: arcanum disagrees with SRD text); Blinded (loses Dexterity bonus to AC); Blown Away (source: arcanum condition without operations); Checked (condition flag combat.checked); Confused (source: arcanum condition without operations); Cowering (loses Dexterity bonus to AC); Dazed (action restriction); Dead (dead state); Deafened (source: arcanum disagrees with SRD text); Disabled (action restriction); Dying (set of combat.ac); Exhausted (speed modifier); Fascinated (source: arcanum disagrees with SRD text); Fatigued (speed modifier); Helpless (helpless state); Incorporeal (condition flag combat.immune_nonmagical_attack); Knocked Down (condition flag prone); Nauseated (condition flag combat.attack); Panicked (source: arcanum disagrees with SRD text); Paralyzed (helpless state); Petrified (action restriction); Pinned (condition flag combat.grappled); Shaken (ability score modifier); Sickened (source: arcanum disagrees with SRD text); Stable (condition flag combat.dying); Turned (condition flag state.turned).
 
 Converted damage-types: none.
 

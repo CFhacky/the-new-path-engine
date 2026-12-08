@@ -1166,6 +1166,7 @@ CONDITION_STATES = {
     "Unconscious": "unconscious",
     "Invisible": "invisible",
     "Grappling": "hold",
+    "Entangled": "entangled",
 }
 
 

@@ -795,6 +795,7 @@ OPS = {
     "dismiss",
     "area",
     "dot",
+    "entangle",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
           "only", "except", "by_type"}
@@ -849,6 +850,8 @@ EXTRA = {
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse"},
     # Damage over time (Turn.afflict, Turn.dot_tick).
     "dot": {"value", "kind", "rounds", "now", "saved_rounds", "ends", "group"},
+    # The entangled condition, or a grapple by an effect (Turn.entangle).
+    "entangle": {"rounds", "escape", "anchored", "grapple", "pulse", "partial", "group"},
     "dismiss": {"rule", "range"},
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
@@ -975,8 +978,8 @@ def validate_type_filters(e, pools, depth):
 
 
 # Effects a persistent area applies to each creature in it each round
-# (roster.Turn.area): damage and modifiers on that creature.
-AREA_EFFECTS = ("energy", "mod")
+# (roster.Turn.area): damage, modifiers and entanglement on that creature.
+AREA_EFFECTS = ("energy", "mod", "entangle")
 
 
 def validate_area(e, pools, depth):
@@ -1044,6 +1047,76 @@ def validate_dot(e):
                 and ends["save"] in DOT_SAVES, "invalid ending save")
         integer(ends["dc"])
     require(isinstance(e.get("group", "dot"), str) and e.get("group", "dot"), "invalid group")
+
+
+# The entangled condition and grapples by effects (Turn.entangle). An
+# entanglement is escaped by a check against a DC (ESCAPES); a grapple by an
+# effect by an opposed grapple check.
+ESCAPES = ("str", "escape_artist", "grapple")
+
+
+def validate_escape(x):
+    require(isinstance(x, dict) and x and set(x) <= set(ESCAPES), "invalid escape checks")
+    for dc in x.values():
+        integer(dc, 1)
+
+
+def validate_entangle(e, pools, depth):
+    """The entangled condition on the target: -2 on attack rolls and -4
+    Dexterity while it lasts (OpenTemple sp-Entangle On and sp-Web On,
+    vendor/opentemple/Core/Systems/D20/Conditions/SpellEffects.cs:1970-1994
+    and 4798-4822: ToHitBonus2 sub_100C6200 with 2, SpellEffectCallbacks2.cs:
+    3758-3762; EntangleAttributeMalus, SpellEffectCallbacks.cs:2086-2095), and
+    half speed (SRD Entangled), or no movement at all when ``anchored``
+    (entangleMoveRestrict caps the move speed at 0, SpellEffectCallbacks2.cs:
+    5193-5202; WebOnSpeedNull SpellEffectCallbacks.cs:3902). ``escape`` names
+    the checks that end it and their DCs (a Strength check: EntangleBreakFree
+    SpellEffectCallbacks.cs:1424-1446 and TurnBasedStatus_web_Callback
+    :868-890 roll d20 + Strength modifier against the DC); ``partial`` is
+    what a successful save leaves instead of nothing (anchored, escape).
+    With ``grapple`` the effect grapples instead: an opposed grapple check on
+    application and, with ``pulse``, a grapple check each round that applies
+    the pulse when it succeeds (PRC8 Evard's Black Tentacles heartbeat,
+    vendor/prc8/nwn/nwnprc/trunk/spells/nw_s0_evardsc.nss:56-72); the
+    target cannot move and escapes by an opposed grapple check. ``rounds``
+    counts the source's turn starts; without it an entanglement lasts until
+    escaped, or while the persistent area that laid it lasts."""
+    require(e.get("target") == "other", "entanglement requires an opponent")
+    require(not e.get("half"), "entanglement cannot be halved")
+    if "rounds" in e:
+        integer(e["rounds"], 1)
+    require(isinstance(e.get("group", "entangle"), str) and e.get("group", "entangle"),
+            "invalid group")
+    if "grapple" in e:
+        integer(e["grapple"])
+        require(not set(e) & {"escape", "anchored", "partial"},
+                "a grapple by an effect is escaped by an opposed grapple check")
+        if "pulse" in e:
+            require(isinstance(e["pulse"], dict), "invalid grapple pulse")
+            validate_effect(e["pulse"], pools, depth + 1)
+        return
+    require("pulse" not in e, "a pulse needs a grapple")
+    require(type(e.get("anchored", False)) is bool, "anchored must be boolean")
+    if "escape" in e:
+        validate_escape(e["escape"])
+    if "partial" in e:
+        partial = e["partial"]
+        require("save" in e and isinstance(partial, dict) and partial
+                and set(partial) <= {"anchored", "escape"}, "invalid partial entanglement")
+        require(type(partial.get("anchored", False)) is bool, "anchored must be boolean")
+        if "escape" in partial:
+            validate_escape(partial["escape"])
+
+
+def grappled(u):
+    """Held by a creature or grappled by an effect (Turn.entangle)."""
+    return "held_by" in u or "grapple" in (u.get("entangled") or {})
+
+
+def immobile(u):
+    """Held in a grapple, or anchored or grappled by an effect (Turn.entangle)."""
+    r = u.get("entangled") or {}
+    return "held_by" in u or bool(r.get("anchored") or "grapple" in r)
 
 
 # GURPS resisted spells (quick_contest): the caster's spell skill against the
@@ -1225,6 +1298,8 @@ def validate_effect(e, pools, depth=0):
         require(bool(e["group"]), "missing group")
     if op == "dot":
         validate_dot(e)
+    if op == "entangle":
+        validate_entangle(e, pools, depth)
     if op == "mod":
         require(isinstance(e["stat"], str) and modifier_stat(e["stat"]), "unknown modifier")
         if e["stat"] in ABILITY_SET:
@@ -2558,9 +2633,9 @@ class Turn:
             return self.reject("recovery lock")
         if a.get("holding") and u.get("holding", {}).get("target") != self.other(i):
             return self.reject("holding target")
-        if a.get("held") and "held_by" not in u:
+        if a.get("held") and not self.escapable(i):
             return self.reject("not held")
-        if a.get("requires_free") and ("held_by" in u or "holding" in u):
+        if a.get("requires_free") and (grappled(u) or "holding" in u):
             return self.reject("grapple restriction")
         if a.get("stride") and not getattr(self, "paying_stride", False):
             return self.reject("movement declaration required")
@@ -3009,12 +3084,19 @@ class Turn:
                 if alt is not None:
                     self.effect(i, dict(alt, target=e.get("target", "self")))
                 return
+        if op == "entangle" and "entangled" in u:
+            # One entanglement at a time: a creature already entangled is
+            # not entangled again and rolls nothing (an area's later pulse).
+            return
         if op == "inspect_resistance":
             known = knowledge(self.c[j], self.form(j), d.critical_immune, self.mod(j, "sovereignty"))
             self.u[i].setdefault("assessed", {})[str(j)] = known
             self.events.append(dict(actor=i, assessed=j, private_to=i, knowledge=known))
             return
         if op == "release":
+            if "held_by" not in u:
+                self.escape(j)
+                return
             owner = u["held_by"]
             # An escape is a Strength check: check.str and check.* apply.
             check_mod = self.check_mod(j, "str")
@@ -3049,8 +3131,7 @@ class Turn:
                 defense = max(strength + self.check_mod(j, "str"),
                               dexterity + self.check_mod(j, "dex"))
             else:
-                defense = (self.c[j]["grapple"] + self.ability(j, "str") if "grapple" in self.c[j]
-                           else self.c[j]["bab"] + strength)
+                defense = self.grapple_defense(j)
                 own["hold_until"] = own["turns"] + roll(e["recharge"]) + 1
             # The fused bonus moves with the attacker's Strength like D35E's
             # CMB (module/actor/entity.js:3041-3042, modDiffs.str). The trip
@@ -3093,6 +3174,9 @@ class Turn:
         saved = "save" in e and self.save(j, e["save"], e["dc"], e.get("contexts", ()))
         if op == "dot":
             self.afflict(i, j, e, bool(saved))
+            return
+        if op == "entangle":
+            self.entangle(i, j, e, bool(saved))
             return
         if op == "adapt":
             if saved:
@@ -3228,6 +3312,143 @@ class Turn:
         self.events.append(dict(actor=i, target=j, effect="dot", group=group, rounds=rounds))
         if e.get("now"):
             self.effect(i, dict(op="energy", target="other", value=e["value"], kind=e["kind"]))
+
+    def grapple_defense(self, j):
+        """j's grapple check modifier: the card's grapple bonus, else its base
+        attack bonus and Strength modifier, either moving with its Strength
+        like D35E's CMD (module/actor/entity.js:3043, modDiffs.str)."""
+        if "grapple" in self.c[j]:
+            return self.c[j]["grapple"] + self.ability(j, "str")
+        strength = (self.c[j].get("attributes", {}).get("str", 10) - 10) // 2
+        return self.c[j]["bab"] + strength + self.ability(j, "str")
+
+    def sheet_skill(self, i, skill):
+        matches = [v for k, v in self.c[i].get("skills", {}).items()
+                   if k.strip().casefold() == skill.casefold()]
+        require(len(matches) <= 1, "ambiguous " + skill + " totals")
+        return integer(matches[0]) if matches else None
+
+    def entangle(self, i, j, e, saved):
+        """The entangled condition, or a grapple by an effect, on j
+        (validate_entangle). A successful save negates it, or leaves
+        ``partial``. A grapple lands on an opposed grapple check: the
+        effect's bonus against j's grapple modifier, j winning ties as a
+        defender does against a hold. The record is kept in sorted key
+        order (the kernel's)."""
+        if saved and "partial" not in e:
+            return
+        group = e.get("group", "entangle")
+        left = None if "zone" in e else e.get("rounds")
+        if "grapple" in e:
+            x = f.roll_d20() + e["grapple"]
+            y = f.roll_d20() + self.grapple_defense(j)
+            self.events.append(dict(actor=i, contest="entangle", target=j, total=x, opposed=y))
+            if x <= y:
+                return
+            record = dict(grapple=e["grapple"], group=group, left=left)
+            if "pulse" in e:
+                # The kernel's record keeps serde_json's sorted key order.
+                record["pulse"] = json.loads(json.dumps(e["pulse"], sort_keys=True))
+        else:
+            spec = dict(e, **e["partial"]) if saved else e
+            record = dict(anchored=spec.get("anchored", False))
+            if "escape" in spec:
+                record["escape"] = dict(sorted(spec["escape"].items()))
+            record.update(group=group, left=left)
+        record["source"] = i
+        if "zone" in e:
+            record["zone"] = e["zone"]
+        self.u[j]["entangled"] = record
+        self.events.append(dict(actor=i, target=j, effect="entangle", group=group,
+                                anchored=bool(record.get("anchored") or "grapple" in record),
+                                rounds=left))
+        if "grapple" not in record:
+            # The condition's attack and Dexterity penalties, as modifiers of
+            # its group that its end removes.
+            for stat, value in (("accuracy", -2), ("dex", -4)):
+                self.effect(i, dict(op="mod", target="other", stat=stat, value=value, group=group,
+                                    until="encounter", stack=True))
+
+    def escapable(self, i):
+        """Whether i is held, or entangled with a way out (Turn.escape)."""
+        r = self.u[i].get("entangled")
+        return "held_by" in self.u[i] or bool(r and ("grapple" in r or r.get("escape")))
+
+    def escape_bonus(self, j, k):
+        """j's modifier on one escape check (ESCAPES): a Strength check, with
+        its check modifiers; Escape Artist, the sheet's total (untrained, the
+        Dexterity modifier) with its skill modifiers; a grapple check."""
+        attrs = self.c[j].get("attributes", {})
+        if k == "str":
+            return ((attrs.get("str", 10) - 10) // 2 + self.ability(j, "str")
+                    + self.check_mod(j, "str"))
+        if k == "escape_artist":
+            total = self.sheet_skill(j, "Escape Artist")
+            if total is None:
+                total = (attrs.get("dex", 10) - 10) // 2
+            return total + self.ability(j, "dex") + self.skill_mod(j, "escape_artist")
+        return self.grapple_defense(j)
+
+    def escape(self, j):
+        """j's escape from its entanglement (a release rule's effect). From a
+        grapple by an effect, an opposed grapple check that j wins outright;
+        otherwise one d20 on the listed check with the best margin over its DC
+        (ties to the earlier of ESCAPES), succeeding at the DC or more."""
+        r = self.u[j]["entangled"]
+        if "grapple" in r:
+            x = f.roll_d20() + self.grapple_defense(j)
+            y = f.roll_d20() + r["grapple"]
+            self.events.append(dict(actor=j, escape=x, opposed=y))
+            if x > y:
+                self.end_entangle(j)
+            return
+        best = None
+        for k in ESCAPES:
+            if k in r.get("escape", {}):
+                bonus = self.escape_bonus(j, k)
+                if best is None or bonus - r["escape"][k] > best[1] - best[2]:
+                    best = (k, bonus, r["escape"][k])
+        k, bonus, dc = best
+        total = f.roll_d20() + bonus
+        self.events.append(dict(actor=j, escape=total, dc=dc, check=k))
+        if total >= dc:
+            self.end_entangle(j)
+
+    def end_entangle(self, j):
+        r = self.u[j].pop("entangled")
+        self.u[j]["mods"] = [m for m in self.u[j]["mods"] if m["group"] != r["group"]]
+        self.sync_scores(j)
+        self.events.append(dict(actor=j, entangle_ended=r["group"]))
+
+    def entangle_tick(self, i):
+        """Start of i's turn, before its persistent areas act: each
+        entanglement i laid counts down, or ends with the area that laid it,
+        and each grapple by an effect makes its grapple check, applying its
+        pulse when the check succeeds (SRD Black Tentacles, "each round on
+        your turn"; PRC8 nw_s0_evardsc.nss:56-72). Creatures in index
+        order; nothing acts once the fight is over."""
+        for j, u in enumerate(self.u):
+            r = u.get("entangled")
+            if not r or r["source"] != i or self.done() or not self.present(j):
+                continue
+            if "zone" in r:
+                ended = self.s["zones"][r["zone"]]["end"] < self.round
+            elif r["left"] is not None:
+                r["left"] -= 1
+                ended = r["left"] == 0
+            else:
+                ended = False
+            if ended:
+                self.end_entangle(j)
+                continue
+            if "pulse" in r:
+                with self.paired(i, j):
+                    x = f.roll_d20() + r["grapple"]
+                    y = f.roll_d20() + self.grapple_defense(j)
+                    self.events.append(dict(actor=i, contest="entangle", target=j, total=x,
+                                            opposed=y))
+                    if x > y:
+                        self.effect(i, r["pulse"])
 
     def paired(self, i, j):
         """Bind i and j as each other's opponent for a damage-over-time tick."""
@@ -4110,6 +4331,7 @@ class Turn:
                 receipt = self.feat_receipt(i, "Power Attack")
                 u["power_attack"] = deepcopy(amount)
                 self.events.append(dict(actor=i, power_attack_declaration=amount, source=receipt))
+            self.entangle_tick(i)
             self.start_effects(i)
             hold = u.get("holding")
             if hold:

@@ -3285,7 +3285,7 @@
  "power|Expanded Psionics Handbook|Entangling Ectoplasm": {
   "omits": [
    "the ranged touch attack",
-   "entangled movement limits"
+   "Medium or smaller targets only"
   ],
   "params": [],
   "rule": {
@@ -3294,22 +3294,10 @@
    },
    "effects": [
     {
-     "group": "entangled.accuracy",
-     "op": "mod",
-     "stat": "accuracy",
-     "target": "other",
-     "turns": 5,
-     "until": "end",
-     "value": -2
-    },
-    {
-     "group": "entangled.ac",
-     "op": "mod",
-     "stat": "ac",
-     "target": "other",
-     "turns": 5,
-     "until": "end",
-     "value": -2
+     "group": "entangling_ectoplasm",
+     "op": "entangle",
+     "rounds": 5,
+     "target": "other"
     }
    ],
    "manual": true,
