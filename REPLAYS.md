@@ -19,6 +19,19 @@ The separate Bankai reconstruction inserts the recovered round-31 receipt in log
 
 Both dragon runs substitute New Path strike resolution inside the original scenario controllers. Their source manifests, dice and full result comparisons remain enabled. Historical defense bounds, reduced Dodge and deferred injury belong to that adapter. The frozen scenarios still control flight paths, terrain, spells, knowledge, policy, injury timing and victory. A standalone generic roster cannot yet reproduce either dragon scenario unaided.
 
+## Fresh runs without the historical controllers
+
+`migration/encounter_repro.py` plays the Retsu encounter from its archived round-three entry with no plan, bundle or decision from the archive: Arik's compiled bound card against Retsu's own sheet (`examples/characters/retsu.json`, Key 2 from her NPC page; values the page marks pending are used as written), both adaptive, on the shared roster. Its `OMITTED` list names what the fresh run lacks (the Aspect and its volley, Arik's 270-HP operation sheet, Air Walk, Spiritual Weapon, flight). On seeds 5000–5023 (8 December 2026):
+
+| Measure against the archive | Fresh runs |
+|---|---|
+| Retsu defeated (archive: yes, −2) | 24/24 (95% 0.86–1.00) |
+| Arik untouched (archive: 270/270) | 20/24 (0.64–0.93) |
+| Retsu heals once (archive: one heal) | 0/24 (0.00–0.14): her policy holds the heal until a quarter of her maximum, and Arik takes her from above it to below 0 in one turn |
+| Ends within the archived seven rounds | 24/24, in 2–4 rounds |
+
+On the archived dice (private journal, `NEW_PATH_RETSU_JOURNAL`) the fresh run diverges at once: it uses 1 of the 230 retained faces before it asks for a die the archive did not roll. The kernel turn plays the same fresh bouts. The dragon encounters have no fresh run yet. [Tests](tests/test_encounter_repro.py)
+
 ## Reproduce
 
 Use a trusted campaign-development-vault checkout at 5ecbbed07391500404e23cf183e9ea1e8152489f for dragons. These commands execute that checkout’s Python. Obtain the two journals from [the retrospective project](https://github.com/CFhacky/campaign-development-vault/tree/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor). Preserve original bytes. Run each command from the engine root using Python 3.12. Substitute local paths.
