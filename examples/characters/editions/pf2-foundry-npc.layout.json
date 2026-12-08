@@ -1,0 +1,81 @@
+{
+ "system": "pf2",
+ "source": "Foundry VTT pf2e system pack export (github.com/foundryvtt/pf2e, Apache-2.0 code; creature content ORC per its publication field), packs/pf2e/pathfinder-monster-core/hobgoblin-soldier.json at commit cf9c2a2972b907b162c31b326484c429ff475a3d, fetched 8 December 2026",
+ "fields": {
+  "name": [
+   "name"
+  ],
+  "hp": [
+   "system",
+   "attributes",
+   "hp",
+   "max"
+  ],
+  "ac": [
+   "system",
+   "attributes",
+   "ac",
+   "value"
+  ],
+  "saves.fort": [
+   "system",
+   "saves",
+   "fortitude",
+   "value"
+  ],
+  "saves.ref": [
+   "system",
+   "saves",
+   "reflex",
+   "value"
+  ],
+  "saves.will": [
+   "system",
+   "saves",
+   "will",
+   "value"
+  ],
+  "level": [
+   "system",
+   "details",
+   "level",
+   "value"
+  ],
+  "parameters.pf2_str": [
+   "system",
+   "abilities",
+   "str",
+   "mod"
+  ],
+  "parameters.pf2_dex": [
+   "system",
+   "abilities",
+   "dex",
+   "mod"
+  ],
+  "parameters.pf2_con": [
+   "system",
+   "abilities",
+   "con",
+   "mod"
+  ],
+  "parameters.pf2_int": [
+   "system",
+   "abilities",
+   "int",
+   "mod"
+  ],
+  "parameters.pf2_wis": [
+   "system",
+   "abilities",
+   "wis",
+   "mod"
+  ],
+  "parameters.pf2_cha": [
+   "system",
+   "abilities",
+   "cha",
+   "mod"
+  ]
+ }
+}

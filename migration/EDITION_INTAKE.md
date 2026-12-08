@@ -13,3 +13,15 @@ No row is ready, and none can be from the index alone. The indexes carry no exec
 With a labelled test-only fused overlay, the first row of each edition compiles ready and takes a first roster turn against the MM1 hobgoblin, so the path itself runs. Those values are not a conversion.
 
 No Pathfinder 1e or 2e, D&D 4e or 2024 5e rows exist in the reference indexes. On 8 December 2026 one open-content Pathfinder 1e stat block and one 5e SRD 5.1 API export were added as single inputs under `examples/characters/editions` and run through `tests/test_native_translation.py`. The other edition indexes (GURPS 3e creatures, Warhammer adversaries) carry systems the compiler does not declare.
+
+## Single open-content inputs (8 December 2026)
+
+| Edition | Input | Licence | Overlay basis |
+|---|---|---|---|
+| Pathfinder 1e | `pf1-hobgoblin.json`, Bestiary hobgoblin transcribed from d20pfsrd | Open Game Content | 3.5 chassis totals carried unchanged |
+| D&D 5e | `srd51-hobgoblin.json`, the 5e SRD API export | SRD 5.1, CC-BY-4.0 | Rebuilt with 3.5 rules from scores and armour |
+| Pathfinder 2e | `pf2-hobgoblin-soldier.json`, the Foundry pf2e pack file at commit cf9c2a29 | ORC content; Apache-2.0 code | Rebuilt with 3.5 rules from modifiers and gear |
+
+Each one runs input to first kernel turn in `tests/test_native_translation.py`. No overlay is an owner ruling.
+
+Blocked on source: AD&D 2e and D&D 4e. On 8 December 2026 GitHub code and repository searches for structured 2e and 4e monster data found nothing open-licensed. The 4e matches (a Foundry 4e compendium of WotC monsters) carry no licence, and 2e has no open game licence. Old-School Essentials packs (a B/X clone) also turned up, but their repositories carry no licence. The 96 indexed AD&D 2e rows above remain the 2e evidence. The kernel refused a Pathfinder 2e card that carried `edition_data` (`card key edition_data`), so the layout puts the PF2 modifiers in `parameters`.
