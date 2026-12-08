@@ -1,0 +1,31 @@
+---
+id: srd.condition.knocked-down
+entity_type: condition
+properties:
+  name: Knocked Down
+  category: movement
+  modifiers:
+  - op: Grant
+    path: prone
+    value: true
+    stack_rule: LowestWins
+  auto_fail:
+  - flying
+  enrichment:
+    tagline: The gale batters them to the earth or scatters them like dust in a storm
+    enriched_at: '2026-04-21T18:06:36Z'
+    enriched_from_hash: sha256:09751fb0c1f48627acec44ac7dcd0166e62b4f314d727b40d1ad17e556de79f5
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Knocked Down**: Depending on their
+size, creatures can be knocked down by winds of high velocity.
+Creatures on the ground are knocked [prone](#prone) by the force of the wind.
+Flying creatures are instead blown back 1d6 x 10 feet.
+
+## Lore
+
+The sudden violence of a tempest can be as disorienting to the unprepared as an assassin's blade. When the gale screams across the high plains, even hardened travelers can find their balance utterly betrayed; they are driven to the earth like driftwood in a sudden squall. For those who soar upon the wind, the force is less a crushing blow and more a terrifying shove, spitting them violently backward as if lashed by invisible hands.

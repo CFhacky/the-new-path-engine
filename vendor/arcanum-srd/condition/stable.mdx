@@ -1,0 +1,42 @@
+---
+id: srd.condition.stable
+entity_type: condition
+properties:
+  name: Stable
+  category: death
+  modifiers:
+  - op: Set
+    path: combat.dying
+    value: false
+    stack_rule: Additive
+  - op: Grant
+    path: death.stable
+    value: true
+    stack_rule: Additive
+  action_restriction: none
+  auto_fail:
+  - 10% chance each hour of becoming conscious and disabled
+  enrichment:
+    tagline: A fragile reprieve from death's cold embrace yet barely breathing
+    enriched_at: '2026-04-21T19:38:19Z'
+    enriched_from_hash: sha256:49799ec430dbb82263dfb59c8f7044b84d8849c791d49cbba05536700dfa98aa
+tags:
+- source:srd-3.5e
+- type:condition
+- category:death
+---
+
+**Stable**: A character who was
+[dying](#dying) but who has
+stopped losing hit points and still has negative hit points is
+stable. The character is no longer dying, but is still
+[unconscious](#unconscious).
+If the character has become stable because of aid from another
+character (such as a [Heal](skillsAll.html#heal) check or magical healing),
+then the character no longer loses hit points. He has a 10% chance
+each hour of becoming conscious and [disabled](#disabled) (even though his hit
+points are still negative).
+
+## Lore
+
+The healers speak of it in hushed tones—a razor's edge suspended between life and the grave. Though the pulse barely trembles, this fragile state means the final descent has paused; the blight that consumed their vitality has momentarily stalled. They remain lost in a shadowed void, adrift beyond the furthest reaches of consciousness, awaiting the frailest whisper of true life to call them back from the brink.

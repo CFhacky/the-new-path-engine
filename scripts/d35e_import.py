@@ -963,6 +963,87 @@ CONDITION_STATES = {
 }
 
 
+# severeon/arcanum-srd-3.5e codes 36 of the 38 SRD conditions as operation
+# lists ({op, path, value}). They are the condition set; a condition the engine
+# has no state for converts to encounter modifiers when every operation maps to
+# an engine stat and each value is confirmed by the SRD text in D35E's
+# condition journal (arcanum's lists were partly machine-written and carry
+# errors, e.g. Sickened as -2 AC). Anything else is tagged by its first
+# unmapped operation.
+ARCANUM = ROOT / "vendor" / "arcanum-srd"
+ARCANUM_STATS = {
+    "combat.ac": (["ac"], r"\bAC\b|Armor Class"),
+    "combat.attack_roll": (["accuracy"], r"attack rolls?"),
+    "saving_throw.all": (["fort", "ref", "will"], r"saving throws|saves\b"),
+    "saving_throw.fortitude": (["fort"], r"Fortitude"),
+    "saving_throw.reflex": (["ref"], r"Reflex"),
+    "saving_throw.will": (["will"], r"Will"),
+}
+ARCANUM_GAPS = (
+    ("skills.", "skill modifier"),
+    ("abilities.", "ability score modifier"),
+    ("movement.", "speed modifier"),
+    ("action_restriction", "action restriction"),
+    ("combat.ac.dex_bonus", "loses Dexterity bonus to AC"),
+    ("combat.ac.", "AC against melee or ranged only"),
+    ("combat.attack_roll.", "attack penalty for melee or ranged only"),
+    ("combat.miss_chance", "miss chance"),
+    ("combat.charge", "no charging"),
+    ("spellcasting.", "spellcasting restriction"),
+)
+
+
+@lru_cache(maxsize=1)
+def arcanum_conditions():
+    return json.loads((ARCANUM / "conditions.json").read_text(encoding="utf8"))
+
+
+@lru_cache(maxsize=1)
+def arcanum_commit():
+    return json.loads((ARCANUM / "UPSTREAM.json").read_text(encoding="utf8"))["commit"]
+
+
+def _arcanum_gap(op):
+    path = op["path"]
+    if op["op"] not in ("Add",) and path in ARCANUM_STATS:
+        return f"{op['op'].casefold()} of {path}"
+    for prefix, tag in ARCANUM_GAPS:
+        if path.startswith(prefix):
+            return tag
+    return "condition flag " + path
+
+
+def compile_condition(name):
+    """An initial rule of encounter modifiers for a condition from its
+    arcanum operation list. Raises Unsupported for gaps."""
+    props = arcanum_conditions().get(name)
+    if props is None:
+        raise Unsupported("source: no arcanum condition")
+    ops = props.get("modifiers") or []
+    if not ops:
+        raise Unsupported("source: arcanum condition without operations",
+                          props.get("parse_failure_reason", ""))
+    journal = {row["name"]: row for row in pack("conditions")}.get(name)
+    text = re.sub(r"<[^>]+>", " ", (journal or {}).get("content") or "").replace("&ndash;", "-").replace("\u2013", "-")
+    effects = []
+    group = "arcanum." + rule_key(name)
+    for op in ops:
+        mapped = ARCANUM_STATS.get(op["path"]) if op["op"] == "Add" else None
+        if mapped is None or type(op.get("value")) is not int:
+            raise Unsupported(_arcanum_gap(op), f"{op['op']} {op['path']} {op.get('value')}")
+        stats, words = mapped
+        value = op["value"]
+        if not (re.search(words, text) and re.search(rf"[-+]?\s?{abs(value)}\b", text)):
+            raise Unsupported("source: arcanum disagrees with SRD text",
+                              f"{op['path']} {value}")
+        effects += [dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}",
+                         until="encounter") for stat in stats]
+    rule = dict(time="initial", effects=effects)
+    receipt = dict(name=name, source="vendor/arcanum-srd/" + props["file"] + "@"
+                   + arcanum_commit()[:12], srd_text=record_digest(journal) if journal else None)
+    return rule, receipt
+
+
 def convert_conditions():
     out = []
     for entry in pack("conditions"):
@@ -972,9 +1053,14 @@ def convert_conditions():
             out.append(dict(name=name, status="converted", params={}, rule=None,
                             receipt=dict(name=name, engine_state=state,
                                          sha256=record_digest(entry))))
-        else:
-            out.append(dict(name=name, status="unsupported", tag="condition " + name.casefold(),
-                            detail=""))
+            continue
+        try:
+            rule, receipt = compile_condition(name)
+            _validate(rule)
+            out.append(dict(name=name, status="converted", kind="modifier", params={},
+                            rule=rule, receipt=receipt))
+        except Unsupported as exc:
+            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
     return out
 
 
@@ -1459,8 +1545,6 @@ def markdown(all_results):
         gap = s["total"] - s["converted"] - source
         lines.append(f"| {pack_name} | {s['total']} | {s['converted']} | {source} | {gap} |")
         for r in results:
-            if pack_name == "conditions":
-                continue
             if r["status"] != "converted" and not r["tag"].startswith("source:"):
                 engine[r["tag"]] += 1
                 examples.setdefault(r["tag"], []).append(r["name"])
@@ -1488,9 +1572,11 @@ def markdown(all_results):
             lines += ["", f"Converted {pack_name}: {len(names)} creatures (see `--json`)."]
             continue
         if pack_name == "conditions":
-            missing = sorted(r["name"] for r in results if r["status"] != "converted")
+            missing = sorted(f"{r['name']} ({r['tag']})" for r in results
+                             if r["status"] != "converted")
             lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
-                      "", "Conditions with no engine state: " + ", ".join(missing) + "."]
+                      "", "Conditions not executable, with the first arcanum operation the "
+                      "engine lacks: " + "; ".join(missing) + "."]
         else:
             lines += ["", f"Converted {pack_name}: " + (", ".join(names) or "none") + "."]
     return chr(10).join(lines)

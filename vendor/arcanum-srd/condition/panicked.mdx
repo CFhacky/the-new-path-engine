@@ -1,0 +1,58 @@
+---
+id: srd.condition.panicked
+entity_type: condition
+properties:
+  name: Panicked
+  category: fear
+  modifiers:
+  - op: Add
+    path: saving_throw.all
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: skills.*.str_based.check
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: skills.*.dex_based.check
+    value: -2
+    stack_rule: Additive
+  - op: Set
+    path: action_restriction
+    value: fleeing
+    stack_rule: LowestWins
+  revokes:
+  - run
+  action_restriction: none
+  drop_held_items: true
+  severity_chain:
+    worse: null
+    milder: frightened
+    recovery: null
+  enrichment:
+    tagline: Terror grips it making swift flight the only screaming imperative
+    enriched_at: '2026-04-21T18:24:28Z'
+    enriched_from_hash: sha256:d3fcef28a3cf2efb747ea1aa186e59ce2a48ed58b9cf570b8db9c360aa05d31b
+tags:
+- source:srd-3.5e
+- type:condition
+- category:fear
+---
+
+**Panicked**: A panicked creature must
+drop anything it holds and flee at top speed from the source of
+its fear, as well as any other dangers it encounters, along a
+random path. It can’t take any other actions. In addition, the
+creature takes a –2 penalty on all saving throws, skill checks,
+and ability checks. If cornered, a panicked creature
+[cowers](#cowering) and does
+not attack, typically using the total defense action in combat. A
+panicked creature can use special abilities, including spells, to
+flee; indeed, the creature must use such means if they are the
+only way to escape.
+Panicked is a more extreme state of fear than [shaken](#shaken) or
+[frightened](#frightened).
+
+## Lore
+
+The creature's mind reels in a sudden, paralyzing dread, turning every instinct toward desperate escape. It drops any possession instantly, driven by a raw impulse to run as if the very air itself held lethal malice. Their flight becomes erratic, a frantic scramble along uncertain paths away from the source of horror. Should an obstacle block their desperate retreat, they will simply crumble into a defensive crouch rather than face the threat head-on.

@@ -1,0 +1,34 @@
+---
+id: srd.condition.pinned
+entity_type: condition
+properties:
+  name: Pinned
+  category: movement
+  modifiers:
+  - op: Grant
+    path: combat.grappled
+    value: true
+    stack_rule: Additive
+  - op: Grant
+    path: movement.pinned
+    value: true
+    stack_rule: Additive
+  auto_fail:
+  - grapple
+  enrichment:
+    tagline: Roots of stone or power hold this creature fast in place
+    enriched_at: '2026-04-21T17:43:52Z'
+    enriched_from_hash: sha256:418b85fe3d99d91c4270cd8e3873fc05a2f4ddc6f1f899b77f5b38beeffa718a
+tags:
+- source:srd-3.5e
+- type:condition
+- category:movement
+---
+
+**Pinned**: Held immobile (but not
+[helpless](#helpless)) in a
+[grapple](specialAttacks.html#grapple).
+
+## Lore
+
+The mundane world seems to warp around such a fixation; one feels as if ancient roots have driven through the earth beneath you, binding your very soles to the granite itself. Any sudden surge of will or desperate effort meets only the unyielding pressure of that which holds you fast. Moving becomes an impossible dream, a futile flapping against the immense inertia of whatever power has claimed your limbs.

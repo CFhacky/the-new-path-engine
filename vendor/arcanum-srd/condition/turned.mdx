@@ -1,0 +1,36 @@
+---
+id: srd.condition.turned
+entity_type: condition
+properties:
+  name: Turned
+  category: fear
+  modifiers:
+  - op: Grant
+    path: state.turned
+    value: 'true'
+    stack_rule: LowestWins
+  - op: Add
+    path: saving_throw.will
+    value: -5
+    stack_rule: Additive
+  action_restriction: none
+  auto_fail:
+  - combat.charge
+  enrichment:
+    tagline: Spirit's cold touch drives the wicked into panicked retreat
+    enriched_at: '2026-04-21T18:38:34Z'
+    enriched_from_hash: sha256:7782dd3efc18efee25dab438678dbeac27794812c4e96fc7f50adc528f18cffb
+tags:
+- source:srd-3.5e
+- type:condition
+- category:fear
+---
+
+**Turned**: Affected by a turn undead
+attempt. Turned undead flee for 10 rounds (1 minute) by the best
+and fastest means available to them. If they cannot flee, they
+cower.
+
+## Lore
+
+The chilling energy of a holy strike seems to pierce the very sinew and will of a wicked soul. Those targeted by such divine wrath do not merely stumble; they are seized by an inexplicable dread, a panic that claws at their resolve. They turn as if some unseen force has shamed them before the very heavens, scattering in sudden, desperate flight. Should escape prove impossible, they are reduced to a trembling heap, their aggression utterly smothered by the touch of righteous power.

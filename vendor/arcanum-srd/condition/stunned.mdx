@@ -1,0 +1,44 @@
+---
+id: srd.condition.stunned
+entity_type: condition
+properties:
+  name: Stunned
+  category: mental
+  modifiers:
+  - op: Set
+    path: action_restriction
+    value: none
+    stack_rule: null
+  - op: Add
+    path: combat.ac
+    value: -2
+    stack_rule: Additive
+  - op: Revoke
+    path: combat.ac.dex_bonus
+    value: null
+    stack_rule: null
+  revokes:
+  - held_items
+  action_restriction: none
+  drop_held_items: true
+  severity_chain:
+    worse: null
+    milder: dazed
+    recovery: null
+  enrichment:
+    tagline: Mind paralyzed, limbs frozen in a flash of sudden shock
+    enriched_at: '2026-04-21T18:21:28Z'
+    enriched_from_hash: sha256:07c61aa4334b3fa947a68feff3445b1d8986071d84848ea62e5c70a81a202ae2
+tags:
+- source:srd-3.5e
+- type:condition
+- category:mental
+---
+
+**Stunned**: A stunned creature drops
+everything held, can’t take actions, takes a –2 penalty to AC, and
+loses his Dexterity bonus to AC (if any).
+
+## Lore
+
+A sudden, crushing wave of disbelief washes over the victim, freezing every muscle in place as if struck by a master illusionist’s spell. They let fall any trinkets or weapons clenched tight, their grip suddenly gone limp. Movement becomes an impossible concept; the will to act vanishes under a thick veil of mental shock, leaving them brittle and exposed as if caught in polished glass.

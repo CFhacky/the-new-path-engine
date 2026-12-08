@@ -1,0 +1,43 @@
+---
+id: srd.condition.dazzled
+entity_type: condition
+properties:
+  name: Dazzled
+  category: sensory
+  modifiers:
+  - op: Add
+    path: combat.attack_roll
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: skills.search.check
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: skills.spot.check
+    value: -1
+    stack_rule: Additive
+  auto_fail:
+  - combat.attack_roll
+  - skills.search.check
+  - skills.spot.check
+  enrichment:
+    tagline: Blinding light reduces sight to mere shadows and guesswork
+    enriched_at: '2026-04-21T19:54:01Z'
+    enriched_from_hash: sha256:c93a81049a86d3beffd824e0c54498520f2a9919145e37955d97b9f3756649bf
+tags:
+- source:srd-3.5e
+- type:condition
+- category:sensory
+---
+
+**Dazzled**: The creature is unable to
+see well because of overstimulation of the eyes. A dazzled
+creature takes a –1 penalty on attack rolls,
+[Search](skillsAll.html#search) checks, and
+[Spot](skillsAll.html#spot)
+checks.
+
+## Lore
+
+The sudden flare, like a captured sun unleashed in the shadowy cavern, has left vision as fractured as stained glass. Thoughts swim behind eyelids too sensitive to the onslaught of brilliant rays; discerning true shapes from glaring afterimages is a maddening labor. Every shadow seems to dance with brilliant, mocking flickers, leaving the observer adrift in a sea where keen sight has dissolved into mere impressions.

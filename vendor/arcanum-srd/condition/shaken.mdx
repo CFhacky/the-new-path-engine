@@ -1,0 +1,47 @@
+---
+id: srd.condition.shaken
+entity_type: condition
+properties:
+  name: Shaken
+  category: fear
+  modifiers:
+  - op: Add
+    path: combat.attack_roll
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: saving_throw.all
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: skills.*.check
+    value: -2
+    stack_rule: Additive
+  - op: Add
+    path: abilities.*.score
+    value: -2
+    stack_rule: Additive
+  action_restriction: none
+  severity_chain:
+    worse: frightened
+    milder: null
+    recovery: null
+  enrichment:
+    tagline: A tremor runs through them, every action weighed down by rising dread
+    enriched_at: '2026-04-21T19:29:05Z'
+    enriched_from_hash: sha256:c451b6f147a3753577e78af65ec8dbbf1f68ea05b30ccd84699b100e7b48b8ba
+tags:
+- source:srd-3.5e
+- type:condition
+- category:fear
+---
+
+**Shaken**: A shaken character takes a –2
+penalty on attack rolls, saving throws, skill checks, and ability
+checks.
+Shaken is a less severe state of fear than [frightened](#frightened) or
+[panicked](#panicked).
+
+## Lore
+
+A sudden, cold panic grips the soul, not the paralyzing terror of true madness, but a persistent vibration beneath the skin. The world seems to reel at the edges, and every simple endeavor—a swing of the blade, a precise word of magic, or navigating a treacherous path—requires a conscious battle against mounting dread. The warrior hesitates before the charge, the scholar falters in the transcription of ancient runes, for the very air seems to stir with unwanted apprehension.

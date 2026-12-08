@@ -1,0 +1,35 @@
+---
+id: srd.condition.unconscious
+entity_type: condition
+properties:
+  name: Unconscious
+  category: death
+  modifiers:
+  - op: Set
+    path: action_restriction
+    value: none
+    stack_rule: null
+  action_restriction: none
+  drop_held_items: true
+  severity_chain:
+    worse: dying
+    milder: null
+    recovery: healing
+  enrichment:
+    tagline: Lost to the brink of death, a fragile state barely tethered to awareness
+    enriched_at: '2026-04-21T19:35:08Z'
+    enriched_from_hash: sha256:6cf91956e618c79cf47c5574611a5f77a192d72c76d0043f5fbe63faa5af6c05
+tags:
+- source:srd-3.5e
+- type:condition
+- category:death
+---
+
+**Unconscious**: Knocked out and
+[helpless](#helpless). Unconsciousness can
+result from having current hit points between –1 and –9, or from
+nonlethal damage in excess of current hit points.
+
+## Lore
+
+To witness a warrior succumb to unconsciousness is to see the vital spark flicker low, an alarm bell rung in the very essence of their being. Whether a blade has pressed too deeply into their spirit, or exhaustion has finally broken the last sinew of endurance, they slip past the edge of feeling. They remain breathing, yet adrift in a shallow sea of oblivion, unresponsive to the world's pleas until some swift action can coax them back from that precipice.

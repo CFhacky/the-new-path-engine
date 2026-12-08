@@ -1,0 +1,1061 @@
+{
+ "Ability Damaged": {
+  "auto_fail": [
+   "strength_zero",
+   "dexterity_zero",
+   "constitution_zero",
+   "intelligence_zero",
+   "wisdom_zero",
+   "charisma_zero"
+  ],
+  "category": "physical",
+  "file": "condition/ability-damaged.mdx",
+  "modifiers": [
+   {
+    "op": "Grant",
+    "path": "ability_damaged",
+    "stack_rule": "LowestWins",
+    "value": "true"
+   }
+  ],
+  "name": "Ability Damaged"
+ },
+ "Ability Drained": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "strength_zero",
+   "dexterity_zero",
+   "constitution_zero",
+   "intelligence_zero",
+   "wisdom_zero",
+   "charisma_zero"
+  ],
+  "category": "physical",
+  "drop_held_items": true,
+  "file": "condition/ability-drained.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "abilities.strength.score",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "abilities.dexterity.score",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "abilities.constitution.score",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "abilities.intelligence.score",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "abilities.wisdom.score",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "abilities.charisma.score",
+    "stack_rule": "Additive",
+    "value": -1
+   }
+  ],
+  "name": "Ability Drained",
+  "revokes": [
+   "run"
+  ]
+ },
+ "Blinded": {
+  "auto_fail": [
+   "reading",
+   "spot"
+  ],
+  "category": "sensory",
+  "file": "condition/blinded.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.ac",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.ac.dex_bonus",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Multiply",
+    "path": "movement.speed",
+    "stack_rule": "LowestWins",
+    "value": 0.5
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.search.check",
+    "stack_rule": "Additive",
+    "value": -4
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.dex_based.check",
+    "stack_rule": "Additive",
+    "value": -4
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.str_based.check",
+    "stack_rule": "Additive",
+    "value": -4
+   },
+   {
+    "op": "Set",
+    "path": "combat.miss_chance_from_attackers",
+    "stack_rule": "HighestWins",
+    "value": 50
+   }
+  ],
+  "name": "Blinded"
+ },
+ "Blown Away": {
+  "category": "movement",
+  "file": "condition/blown-away.mdx",
+  "modifiers": [],
+  "name": "Blown Away",
+  "parse_failure_reason": "The effect involves variable movement (rolls 1d4 x 10 feet or 2d6 x 10 feet) and variable damage (1d4/2d6 points), which cannot be represented by fixed mechanical Operations.",
+  "parse_status": "partial"
+ },
+ "Checked": {
+  "category": "movement",
+  "file": "condition/checked.mdx",
+  "modifiers": [
+   {
+    "op": "Grant",
+    "path": "combat.checked",
+    "stack_rule": "LowestWins",
+    "value": ""
+   }
+  ],
+  "name": "Checked"
+ },
+ "Confused": {
+  "auto_fail": [
+   "Attackers are not at any special advantage when attacking a confused character."
+  ],
+  "category": "mental",
+  "file": "condition/confused.mdx",
+  "modifiers": [],
+  "name": "Confused",
+  "parse_failure_reason": "The condition dictates a complex, randomized behavior table (d% roll) for determining actions, which is too complex to represent using the structured Operation schema. However, the primary category and some general effects can be noted.",
+  "parse_status": "partial"
+ },
+ "Cowering": {
+  "action_restriction": "none",
+  "category": "fear",
+  "file": "condition/cowering.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.ac",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.ac.dex_bonus",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "none"
+   }
+  ],
+  "name": "Cowering",
+  "revokes": [
+   "run"
+  ]
+ },
+ "Dazed": {
+  "action_restriction": "none",
+  "category": "mental",
+  "file": "condition/dazed.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "none"
+   }
+  ],
+  "name": "Dazed",
+  "severity_chain": {
+   "milder": null,
+   "recovery": null,
+   "worse": null
+  }
+ },
+ "Dazzled": {
+  "auto_fail": [
+   "combat.attack_roll",
+   "skills.search.check",
+   "skills.spot.check"
+  ],
+  "category": "sensory",
+  "file": "condition/dazzled.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.attack_roll",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "skills.search.check",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "skills.spot.check",
+    "stack_rule": "Additive",
+    "value": -1
+   }
+  ],
+  "name": "Dazzled"
+ },
+ "Dead": {
+  "action_restriction": "none",
+  "category": "death",
+  "file": "condition/dead.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "abilities.constitution.score",
+    "stack_rule": "LowestWins",
+    "value": 0
+   }
+  ],
+  "name": "Dead",
+  "severity_chain": {
+   "milder": "dying",
+   "recovery": "raise dead or similar magic",
+   "worse": null
+  }
+ },
+ "Deafened": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "Listen checks"
+  ],
+  "category": "sensory",
+  "file": "condition/deafened.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "saving_throw.will",
+    "stack_rule": "Additive",
+    "value": -4
+   },
+   {
+    "op": "Set",
+    "path": "skills.listen.check",
+    "stack_rule": "Additive",
+    "value": 0
+   },
+   {
+    "op": "Grant",
+    "path": "spell_failure_chance_verbal",
+    "stack_rule": "Additive",
+    "value": 20
+   }
+  ],
+  "name": "Deafened"
+ },
+ "Disabled": {
+  "category": "death",
+  "file": "condition/disabled.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": "LowestWins",
+    "value": "single_move_or_standard"
+   },
+   {
+    "op": "Multiply",
+    "path": "movement.speed",
+    "stack_rule": "LowestWins",
+    "value": 0.5
+   }
+  ],
+  "name": "Disabled",
+  "severity_chain": {
+   "milder": null,
+   "recovery": null,
+   "worse": "dying"
+  }
+ },
+ "Dying": {
+  "action_restriction": "none",
+  "category": "death",
+  "drop_held_items": true,
+  "file": "condition/dying.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "combat.ac",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Grant",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "none"
+   }
+  ],
+  "name": "Dying",
+  "revokes": [
+   "run",
+   "charge"
+  ],
+  "severity_chain": {
+   "milder": "disabled",
+   "recovery": null,
+   "worse": "dead"
+  }
+ },
+ "Energy Drained": {
+  "auto_fail": [
+   "death"
+  ],
+  "category": "physical",
+  "file": "condition/energy-drained.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.attack_roll",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "saving_throw.all",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.check",
+    "stack_rule": "Additive",
+    "value": -1
+   },
+   {
+    "op": "Add",
+    "path": "abilities.*.check",
+    "stack_rule": "Additive",
+    "value": -1
+   }
+  ],
+  "name": "Energy Drained"
+ },
+ "Entangled": {
+  "auto_fail": [
+   "Concentration check for spellcasting (DC 15 + Spell Level)"
+  ],
+  "category": "movement",
+  "file": "condition/entangled.mdx",
+  "modifiers": [
+   {
+    "op": "Multiply",
+    "path": "movement.speed",
+    "stack_rule": "LowestWins",
+    "value": 0.5
+   },
+   {
+    "op": "Revoke",
+    "path": "movement.run",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.charge",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Add",
+    "path": "combat.attack_roll",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "abilities.dexterity.score",
+    "stack_rule": "Additive",
+    "value": -4
+   }
+  ],
+  "name": "Entangled"
+ },
+ "Exhausted": {
+  "action_restriction": "none",
+  "category": "physical",
+  "file": "condition/exhausted.mdx",
+  "modifiers": [
+   {
+    "op": "Multiply",
+    "path": "movement.speed",
+    "stack_rule": "LowestWins",
+    "value": 0.5
+   },
+   {
+    "op": "Add",
+    "path": "abilities.strength.score",
+    "stack_rule": "Additive",
+    "value": -6
+   },
+   {
+    "op": "Add",
+    "path": "abilities.dexterity.score",
+    "stack_rule": "Additive",
+    "value": -6
+   }
+  ],
+  "name": "Exhausted",
+  "severity_chain": {
+   "milder": "fatigued",
+   "recovery": "1 hour rest → fatigued",
+   "worse": null
+  }
+ },
+ "Fascinated": {
+  "category": "mental",
+  "file": "condition/fascinated.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "skills.*.dex_based.check",
+    "stack_rule": "Additive",
+    "value": -4
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.str_based.check",
+    "stack_rule": "Additive",
+    "value": -4
+   }
+  ],
+  "name": "Fascinated"
+ },
+ "Fatigued": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "exhausted"
+  ],
+  "category": "physical",
+  "file": "condition/fatigued.mdx",
+  "modifiers": [
+   {
+    "op": "Revoke",
+    "path": "movement.run",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.charge",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Add",
+    "path": "abilities.strength.score",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "abilities.dexterity.score",
+    "stack_rule": "Additive",
+    "value": -2
+   }
+  ],
+  "name": "Fatigued",
+  "severity_chain": {
+   "milder": null,
+   "recovery": "8 hours rest",
+   "worse": "exhausted"
+  }
+ },
+ "Flat-Footed": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "combat.opportunity_attacks"
+  ],
+  "category": "physical",
+  "file": "condition/flat-footed.mdx",
+  "modifiers": [
+   {
+    "op": "Revoke",
+    "path": "combat.ac.dex_bonus",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Grant",
+    "path": "flat_footed",
+    "stack_rule": null,
+    "value": true
+   }
+  ],
+  "name": "Flat-Footed"
+ },
+ "Frightened": {
+  "auto_fail": [
+   "combat.attack_roll",
+   "saving_throw.all",
+   "skills.*.check",
+   "abilities.*.check"
+  ],
+  "category": "fear",
+  "file": "condition/frightened.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.attack_roll",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "saving_throw.all",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.check",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "abilities.*.check",
+    "stack_rule": "Additive",
+    "value": -2
+   }
+  ],
+  "name": "Frightened",
+  "severity_chain": {
+   "milder": "shaken",
+   "recovery": null,
+   "worse": "panicked"
+  }
+ },
+ "Grappling": {
+  "category": "movement",
+  "file": "condition/grappling.mdx",
+  "modifiers": [
+   {
+    "op": "Revoke",
+    "path": "combat.charge",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "movement.run",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Add",
+    "path": "combat.ac.dex_bonus",
+    "stack_rule": "Additive",
+    "value": -2
+   }
+  ],
+  "name": "Grappling",
+  "revokes": [
+   "vision"
+  ]
+ },
+ "Helpless": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "Melee attacks against a helpless target get a +4 bonus (equivalent to attacking a prone target).",
+   "Ranged attacks gets no special bonus against helpless targets.",
+   "Rogues can sneak attack helpless targets."
+  ],
+  "category": "death",
+  "file": "condition/helpless.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "abilities.dexterity.score",
+    "stack_rule": "LowestWins",
+    "value": 0
+   },
+   {
+    "op": "Add",
+    "path": "combat.ac",
+    "stack_rule": "Additive",
+    "value": -4
+   }
+  ],
+  "name": "Helpless"
+ },
+ "Incorporeal": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "None"
+  ],
+  "category": "magical",
+  "file": "condition/incorporeal.mdx",
+  "modifiers": [
+   {
+    "op": "Grant",
+    "path": "combat.immune_nonmagical_attack",
+    "stack_rule": "Additive",
+    "value": true
+   }
+  ],
+  "name": "Incorporeal"
+ },
+ "Invisible": {
+  "action_restriction": "none",
+  "category": "sensory",
+  "file": "condition/invisible.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.attack_bonus",
+    "stack_rule": "Additive",
+    "value": 2
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.ac.dex_bonus",
+    "stack_rule": "Additive",
+    "value": null
+   }
+  ],
+  "name": "Invisible"
+ },
+ "Knocked Down": {
+  "auto_fail": [
+   "flying"
+  ],
+  "category": "movement",
+  "file": "condition/knocked-down.mdx",
+  "modifiers": [
+   {
+    "op": "Grant",
+    "path": "prone",
+    "stack_rule": "LowestWins",
+    "value": true
+   }
+  ],
+  "name": "Knocked Down"
+ },
+ "Nauseated": {
+  "action_restriction": "single_move_or_standard",
+  "category": "physical",
+  "file": "condition/nauseated.mdx",
+  "modifiers": [
+   {
+    "op": "Revoke",
+    "path": "combat.attack",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "spellcasting.cast",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "spellcasting.concentrate",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "single_move_action"
+   }
+  ],
+  "name": "Nauseated",
+  "severity_chain": {
+   "milder": "sickened",
+   "recovery": null,
+   "worse": null
+  }
+ },
+ "Panicked": {
+  "action_restriction": "none",
+  "category": "fear",
+  "drop_held_items": true,
+  "file": "condition/panicked.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "saving_throw.all",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.str_based.check",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.dex_based.check",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": "LowestWins",
+    "value": "fleeing"
+   }
+  ],
+  "name": "Panicked",
+  "revokes": [
+   "run"
+  ],
+  "severity_chain": {
+   "milder": "frightened",
+   "recovery": null,
+   "worse": null
+  }
+ },
+ "Paralyzed": {
+  "action_restriction": "none",
+  "category": "movement",
+  "file": "condition/paralyzed.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "abilities.dexterity.score",
+    "stack_rule": "LowestWins",
+    "value": 0
+   },
+   {
+    "op": "Set",
+    "path": "abilities.strength.score",
+    "stack_rule": "LowestWins",
+    "value": 0
+   },
+   {
+    "op": "Revoke",
+    "path": "movement.speed",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.charge",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Revoke",
+    "path": "movement.run",
+    "stack_rule": null,
+    "value": null
+   },
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "mental_only"
+   }
+  ],
+  "name": "Paralyzed",
+  "revokes": [
+   "run",
+   "charge"
+  ]
+ },
+ "Petrified": {
+  "action_restriction": "none",
+  "category": "magical",
+  "file": "condition/petrified.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": "LowestWins",
+    "value": "none"
+   }
+  ],
+  "name": "Petrified"
+ },
+ "Pinned": {
+  "auto_fail": [
+   "grapple"
+  ],
+  "category": "movement",
+  "file": "condition/pinned.mdx",
+  "modifiers": [
+   {
+    "op": "Grant",
+    "path": "combat.grappled",
+    "stack_rule": "Additive",
+    "value": true
+   },
+   {
+    "op": "Grant",
+    "path": "movement.pinned",
+    "stack_rule": "Additive",
+    "value": true
+   }
+  ],
+  "name": "Pinned"
+ },
+ "Prone": {
+  "auto_fail": [
+   "cannot use a ranged weapon (except for a crossbow)"
+  ],
+  "category": "movement",
+  "file": "condition/prone.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.attack_roll.melee",
+    "stack_rule": "Additive",
+    "value": -4
+   },
+   {
+    "op": "Revoke",
+    "path": "abilities.ranged_weapon_use",
+    "stack_rule": null,
+    "value": "all"
+   },
+   {
+    "op": "Set",
+    "path": "combat.ac.vs_ranged",
+    "stack_rule": "Additive",
+    "value": 4
+   },
+   {
+    "op": "Add",
+    "path": "combat.ac.melee",
+    "stack_rule": "Additive",
+    "value": -4
+   }
+  ],
+  "name": "Prone"
+ },
+ "Shaken": {
+  "action_restriction": "none",
+  "category": "fear",
+  "file": "condition/shaken.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.attack_roll",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "saving_throw.all",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "skills.*.check",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "abilities.*.score",
+    "stack_rule": "Additive",
+    "value": -2
+   }
+  ],
+  "name": "Shaken",
+  "severity_chain": {
+   "milder": null,
+   "recovery": null,
+   "worse": "frightened"
+  }
+ },
+ "Sickened": {
+  "auto_fail": [
+   "combat.attack_roll",
+   "skills.*.check",
+   "abilities.*.check"
+  ],
+  "category": "physical",
+  "file": "condition/sickened.mdx",
+  "modifiers": [
+   {
+    "op": "Add",
+    "path": "combat.ac",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Add",
+    "path": "saving_throw.all",
+    "stack_rule": "Additive",
+    "value": -2
+   }
+  ],
+  "name": "Sickened",
+  "severity_chain": {
+   "milder": null,
+   "recovery": null,
+   "worse": "nauseated"
+  }
+ },
+ "Stable": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "10% chance each hour of becoming conscious and disabled"
+  ],
+  "category": "death",
+  "file": "condition/stable.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "combat.dying",
+    "stack_rule": "Additive",
+    "value": false
+   },
+   {
+    "op": "Grant",
+    "path": "death.stable",
+    "stack_rule": "Additive",
+    "value": true
+   }
+  ],
+  "name": "Stable"
+ },
+ "Staggered": {
+  "action_restriction": "limited",
+  "category": "movement",
+  "file": "condition/staggered.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": "LowestWins",
+    "value": "limited_actions"
+   }
+  ],
+  "name": "Staggered",
+  "severity_chain": {
+   "milder": null,
+   "recovery": null,
+   "worse": null
+  }
+ },
+ "Stunned": {
+  "action_restriction": "none",
+  "category": "mental",
+  "drop_held_items": true,
+  "file": "condition/stunned.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "none"
+   },
+   {
+    "op": "Add",
+    "path": "combat.ac",
+    "stack_rule": "Additive",
+    "value": -2
+   },
+   {
+    "op": "Revoke",
+    "path": "combat.ac.dex_bonus",
+    "stack_rule": null,
+    "value": null
+   }
+  ],
+  "name": "Stunned",
+  "revokes": [
+   "held_items"
+  ],
+  "severity_chain": {
+   "milder": "dazed",
+   "recovery": null,
+   "worse": null
+  }
+ },
+ "Turned": {
+  "action_restriction": "none",
+  "auto_fail": [
+   "combat.charge"
+  ],
+  "category": "fear",
+  "file": "condition/turned.mdx",
+  "modifiers": [
+   {
+    "op": "Grant",
+    "path": "state.turned",
+    "stack_rule": "LowestWins",
+    "value": "true"
+   },
+   {
+    "op": "Add",
+    "path": "saving_throw.will",
+    "stack_rule": "Additive",
+    "value": -5
+   }
+  ],
+  "name": "Turned"
+ },
+ "Unconscious": {
+  "action_restriction": "none",
+  "category": "death",
+  "drop_held_items": true,
+  "file": "condition/unconscious.mdx",
+  "modifiers": [
+   {
+    "op": "Set",
+    "path": "action_restriction",
+    "stack_rule": null,
+    "value": "none"
+   }
+  ],
+  "name": "Unconscious",
+  "severity_chain": {
+   "milder": null,
+   "recovery": "healing",
+   "worse": "dying"
+  }
+ }
+}

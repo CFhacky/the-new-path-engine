@@ -1,0 +1,41 @@
+---
+id: srd.condition.confused
+entity_type: condition
+properties:
+  name: Confused
+  category: mental
+  modifiers: []
+  auto_fail:
+  - Attackers are not at any special advantage when attacking a confused character.
+  parse_status: partial
+  parse_failure_reason: The condition dictates a complex, randomized behavior table (d% roll) for determining actions, which is too complex to represent using the structured Operation schema. However, the primary category and some general effects can be noted.
+  enrichment:
+    tagline: Mind fractured, unpredictable impulses drive a desperate, stuttering rampage
+    enriched_at: '2026-04-21T17:46:53Z'
+    enriched_from_hash: sha256:bd333cc4c591925a748b2251b4b15455129918bdf8a72a74715f154dd334181b
+tags:
+- source:srd-3.5e
+- type:condition
+- category:mental
+---
+
+**Confused**: A confused character’s
+actions are determined by rolling d% at the beginning of his turn:
+01–10, attack caster with melee or ranged weapons (or close with
+caster if attacking is not possible); 11–20, act normally; 2150,
+do nothing but babble incoherently; 51–70, flee away from caster
+at top possible speed; 71–100, attack nearest creature (for this
+purpose, a familiar counts as part of the subject’s self ). A
+confused character who can’t carry out the indicated action does
+nothing but babble incoherently. Attackers are not at any special
+advantage when attacking a confused character. Any confused
+character who is attacked automatically attacks its attackers on
+its next turn, as long as it is still confused when its turn
+comes. A confused character does not make attacks of opportunity
+against any creature that it is not already devoted to attacking
+(either because of its most recent action or because it has just
+been attacked).
+
+## Lore
+
+The mind reels in some unseen tempest, leaving the creature a puppet dancing to frayed, ill-tuned strings. They lunge at shadows as if they held the key to sanity, or collapse into a nonsensical mumble, utterly incapable of coherent thought. Should they perceive an adversary, the urge to attack becomes a reflexive spasm; yet, if driven toward flight, they vanish into panic rather than engage. Such a being is not merely wounded, but fundamentally adrift in a sea of chaotic impulses.

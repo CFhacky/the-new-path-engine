@@ -1,0 +1,44 @@
+---
+id: srd.condition.exhausted
+entity_type: condition
+properties:
+  name: Exhausted
+  category: physical
+  modifiers:
+  - op: Multiply
+    path: movement.speed
+    value: 0.5
+    stack_rule: LowestWins
+  - op: Add
+    path: abilities.strength.score
+    value: -6
+    stack_rule: Additive
+  - op: Add
+    path: abilities.dexterity.score
+    value: -6
+    stack_rule: Additive
+  action_restriction: none
+  severity_chain:
+    worse: null
+    milder: fatigued
+    recovery: 1 hour rest → fatigued
+  enrichment:
+    tagline: Faltering steps and drained will mark this weary traveler's journey
+    enriched_at: '2026-04-21T19:17:05Z'
+    enriched_from_hash: sha256:a7440f58ba40dc79c01ad827e8bd184b8429fb0cff2a43ce8a9acf5585c3d576
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Exhausted**: An exhausted character
+moves at half speed and takes a –6 penalty to Strength and
+Dexterity. After 1 hour of complete rest, an exhausted character
+becomes [fatigued](#fatigued). A fatigued character
+becomes exhausted by doing something else that would normally
+cause fatigue.
+
+## Lore
+
+The journey has clearly taken its toll; every forward stride feels like wading through deep mud, and the world seems to swim with a disconcerting blur at the edges. Great strength feels like a distant memory, replaced by a heavy weariness that settles deep in the bones. Even the most simple tasks demand an unnatural expenditure of will, making every moment a perilous negotiation with utter depletion. Only true respite, deep and undisturbed, promises a glimmer of recovery from this profound drain.

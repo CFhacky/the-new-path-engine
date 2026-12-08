@@ -1,0 +1,41 @@
+---
+id: srd.condition.dead
+entity_type: condition
+properties:
+  name: Dead
+  category: death
+  modifiers:
+  - op: Set
+    path: abilities.constitution.score
+    value: 0
+    stack_rule: LowestWins
+  action_restriction: none
+  severity_chain:
+    worse: null
+    milder: dying
+    recovery: raise dead or similar magic
+  enrichment:
+    tagline: The soul departs leaving a husk awaiting divine return or slow rot
+    enriched_at: '2026-04-21T18:09:33Z'
+    enriched_from_hash: sha256:cc63e841fb797f24eb2612f5ffe875df5d26a31e960df1fb0d6ed5e2541ab1f1
+tags:
+- source:srd-3.5e
+- type:condition
+- category:death
+---
+
+**Dead**: The character’s hit points are
+reduced to –10, his Constitution drops to 0, or he is killed
+outright by a spell or effect. The character’s soul leaves his
+body. Dead characters cannot benefit from normal or magical
+healing, but they can be restored to life via magic. A dead body
+decays normally unless magically preserved, but magic that
+restores a dead character to life also restores the body either to
+full health or to its condition at the time of death (depending on
+the spell or device). Either way, resurrected characters need not
+worry about rigor mortis, decomposition, and other conditions that
+affect dead bodies.
+
+## Lore
+
+When the final breath falters, a profound silence settles upon the mortal shell. The spirit drifts free, leaving behind a fragile vessel that awaits judgment from the higher powers of the planes. To the uninitiated eye, this is merely stillness; to those who study the great transitions of life and death, it is the threshold. While time's slow decay threatens to claim the physical form utterly, divine or potent arcane intervention can snatch the soul back from the veil, returning life to a body utterly surrendered.

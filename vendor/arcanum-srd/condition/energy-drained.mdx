@@ -1,0 +1,51 @@
+---
+id: srd.condition.energy-drained
+entity_type: condition
+properties:
+  name: Energy Drained
+  category: physical
+  modifiers:
+  - op: Add
+    path: combat.attack_roll
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: saving_throw.all
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: skills.*.check
+    value: -1
+    stack_rule: Additive
+  - op: Add
+    path: abilities.*.check
+    value: -1
+    stack_rule: Additive
+  auto_fail:
+  - death
+  enrichment:
+    tagline: A slow depletion of vitality turning the very soul to ash
+    enriched_at: '2026-04-21T19:55:34Z'
+    enriched_from_hash: sha256:6b47880f1e33aab96b293f9c624e9637e751ade56670b7090e2f0b9703ab2ad4
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Energy Drained**: The character
+gains one or more negative levels, which might permanently drain
+the characters levels. If the subject has at least as many
+negative levels as Hit Dice, he dies. Each negative level gives a
+creature the following penalties: –1 penalty on attack rolls,
+saving throws, skill checks, ability checks; loss of 5 hit points;
+and –1 to effective level (for determining the power, duration,
+DC, and other details of spells or special abilities). In
+addition, a spellcaster loses one spell or spell slot from the
+highest spell level castable.
+Alos see [Energy Drain and Negative
+Levels](#energy-drain).
+
+## Lore
+
+The shadow of encroaching entropy clings to the victim, a creeping blight that leaches the warmth from their bones. Breath grows shallow as if the vital currents of life itself are being siphoned away into some desolate void. Skills falter, spells flicker and dissolve mid-chant, and the very substance of their being seems to thin like smoke in a cold wind. To endure this affliction is to watch the fading embers of one's own spirit turn brittle and grey.

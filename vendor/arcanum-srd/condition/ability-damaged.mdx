@@ -1,0 +1,43 @@
+---
+id: srd.condition.ability-damaged
+entity_type: condition
+properties:
+  name: Ability Damaged
+  category: physical
+  modifiers:
+  - op: Grant
+    path: ability_damaged
+    value: 'true'
+    stack_rule: LowestWins
+  auto_fail:
+  - strength_zero
+  - dexterity_zero
+  - constitution_zero
+  - intelligence_zero
+  - wisdom_zero
+  - charisma_zero
+  enrichment:
+    tagline: Vital essence ebbs away leaving the flesh hollowed by misfortune
+    enriched_at: '2026-04-21T19:00:17Z'
+    enriched_from_hash: sha256:13181e13a0e002dc5eeb2ec3274f255581f41765cf61f071d343a88216f5eeae
+tags:
+- source:srd-3.5e
+- type:condition
+- category:physical
+---
+
+**Ability Damaged**: The
+character has temporarily lost 1 or more ability score points.
+Lost points return at a rate of 1 per day unless noted otherwise
+by the condition dealing the damage. A character with Strength 0
+falls to the ground and is [helpless](abilitiesAndConditions.html#helpless). A character with
+Dexterity 0 is [paralyzed](abilitiesAndConditions.html#paralyzed). A character with
+Constitution 0 is [dead](abilitiesAndConditions.html#dead). A character with
+Intelligence, Wisdom, or Charisma 0 is [unconscious](abilitiesAndConditions.html#unconscious). Ability
+damage is different from penalties to ability scores, which go
+away when the conditions causing them go away.
+Also see [Ability Score Loss](#ability-score-loss).
+
+## Lore
+
+A chilling malaise seems to settle within the afflicted, as if some unseen draught has leeched the very vitality from their being. The raw potential that once defined their strength or cunning now flickers like a dying ember. Each passing dawn offers a sliver of return, a slow mending against the tide of this affliction. Should the corruption reach its nadir, the body itself will betray its master—a collapse of muscle or a fading of reason into utter oblivion.
