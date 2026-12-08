@@ -306,7 +306,7 @@ class ReportAndJournal(unittest.TestCase):
         # The sample replays on the kernel turn by default; the Python
         # rollback (committed's step=roster.step) must write the same files.
         sides = [("python", mock.patch.object(h.committed, "__defaults__", (None, r.step)))]
-        if shutil.which("cargo"):
+        if native_gate.NATIVE:
             from test_native_combat import kernel
 
             sides.append(("kernel", mock.patch.dict(os.environ, {bridge.KERNEL_ENV: str(kernel())})))
