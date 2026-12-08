@@ -775,6 +775,34 @@ def actors(reports, gap, death_throes=None, omit_death_throes=False):
     return people
 
 
+# Skill tiers (owner ruling, 7 December 2026): novice plays sheet order,
+# middle is the plain adaptive ranking, veteran the cautious ranking.
+TIERS = {"novice": None, "middle": 1, "veteran": 2}
+
+
+def settings(s, adaptive, revision, caution, familiar, skill):
+    """Per-fighter policy settings, written only when given.
+
+    ``revision`` is 1, 2 or a mapping of actor IDs to 1 or 2; ``caution`` maps
+    actor IDs to 0 (neutral) or -1 (slightly lower); ``familiar`` maps an actor
+    ID to the opponents it already knows; ``skill`` maps every actor ID to a
+    tier and replaces ``adaptive`` and ``revision``.
+    """
+    if skill is not None:
+        ids = [x["id"] for x in s["actors"]]
+        if set(skill) != set(ids) or not set(skill.values()) <= set(TIERS):
+            raise ValueError("a skill tier for every fighter")
+        adaptive = [k for k, x in enumerate(ids) if TIERS[skill[x]]]
+        revision = {x: TIERS[t] or 1 for x, t in skill.items()}
+    if adaptive or skill is not None:
+        s.update(adaptive=adaptive, tactics_revision=r.per_actor(
+            revision, s["actors"], (1, 2), 1, "unsupported tactical revision"))
+    if caution is not None:
+        s["caution"] = r.per_actor(caution, s["actors"], (-1, 0), 0, "unsupported caution")
+    if familiar is not None:
+        r.familiarize(s, familiar)
+
+
 def fight(
     reports,
     mode,
@@ -792,6 +820,9 @@ def fight(
     death_throes=None,
     omit_death_throes=False,
     kernel=False,
+    caution=None,
+    familiar=None,
+    skill=None,
 ):
     """A scripted pit fight: (final state, turn logs).
 
@@ -812,8 +843,7 @@ def fight(
         s["reserve_save"] = [1]
     if delay_stun:
         s["delay_stun"] = [0]
-    if adaptive:
-        s.update(adaptive=adaptive, tactics_revision=revision)
+    settings(s, adaptive, revision, caution, familiar, skill)
     if trace:
         s["trace_choices"] = True
     logs = []
@@ -839,11 +869,13 @@ def setup(
     revision=1,
     death_throes=None,
     omit_death_throes=False,
+    caution=None,
+    familiar=None,
+    skill=None,
 ):
     """The opening state of ``fight``, for callers that step it themselves."""
     s = r.start(reports, actors(reports, gap, death_throes, omit_death_throes), seed, True, zones=zones)
-    if adaptive:
-        s.update(adaptive=adaptive, tactics_revision=revision)
+    settings(s, adaptive, revision, caution, familiar, skill)
     if trace:
         s["trace_choices"] = True
     return s

@@ -40,9 +40,12 @@ OBSERVED = {
 }
 
 
-def bout(cards, seed, *, gap=5, revision=2, mode="measured", school="default"):
-    """One traced bout. Returns the final state, the turn logs and the driver plans."""
-    s = pit.setup(cards, gap, seed, adaptive=[0, 1], trace=True, revision=revision)
+def bout(cards, seed, *, gap=5, revision=2, mode="measured", school="default", **settings):
+    """One traced bout. Returns the final state, the turn logs and the driver plans.
+
+    ``settings`` are pit.setup's per-fighter caution, familiar and skill.
+    """
+    s = pit.setup(cards, gap, seed, adaptive=[0, 1], trace=True, revision=revision, **settings)
     logs, plans = [], []
     while not s["winner"] and s["index"] < 120:
         t = pit.r.Turn(s)
@@ -98,7 +101,7 @@ def resolve(flat, k, e, resolution, openings, wall):
             wall["replacement became the AC"] += attack["target_ac"] == e["value"]
 
 
-def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="default"):
+def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="default", **settings):
     cards = pit.prepare(mode, school)
     per = {
         name: dict(
@@ -120,7 +123,9 @@ def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="d
     openings = collections.Counter()
     wall = collections.Counter()
     for seed in range(start, start + count):
-        state, logs, plans = bout(cards, seed, gap=gap, revision=revision, mode=mode, school=school)
+        state, logs, plans = bout(
+            cards, seed, gap=gap, revision=revision, mode=mode, school=school, **settings
+        )
         winners[state["winner"] or "unresolved"] += 1
         for i, keys in plans:
             for k in keys:

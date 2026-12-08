@@ -1569,6 +1569,17 @@ def validate(report):
     return report
 
 
+def knowledge(card, form, critical_immune, sovereignty):
+    """What inspect_resistance reveals about a target; also prior familiarity."""
+    return dict(
+        resistance=deepcopy(card.get("resistance", {})),
+        immunities=list(card.get("effect_immunities", [])),
+        sr=card.get("sr", 0),
+        critical=bool(critical_immune or form.get("critical_immune")),
+        sovereignty=bool(sovereignty),
+    )
+
+
 def unit(report):
     require(report["ready"], "unresolved sheet " + str(report["errors"]))
     c = report["card"]
@@ -1895,10 +1906,11 @@ class Turn:
             o = a["opening"]
             status = o["status"]
             j = self.other(i)
+            # Owner ruling 7 December 2026: eligibility uses only what the
+            # actor can see. The opponent's sheet contests are not read here.
             if (
                 getattr(self, "round", 1 + self.s["index"] // len(self.u)) - 1 < o["after_rounds"]
                 or name in u.get("observed", [])
-                or status not in self.c[j].get("contests", {})
                 or status in self.form(j).get("protected", [])
                 or status in self.u[j].get("statuses", [])
                 or self.disabled(j)
@@ -2013,6 +2025,10 @@ class Turn:
         reasons = {}
         if self.adaptive(i) and chosen is None:
             choices, reasons = tactics.select(self, i, w, choices)
+        elif chosen is None and isinstance(self.s.get("tactics_revision"), list):
+            # Per-fighter skill tiers (owner ruling, 7 December 2026): a
+            # novice takes sheet order, and the trace says so.
+            reasons = {n: "sheet order (novice tier)" for n in legal}
         if self.s.get("trace_choices") and (legal or rejected):
             self.events.append(
                 dict(
@@ -2060,8 +2076,16 @@ class Turn:
             o = a["opening"]
             status = o["status"]
             j = self.other(i)
-            target = self.c[j]["contests"][status]
+            target = self.c[j].get("contests", {}).get(status)
             u.setdefault("observed", []).append(name)
+            if target is None:
+                # Nothing on the opponent answers this opening: the attempt
+                # spends the once-per-bout check without a roll, and the
+                # window chooses again.
+                self.events.append(
+                    dict(actor=i, opening=status, recognized=False, absent=True, slot_spent=False)
+                )
+                return self.fire(i, w)
             notice = self.die(20) + o["notice"]
             seen = notice >= o["dc"]
             event = dict(actor=i, opening=status, notice=notice, recognized=seen)
@@ -2241,14 +2265,7 @@ class Turn:
             self.events.append(dict(actor=j, immune=e.get("condition") or e.get("kind")))
             return
         if op == "inspect_resistance":
-            target = self.c[j]
-            known = dict(
-                resistance=deepcopy(target.get("resistance", {})),
-                immunities=list(target.get("effect_immunities", [])),
-                sr=target.get("sr", 0),
-                critical=bool(d.critical_immune or self.form(j).get("critical_immune")),
-                sovereignty=bool(self.mod(j, "sovereignty")),
-            )
+            known = knowledge(self.c[j], self.form(j), d.critical_immune, self.mod(j, "sovereignty"))
             self.u[i].setdefault("assessed", {})[str(j)] = known
             self.events.append(dict(actor=i, assessed=j, private_to=i, knowledge=known))
             return
