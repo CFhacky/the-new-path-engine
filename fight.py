@@ -38,6 +38,7 @@ import characters  # noqa: E402
 import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
+from importers import dnd5e, gcs_gurps  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -144,13 +145,55 @@ def sheet(name, pit_cards):
     if name in EDITIONS:
         source, overlay, layout = (EX / p for p in EDITIONS[name])
         return characters.compile_files([source], overlay, layout), {}
+    if name.endswith(".json"):
+        # Any sheet file. Its abilities may name any converter in
+        # scripts/importers/ ({"prc8_spell": ...}, {"psionic": ...}, ...).
+        path = Path(name)
+        if not path.is_file():
+            raise SystemExit(f"no sheet file {name}")
+        report = characters.compile_files([path])
+        if report.get("errors"):
+            raise SystemExit(f"{name}: " + "; ".join(map(str, report["errors"])))
+        return report, {}
     found = d35e_lookup(name)
     if found:
         report, actor, notes = d35e_sheet(*found)
         D35E_NOTES[report["card"]["name"]] = notes
         return report, actor
-    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
-                     "or any D35E creature (python fight.py --list)")
+    five = dnd5e_names().get(name)
+    if five:
+        try:
+            report = dnd5e.creature_report(five, reviewed=True)
+            actor = dnd5e.creature_overlay(five, reviewed=True)[3]
+        except dnd5e.Unsupported as exc:
+            raise SystemExit(f"5e {five} does not convert: {exc}") from None
+        if not report["ready"]:
+            raise SystemExit(f"5e {five}: {report['errors']}")
+        D35E_NOTES["5e " + five] = [f"left out: {x}" for x in report["card"].get("omitted", [])]
+        return report, actor
+    found = gcs_gurps.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["GURPS " + report["card"]["name"]] = notes
+        return report, actor
+    raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())}, "
+                     "any creature from python fight.py --list, or a sheet .json file")
+
+
+_DND5E = None
+
+
+def dnd5e_names():
+    """{fighter name: 5e SRD monster}: '5e-' plus its slug, for every monster
+    that converts. A name fight.py already knows keeps its meaning."""
+    global _DND5E
+    if _DND5E is None:
+        _DND5E = {}
+        for item in dnd5e.convert_monsters():
+            key = "5e-" + slug(item["name"])
+            if item["status"] == "converted" and key not in EDITIONS:
+                _DND5E[key] = item["name"]
+    return _DND5E
 
 
 def teams(fighters):
@@ -288,8 +331,13 @@ def main(argv=None):
         print("Fighters: " + ", ".join(names()))
         d35e = sorted(d35e_names())
         print(f"\nD35E creatures ({len(d35e)}): " + ", ".join(d35e))
+        five = sorted(dnd5e_names())
+        print(f"\n5e SRD monsters ({len(five)}): " + ", ".join(five))
+        gurps = sorted(gcs_gurps.creature_names())
+        print(f"\nGURPS creatures ({len(gurps)}): " + ", ".join(gurps))
+        print("\nOr give the path to any sheet .json file.")
         return 0
-    side_a, side_b = teams([x.lower() for x in args.fighters])
+    side_a, side_b = teams([x if x.endswith(".json") else x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)
     if args.count == 1:
         trace, final, skipped, engine = run(side_a, side_b, args.seed, args.python)
