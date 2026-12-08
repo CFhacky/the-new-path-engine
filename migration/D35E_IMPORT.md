@@ -54,6 +54,49 @@ The parity test gives each converted feat and buff to both the evoker and the ho
 
 D35E conditions are journal pages with no structured payload. Seven are bound by name to the engine state that already represents them: `flat_footed`, `prone`, `staggered`, `stun`, `unconscious`, `invisible` and the `hold` grapple. A test checks that each key exists in both the Python reference and native/src/turn.rs. This is a name binding, not a proof of every clause of the condition. The other 31 conditions are listed after the ranked table.
 
+## Bestiary
+
+`creature_card(name, defense=...)` builds an engine sheet card from a D35E bestiary record:
+
+- **Stored totals:** HP, AC, touch AC, saves, BAB, initiative and spell resistance.
+- **Energy resistance and immunity:** go into the sheet's `resistance`.
+- **Each melee attack item:** becomes a `profile`. The attack and damage arithmetic is a port of D35E's own NPC `rollAttack` and `rollDamage` (module/item/entity.js at the pinned commit). It covers:
+  - ability modifier, size, BAB, and the general and melee bonuses
+  - enhancement, masterwork, the −4 non-proficient penalty and energy drain
+  - the secondary natural attack penalty (−5, or −2 with Multiattack)
+  - damage ability multipliers: ×0.5 for secondary attacks, ×1.5 for a lone primary natural attack, and the item's two-handed multiplier
+  - `sizeRoll` and `sizeNaturalRoll` damage, ported from `lib.js` and `config.js`
+  - extra energy damage parts, which become riders
+- **Each full-attack item:** becomes a full-round rule of those profiles, each swung `count` times with D35E's `[0] + attackParts` offsets.
+
+The card leaves two things to the caller:
+
+- **Hybrid Parry (`defense`).** D35E has none, and no general 3.5-to-GURPS defense conversion is approved ([GM_RULINGS_REQUIRED.md](GM_RULINGS_REQUIRED.md)). The caller supplies a sourced value, or a labelled fixture.
+- **Coverage review.** `reviewed` stays false until someone checks the card.
+
+Everything else in the record is listed under `omitted`, following the control-sheet convention, and counted in the second table above:
+
+- damage reduction
+- flight, swim and climb speeds
+- breath weapons and other save-based attacks
+- spell-like abilities
+- ranged and carried-weapon attacks
+- vulnerability, regeneration and fast healing
+
+D35E stores DR on the type or feat item's `damageReduction`, and the converter reads it from there. The sheet's `dr` field is the hybrid armor DR, so 3.5 DR with a bypass is never folded into it.
+
+The parity test compiles every converted creature with the fixture defense 10. It plays the creature's first attack, and its full attack, against the control hobgoblin on both engines. That is 1,191 turns, all identical.
+
+D35E's statblocks are a game system's reconstruction and do not always agree with the printed book:
+
+- **Dire Rat.** Will is +1 (base 0, Wis +1), against the control sheet's MM1 +3. Its bite is +1, because D35E lists no Weapon Finesse and attacks with Strength, against MM1 +4.
+- **Ogre.** The greatclub is +7, against MM1 +8. D35E omits Weapon Focus.
+- **Owlbear.** D35E marks the claws secondary and the bite primary, the reverse of MM1.
+
+The converter takes the record as it stands. A creature used in a campaign scene still needs the coverage review the `reviewed` flag stands for.
+
+**Codex binding.** A creature binds only to rows from the SRD's books: MM1, and the Epic Level Handbook rows under both its family spellings. Same-named creatures from other books are different statblocks. 289 MM1 and ELH creature rows and 33 epic monster rows become `d35e_converted`.
+
 ## Results
 
 The tables between the generated markers come from `python scripts/d35e_import.py --markdown`. A test fails when they drift from the converter.
@@ -63,6 +106,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 <!-- generated: python scripts/d35e_import.py --markdown -->
 | Pack | Entries | Converted | Source gap | Engine gap |
 |---|---:|---:|---:|---:|
+| bestiary | 645 | 599 | 28 | 18 |
 | commonbuffs | 37 | 17 | 0 | 20 |
 | conditions | 38 | 7 | 0 | 31 |
 | feats | 388 | 9 | 358 | 21 |
@@ -73,26 +117,55 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 1 | ability score modifier | 20 | Augmented Summon; Bear's Endurance; Bear's Endurance; Bull's Strength |
 | 2 | skill modifier | 15 | Acrobatic; Agile; Alertness; Animal Affinity |
 | 3 | buff on an ally at range | 11 | Bane; Bear's Endurance, Mass; Bless; Bull's Strength, Mass |
-| 4 | damage type negative energy | 8 | Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass; Inflict Light Wounds |
-| 5 | damage over a duration | 7 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
-| 6 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
-| 7 | hit point modifier | 4 | Aid; Epic Toughness; Toughness; Virtue |
-| 8 | untyped damage | 4 | Disintegrate; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
-| 9 | damage type negative levels | 2 | Energy Drain; Enervation |
-| 10 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
-| 11 | speed modifier | 2 | Burst; Speed of Thought |
-| 12 | buff level formula | 1 | Aid |
-| 13 | damage type fire/divine | 1 | Flame Strike |
-| 14 | damage type positive energy | 1 | Disrupt Undead |
-| 15 | duration ending on first use | 1 | Guidance |
-| 16 | fast healing | 1 | Fast Healing |
-| 17 | formula syntax | 1 | Surging Euhporia |
-| 18 | grapple modifier | 1 | Improved Grapple |
-| 19 | multiple damage parts | 1 | Ice Storm |
-| 20 | power points | 1 | Wild Talent |
-| 21 | ranged healing of allies | 1 | Heal, Mass |
-| 22 | spell resistance modifier | 1 | Improved Spell Resistance |
-| 23 | turn undead | 1 | Extra Turning |
+| 4 | attack damage type Touch | 10 | Caller in Darkness; Dread Wraith; Greater Shadow; Phane |
+| 5 | damage type negative energy | 8 | Harm; Inflict Critical Wounds; Inflict Critical Wounds, Mass; Inflict Light Wounds |
+| 6 | damage over a duration | 7 | Acid Arrow; Acid Fog; Call Lightning; Chaos Hammer |
+| 7 | swarm damage | 7 | Bat Swarm; Centipede Swarm; Hellwasp Swarm; Locust Swarm |
+| 8 | area healing of allies | 4 | Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass; Cure Serious Wounds, Mass |
+| 9 | hit point modifier | 4 | Aid; Epic Toughness; Toughness; Virtue |
+| 10 | untyped damage | 4 | Disintegrate; Horrid Wilting; Inflict Moderate Wounds, Mass; Inflict Serious Wounds, Mass |
+| 11 | damage type negative levels | 2 | Energy Drain; Enervation |
+| 12 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
+| 13 | speed modifier | 2 | Burst; Speed of Thought |
+| 14 | buff level formula | 1 | Aid |
+| 15 | damage type fire/divine | 1 | Flame Strike |
+| 16 | damage type positive energy | 1 | Disrupt Undead |
+| 17 | duration ending on first use | 1 | Guidance |
+| 18 | fast healing | 1 | Fast Healing |
+| 19 | flat attack damage | 1 | Gibbering Mouther |
+| 20 | formula syntax | 1 | Surging Euhporia |
+| 21 | grapple modifier | 1 | Improved Grapple |
+| 22 | multiple damage parts | 1 | Ice Storm |
+| 23 | power points | 1 | Wild Talent |
+| 24 | ranged healing of allies | 1 | Heal, Mass |
+| 25 | spell resistance modifier | 1 | Improved Spell Resistance |
+| 26 | turn undead | 1 | Extra Turning |
+
+Features left out of converted creatures (each creature counted once per feature, listed in its card's `omitted`):
+
+| Rank | Missing primitive | Creatures |
+|---:|---|---:|
+| 1 | damage reduction | 258 |
+| 2 | movement mode fly | 231 |
+| 3 | save-based special attack | 192 |
+| 4 | movement mode swim | 114 |
+| 5 | energy vulnerability | 91 |
+| 6 | spells and spell-like abilities | 90 |
+| 7 | carried weapon item | 72 |
+| 8 | movement mode climb | 50 |
+| 9 | fast healing | 38 |
+| 10 | full attack: ranged weapon attack | 33 |
+| 11 | ranged weapon attack | 33 |
+| 12 | attack type misc | 20 |
+| 13 | regeneration | 16 |
+| 14 | attack action other | 14 |
+| 15 | ranged touch special attack | 5 |
+| 16 | full attack: ranged touch special attack | 4 |
+| 17 | attack type racialAbility | 1 |
+| 18 | full attack: attack type misc | 1 |
+| 19 | full attack: more than 64 swings with one profile | 1 |
+
+Converted bestiary: 599 creatures (see `--json`).
 
 Converted commonbuffs: Bane, Barkskin, Bless, Divine Favor, Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Haste, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Mage Armor, Resistance, Shield, Shield of Faith, Slow.
 

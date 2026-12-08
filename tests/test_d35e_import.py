@@ -262,5 +262,76 @@ class Modifiers(unittest.TestCase):
                 self.assertIn('"' + state + '"', kernel_src, x["name"])
 
 
+
+class Bestiary(unittest.TestCase):
+    def test_size_scaled_damage_follows_d35e(self):
+        self.assertEqual([d.size_die(1, 8, o) for o in range(-4, 5)],
+                         ["1d2", "1d3", "1d4", "1d6", "1d8", "2d6", "3d6", "4d6", "6d6"])
+        self.assertEqual(d.size_natural_die(2, 2), "2d6")
+        env = d.environment(1, extra={"size": 1})
+        self.assertEqual(d.evaluate("sizeRoll(1, 10, @size, @critMult)", env), "2d8")
+
+    def test_card_takes_totals_and_attacks_from_the_record(self):
+        card, _ = d.creature_card("Owlbear", defense=10)
+        self.assertFalse(card["reviewed"])
+        self.assertEqual(card["defense"], 10)
+        full = card["abilities"]["Full Attack"]
+        self.assertTrue(full["full_round"])
+        self.assertEqual([e["offsets"] for e in full["effects"]], [[0, 0], [0]])
+        devil, gaps = d.creature_card("Barbed Devil", defense=10)
+        self.assertEqual(devil["resistance"], {"fire": "immune", "acid": 10, "cold": 10})
+        self.assertIn("DR 10/good", devil["omitted"])
+        self.assertEqual(gaps["damage reduction"], 1)
+        with self.assertRaises(ValueError):
+            d.creature_card("Owlbear", defense=None)
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class BestiaryParity(unittest.TestCase):
+    """Every converted creature's first attack, and its full attack, against
+    the control hobgoblin: identical on the Python reference and the kernel.
+    The hybrid defense 10 and the review flag are labelled fixture values."""
+
+    def test_converted_creatures_match_on_the_kernel(self):
+        exe = kernel()
+        hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        tmp = ROOT / "tests" / "_d35e_creature.json"
+        turns = 0
+        try:
+            with bridge.native(exe, "replay"):
+                for item in d.convert_bestiary():
+                    if item["status"] != "converted":
+                        continue
+                    card, _ = d.creature_card(item["name"], defense=10)
+                    card["reviewed"] = True
+                    tmp.write_text(json.dumps(card), encoding="utf8")
+                    report = characters.compile_files([tmp])
+                    self.assertTrue(report["ready"], (item["name"], report["errors"]))
+                    labels = [next(iter(card["abilities"]))] + [
+                        k for k, v in card["abilities"].items() if v.get("full_round")][:1]
+                    for label in labels:
+                        with self.subTest(creature=item["name"], attack=label):
+                            state = r.start(
+                                [report, copy.deepcopy(hob)],
+                                [dict(id="Beast", team="a", position=[0, 0, 0], speed=30),
+                                 dict(id="Hob", team="b", position=[5, 0, 0], speed=30,
+                                      standard=["Longsword"])],
+                                0, scoped=True,
+                            )
+                            state["order"] = [0, 1]
+                            state["units"][1]["native"]["hp"] = 200
+                            plan = {"main": label}
+                            _, live = r.step(copy.deepcopy(state), plan)
+                            state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+                            a, la = r.step(copy.deepcopy(state), plan)
+                            b, lb = bridge.turn(copy.deepcopy(state), plan)
+                            self.assertEqual(dumps(la), dumps(lb))
+                            self.assertEqual(dumps(a), dumps(b))
+                            turns += 1
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertGreater(turns, 1000)
+
+
 if __name__ == "__main__":
     unittest.main()

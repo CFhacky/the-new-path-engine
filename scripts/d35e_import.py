@@ -83,11 +83,65 @@ FUNCTIONS = {
     "ceil": lambda x: -int(-x // 1),
     "round": lambda x: int(x + 0.5),
     "abs": abs,
+    "sizeRoll": None,
+    "sizeNaturalRoll": None,
 }
 
 
 class FormulaError(ValueError):
     pass
+
+
+# D35E module/config.js D35E.sizeDie and module/lib.js sizeDie/sizeNaturalDie
+# at the pinned commit, ported for size-scaled weapon and natural damage.
+SIZE_DIE = ["1", "1d2", "1d3", "1d4", "1d6", "1d8", "1d10", "2d6", "2d8", "3d6", "3d8", "4d6",
+            "4d8", "6d6", "6d8", "8d6", "8d8", "12d6", "12d8", "16d6", "16d8"]
+SIZE_ORDER = ["fine", "dim", "tiny", "sm", "med", "lg", "huge", "grg", "col"]
+NATURAL_DAMAGE = [
+    ["0", "1", "1", "1d3", "1d4", "1d6", "1d8", "2d6", "2d8"],
+    ["1", "1d2", "1d3", "1d4", "1d6", "1d8", "2d6", "2d8", "4d6"],
+    ["0", "1", "1d2", "1d3", "1d4", "1d6", "1d8", "2d6", "2d8"],
+    ["0", "1", "1d2", "1d4", "1d6", "1d8", "2d6", "2d8", "4d6"],
+]
+
+
+def _target_size(offset):
+    return max(0, min(len(SIZE_ORDER) - 1, SIZE_ORDER.index("med") + int(offset)))
+
+
+def size_die(count, sides, offset):
+    """lib.js sizeDie for a numeric @size (offset from Medium), crit 1."""
+    target = _target_size(offset)
+    chart = list(SIZE_DIE)
+    medium = f"{count}d{sides}"
+    if medium not in chart:
+        top = count * sides
+        chart = [medium if re.fullmatch(r"\d+d\d+", d) and
+                 int(d.split("d")[0]) * int(d.split("d")[1]) == top else d for d in chart]
+    if medium not in chart:
+        return medium
+    index = chart.index(medium)
+    d6 = chart.index("1d6")
+    d8 = chart.index("1d8") if "1d8" in chart else chart.index("2d4")
+    size = 4
+    while size > target:
+        index -= 1 if (size <= 4 or index <= d8) else 2
+        size -= 1
+    while size < target:
+        index += 1 if (size <= 3 or index <= d6) else 2
+        size += 1
+    return chart[max(0, min(len(chart) - 1, index))]
+
+
+def size_natural_die(block, offset):
+    return NATURAL_DAMAGE[int(block)][_target_size(offset) + 1]
+
+
+def _dice_pool(text):
+    if re.fullmatch(r"\d+", text):
+        return int(text)
+    n, s = text.split("d")
+    return ("dice", int(s), int(n))
 
 
 def tokens(text):
@@ -248,6 +302,15 @@ class Parser:
                     self.take(",")
                     args.append(self.expr().scalar())
                 self.take(")")
+                if fn in ("sizeRoll", "sizeNaturalRoll"):
+                    if args[-1] != 1:
+                        raise FormulaError("critical multiplier inside a size roll")
+                    die = (size_die(int(args[0]), int(args[1]), args[2]) if fn == "sizeRoll"
+                           else size_natural_die(args[0], args[1]))
+                    rolled = _dice_pool(die)
+                    if isinstance(rolled, int):
+                        return Pool(rolled)
+                    return Pool(0, {rolled[1]: rolled[2]})
                 return Pool(FUNCTIONS[fn](*args))
             key = name.lstrip("@")
             if key not in self.env:
@@ -706,7 +769,14 @@ CODEX_MATCH = {
     "spell": ("spells", {"SRD 3.5"}),
     "feat": ("feats", {"SRD 3.5"}),
     "epic_feat": ("feats", {"Epic Level Handbook"}),
+    "creature": ("bestiary", {"MM1", "Epic_Level_Handbook"}),
+    "epic_monster": ("bestiary", {"Epic Level Handbook"}),
 }
+
+
+@lru_cache(maxsize=1)
+def converted_creatures():
+    return frozenset(rule_key(x["name"]) for x in convert_bestiary() if x["status"] == "converted")
 
 
 def codex_converted(family, book, name):
@@ -714,7 +784,8 @@ def codex_converted(family, book, name):
     match = CODEX_MATCH.get(family)
     if not match or book not in match[1]:
         return False
-    converted = converted_spells() if match[0] == "spells" else converted_feats()
+    converted = {"spells": converted_spells, "feats": converted_feats,
+                 "bestiary": converted_creatures}[match[0]]()
     return rule_key(name) in converted
 
 
@@ -826,11 +897,305 @@ def convert_conditions():
     return out
 
 
+# --------------------------------------------------------------------------
+# Bestiary: D35E stores each creature's computed totals (AC, saves, BAB,
+# initiative, HP) and its attacks as items. A creature converts to an engine
+# sheet card when at least one melee attack maps to a profile. Features the
+# engine has no field for are listed under "omitted" (the control-sheet
+# convention) and counted in the report.
+# --------------------------------------------------------------------------
+
+SIZE_ATTACK = {"fine": 8, "dim": 4, "tiny": 2, "sm": 1, "med": 0, "lg": -1, "huge": -2,
+               "grg": -4, "col": -8}
+ENERGY_IDS = {"energy-fire": "fire", "energy-cold": "cold", "energy-acid": "acid",
+              "energy-electric": "electricity", "energy-sonic": "sonic", "energy-force": "force"}
+PHYSICAL = re.compile(r"^(damage-|[PSB]$|[PSB] (and|or) [PSB]$)")
+
+
+@lru_cache(maxsize=1)
+def creatures():
+    return {rule_key(row["name"]): row for row in pack("bestiary")}
+
+
+def _mod(data, ability):
+    return int(data["abilities"][ability]["mod"]) if ability else 0
+
+
+def attack_profile(creature, item, *, primary=None, offsets=None):
+    """One melee attack item as a profile effect, following D35E's
+    rollAttack/rollDamage (module/item/entity.js) for an NPC: ability
+    modifier, size, attack bonus formula, general and melee bonuses, BAB,
+    enhancement, energy drain, non-proficiency, masterwork, the secondary
+    natural attack penalty, and the damage ability multiplier."""
+    data, x = creature["data"], item["data"]
+    attrs = data["attributes"]
+    parts0 = x["damage"]["parts"][:1]
+    if x.get("actionType") == "other" and parts0 and (parts0[0][1] or "") == "Swarm":
+        raise Unsupported("swarm damage")
+    if x.get("actionType") != "mwak":
+        raise Unsupported({"rwak": "ranged weapon attack", "save": "save-based special attack",
+                           "rsak": "ranged touch special attack"}.get(
+                               x.get("actionType"), "attack action " + str(x.get("actionType"))))
+    kind_of_attack = x.get("attackType")
+    if kind_of_attack not in ("natural", "weapon"):
+        raise Unsupported("attack type " + str(kind_of_attack))
+    parts = x["damage"]["parts"]
+    if not parts:
+        raise Unsupported("source: attack without damage")
+    ability = x["ability"]
+    if primary is None:
+        primary = x.get("primaryAttack") is not False
+    size = data["traits"].get("actualSize") or data["traits"]["size"]
+    env = environment(1, extra={"attributes.hd.total": attrs["hd"]["total"],
+                                "size": SIZE_ORDER.index(size) - 4})
+    enh = int(x.get("enh") or 0)
+    accuracy = (attrs["bab"]["total"] + _mod(data, ability.get("attack"))
+                + SIZE_ATTACK[size] + attrs["attack"]["general"]
+                + attrs["attack"]["melee"] + enh - abs(int(attrs.get("energyDrain") or 0)))
+    if x.get("attackBonus"):
+        accuracy += int(evaluate(x["attackBonus"], env))
+    if not x.get("proficient"):
+        accuracy -= 4
+    if x.get("masterwork") is True and enh < 1:
+        accuracy += 1
+    feats = [i for i in creature["items"] if i["type"] == "feat"]
+    multiattack = any(i["name"] == "Multiattack"
+                      or (i["data"].get("changeFlags") or {}).get("multiAttack") for i in feats)
+    if not primary:
+        accuracy -= 2 if multiattack else 5
+    mult = float(ability.get("damageMult") or 1)
+    if not primary and mult > 0:
+        mult = 0.5
+    naturals = sum(1 for i in creature["items"]
+                   if i["type"] == "attack" and i["data"].get("attackType") == "natural")
+    if kind_of_attack == "natural" and primary and naturals == 1:
+        mult = 1.5
+    strength = _mod(data, ability.get("damage")) if ability.get("damage") else 0
+    bonus = int(strength * mult // 1) if strength >= 0 else strength
+    bonus += enh + attrs["damage"]["general"] + attrs["damage"]["weapon"]
+    dice = evaluate(part_formula(parts[0]), env)
+    if not isinstance(dice, str):
+        raise Unsupported("flat attack damage")
+    m = DICE_TEXT.fullmatch(dice)
+    if m and m[2]:
+        bonus += int(m[2])
+        dice = m[1]
+    effect = dict(op="profile", accuracy=accuracy, dice=dice, bonus=bonus,
+                  critical=int(ability.get("critRange") or 20),
+                  multiplier=int(ability.get("critMult") or 2))
+    label = (parts[0][2] if len(parts[0]) > 2 and parts[0][2] else "") or (parts[0][1] or "")
+    if label in ENERGY_IDS:
+        effect["damage_kind"] = ENERGY_IDS[label]
+    elif not PHYSICAL.match(label or "damage-"):
+        raise Unsupported("attack damage type " + label)
+    riders = []
+    for extra in parts[1:]:
+        kind = ENERGY_IDS.get(extra[2] if len(extra) > 2 else None) or damage_kind(
+            extra[1] if len(extra) > 1 else "")
+        value = evaluate(part_formula(extra), env)
+        riders.append(dict(kind=kind, value=value))
+    if riders:
+        effect["riders"] = riders
+    if x.get("vsTouchAc"):
+        effect["touch"] = True
+    if kind_of_attack == "natural":
+        effect["power_category"] = "natural"
+    else:
+        effect["power_category"] = "two_hand" if mult >= 1.5 else "one_hand"
+    if offsets is not None:
+        effect["offsets"] = offsets
+    return effect
+
+
+def full_attack(creature, item):
+    """A D35E full-attack item as one full-round rule: each listed attack,
+    ``count`` times, each with the swings [0] + its attackParts bonuses."""
+    by_id = {i["_id"]: i for i in creature["items"] if i["type"] == "attack"}
+    size = creature["data"]["traits"].get("actualSize") or creature["data"]["traits"]["size"]
+    env = environment(1, extra={"size": SIZE_ORDER.index(size) - 4})
+    effects = []
+    for slot in (item["data"].get("attacks") or {}).values():
+        if not slot.get("id") or not slot.get("count"):
+            continue
+        attack = by_id.get(slot["id"])
+        if attack is None:
+            raise Unsupported("source: full attack names a missing attack")
+        swings = [0] + [int(evaluate(p[0], env)) for p in attack["data"].get("attackParts") or []]
+        if len(swings) * int(slot["count"]) > 64:
+            raise Unsupported("more than 64 swings with one profile")
+        effect = attack_profile(creature, attack, offsets=swings * int(slot["count"]))
+        effects.append(effect)
+    if not effects:
+        raise Unsupported("source: empty full attack")
+    return dict(time="main", full_round=True, effects=effects)
+
+
+DICE_TEXT = re.compile(r"(\d+d\d+)([+-]\d+)?")
+
+
+def creature_card(name, *, defense):
+    """An engine sheet card for a D35E creature.
+
+    ``defense`` is the hybrid Parry the engine requires. D35E has none and no
+    general 3.5 conversion is approved (GM_RULINGS_REQUIRED.md), so the caller
+    supplies a sourced value or a labelled fixture. ``reviewed`` stays false:
+    the card's coverage needs a human review before campaign use."""
+    creature = creatures().get(rule_key(name))
+    if creature is None:
+        raise KeyError("no D35E creature " + name)
+    if type(defense) is not int:
+        raise ValueError("explicit hybrid defense required")
+    data = creature["data"]
+    attrs = data["attributes"]
+    abilities, omitted, gaps, attack_gaps = {}, [], Counter(), Counter()
+    full_rules = {}
+    for item in creature["items"]:
+        if item["type"] == "attack":
+            try:
+                effect = attack_profile(creature, item)
+            except Unsupported as exc:
+                gaps[exc.tag] += 1
+                attack_gaps[exc.tag] += 1
+                omitted.append(f"{item['name']}: {exc}")
+                continue
+            except FormulaError as exc:
+                gaps["formula syntax"] += 1
+                attack_gaps["formula syntax"] += 1
+                omitted.append(f"{item['name']}: formula {exc}")
+                continue
+            label = item["name"]
+            while label in abilities:
+                label += " (again)"
+            abilities[label] = dict(time="main", effects=[effect])
+        elif item["type"] == "full-attack":
+            try:
+                rule = full_attack(creature, item)
+            except Unsupported as exc:
+                gaps["full attack: " + exc.tag] += 1
+                omitted.append(f"{item['name']}: {exc}")
+                continue
+            except FormulaError as exc:
+                gaps["formula syntax"] += 1
+                omitted.append(f"{item['name']}: formula {exc}")
+                continue
+            label = item["name"]
+            while label in abilities or label in full_rules:
+                label += " (again)"
+            full_rules[label] = rule
+        elif item["type"] == "spell":
+            gaps["spells and spell-like abilities"] += 1
+            omitted.append(item["name"] + ": spell or spell-like ability")
+        elif item["type"] == "weapon":
+            gaps["carried weapon item"] += 1
+            omitted.append(item["name"] + ": carried weapon item")
+    if abilities:
+        abilities.update(full_rules)
+    if not abilities:
+        if attack_gaps:
+            tag = sorted(attack_gaps.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+        elif gaps["carried weapon item"]:
+            tag = "carried weapon item"
+        else:
+            tag = "source: no attack items"
+        raise Unsupported(tag, ", ".join(sorted(gaps)))
+    resistance, immunities = {}, []
+    for res in data.get("combinedResistances") or []:
+        kind = ENERGY_IDS.get(res.get("uid"))
+        if kind is None:
+            gaps["resistance " + str(res.get("uid"))] += 1
+            omitted.append("resistance " + str(res.get("uid")))
+        elif res.get("immunity"):
+            resistance[kind] = "immune"
+        elif res.get("vulnerable"):
+            gaps["energy vulnerability"] += 1
+            omitted.append(kind + " vulnerability")
+        elif res.get("value"):
+            resistance[kind] = int(res["value"])
+    reductions = [
+        f"DR {value}/{kind or '-'}"
+        for item in creature["items"]
+        for value, kind in (item["data"].get("damageReduction") or [])
+        if str(value).strip() not in ("", "0")
+    ]
+    if reductions:
+        # 3.5 DR is bypassed by material or alignment; the engine's sheet "dr"
+        # is the hybrid armor DR and is not used for it.
+        gaps["damage reduction"] += 1
+        omitted.append(", ".join(sorted(set(reductions))))
+    traits = data["traits"]
+    for key, tag in (("regenTotal", "regeneration"), ("fastHealingTotal", "fast healing")):
+        if traits.get(key):
+            gaps[tag] += 1
+            omitted.append(tag)
+    speeds = attrs.get("speed", {})
+    for mode in ("fly", "swim", "burrow", "climb"):
+        if (speeds.get(mode) or {}).get("total"):
+            gaps["movement mode " + mode] += 1
+            omitted.append(mode + " speed")
+    saves = attrs["savingThrows"]
+    for field, value in (("touch AC", attrs["ac"]["touch"]["total"]),
+                         ("spell resistance", attrs["sr"].get("total") or 0),
+                         ("hit points", attrs["hp"]["max"] - 1)):
+        if int(value) < 0:
+            raise Unsupported("source: negative " + field)
+    card = {
+        "name": creature["name"],
+        "system": "35",
+        "status": "D35E bestiary conversion",
+        "source": "vendor/d35e/packs/bestiary.db@" + upstream()["commit"][:12]
+        + " sha256 " + record_digest(creature),
+        "scope": "D35E stored totals and melee attack items only; everything else is listed "
+        "under omitted.",
+        "reviewed": False,
+        "hp": int(attrs["hp"]["max"]),
+        "ac": int(attrs["ac"]["normal"]["total"]),
+        "touch": int(attrs["ac"]["touch"]["total"]),
+        "dr": 0,
+        "sr": int(attrs["sr"].get("total") or 0),
+        "defense": defense,
+        "initiative": int(attrs["init"]["total"]),
+        "bab": int(attrs["bab"]["total"]),
+        "saves": {k: int(saves[k]["total"]) for k in ("fort", "ref", "will")},
+        "abilities": abilities,
+        "omitted": omitted,
+    }
+    if resistance:
+        card["resistance"] = resistance
+    if immunities:
+        card["effect_immunities"] = sorted(set(immunities))
+    return card, gaps
+
+
+def convert_bestiary():
+    if __package__:
+        from .abilities import validate_effect
+    else:
+        from abilities import validate_effect
+    out = []
+    for creature in pack("bestiary"):
+        name = creature["name"]
+        try:
+            card, gaps = creature_card(name, defense=10)
+            for rule in card["abilities"].values():
+                for e in rule["effects"]:
+                    validate_effect(e, set())
+            out.append(dict(name=name, status="converted", params={}, rule=None,
+                            receipt=dict(name=name, sha256=record_digest(creature)),
+                            omitted=dict(gaps)))
+        except Unsupported as exc:
+            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
+        except FormulaError as exc:
+            out.append(dict(name=name, status="unsupported", tag="formula syntax",
+                            detail=str(exc)))
+    return out
+
+
 CONVERTERS = {
     "spells": convert_spells,
     "feats": convert_feats,
     "commonbuffs": convert_buffs,
     "conditions": convert_conditions,
+    "bestiary": convert_bestiary,
 }
 
 
@@ -864,8 +1229,24 @@ def markdown(all_results):
     for k, (tag, n) in enumerate(ranked, 1):
         shown = "; ".join(sorted(examples[tag])[:4])
         lines.append(f"| {k} | {tag} | {n} | {shown} |")
+    omitted = Counter()
+    for results in all_results.values():
+        for r in results:
+            for tag in r.get("omitted", {}):
+                if "source:" not in tag:
+                    omitted[tag] += 1
+    if omitted:
+        lines += ["", "Features left out of converted creatures (each creature counted once per "
+                  "feature, listed in its card's `omitted`):", "",
+                  "| Rank | Missing primitive | Creatures |", "|---:|---|---:|"]
+        ranked = sorted(omitted.items(), key=lambda kv: (-kv[1], kv[0]))
+        for k, (tag, n) in enumerate(ranked, 1):
+            lines.append(f"| {k} | {tag} | {n} |")
     for pack_name, results in all_results.items():
         names = sorted(r["name"] for r in results if r["status"] == "converted")
+        if pack_name == "bestiary":
+            lines += ["", f"Converted bestiary: {len(names)} creatures (see `--json`)."]
+            continue
         if pack_name == "conditions":
             missing = sorted(r["name"] for r in results if r["status"] != "converted")
             lines += ["", "Conditions bound to engine state: " + ", ".join(names) + ".",
