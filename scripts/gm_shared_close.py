@@ -3,7 +3,7 @@ import base64
 import json
 import re
 import zlib
-from .gm_close import milestone, reconcile_session_close
+from .gm_close import milestone, reconcile_session_close, same_review
 
 
 def state(text):
@@ -33,6 +33,12 @@ def state(text):
             result = reconcile_session_close(**query,save=False)
             if result["status"] != "preview" or not result["record"]["fingerprint"]:
                 raise ValueError("Native close needs source or receipt reconciliation")
+            version = req.get("clock_metadata_version", 0)
+            if type(version) is not int or version not in {0, 1}:
+                raise ValueError("Unsupported native session clock metadata version")
+            if version == 0:
+                # Old native inputs are reconstructed on read. Keep their issued index.
+                result["record"].pop("session_clock", None)
             native[n] = [result["session"],result["record"]]
         m = re.fullmatch(r"U2R ([0-9]{6}) ([0-9]{4}) ([A-Za-z0-9+/=]+)", s)
         if m:
@@ -67,7 +73,7 @@ def plan(url, before, key, record):
         return {"status":"read_shared_register","url":url,"session":key,"writes":0}
     cursor, rows = state(before)
     for i,(other,prior) in enumerate(rows,1):
-        if key==other and record==prior:
+        if key==other and same_review(prior, record):
             ans = {"status":"already_closed","ordinal":i,"session":key,"url":url,"writes":0}
             if not i%5:
                 ans.update(milestone_id=f"U2-window-{i//5}",milestone_markdown=milestone(i//5,rows[i-5:i]))
