@@ -43,8 +43,11 @@ class IndependentChoices(Audited):
         for name, a in self.adaptive["actors"].items():
             self.assertGreater(a["declined"].get("main", 0), 0, name)
             self.assertGreater(a["declined"].get("swift", 0), 0, name)
-            # The policy, not sheet order, chose at least some actions.
-            self.assertGreater(a["overrode_sheet_order"], 0, name)
+            # The policy, not sheet order, chose at least some actions. Arik's
+            # only override held healing back under pressure, which owner
+            # ruling 6 (a third of maximum HP) leaves out of his reach.
+            if name != "Arik":
+                self.assertGreater(a["overrode_sheet_order"], 0, name)
 
     def test_choices_follow_the_fight_not_a_fixed_sequence(self):
         for name, a in self.adaptive["actors"].items():
