@@ -39,10 +39,12 @@ import tempfile
 
 if __package__:
     from . import codex_dnd35_creature_lib as lib
+    from . import _source_repair
 else:  # pragma: no cover - script use
     sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1]),
                     str(Path(__file__).resolve().parents[2])]
     import codex_dnd35_creature_lib as lib
+    import _source_repair
 
 NAME = "codex_dnd35_creature"
 EDITION = "35"
@@ -135,7 +137,10 @@ def card(key):
         "system": out.pop("system"),
         "status": "Codex stat-block conversion (" + family + ", " + book + ")",
         "source": f"{SOURCE} row {key}, full-text sha256 {entry['sha256']}; parsed by "
-        "scripts/importers/codex_dnd35_creature_lib/statblock.py",
+        "scripts/importers/codex_dnd35_creature_lib/statblock.py"
+        + (f" from a clean scan of the same block ({entry['repair']['source']}, sha256 "
+           f"{entry['repair']['sha256']}; the row's own text is OCR-damaged)"
+           if "repair" in entry else ""),
         "scope": "Printed stat-block totals, melee attacks and cone breath weapons only; "
         "everything else is listed under omitted.",
         "reviewed": False,
@@ -222,29 +227,154 @@ def weapon_ranges():
     return out
 
 
-def convert_row(row):
-    """(entry, None) or (None, gap tag) for one export row."""
-    full = row.get("full")
+def _parse_text(text, name):
     try:
-        sheet, actor, _ = lib.statblock.parse(full, row["name"],
-                                              dnd5e=_scripts("importers.dnd5e"),
+        sheet, actor, _ = lib.statblock.parse(text, name, dnd5e=_scripts("importers.dnd5e"),
                                               ranges=weapon_ranges())
         _validate(sheet)
     except Unsupported as exc:
         return None, exc.tag
     except ValueError as exc:
         return None, "rule does not validate: " + str(exc)[:60]
-    entry = dict(sha256=digest(full), rule=sheet, actor=actor, params=[])
+    return (sheet, actor), None
+
+
+def convert_row(row, repair=None):
+    """(entry, None) or (None, gap tag) for one export row. ``repair`` is a
+    private source-repair entry (scripts/importers/_source_repair.py): clean
+    text of the same block, used only when the row's own text fails on a
+    source defect."""
+    full = row.get("full")
+    parsed, gap = _parse_text(full, row["name"])
+    receipt = None
+    if (parsed is None and gap.startswith("source:") or parsed is not None and _damaged(parsed[0]))             and _source_repair.applies(repair, full):
+        fixed, _ = _parse_text(repair["text"], row["name"])
+        if fixed is not None and not _damaged(fixed[0]):
+            parsed, receipt = fixed, _source_repair.receipt(repair)
+    if parsed is None:
+        return None, gap
+    sheet, actor = parsed
+    entry = dict(sha256=digest(full or ""), rule=sheet, actor=actor, params=[])
+    if receipt:
+        entry["repair"] = receipt
     return entry, None
+
+
+# --------------------------------------------------------------------------
+# Source repair: a clean scan of the same block in the owner's sourcebooks
+# --------------------------------------------------------------------------
+
+DAMAGED = ("OCR sign misread fixed", "stat-block labels restored by position")
+
+
+def _damaged(sheet):
+    """True when a card was read from damaged text (lost labels, sign misreads):
+    a clean scan of the same block, when one exists, is preferred to it (a
+    misread that is not a sign, "2d4+4" for "2d4+1", is only caught there)."""
+    return any(o.startswith(DAMAGED) for o in sheet.get("omitted", []))
+
+REPAIR_FOLDERS = ("_text/D&D 3.5e", "_text/D&D 3.0", "_md/D&D 3.5e", "_md/_bestiary",
+                  "_text/Forgotten Realms", "_text/Dragon Magazine")
+_HD = re.compile(r"(\d+d\d+(?:\s*[+-]\s*\d+)?(?:\s+plus\s+\d+d\d+(?:\s*[+-]\s*\d+)?)*)"
+                 r"\s*\(\s*(\d+)\s*hp\)")
+_HP_NEW = re.compile(r"(?m)^\s*hp\s+(\d+)\s*\((\d+)\s*HD\)")
+
+
+def _hd_key(hd, hp):
+    return re.sub(r"\s+", "", hd) + "|" + hp
+
+
+def _name_key(text):
+    return re.sub(r"[^a-z0-9]+", " ", text.casefold()).strip()
+
+
+@lru_cache(maxsize=1)
+def _repair_index():
+    """{anchor: [(file, offset)]} over every Hit Dice / hp line in the sourcebooks."""
+    norm = lib.statblock.normalise
+    corpus = _source_repair.corpus(REPAIR_FOLDERS, norm)
+    index = {}
+    for file, text in corpus.items():
+        for m in re.finditer(r"Hit Dice:?\s*" + _HD.pattern, text):
+            index.setdefault(_hd_key(m[1], m[2]), []).append((file, m.start()))
+        for m in _HP_NEW.finditer(text):
+            index.setdefault("hp|" + m[1] + "|" + m[2], []).append((file, m.start()))
+    return corpus, index
+
+
+def _block(text, offset, names):
+    """The block around an anchor: from the heading line naming the row (up
+    to ten lines back), or four lines back when none does, for 4200 chars."""
+    lines_start = offset
+    starts = []
+    for _ in range(10):
+        prev = text.rfind("\n", 0, max(0, lines_start - 1))
+        if prev < 0:
+            break
+        lines_start = prev
+        starts.append(prev + 1)
+    for s in starts:
+        line = text[s:text.find("\n", s)]
+        if _name_key(line) in names:
+            return text[s:s + 4200], True
+    s = starts[min(3, len(starts) - 1)] if starts else offset
+    return text[s:s + 4200], False
+
+
+def find_repair(row):
+    """A private repair entry for a row whose text fails, or None."""
+    full = row.get("full") or ""
+    norm = lib.statblock.normalise(full)
+    corpus, index = _repair_index()
+    first = next((ln for ln in norm.split("\n") if ln.strip()), "")
+    names = {k for k in (_name_key(row["name"]), _name_key(first)) if k}
+    anchors = [(_hd_key(m[1], m[2]), int(m[2])) for m in _HD.finditer(norm)][:1]
+    anchors += [("hp|" + m[1] + "|" + m[2], int(m[1])) for m in _HP_NEW.finditer(norm)][:1]
+    for anchor, hp in anchors:
+        for file, offset in index.get(anchor, []):
+            text = corpus[file]
+            block, named = _block(text, offset, names)
+            if not named:
+                continue
+            parsed, _ = _parse_text(block, row["name"])
+            if parsed is None or _damaged(parsed[0]):
+                continue
+            sheet = parsed[0]
+            # The same creature: same hit points, the AC total printed in the row.
+            if sheet["hp"] != hp or not re.search(rf"(?<!\d){sheet['ac']}(?!\d)", norm):
+                continue
+            where = f"{_source_repair.relative(file)} line {_source_repair.line_of(text, offset)}"
+            return _source_repair.entry(full, block, where)
+    return None
+
+
+def repair(export):
+    """Find clean sourcebook text for every source-gapped row; write the private store."""
+    rule_sources = _scripts("rule_sources")
+    found = {}
+    for key, row in _keyed(rule_sources.exported(export)):
+        if _d35e_has(row["fam"], row.get("book"), row["name"]):
+            continue
+        parsed, gap = _parse_text(row.get("full"), row["name"])
+        if parsed is not None and not _damaged(parsed[0]):
+            continue
+        if parsed is None and not gap.startswith("source:"):
+            continue
+        item = find_repair(row)
+        if item:
+            found[key] = item
+    _source_repair.save(NAME, found)
+    return found
 
 
 def build(export):
     rule_sources = _scripts("rule_sources")
     rules, missing = {}, {}
+    repairs = _source_repair.load(NAME)
     for key, row in _keyed(rule_sources.exported(export)):
         if _d35e_has(row["fam"], row.get("book"), row["name"]):
             continue
-        entry, gap = convert_row(row)
+        entry, gap = convert_row(row, repairs.get(key))
         if entry is not None:
             rules[key] = entry
             continue
@@ -288,7 +418,15 @@ def verify(export):
     """Row keys whose committed sha256 no longer matches the export's text."""
     rule_sources = _scripts("rule_sources")
     current = {k: digest(row.get("full") or "") for k, row in _keyed(rule_sources.exported(export))}
-    return sorted(k for k, v in table().items() if current.get(k) != v["sha256"])
+    repairs = _source_repair.load(NAME)
+    bad = []
+    for k, v in table().items():
+        if current.get(k) != v["sha256"]:
+            bad.append(k)
+        elif "repair" in v and repairs and (
+                k not in repairs or _source_repair.digest(repairs[k]["text"]) != v["repair"]["sha256"]):
+            bad.append(k)
+    return sorted(bad)
 
 
 def summary():
@@ -299,13 +437,16 @@ def summary():
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    p.add_argument("command", nargs="?", choices=("build", "verify", "summary"),
+    p.add_argument("command", nargs="?", choices=("build", "verify", "summary", "repair"),
                    default="summary")
     p.add_argument("--export", type=Path)
     args = p.parse_args(argv)
-    if args.command in ("build", "verify") and not args.export:
+    if args.command in ("build", "verify", "repair") and not args.export:
         p.error("--export is required")
-    if args.command == "build":
+    if args.command == "repair":
+        found = repair(args.export)
+        print(json.dumps(dict(repaired=len(found), store=str(_source_repair.path(NAME))), indent=2))
+    elif args.command == "build":
         rules, missing = build(args.export)
         print(json.dumps(dict(converted=len(rules), gaps=len(missing)), indent=2))
     elif args.command == "verify":

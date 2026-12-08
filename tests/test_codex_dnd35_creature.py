@@ -73,8 +73,14 @@ class Table(unittest.TestCase):
         self.assertGreater(len(cx.table()), 550)
         for key, entry in cx.table().items():
             with self.subTest(row=key):
-                self.assertEqual(set(entry), {"sha256", "rule", "actor", "params"})
+                self.assertIn(set(entry), ({"sha256", "rule", "actor", "params"},
+                                           {"sha256", "rule", "actor", "params", "repair"}))
                 self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
+                if "repair" in entry:
+                    # A clean scan's receipt: its hash and file/line, never its text.
+                    self.assertEqual(set(entry["repair"]), {"sha256", "source"})
+                    self.assertRegex(entry["repair"]["sha256"], r"^[0-9a-f]{64}$")
+                    self.assertRegex(entry["repair"]["source"], r" line \d+$")
                 family, book, name = cx.base_key(key).split("|", 2)
                 self.assertIn(family, cx.FAMILIES)
                 pools = set(entry["rule"].get("pools", {}))
@@ -242,9 +248,14 @@ class AgainstExport(unittest.TestCase):
     def test_committed_cards_are_the_parser_output(self):
         import rule_sources
 
+        from importers import _source_repair
+
+        repairs = _source_repair.load(cx.NAME)
         for key, row in cx._keyed(rule_sources.exported(EXPORT)):
             if key in cx.table() and cx.digest(row.get("full") or "") == cx.table()[key]["sha256"]:
-                entry, _ = cx.convert_row(row)
+                if "repair" in cx.table()[key] and key not in repairs:
+                    continue  # the private clean scan is not on this machine
+                entry, _ = cx.convert_row(row, repairs.get(key))
                 self.assertEqual(dumps(entry["rule"]), dumps(cx.table()[key]["rule"]), key)
 
 

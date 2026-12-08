@@ -231,9 +231,88 @@ for key in ("epic_feat|Epic Level Handbook|Epic Dodge", "feat|Complete_Adventure
                   omits="the attack still hits; the engine cancels it before damage"))
 
 
+# ---------------------------------------------------------------- UA traits
+# Unearthed Arcana character traits (UA ch. 1): each a small benefit and a
+# drawback, read from the owner's UA scan (the Codex row has no full text; the
+# scan is the private source repair, build.py records its sha256). Only traits
+# whose benefit and drawback are plain skill, ability-check, save or AC
+# modifiers are translated; a trait with a conditional or unexpressible half
+# (initiative, speed, hit points per level, fear saves, grapple-only,
+# simple-versus-complex checks, caster level) stays a gap rather than half a
+# trait. Row names keep the export's OCR spelling ("Aqqressive", "Lasygoing").
+UA = "feat|Unearthed_Arcana|"
+KNOWLEDGE = ("arcana", "dungeoneering", "engineering", "geography", "history", "local",
+             "nature", "nobility", "planes", "psionics", "religion")
+
+
+def _skills_of(ability):
+    from importlib import import_module
+    for name in ("scripts.skill_check", "skill_check"):
+        try:
+            table = import_module(name).SKILL_ABILITY
+            break
+        except ImportError:
+            continue
+    return sorted(k for k, v in table.items() if v == ability)
+
+
+def trait(name, *pairs, omits=None):
+    extra = {"omits": omits} if omits else {}
+    return modifier(name, *pairs, **extra)
+
+
+for row, label, pairs, omits in (
+    ("Abrasive", "Abrasive",
+     [("skill.intimidate", 1), ("skill.diplomacy", -1), ("skill.bluff", -1)], None),
+    ("Absent-Minded", "Absent-Minded",
+     [(f"skill.knowledge_{k}", 1) for k in KNOWLEDGE] + [("skill.spot", -1), ("skill.listen", -1)],
+     "the bonus does not let a Knowledge skill be used untrained"),
+    ("Detached", "Detached", [("will", 1), ("ref", -1)], None),
+    ("Dishonest", "Dishonest", [("skill.bluff", 1), ("skill.diplomacy", -2)],
+     "available only with the Reputation variant"),
+    ("Lasygoing", "Easygoing",
+     [("skill.gather_information", 1), ("skill.intimidate", -1), ("skill.sense_motive", -1)], None),
+    ("Farsighted", "Farsighted", [("skill.spot", 1), ("skill.search", -2)], None),
+    ("Focused", "Focused", [("skill.concentration", 1), ("skill.spot", -1), ("skill.listen", -1)],
+     None),
+    ("Hardy", "Hardy", [("fort", 1), ("ref", -1)], None),
+    ("Honest", "Honest", [("skill.diplomacy", 1), ("skill.bluff", -1), ("skill.sense_motive", -1)],
+     None),
+    ("Musclebound", "Musclebound",
+     [(f"skill.{k}", 1) for k in _skills_of("str")] + [("check.str", 1)]
+     + [(f"skill.{k}", -2) for k in _skills_of("dex")] + [("check.dex", -2)], None),
+    ("Nearsighted", "Nearsighted", [("skill.search", 1), ("skill.spot", -1)], None),
+    ("Passionate", "Passionate", [("fort", 1), ("will", -1)], None),
+    ("Plucky", "Plucky", [("will", 1), ("fort", -1)], None),
+    ("Polite", "Polite", [("skill.diplomacy", 1), ("skill.intimidate", -2)], None),
+    ("Saddleborn", "Saddleborn", [("skill.ride", 1), ("skill.handle_animal", -1)], None),
+    ("Suspicious", "Suspicious",
+     [("skill.sense_motive", 1), ("skill.diplomacy", -1), ("skill.intimidate", -1)], None),
+    ("Uncivilized", "Uncivilized",
+     [("skill.handle_animal", 1), ("skill.bluff", -1), ("skill.diplomacy", -1),
+      ("skill.gather_information", -1)], "the bonus on wild empathy checks (a class feature)"),
+):
+    add(UA + row, dict(trait(label, *pairs, omits=omits), heading=label))
+
+
 # ---------------------------------------------------------------- hand gaps
 # Rows read and judged not to convert, with the specific missing piece.
 G = {
+    UA + "Aqqressive": "needs primitive: initiative modifier (UA trait: +2 initiative, -1 AC)",
+    UA + "Brawler": "needs primitive: unarmed-only attack and grapple modifier",
+    UA + "Cautious": "needs primitive: AC bonus only while fighting defensively; fear-save penalty",
+    UA + "Distinctive": "needs primitive: Reputation checks (UA variant)",
+    UA + "Inattentive": "needs primitive: simple versus complex skill checks",
+    UA + "Nightsighted": "needs primitive: darkvision range",
+    UA + "Quick": "needs primitive: speed and hit points per level",
+    UA + "Slow": "needs primitive: speed and hit points per level",
+    UA + "Reckless": "needs primitive: melee-only attack and damage modifier",
+    UA + "Relentless": "needs primitive: fatigue checks and exhaustion",
+    UA + "Skinny": "needs primitive: check modifier against bull rush and overrun only",
+    UA + "Slippery": "needs primitive: grapple-escape-only modifier",
+    UA + "Stout": "needs primitive: check modifier against bull rush and overrun only",
+    UA + "Specialized": "needs primitive: one chosen Craft, Knowledge or Profession skill",
+    UA + "Speligifted": "needs primitive: caster level by school",
     "feat|Complete_Champion|EVIL DEVOTION": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
     "feat|Complete_Champion|GOOD DEVOTION": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
     "feat|Complete_Mage|FEY SKIN": "needs primitive: DR bypass (cold iron; owner ruling pending)",
