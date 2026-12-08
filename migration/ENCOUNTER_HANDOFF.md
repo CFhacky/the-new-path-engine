@@ -79,6 +79,25 @@ This matches the kernel's own scopes: the native kernel accepts only `simulation
 - **Sheets:** an actual-play record (a labelled test record) sets HP, nonlethal and the crippled leg on a campaign sheet, and adds CP and XP once. A simulation record is refused for a campaign sheet.
 - **Report and journal:** for every control trace both cite the same events fingerprint and contain every action line. The committed samples match regeneration.
 
-## Still open
+## Real-session export (8 December 2026)
 
-- No record has been exported from a real session. The Retsu journal playback is private, so its test (`PrivateReplay`) runs only when `NEW_PATH_RETSU_JOURNAL` names the journal. That test exports it as `replay`, and `save` refuses to write it inside the repository. The journal was not found on this machine on 7 December 2026, so the test has not run.
+The private Retsu rehearsal journal of 8 September 2026 was located outside any Git repository. Its SHA-256 is `295cfe6c…d3c3`, which matches the pin in `examples/roster/rehearsal.py`. With `NEW_PATH_RETSU_JOURNAL` pointing at it, the journal-gated tests pass:
+
+- `test_encounter_handoff.PrivateReplay`;
+- `test_combat_log.Retsu`;
+- the Retsu cases in `test_sensing`, with one unrelated skip: the saved SRD page.
+
+The archived playback was exported with authority `replay`:
+
+- **Replay:** the trace replays with no divergence. It has 112 events, 20 turns, no refused declarations, 230 retained dice and 3 actors. At the close it has no open effects, left-behind items or summons.
+- **Saved outside Git:** the record, report and journal were written outside the repository. Writing the record inside it was refused ("replay records stay out of the repository").
+- **Authority checks:** the record loads into a `replay` encounter with every HP carried. A `simulation` encounter refuses it, and so does a campaign `character_state` sheet.
+- **Fingerprints:**
+  - record SHA-256: `18acaff911acc91b84b89b2b0fd60858382a4bdafc4f3a781d474bad9e90a510`;
+  - events: `7d2584ed201cdcb0bcccbcf1e635cfe063a245e4e37a53f816dec8fa8a9f0c65`;
+  - opening state: `c5f484deb563…`;
+  - final state: `1e4240198ae3…`.
+
+No journal text, record, report or journal entry from it is in Git. Only these hashes and counts are.
+
+The archived journal is a scripted playback of recorded dice, so the export is labelled `replay`, not `actual-play`. An `actual-play` record is produced the same way from a live table's trace. Its path is covered by the labelled test records above.
