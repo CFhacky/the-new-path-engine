@@ -11357,6 +11357,9 @@
    "spell_level",
    "concentration",
    "cost"
+  ],
+  "omitted": [
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ]
  },
  "spell|Spell Compendium|Summon Undead Ii": {
@@ -11385,7 +11388,8 @@
    "cost"
   ],
   "omitted": [
-   "two undead of one kind from the 1st-level list"
+   "two undead of one kind from the 1st-level list",
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ]
  },
  "spell|Spell Compendium|Summon Undead Iii": {
@@ -11414,7 +11418,8 @@
    "cost"
   ],
   "omitted": [
-   "two undead of one kind from the 2nd-level list, or four from the 1st-level list"
+   "two undead of one kind from the 2nd-level list, or four from the 1st-level list",
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ]
  },
  "spell|Spell Compendium|Summon Undead V": {
@@ -11443,7 +11448,8 @@
    "cost"
   ],
   "omitted": [
-   "two undead of one kind from the 4th-level list, or four from a lower-level list"
+   "two undead of one kind from the 4th-level list, or four from a lower-level list",
+   "summoned undead's Hit Dice cap (caster level + 1) is not checked"
   ]
  },
  "spell|Spell Compendium|Suppress Breath Weapon": {
