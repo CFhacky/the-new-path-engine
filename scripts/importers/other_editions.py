@@ -224,6 +224,20 @@ def item_effects(record, group):
         for stat in _stats(mod["target"]):
             effects.append(dict(op="mod", stat=stat, value=amount, until="encounter",
                                 group=f"{group}.{stat}"))
+    if effects:
+        _gate(record)
+        if record.get("armor_check_penalty") is not None or "max_dex_bonus" in record:
+            raise Unsupported("armor item (max Dex and check penalty)")
+        if record.get("armor_bonus"):
+            # A typed armor bonus on a non-armor item (Vest of the Archmagi):
+            # a flat AC modifier, like the bracers of armor D35E converts.
+            effects.append(dict(op="mod", stat="ac", value=int(record["armor_bonus"]),
+                                until="encounter", group=f"{group}.ac"))
+        summary = str(record.get("summary") or "")
+        if re.search(r"\bto (AC|Armor Class)\b", summary) and not any(
+                e["stat"] == "ac" for e in effects):
+            raise Unsupported("source: structured effects omit the AC bonus its summary states",
+                              record["name"])
     if not effects:
         if record.get("damage"):
             raise Unsupported("source: specific weapon (enhancement and powers only in summary prose)")
@@ -237,6 +251,17 @@ def item_effects(record, group):
     if record.get("spell_resistance"):
         raise Unsupported("spell resistance modifier")
     return effects
+
+
+def _gate(record):
+    """Records whose structured modifiers are not the whole item: a specific
+    weapon (its enhancement and weapon powers are not item modifiers) and a
+    cursed item (its effect switches on in play)."""
+    if record.get("damage"):
+        raise Unsupported("specific weapon (enhancement and weapon powers not emitted)",
+                          record["name"])
+    if "Cursed" in (record.get("type_tags") or ()):
+        raise Unsupported("conditional modifier", "cursed item: its effect triggers in play")
 
 
 PLUS = re.compile(r"^(.*?) \+(\d+)$")
@@ -299,6 +324,14 @@ def compile_item(name, *, bonus=None, book=None):
     if family:
         chosen = _choose(family, bonus, name)
         d = _d35e()
+        raw = d.records("magic-items")[d.rule_key(chosen["name"])]
+        data = raw.get("data") or {}
+        if raw.get("type") == "weapon" or data.get("weaponData") or data.get("enh"):
+            raise Unsupported("specific weapon (enhancement and weapon powers not emitted)",
+                              chosen["name"])
+        for hit in tricalc().get(key(chosen["name"]), ()):
+            if hit[2] in ITEM_SECTIONS:
+                _gate(dict(hit[3], damage=None))
         rule, receipt = d.compile_modifier("magic-items", chosen["name"])
         receipt = dict(receipt, via="D35E magic-items record (scripts/d35e_import.py)")
         return rule, receipt

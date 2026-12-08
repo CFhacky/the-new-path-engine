@@ -111,6 +111,27 @@ class Conversion(unittest.TestCase):
         self.assertEqual(oe.item_result("Arms and Equipment Guide", "Blade of Deception")["status"],
                          "unsupported")
 
+    def test_partial_items_are_refused(self):
+        # Records whose structured modifiers are only part of the item: a
+        # specific weapon's enhancement is not emitted, a curse switches on in
+        # play, and a record whose summary states an AC bonus its effects omit.
+        cases = [
+            ("Dungeon Master's Guide v3.5", "Luck Blade", "specific weapon"),
+            ("Epic Level Handbook", "Quarterstaff of alacrity", "specific weapon"),
+            ("Arms and Equipment Guide", "Sword of the Diplomat", "specific weapon"),
+            ("Magic Item Compendium", "Runestaff Of Power", "specific weapon"),
+            ("Dungeon Master's Guide v3.5", "Bracers of Defenselessness", "conditional modifier"),
+            ("Magic Item Compendium", "Parrying", "omit the AC bonus"),
+        ]
+        for book, name, tag in cases:
+            result = oe.item_result(book, name)
+            self.assertEqual(result["status"], "unsupported", name)
+            self.assertIn(tag, result["tag"], name)
+        # A typed armor bonus on a non-armor item is an AC modifier.
+        rule, _ = oe.compile_item("Vest Of The Archmagi", book="Magic Item Compendium")
+        self.assertEqual(sorted((e["stat"], e["value"]) for e in rule["effects"]),
+                         [("ac", 8), ("fort", 5), ("ref", 5), ("will", 5)])
+
     def test_plug_in_contract(self):
         self.assertIn(oe, importers.converters())
         self.assertTrue(oe.codex_converted("35", "magic_item", "Dungeon Master's Guide v3.5",
@@ -137,7 +158,7 @@ class Conversion(unittest.TestCase):
 
     def test_converted_rows_compile_and_validate(self):
         rows = converted_rows()
-        self.assertGreaterEqual(len({(b, n) for b, n, _ in rows}), 15)
+        self.assertGreaterEqual(len({(b, n) for b, n, _ in rows}), 13)
         for book, name, bonus in rows:
             rule, receipt = oe.compile_item(name, bonus=bonus, book=book)
             oe._validate(rule)
