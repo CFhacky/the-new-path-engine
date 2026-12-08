@@ -200,7 +200,8 @@ class Tape(Contract):
 
 
 class Gaps(Contract):
-    """Requests the release kernel does not answer yet."""
+    """Requests the release kernel now answers natively: encounter creation,
+    run to the winner and the checkpoint format stamp."""
 
     def ask(self, request):
         out = subprocess.run([str(self.exe)], input=json.dumps(request) + "\n",
@@ -215,6 +216,32 @@ class Gaps(Contract):
         reply = self.ask(dict(version=1, scope="simulation",
                               start=dict(reports=reports, actors=actors, seed=4, scoped=True)))
         self.assertEqual(dumps(reply.get("state")), dumps(wire(r.start(reports, actors, 4, True))))
+
+    def test_native_encounter_creation_with_initiative_opening(self):
+        """opening="initiative" (roster.start, PH p.137): every unit opens
+        flat-footed; a declared flat_footed or an unknown opening is the
+        reference's error."""
+        reports = pit.prepare("measured", "default")
+        for seed in (0, 4, 9):
+            actors = pit.actors(reports, 5)
+            reply = self.ask(dict(version=1, scope="simulation", start=dict(
+                reports=reports, actors=actors, seed=seed, scoped=True, opening="initiative")))
+            expected = r.start(reports, actors, seed, True, opening="initiative")
+            self.assertTrue(all(u["flat_footed"] for u in expected["units"]))
+            self.assertEqual(dumps(reply.get("state")), dumps(wire(expected)))
+        actors = pit.actors(reports, 5)
+        actors[0]["flat_footed"] = True
+        for opening, message in (("initiative", "flat_footed is derived from initiative"),
+                                 ("surprise", "opening is declared or initiative")):
+            with self.subTest(opening=opening):
+                reply = self.ask(dict(version=1, scope="simulation", start=dict(
+                    reports=reports, actors=actors, seed=0, scoped=True, opening=opening)))
+                self.assertEqual(reply, {"error": message})
+                with self.assertRaisesRegex(ValueError, "^" + re.escape(message) + "$"):
+                    r.start(reports, actors, 0, True, opening=opening)
+        declared = self.ask(dict(version=1, scope="simulation", start=dict(
+            reports=reports, actors=actors, seed=0, scoped=True, opening="declared")))
+        self.assertEqual(dumps(declared.get("state")), dumps(wire(r.start(reports, actors, 0, True))))
 
     def created(self, reports, actors, seed, scoped=True, zones=None):
         """The kernel's reply to a start request beside the reference's:
