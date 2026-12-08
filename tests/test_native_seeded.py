@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT / "examples" / "characters")]
-import kernel_bridge as bridge, pit, roster as r  # noqa: E402
+import combat_log as cl, kernel_bridge as bridge, pit, roster as r  # noqa: E402
 from test_native_combat import NATIVE, kernel  # noqa: E402
 
 
@@ -99,6 +99,27 @@ class SeededKernelTurn(unittest.TestCase):
         self.assertEqual(dumps(ordered), dumps(shared))
         self.assertEqual(list(ordered[0]), list(r.step(copy.deepcopy(state))[0]))
         self.assertEqual(dumps(copied), dumps(r.step(copy.deepcopy(shared[0]))))
+
+    def test_unordered_trace_replay(self):
+        # Kernel-ordered checkpoints replay every committed trace: combat_log
+        # compares them as data, and modifier records keep Python's order.
+        step = lambda s, p: bridge.turn(s, p, shared_sheets=True, ordered=False)  # noqa: E731
+        directory = ROOT / "migration" / "combat_log"
+        names = sorted(p.name[:-len(".trace.json")] for p in directory.glob("*.trace.json"))
+        self.assertIn("duel-wounds-0", names)
+        replayed = 0
+        with bridge.native(self.exe, "replay"):
+            for name in names:
+                trace = json.loads((directory / f"{name}.trace.json").read_text(encoding="utf8"))
+                initial = cl.BUILDERS[trace["setup"]["fixture"]](trace["setup"])
+                try:
+                    check = cl.replay(trace, initial, step)
+                except bridge.Unsupported:
+                    continue
+                with self.subTest(trace=name):
+                    self.assertFalse(check["diverged"], check)
+                replayed += 1
+        self.assertGreaterEqual(replayed, 6)
 
 
 if __name__ == "__main__":
