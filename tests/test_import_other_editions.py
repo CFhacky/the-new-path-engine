@@ -75,7 +75,7 @@ class Conversion(unittest.TestCase):
                          ["fort", "ref", "will"])
         self.assertEqual(oe.item_effects(record("COMBAT.TOHIT", 3), "g")[0],
                          dict(op="mod", stat="accuracy", value=3, until="encounter",
-                              group="g.accuracy"))
+                              group="g.accuracy", bonus="resist"))
         cases = {
             "STAT.STR": "ability score modifier",
             "SKILL.Perform (Sing)": "unknown skill Perform (Sing)",

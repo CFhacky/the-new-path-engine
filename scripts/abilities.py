@@ -318,9 +318,16 @@ MODS = {
 # stat, the way D35E adds every subtarget's consolidated change into one
 # changeBonus (module/actor/entity.js:3058-3059, 3100); skill changes never
 # reach ability checks and check changes never reach skills (entity.js:5740).
-# The mod op carries no bonus type: active modifiers sum (Turn.mod) and a
-# source replaces its own group. D35E's within-type highest-only rule
-# (entity.js:340-345) is not modelled.
+# A mod op may carry a bonus type ("bonus"): active modifiers to one stat
+# consolidate by type the way D35E's _parseChange does across every source
+# (module/actor/entity.js:338-346, called per subtarget at 1788-1810):
+# untyped, dodge and penalty values add; any other type keeps its highest
+# bonus and its lowest penalty (mod_total). A modifier without one is untyped,
+# so modifiers without bonus types sum as before. "<type>/<pool>" consolidates
+# apart from plain "<type>": D35E consolidates each change subtarget on its own
+# and adds the subtargets, so a converter names the subtarget as the pool when
+# several subtargets reach one engine stat (d35e_import.change_bonus). A
+# source replaces its own group.
 # The table itself is skill_check.D35E_SKILLS (a leaf module the converters
 # import without the engine).
 D35E_SKILLS = skill_check.D35E_SKILLS
@@ -344,6 +351,24 @@ def modifier_stat(stat):
     if head == "check":
         return tail == "*" or tail in ABILITIES
     return False
+
+
+# Bonus types that add (D35E _parseChange, entity.js:340 and 344).
+STACKING_BONUSES = ("untyped", "dodge", "penalty")
+BONUS = re.compile(r"[a-z][a-zA-Z_]*(?:/[A-Za-z][A-Za-z.]*)?")
+
+
+def mod_total(mods):
+    """The value of one stat's active modifiers (MODS, bonus types)."""
+    plain, typed = 0, {}
+    for m in mods:
+        kind = m.get("bonus", "untyped")
+        if kind.partition("/")[0] in STACKING_BONUSES:
+            plain += m["value"]
+        else:
+            pos, neg = typed.get(kind, (0, 0))
+            typed[kind] = (max(pos, m["value"]), min(neg, m["value"]))
+    return plain + sum(pos + neg for pos, neg in typed.values())
 
 
 DICE = re.compile(r"([1-9][0-9]?)d([1-9][0-9]{0,3})([+-][0-9]{1,5})?")
@@ -548,7 +573,7 @@ EXTRA = {
     "native_check": {"skill", "modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool"},
-    "mod": {"stat", "value", "until", "turns", "stack", "group"},
+    "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus"},
     "restore": {"pool", "value"},
     "profile": {
         "contact",
@@ -767,6 +792,8 @@ def validate_effect(e, pools, depth=0):
         require(isinstance(e["stat"], str) and modifier_stat(e["stat"]), "unknown modifier")
         require(e.get("until", "start") in ("start", "end", "encounter"), "invalid expiry")
         integer(e.get("turns", 1), 1)
+        require(BONUS.fullmatch(str(e.get("bonus", "untyped"))) is not None
+                and isinstance(e.get("bonus", ""), str), "invalid bonus type")
     if op in ("check", "opposed", "native_check"):
         integer(e.get("modifier", 0))
         if op == "check":
@@ -1482,7 +1509,7 @@ def validate(report):
                 for e in spec["effects"]:
                     require(
                         e.get("op") == "mod"
-                        and not set(e) - {"op", "stat", "value", "until", "turns", "group"}
+                        and not set(e) - {"op", "stat", "value", "until", "turns", "group", "bonus"}
                         and type(e.get("value")) is int
                         and e.get("until") in ("end", "encounter"),
                         "initial effects require fixed self modifiers with explicit expiry",
@@ -1779,7 +1806,7 @@ class Turn:
         return x
 
     def mod(self, i, k):
-        return sum(m["value"] for m in self.u[i]["mods"] if m["stat"] == k)
+        return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
 
     def skill_mod(self, i, name):
         """Active modifiers to one skill: its own and every skill's (MODS)."""
@@ -2539,9 +2566,10 @@ class Turn:
             if op == "mod":
                 until = e.get("until", "start")
                 expiry = mod_expiry(u["turns"], e.get("turns", 1), until, j == self.i)
-                u["mods"].append(
-                    dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
-                )
+                record = dict(stat=e["stat"], value=value, group=group, until=until, expiry=expiry)
+                if "bonus" in e:
+                    record["bonus"] = e["bonus"]
+                u["mods"].append(record)
         self.events.append(dict(actor=i, target=j, effect=op, value=value))
 
     def profile(self, i, e):

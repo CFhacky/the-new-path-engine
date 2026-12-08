@@ -62,7 +62,7 @@ A condition converts to encounter modifiers when every operation is an `Add` to 
 
 ## Skill and ability-check modifiers
 
-A `mod` effect may name `skill.<name>`, `skill.*`, `check.<ability>` or `check.*` (`abilities.MODS`; the names are `skill_check.SKILL_NAMES`). A skill name is D35E's English label casefolded, with spaces and parentheses as `_` (`listen`, `move_silently`, `knowledge_arcana`, `use_magic_device`; config.js:765-815, lang/en.json:227-271 and 889-892), plus PRC8's `truespeak` and `martial_lore`. An unknown name is refused when the sheet compiles, as `ValueError("unknown modifier")`, by both engines.
+A `mod` effect may name `skill.<name>`, `skill.*`, `check.<ability>` or `check.*` (`abilities.MODS`; the names are `skill_check.SKILL_NAMES`). A skill name is D35E's English label casefolded, with spaces and parentheses as `_` (`listen`, `move_silently`, `knowledge_arcana`, `use_magic_device`; config.js:765-815, lang/en.json:227-271 and 889-892), plus PRC8's `truespeak` and `martial_lore`. An unknown name is refused when the sheet compiles, as `ValueError("unknown modifier")` (`abilities.validate_effect`). A state that already carries one (a unit modifier, or a rule's `mod` effect) runs on the Python reference, which never reads it; the kernel hands such a turn back as `Unsupported("modifier stat <stat>")` rather than raising a ValueError the reference would not raise.
 
 D35E change targets map as follows (`d35e_import.change_stats`, entity.js:454-598 and 673-683):
 
@@ -83,7 +83,15 @@ Wherever the turn rolls a skill or an ability check, the roll adds the named sta
 - Tumble, Listen (the observer) and Move Silently (the creature heard).
 - Ability checks: the trip contest (the attacker's Strength check; the defender's better of Strength and Dexterity) and the escape from a hold (Strength). A grapple check is not an ability check.
 
-Skill changes never reach ability checks and check changes never reach skills (rollAbilityTest, entity.js:5740). A roll's event gains `skill_mod` or `check_mod` (and `opposed_check_mod` for the trip defender) only when the total is not zero. Known limitation: the `mod` op carries no bonus type, so two typed bonuses of one type add instead of keeping the highest (entity.js:340-345); a buff's own changes to one skill are summed into one modifier.
+Skill changes never reach ability checks and check changes never reach skills (rollAbilityTest, entity.js:5740). A roll's event gains `skill_mod` or `check_mod` (and `opposed_check_mod` for the trip defender) only when the total is not zero.
+
+### Bonus types
+
+A `mod` effect may carry `bonus`, its bonus type. The modifiers active on one stat consolidate across every source the way D35E's `_parseChange` does (entity.js:338-346, called for each change subtarget at 1788-1810; `abilities.mod_total`, `Turn::mod_sum` in turn.rs): `untyped`, `dodge` and `penalty` add, and any other type keeps its highest bonus and its lowest penalty. Heroism (+2 morale on skills) and Greater Heroism (+4 morale) together give +4, not +6. A modifier without `bonus` is untyped, so rules without bonus types sum as before. D35E consolidates each subtarget on its own and then adds the subtargets, so a change on a subtarget that is not the whole of the engine stat (`mattack`, `aac`, `allSavingThrows`, `dexSkills`, ...) carries `<type>/<subtarget>` (`d35e_import.change_bonus`) and consolidates apart from the plain type. `d35e_import` and `other_editions` emit bonus types; the other converters (OpenTemple, TemplePlus, PRC8, PCGen LST) do not yet, so their modifiers add across sources. OpenTemple's `BonusList.cs` rule (circumstance also stacks; the largest magnitude wins) is applied only within one condition (`opentemple_import.mod_terms`).
+
+### Common buffs that are conditions
+
+A common buff named after a D35E condition (Blinded, Dazzled, Stunned and the others in the conditions pack) carries only part of the condition in its `changes`: Dazzled's are the Search and Spot penalties, without the −1 on attack rolls its own description states, and Blinded's are thirteen skill penalties, without the −2 AC, the lost Dexterity bonus or half speed. Such a buff, and a spell that creates it, compiles as the condition (`d35e_import.condition_buff`): Dazzled gives accuracy −1 and the two skill penalties, Blinded is refused with the condition's own reason ("loses Dexterity bonus to AC"), and a condition bound to engine state (Stunned, Invisible) is refused as "source: condition bound to engine state".
 
 ## Bestiary
 
@@ -176,7 +184,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | class-abilities | 136 | 1 | 105 | 30 |
 | classes | 33 | 0 | 31 | 2 |
 | commonauras | 11 | 4 | 5 | 2 |
-| commonbuffs | 263 | 47 | 159 | 57 |
+| commonbuffs | 263 | 45 | 160 | 58 |
 | conditions | 38 | 10 | 6 | 22 |
 | damage-types | 22 | 0 | 22 | 0 |
 | documentation | 3 | 0 | 3 | 0 |
@@ -201,7 +209,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | spell-like-abilities | 62 | 3 | 50 | 9 |
 | spell-school-domain | 43 | 2 | 41 | 0 |
 | spellItems | 7 | 0 | 2 | 5 |
-| spells | 674 | 32 | 396 | 246 |
+| spells | 674 | 32 | 398 | 244 |
 | srd-rules | 4 | 0 | 4 | 0 |
 | summon | 224 | 198 | 26 | 0 |
 | summoning-roll-tables | 46 | 0 | 46 | 0 |
@@ -217,7 +225,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 4 | ranged weapon attack | 42 | Acorns; Adamantine Dagger; Assassin's Dagger; Blowgun |
 | 5 | speed modifier | 40 | Boots of Striding and Springing; Burst; Dwarf, Deep; Dwarf, Hill |
 | 6 | weapon enhancement or extra damage | 34 | Chaosbringer; Everwhirling Chain; Finaldeath; Flame Tongue |
-| 7 | buff without changes | 32 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
+| 7 | buff without changes | 30 | Blink; Comprehend Languages; Delay Poison; Disrupting Weapon |
 | 8 | PCGen variable bonus | 21 | Automatic Quicken Spell; Automatic Silent Spell; Automatic Still Spell; Blinding Speed |
 | 9 | hit point or miscellaneous modifier | 21 | Backstabber; Desecrate (Enemy, Alter); Desecrate (Enemy, No Alter); Displacement |
 | 10 | spell resistance modifier | 15 | Celestial Creature; Diamond Soul; Familiar Spell Resistance; Fiendish Creature |
@@ -245,18 +253,18 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 32 | attack action msak | 3 | Greater Shadow; Produce Flame (Melee); Quivering Palm |
 | 33 | feat or ability choice | 3 | Epic Spellcasting; Improved Psicrystal; Psicrystal Affinity |
 | 34 | formula variable @classes.soulknife.level | 3 | Mind Blade (Bastard Sword, Melee); Mind Blade (Longsword, Melee); Mind Blade (Sword, Melee) |
-| 35 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
-| 36 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
-| 37 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
-| 38 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
-| 39 | casting time 24 hour | 2 | Hallow; Hallow |
-| 40 | damage type negative levels | 2 | Energy Drain; Enervation |
-| 41 | duration 1 min./level (D) for a creature; 1 hour/level (D) for an object | 2 | Metamorphosis; Metamorphosis, Greater |
-| 42 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
-| 43 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
-| 44 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
-| 45 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
-| 46 | loses Dexterity bonus to AC | 2 | Blinded; Cowering |
+| 35 | loses Dexterity bonus to AC | 3 | Blinded; Blinded; Cowering |
+| 36 | modifier PCGen COMBAT.SECONDARYATTACKS | 3 | Greater Two-Weapon Fighting; Improved Two-Weapon Fighting; Perfect Two-Weapon Fighting |
+| 37 | modifier psionic. | 3 | Ring of Epic Psionics VI; Ring of Epic Psionics VII; Ring of Epic Psionics VIII |
+| 38 | attack action heal | 2 | Lay on Hands; Wholeness of Body |
+| 39 | attack damage type negative | 2 | Corrupting Touch; Lich Touch Attack |
+| 40 | casting time 24 hour | 2 | Hallow; Hallow |
+| 41 | damage type negative levels | 2 | Energy Drain; Enervation |
+| 42 | duration 1 min./level (D) for a creature; 1 hour/level (D) for an object | 2 | Metamorphosis; Metamorphosis, Greater |
+| 43 | duration 1d4+1 rounds | 2 | Irresistible Dance; Maddening Scream |
+| 44 | formula variable @abilities.cha.mod | 2 | Dark Blessing; Divine Grace |
+| 45 | grapple modifier | 2 | Improved Grapple; Legendary Wrestler |
+| 46 | initiative modifier | 2 | Improved Initiative; Superior Initiative |
 | 47 | modifier PCGen COMBAT.TOHIT-PRIMARY | 2 | Multiweapon Fighting; Two-Weapon Fighting |
 | 48 | modifier spells.spells.spellbooks.primary.spells.spell6.bonus | 2 | Ring of Epic Wizardry VI; Ring of Epic Wizardry VII |
 | 49 | multiple damage parts | 2 | Ice Storm; Storm of Vengeance |
@@ -364,7 +372,7 @@ Converted classes: none.
 
 Converted commonauras: Desecrate (Ally, Alter), Desecrate (Ally, No Alter), Prayer - Allies, Prayer - Enemies.
 
-Converted commonbuffs: Aid, Alertness (Familiar), Alertness (Psicrystal), Bane, Barkskin, Bat Familiar, Bless, Blinded, Cat Familiar, Cloak of Chaos, Dazzled, Disguise Self, Divine Favor, Doom, Frightened (Cause Fear), Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Heroes' Feast, Heroism, Heroism, Greater, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Lizard Familiar, Lullaby, Mage Armor, Magic Vestment, Mind Fog - Effect, Pain, Panicked (Eyebite), Panicked (Fear), Prayer (Negative), Prayer (Positive), Rat Familiar, Raven Familiar, Resistance, Shaken (Fear), Shaken (Scare), Shield, Shield Other, Shield of Faith, Sickened (Eyebite), Snake Familiar, Stunned, Weasel Familiar.
+Converted commonbuffs: Aid, Alertness (Familiar), Alertness (Psicrystal), Bane, Barkskin, Bat Familiar, Bless, Cat Familiar, Cloak of Chaos, Dazzled, Disguise Self, Divine Favor, Doom, Frightened (Cause Fear), Guidance - Attack Bonus, Guidance - Save Bonus, Guidance - Skill Bonus, Heroes' Feast, Heroism, Heroism, Greater, Inertial Armor, Inspire Courage, Inspire Greatness, Inspire Heroics, Lizard Familiar, Lullaby, Mage Armor, Magic Vestment, Mind Fog - Effect, Pain, Panicked (Eyebite), Panicked (Fear), Prayer (Negative), Prayer (Positive), Rat Familiar, Raven Familiar, Resistance, Shaken (Fear), Shaken (Scare), Shield, Shield Other, Shield of Faith, Sickened (Eyebite), Snake Familiar, Weasel Familiar.
 
 Conditions bound to engine state: Flat-Footed, Grappling, Invisible, Prone, Staggered, Stunned, Unconscious.
 

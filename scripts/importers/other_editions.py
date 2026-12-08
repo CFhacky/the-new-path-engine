@@ -185,6 +185,29 @@ ACTION_GAPS = {
     "modify_formula": "variable formula",
 }
 PROSE = "source: effect only in summary prose"
+# tricalc bonus_type labels -> the engine's bonus types (abilities.mod_total):
+# D35E's keys for its labels (D35E.bonusModifiers, module/config.js:607-628,
+# Rughalt/D35E@54b36da4). A label D35E lacks (Armor, NaturalArmor, ...) is
+# its own type, lower-cased: same-type bonuses do not stack. Untyped, Dodge,
+# Penalty and a ".STACK" label add, so they carry none.
+D35E_BONUS_KEYS = {
+    "Base": "base", "Enhancement": "enh", "Inherent": "inherent", "Deflection": "deflection",
+    "Morale": "morale", "Luck": "luck", "Sacred": "sacred", "Insight": "insight",
+    "Resistance": "resist", "Profane": "profane", "Trait": "trait", "Racial": "racial",
+    "Size": "size", "Competence": "competence", "Circumstance": "circumstance",
+    "Alchemical": "alchemical",
+}
+
+
+def bonus_type(label):
+    """The engine bonus type of a tricalc bonus_type label, None if it adds."""
+    if label in (None, "Untyped", "Dodge", "Penalty") or str(label).endswith(".STACK"):
+        return None
+    if label in D35E_BONUS_KEYS:
+        return D35E_BONUS_KEYS[label]
+    if not re.fullmatch(r"[A-Z][A-Za-z]*", str(label)):
+        raise Unsupported("bonus type", str(label))
+    return str(label)[0].lower() + str(label)[1:]
 
 
 def _stats(target):
@@ -243,9 +266,14 @@ def item_effects(record, group):
         amount = value["numerator"]
         if type(amount) is not int:
             raise Unsupported("fractional or formula modifier", str(value))
+        bonus = bonus_type(mod.get("bonus_type"))
         for stat in _stats(mod["target"]):
-            effects.append(dict(op="mod", stat=stat, value=amount, until="encounter",
-                                group=f"{group}.{stat}"))
+            same = sum(1 for e in effects if e["stat"] == stat)
+            effect = dict(op="mod", stat=stat, value=amount, until="encounter",
+                          group=f"{group}.{stat}" + (f".{same + 1}" if same else ""))
+            if bonus is not None:
+                effect["bonus"] = bonus
+            effects.append(effect)
     if effects:
         _gate(record)
         if record.get("armor_check_penalty") is not None or "max_dex_bonus" in record:
@@ -260,6 +288,17 @@ def item_effects(record, group):
                 e["stat"] == "ac" for e in effects):
             raise Unsupported("source: structured effects omit the AC bonus its summary states",
                               record["name"])
+        # The turn rolls ability checks (escape and trip read check.str and
+        # check.dex): a summary stating an ability-check bonus that the
+        # structured effects leave out (Armbands of Might, Stability Weights)
+        # would convert without it.
+        stated = ABILITY_CHECK.search(summary)
+        if stated and not any(e["stat"].startswith("check.") for e in effects):
+            raise Unsupported("source: structured effects omit the ability-check modifier its "
+                              "summary states", stated.group(0))
+        situation = _situational(record, effects, summary)
+        if situation:
+            raise Unsupported("conditional modifier", situation)
     if not effects:
         if record.get("damage"):
             raise Unsupported("source: specific weapon (enhancement and powers only in summary prose)")
@@ -273,6 +312,41 @@ def item_effects(record, group):
     if record.get("spell_resistance"):
         raise Unsupported("spell resistance modifier")
     return effects
+
+
+# An ability-check statement in an item summary: "Strength checks",
+# "Charisma-based checks", "ability checks" (not "Strength-based skill checks").
+ABILITY_CHECK = re.compile(
+    r"\b(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma|ability)(?:-based)? checks?\b")
+# Words that limit a skill bonus to a situation: "Climb checks on ice walls",
+# "Ride checks made while riding that griffon", "Search checks ... within 1
+# ft.", "Diplomacy checks vs. good/neutral creatures", "to stay in saddle".
+SITUATION = re.compile(r"\b(?:on|in|at|while|when|whenever|within|vs\.?|versus|against|to|made|if|"
+                       r"for|during|only|except|involving|related|from|under|after|before)\b",
+                       re.IGNORECASE)
+SKILL_CHECKS = re.compile(r"(?:(?:,|,? and|,? or) [A-Z][\w ()'-]*?)*?(?: skill)? checks?\b")
+WHILE_WORN = re.compile(r"\bwhile (?:worn|wearing|wielded|held|carried)\b", re.IGNORECASE)
+
+
+def _situational(record, effects, summary):
+    """The situation a skill modifier is limited to: the words after a
+    modified skill's checks in the summary or in a modifier's source reason
+    ("Climb checks on ice walls"); None when unconditional."""
+    texts = [summary] + [str(((entry.get("action") or {}).get("modifier") or {}).get("source", {})
+                             .get("reason") or "") for entry in record.get("effects") or []]
+    labels = {skill_ids.skill_check.SKILL_NAMES[e["stat"][len("skill."):]]
+              for e in effects if e["stat"].startswith("skill.") and e["stat"] != "skill.*"}
+    for text in texts:
+        for name in sorted(labels):
+            for m in re.finditer(rf"\b{re.escape(name)}\b", text):
+                checks = SKILL_CHECKS.match(text[m.end():])
+                if not checks:
+                    continue
+                fragment = re.split(r"[.;,()]| and | but ", text[m.end() + checks.end():], maxsplit=1,
+                                    flags=re.IGNORECASE)[0]
+                if SITUATION.search(WHILE_WORN.sub(" ", fragment)):
+                    return (name + checks.group(0) + fragment).strip()
+    return None
 
 
 def _gate(record):

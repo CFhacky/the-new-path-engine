@@ -595,6 +595,27 @@ SKILL_GROUPS.update({
 })
 
 
+# D35E's bonus types that add (_parseChange, entity.js:340 and 344).
+STACKING = ("untyped", "dodge", "penalty")
+# Change subtargets that are the whole of one engine stat. Any other subtarget
+# reaching a stat (mattack, aac, allSavingThrows, dexSkills, ...) is
+# consolidated by D35E on its own and added (entity.js:1788-1810), so its
+# bonus type names it as a pool ("morale/dexSkills").
+WHOLE_SUBTARGETS = {"attack", "damage", "ac", "fort", "ref", "will", "skills", "allChecks"}
+
+
+def change_bonus(category, sub, kind):
+    """The engine bonus type of one D35E change (abilities.mod_total), None
+    for a type that adds."""
+    if kind in STACKING:
+        return None
+    if not re.fullmatch(r"[a-z][a-zA-Z_]*", kind):
+        raise Unsupported("bonus type", kind)
+    whole = (sub in WHOLE_SUBTARGETS or sub.startswith("skill.")
+             or (category == "abilityChecks" and sub.endswith("Checks")))
+    return kind if whole else f"{kind}/{sub}"
+
+
 def change_stats(category, sub):
     """Engine modifier stats of one D35E change target (category, subTarget).
     Skills and ability checks: entity.js:454-598, 673-683."""
@@ -634,6 +655,14 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
     row = row or buffs().get(name)
     if row is None:
         raise Unsupported("missing common buff", name)
+    if name in condition_names():
+        # A commonbuff named after a D35E condition (Dazzled, Blinded,
+        # Stunned, ...) carries only part of the condition in its changes
+        # (Dazzled: the Search and Spot penalties, not the -1 on attack rolls
+        # its own description states). The condition is one card: it compiles
+        # the way convert_conditions compiles it, or is refused with the same
+        # reason.
+        return condition_buff(name, rounds, target)
     env = environment(level)
     if level_formula:
         env["item.level"] = evaluate(level_formula, environment(level))
@@ -654,34 +683,72 @@ def buff_effects(name, level, rounds, *, target, level_formula=None, row=None):
         if not isinstance(value, int):
             raise Unsupported("dice modifier")
         pos, neg = consolidated.setdefault((category, sub, kind), [stats, 0, 0])[1:]
-        if kind in ("untyped", "dodge", "penalty"):
+        if kind in STACKING:
             pos, neg = pos + max(value, 0), neg + min(value, 0)
         else:
             pos, neg = max(pos, value), min(neg, value)
         consolidated[(category, sub, kind)][1:] = [pos, neg]
-    for stats, pos, neg in consolidated.values():
-        value = pos + neg
-        if value == 0:
-            continue
-        for stat in stats:
-            if stat.startswith(("skill.", "check.")):
-                # Different D35E subtargets add into one skill's changeBonus
-                # (entity.js:3058-3059): "skills" +2 and "skill.lis" +2 both
-                # apply, so a skill or check named twice keeps one summed mod.
-                same = [x for x in effects if x["stat"] == stat]
-                if same:
-                    same[0]["value"] += value
-                    continue
-            effect = dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}")
-            if rounds is None:
-                effect["until"] = "encounter"
-            else:
-                effect.update(until="end", turns=rounds)
-            if target == "other":
-                effect["target"] = "other"
-            effects.append(effect)
+    # Across sources the engine consolidates the same way (abilities.mod_total)
+    # from each modifier's "bonus": a typed change carries its D35E type, and
+    # its best bonus and worst penalty stay apart as D35E keeps them.
+    entries = []
+    for (category, sub, kind), (stats, pos, neg) in consolidated.items():
+        bonus = change_bonus(category, sub, kind)
+        values = [pos + neg] if kind in STACKING else [pos, neg]
+        for value in values:
+            if value:
+                entries += [(stat, bonus, value) for stat in stats]
+    for stat, bonus, value in entries:
+        same = [x for x in effects if x["stat"] == stat]
+        if bonus is None and stat.startswith(("skill.", "check.")):
+            # Different D35E subtargets add into one skill's changeBonus
+            # (entity.js:3058-3059): untyped "skills" +2 and "skill.lis" +2
+            # both apply, so an untyped skill or check named twice keeps one
+            # summed mod.
+            plain = [x for x in same if "bonus" not in x]
+            if plain:
+                plain[0]["value"] += value
+                continue
+        # One group per modifier: a second modifier to the same stat (another
+        # bonus type) must not replace the first when the rule applies.
+        effect = dict(op="mod", stat=stat, value=value,
+                      group=f"{group}.{stat}" + (f".{len(same) + 1}" if same else ""))
+        if bonus is not None:
+            effect["bonus"] = bonus
+        if rounds is None:
+            effect["until"] = "encounter"
+        else:
+            effect.update(until="end", turns=rounds)
+        if target == "other":
+            effect["target"] = "other"
+        effects.append(effect)
     if not effects:
         raise Unsupported("buff without changes")
+    return effects
+
+
+@lru_cache(maxsize=1)
+def condition_names():
+    return frozenset(row["name"] for row in pack("conditions"))
+
+
+def condition_buff(name, rounds, target):
+    """A buff that is a D35E condition: the condition's own modifiers
+    (compile_condition), lasting as the buff lasts."""
+    if name in CONDITION_STATES:
+        raise Unsupported("source: condition bound to engine state", name)
+    rule, _ = compile_condition(name)
+    effects = []
+    for e in rule["effects"]:
+        effect = dict(op="mod", stat=e["stat"], value=e["value"],
+                      group=f"d35e.{rule_key(name)}.{e['stat']}")
+        if rounds is None:
+            effect["until"] = "encounter"
+        else:
+            effect.update(until="end", turns=rounds)
+        if target == "other":
+            effect["target"] = "other"
+        effects.append(effect)
     return effects
 
 

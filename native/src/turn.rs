@@ -264,21 +264,21 @@ const SKILL_NAMES: &[&str] = &[
     "truespeak", "tumble", "use_magic_device", "use_psionic_device", "use_rope",
 ];
 const CHECK_ABILITIES: &[&str] = &["str", "dex", "con", "int", "wis", "cha"];
+/// abilities.STACKING_BONUSES: the bonus types that add.
+const STACKING_BONUSES: &[&str] = &["untyped", "dodge", "penalty"];
 
-/// abilities.validate_effect's mod stat check: MOD_STATS read by the slice,
-/// a known skill or ability check, a ValueError for an unknown skill or
-/// ability name, and any other stat refused as unsupported.
+/// The modifier stats the slice reads: MOD_STATS, a known skill or ability
+/// check. Any other stat is refused as unsupported. The reference refuses an
+/// unknown skill or ability name only when a sheet compiles
+/// (abilities.validate_effect, roster.start); a turn over a state that
+/// already carries one (a unit modifier, or a rule's mod effect) runs on the
+/// reference, which never reads it, so the kernel hands such a turn back
+/// rather than raising a ValueError the reference would not raise.
 fn mod_stat(stat: &str) -> R<()> {
-    if MOD_STATS.contains(&stat) {
-        return Ok(());
-    }
-    if let Some(name) = stat.strip_prefix("skill.") {
-        return if name == "*" || SKILL_NAMES.contains(&name) { Ok(()) } else { reject("unknown modifier") };
-    }
-    if let Some(ability) = stat.strip_prefix("check.") {
-        return if ability == "*" || CHECK_ABILITIES.contains(&ability) { Ok(()) } else { reject("unknown modifier") };
-    }
-    unsupported(format!("modifier stat {stat}"))
+    let known = MOD_STATS.contains(&stat)
+        || stat.strip_prefix("skill.").is_some_and(|n| n == "*" || SKILL_NAMES.contains(&n))
+        || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a));
+    if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
 /// Keys of an active form the slice reads (abilities.Turn.form).
 const FORM_KEYS: &[&str] = &[
@@ -2110,9 +2110,9 @@ impl Turn {
                 Some("profile") => {}
                 // Turn::energy refuses a shape it does not resolve when it fires.
                 Some("energy") => continue,
-                // abilities.validate_effect: an unknown skill or ability check
-                // is a ValueError when the sheet compiles; other stats are
-                // resolved, or refused, by Turn::effect.
+                // An unknown skill or ability check is refused here
+                // (mod_stat); other stats are resolved, or refused, by
+                // Turn::effect.
                 Some("mod") => {
                     let stat = e.get("stat").and_then(Value::as_str).unwrap_or("");
                     if stat.starts_with("skill.") || stat.starts_with("check.") {
@@ -2236,8 +2236,9 @@ impl Turn {
             None => return unsupported("modifier record"),
         };
         for m in mods {
+            // abilities.Turn's modifier record, with an optional bonus type.
             let ok = m.as_object().is_some_and(|m| {
-                m.len() == 5
+                (m.len() == 5 || (m.len() == 6 && m.get("bonus").is_some_and(Value::is_string)))
                     && ["stat", "group", "until"].iter().all(|k| m.get(*k).is_some_and(Value::is_string))
                     && ["value", "expiry"].iter().all(|k| m.get(*k).is_some_and(Value::is_i64))
             });
@@ -2593,15 +2594,26 @@ impl Turn {
     fn present(&self, k: usize) -> bool {
         self.alive(k) && self.s["actors"][k].get("arrival").and_then(Value::as_i64).unwrap_or(1) <= self.round
     }
-    /// abilities.Turn.mod: the sum of the active modifiers to one stat.
+    /// abilities.Turn.mod over abilities.mod_total: one stat's active modifiers, consolidated by
+    /// bonus type the way D35E's _parseChange does (entity.js:338-346):
+    /// untyped, dodge and penalty add; any other type ("<type>" or
+    /// "<type>/<pool>") keeps its highest bonus and its lowest penalty.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
-        self.s["units"][k]["mods"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter(|m| m["stat"] == stat)
-            .map(|m| m["value"].as_i64().unwrap_or(0))
-            .sum()
+        let mut plain = 0;
+        let mut typed: Vec<(&str, i64, i64)> = Vec::new();
+        for m in self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat) {
+            let value = m["value"].as_i64().unwrap_or(0);
+            let kind = m.get("bonus").and_then(Value::as_str).unwrap_or("untyped");
+            if STACKING_BONUSES.contains(&kind.split('/').next().unwrap_or("")) {
+                plain += value;
+            } else if let Some(t) = typed.iter_mut().find(|t| t.0 == kind) {
+                t.1 = t.1.max(value);
+                t.2 = t.2.min(value);
+            } else {
+                typed.push((kind, value.max(0), value.min(0)));
+            }
+        }
+        plain + typed.iter().map(|t| t.1 + t.2).sum::<i64>()
     }
     /// abilities.Turn.skill_mod: modifiers to one skill and to every skill.
     fn skill_mod(&self, k: usize, name: &str) -> i64 {
@@ -6394,6 +6406,10 @@ impl Turn {
                     Some(_) => return unsupported("modifier group"),
                     None => json!(stat),
                 };
+                // abilities.validate_effect: a bonus type is a string.
+                if op == "mod" && e.get("bonus").is_some_and(|b| !b.is_string()) {
+                    return unsupported("modifier bonus type");
+                }
                 if !e.get("stack").is_some_and(truthy) {
                     let mods = self.s["units"][j]["mods"].as_array().cloned().unwrap_or_default();
                     let kept: Vec<Value> = mods.into_iter().filter(|m| m["group"] != group).collect();
@@ -6407,8 +6423,12 @@ impl Turn {
                         json!({"turns": self.s["units"][j]["turns"], "duration": e.get("turns").cloned().unwrap_or(json!(1)),
                                "until": until, "own_turn": j == self.i}),
                     )?;
+                    let mut record = json!({"stat": stat, "value": value, "group": group, "until": until, "expiry": expiry});
+                    if let Some(b) = e.get("bonus") {
+                        record["bonus"] = b.clone();
+                    }
                     if let Some(mods) = self.s["units"][j]["mods"].as_array_mut() {
-                        mods.push(json!({"stat": stat, "value": value, "group": group, "until": until, "expiry": expiry}));
+                        mods.push(record);
                     }
                 }
             }

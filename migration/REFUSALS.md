@@ -166,6 +166,16 @@ roster.py:1661 indexes self.people[self.other(i)]; with no opponent other() is N
 | --- | --- | --- | --- |
 | `field` | `targeted field without a target` | 1 | no |
 
+### modifier-bonus-type
+
+Scope: **input guard**.
+
+abilities.validate_effect requires a mod op's bonus type to be a string (abilities.BONUS) when the sheet compiles; a non-string bonus only reaches the turn from a hand-built state, where abilities.mod_total would raise AttributeError.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `base_effect` | `modifier bonus type` | 1 | no |
+
 ### tactical-revision
 
 Scope: **input guard**.
@@ -570,10 +580,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 248.
+Sites: 249.
 
 - M2 port: 1
 - M2 explicit refusal: 15
-- input guard: 220
+- input guard: 221
 - per value: 5
 - reference failure: 7

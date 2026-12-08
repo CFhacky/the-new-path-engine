@@ -95,6 +95,12 @@
    "reference": "roster.py:1661 indexes self.people[self.other(i)]; with no opponent other() is None and the reference raises TypeError."
   },
   {
+   "id": "modifier-bonus-type",
+   "match": "^modifier\\ bonus\\ type$",
+   "scope": "input guard",
+   "reference": "abilities.validate_effect requires a mod op's bonus type to be a string (abilities.BONUS) when the sheet compiles; a non-string bonus only reaches the turn from a hand-built state, where abilities.mod_total would raise AttributeError."
+  },
+  {
    "id": "tactical-revision",
    "match": "^tactical\\ revision$",
    "scope": "input guard",
