@@ -1158,7 +1158,58 @@
  "spell|Complete Mage|Lingering Flames": {
   "sha256": "6adb5406cc666ad810dcbf8b095edcc736a9db452b6144b9bde314303ad91ba7",
   "spell_level": 6,
-  "gap": "needs primitive: area effect on entering creatures"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 20,
+     "rounds": 3,
+     "enter": "each",
+     "max_range": {
+      "$range": "medium"
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "value": {
+        "$dice": {
+         "n": {
+          "$per": {
+           "per": 1,
+           "every": 1,
+           "max": 15
+          }
+         },
+         "d": 6
+        }
+       },
+       "kind": "fire",
+       "target": "other",
+       "save": "ref",
+       "dc": "$dc",
+       "half": true,
+       "sr": true,
+       "cl": "$level"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "allies of the caster in the area are not affected"
+  ]
  },
  "spell|Complete Mage|Luminous Swarm": {
   "sha256": "8413a291786b649d823ce46a5b43a1898885a370a8fd6d71d9cf366bf4b4006b",
@@ -2666,7 +2717,7 @@
  "spell|SRD 3.5|Cloudkill": {
   "sha256": "5a1c77ceb6c8fc9a62415628d410801f774ee3a24b13ce580a78f71e2f198a7e",
   "spell_level": 5,
-  "gap": "needs primitive: moving area (drifts 10 ft. a round)"
+  "gap": "needs primitive: Hit Dice comparison"
  },
  "spell|SRD 3.5|Color Spray": {
   "sha256": "3800143b41d7b798b39c49d05f2302b470bcdb8f5d47d6c52a54a690a85edf77",
@@ -4182,7 +4233,7 @@
  "spell|SRD 3.5|Incendiary Cloud": {
   "sha256": "8f649aa2674d2a1c3f680a0735565dab4eef45fc360eda715efef2e373e8a28d",
   "spell_level": 8,
-  "gap": "needs primitive: moving area (drifts 10 ft. a round)"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|SRD 3.5|Inflict Critical Wounds": {
   "sha256": "fd9611ad8c809ecdaefb93ec03a8be6a1310e05475de6f87f942badec1e15982",
@@ -8034,7 +8085,56 @@
  "spell|Spell Compendium|Fire Spiders": {
   "sha256": "08beb17c5eb7f10bc42a8bb1b8db8886058e22dcf98a2e5d8650ae45bc470df4",
   "spell_level": 6,
-  "gap": "needs primitive: moving area (directed 30 ft. a round)"
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "needs_sight": true,
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "other",
+     "radius": 10,
+     "rounds": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "pulse": "occupant",
+     "seek": 15,
+     "max_range": {
+      "$range": "close"
+     },
+     "effects": [
+      {
+       "op": "energy",
+       "value": "4d6",
+       "kind": "fire",
+       "target": "other",
+       "save": "ref",
+       "dc": "$dc",
+       "half": true,
+       "sr": true,
+       "cl": "$level"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "dc"
+  ],
+  "omitted": [
+   "directing the spiders 30 ft. as a move action (they move undirected)",
+   "allies of the caster in the area are not affected",
+   "dispersal by a cold spell of 3rd level or higher"
+  ]
  },
  "spell|Spell Compendium|Fire Stride": {
   "sha256": "2520c274ee45749fe0eb6a2bc6905a5b00a4d0881727c65c7e8c5a309293bdb7",
@@ -11323,7 +11423,7 @@
  "spell|Spell Compendium|Stonehold": {
   "sha256": "3d4132c49332d47855eb40baf4d8c2ea32fdd2a4b8f4b9ecdb03c53dc07e5730",
   "spell_level": 6,
-  "gap": "needs primitive: area effect on entering creatures"
+  "gap": "needs primitive: immobilized condition"
  },
  "spell|Spell Compendium|Stony Grasp": {
   "sha256": "bc1e86d4186cbd023140ea93abf8076e8d2ee035969fcf663b6f9a94aceb7ae2",
@@ -12086,7 +12186,7 @@
  "spell|Spell Compendium|Whirlwind, Greater": {
   "sha256": "8cd4446b218288b8121ea745d1636474556f48a975a78d92a3cab88ec50081c3",
   "spell_level": 9,
-  "gap": "needs primitive: moving area (directed 60 ft. a round)"
+  "gap": "needs primitive: forced movement toward the area centre"
  },
  "spell|Spell Compendium|Wild Runner": {
   "sha256": "948edaf2d3d6f6b1e780ec397c87682887b0044fbd0c9465338f6972203e415b",

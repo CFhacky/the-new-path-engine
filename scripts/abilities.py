@@ -896,7 +896,8 @@ def target_matches(card, m):
         or any(x in m["alignments"] for x in alignment_components(card["alignment"])))
 EXTRA = {
     "summon": {"duration"},
-    "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse"},
+    "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse", "enter", "drift",
+             "seek"},
     # Damage over time (Turn.afflict, Turn.dot_tick).
     "dot": {"value", "kind", "rounds", "now", "saved_rounds", "ends", "group"},
     # The entangled condition, or a grapple by an effect (Turn.entangle).
@@ -1041,7 +1042,24 @@ def validate_area(e, pools, depth):
     With ``pulse: "occupant"`` it acts instead on each enemy that starts
     its own turn inside it while it lasts, never on the cast (the 5e
     "starts its turn in the area"). Saves, spell resistance and type
-    filters ride each inner effect."""
+    filters ride each inner effect.
+
+    ``enter`` also applies the effects to an enemy whose own movement
+    carries it into the area from outside: "each" on every entry (the
+    OnEnter script of NWN areas, vendor/prc8 .../spells/nw_s0_inccloudA.nss,
+    whose OpenTemple twin is the OnEnterAoE event,
+    Core/Systems/D20/Conditions/SpellEffectCallbacks2.cs:3399), "turn" on
+    its first entry of a turn (5e: "enters the area for the first time on a
+    turn").
+
+    An area can move at each of its caster's later turn starts, before it
+    acts: ``drift`` feet farther, along the ground, from where its caster
+    stood when it was cast (SRD Cloudkill: "its new point of origin, which
+    is 10 feet farther away from the point of origin where you cast the
+    spell", "rolling along the surface of the ground"), or, with ``seek``,
+    up to that many feet along the ground toward the nearest living
+    creature when none is inside (Spell Compendium Fire Spiders, left
+    undirected)."""
     integer(e["radius"], 1)
     integer(e["rounds"], 1)
     require(e.get("target") == "other" and e.get("center", "self") in ("self", "other"),
@@ -1051,6 +1069,13 @@ def validate_area(e, pools, depth):
     if "max_range" in e:
         integer(e["max_range"], 1)
     require(e.get("pulse", "owner") in ("owner", "occupant"), "invalid area pulse")
+    require(e.get("enter", "turn") in ("each", "turn"), "invalid area entry")
+    for key in ("drift", "seek"):
+        if key in e:
+            integer(e[key], 1)
+    require(not ("drift" in e and "seek" in e), "an area drifts or seeks, not both")
+    require("drift" not in e or e.get("center") == "other",
+            "a drifting area moves away from its caster")
     tags = e.get("tags", [])
     require(isinstance(tags, list) and all(isinstance(t, str) and t for t in tags),
             "invalid area tags")

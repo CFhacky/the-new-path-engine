@@ -222,7 +222,8 @@ _ONGOING = dict.fromkeys(("name", "target", "left"))
 _SPELL = dict.fromkeys(("actor", "spell", "roll", "cl", "sr"))
 # roster.Turn.lay_zone lays a field's zone (a persistent area's with its
 # owner and effects) in one key order.
-_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse"))
+_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse", "enter",
+                        "drift", "away", "seek"))
 # abilities.Turn.fire builds a choice record (trace_choices) in this order.
 _DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
 

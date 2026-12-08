@@ -1293,6 +1293,9 @@ class Turn(a.Turn):
                 if self.timeline and feet and self.ready_crossing(i, prev, dest):
                     return True
                 x["position"] = list(dest)
+                if self.enter_areas(i, prev, dest) and self.movement_interrupted(i, x["position"]):
+                    self.moved = True
+                    return True
                 if self.timeline:
                     self.target = i
                     if not self.before_action(i, "move", "@move"):
@@ -1743,9 +1746,16 @@ class Turn(a.Turn):
         # reads the same from either engine.
         effects = json.loads(json.dumps(e["effects"], sort_keys=True))
         occupant = e.get("pulse") == "occupant"
+        extra = {"pulse": "occupant"} if occupant else {}
+        if "enter" in e:
+            extra["enter"] = e["enter"]
+        if "drift" in e:
+            extra.update(drift=e["drift"], away=list(self.people[i]["position"]))
+        if "seek" in e:
+            extra["seek"] = e["seek"]
         index = self.lay_zone(
             i, at, dict(half=[radius] * 3, rounds=e["rounds"], tags=e.get("tags", []), radius=radius),
-            owner=i, effects=effects, **({"pulse": "occupant"} if occupant else {}),
+            owner=i, effects=effects, **extra,
         )
         if not occupant:
             self.area_tick(i, index)
@@ -1768,6 +1778,11 @@ class Turn(a.Turn):
             return
         targets.sort(key=lambda j: math.dist(center, self.people[j]["position"]))
         self.events.append(dict(actor=i, area=index, targets=[self.ids[j] for j in targets]))
+        self.area_apply(i, zone, targets)
+
+    def area_apply(self, i, zone, targets):
+        """Each target, in turn, takes each of the area's effects from its
+        owner ``i`` while it is present."""
         prior = getattr(self, "pair", None)
         try:
             for j in targets:
@@ -1780,6 +1795,73 @@ class Turn(a.Turn):
                         super().effect(i, effect)
         finally:
             self.pair = prior
+
+    def enter_areas(self, i, prev, dest):
+        """A move segment from ``prev`` to ``dest`` that carries creature
+        ``i`` into an entry area of a present enemy from outside it: the
+        owner applies the area's effects to ``i`` (abilities.validate_area
+        ``enter``), once per area for "turn" in this turn. The entry point
+        needs a clear line from the area's centre, as a pulse's targets do.
+        Returns whether any area acted."""
+        entered = self.__dict__.setdefault("entered_areas", set())
+        acted = False
+        for index, zone in enumerate(self.s.get("zones", [])):
+            owner = zone.get("owner")
+            mode = zone.get("enter")
+            if (
+                mode is None or not zone["start"] <= self.round <= zone["end"]
+                or not self.present(owner) or i not in self.enemies(owner) or not self.present(i)
+                or (mode == "turn" and index in entered)
+            ):
+                continue
+            center = [(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]
+            if math.dist(center, prev) <= zone["radius"]:
+                continue
+            span = terrain.interval(prev, dest, zone)
+            if span is None:
+                continue
+            at = [a_ + span[0] * (b - a_) for a_, b in zip(prev, dest)]
+            if not terrain.clear(self.zones, center, at, {"solid", "barrier"}):
+                continue
+            entered.add(index)
+            acted = True
+            self.events.append(dict(actor=owner, area=index, entered=self.ids[i]))
+            self.area_apply(owner, zone, [i])
+        return acted
+
+    def move_area(self, i, index):
+        """A drifting or seeking area moves along the ground before it acts
+        at its owner's turn start (abilities.validate_area)."""
+        zone = self.s["zones"][index]
+        center = [(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]
+        here = [center[0], center[1], 0]
+        if "drift" in zone:
+            toward = zone["away"]
+            length = math.dist(here, [toward[0], toward[1], 0])
+            if not length:
+                return
+            scale = zone["drift"] / length
+            # Away from where the caster stood: the far side of the centre.
+            offset = [center[0] - toward[0], center[1] - toward[1]]
+        else:
+            living = [j for j in range(len(self.people))
+                      if self.present(j) and self.people[j].get("living") is True]
+            if not living or any(
+                math.dist(center, self.people[j]["position"]) <= zone["radius"] for j in living
+            ):
+                return
+            j = min(living, key=lambda j: math.dist(center, self.people[j]["position"]))
+            spot = self.people[j]["position"]
+            length = math.dist(here, [spot[0], spot[1], 0])
+            if not length:
+                return
+            scale = min(zone["seek"], length) / length
+            offset = [spot[0] - center[0], spot[1] - center[1]]
+        step = [offset[0] * scale, offset[1] * scale, 0.0]
+        zone["min"] = [v + d for v, d in zip(zone["min"], step)]
+        zone["max"] = [v + d for v, d in zip(zone["max"], step)]
+        self.events.append(dict(actor=i, area=index,
+                                moved=[(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]))
 
     def start_effects(self, i):
         pending = self.u[i].pop("ongoing", [])
@@ -1815,6 +1897,9 @@ class Turn(a.Turn):
             owner = zone.get("owner")
             if owner is None:
                 continue
+            if (owner == i and zone["start"] < self.round <= zone["end"]
+                    and ("drift" in zone or "seek" in zone)):
+                self.move_area(i, index)
             if zone.get("pulse") == "occupant":
                 if owner != i and self.present(owner) and zone["start"] <= self.round <= zone["end"]:
                     self.area_tick(owner, index, only=i)

@@ -82,11 +82,12 @@ def tags(zones, p):
 def validate(zones):
     for z in zones:
         require(
-            set(z) <= {"min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse"}
+            set(z) <= {"min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse",
+                       "enter", "drift", "away", "seek"}
             and all(x <= y for x, y in zip(point(z["min"]), point(z["max"]))),
             "invalid zone",
         )
-        if "owner" in z or "effects" in z or "pulse" in z:
+        if set(z) & {"owner", "effects", "pulse", "enter", "drift", "away", "seek"}:
             # A persistent area (roster.Turn.area): its caster's index and
             # the effects it applies each round, on a sphere with a lifetime.
             require(
@@ -95,9 +96,17 @@ def validate(zones):
                 and all(isinstance(e, dict) and e.get("target") == "other"
                         and e.get("op") in ("energy", "mod", "entangle") for e in z["effects"])
                 and "radius" in z and "start" in z and "end" in z
-                and z.get("pulse", "occupant") == "occupant",
+                and z.get("pulse", "occupant") == "occupant"
+                and z.get("enter", "each") in ("each", "turn")
+                # A drifting area carries where its caster stood when it
+                # was cast; drift and seek are whole feet.
+                and ("drift" in z) == ("away" in z)
+                and not ("drift" in z and "seek" in z)
+                and all(type(z.get(k, 1)) is int and z.get(k, 1) >= 1 for k in ("drift", "seek")),
                 "invalid persistent area",
             )
+            if "away" in z:
+                point(z["away"])
         require(
             isinstance(z["tags"], list) and all(isinstance(t, str) for t in z["tags"]),
             "invalid tags",
@@ -106,7 +115,8 @@ def validate(zones):
             require(
                 type(z["radius"]) in (int, float)
                 and z["radius"] > 0
-                and all(h - l == 2 * z["radius"] for l, h in zip(z["min"], z["max"])),
+                # A moved area's corners are shifted floats (roster.Turn.move_area).
+                and all(abs(h - l - 2 * z["radius"]) <= 1e-6 for l, h in zip(z["min"], z["max"])),
                 "invalid sphere",
             )
         require(1 <= z.get("start", 1) <= z.get("end", math.inf), "invalid zone lifetime")

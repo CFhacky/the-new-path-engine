@@ -1209,13 +1209,18 @@ fn finite_point(v: &Value) -> Option<P> {
 /// untyped; the kernel accepts whole numbers only.
 fn valid_zone(z: &Value) -> bool {
     let Some(m) = z.as_object() else { return false };
-    if !m.keys().all(|k| matches!(k.as_str(), "min" | "max" | "tags" | "start" | "end" | "radius" | "owner" | "effects" | "pulse")) {
+    if !m.keys().all(|k| {
+        matches!(
+            k.as_str(),
+            "min" | "max" | "tags" | "start" | "end" | "radius" | "owner" | "effects" | "pulse" | "enter" | "drift" | "away" | "seek"
+        )
+    }) {
         return false;
     }
     // A persistent area (roster.Turn.area): its caster's index and the
     // damage or modifiers it applies to each creature in it, on a sphere
     // with a lifetime.
-    if m.contains_key("owner") || m.contains_key("effects") || m.contains_key("pulse") {
+    if ["owner", "effects", "pulse", "enter", "drift", "away", "seek"].iter().any(|k| m.contains_key(*k)) {
         let effects_ok = m.get("effects").and_then(Value::as_array).is_some_and(|l| {
             !l.is_empty()
                 && l.iter().all(|e| {
@@ -1227,7 +1232,14 @@ fn valid_zone(z: &Value) -> bool {
             && m.contains_key("radius")
             && m.contains_key("start")
             && m.contains_key("end")
-            && m.get("pulse").map_or(true, |p| p == "occupant"))
+            && m.get("pulse").map_or(true, |p| p == "occupant")
+            && m.get("enter").map_or(true, |p| p == "each" || p == "turn")
+            // A drifting area carries where its caster stood when it was
+            // cast; drift and seek are whole feet.
+            && m.contains_key("drift") == m.contains_key("away")
+            && !(m.contains_key("drift") && m.contains_key("seek"))
+            && ["drift", "seek"].iter().all(|k| m.get(*k).map_or(true, |v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1)))
+            && m.get("away").map_or(true, |p| finite_point(p).is_some()))
         {
             return false;
         }
@@ -1243,7 +1255,8 @@ fn valid_zone(z: &Value) -> bool {
     }
     if let Some(r) = m.get("radius") {
         let Some(r) = r.as_f64().filter(|_| r.is_number()) else { return false };
-        if !(r > 0.0 && (0..3).all(|c| high[c] - low[c] == 2.0 * r)) {
+        // A moved area's corners are shifted floats (roster.Turn.move_area).
+        if !(r > 0.0 && (0..3).all(|c| (high[c] - low[c] - 2.0 * r).abs() <= 1e-6)) {
             return false;
         }
     }
@@ -1508,6 +1521,8 @@ struct Turn {
     caution: Vec<i64>,
     /// roster.Turn.pair: who faces whom during a Cleave swing.
     pair: Option<(usize, usize)>,
+    /// roster.Turn.enter_areas: the "turn" entry areas already entered.
+    entered_areas: Vec<usize>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
     watch: Vec<Option<Vec<i64>>>,
     /// The `summons` keys in the reference's mapping order (key_order
@@ -2169,6 +2184,7 @@ impl Turn {
             n,
             rng,
             pair: None,
+            entered_areas: Vec::new(),
             tumbling: Tumbling::default(),
             adaptive,
             cautious,
@@ -2602,9 +2618,17 @@ impl Turn {
                             })
                     });
                     let ok = e.keys().all(|k| {
-                        matches!(k.as_str(), "op" | "target" | "radius" | "rounds" | "center" | "effects" | "tags" | "max_range" | "pulse")
+                        matches!(
+                            k.as_str(),
+                            "op" | "target" | "radius" | "rounds" | "center" | "effects" | "tags" | "max_range" | "pulse" | "enter" | "drift" | "seek"
+                        )
                     }) && whole("radius")
                         && e.get("pulse").map_or(true, |p| p == "owner" || p == "occupant")
+                        && e.get("enter").map_or(true, |p| p == "each" || p == "turn")
+                        && e.get("drift").map_or(true, |_| whole("drift"))
+                        && e.get("seek").map_or(true, |_| whole("seek"))
+                        && !(e.contains_key("drift") && e.contains_key("seek"))
+                        && (!e.contains_key("drift") || e.get("center") == Some(&json!("other")))
                         && whole("rounds")
                         && e.get("target") == Some(&json!("other"))
                         && e.get("center").map_or(true, |c| c == "self" || c == "other")
@@ -4338,7 +4362,12 @@ impl Turn {
             };
             let start = zone["start"].as_i64().unwrap_or(1);
             let end = zone["end"].as_i64().unwrap_or(i64::MAX);
-            if zone.get("pulse") == Some(&json!("occupant")) {
+            let moves = zone.get("drift").is_some() || zone.get("seek").is_some();
+            let occupant = zone.get("pulse") == Some(&json!("occupant"));
+            if owner == i && start < round && round <= end && moves {
+                self.move_area(i, index)?;
+            }
+            if occupant {
                 if owner != i && self.present(owner) && start <= round && round <= end {
                     self.area_tick(owner, index, Some(i))?;
                 }
@@ -5059,6 +5088,10 @@ impl Turn {
                     return Ok(true);
                 }
                 self.s["actors"][i]["position"] = dest.clone();
+                if self.enter_areas(i, &from, dest)? && self.movement_interrupted(i, end) {
+                    self.moved = true;
+                    return Ok(true);
+                }
                 if self.s.get("timeline").is_some() {
                     self.target = Some(i);
                     if !self.before_action(i, "move", "@move")? {
@@ -6654,6 +6687,14 @@ impl Turn {
         if occupant {
             extra["pulse"] = json!("occupant");
         }
+        for key in ["enter", "drift", "seek"] {
+            if let Some(v) = e.get(key) {
+                extra[key] = v.clone();
+            }
+        }
+        if e.get("drift").is_some() {
+            extra["away"] = self.s["actors"][i]["position"].clone();
+        }
         let index = self.lay_zone(i, at, &field, Some(extra))?;
         if occupant {
             return Ok(());
@@ -6690,6 +6731,12 @@ impl Turn {
         });
         let ids: Vec<Value> = targets.iter().map(|&j| self.s["actors"][j]["id"].clone()).collect();
         self.event(json!({"actor": i, "area": index, "targets": ids}));
+        self.area_apply(i, &zone, targets)
+    }
+
+    /// roster.Turn.area_apply: each target, in turn, takes each of the
+    /// area's effects from its owner `i` while it is present.
+    fn area_apply(&mut self, i: usize, zone: &Value, targets: Vec<usize>) -> R<()> {
         let effects = zone["effects"].as_array().cloned().unwrap_or_default();
         let old = self.pair;
         for j in targets {
@@ -6711,6 +6758,112 @@ impl Turn {
             }
         }
         self.pair = old;
+        Ok(())
+    }
+
+    /// roster.Turn.enter_areas: a move segment `from`→`dest` that carries
+    /// creature `i` into an entry area of a present enemy from outside it;
+    /// the owner applies the area's effects to `i`, once per area for
+    /// "turn" in this turn. The entry point needs a clear line from the
+    /// area's centre. Returns whether any area acted.
+    fn enter_areas(&mut self, i: usize, from: &Value, dest: &Value) -> R<bool> {
+        let mut acted = false;
+        let count = self.s.get("zones").and_then(Value::as_array).map_or(0, Vec::len);
+        let (Some(start), Some(end)) = (coords(from), coords(dest)) else {
+            return Ok(false);
+        };
+        for index in 0..count {
+            let zone = self.s["zones"][index].clone();
+            let Some(mode) = zone.get("enter").and_then(Value::as_str) else {
+                continue;
+            };
+            let Some(owner) = zone.get("owner").and_then(Value::as_u64).map(|o| o as usize) else {
+                continue;
+            };
+            let (first, last) = (zone["start"].as_i64().unwrap_or(1), zone["end"].as_i64().unwrap_or(i64::MAX));
+            if !(first <= self.round && self.round <= last)
+                || !self.present(owner)
+                || !self.enemies(owner).contains(&i)
+                || !self.present(i)
+                || (mode == "turn" && self.entered_areas.contains(&index))
+            {
+                continue;
+            }
+            let (Some(low), Some(high), Some(radius)) = (coords(&zone["min"]), coords(&zone["max"]), zone["radius"].as_f64()) else {
+                return unsupported("area zone");
+            };
+            let center: P = [(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0];
+            if dist(center, start) <= radius {
+                continue;
+            }
+            let Some((t, _)) = zone_span(from, dest, &zone) else {
+                continue;
+            };
+            let at = lerp(start, end, t);
+            if !self.clear(&json!([center[0], center[1], center[2]]), &at, &["solid", "barrier"]) {
+                continue;
+            }
+            if !self.entered_areas.contains(&index) {
+                self.entered_areas.push(index);
+            }
+            acted = true;
+            let id = self.s["actors"][i]["id"].clone();
+            self.event(json!({"actor": owner, "area": index, "entered": id}));
+            self.area_apply(owner, &zone, vec![i])?;
+        }
+        Ok(acted)
+    }
+
+    /// roster.Turn.move_area: a drifting or seeking area moves along the
+    /// ground before it acts at its owner's turn start.
+    fn move_area(&mut self, i: usize, index: usize) -> R<()> {
+        let zone = self.s["zones"][index].clone();
+        let (Some(low), Some(high), Some(radius)) = (coords(&zone["min"]), coords(&zone["max"]), zone["radius"].as_f64()) else {
+            return unsupported("area zone");
+        };
+        let center: P = [(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0];
+        let here: P = [center[0], center[1], 0.0];
+        let (scale, offset) = if let Some(drift) = zone.get("drift").and_then(Value::as_f64) {
+            let Some(toward) = coords(&zone["away"]) else {
+                return unsupported("area zone");
+            };
+            let length = dist(here, [toward[0], toward[1], 0.0]);
+            if length == 0.0 {
+                return Ok(());
+            }
+            // Away from where the caster stood: the far side of the centre.
+            (drift / length, [center[0] - toward[0], center[1] - toward[1]])
+        } else {
+            let Some(seek) = zone.get("seek").and_then(Value::as_f64) else {
+                return unsupported("area zone");
+            };
+            let living: Vec<usize> =
+                (0..self.n).filter(|&j| self.present(j) && self.s["actors"][j].get("living") == Some(&json!(true))).collect();
+            if living.is_empty() || living.iter().any(|&j| dist(center, self.pos(j)) <= radius) {
+                return Ok(());
+            }
+            // min(): the first of the nearest.
+            let mut nearest = living[0];
+            for &j in &living[1..] {
+                if dist(center, self.pos(j)) < dist(center, self.pos(nearest)) {
+                    nearest = j;
+                }
+            }
+            let spot = self.pos(nearest);
+            let length = dist(here, [spot[0], spot[1], 0.0]);
+            if length == 0.0 {
+                return Ok(());
+            }
+            let reach = if length < seek { length } else { seek };
+            (reach / length, [spot[0] - center[0], spot[1] - center[1]])
+        };
+        let step = [offset[0] * scale, offset[1] * scale, 0.0];
+        let low: Vec<f64> = (0..3).map(|c| low[c] + step[c]).collect();
+        let high: Vec<f64> = (0..3).map(|c| high[c] + step[c]).collect();
+        let moved: Vec<f64> = (0..3).map(|c| (low[c] + high[c]) / 2.0).collect();
+        self.s["zones"][index]["min"] = json!(low);
+        self.s["zones"][index]["max"] = json!(high);
+        self.event(json!({"actor": i, "area": index, "moved": moved}));
         Ok(())
     }
 

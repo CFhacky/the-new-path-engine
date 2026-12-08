@@ -33,10 +33,11 @@
 | `EffectHeal` on the caster (touch or personal spell) | `heal`, `living_self` |
 | `EffectACIncrease`, `EffectAttackIncrease`, `EffectSavingThrowIncrease` (all saves, any descriptor-free type), `EffectDamageIncrease` (`DAMAGE_BONUS_n`) on the caster | `mod` `ac`/`accuracy`/`fort`/`ref`/`will`/`bonus`, lasting the applied duration (`RoundsToSeconds`, `TurnsToSeconds` = 10 rounds, `HoursToSeconds` = 600 rounds) or the encounter when permanent; the group carries the NWN bonus type |
 | the matching `…Decrease` on an enemy | `mod` with `target: other` and the save and SR gates |
+| `EffectAreaOfEffect` at the target location, a circle (`C`) row of `2das/vfx_persistent.2da`, whose OnEnter and heartbeat scripts (the row's, or those the call names) deal the same damage to the creature they visit | `area` on an enemy in range: `radius` from the row's `RADIUS` (metres), `rounds` from the applied duration, the scripts' damage as its `effects`, acting when cast and at each of the caster's turn starts, with `enter: each` when there is an OnEnter script (a heartbeat alone gives no entry). The scripts run as the area: `GetEnteringObject`, the heartbeat's loop over `GetFirstInPersistentObject` or over a sphere of the area's own radius on `GetLocation(OBJECT_SELF)` visit one enemy, `GetAreaOfEffectCreator` is the caster, and `GetLocalInt(OBJECT_SELF, …)` reads what the spell script set on the area (Incendiary Cloud's damage type). Walls (`R` rows), areas with a lasting duration of zero or permanent, a different OnEnter and heartbeat, an OnEnter alone, and modifiers an OnExit script would remove keep named gaps |
 
 Damage types: fire, cold, acid, electrical, sonic and PRC's `DAMAGE_TYPE_FORCE` map to the engine energies. `DAMAGE_TYPE_POSITIVE` and `DAMAGE_TYPE_NEGATIVE` map to the engine energies `positive` and `negative`. Magical (untyped), divine and physical damage are gaps. `RADIUS_SIZE_*` constants map to 5/10/15/20/25/30 ft. Other sizes in metres convert at 0.3048 m per foot and round to 5 ft. The 2DA range letters S/M/L are close/medium/long by caster level, and T/P are touch/personal. Casting is a standard action that provokes. It is verbal when the 2DA `VS` column has `v`. This is the same cast contract as D35E: explicit `level`, `spell_level`, `concentration`, `cost`, and `attack`/`dc` when the rule uses them.
 
-Anything else raises `Unsupported` with the exact idiom or engine primitive it lacks. Examples: `needs primitive: persistent area of effect`, `condition: target creature type`. A test `MyPRCGetRacialType(oTarget) == RACIAL_TYPE_X` converts to `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)) when X is both a racialtypes.2da label and an OpenTemple category. Humanoid race rows keep the gap.
+Anything else raises `Unsupported` with the exact idiom or engine primitive it lacks. Examples: `needs primitive: wall (persistent area of effect)`, `condition: target creature type`. A test `MyPRCGetRacialType(oTarget) == RACIAL_TYPE_X` converts to `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)) when X is both a racialtypes.2da label and an OpenTemple category. Humanoid race rows keep the gap.
 
 ## Codex binding
 
@@ -70,7 +71,7 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 <!-- generated: python scripts/importers/prc8_spells.py --markdown -->
 | Family | Distinct Codex names | Matched to a PRC8 row | Converted | Gap named | No PRC8 row |
 |---|---:|---:|---:|---:|---:|
-| spell | 1868 | 514 | 53 | 461 | 1354 |
+| spell | 1868 | 514 | 54 | 460 | 1354 |
 | epic_spell | 70 | 24 | 6 | 18 | 46 |
 
 | Converted rule kind | Names |
@@ -82,26 +83,27 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 | debuff | 4 |
 | energy cone save | 3 |
 | energy single save | 2 |
+| area | 1 |
 | energy packets | 1 |
 | energy single | 1 |
 
 | Rank | Gap | Names blocked | Examples |
 |---:|---|---:|---|
 | 1 | source: no combat effect in script | 58 | Alter Self; Animate Objects; Bless Weapon; Break Enchantment |
-| 2 | needs primitive: persistent area of effect | 41 | Acid Fog; Black Tentacles; Blackfire; Blade Barrier |
-| 3 | area buff of allies | 24 | Aid, Mass; Aura Of Glory; Aura Of Vitality; Bless |
-| 4 | needs primitive: effect on a later round | 24 | Acid Arrow; Calm Emotions; Clenched Fist; Clutch Of Orcus |
-| 5 | needs primitive: EffectSummonCreature at a location | 22 | Animate Dead; Animate Dead; Black Blade Of Disaster; Changestaff |
-| 6 | condition: target creature type (one of several) | 20 | Charm Person; Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass |
-| 7 | needs primitive: EffectAreaOfEffect | 15 | Antimagic Field; Blacklight; Daylight; Hallow |
-| 8 | condition: target hit dice | 13 | Animal Shapes; Cause Fear; Color Spray; Control Undead |
-| 9 | effects on several target groups | 12 | Animal Trance; Avascular Mass; Chain Lightning; Circle of Death |
-| 10 | needs primitive: EffectImmunity | 11 | Death Ward; Draconic Might; Foresight; Freedom of Movement |
-| 11 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
-| 12 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
-| 13 | source: casts another spell | 7 | Charm Animal; Ethereal Jaunt; Fire Shield; Languor |
-| 14 | source: interactive conversation | 7 | Discern Location; Epic Repulsion; Gate; Limited Wish |
-| 15 | source: target object not resolved | 7 | Arcane Eye; Dancing Lights; Deep Slumber; Mirror Image |
+| 2 | area buff of allies | 24 | Aid, Mass; Aura Of Glory; Aura Of Vitality; Bless |
+| 3 | needs primitive: effect on a later round | 24 | Acid Arrow; Calm Emotions; Clenched Fist; Clutch Of Orcus |
+| 4 | needs primitive: EffectSummonCreature at a location | 22 | Animate Dead; Animate Dead; Black Blade Of Disaster; Changestaff |
+| 5 | condition: target creature type (one of several) | 20 | Charm Person; Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass |
+| 6 | needs primitive: EffectAreaOfEffect | 15 | Antimagic Field; Blacklight; Daylight; Hallow |
+| 7 | condition: target hit dice | 14 | Animal Shapes; Cause Fear; Cloudkill; Color Spray |
+| 8 | needs primitive: EffectImmunity | 11 | Death Ward; Draconic Might; Foresight; Freedom of Movement |
+| 9 | effects on several target groups | 9 | Animal Trance; Chain Lightning; Circle of Death; Disrupt Undead, Greater |
+| 10 | needs primitive: EffectMovementSpeedDecrease | 9 | Acid Fog; Creeping Doom; Ice Storm; Solid Fog |
+| 11 | source: area of effect row not resolved | 8 | Symbol of Death; Symbol of Fear; Symbol of Insanity; Symbol of Pain |
+| 12 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
+| 13 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
+| 14 | needs primitive: EffectConcealment | 7 | Blink; Blur; Entropic Shield; Fog Cloud |
+| 15 | needs primitive: EffectParalyze | 7 | Hold Animal; Hold Monster; Hold Monster, Mass; Planar Binding |
 <!-- end generated -->
 
 Reading the gaps:

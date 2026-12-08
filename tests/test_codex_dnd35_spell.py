@@ -116,7 +116,24 @@ class Table(unittest.TestCase):
         self.assertNotIn(None, gaps)
         self.assertFalse([g for g in gaps if g.startswith("rule does not compile")])
         self.assertNotIn("needs primitive: persistent area of effect", gaps)
-        self.assertIn("needs primitive: area effect on entering creatures", gaps)
+        # Entry triggers and moving areas exist (abilities.validate_area).
+        self.assertFalse([g for g in gaps if "entering creatures" in g or "moving area" in g])
+        self.assertIn("needs primitive: hollow cylinder area", gaps)
+
+    def test_area_entry_and_movement(self):
+        """Lingering Flames acts on entry; Fire Spiders, left undirected,
+        seek the nearest living creature."""
+        rule, receipt = c.compile_entry("Lingering Flames", 11, spell_level=6, concentration=14,
+                                        cost={"slot6": 1}, dc=19)
+        area = rule["effects"][0]
+        self.assertEqual((area["op"], area["enter"], area["radius"], area["rounds"], area["max_range"]),
+                         ("area", "each", 20, 3, 210))
+        self.assertEqual(area["effects"][0]["value"], "11d6")
+        rule, receipt = c.compile_entry("Fire Spiders", 11, spell_level=6, concentration=14,
+                                        cost={"slot6": 1}, dc=19)
+        area = rule["effects"][0]
+        self.assertEqual((area["pulse"], area["seek"], area["rounds"]), ("occupant", 15, 11))
+        self.assertIn("toward the nearest living creature", receipt["scope"])
 
     def test_existing_adapters_keep_priority(self):
         # Rows D35E, PRC8, TemplePlus or the pinned SRD adapters convert are

@@ -166,6 +166,8 @@ Persistent area abilities run on the kernel (roster.Turn.area and area_tick, ros
 | --- | --- | --- | --- |
 | `check_effects` | `area record on {name}` | 1 | no |
 | `area_tick` | `area zone` | 1 | no |
+| `enter_areas` | `area zone` | 1 | no |
+| `move_area` | `area zone` | 3 | no |
 
 ### entangle-records
 
@@ -694,10 +696,10 @@ Shapes abilities.py validation rejects before a fight: validate_quick_contest (a
 
 ## Totals
 
-Sites: 286.
+Sites: 290.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 256
+- input guard: 260
 - per value: 5
 - reference failure: 8

@@ -205,9 +205,20 @@ def scope_of(rule):
             kind = "ranged touch" if e.get("ranged") else "melee touch"
             parts.append(f"{kind} attack" + (f" x{n}" if n > 1 else ""))
         elif e["op"] == "area":
+            # abilities.validate_area: what it lays, when it acts, how it moves.
+            ops = ", ".join(dict.fromkeys(x["op"] for x in e["effects"]))
+            when = ("on each enemy that starts its turn inside" if e.get("pulse") == "occupant"
+                    else "on each enemy inside when cast and at each of the caster's turn starts")
+            if e.get("enter"):
+                when += ", and on each enemy that enters it"
+            moves = (f"; drifts {e['drift']} ft. a round" if "drift" in e
+                     else f"; moves {e['seek']} ft. a round toward the nearest living creature"
+                     if "seek" in e else "")
             parts.append(f"{e['radius']}-ft.-radius area on the "
                          + ("enemy" if e.get("center") == "other" else "caster")
-                         + " (" + ", ".join(dict.fromkeys(x["op"] for x in e["effects"])) + ")")
+                         + (f" ({ops})" if ops else "")
+                         + (f" for {e['rounds']} rounds" if "rounds" in e else "")
+                         + ", " + when + moves)
         elif "cone" in e:
             parts.append(f"{e['cone']}-ft. cone")
         elif "radius" in e:
