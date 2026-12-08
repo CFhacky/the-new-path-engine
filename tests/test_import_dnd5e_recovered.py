@@ -42,10 +42,10 @@ BRUTE = {
         "Thick Hide. The brute shrugs off small cuts.", "", "Actions", "",
         "Multiattack. The brute makes two greataxe attacks.", "",
         "Greataxe. Melee Weapon Attack: +5 to hit, reach 5 ft., one",
-        "target. Hit: 9 (1d12 + 3) slashing damage plus 3 (1d6) fire damage.", "",
-        "Javelin. Ranged Weapon Attack: +5 to hit, range 30/120 ft., one target.",
-        "Hit: 6 (1d6 + 3) piercing damage.", "",
+        "creature. Hit: 9 (1d12 + 3) slashing damage plus 3 (1d6) fire damage.", "",
         "Roar (Recharge 5-6). Each creature that can hear the brute is shaken.", "",
+        "Javelin. Ranged Weapon Attack: +5 to hit, range 30/120 ft., one creature.",
+        "Hit: 6 (1d6 + 3) piercing damage.", "",
         "Reactions", "", "Parry. The brute adds 2 to its AC against one melee attack.",
     ]),
 }
