@@ -120,8 +120,8 @@ def overlay(row, source):
         f"Hybrid defense {DEFENSE} is a labelled fixture. Not an owner ruling.",
         "reviewed": True,
         "status": "5e Codex stat-block conversion (owner export)",
-        "scope": "5e attack actions, multiattack, per-day actions and save-for-damage cones; "
-        "everything else is listed under omitted.",
+        "scope": "5e attack actions, multiattack, per-day and recharge actions and save-for-damage "
+        "cones; everything else is listed under omitted.",
         "hp": int(row["hit_points"]),
         "max_hp": int(row["hit_points"]),
         "ac": ac,

@@ -757,8 +757,8 @@ def overlay_from_record(row, *, reviewed=False, source):
         f"Hybrid defense {DEFENSE} is a labelled fixture. Not an owner ruling.",
         "reviewed": bool(reviewed),
         "status": "5e SRD 5.1 conversion (5e-database)",
-        "scope": "5e attack actions, multiattack and per-day actions only; everything else is "
-        "listed under omitted.",
+        "scope": "5e attack actions, multiattack, per-day and recharge actions only; everything "
+        "else is listed under omitted.",
         "hp": int(row["hit_points"]),
         "max_hp": int(row["hit_points"]),
         "ac": ac,
@@ -784,6 +784,9 @@ def overlay_from_record(row, *, reviewed=False, source):
     return row, overlay, gaps, actor
 
 
+HALF_ON_SUCCESS = re.compile(r"half as much damage on a successful one")
+
+
 def save_action(row, action):
     """A save-for-damage monster action with no attack roll."""
     save = action["dc"]
@@ -799,9 +802,15 @@ def save_action(row, action):
     dice, bonus = split_dice(parts[0]["damage_dice"])
     effect = dict(op="energy", value=dice_value(dice, bonus), kind=kind, target="other",
                   save=SAVE[ability], dc=int(save["dc_value"]))
-    if save.get("success_type") == "half":
+    success = save.get("success_type")
+    if success == "none" and HALF_ON_SUCCESS.search(action.get("desc", "")):
+        # The export marks four save-for-half breaths "none" (Adult Red
+        # Dragon, Ancient White Dragon, Green Dragon Wyrmling, Winter Wolf)
+        # while their own description halves the damage on a success.
+        success = "half"
+    if success == "half":
         effect["half"] = True
-    elif save.get("success_type") != "none":
+    elif success != "none":
         raise Unsupported("source: save outcome only in description")
     m = CONE.search(action.get("desc", ""))
     if not m:
