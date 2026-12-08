@@ -53,6 +53,16 @@ USAGE
         --weapon-bonus 8 --target "Gnoll Skirmisher" --target-ac 15 \
         --target-defense-skill Dodge --target-defense-value 11 --target-dr 1 --target-hp 13
 
+    (add --python to any of the round forms for the Python roster rollback)
+
+The command line resolves a round as one roster turn on the Rust kernel turn
+(encounter.resolve_round; owner ruling, 8 December 2026), failing closed
+without a kernel executable. Declarations the roster turn lacks (non-Guarded
+stances, the strike talents, targeted strikes, several struck targets, Block,
+a due morale test) are refused with kernel_bridge.Unsupported. The functions
+below stay the strike primitive the roster itself calls (resolve_strike) and
+the reference resolve_round the selftest demonstrates.
+
 Input JSON schema — see build_arg_parser() --json-schema for a printable copy, or
 read SCHEMA_DOC below.
 """
@@ -812,22 +822,29 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
     return entry
 
 
+def morale_trigger(defender: Defender) -> Optional[str]:
+    """The threshold that makes check_morale test this defender, or None.
+    Strikes never change mob_count or leader_down, so this is known before
+    the round (encounter.py refuses a turn with a due test)."""
+    if not defender.is_mob or defender.mob_starting_count <= 0:
+        return None
+    casualties = defender.mob_starting_count - defender.mob_count
+    ratio = casualties / defender.mob_starting_count
+    if defender.leader_down:
+        return "leader down"
+    if ratio >= 0.75:
+        return ">=75% casualties"
+    if ratio >= 0.5:
+        return ">=50% casualties"
+    return None
+
+
 def check_morale(defender: Defender) -> Optional[Dict[str, Any]]:
     """Mob morale test. SKILL.md specifies the TRIGGER conditions (thresholds,
     leader death) but not a numbered test — this implements it as a GURPS-style
     2d6-vs-7 Will check, -2 if the mob's leader is down, consistent with 'leader
     death drops the rout target sharply.' Isolated here for easy override."""
-    if not defender.is_mob or defender.mob_starting_count <= 0:
-        return None
-    casualties = defender.mob_starting_count - defender.mob_count
-    ratio = casualties / defender.mob_starting_count
-    threshold_hit = None
-    if defender.leader_down:
-        threshold_hit = "leader down"
-    elif ratio >= 0.75:
-        threshold_hit = ">=75% casualties"
-    elif ratio >= 0.5:
-        threshold_hit = ">=50% casualties"
+    threshold_hit = morale_trigger(defender)
     if not threshold_hit:
         return None
 
@@ -1208,11 +1225,19 @@ def simple_args_to_round(args) -> Dict[str, Any]:
     }
 
 
-def main():
+def main(argv=None):
+    """Resolve one declared round as one roster turn (encounter.resolve_round).
+
+    Runs on the Rust kernel turn by default and fails closed without a kernel
+    executable; --python is the explicit rollback to the Python roster
+    reference (owner ruling, 8 December 2026). --selftest still demonstrates
+    this module's own resolve_round, the strike primitive's reference."""
     p = build_arg_parser()
     p.add_argument("--seed", type=int, help="Reproduce a round with a private dice stream")
     p.add_argument("--json-output", action="store_true", help="Return reusable state and event records")
-    args = p.parse_args()
+    p.add_argument("--python", action="store_true",
+                   help="rollback: the Python roster resolver instead of the kernel turn")
+    args = p.parse_args(argv)
 
     if args.json_schema:
         print(SCHEMA_DOC)
@@ -1233,7 +1258,11 @@ def main():
 
     if args.seed is not None:
         data["seed"] = args.seed
-    result = resolve_round(data)
+    if __package__:
+        from . import encounter
+    else:
+        import encounter
+    result = encounter.resolve_round(data, python=args.python)
     print(json.dumps(result, indent=2) if args.json_output else format_header(result))
 
 

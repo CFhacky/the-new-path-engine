@@ -29,9 +29,13 @@ python scripts/skill_check.py --selftest
 python -m unittest discover -s tests -p "test_shared_encounter.py" -v
 ```
 
+Both command lines run every turn on the shared roster and the Rust kernel turn (owner ruling, 8 December 2026). Each declared turn becomes a two-actor roster scene: the acting participant and the participant it strikes, whose unit records are the fused records below, and the declaration becomes the actor's strike profile (attack bonus plus iterative offsets, weapon dice and bonus, threat range, multiplier, one Deceptive Attack spend). They look for the release kernel (`cd native && cargo build --locked --release`) or the executable named by `NEW_PATH_KERNEL`, and fail closed when there is none: nothing falls back to Python. `--python` (`python=True`) is the explicit rollback to the Python roster resolver, which gives identical results.
+
+The roster turn has no step for some fused_round declarations. They are refused with `kernel_bridge.Unsupported` and a named reason, never resolved another way: a stance other than Guarded, Strike Mighty Blow, Strike to Injure and Blood-Rite Fury, targeted strikes, `ignores_armor` weapons, strikes against several participants in one turn (Whirlwind with a strike per target), mixed Deceptive Attack spends, a Block defense, a mob whose morale test is due, a participant already down, and StrikeHooks. Inside a turn the roster's rules apply: an iterative routine stops once the struck participant is down, strike entries carry no iterative label, and the actor's record keeps no "Guarded" stance label. Each event keeps the fused round's fields and adds the roster log under `roster`. The open questions are in [GM_RULINGS_REQUIRED.md](migration/GM_RULINGS_REQUIRED.md#legacy-combat-runners-on-the-roster-8-december-2026).
+
 For continuation retain result.state, result.seed and result.offset, add a new turns array and run again. Each invocation returns just its own events. Archive them separately. Each event records the die size and result in consumption order. A missing seed is generated and returned. Splitting an identical sequence at a turn boundary preserves the dice. Keep the same Python and engine versions for replay. The runner processes the submitted turns in order. Supply only legal turns and stop at the scenario endpoint. For live decisions, submit one turn at a time.
 
-For a single round use fused_round.py with --json, optionally --seed and --json-output. Carry the matching defender into attacker_state when that participant acts. Carry returned attacker_state back into the roster too. Omitting state starts fresh. A single-round seed restarts its stream each invocation. Combat and skill modules also expose scoped seeded(seed) and using_dice(callable) contexts. Without overrides standalone dice still use secrets.
+For a single round use fused_round.py with --json, optionally --seed, --json-output and --python. It runs as one roster turn (`encounter.resolve_round`); `--selftest` still demonstrates the module's own reference `resolve_round`. Carry the matching defender into attacker_state when that participant acts. Carry returned attacker_state back into the roster too. Omitting state starts fresh. A single-round seed restarts its stream each invocation. Combat and skill modules also expose scoped seeded(seed) and using_dice(callable) contexts. Without overrides standalone dice still use secrets.
 
 ## What persists
 
@@ -41,7 +45,7 @@ For a single round use fused_round.py with --json, optionally --seed and --json-
 
 ## Extension API
 
-resolve_strike accepts an optional fifth argument, StrikeHooks. resolve_round and encounter.resolve_encounter accept hooks as a keyword. For a heterogeneous fight supply a factory taking (attacker, defender, strike) and returning hooks or None. Hooks are trusted Python code, never executed from JSON.
+resolve_strike accepts an optional fifth argument, StrikeHooks. The reference fused_round.resolve_round accepts hooks as a keyword; encounter.resolve_encounter refuses them, because the roster turn cannot call Python code. For a heterogeneous fight supply a factory taking (attacker, defender, strike) and returning hooks or None. Hooks are trusted Python code, never executed from JSON.
 
 * before(roll, temporary_target) returns the final roll and can adjust temporary AC. The original roll is logged. confirm adds a confirmation modifier.
 * phase_miss() can cancel a chassis hit. rating() optionally replaces the current defense rating for this check only. Include any applicable stance modifier in a replacement. Deceptive and multiple-opponent adjustments still apply.
