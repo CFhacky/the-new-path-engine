@@ -105,6 +105,16 @@ def resolve(flat, k, e, resolution, openings, wall):
 
 def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="default", **settings):
     cards = pit.prepare(mode, school)
+    bouts = {
+        seed: bout(cards, seed, gap=gap, revision=revision, mode=mode, school=school, **settings)
+        for seed in range(start, start + count)
+    }
+    return tally(bouts, gap=gap, revision=revision, mode=mode, school=school)
+
+
+def tally(bouts, *, gap=5, revision=2, mode="measured", school="default"):
+    """The audit report for bouts already run, keyed by seed in seed order."""
+    count, start = len(bouts), min(bouts)
     per = {
         name: dict(
             decisions=collections.Counter(),
@@ -124,10 +134,7 @@ def audit(count=24, start=5000, *, gap=5, revision=2, mode="measured", school="d
     resolution = collections.Counter()
     openings = collections.Counter()
     wall = collections.Counter()
-    for seed in range(start, start + count):
-        state, logs, plans = bout(
-            cards, seed, gap=gap, revision=revision, mode=mode, school=school, **settings
-        )
+    for seed, (state, logs, plans) in bouts.items():
         winners[state["winner"] or "unresolved"] += 1
         for i, keys in plans:
             for k in keys:
