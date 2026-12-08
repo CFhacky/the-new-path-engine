@@ -5,9 +5,9 @@ import hashlib
 import json
 
 if __package__:
-    from . import abilities, rule_sources, transcribed, field_spells, combat_spells
+    from . import abilities, rule_sources, transcribed, field_spells, combat_spells, d35e_import
 else:
-    import abilities, rule_sources, transcribed, field_spells, combat_spells
+    import abilities, rule_sources, transcribed, field_spells, combat_spells, d35e_import
 
 
 # Existing executable maneuver branches. Feats that use declaration or passive
@@ -34,6 +34,17 @@ SPELLS = field_spells.SUPPORTED | combat_spells.SUPPORTED
 
 def source_row(catalog, name, family):
     """Only bind an exact edition, book, and known source version."""
+    if family == "d35e":
+        # The vendored D35E record is the executable source; the Codex row is
+        # matched by edition, name and the SRD book, and must be unique.
+        rows = [
+            row
+            for row in catalog.index.get(("35", rule_sources.key(name)), [])
+            if row["fam"] == "spell" and row.get("book") == "SRD 3.5"
+        ]
+        if len(rows) != 1:
+            return None, "ambiguous source" if rows else "missing matching source"
+        return rows[0], "D35E record " + d35e_import.spell_evidence(name)
     if family == "spell":
         row = field_spells.records()[name.casefold()]
         book, page = row["source"], None
@@ -84,6 +95,9 @@ def bind(card, patch, catalog):
         return mapped, outcomes
     candidates = {rule_sources.key(name): (name, "maneuver") for name in MANEUVERS}
     candidates.update({rule_sources.key(name): (name, "spell") for name in SPELLS})
+    for identity in d35e_import.converted_spells():
+        if identity not in candidates:
+            candidates[identity] = (d35e_import.spells()[identity]["name"], "d35e")
     registered = {
         rule_sources.key(label)
         for label in (
@@ -129,7 +143,9 @@ def bind(card, patch, catalog):
             outcomes.append(dict(label=label, name=name, status="expected named parameters"))
             continue
         try:
-            if name in combat_spells.SUPPORTED:
+            if family == "d35e":
+                d35e_import.compile_spell(name, **params)
+            elif name in combat_spells.SUPPORTED:
                 combat_spells.compile_spell(name, **params)
             elif family == "spell":
                 field_spells.compile_spell(name, **params)
@@ -140,7 +156,8 @@ def bind(card, patch, catalog):
                 dict(label=label, name=name, status="requires valid parameters", detail=str(exc))
             )
             continue
-        executable = dict(transcription=name, params=deepcopy(params))
+        key = "d35e" if family == "d35e" else "transcription"
+        executable = {key: name, "params": deepcopy(params)}
         mapped.setdefault("abilities", {})[label] = executable
         registered.add(identity)
         outcomes.append(receipt(label, name, family, row, status, "bound"))

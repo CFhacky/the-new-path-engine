@@ -1,0 +1,744 @@
+"""Deterministic import of the vendored Foundry D35E packs into engine rules.
+
+vendor/d35e holds the D35E system's packs/*.db (NeDB JSON lines) at the
+pinned upstream commit in vendor/d35e/UPSTREAM.json. This module reads those
+records and maps their structured fields (roll formulas, damage parts, save
+text, measured templates, range units, durations, buff ``changes``) onto the
+engine's existing effect operations in scripts/abilities.py. No prose is
+interpreted: an entry whose effect lives only in its description is reported
+as such, and an entry whose structured effect has no engine operation is
+reported with the missing primitive.
+
+Usage:
+    python scripts/d35e_import.py [--pack spells] [--json]
+"""
+
+import argparse
+from collections import Counter
+from functools import lru_cache
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+VENDOR = ROOT / "vendor" / "d35e"
+PACKS = VENDOR / "packs"
+
+
+class Unsupported(ValueError):
+    """A structured D35E field with no engine primitive. ``tag`` names it."""
+
+    def __init__(self, tag, detail=""):
+        super().__init__(tag + (": " + detail if detail else ""))
+        self.tag = tag
+        self.detail = detail
+
+
+# Entries whose effect is only in prose. Not an engine gap: the source has no
+# structured payload to convert.
+PROSE = "source: effect only in description"
+
+
+@lru_cache(maxsize=1)
+def upstream():
+    return json.loads((VENDOR / "UPSTREAM.json").read_text(encoding="utf8"))
+
+
+@lru_cache(maxsize=None)
+def pack(name):
+    """The pack's records, verified against the pinned upstream digest."""
+    meta = upstream()["packs"][name + ".db"]
+    path = PACKS / meta["stored"]
+    data = path.read_bytes()
+    if path.suffix == ".gz":
+        data = gzip.decompress(data)
+    if hashlib.sha256(data).hexdigest() != meta["sha256"]:
+        raise ValueError("vendored pack changed: " + name)
+    rows = [json.loads(line) for line in data.decode("utf8").splitlines() if line.strip()]
+    return tuple(rows)
+
+
+def record_digest(row):
+    return hashlib.sha256(json.dumps(row, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+# --------------------------------------------------------------------------
+# Roll formulas
+# --------------------------------------------------------------------------
+#
+# D35E roll formulas are Foundry roll strings with @-variables and Math
+# functions: "(min(10, @cl))d6", "4d8+min(20,@cl)", "(@cl*2)d6",
+# "1d8+(min(@cl, 5))*@critMult". A value is a dice pool: {sides: count} plus
+# a constant. Dice may be added and scaled by constants; any other operation on
+# dice is refused.
+
+TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?)|(@?[A-Za-z_][A-Za-z_0-9.]*)|(\*\*|[-+*/(),d]))")
+FUNCTIONS = {
+    "min": min,
+    "max": max,
+    "floor": lambda x: int(x // 1),
+    "ceil": lambda x: -int(-x // 1),
+    "round": lambda x: int(x + 0.5),
+    "abs": abs,
+}
+
+
+class FormulaError(ValueError):
+    pass
+
+
+def tokens(text):
+    out, pos = [], 0
+    text = text.strip()
+    while pos < len(text):
+        m = TOKEN.match(text, pos)
+        if not m or m.end() == pos:
+            raise FormulaError("cannot read formula at " + repr(text[pos:]))
+        pos = m.end()
+        number, name, sym = m.groups()
+        if number is not None:
+            out.append(("num", float(number) if "." in number else int(number)))
+        elif name is not None:
+            # "2d6" lexes as number 2 then name "d6": split the dice letter.
+            if re.fullmatch(r"d\d+", name) and out and out[-1][0] in ("num", ")"):
+                out += [("d", "d"), ("num", int(name[1:]))]
+            elif name == "d":
+                out.append(("d", "d"))
+            else:
+                out.append(("name", name))
+        else:
+            out.append((sym if sym in "(),d" else "op", sym))
+    return out
+
+
+class Pool:
+    """Dice and a constant: {sides: count}, const."""
+
+    __slots__ = ("dice", "const")
+
+    def __init__(self, const=0, dice=None):
+        self.dice = dict(dice or {})
+        self.const = const
+
+    def scalar(self):
+        if self.dice:
+            raise FormulaError("dice used as a number")
+        return self.const
+
+    def __add__(self, o):
+        dice = dict(self.dice)
+        for s, n in o.dice.items():
+            dice[s] = dice.get(s, 0) + n
+        return Pool(self.const + o.const, {s: n for s, n in dice.items() if n})
+
+    def scale(self, k):
+        if k != int(k):
+            raise FormulaError("fractional dice multiplier")
+        return Pool(self.const * k, {s: n * int(k) for s, n in self.dice.items()})
+
+    def engine(self):
+        """The engine's dice grammar: an int, or NdS with an optional +K."""
+        const = self.const
+        if const != int(const):
+            raise FormulaError("fractional constant")
+        const = int(const)
+        if not self.dice:
+            return const
+        if len(self.dice) > 1:
+            raise Unsupported("mixed dice pool", repr(self.dice))
+        (sides, count), = self.dice.items()
+        if count < 1:
+            raise FormulaError("no dice")
+        if count > 99 or sides > 9999:
+            raise FormulaError("dice outside the engine grammar")
+        text = f"{count}d{sides}"
+        if const:
+            text += f"{const:+d}"
+        return text
+
+
+class Parser:
+    def __init__(self, text, env):
+        self.toks = tokens(text)
+        self.i = 0
+        self.env = env
+
+    def peek(self):
+        return self.toks[self.i] if self.i < len(self.toks) else (None, None)
+
+    def take(self, kind=None, value=None):
+        tok = self.peek()
+        if tok[0] is None or (kind and tok[0] != kind) or (value and tok[1] != value):
+            raise FormulaError(f"expected {value or kind}, found {tok[1]!r}")
+        self.i += 1
+        return tok
+
+    def parse(self):
+        value = self.expr()
+        if self.i != len(self.toks):
+            raise FormulaError("trailing input " + repr(self.peek()[1]))
+        return value
+
+    def expr(self):
+        value = self.term()
+        while self.peek() in (("op", "+"), ("op", "-")):
+            op = self.take()[1]
+            rhs = self.term()
+            value = value + (rhs if op == "+" else rhs.scale(-1))
+        return value
+
+    def term(self):
+        value = self.dice()
+        while self.peek() in (("op", "*"), ("op", "/")):
+            op = self.take()[1]
+            rhs = self.dice()
+            if op == "*":
+                if value.dice and rhs.dice:
+                    raise FormulaError("dice times dice")
+                value = value.scale(rhs.scalar()) if not rhs.dice else rhs.scale(value.scalar())
+            else:
+                value = Pool(value.scalar() / rhs.scalar())
+        return value
+
+    def dice(self):
+        value = self.unary()
+        while self.peek()[0] == "d":
+            self.take("d")
+            sides = self.unary().scalar()
+            count = value.scalar()
+            if count != int(count) or sides != int(sides) or sides < 1:
+                raise FormulaError("invalid dice")
+            value = Pool(0, {int(sides): int(count)}) if count > 0 else Pool(0)
+        return value
+
+    def unary(self):
+        if self.peek() == ("op", "-"):
+            self.take()
+            return self.unary().scale(-1)
+        if self.peek() == ("op", "+"):
+            self.take()
+        return self.atom()
+
+    def atom(self):
+        kind, value = self.peek()
+        if kind == "num":
+            self.take()
+            return Pool(value)
+        if kind == "(":
+            self.take()
+            inner = self.expr()
+            self.take(")")
+            return inner
+        if kind == "d":  # "d6" alone means 1d6
+            self.take()
+            return Pool(0, {int(self.unary().scalar()): 1})
+        if kind == "name":
+            self.take()
+            name = value
+            if self.peek()[0] == "(":
+                fn = name.split(".")[-1]
+                if name.startswith("@") or fn not in FUNCTIONS:
+                    raise FormulaError("unknown function " + name)
+                self.take("(")
+                args = [self.expr().scalar()]
+                while self.peek()[0] == ",":
+                    self.take(",")
+                    args.append(self.expr().scalar())
+                self.take(")")
+                return Pool(FUNCTIONS[fn](*args))
+            key = name.lstrip("@")
+            if key not in self.env:
+                raise Unsupported("formula variable @" + key)
+            return Pool(self.env[key])
+        raise FormulaError("unexpected " + repr(value))
+
+
+def evaluate(text, env):
+    """A D35E roll formula as engine dice text or an int."""
+    return Parser(str(text), env).parse().engine()
+
+
+def environment(level, *, spell_level=0, extra=None):
+    """Values a cast supplies. ``critMult`` is 1 on an ordinary hit; the
+    critical multiplier is applied by the engine's own critical resolution."""
+    env = {"cl": level, "sl": spell_level, "critMult": 1, "item.level": level}
+    env.update(extra or {})
+    return env
+
+
+# --------------------------------------------------------------------------
+# Spell fields
+# --------------------------------------------------------------------------
+
+ENERGY = {"acid", "cold", "electricity", "fire", "force", "sonic"}
+SAVE = re.compile(r"^\s*(Fortitude|Reflex|Will)\s+(half|negates|partial)\b", re.I)
+SAVES = {"fortitude": "fort", "reflex": "ref", "will": "will"}
+
+
+KIND_ALIASES = {"negative": "negative energy", "positive": "positive energy"}
+# Records whose structured damage is complete only up to a caster level: the
+# description adds further rays beyond it. Casts above the limit are refused.
+COMPLETE_TO_LEVEL = {"Scorching Ray": 6}
+
+
+def damage_kind(raw):
+    kind = (raw or "").strip().casefold()
+    kind = KIND_ALIASES.get(kind, kind)
+    if kind in ENERGY:
+        return kind
+    if kind in ("", "none"):
+        raise Unsupported("untyped damage")
+    if kind == "on successful save":
+        raise Unsupported("source: damage part labelled with save text")
+    raise Unsupported("damage type " + kind)
+
+
+def spell_range(data, level):
+    """The range in feet for the cast, or None when the target is touched."""
+    units = data["range"]["units"]
+    if units == "close":
+        return 25 + 5 * (level // 2)
+    if units == "medium":
+        return 100 + 10 * level
+    if units == "long":
+        return 400 + 40 * level
+    if units == "ft":
+        value = data["range"].get("value")
+        try:
+            return int(evaluate(value, environment(level)))
+        except (FormulaError, TypeError):
+            raise Unsupported("range formula", str(value))
+    if units in ("touch", "personal"):
+        return None
+    raise Unsupported("range units " + str(units))
+
+
+def save_of(data):
+    text = (data.get("save") or {}).get("description") or ""
+    m = SAVE.match(text)
+    if not m:
+        return None
+    kind = m[2].casefold()
+    if kind == "partial":
+        raise Unsupported("partial save", text.strip())
+    return SAVES[m[1].casefold()], kind == "half", "harmless" in text.casefold()
+
+
+DURATION = re.compile(
+    r"^\s*(\d+)\s*(round|min\.|minute|hour|10 min\.)s?(?:/(level|lvl))?\s*(\(D\))?\s*$", re.I
+)
+PER_ROUND = {"round": 1, "min.": 10, "minute": 10, "hour": 600}
+
+
+def duration_rounds(text, level):
+    raw = (text or "").strip()
+    folded = raw.casefold()
+    if folded in ("instantaneous",):
+        return 0
+    m = re.fullmatch(r"(\d+)\s*(rounds?|min\.|minutes?|hours?)(?:\s*/\s*(?:level|lvl)\.?)?\s*(\(d\))?",
+                     folded)
+    if not m and "until discharged" in folded:
+        raise Unsupported("duration ending on first use")
+    if not m:
+        raise Unsupported("duration " + (raw or "blank"))
+    unit = m[2].rstrip("s") if m[2] != "min." else "min."
+    rounds = int(m[1]) * PER_ROUND[unit]
+    if "/" in folded:
+        rounds *= level
+    return rounds
+
+
+def casting_rule(data, cost):
+    act = data["activation"]
+    rule = dict(manual=True, cost=dict(cost))
+    if act["type"] == "standard" and act.get("cost", 1) == 1:
+        rule["time"] = "main"
+        rule["provokes"] = "cast a spell (1 action casting time)"
+    elif act["type"] == "round" and act.get("cost") == 1:
+        rule["time"] = "main"
+        rule["full_round"] = True
+        rule["provokes"] = "cast a spell (1 action casting time)"
+    elif act["type"] in ("swift", "free"):
+        raise Unsupported("casting time " + act["type"])
+    else:
+        raise Unsupported("casting time " + f"{act.get('cost')} {act['type']}")
+    components = data.get("components") or {}
+    if components.get("verbal"):
+        rule["verbal"] = True
+    return rule
+
+
+BUFF_ACTION = re.compile(r'Create unique "([^"]+)" from D35E\.commonbuffs on (target|self)')
+LEVEL_ACTION = re.compile(r'Set buff "[^"]+" field data\.level to ([^;]+) on (?:target|self)')
+
+
+def damage_effects(entry, level, dc):
+    data = entry["data"]
+    parts = data["damage"]["parts"]
+    env = environment(level, spell_level=data.get("level", 0))
+    if len(parts) != 1:
+        raise Unsupported("multiple damage parts")
+    formula, kind_raw = part_formula(parts[0]), part_kind(parts[0])
+    value = evaluate(formula, env)
+    action = data["actionType"]
+    reach = spell_range(data, level)
+    template = data.get("measureTemplate") or {}
+    shape, size = template.get("type") or "", template.get("size")
+    sr = bool(data.get("sr"))
+    limit = COMPLETE_TO_LEVEL.get(entry["name"])
+    if limit is not None and level > limit:
+        raise ValueError(f"the D35E record covers {entry['name']} only to caster level {limit}")
+    if duration_rounds_or_none(data.get("spellDuration"), level) != 0:
+        raise Unsupported("damage over a duration")
+    if action == "heal":
+        kind = (kind_raw or "").strip().casefold()
+        kind = KIND_ALIASES.get(kind, kind)
+        if kind not in ("", "positive energy", "healing"):
+            raise Unsupported("healing type " + kind)
+        if shape:
+            raise Unsupported("area healing of allies")
+        return [dict(op="heal", value=value)], dict(living_self=True), "willing living caster only"
+    kind = damage_kind(kind_raw)
+    if action in ("rsak", "msak"):
+        if shape:
+            raise Unsupported("attack roll with an area")
+        effect = dict(op="profile", accuracy="$attack", dice=value if isinstance(value, str)
+                      else None, damage_kind=kind, touch=True, fury=False)
+        if not isinstance(value, str):
+            raise Unsupported("flat touch damage")
+        if action == "rsak":
+            if reach is None:
+                raise Unsupported("ranged touch without range")
+            effect.update(ranged=True, max_range=reach, shoot_into_melee=True)
+            if sr:
+                effect["ray_cl"] = level
+            return [effect], {}, "single enemy ranged touch"
+        if sr:
+            raise Unsupported("spell resistance on a melee touch attack")
+        return [effect], {}, "single enemy melee touch"
+    if action == "other" and not shape:
+        # D35E marks multi-missile, chaining and repeating spells "other": the
+        # delivery is in the description, not in a template or attack roll.
+        raise Unsupported("source: delivery only in description")
+    if action not in ("spellsave", "other"):
+        raise Unsupported("damage action " + action)
+    if shape and not size:
+        raise Unsupported("source: template without size")
+    save = save_of(data)
+    effect = dict(op="energy", value=value, kind=kind, target="other")
+    if sr:
+        effect.update(sr=True, cl=level)
+    if save:
+        if dc is None:
+            raise ValueError("saving throw spell requires an explicit save DC")
+        effect.update(save=save[0], dc=dc)
+        if save[1]:
+            effect["half"] = True
+    rule = dict(needs_sight=True)
+    if shape == "cone":
+        effect["cone"] = int(size)
+        return [effect], rule, "visible aim anchor, three-dimensional cone"
+    if shape == "circle":
+        if reach is None:
+            effect["radius"] = int(size)
+            return [effect], rule, "burst centred on the caster"
+        effect.update(radius=int(size), center="other", max_range=reach)
+        return [effect], rule, "burst centred on a visible enemy in range"
+    if shape:
+        raise Unsupported("area template " + shape)
+    if reach is None:
+        raise Unsupported("touch spell with a save and no attack roll")
+    effect["max_range"] = reach
+    return [effect], rule, "single visible enemy in range"
+
+
+def part_formula(part):
+    return part[0]
+
+
+def part_kind(part):
+    """The damage type: the label, else the newer "energy-<type>" id."""
+    label = (part[1] if len(part) > 1 else None) or ""
+    if not label.strip() and len(part) > 2 and isinstance(part[2], str):
+        label = part[2].removeprefix("energy-")
+    return label
+
+
+def duration_rounds_or_none(text, level):
+    try:
+        return duration_rounds(text, level)
+    except Unsupported:
+        return None
+
+
+# D35E change targets -> engine modifier stats. Ability scores, skills, speed
+# and hit points have no engine modifier: they are reported.
+CHANGE_STATS = {
+    ("attack", "attack"): ["accuracy"],
+    ("attack", "mattack"): ["accuracy"],
+    ("damage", "damage"): ["bonus"],
+    ("damage", "wdamage"): ["bonus"],
+    ("ac", "ac"): ["ac"],
+    ("ac", "aac"): ["ac"],
+    ("ac", "sac"): ["ac"],
+    ("ac", "nac"): ["ac"],
+    ("savingThrows", "allSavingThrows"): ["fort", "ref", "will"],
+    ("savingThrows", "fort"): ["fort"],
+    ("savingThrows", "ref"): ["ref"],
+    ("savingThrows", "will"): ["will"],
+}
+CHANGE_GAPS = {
+    "ability": "ability score modifier",
+    "skills": "skill modifier",
+    "skill": "skill modifier",
+    "speed": "speed modifier",
+    "misc": "hit point or miscellaneous modifier",
+}
+
+
+@lru_cache(maxsize=1)
+def buffs():
+    return {row["name"]: row for row in pack("commonbuffs")}
+
+
+def buff_effects(name, level, rounds, *, target, level_formula=None):
+    """Mod effects for one commonbuffs record's ``changes``."""
+    row = buffs().get(name)
+    if row is None:
+        raise Unsupported("missing common buff", name)
+    env = environment(level)
+    if level_formula:
+        env["item.level"] = evaluate(level_formula, environment(level))
+    if not isinstance(env["item.level"], int):
+        raise Unsupported("buff level formula")
+    effects = []
+    group = "d35e." + rule_key(name)
+    for change in row["data"].get("changes") or []:
+        formula, category, sub = change[0], change[1], change[2]
+        stats = CHANGE_STATS.get((category, sub))
+        if stats is None:
+            raise Unsupported(CHANGE_GAPS.get(category, "modifier " + category + "." + sub))
+        value = evaluate(formula, env)
+        if not isinstance(value, int):
+            raise Unsupported("dice modifier")
+        for stat in stats:
+            effect = dict(op="mod", stat=stat, value=value, group=f"{group}.{stat}", until="end",
+                          turns=rounds)
+            if target == "other":
+                effect["target"] = "other"
+            effects.append(effect)
+    if not effects:
+        raise Unsupported("buff without changes")
+    return effects
+
+
+def rule_key(name):
+    return " ".join(name.casefold().split())
+
+
+def classify_spell(entry):
+    """The failure tag for an entry that cannot convert at any caster level,
+    else None. Conversion itself still checks the remaining fields."""
+    data = entry["data"]
+    if data["damage"]["parts"] or BUFF_ACTION.search(_actions(data)):
+        return None
+    return PROSE
+
+
+def _actions(data):
+    return ";".join(a.get("action", "") for a in data.get("specialActions") or [])
+
+
+@lru_cache(maxsize=1)
+def spells():
+    return {rule_key(row["name"]): row for row in pack("spells")}
+
+
+def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None):
+    """Same contract as scripts/combat_spells.compile_spell, from the vendored
+    D35E record. Raises Unsupported with a primitive tag for gaps."""
+    entry = spells().get(rule_key(name))
+    if entry is None:
+        raise KeyError("no D35E spell " + name)
+    data = entry["data"]
+    if type(level) is not int or level < 1:
+        raise ValueError("invalid caster level")
+    if type(spell_level) is not int or not 0 <= spell_level <= 9:
+        raise ValueError("invalid effective spell level")
+    if type(concentration) is not int:
+        raise ValueError("explicit Concentration bonus required")
+    if not isinstance(cost, dict) or not cost or any(
+        type(n) is not int or n < 1 for n in cost.values()
+    ):
+        raise ValueError("explicit positive casting cost required")
+    tag = classify_spell(entry)
+    if tag:
+        raise Unsupported(tag)
+    rule = casting_rule(data, cost)
+    rounds = 0
+    actions = _actions(data)
+    if data["damage"]["parts"]:
+        effects, extra, scope = damage_effects(entry, level, dc)
+        uses_attack = any(e["op"] == "profile" for e in effects)
+        if uses_attack:
+            if type(attack) is not int:
+                raise ValueError("explicit touch attack bonus required")
+            for e in effects:
+                if e.get("accuracy") == "$attack":
+                    e["accuracy"] = attack
+        elif attack is not None:
+            raise ValueError("this spell does not use an attack bonus")
+        if not any("save" in e for e in effects) and dc is not None:
+            raise ValueError("this spell does not accept a save DC")
+        if any(e["op"] == "heal" for e in effects) and data["range"]["units"] not in (
+            "touch", "personal"
+        ):
+            raise Unsupported("ranged healing of allies")
+    else:
+        m = BUFF_ACTION.search(actions)
+        if attack is not None or dc is not None:
+            raise ValueError("a buff spell takes no attack bonus or save DC")
+        if data["range"]["units"] not in ("personal", "touch"):
+            raise Unsupported("buff on an ally at range")
+        if data.get("measureTemplate", {}).get("type"):
+            raise Unsupported("area buff of allies")
+        rounds = duration_rounds(data.get("spellDuration"), level)
+        if rounds < 1:
+            raise Unsupported("instantaneous buff")
+        level_formula = LEVEL_ACTION.search(actions)
+        effects = buff_effects(m[1], level, rounds, target="self",
+                               level_formula=level_formula[1] if level_formula else None)
+        extra = {}
+        scope = "caster only (touch buffs applied to the caster)"
+    rule.update(extra)
+    rule["effects"] = effects
+    receipt = dict(
+        name=entry["name"],
+        level=level,
+        rounds=rounds,
+        source="vendor/d35e/packs/spells.db@" + upstream()["commit"][:12],
+        sha256=record_digest(entry),
+        activation="spell",
+        spell_level=spell_level,
+        concentration=concentration,
+        scope=scope,
+    )
+    return rule, receipt
+
+
+def sample_params(entry, level=None):
+    """Representative cast parameters used by the converter's own checks:
+    the lowest caster level that can cast it (at least 5 so caps show), a slot
+    cost, and a DC of 10 + spell level + 3."""
+    data = entry["data"]
+    spell_level = int(data.get("level") or 0)
+    level = level or max(5, 2 * spell_level - 1)
+    params = dict(level=level, spell_level=spell_level, concentration=level + 3,
+                  cost={"slot1": 1})
+    parts = data["damage"]["parts"]
+    if parts and data["actionType"] in ("rsak", "msak"):
+        params["attack"] = level // 2 + 2
+    if parts and data["actionType"] in ("spellsave", "other"):
+        try:
+            if save_of(data):
+                params["dc"] = 13 + spell_level
+        except Unsupported:
+            pass
+    return params
+
+
+def convert_spells(level=None):
+    """Every spells.db entry: (name, rule, receipt) or (name, tag, detail)."""
+    if __package__:
+        from .abilities import validate_effect
+    else:
+        from abilities import validate_effect
+
+    out = []
+    for entry in pack("spells"):
+        name = entry["name"]
+        try:
+            params = sample_params(entry, level)
+            rule, receipt = compile_spell(name, **params)
+            for e in rule["effects"]:
+                validate_effect(e, {"slot1"})
+            out.append(dict(name=name, status="converted", params=params, rule=rule,
+                            receipt=receipt))
+        except Unsupported as exc:
+            out.append(dict(name=name, status="unsupported", tag=exc.tag, detail=exc.detail))
+        except FormulaError as exc:
+            out.append(dict(name=name, status="unsupported", tag="formula syntax",
+                            detail=str(exc)))
+    return out
+
+
+@lru_cache(maxsize=1)
+def converted_spells():
+    """Rule keys of the spells.db entries that convert at their sample cast."""
+    return frozenset(rule_key(x["name"]) for x in convert_spells() if x["status"] == "converted")
+
+
+def spell_evidence(name):
+    entry = spells()[rule_key(name)]
+    return record_digest(entry)
+
+
+CONVERTERS = {"spells": convert_spells}
+
+
+def summary(results):
+    tags = Counter(r["tag"] for r in results if r["status"] != "converted")
+    return dict(
+        total=len(results),
+        converted=sum(r["status"] == "converted" for r in results),
+        failures=dict(sorted(tags.items(), key=lambda kv: (-kv[1], kv[0]))),
+    )
+
+
+def markdown(all_results):
+    """Generated tables for migration/D35E_IMPORT.md."""
+    lines = ["| Pack | Entries | Converted | Source gap | Engine gap |", "|---|---:|---:|---:|---:|"]
+    engine = Counter()
+    examples = {}
+    for pack_name, results in all_results.items():
+        s = summary(results)
+        source = sum(n for t, n in s["failures"].items() if t.startswith("source:"))
+        gap = s["total"] - s["converted"] - source
+        lines.append(f"| {pack_name} | {s['total']} | {s['converted']} | {source} | {gap} |")
+        for r in results:
+            if r["status"] != "converted" and not r["tag"].startswith("source:"):
+                engine[r["tag"]] += 1
+                examples.setdefault(r["tag"], []).append(r["name"])
+    lines += ["", "| Rank | Missing primitive | Entries blocked | Examples |", "|---:|---|---:|---|"]
+    ranked = sorted(engine.items(), key=lambda kv: (-kv[1], kv[0]))
+    for k, (tag, n) in enumerate(ranked, 1):
+        shown = "; ".join(sorted(examples[tag])[:4])
+        lines.append(f"| {k} | {tag} | {n} | {shown} |")
+    converted = sorted(r["name"] for rs in all_results.values() for r in rs
+                       if r["status"] == "converted")
+    lines += ["", "Converted and kernel-checked: " + ", ".join(converted) + "."]
+    return chr(10).join(lines)
+
+
+def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pack", choices=sorted(CONVERTERS))
+    parser.add_argument("--json", action="store_true", help="every entry's result")
+    parser.add_argument("--markdown", action="store_true", help="tables for D35E_IMPORT.md")
+    args = parser.parse_args()
+    names = [args.pack] if args.pack else sorted(CONVERTERS)
+    results = {name: CONVERTERS[name]() for name in names}
+    if args.json:
+        print(json.dumps(results, indent=1))
+    elif args.markdown:
+        print(markdown(results))
+    else:
+        print(json.dumps({name: summary(r) for name, r in results.items()}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

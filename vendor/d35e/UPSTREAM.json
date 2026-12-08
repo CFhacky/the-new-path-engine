@@ -1,0 +1,181 @@
+{
+  "repository": "https://github.com/Rughalt/D35E",
+  "branch": "master",
+  "commit": "54b36da4d194ab732c8a03d6762a468c362f2b08",
+  "commit_date": "2022-01-17T17:09:35Z",
+  "fetched": "2026-12-08",
+  "license": "GPL-3.0 (LICENSE.txt); SRD content under OGL 1.0a (OGL.txt)",
+  "note": "packs/*.db are NeDB JSON lines copied unmodified. bestiary.db (56 MB) is stored gzip -9 -n; sha256 is of the uncompressed upstream bytes.",
+  "packs": {
+    "armors-and-shields.db": {
+      "sha256": "f2e71115546dc4a00bf4ff799658586f6be53b727a1a8b7bfaa632817636b096",
+      "bytes": 35772,
+      "stored": "armors-and-shields.db"
+    },
+    "bestiary.db": {
+      "sha256": "80d119f5153f654ad1b10ce9c02fafad295e903ee68e5f4ee5363869fe4cf724",
+      "bytes": 56509313,
+      "stored": "bestiary.db.gz"
+    },
+    "class-abilities.db": {
+      "sha256": "0b6f364a2cf6c7f82753204601050dbc43e3f578d06f05c4eac878b7b0d6533f",
+      "bytes": 582904,
+      "stored": "class-abilities.db"
+    },
+    "classes.db": {
+      "sha256": "fecb95cd0869ff7677d93187c42e4d111cb633e58ace26ab00f7b2c9e9acfe04",
+      "bytes": 633746,
+      "stored": "classes.db"
+    },
+    "commonauras.db": {
+      "sha256": "d2c9997fa3db046e33e7f659dadffdb11511353b514e361278f7675b335ff7c7",
+      "bytes": 2203,
+      "stored": "commonauras.db"
+    },
+    "commonbuffs.db": {
+      "sha256": "7c36a46e4d7b729fddc35fc03632008bdadfa0b79867592e8c99665294533487",
+      "bytes": 72768,
+      "stored": "commonbuffs.db"
+    },
+    "conditions.db": {
+      "sha256": "8623eb03a680faad00ede8b872cab341f303ca66760cca8d631671f9eb2138be",
+      "bytes": 21250,
+      "stored": "conditions.db"
+    },
+    "damage-types.db": {
+      "sha256": "a14f2098043df32b81a7aa38d7a6b3fe0bc299c503e1499847285e016e0a3826",
+      "bytes": 15567,
+      "stored": "damage-types.db"
+    },
+    "documentation.db": {
+      "sha256": "fb4650c1039742cfc67d8bb7e03cf4b08d6b75764e80181d210070992c742548",
+      "bytes": 12316,
+      "stored": "documentation.db"
+    },
+    "enhancements.db": {
+      "sha256": "a380549cfb877af16172d9ef22cd2428f8507ce835b9aa0f830a207616a09d25",
+      "bytes": 340467,
+      "stored": "enhancements.db"
+    },
+    "feats.db": {
+      "sha256": "040c58c59e8db1ad509795bb6560b68b8cddfb7b07b32cdf8a61c9b086bb0873",
+      "bytes": 1847084,
+      "stored": "feats.db"
+    },
+    "item-roll-tables.db": {
+      "sha256": "6ff6687f8df112069ff88eac1454ef59e32c5c10c45cecd7e091c46413ac9075",
+      "bytes": 4949,
+      "stored": "item-roll-tables.db"
+    },
+    "itembuffs.db": {
+      "sha256": "b81704960ef310ddc2a61acb83e3c32a44f4783493387bbe2b075d4cffd2a7e3",
+      "bytes": 1632,
+      "stored": "itembuffs.db"
+    },
+    "items.db": {
+      "sha256": "789774f7fb2182cb7e1eafef27aa1a22919aca667cd79bde3e71b504ab275936",
+      "bytes": 251605,
+      "stored": "items.db"
+    },
+    "magic-items.db": {
+      "sha256": "dc9d664628d5283af2e95b3a6513c416e8a61d804d45eeb179ac879ef3a5bc18",
+      "bytes": 3087806,
+      "stored": "magic-items.db"
+    },
+    "materials.db": {
+      "sha256": "7cd80e2fb482616870bb70fd09cf24890f33e1c554588ee167ade0a49a7ab1ea",
+      "bytes": 35519,
+      "stored": "materials.db"
+    },
+    "minion-classes.db": {
+      "sha256": "93c3a3712b7173885961abdcd1b3316af0397bf826a73a457c5984ec3f13373e",
+      "bytes": 29489,
+      "stored": "minion-classes.db"
+    },
+    "minions.db": {
+      "sha256": "fcae85f85842929974a626014a704fccabab28a7324ab77facb7ef60f1bcf426",
+      "bytes": 520067,
+      "stored": "minions.db"
+    },
+    "natural-attacks.db": {
+      "sha256": "c3f6c91ce4000070d04f0e345c805005822c8c0be4f85d6ba8b7f0404b3e07ab",
+      "bytes": 28802,
+      "stored": "natural-attacks.db"
+    },
+    "powers.db": {
+      "sha256": "e56478c6211687a5b0b537204811359e90d1677b1137ff95af3ca2e185874b87",
+      "bytes": 2039304,
+      "stored": "powers.db"
+    },
+    "racial-abilities.db": {
+      "sha256": "2d67a933ff699c34582b39a812d111e8ef86c6d95e703a699761c2077e346947",
+      "bytes": 139929,
+      "stored": "racial-abilities.db"
+    },
+    "racial-hd.db": {
+      "sha256": "053e823ef597743c7d20dc8b6526b433e5b958c64eee087b51bf39f6b0c9bf01",
+      "bytes": 64856,
+      "stored": "racial-hd.db"
+    },
+    "racialfeatures.db": {
+      "sha256": "ae786c19c80be8a3ecc1119e2390a7e9138b5e5e3bfaf44f00bc0167e73b1b39",
+      "bytes": 129329,
+      "stored": "racialfeatures.db"
+    },
+    "roll-tables.db": {
+      "sha256": "621b48a5b454b6a69871e832bff00e8a6d77e7f47ce5dd3a61a035484b7e298e",
+      "bytes": 157541,
+      "stored": "roll-tables.db"
+    },
+    "sample-chars.db": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "stored": "sample-chars.db"
+    },
+    "sample-macros.db": {
+      "sha256": "1a5625d71230a64c3e01414929d9af6dcaddc31cc6f99f1bdad5783ed52366b4",
+      "bytes": 12089,
+      "stored": "sample-macros.db"
+    },
+    "scenes.db": {
+      "sha256": "b8cf0395b39d4d1ca8235ffdf3059437d39a768fb7f6933cf33fc98c61bb7ed0",
+      "bytes": 76473,
+      "stored": "scenes.db"
+    },
+    "spell-like-abilities.db": {
+      "sha256": "ca6d192a3cc1920db59cf8ac6456f6e17940a6bcb9f8624e3649c8325032d030",
+      "bytes": 330158,
+      "stored": "spell-like-abilities.db"
+    },
+    "spell-school-domain.db": {
+      "sha256": "d61637a487b1a61569c56bdc193a0722c93596c4491e58d1e4af654c6b61af2a",
+      "bytes": 154010,
+      "stored": "spell-school-domain.db"
+    },
+    "spells.db": {
+      "sha256": "242edd3ccc954404f2fbcd35b7a576f0d93460debb9d44f625ffe67af073ca7e",
+      "bytes": 3548128,
+      "stored": "spells.db"
+    },
+    "srd-rules.db": {
+      "sha256": "a759a9315c031ba87db81e1587a6e1ca60e5ad19d74affb75daad38da8970e8d",
+      "bytes": 33783,
+      "stored": "srd-rules.db"
+    },
+    "templates.db": {
+      "sha256": "3ff79497de5b292489f394d67bfbed154310d2c1d177b7eadf60fbb91b26a43e",
+      "bytes": 108447,
+      "stored": "templates.db"
+    },
+    "traps.db": {
+      "sha256": "d3a3af9137de2e3da9d5e9763e077e4c15b9e6998c05d3c902da5ddb0c267d3f",
+      "bytes": 14277,
+      "stored": "traps.db"
+    },
+    "weapons-and-ammo.db": {
+      "sha256": "aaf71c37cbfcfce88bf7dcc415e62db09ed705b507549fa4f2f6b8df8c7c01ed",
+      "bytes": 178470,
+      "stored": "weapons-and-ammo.db"
+    }
+  }
+}

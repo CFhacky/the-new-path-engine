@@ -14,11 +14,13 @@ import secrets
 if __package__:
     from . import event_trace
     from . import fused_round as f, skill_check, transcribed, qualification, tactics, field_spells, combat_spells
+    from . import d35e_import
     from .sheets import integer
 else:
     import event_trace
     import fused_round as f
     import skill_check, transcribed, qualification, tactics, field_spells, combat_spells
+    import d35e_import
     from sheets import integer
 
 TIMES = {
@@ -1089,6 +1091,17 @@ def validate(report):
         repertoire_sources = []
         if "warblade_preparation" in c:
             repertoire_sources = qualification.prepare_repertoire(c, c["warblade_preparation"])
+        for label, raw in list(c.get("abilities", {}).items()):
+            if not (isinstance(raw, dict) and "d35e" in raw):
+                continue
+            require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+            require(not set(raw) - {"d35e", "params"}, "unexpected D35E spell override")
+            rule, receipt = d35e_import.compile_spell(raw["d35e"], **raw.get("params", {}))
+            c["abilities"][label] = rule
+            report.setdefault("spell_sources", []).append(receipt)
+            report.setdefault("castings", {})[label] = dict(
+                level=receipt["spell_level"], concentration=receipt["concentration"],
+            )
         requested = {
             label: rule["transcription"]
             for label, rule in c.get("abilities", {}).items()
