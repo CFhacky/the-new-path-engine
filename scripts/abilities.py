@@ -475,10 +475,12 @@ OPS = {
     "remove",
     "relocate",
     "summon",
+    "dismiss",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl"}
 EXTRA = {
     "summon": {"duration"},
+    "dismiss": {"rule", "range"},
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
     "substitute": {"value"},
@@ -598,6 +600,9 @@ def validate_effect(e, pools, depth=0):
         integer(e["dc"])
     if op == "summon":
         integer(e["duration"], 1)
+    if op == "dismiss":
+        require(isinstance(e.get("rule"), str) and e["rule"], "dismissal names its summoning rule")
+        integer(e["range"], 0)
     if e.get("sr"):
         integer(e["cl"])
     if e.get("half"):
@@ -1090,6 +1095,15 @@ def validate(report):
             if isinstance(rule, dict) and "transcription" in rule
         }
         for label, name in list(requested.items()):
+            if name in combat_spells.DISMISSALS:
+                require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
+                raw = c["abilities"][label]
+                require(not set(raw) - {"transcription", "params"}, "unexpected dismissal override")
+                rule, receipt = combat_spells.compile_dismissal(name, **raw.get("params", {}))
+                c["abilities"][label] = rule
+                report.setdefault("spell_sources", []).append(receipt)
+                del requested[label]
+                continue
             if name in combat_spells.SUPPORTED:
                 require(c.get("system") in ("35", "hybrid"), "3.5 spell requires native target")
                 raw = c["abilities"][label]
@@ -2243,7 +2257,7 @@ class Turn:
         require("cone" not in e, "use roster for area geometry")
         op = e["op"]
         require(op != "disarm", "weapon disarm requires the spatial roster")
-        require(op != "summon", "summoning requires the spatial roster")
+        require(op not in ("summon", "dismiss"), "summoning requires the spatial roster")
         j = self.other(i) if e.get("target") == "other" else i
         u = self.u[j]
         d = self.d[j]

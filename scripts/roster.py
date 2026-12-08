@@ -358,6 +358,12 @@ def start(reports, actors, seed=0, scoped=False, zones=None):
                 ),
                 "summoner has no summoning rule",
             )
+        for rule in reports[i]["rules"].values():
+            for e in rule["effects"]:
+                if e["op"] == "dismiss":
+                    ended = reports[i]["rules"].get(e["rule"], {}).get("effects", [])
+                    require(any(x["op"] == "summon" for x in ended),
+                            "dismissal names no summoning rule")
         for k in ("speed", "fly", "reach"):
             a.integer(x.get(k, 0), 0)
         for name, radius in x.get("ranges", {}).items():
@@ -543,6 +549,20 @@ class Turn(a.Turn):
                       duration=e["duration"])
         self.d[i].watch = []
         self.events.append(dict(actor=i, summoning=pending[0], arrives=record["from"]))
+
+    def dismiss(self, i, e):
+        """End the caster's active creature from rule ``e["rule"]``: the first
+        in the encounter's summons order that is present and within range."""
+        active = [k for k, v in self.s.get("summons", {}).items()
+                  if v["by"] == self.ids[i] and v.get("rule") == e["rule"]
+                  and self.summoned(self.ids.index(k)) and v["state"] == "active"]
+        require(active, "no active summons to dismiss")
+        near = [k for k in active if self.same_plane(i, self.ids.index(k)) and math.dist(
+            self.people[i]["position"], self.people[self.ids.index(k)]["position"]) <= e["range"]]
+        require(near, "dismissal out of range")
+        record = self.s["summons"][near[0]]
+        record.update(state="dismissed", until=self.round)
+        self.events.append(dict(actor=i, dismissed=near[0]))
 
     def complete_summons(self, i):
         for key, record in self.s.get("summons", {}).items():
@@ -2029,6 +2049,9 @@ class Turn(a.Turn):
     def effect(self, i, e):
         if e["op"] == "summon":
             self.summon(i, e)
+            return
+        if e["op"] == "dismiss":
+            self.dismiss(i, e)
             return
         if e["op"] == "disarm":
             target = self.other(i)

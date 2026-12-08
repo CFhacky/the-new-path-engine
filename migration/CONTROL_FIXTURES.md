@@ -152,3 +152,12 @@ Not implemented:
 - Groping into two squares.
 - Attacking an unpinpointed square.
 - Wind and strong odours for scent.
+
+## Dismissal
+
+A sheet ability with transcription `Dismiss Summon Monster I` and params `level` and `rule` compiles through `combat_spells.compile_dismissal` from the pinned SRD spell text. The spell's Duration line must end "(D)". Its Close range (25 ft + 5 ft per two caster levels, so 30 ft at caster level 3) limits how far the caster may stand from the creature. Its verbal component makes the dismissal verbal. `scripts/summon_receipt.py` pins two PH spans of the local extraction: the "(D) Dismissible" paragraph (p.176) and the Summon Monster 1st-level list (p.287), which names the fiendish dire rat. No book text is committed.
+
+- **Rule.** A standard action (`main`) that does not provoke, has no cost and refunds nothing. It is manual, so the automatic controller never chooses it.
+- **Effect.** It ends the caster's first active creature, in summons order, from the named rule that is within range. The record becomes `dismissed` with `until` set to the current round, and the creature is absent from then on.
+- **Refused.** A dismissal naming no summoning rule is refused at start. Rejected with state unchanged: no active creature (before the casting, or after expiry), and a creature out of range.
+- **Kernel.** The kernel turn refuses the `dismiss` effect by name, so the default kernel entry points fail closed. The Python roster is the reference until the kernel port lands. [Tests](../tests/test_summon_dismissal.py)

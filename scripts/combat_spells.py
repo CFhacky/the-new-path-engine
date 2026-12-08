@@ -6,9 +6,10 @@ import json
 from pathlib import Path
 
 if __package__:
-    from . import field_spells
+    from . import field_spells, summon_receipt
 else:
     import field_spells
+    import summon_receipt
 
 
 CURES = {
@@ -30,6 +31,7 @@ CONES = {
 }
 SUMMONS = {"Summon Monster I": 1}
 SUPPORTED = CURES.keys() | RAYS.keys() | VOLLEYS | CONES.keys() | SUMMONS.keys()
+DISMISSALS = {"Dismiss " + name: name for name in SUMMONS}
 
 
 @lru_cache(maxsize=1)
@@ -158,3 +160,41 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         scope=scope,
     )
     return rule, receipt
+
+
+def compile_dismissal(name, level, *, rule):
+    """Dismissing a "(D)" summoning (PH p.176): a standard action that does
+    not provoke, by a caster within range of the spell's effect, with words of
+    dismissal when the spell has a verbal component.
+
+    ``rule`` is the sheet's label for the summoning ability it ends.
+    """
+    import re
+
+    spell = DISMISSALS[name]
+    digest = evidence(spell)
+    text = field_spells.records()[spell.casefold()]["text"]
+    if type(level) is not int or level < 1:
+        raise ValueError("invalid caster level")
+    if not isinstance(rule, str) or not rule:
+        raise ValueError("dismissal names the summoning rule it ends")
+    if not re.search(r"^Duration: .*\(D\)$", text, re.M):
+        raise ValueError(spell + " is not dismissible")
+    if re.search(r"^Range: (.+)$", text, re.M)[1] != "Close (25 ft. + 5 ft./2 levels)":
+        raise ValueError("unmapped range for " + spell)
+    verbal = "V" in re.search(r"^Components: (.+)$", text, re.M)[1].replace(" ", "").split(",")
+    effect = dict(op="dismiss", rule=rule, range=25 + 5 * (level // 2))
+    out = dict(time="main", manual=True, effects=[effect])
+    if verbal:
+        out["verbal"] = True
+    receipt = dict(
+        name=name,
+        level=level,
+        rounds=0,
+        source="scripts/spells_srd35.json; PH p.176 (D) Dismissible",
+        sha256=digest,
+        dismissible_sha256=summon_receipt.pins()["dismissible"],
+        activation="dismissal",
+        scope="ends the caster's active creature from the named summoning rule",
+    )
+    return out, receipt
