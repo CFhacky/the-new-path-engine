@@ -639,6 +639,14 @@ def creature_overlay(name, *, reviewed=False):
     return overlay_from_record(row, reviewed=reviewed, source=source_of("Monsters", row))
 
 
+def recharge_on_roll(usage):
+    """A 5e "Recharge X-6" usage ({"type": "recharge on roll", "dice": "1d6",
+    "min_value": X}, the 5e-database record) as the engine's recharge rule
+    (abilities.validate_recharge): emptied on use, regained at the start of
+    an own turn on a roll of at least X."""
+    return dict(roll=usage["dice"], min=int(usage["min_value"]))
+
+
 def overlay_from_record(row, *, reviewed=False, source):
     """creature_overlay for a record in the 5e-database monster shape.
     ``source`` names where the record came from (vendored SRD file or another
@@ -651,12 +659,10 @@ def overlay_from_record(row, *, reviewed=False, source):
         if "multiattack_type" in action:
             continue
         usage = action.get("usage") or {}
-        cost = None
+        cost = recharge = None
         if usage.get("type") == "recharge on roll":
-            gaps["needs primitive: recharge on roll"] += 1
-            omitted.append(f"{label}: recharge {usage.get('min_value')}-6")
-            continue
-        if usage.get("type") == "per day":
+            recharge = recharge_on_roll(usage)
+        elif usage.get("type") == "per day":
             pool = "5e " + label
             pools[pool] = dict(max=int(usage["times"]), reset="day")
             cost = {pool: 1}
@@ -693,6 +699,8 @@ def overlay_from_record(row, *, reviewed=False, source):
             rule["needs_sight"] = True
         if cost:
             rule["cost"] = cost
+        if recharge:
+            rule["recharge"] = recharge
         abilities[label] = rule
     for action in row.get("actions", []):
         if "multiattack_type" not in action:
@@ -749,8 +757,8 @@ def overlay_from_record(row, *, reviewed=False, source):
         f"Hybrid defense {DEFENSE} is a labelled fixture. Not an owner ruling.",
         "reviewed": bool(reviewed),
         "status": "5e SRD 5.1 conversion (5e-database)",
-        "scope": "5e attack actions, multiattack and per-day actions only; everything else is "
-        "listed under omitted.",
+        "scope": "5e attack actions, multiattack, per-day and recharge actions only; everything "
+        "else is listed under omitted.",
         "hp": int(row["hit_points"]),
         "max_hp": int(row["hit_points"]),
         "ac": ac,
@@ -776,6 +784,9 @@ def overlay_from_record(row, *, reviewed=False, source):
     return row, overlay, gaps, actor
 
 
+HALF_ON_SUCCESS = re.compile(r"half as much damage on a successful one")
+
+
 def save_action(row, action):
     """A save-for-damage monster action with no attack roll."""
     save = action["dc"]
@@ -791,9 +802,15 @@ def save_action(row, action):
     dice, bonus = split_dice(parts[0]["damage_dice"])
     effect = dict(op="energy", value=dice_value(dice, bonus), kind=kind, target="other",
                   save=SAVE[ability], dc=int(save["dc_value"]))
-    if save.get("success_type") == "half":
+    success = save.get("success_type")
+    if success == "none" and HALF_ON_SUCCESS.search(action.get("desc", "")):
+        # The export marks four save-for-half breaths "none" (Adult Red
+        # Dragon, Ancient White Dragon, Green Dragon Wyrmling, Winter Wolf)
+        # while their own description halves the damage on a success.
+        success = "half"
+    if success == "half":
         effect["half"] = True
-    elif save.get("success_type") != "none":
+    elif success != "none":
         raise Unsupported("source: save outcome only in description")
     m = CONE.search(action.get("desc", ""))
     if not m:

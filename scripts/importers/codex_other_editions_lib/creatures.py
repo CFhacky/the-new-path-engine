@@ -30,12 +30,10 @@ def overlay(row, source):
         if "multiattack_type" in action:
             continue
         usage = action.get("usage") or {}
-        cost = None
+        cost = recharge = None
         if usage.get("type") == "recharge on roll":
-            gaps["needs primitive: recharge on roll"] += 1
-            omitted.append(f"{label}: recharge {usage.get('min_value')}-6")
-            continue
-        if usage.get("type") == "per day":
+            recharge = d.recharge_on_roll(usage)
+        elif usage.get("type") == "per day":
             pool = "5e " + label
             pools[pool] = dict(max=int(usage["times"]), reset="day")
             cost = {pool: 1}
@@ -68,6 +66,8 @@ def overlay(row, source):
             rule["needs_sight"] = True
         if cost:
             rule["cost"] = cost
+        if recharge:
+            rule["recharge"] = recharge
         abilities[label] = rule
     for action in row.get("actions", []):
         if "multiattack_type" not in action:
@@ -120,8 +120,8 @@ def overlay(row, source):
         f"Hybrid defense {DEFENSE} is a labelled fixture. Not an owner ruling.",
         "reviewed": True,
         "status": "5e Codex stat-block conversion (owner export)",
-        "scope": "5e attack actions, multiattack, per-day actions and save-for-damage cones; "
-        "everything else is listed under omitted.",
+        "scope": "5e attack actions, multiattack, per-day and recharge actions and save-for-damage "
+        "cones; everything else is listed under omitted.",
         "hp": int(row["hit_points"]),
         "max_hp": int(row["hit_points"]),
         "ac": ac,

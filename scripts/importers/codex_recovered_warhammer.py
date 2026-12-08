@@ -32,14 +32,20 @@ d100 and d20 is applied, because none is ratified):
   with one Armour Points value becomes the card's damage reduction (``dr``),
   which is what Armour Points do in both systems: subtract from each hit.
 * mutations (wfrp_mutation) whose every sentence is a melee natural attack
-  with a stated damage (SB+N, or a Damage N hit: 1d10+N), Armour Points on
-  all locations, a repeat-gain rule that raises that damage, or plain
-  description, and that carry no Fear points, become a card fragment: the
-  attack is a profile as for weapons, the Armour Points add to the bearer's
-  DR (apply_fragment).
-* gear with no combat rule is described by inert_item (name, weight, cost,
-  availability) but stays a gap, as codex_dnd35_items leaves mundane rows:
-  no item registry accepts inert items.
+  with a stated damage (SB+N, or a Damage N hit: 1d10+N) or the Natural
+  Weapons talent (a hand weapon, SB: vendor/wfrp2e-foundry/packs/
+  talents.db:108 and weapons.db:18), Armour Points on all locations, a
+  rolled or fixed change to a main-profile characteristic (WS, BS, S, T, Ag,
+  Int, WP, Fel), a repeat-gain rule for these, or plain description, and that
+  carry no Fear points, become a card fragment: the attack is a profile as
+  for weapons, the Armour Points add to the bearer's DR (apply_fragment), and
+  each characteristic change is an initial ``char.<k>`` modifier
+  (abilities.CHARACTERISTICS) whose amount the sheet supplies, since the
+  source rolls it once when the mutation is gained.
+* gear with no combat rule keeps the gap tag INERT_GAP here; when its text
+  also describes it without naming a combat term, scripts/importers/
+  inert_items.py converts the row into the inert item record a sheet's
+  inventory carries (inert_item returns that record).
 
 Everything else gets the first source rule the engine cannot express, per
 entry (``codex_gap``). The fight engine's own mechanics (d20 against AC,
@@ -401,7 +407,10 @@ def _profile(parsed, attack, strength_bonus):
     if type(attack) is not int or type(strength_bonus) is not int:
         raise ValueError("explicit attack total and Strength Bonus required")
     bonus = parsed["bonus"] + (strength_bonus if parsed["strength_bonus"] else 0)
-    effect = dict(op="profile", accuracy=attack, dice=parsed["dice"], bonus=bonus, multiplier=1)
+    # sb_damage: the bonus holds the Strength Bonus, so a Strength change
+    # moves it (abilities.characteristic_bonus_delta).
+    effect = dict(op="profile", accuracy=attack, dice=parsed["dice"], bonus=bonus, multiplier=1,
+                  sb_damage=bool(parsed["strength_bonus"]))
     if parsed.get("pen"):
         effect["pen"] = parsed["pen"]
     if parsed.get("primitive"):
@@ -513,7 +522,7 @@ GEAR_GAPS = (
      r"willpower|will power|fellowship|characteristic)\b[^.]{0,40}[+-]?\d+|"
      r"[+-]\d+\s*%?\s*(?:to|on)\s+(?:his|her|their|your|the)?\s*(?:weapon skill|ballistic skill|"
      r"strength|toughness|agility|intelligence|perception|willpower|will power|fellowship)",
-     "needs primitive: d100 characteristic modifier"),
+     "needs converter: gear characteristic or characteristic-test rule"),
     (r"\bfatigue\b", "needs primitive: Fatigue levels"),
     (r"\b(?:toxic|poison|toxin)\b", "needs primitive: toxin"),
     (r"\b(?:insanity|corruption|fear)\b", "needs primitive: Insanity, Corruption or Fear"),
@@ -524,7 +533,7 @@ GEAR_GAPS = (
 MUTATION_GAPS = (
     (r"\bcharacteristics?\b|\b(?:weapon skill|ballistic skill|strength|toughness|agility|"
      r"intelligence|will power|willpower|fellowship)\b[^.]{0,30}%",
-     "needs primitive: d100 characteristic modifier (percent)"),
+     "needs converter: characteristic change in a mutation"),
     (r"\b(?:attacks?|wounds?|movement|magic)\s+characteristic\b|"
      r"\b[+-]\s?\d+\s+(?:attacks?|wounds?|movement)\b",
      "needs primitive: WFRP secondary characteristic (A, W, M, Mag)"),
@@ -547,8 +556,7 @@ def _first_gap(text, table, fallback):
     return fallback
 
 
-INERT_GAP = ("no combat rule: inert item (name, weight, cost, availability); "
-             "no item registry accepts inert items")
+INERT_GAP = "no combat rule: inert item (name, weight, cost, availability)"
 
 
 def gear_gap(row):
@@ -556,18 +564,16 @@ def gear_gap(row):
 
 
 def inert_item(row):
-    """The possession record of a gear row with no combat rule: its name and
-    the weight, cost and availability cells as the row gives them (40K
-    Roleplay: weight, cost; WFRP: encumbrance, price). It is not a
-    conversion: codex_dnd35_items leaves mundane rows unconverted too
-    ("no combat effect found"), and a sheet's inventory takes only sourced
-    records with a public URL, which recovered book text has not."""
+    """The inert item record (scripts/importers/inert_items.py) of a gear row
+    with no combat rule: name, source, the weight, cost, availability and
+    encumbrance cells as the row gives them (40K Roleplay: weight, cost;
+    WFRP: encumbrance, price), every field, and a digest pointer to the text
+    in the private export. A sheet carries it in its inventory."""
     if row["fam"] not in ("wh40krp_gear", "wfrp_gear") or gear_gap(row) != INERT_GAP:
         raise Unsupported("source: not an inert gear row")
-    f = row["f"]
-    cell = lambda *keys: next((clean(f[k]) for k in keys if f.get(k) not in (None, "")), None)  # noqa: E731
-    return dict(name=row["name"], weight=cell("weight", "encumbrance"),
-                cost=cell("cost", "price"), availability=cell("availability"))
+    from . import inert_items
+
+    return inert_items.record(row)
 
 
 def forcefield_gap(row):
@@ -613,7 +619,7 @@ MUT_REPEAT = re.compile(
 GAME_TERM = re.compile(
     r"\d|%|\b(?:tests?|characteristics?|talents?|skills?|wounds?|rounds?|actions?|attacks?|"
     r"hits?|damage|armour|fear|terror|insanity|corruption|spells?|magic|movement|yards?|"
-    r"squares?|quality|qualities|bonus|penalty|parry|dodge|weapons?|immune|ignores?|"
+    r"squares?|(?-i:Quality|Qualities)|bonus|penalty|parry|dodge|weapons?|immune|ignores?|"
     r"retinue|poison\w*|toxin|steeds?|familiars?|initiative|critical|location|rolls?|tables?|"
     r"minions?|warhounds?|hounds|spawn|slain|dies?|death|NPC)\b", re.I)
 MUT_DAMAGE_LEAD = re.compile(
@@ -630,7 +636,13 @@ MUT_RESIDUE_GAPS = (
      "needs converter: repeat-gain table for a natural attack"),
     (r"\branged attacks?\b|\bBallistic Skill\b[^.]*\battack",
      "needs converter: natural ranged attack"),
-) + MUTATION_GAPS + (
+    MUTATION_GAPS[1],
+    (MUTATION_GAPS[2][0], "needs converter: natural weapon or limb rule beyond a plain attack"),
+    (r"\b(?:halve|halves|halved|double|doubles|average|divide)\b[^.]*\bcharacteristics?\b|"
+     r"\bcharacteristics?\b[^.]*\b(?:falls?|drops?|reduced) to\b|"
+     r"\bcharacteristics?\b[^.]*\bequal to\b|\bequal to\b[^.]*\bcharacteristics?\b",
+     "needs converter: characteristic halved, averaged or set to a value"),
+) + MUTATION_GAPS[3:] + (
     (r"\binitiative\b", "needs primitive: WFRP initiative modifier"),
     (r"\bcritical\b", "needs primitive: WFRP critical value modifier"),
     (r"\b(?:head|body|arm|leg) hits?\b|\bhits?\b[^.]*\b(?:head|body)\b|\blocation\b",
@@ -642,13 +654,39 @@ MUT_RESIDUE_GAPS = (
     (r"\b(?:steeds?|familiars?|weapons?|retinue|duplicates?|minions?|warhounds?|hounds|spawn|"
      r"slain|dies?|death|NPC)\b",
      "needs primitive: granted companion, steed, item or death effect"),
+    (MUTATION_GAPS[0][0], "needs converter: characteristic change not a stated amount"),
 )
 MUT_EARLY_GAPS = (
-    (r"\bNatural Weapons Talent\b",
-     "source: Natural Weapons talent rule not in the export (WFRP 2e core talents)"),
     (r"\b(?:Frightening|Terrifying|Unsettling) Talent\b", "needs primitive: Fear or Terror"),
     (r"\bTalents?\b", "needs primitive: WFRP talent grant"),
 )
+# "Gain the Natural Weapons Talent": the bearer "count[s] as being armed with
+# a hand weapon" (vendor/wfrp2e-foundry/packs/talents.db:108), whose damage
+# is SB with no qualities (weapons.db:18, "Hand Weapon (Sword, etc)").
+MUT_NATURAL = re.compile(r"\b(?:you )?(?:also )?gains? the Natural Weapons Talent\b", re.I)
+NATURAL_WEAPON = dict(strength_bonus=True, bonus=0)
+
+# Characteristic changes. The main profile's eight characteristics
+# (abilities.CHARACTERISTICS); A, W, M and Mag (the secondary profile) are
+# not among them and stay gaps.
+CHARACTERISTIC_NAMES = {
+    "weapon skill": "ws", "ballistic skill": "bs", "strength": "s", "toughness": "t",
+    "agility": "ag", "intelligence": "int", "will power": "wp", "willpower": "wp",
+    "fellowship": "fel",
+}
+_CHAR = r"(?:weapon skill|ballistic skill|strength|toughness|agility|intelligence|will ?power|fellowship)"
+# " each" spreads the change over the names; "each time you gain" is a
+# repeat-gain rule (MUT_CHAR_REPEAT).
+_EACH = r"(?: each\b(?! time))?"
+_CHARS = rf"({_CHAR}(?:(?:,? and |, ){_CHAR})*) Characteristics?{_EACH}"
+_AMOUNT = rf"([+-]?) ?(?:(\d+)d(10)|(\d+)) ?%{_EACH}"
+_CHANGE = r"(reduc(?:e|es|ing)|increas(?:e|es|ing))"
+MUT_CHAR_DIRECT = re.compile(rf"\b{_CHANGE} your {_CHARS} by {_AMOUNT}", re.I)
+MUT_CHAR_ALL = re.compile(
+    rf"\b{_CHANGE} all (?:the )?Characteristics on your Main Profile by {_AMOUNT}", re.I)
+MUT_CHAR_GAIN = re.compile(rf"\b(gains?|lose|loses) {_AMOUNT} (?:to|from) your {_CHARS}", re.I)
+MUT_CHAR_AND = re.compile(rf",? and your {_CHARS} by {_AMOUNT}", re.I)
+MUT_CHAR_REPEAT = re.compile(r"\b(?:each time|whenever) you gain this (?:mutation|gift|ability)\b,?", re.I)
 
 
 def _sentences(text):
@@ -668,9 +706,59 @@ def fear_points(row):
     return int(cell)
 
 
+def _amount(verb, sign, count, faces, flat):
+    """(least, most) signed change of one clause: NdM% rolls N..N*M, a flat
+    N% is N; the verb gives the sign and a stated sign must agree."""
+    negative = verb.casefold().startswith(("reduc", "los"))
+    if sign and (sign == "-") != negative:
+        raise Unsupported("source: characteristic change sign contradicts its verb", verb)
+    least, most = (int(count), int(count) * int(faces)) if count else (int(flat), int(flat))
+    return (-most, -least) if negative else (least, most)
+
+
+def _characteristic_clauses(sentence):
+    """(changes, rest): the characteristic changes stated in one sentence,
+    as dicts(k, least, most, repeat), and the sentence without them."""
+    found, spans = [], []
+
+    def add(names, verb, amount, span):
+        least, most = _amount(verb, *amount)
+        for name in re.split(r",? and |, ", names):
+            found.append(dict(k=CHARACTERISTIC_NAMES[" ".join(name.casefold().split())],
+                              least=least, most=most))
+        spans.append(span)
+
+    for m in MUT_CHAR_DIRECT.finditer(sentence):
+        add(m[2], m[1], m.groups()[2:6], m.span())
+        end = m.end()
+        while (more := MUT_CHAR_AND.match(sentence, end)):
+            add(more[1], m[1], more.groups()[1:5], more.span())
+            end = more.end()
+    for m in MUT_CHAR_ALL.finditer(sentence):
+        least, most = _amount(m[1], *m.groups()[1:5])
+        found += [dict(k=k, least=least, most=most) for k in CHARACTERISTICS]
+        spans.append(m.span())
+    for m in MUT_CHAR_GAIN.finditer(sentence):
+        add(m[6], m[1], m.groups()[1:5], m.span())
+    rest = sentence
+    for a, b in sorted(spans, reverse=True):
+        rest = rest[:a] + " " + rest[b:]
+    if found:
+        repeat = bool(MUT_CHAR_REPEAT.search(rest))
+        rest = MUT_CHAR_REPEAT.sub(" ", rest)
+        for change in found:
+            change["repeat"] = repeat
+    return found, rest
+
+
+CHARACTERISTICS = ("ws", "bs", "s", "t", "ag", "int", "wp", "fel")  # abilities.CHARACTERISTICS
+
+
 def parse_mutation(row, _seen=()):
-    """dict(dr, attack) of a convertible mutation, where attack is None or
-    dict(strength_bonus, bonus, per_gain). Raises Unsupported."""
+    """dict(dr, attack, characteristics) of a convertible mutation, where
+    attack is None or dict(strength_bonus, bonus, per_gain) and
+    characteristics a list of dict(k, least, most, repeat). Raises
+    Unsupported."""
     text = mutation_text(row)
     ref = MUT_REFERENCE.search(text)
     if ref:
@@ -684,16 +772,19 @@ def parse_mutation(row, _seen=()):
         if not others:
             raise Unsupported("source: granted mutation not in the export", ref[1])
         return parse_mutation(others[0], _seen + (fold(row["name"]),))
+    natural = bool(MUT_NATURAL.search(text))
+    text = MUT_NATURAL.sub(" ", text)
     for pattern, tag in MUT_EARLY_GAPS:
         if re.search(pattern, text):
             raise Unsupported(tag)
-    dr, attack, damage, per_gain, residue = 0, False, None, 0, []
+    dr, attack, damage, per_gain, residue, changes = 0, False, None, 0, [], []
     for sentence in _sentences(text):
         repeat = MUT_REPEAT.match(sentence)
         if repeat:
             per_gain = int(repeat[1])
             continue
-        rest = sentence
+        found, rest = _characteristic_clauses(sentence)
+        changes += found
         for m in MUT_ARMOUR.finditer(sentence):
             dr += int(m[1])
         rest = MUT_ARMOUR.sub(" ", rest)
@@ -718,6 +809,10 @@ def parse_mutation(row, _seen=()):
                 raise Unsupported(WFRP_QUALITY[quality], quality)
         raise Unsupported(_first_gap(joined, MUT_RESIDUE_GAPS,
                                      "needs converter: mutation rule sentence not read"))
+    if natural:
+        if damage is not None:
+            raise Unsupported("needs converter: Natural Weapons talent with a stated damage")
+        attack, damage = True, dict(NATURAL_WEAPON)
     if attack and damage is None:
         raise Unsupported("source: natural attack without a stated damage")
     if damage is not None and not attack:
@@ -727,22 +822,48 @@ def parse_mutation(row, _seen=()):
     if fear_points(row):
         raise Unsupported("needs primitive: Fear points toward Fear and Terror (mutation)",
                           str(fear_points(row)))
-    if not dr and damage is None:
+    if not dr and damage is None and not changes:
         raise Unsupported("no combat rule: descriptive or roleplaying effect")
     if damage is not None:
         damage["per_gain"] = per_gain
-    return dict(dr=dr, attack=damage)
+    return dict(dr=dr, attack=damage, characteristics=changes)
 
 
-def _mutation(row, attack, strength_bonus, gains):
+def characteristic_ranges(parsed, gains=1):
+    """{k: (least, most)} signed total change per characteristic: clauses on
+    one characteristic add, and a clause with a repeat-gain rule is rolled
+    again for every gain."""
+    ranges = {}
+    for c in parsed["characteristics"]:
+        times = gains if c["repeat"] else 1
+        least, most = ranges.get(c["k"], (0, 0))
+        ranges[c["k"]] = (least + c["least"] * times, most + c["most"] * times)
+    return ranges
+
+
+def _mutation(row, attack, strength_bonus, gains, rolls):
     """(card fragment, receipt) of one mutation. The fragment's ``dr`` adds
-    to the bearer's DR; its ``abilities`` hold the natural attack."""
+    to the bearer's DR; its ``abilities`` hold the natural attack and, as an
+    initial rule, the characteristic changes. ``rolls`` is {k: signed total}
+    for each characteristic the mutation changes by a roll (the source rolls
+    once when it is gained); a fixed change needs none."""
     parsed = parse_mutation(row)
     if type(gains) is not int or gains < 1:
         raise ValueError("gains must be a positive integer")
-    if gains > 1 and not (parsed["attack"] and parsed["attack"]["per_gain"]):
+    if gains > 1 and not (parsed["attack"] and parsed["attack"]["per_gain"]) and not any(
+            c["repeat"] for c in parsed["characteristics"]):
         raise ValueError("this mutation states no rule for repeat gains")
-    fragment, omitted = {}, []
+    ranges = characteristic_ranges(parsed, gains)
+    rolls = dict(rolls or {})
+    if set(rolls) - set(ranges):
+        raise ValueError("rolls for characteristics the mutation does not change: "
+                         + ", ".join(sorted(set(rolls) - set(ranges))))
+    fragment, omitted, applied = {}, [], {}
+    for k, (least, most) in ranges.items():
+        value = rolls.get(k, least if least == most else None)
+        if type(value) is not int or not least <= value <= most:
+            raise ValueError(f"roll for {k} must be a whole number from {least} to {most}")
+        applied[k] = value
     if parsed["dr"]:
         fragment["dr"] = parsed["dr"]
     if parsed["attack"]:
@@ -753,7 +874,19 @@ def _mutation(row, attack, strength_bonus, gains):
         _validate(rule)
         fragment["abilities"] = {row["name"]: rule}
         omitted += ["d100 attack test and hit location", "Ulric's Fury (the engine's Fury applies)"]
-    return fragment, receipt(row, kind="mutation", gains=gains, omitted=omitted)
+        if parsed["attack"] == dict(NATURAL_WEAPON, per_gain=0):
+            omitted.append("natural weapons cannot parry or be disarmed (Natural Weapons talent)")
+    if applied:
+        effects = [dict(op="mod", stat="char." + k, value=v, group=f"{row['name']}: {k}",
+                        until="encounter") for k, v in applied.items() if v]
+        if effects:
+            rule = dict(time="initial", effects=effects)
+            _validate(rule)
+            fragment.setdefault("abilities", {})[row["name"] + " (characteristics)"] = rule
+        if set(applied) - {"s", "t"}:
+            omitted.append("d100 tests against the changed characteristics")
+    return fragment, receipt(row, kind="mutation", gains=gains, omitted=omitted,
+                             characteristics=applied)
 
 
 def apply_fragment(sheet, fragment):
@@ -797,16 +930,16 @@ def receipt(row, **extra):
                 name=row["name"], text_source="recovered", sha256=digest(row["full"]), **extra)
 
 
-def compile_row(row, *, attack=None, strength_bonus=None, gains=1):
+def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
     """(rule or card fragment, receipt) for one recovered row. Weapons need
     the wielder's attack total and Strength Bonus; armour returns
     ``{"dr": AP}``, the card field it sets; a mutation returns a fragment for
     apply_fragment (its natural attack needs the bearer's attack total and
-    Strength Bonus, ``gains`` is how many times it was gained). Raises
-    Unsupported."""
+    Strength Bonus, ``gains`` is how many times it was gained, ``rolls`` the
+    rolled characteristic changes). Raises Unsupported."""
     k = kind(row)
     if k == "mutation":
-        return _mutation(row, attack, strength_bonus, gains)
+        return _mutation(row, attack, strength_bonus, gains, rolls)
     if k == "attack":
         parsed = parse_weapon(row)
         effect = _profile(parsed, attack, strength_bonus)
@@ -849,7 +982,12 @@ SAMPLE = dict(attack=5, strength_bonus=3)
 def row_result(row):
     """(converted, gap) for one recovered row."""
     try:
-        compile_row(row, **(SAMPLE if kind(row) in ("attack", "mutation") else {}))
+        sample = SAMPLE if kind(row) in ("attack", "mutation") else {}
+        if kind(row) == "mutation":
+            # The least roll of each characteristic change is a legal sheet.
+            rolls = {k: least for k, (least, _) in characteristic_ranges(parse_mutation(row)).items()}
+            sample = dict(sample, rolls=rolls)
+        compile_row(row, **sample)
         return True, None
     except Unsupported as exc:
         return False, exc.tag

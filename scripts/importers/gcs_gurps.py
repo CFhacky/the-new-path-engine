@@ -27,6 +27,13 @@ Idioms (all code, applied to every record alike):
   Reflexes, Enhanced Defenses (All)) becomes an encounter ``mod`` of
   ``defense``, which the engine adds to whichever active defense is chosen. A
   Dodge-only bonus becomes ``mod dodge``.
+* dr_bonus on the torso (location ``torso`` or ``all``) against every damage
+  type (no specialization, or ``all``) becomes an encounter ``mod`` of ``dr``
+  (abilities DR_MOD), the amounts summed: the card's DR is GCS's torso
+  ``calc.dr.all`` (creature_card), the value these features add up to. DR on
+  other locations only is listed as omitted (the engine has no hit
+  locations); DR against one damage type (``piercing and cutting``,
+  ``frontal``) is a gap, since engine profiles carry no GURPS damage type.
 * A skill or technique becomes a 3d6 ``native_check`` against its level
   (attribute + difficulty + points, GURPS B170; a technique from its default
   plus points, capped at its limit). It is a rollable check with no attached
@@ -342,9 +349,41 @@ OUT_OF_TURN = {
 }
 
 
+# dr_bonus locations the card's torso DR includes (creature_card).
+TORSO_DR = {"torso", "all"}
+# DR a record's notes state against some damage types only, beyond its
+# features: Reflex and Nanoweave "DR+8 vs. piercing and cutting", "12 DR
+# against piercing and cutting attacks". The same gap as a specialized
+# dr_bonus feature (Monocrys), so the record does not convert with it dropped.
+DR_NOTE = re.compile(r"\bDR\b[^;]*?\b(?:vs\.?|against)\s", re.IGNORECASE)
+
+
+def dr_note(row):
+    """The notes' statement of DR against particular damage types, or None."""
+    for field in ("notes", "local_notes"):
+        text = str(row.get(field) or "")
+        m = DR_NOTE.search(text)
+        if m:
+            return text.strip()
+    return None
+
+
+def dr_feature(feature, amount):
+    """The torso DR one dr_bonus feature adds, or (None, omitted note)."""
+    special = (feature.get("specialization") or "all").strip()
+    if special.casefold() != "all":
+        raise Unsupported("needs primitive: DR against one damage type", special)
+    locations = feature.get("locations") or []
+    if not locations:
+        raise Unsupported("source: dr_bonus without a location")
+    if TORSO_DR & {str(x).casefold() for x in locations}:
+        return amount, None
+    return None, f"DR {amount:+} on {', '.join(locations)} (the engine's DR is the torso's)"
+
+
 def feature_effects(row, level, group):
     """Encounter modifiers for a record's features, and what is left out."""
-    effects, omitted, defenses = [], [], {}
+    effects, omitted, defenses, dr = [], [], {}, 0
     for feature in row.get("features") or []:
         kind = feature.get("type")
         amount = feature.get("amount", 0)
@@ -361,7 +400,11 @@ def feature_effects(row, level, group):
             else:
                 raise Unsupported("needs primitive: GURPS attribute modifier (" + str(attribute) + ")")
         elif kind == "dr_bonus":
-            raise Unsupported("needs primitive: DR modifier")
+            torso, note = dr_feature(feature, amount)
+            if note:
+                omitted.append(note)
+            else:
+                dr += torso
         elif kind in ("weapon_bonus", "weapon_parry_bonus", "weapon_min_st_bonus",
                       "weapon_block_bonus", "weapon_acc_bonus"):
             raise Unsupported("needs primitive: per-weapon modifier (" + kind + ")")
@@ -382,6 +425,13 @@ def feature_effects(row, level, group):
             raise Unsupported("fractional defense modifier")
         effects.append(dict(op="mod", stat=stat, value=value, until="encounter",
                             group=f"{group}.{stat}"))
+    if dr:
+        if type(dr) is not int or dr < 0:
+            raise Unsupported("source: fractional or negative DR", str(dr))
+        note = dr_note(row)
+        if note:
+            raise Unsupported("needs primitive: DR against one damage type", note)
+        effects.append(dict(op="mod", stat="dr", value=dr, until="encounter", group=f"{group}.dr"))
     return effects, omitted
 
 
@@ -398,7 +448,12 @@ def no_rule(row, omitted):
     """Raise the gap for a record that produced no rule."""
     for modifier in row.get("modifiers") or []:
         if any(f.get("type") == "dr_bonus" for f in modifier.get("features") or []):
-            raise Unsupported("needs primitive: DR modifier", "DR on optional coverage modifiers")
+            # Low-Tech armor by material: the DR sits on coverage options
+            # (Torso, Arms, ...) the buyer picks; none is chosen in the record.
+            raise Unsupported("source: DR only on optional coverage modifiers (no coverage chosen)")
+    located = [o for o in omitted if o.startswith("DR ")]
+    if located:
+        raise Unsupported("needs primitive: hit-location DR", "; ".join(located))
     for prefix, tag in WANTS:
         if any(o.startswith(prefix) for o in omitted):
             raise Unsupported(tag, "; ".join(omitted))
@@ -452,9 +507,9 @@ def compile_gear(name, *, st=10, attack=0, usage=None, book=None):
     try:
         effects, omitted = feature_effects(row, 1, _group(label))
     except Unsupported as exc:
-        if exc.tag != "needs primitive: DR modifier" or not row.get("weapons"):
+        if exc.tag != "needs primitive: DR against one damage type" or not row.get("weapons"):
             raise
-        omitted.append("DR bonus (needs primitive: DR modifier)")
+        omitted.append("DR bonus against one damage type (" + str(exc.detail) + ")")
     rules = {}
     if effects:
         rules[label] = dict(time="initial", effects=effects)
@@ -721,6 +776,9 @@ def creature_card(name, *, fused, book=None, strict_book=False):
         "saves": {k: int(v) for k, v in fused["saves"].items()},
         "abilities": abilities,
         "omitted": omitted,
+        # The subject's resisting attributes for a resisted spell
+        # (abilities.Turn.quick_contest), as GCS computed them.
+        "native_attributes": {k: v for k, v in attributes.items() if type(v) is int},
         "notes": ["GURPS attributes " + ", ".join(f"{k.upper()} {v}" for k, v in attributes.items()
                                                     if v is not None)],
     }

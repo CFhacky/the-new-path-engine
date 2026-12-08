@@ -4533,9 +4533,6 @@
     "Breath weapon": {
      "time": "main",
      "needs_sight": true,
-     "cost": {
-      "breath": 1
-     },
      "effects": [
       {
        "op": "energy",
@@ -4547,24 +4544,20 @@
        "half": true,
        "cone": 60
       }
-     ]
+     ],
+     "recharge": {
+      "rounds": "1d4"
+     }
     }
    },
    "omitted": [
-    "breath weapon recharge every 1d4 rounds is not modelled; used at most once per encounter",
     "special quality: Construct traits",
     "special quality: immunity to magic",
     "special quality: immunity to rust",
     "DR 15/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ],
-   "pools": {
-    "breath": {
-     "max": 1,
-     "reset": "encounter"
-    }
-   }
+   ]
   },
   "actor": {
    "speed": 30
@@ -45412,9 +45405,6 @@
     "Breath weapon": {
      "time": "main",
      "needs_sight": true,
-     "cost": {
-      "breath": 1
-     },
      "effects": [
       {
        "op": "energy",
@@ -45426,24 +45416,20 @@
        "half": true,
        "cone": 20
       }
-     ]
+     ],
+     "recharge": {
+      "rounds": "1d4"
+     }
     }
    },
    "omitted": [
     "swim speed 50 ft.",
-    "breath weapon recharge once every 1d4 rounds is not modelled; used at most once per encounter",
     "special attack: augmented critical",
     "special attack: magic strike",
     "special quality: Tiamat's blessing (acid)",
     "special quality: water breathing",
     "DR 5/magic"
    ],
-   "pools": {
-    "breath": {
-     "max": 1,
-     "reset": "encounter"
-    }
-   },
    "resistance": {
     "acid": "immune"
    }
@@ -48838,9 +48824,6 @@
     "Breath weapon": {
      "time": "main",
      "needs_sight": true,
-     "cost": {
-      "breath": 1
-     },
      "effects": [
       {
        "op": "energy",
@@ -48852,11 +48835,13 @@
        "half": true,
        "cone": 30
       }
-     ]
+     ],
+     "recharge": {
+      "rounds": "1d4"
+     }
     }
    },
    "omitted": [
-    "breath weapon recharge once every 1d4 rounds is not modelled; used at most once per encounter",
     "special attack: Improved Overrun",
     "special attack: Power Attack",
     "special attack: magic strike",
@@ -48864,12 +48849,6 @@
     "special quality: Tiamat's blessing (cold)",
     "DR 10/magic"
    ],
-   "pools": {
-    "breath": {
-     "max": 1,
-     "reset": "encounter"
-    }
-   },
    "resistance": {
     "cold": "immune"
    }
@@ -53300,9 +53279,6 @@
     "Breath weapon": {
      "time": "main",
      "needs_sight": true,
-     "cost": {
-      "breath": 1
-     },
      "effects": [
       {
        "op": "energy",
@@ -53314,12 +53290,14 @@
        "half": true,
        "cone": 40
       }
-     ]
+     ],
+     "recharge": {
+      "rounds": "1d4"
+     }
     }
    },
    "omitted": [
     "fly speed 150 ft.",
-    "breath weapon recharge once every 1d4 rounds is not modelled; used at most once per encounter",
     "special attack: Power Attack",
     "special attack: frightful presence",
     "special attack: magic strike",
@@ -53327,12 +53305,6 @@
     "special quality: create exarchs",
     "DR 5/magic"
    ],
-   "pools": {
-    "breath": {
-     "max": 1,
-     "reset": "encounter"
-    }
-   },
    "resistance": {
     "acid": "immune",
     "cold": "immune"

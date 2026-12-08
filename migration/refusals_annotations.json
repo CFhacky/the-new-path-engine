@@ -89,6 +89,12 @@
    "reference": "Field abilities run on the kernel (roster.Turn.begin_effects, roster.py:1659-1674). roster.start rejects a field on an unknown rule (roster.py:299-300, 'unknown scene ability'), a negative half extent and rounds outside 1..100000 (roster.py:325-327); terrain.validate rejects a zone it cannot use (roster.py:1672). The kernel refuses the same records."
   },
   {
+   "id": "area-records",
+   "match": "^(?:area\\ record\\ on\\ .+|area\\ zone)$",
+   "scope": "input guard",
+   "reference": "Persistent area abilities run on the kernel (roster.Turn.area and area_tick, roster.py:1720-1760). abilities.validate_area rejects an area record with keys or values the engine never runs (abilities.py:835), and terrain.validate rejects a zone without radius or with a malformed owner, effects or pulse; the kernel refuses the same records, and a zone without bounds or radius when it ticks."
+  },
+  {
    "id": "field-without-target",
    "match": "^targeted\\ field\\ without\\ a\\ target$",
    "scope": "reference failure",
@@ -211,10 +217,22 @@
    "reference": "Perception runs on the kernel against unseen creatures since the invisibility port. roster.start reads perceived as actor ids (roster.py:211, 773); the reference writes heard only as observer -> {id: bearing record} (roster.py:690, 720); the bridge sends each actor's sense order (kernel_bridge.py key_order), which notice walks (roster.py:700-724); sheet_skill reads card skills as a mapping (roster.py:647-651). Any other shape is refused."
   },
   {
+   "id": "damage-over-time",
+   "match": "^damage\\ over\\ time\\ (?:record|rounds|effect|source)$",
+   "scope": "input guard",
+   "reference": "Damage over time runs on the kernel (abilities.py Turn.afflict and Turn.dot_tick, roster.py Turn.paired). abilities.validate_dot admits only an amount, a type, rounds of 0 or more, a boolean now, saved_rounds with a save, and an ending save {save, dc}; a unit's dots record (source, group, value, kind, left > 0 or null, optional ends) or an effect of any other shape, or a source index outside the scene, is refused."
+  },
+  {
    "id": "ability-scores",
    "match": "^(?:Constitution\\ HP\\ offset|ability\\ terms\\ on\\ \\{name\\})$",
    "scope": "input guard",
    "reference": "abilities.unit/sync_con_hp write con_hp as an integer and abilities.validate_effect checks a profile's ability_terms when the sheet compiles (tests/test_ability_scores.py); the kernel refuses a state the reference never produces."
+  },
+  {
+   "id": "wfrp-characteristics",
+   "match": "^(?:Toughness\\ Bonus\\ DR\\ offset|sb_damage\\ on\\ \\{name\\})$",
+   "scope": "input guard",
+   "reference": "abilities.unit/sync_tb_dr write tb_dr as an integer and abilities.validate_effect requires a profile's sb_damage to be a boolean when the sheet compiles (tests/test_wfrp_characteristics.py); the kernel refuses a state the reference never produces."
   },
   {
    "id": "state-shape",
@@ -224,13 +242,13 @@
   },
   {
    "id": "sheet-shape",
-   "match": "^(?:base\\ attack\\ bonus|card\\ key\\ \\{k\\}|card\\ record|card\\ without\\ a\\ policy|cooldown\\ on\\ \\{name\\}|cost\\ on\\ \\{name\\}|deflectable\\ on\\ \\{name\\}|dice\\ expression\\ on\\ \\{name\\}|effect\\ on\\ \\{name\\}|effects\\ nested\\ too\\ deeply\\ on\\ \\{name\\}|feat\\ check\\ record|form\\ record|nested\\ \\{op\\}\\ on\\ \\{name\\}|nonlethal\\ packets\\ on\\ \\{name\\}|paid\\ slot\\ on\\ \\{name\\}|precision_when\\ on\\ \\{name\\}|policy\\ names\\ an\\ unknown\\ rule|prepared\\ on\\ \\{name\\}|profile\\ flag\\ \\{k\\}\\ on\\ \\{name\\}|profile\\ key\\ \\{k\\}\\ on\\ \\{name\\}|profile\\ numbers\\ on\\ \\{name\\}|provoking\\ action\\ on\\ \\{name\\}|ranged\\ profile\\ numbers\\ on\\ \\{name\\}|resource\\ pool\\ record|resource\\ pools|rule\\ flag\\ \\{k\\}\\ on\\ \\{name\\}|rule\\ key\\ \\{k\\}\\ on\\ \\{name\\}|rule\\ numbers\\ on\\ \\{name\\}|rule\\ requires\\ on\\ \\{name\\}|rule\\ timing\\ on\\ \\{name\\}|rule\\ \\{name\\}|rule\\ \\{name\\}\\ without\\ effects|sheet\\ without\\ a\\ card|sheet\\ without\\ rules|spell\\ resistance\\ other\\ than\\ a\\ whole\\ number|summon\\ record\\ on\\ \\{name\\}|\\{k\\}\\ on\\ \\{name\\}|\\{op\\}\\ record\\ on\\ \\{name\\})$",
+   "match": "^(?:base\\ attack\\ bonus|card\\ key\\ \\{k\\}|card\\ record|card\\ without\\ a\\ policy|cooldown\\ on\\ \\{name\\}|cost\\ on\\ \\{name\\}|deflectable\\ on\\ \\{name\\}|dice\\ expression\\ on\\ \\{name\\}|effect\\ on\\ \\{name\\}|effects\\ nested\\ too\\ deeply\\ on\\ \\{name\\}|feat\\ check\\ record|form\\ record|nested\\ \\{op\\}\\ on\\ \\{name\\}|nonlethal\\ packets\\ on\\ \\{name\\}|paid\\ slot\\ on\\ \\{name\\}|precision_when\\ on\\ \\{name\\}|policy\\ names\\ an\\ unknown\\ rule|prepared\\ on\\ \\{name\\}|profile\\ flag\\ \\{k\\}\\ on\\ \\{name\\}|profile\\ key\\ \\{k\\}\\ on\\ \\{name\\}|profile\\ numbers\\ on\\ \\{name\\}|provoking\\ action\\ on\\ \\{name\\}|ranged\\ profile\\ numbers\\ on\\ \\{name\\}|recharge\\ on\\ \\{name\\}|resource\\ pool\\ record|resource\\ pools|rule\\ flag\\ \\{k\\}\\ on\\ \\{name\\}|rule\\ key\\ \\{k\\}\\ on\\ \\{name\\}|rule\\ numbers\\ on\\ \\{name\\}|rule\\ requires\\ on\\ \\{name\\}|rule\\ timing\\ on\\ \\{name\\}|rule\\ \\{name\\}|rule\\ \\{name\\}\\ without\\ effects|sheet\\ without\\ a\\ card|sheet\\ without\\ rules|spell\\ resistance\\ other\\ than\\ a\\ whole\\ number|summon\\ record\\ on\\ \\{name\\}|\\{k\\}\\ on\\ \\{name\\}|\\{op\\}\\ record\\ on\\ \\{name\\})$",
    "scope": "input guard",
    "reference": "The compiled sheet's shape: card keys, pools, forms, rules and effect records as sheets.compile_sheet and abilities.validate produce them. Every abilities.KEYS rule key and abilities.TIMES timing is admitted, so these stop only unknown or malformed values."
   },
   {
    "id": "unit-shape",
-   "match": "^(?:Combat\\ Expertise\\ amount|Power\\ Attack\\ amount|adaptive\\ turn\\ record|assessed\\ resistances|cleave\\ flag|cooldowns|crippled\\ limbs|critical\\ turn\\ state|defender\\ name,\\ skill\\ or\\ max\\ HP|defender\\ \\{k\\}|dodge\\ override|dodge\\ target|fatigue|flat\\-footed\\ flag|form\\ name|grapple\\ hold|modifier\\ record|native\\ record|native\\ record\\ fields|negative\\ DR|nonlethal\\ damage|observed\\ immunity|observed\\ openings|opportunity\\ rule|opportunity\\ source|pool\\ balances|prone\\ flag|spent\\ abilities|unit\\ key\\ \\{k\\}|unit\\ record|unit\\ \\{k\\})$",
+   "match": "^(?:Combat\\ Expertise\\ amount|Power\\ Attack\\ amount|adaptive\\ turn\\ record|assessed\\ resistances|cleave\\ flag|cooldowns|crippled\\ limbs|critical\\ turn\\ state|defender\\ name,\\ skill\\ or\\ max\\ HP|defender\\ \\{k\\}|dodge\\ override|dodge\\ target|fatigue|flat\\-footed\\ flag|form\\ name|grapple\\ hold|modifier\\ record|native\\ record|native\\ record\\ fields|negative\\ DR|nonlethal\\ damage|observed\\ immunity|observed\\ openings|opportunity\\ rule|opportunity\\ source|pool\\ balances|prone\\ flag|recharging\\ abilities|spent\\ abilities|unit\\ key\\ \\{k\\}|unit\\ record|unit\\ \\{k\\})$",
    "scope": "input guard",
    "reference": "The unit and opportunity records' shape as abilities.unit and roster.start write them (the defender's numeric fields included). A malformed record is refused before the turn runs."
   },
@@ -251,6 +269,12 @@
    "match": "^by_type\\ on\\ a\\ cone$",
    "scope": "M2 explicit refusal",
    "reference": "abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one roll covers every target'): one Reflex roll covers every target, so a per-type replacement effect has no roll of its own. only and except on a cone are filtered per target and run."
+  },
+  {
+   "id": "quick-contest-shapes",
+   "match": "^quick_contest\\ record(?:\\ on\\ \\{name\\})?$",
+   "scope": "input guard",
+   "reference": "Shapes abilities.py validation rejects before a fight: validate_quick_contest (abilities.py:838-843: only op, target other, an integer skill, modifier and resist_modifier, a resisting attribute from RESIST, and an effect list). A subject without the resisting attribute is a rule outcome, not this class: both engines reject 'quick contest needs the subject's <attribute>'."
   }
  ]
 }

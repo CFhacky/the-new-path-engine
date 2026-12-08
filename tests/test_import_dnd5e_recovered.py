@@ -103,7 +103,11 @@ class Parse(unittest.TestCase):
         self.assertEqual(multi["effects"][0]["offsets"], [0, 0])
         self.assertEqual(overlay["resistance"], {"fire": "immune"})
         self.assertEqual(overlay["saves"]["fort"], 2 + 3 + 2)
-        self.assertEqual(gaps["needs primitive: recharge on roll"], 1)
+        # Roar (Recharge 5-6) is read as a d6 recharge; its prose effect is the gap.
+        roar = next(x for x in record["actions"] if x["name"] == "Roar")
+        self.assertEqual(roar["usage"], dict(type="recharge on roll", dice="1d6", min_value=5))
+        self.assertEqual(gaps["source: effect only in description"], 1)
+        self.assertNotIn("needs primitive: recharge on roll", gaps)
         self.assertEqual((gaps["special ability"], gaps["reaction"]), (1, 1))
         self.assertEqual(actor, dict(speed=30, reach=5))
         report = rec.creature_report(copy.deepcopy(BRUTE))

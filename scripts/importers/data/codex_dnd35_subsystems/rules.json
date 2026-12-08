@@ -1008,9 +1008,6 @@
   "sha256": "5cd90e8399641c81096b8ecac7affe8ca1be3c8c204b8a099fe50ad34e0c5e67"
  },
  "maneuver|Tome of Battle|Lingering Inferno": {
-  "omits": [
-   "2d6 fire at the start of its turn for 3 rounds"
-  ],
   "params": [
    "attack",
    "bonus",
@@ -1026,6 +1023,16 @@
      "critical": "{critical}",
      "dice": "{dice}",
      "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "group": "lingering inferno",
+       "kind": "fire",
+       "op": "dot",
+       "rounds": 3,
+       "target": "other",
+       "value": "2d6"
+      }
+     ],
      "op": "profile",
      "riders": [
       {

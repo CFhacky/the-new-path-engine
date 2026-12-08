@@ -51,9 +51,13 @@ class Table(unittest.TestCase):
                 self.assertIn(family, c.FAMILIES)
                 self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$")
                 self.assertTrue(("rule" in e) != ("gap" in e))
-                self.assertFalse(set(e) - {"sha256", "spell_level", "rule", "params", "gap", "choices"})
+                self.assertFalse(set(e) - {"sha256", "spell_level", "rule", "params", "gap", "choices",
+                                           "omitted"})
                 if "rule" in e:
                     self.assertLessEqual(set(e["params"]), set(c.PARAMS))
+                if "omitted" in e:
+                    self.assertIn("rule", e)
+                    self.assertTrue(all(isinstance(x, str) and len(x) < 80 for x in e["omitted"]))
 
     def test_no_source_text_is_committed(self):
         # The table carries rules and digests only: no long prose strings.
@@ -111,7 +115,8 @@ class Table(unittest.TestCase):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)
         self.assertFalse([g for g in gaps if g.startswith("rule does not compile")])
-        self.assertIn("needs primitive: persistent area of effect", gaps)
+        self.assertNotIn("needs primitive: persistent area of effect", gaps)
+        self.assertIn("needs primitive: area effect on entering creatures", gaps)
 
     def test_existing_adapters_keep_priority(self):
         # Rows D35E, PRC8, TemplePlus or the pinned SRD adapters convert are
@@ -204,6 +209,19 @@ class KernelParity(unittest.TestCase):
                 for pool in rule["cost"]:
                     sheet["pools"].setdefault(pool, {"max": 3, "reset": "day"})
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
+                if any(e["op"] == "summon" for e in rule["effects"]):
+                    # The duel declares no creature: both engines refuse the
+                    # casting (tests/test_summon_converters.py fights them).
+                    with self.subTest(row=k):
+                        state = duel(tmp, 0, label, receipt)
+                        state["tape"], state["cursor"] = [], 0
+                        with self.assertRaisesRegex(ValueError, "no declared creature to summon"):
+                            r.step(copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            with self.assertRaisesRegex(ValueError, "no declared creature to summon"):
+                                bridge.turn(copy.deepcopy(state), {"main": label})
+                    kinds[c.effect_kind(rule["effects"][0])] += 1
+                    continue
                 for seed in range(2):
                     with self.subTest(row=k, seed=seed):
                         log = self.same_turn(duel(tmp, seed, label, receipt), {"main": label}

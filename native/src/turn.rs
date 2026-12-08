@@ -73,6 +73,17 @@ const CREATURE_TYPES: &[&str] = &[
     "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
 ];
 const TYPE_FILTERS: [&str; 3] = ["only", "except", "by_type"];
+/// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
+const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
+const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
+
+/// abilities.gurps_success: (success, critical success) of a 3d6 roll
+/// against `target` (GURPS Basic Set 3e revised p. 45 and p. 86).
+fn gurps_success(total: i64, target: i64) -> (bool, bool) {
+    let success = total <= 4 || (total <= 16 && total <= target);
+    let critical = total <= 4 || (total == 5 && target >= 15) || (total == 6 && target >= 16);
+    (success, critical)
+}
 
 /// abilities.SUBTYPE: a lower-case snake name.
 fn subtype_name(v: &Value) -> bool {
@@ -183,6 +194,9 @@ const CARD_KEYS: &[&str] = &[
     "type",
     // abilities.validate_armour; read by the strike (location armour, pen, Primitive).
     "armour",
+    // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
+    // modifier changes (Strength and Toughness Bonus deltas).
+    "characteristics",
 ];
 const UNIT_KEYS: &[&str] = &[
     "prone",
@@ -205,6 +219,8 @@ const UNIT_KEYS: &[&str] = &[
     "left",
     "spent",
     "cool",
+    // abilities.recharge_after_use: recharge-on-roll abilities awaiting their roll.
+    "recharging",
     "mods",
     "swift_debt",
     "reactions",
@@ -221,8 +237,12 @@ const UNIT_KEYS: &[&str] = &[
     "assessed",
     "dodge_override",
     "ongoing",
+    // abilities.Turn.afflict: damage-over-time records.
+    "dots",
     // abilities.sync_con_hp: the HP offset an active Constitution change applied.
     "con_hp",
+    // abilities.sync_tb_dr: the DR offset an active Toughness Bonus change applied.
+    "tb_dr",
 ];
 const NATIVE_KEYS: [&str; 25] = [
     "name",
@@ -279,11 +299,13 @@ const PROFILE_KEYS: &[&str] = &[
     "pen",
     "primitive",
     "drop_lowest",
+    "sb_damage",
 ];
 /// abilities.KEYS the kernel turn reads. `requires` is a sheet-time
 /// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
+    "recharge",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
@@ -301,12 +323,12 @@ const RULE_TIMES: &[&str] = &[
 /// Also the saves, extra attacks, flight speed, phasing, sovereignty and
 /// the dodge, confirmation and reaction-silencing modifiers the strike
 /// reads; evasion only matters on area saves (refused) and trackless only
-/// to tracking.
+/// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set",
+    "int_set", "wis_set", "cha_set", "dr",
 ];
 /// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
 /// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's
@@ -337,7 +359,8 @@ const STACKING_BONUSES: &[&str] = &["untyped", "dodge", "penalty"];
 fn mod_stat(stat: &str) -> R<()> {
     let known = MOD_STATS.contains(&stat)
         || stat.strip_prefix("skill.").is_some_and(|n| n == "*" || SKILL_NAMES.contains(&n))
-        || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a));
+        || stat.strip_prefix("check.").is_some_and(|a| a == "*" || CHECK_ABILITIES.contains(&a))
+        || characteristic_of(stat).is_some();
     if known { Ok(()) } else { unsupported(format!("modifier stat {stat}")) }
 }
 /// abilities.ABILITIES: scores an ability modifier changes.
@@ -426,7 +449,52 @@ fn check_ability_mod(card: &Value, stat: &str) -> R<()> {
             card_hd(card)?;
         }
     }
+    if let Some(k) = characteristic_of(stat) {
+        base_characteristic(card, k)?;
+    }
     Ok(())
+}
+/// abilities.CHARACTERISTICS: WFRP 2e / 40K Roleplay d100 characteristics.
+const CHARACTERISTICS: [&str; 8] = ["ws", "bs", "s", "t", "ag", "int", "wp", "fel"];
+/// abilities.MISSING_CHARACTERISTIC.
+const MISSING_CHARACTERISTIC: &str = "missing base characteristic";
+/// abilities.characteristic_of: the characteristic a "char.<k>",
+/// "char.sb" or "char.tb" stat changes.
+fn characteristic_of(stat: &str) -> Option<&str> {
+    match stat.strip_prefix("char.")? {
+        "sb" => Some("s"),
+        "tb" => Some("t"),
+        k => CHARACTERISTICS.contains(&k).then_some(k),
+    }
+}
+/// abilities.base_characteristic: never a default.
+fn base_characteristic(card: &Value, k: &str) -> R<i64> {
+    match card.get("characteristics").and_then(|c| c.get(k)) {
+        Some(v) if is_int(v) => Ok(v.as_i64().unwrap_or(0)),
+        _ => reject(MISSING_CHARACTERISTIC),
+    }
+}
+/// abilities.characteristic_bonus_delta: the change of the tens digit
+/// (vendor/deathwatch-foundry apostate-paragon.json:134) plus the changes
+/// to the bonus itself.
+fn characteristic_bonus_delta(card: &Value, mods: &Value, k: &str) -> R<i64> {
+    let rows = |stat: String| -> Vec<&Value> {
+        mods.as_array().into_iter().flatten().filter(|m| m["stat"] == json!(stat)).collect()
+    };
+    let value = rows(format!("char.{k}"));
+    let bonus = rows(format!("char.{k}b"));
+    if value.is_empty() && bonus.is_empty() {
+        return Ok(0);
+    }
+    let base = base_characteristic(card, k)?;
+    // abilities.characteristic_bonus_delta: neither the characteristic nor
+    // its bonus goes below 0.
+    let total = base + mod_total(value.into_iter());
+    let now = total.div_euclid(10) + mod_total(bonus.into_iter());
+    if total < 0 || now < 0 {
+        return reject("characteristic below 0");
+    }
+    Ok(now - base.div_euclid(10))
 }
 /// abilities.dex_ac_term (D35E entity.js:1991-2003).
 fn dex_ac_term(card: &Value, modifier: i64, denied: bool) -> i64 {
@@ -721,6 +789,30 @@ fn activity_kind(record: Option<&Value>) -> Option<&'static str> {
     Some(if speed != 0.0 && feet <= speed / 2.0 + 1e-9 { "half" } else { "full" })
 }
 
+/// One abilities.Turn.afflict record.
+fn dot_record(r: &Value) -> bool {
+    let Some(r) = r.as_object() else {
+        return false;
+    };
+    let ends_ok = r.get("ends").map_or(true, ending_save);
+    r.len() == 5 + usize::from(r.contains_key("ends"))
+        && r.get("source").is_some_and(Value::is_u64)
+        && r.get("group").and_then(Value::as_str).is_some_and(|g| !g.is_empty())
+        && r.get("value").is_some_and(|v| is_int(v) || v.is_string())
+        && r.get("kind").and_then(Value::as_str).is_some_and(|k| !k.is_empty())
+        && r.get("left").is_some_and(|l| l.is_null() || l.as_i64().is_some_and(|n| n > 0))
+        && ends_ok
+}
+
+/// A damage-over-time ending save: {"save": fort|ref|will, "dc": int}.
+fn ending_save(v: &Value) -> bool {
+    v.as_object().is_some_and(|o| {
+        o.len() == 2
+            && o.get("save").and_then(Value::as_str).is_some_and(|k| matches!(k, "fort" | "ref" | "will"))
+            && o.get("dc").is_some_and(is_int)
+    })
+}
+
 /// Python truthiness of a JSON value (None, False, 0, "", [] and {} are false).
 fn truthy(v: &Value) -> bool {
     match v {
@@ -1006,8 +1098,28 @@ fn finite_point(v: &Value) -> Option<P> {
 /// untyped; the kernel accepts whole numbers only.
 fn valid_zone(z: &Value) -> bool {
     let Some(m) = z.as_object() else { return false };
-    if !m.keys().all(|k| matches!(k.as_str(), "min" | "max" | "tags" | "start" | "end" | "radius")) {
+    if !m.keys().all(|k| matches!(k.as_str(), "min" | "max" | "tags" | "start" | "end" | "radius" | "owner" | "effects" | "pulse")) {
         return false;
+    }
+    // A persistent area (roster.Turn.area): its caster's index and the
+    // damage or modifiers it applies to each creature in it, on a sphere
+    // with a lifetime.
+    if m.contains_key("owner") || m.contains_key("effects") || m.contains_key("pulse") {
+        let effects_ok = m.get("effects").and_then(Value::as_array).is_some_and(|l| {
+            !l.is_empty()
+                && l.iter().all(|e| {
+                    e.get("target") == Some(&json!("other")) && matches!(e.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                })
+        });
+        if !(m.get("owner").is_some_and(|o| is_int(o) && o.as_u64().is_some())
+            && effects_ok
+            && m.contains_key("radius")
+            && m.contains_key("start")
+            && m.contains_key("end")
+            && m.get("pulse").map_or(true, |p| p == "occupant"))
+        {
+            return false;
+        }
     }
     let (Some(low), Some(high)) = (m.get("min").and_then(finite_point), m.get("max").and_then(finite_point)) else {
         return false;
@@ -1326,6 +1438,12 @@ impl Turn {
         // Scene geometry (terrain.validate), pinpoint memory and the actors
         // that keep their concealment.
         if !state.get("zones").map_or(true, |z| z.as_array().is_some_and(|z| z.iter().all(valid_zone))) {
+            return unsupported("zone record");
+        }
+        let actor_count = state["actors"].as_array().map_or(0, Vec::len) as u64;
+        if state.get("zones").and_then(Value::as_array).is_some_and(|z| {
+            z.iter().any(|z| z.get("owner").and_then(Value::as_u64).is_some_and(|o| o >= actor_count))
+        }) {
             return unsupported("zone record");
         }
         if !state.get("fixes").map_or(true, |f| {
@@ -1758,6 +1876,9 @@ impl Turn {
             if !unit.get("con_hp").map_or(true, Value::is_i64) {
                 return unsupported("Constitution HP offset");
             }
+            if !unit.get("tb_dr").map_or(true, Value::is_i64) {
+                return unsupported("Toughness Bonus DR offset");
+            }
             // roster.Turn.begin_effects: each sustained spell still running,
             // in the order it is resumed at the caster's turn start.
             if let Some(ongoing) = unit.get("ongoing") {
@@ -2115,6 +2236,11 @@ impl Turn {
             && card.get("dex_denial_loss").map_or(true, int_or_null)
             && card.get("stunned_dex_loss").map_or(true, is_int)
             && card.get("max_dex").map_or(true, is_int)
+            && card.get("characteristics").map_or(true, |c| {
+                c.as_object().is_some_and(|c| {
+                    c.iter().all(|(k, v)| CHARACTERISTICS.contains(&k.as_str()) && is_int(v) && v.as_i64().is_some_and(|v| v >= 0))
+                })
+            })
             && card.get("reactions").map_or(true, is_int)
             && card.get("per_swing_power_cap").map_or(true, int_or_null)
             && card.get("survival_pool").map_or(true, |p| p.as_str().is_some_and(|p| card["pools"].get(p).is_some()))
@@ -2231,6 +2357,18 @@ impl Turn {
             if !rule.get("cooldown").map_or(true, |c| is_int(c) && c.as_i64().is_some_and(|c| c >= 0)) {
                 return unsupported(format!("cooldown on {name}"));
             }
+            // abilities.validate_recharge: {"roll": dice, "min": n >= 1} or {"rounds": dice}.
+            let dice = |d: Option<&Value>| d.and_then(Value::as_str).is_some_and(|d| parse_dice(d).is_some());
+            let recharge_ok = rule.get("recharge").map_or(true, |r| {
+                r.as_object().is_some_and(|r| match r.len() {
+                    2 => dice(r.get("roll")) && r.get("min").is_some_and(|m| is_int(m) && m.as_i64().is_some_and(|m| m >= 1)),
+                    1 => dice(r.get("rounds")),
+                    _ => false,
+                })
+            });
+            if !recharge_ok || (rule.get("recharge").is_some() && rule.get("cooldown").is_some_and(|c| c != &json!(0))) {
+                return unsupported(format!("recharge on {name}"));
+            }
             if !rule.get("prepared").map_or(true, Value::is_boolean) {
                 return unsupported(format!("prepared on {name}"));
             }
@@ -2288,6 +2426,20 @@ impl Turn {
                     queue.extend(subs.iter().map(|s| (s, depth + 1)));
                     continue;
                 }
+                Some("quick_contest") => {
+                    // abilities.validate_quick_contest.
+                    let ok = e.keys().all(|k| QUICK_CONTEST_KEYS.contains(&k.as_str()))
+                        && e.get("target") == Some(&json!("other"))
+                        && e.get("skill").is_some_and(is_int)
+                        && e.get("modifier").map_or(true, is_int)
+                        && e.get("resist_modifier").map_or(true, is_int)
+                        && e.get("resist").and_then(Value::as_str).is_some_and(|r| RESIST.contains(&r));
+                    let Some(subs) = e.get("effects").and_then(Value::as_array).filter(|_| ok) else {
+                        return unsupported(format!("quick_contest record on {name}"));
+                    };
+                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
+                    continue;
+                }
                 Some("profile") => {}
                 // Turn::energy refuses a shape it does not resolve when it fires.
                 Some("energy") => continue,
@@ -2305,6 +2457,35 @@ impl Turn {
                     if e.keys().any(|k| k != "op" && k != "duration") {
                         return unsupported(format!("summon record on {name}"));
                     }
+                    continue;
+                }
+                // abilities.validate_area: a sphere, its rounds and origin, and
+                // the damage or modifiers it applies to each creature in it.
+                Some("area") => {
+                    let whole = |k: &str| e.get(k).is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1));
+                    let subs = e.get("effects").and_then(Value::as_array).filter(|l| {
+                        !l.is_empty()
+                            && l.iter().all(|x| {
+                                x.get("target") == Some(&json!("other"))
+                                    && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                                    && ["radius", "cone", "packets", "max_range", "reflect_tag"].iter().all(|k| x.get(*k).is_none())
+                            })
+                    });
+                    let ok = e.keys().all(|k| {
+                        matches!(k.as_str(), "op" | "target" | "radius" | "rounds" | "center" | "effects" | "tags" | "max_range" | "pulse")
+                    }) && whole("radius")
+                        && e.get("pulse").map_or(true, |p| p == "owner" || p == "occupant")
+                        && whole("rounds")
+                        && e.get("target") == Some(&json!("other"))
+                        && e.get("center").map_or(true, |c| c == "self" || c == "other")
+                        && e.get("max_range").map_or(true, |_| whole("max_range"))
+                        && e.get("tags").map_or(true, |t| {
+                            t.as_array().is_some_and(|t| t.iter().all(|x| x.as_str().is_some_and(|x| !x.is_empty())))
+                        });
+                    let Some(subs) = subs.filter(|_| ok) else {
+                        return unsupported(format!("area record on {name}"));
+                    };
+                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
                     continue;
                 }
                 // Every other op is resolved, or refused, by Turn::effect.
@@ -2380,6 +2561,9 @@ impl Turn {
                 || !e.get("multiplier").map_or(true, |m| m.as_i64().is_some_and(|m| m >= 1))
             {
                 return unsupported(format!("profile numbers on {name}"));
+            }
+            if !e.get("sb_damage").map_or(true, Value::is_boolean) {
+                return unsupported(format!("sb_damage on {name}"));
             }
             // abilities.validate_effect: ability_terms names the attack and
             // damage abilities, with whole damage halves.
@@ -2472,6 +2656,14 @@ impl Turn {
                 return unsupported("grapple hold");
             }
         }
+        // Damage over time (abilities.Turn.afflict): source, group, value,
+        // kind, rounds left (null until an ending save) and the ending save.
+        if let Some(dots) = u.get("dots") {
+            let ok = dots.as_array().is_some_and(|l| !l.is_empty() && l.iter().all(dot_record));
+            if !ok {
+                return unsupported("damage over time record");
+            }
+        }
         // Stunning Fist targets found immune: [target index, declaration name]
         // pairs, appended by the strike and read by the adaptive withhold.
         let pair = |p: &Value| p.as_array().is_some_and(|p| p.len() == 2 && p[0].is_u64() && p[1].is_string());
@@ -2513,6 +2705,9 @@ impl Turn {
         }
         if !u.get("cool").is_some_and(|c| c.as_object().is_some_and(|c| c.values().all(Value::is_i64))) {
             return unsupported("cooldowns");
+        }
+        if !u.get("recharging").map_or(true, |s| s.as_array().is_some_and(|s| s.iter().all(Value::is_string))) {
+            return unsupported("recharging abilities");
         }
         if !u.get("left").is_some_and(|l| l.as_object().is_some_and(|l| l.values().all(is_int))) {
             return unsupported("pool balances");
@@ -2807,6 +3002,11 @@ impl Turn {
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
         mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
     }
+    /// abilities.Turn.dr: the card's DR plus k's active "dr" modifiers. A
+    /// modifier's dr_bypass label is not read.
+    fn dr(&self, k: usize) -> i64 {
+        self.ni(k, "dr") + self.mod_sum(k, "dr")
+    }
     /// abilities.Turn.skill_mod: modifiers to one skill and to every skill.
     fn skill_mod(&self, k: usize, name: &str) -> i64 {
         self.mod_sum(k, &format!("skill.{name}")) + self.mod_sum(k, "skill.*")
@@ -2851,8 +3051,48 @@ impl Turn {
         let now = score_modifier(effective_score(card, mods, k)?);
         Ok(ability_damage(now, halves) - ability_damage(base, halves))
     }
-    /// abilities.sync_con_hp (D35E entity.js:2008-2014).
+    /// abilities.Turn.characteristic_damage: the Strength Bonus delta a
+    /// profile with sb_damage takes.
+    fn characteristic_damage(&self, i: usize, e: &Value) -> R<i64> {
+        let mods = &self.s["units"][i]["mods"];
+        let modified = mods.as_array().into_iter().flatten().any(|m| m["stat"] == json!("char.s") || m["stat"] == json!("char.sb"));
+        if !modified {
+            return Ok(0);
+        }
+        let Some(adds) = e.get("sb_damage") else {
+            return reject("missing damage characteristic");
+        };
+        if truthy(adds) { characteristic_bonus_delta(&self.sheets[i]["card"], mods, "s") } else { Ok(0) }
+    }
+    /// abilities.Turn.sync_scores: sync_con_hp, then sync_tb_dr.
     fn sync_scores(&mut self, k: usize) -> R<()> {
+        self.sync_con_hp(k)?;
+        self.sync_tb_dr(k)
+    }
+    /// abilities.sync_tb_dr: a Toughness Bonus change moves DR.
+    fn sync_tb_dr(&mut self, k: usize) -> R<()> {
+        let want = characteristic_bonus_delta(&self.sheets[k]["card"], &self.s["units"][k]["mods"], "t")?;
+        let have = self.s["units"][k].get("tb_dr").and_then(Value::as_i64).unwrap_or(0);
+        let diff = want - have;
+        if diff == 0 {
+            return Ok(());
+        }
+        let dr = self.ni(k, "dr") + diff;
+        if dr < 0 {
+            return reject("damage reduction below 0");
+        }
+        self.set_nat(k, "dr", json!(dr));
+        if let Some(u) = self.s["units"][k].as_object_mut() {
+            if want != 0 {
+                u.insert("tb_dr".into(), json!(want));
+            } else {
+                u.remove("tb_dr");
+            }
+        }
+        Ok(())
+    }
+    /// abilities.sync_con_hp (D35E entity.js:2008-2014).
+    fn sync_con_hp(&mut self, k: usize) -> R<()> {
         let want = con_hp(&self.sheets[k]["card"], &self.s["units"][k]["mods"])?;
         let have = self.s["units"][k].get("con_hp").and_then(Value::as_i64).unwrap_or(0);
         let diff = want - have;
@@ -3772,6 +4012,25 @@ impl Turn {
         for (name, n) in names.into_iter().zip(up["pools"].as_array().cloned().unwrap_or_default()) {
             self.set_left(i, &name, n);
         }
+        // abilities.recharge_rolls: one roll per empty recharge-on-roll ability.
+        let waiting: Vec<String> = self.s["units"][i].get("recharging").and_then(Value::as_array)
+            .map(|l| l.iter().filter_map(Value::as_str).map(String::from).collect()).unwrap_or_default();
+        for name in waiting {
+            let r = self.sheets[i]["rules"][name.as_str()]["recharge"].clone();
+            let (Some(dice), Some(min)) = (r["roll"].as_str(), r["min"].as_i64()) else {
+                return unsupported("recharging abilities");
+            };
+            let value = self.roll(dice)?;
+            let recharged = value >= min;
+            self.event(json!({"actor": i, "recharge": name, "roll": value, "recharged": recharged}));
+            if recharged {
+                if let Some(list) = self.s["units"][i]["recharging"].as_array_mut() {
+                    if let Some(p) = list.iter().position(|x| x == &json!(name)) {
+                        list.remove(p);
+                    }
+                }
+            }
+        }
         let skipped = self.begin_own_turn(i)? || self.disabled(i) || self.mod_sum(i, "forgo_turn") != 0;
         if skipped && self.trace {
             let mut causes: Vec<String> =
@@ -3901,6 +4160,27 @@ impl Turn {
             started.2 = added;
         }
         self.target = None;
+        // roster.Turn.start_effects: each persistent area this actor laid in
+        // an earlier round and that lasts into this one acts again, and each
+        // "occupant" area of a present enemy that lasts this round acts on
+        // this actor if it is inside, in the order they were laid.
+        let round = self.round;
+        let count = self.s.get("zones").and_then(Value::as_array).map_or(0, Vec::len);
+        for index in 0..count {
+            let zone = &self.s["zones"][index];
+            let Some(owner) = zone.get("owner").and_then(Value::as_u64).map(|o| o as usize) else {
+                continue;
+            };
+            let start = zone["start"].as_i64().unwrap_or(1);
+            let end = zone["end"].as_i64().unwrap_or(i64::MAX);
+            if zone.get("pulse") == Some(&json!("occupant")) {
+                if owner != i && self.present(owner) && start <= round && round <= end {
+                    self.area_tick(owner, index, Some(i))?;
+                }
+            } else if owner == i && start < round && round <= end {
+                self.area_tick(i, index, None)?;
+            }
+        }
         // A held grapple pulses at the holder's turn start, or ends.
         if let Some(hold) = self.s["units"][i].get("holding").cloned() {
             let target = hold["target"].as_u64().map(|t| t as usize).filter(|&t| t < self.ids.len());
@@ -3914,6 +4194,7 @@ impl Turn {
                 self.effect(i, &hold["pulse"])?;
             }
         }
+        self.dot_tick(i)?;
         if !skipped && !self.done() {
             let spent_main = self.prepare_action(&mut plan)?;
             let spent_main = self.transition(&plan, spent_main)?;
@@ -5418,7 +5699,7 @@ impl Turn {
             }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
-                Some("energy")
+                Some("energy" | "area")
                     if e.get("max_range").is_some()
                         && (max_range.is_some_and(|m| distance > m) || !self.clear(&at, &there, &["solid", "barrier"])) =>
                 {
@@ -5557,7 +5838,9 @@ impl Turn {
         // abilities.availability_blocker: spent, cooling down, short of a
         // pool, or (lock_prepared) short of the card's reactions.
         let costs = self.costs(k, name);
-        let spent = self.s["units"][k]["spent"].as_array().is_some_and(|s| s.contains(&json!(name)));
+        // A recharge-on-roll ability waiting for its roll counts as spent.
+        let spent = self.s["units"][k]["spent"].as_array().is_some_and(|s| s.contains(&json!(name)))
+            || self.s["units"][k].get("recharging").and_then(Value::as_array).is_some_and(|s| s.contains(&json!(name)));
         let cooldown = self.s["units"][k]["cool"].get(name).and_then(Value::as_i64).unwrap_or(0);
         let required = if flag("lock_prepared") {
             self.sheets[k]["card"].get("reactions").cloned().unwrap_or(json!(1))
@@ -5996,6 +6279,21 @@ impl Turn {
                 self.s["units"][k]["cool"][name.as_str()] = out[2].clone();
             }
         }
+        // abilities.recharge_after_use: roll a 3.5 lock, or empty a 5e recharge.
+        if let Some(r) = rule.get("recharge").cloned() {
+            if let Some(rounds) = r.get("rounds").and_then(Value::as_str) {
+                let n = self.roll(rounds)?;
+                let turns = self.s["units"][k]["turns"].as_i64().unwrap_or(0);
+                self.s["units"][k]["cool"][name.as_str()] = json!(turns + n);
+                self.event(json!({"actor": k, "recharge": name, "rounds": n}));
+            } else {
+                let Some(u) = self.s["units"][k].as_object_mut() else { return unsupported("unit record") };
+                match u.entry("recharging").or_insert_with(|| json!([])).as_array_mut() {
+                    Some(list) => list.push(json!(name)),
+                    None => return unsupported("recharging abilities"),
+                }
+            }
+        }
         if rule.get("lock_prepared") == Some(&json!(true)) {
             self.lock = true;
         }
@@ -6079,6 +6377,13 @@ impl Turn {
         } else {
             k
         };
+        self.lay_zone(k, centre, field, None).map(|_| ())
+    }
+
+    /// roster.Turn.lay_zone: a field's zone on creature `centre` from this
+    /// round for the field's rounds; `extra` adds a persistent area's owner
+    /// and effects. Returns the zone's index.
+    fn lay_zone(&mut self, k: usize, centre: usize, field: &Value, extra: Option<Value>) -> R<usize> {
         let at = self.s["actors"][centre]["position"].as_array().cloned().unwrap_or_default();
         let half = field["half"].as_array().cloned().unwrap_or_default();
         // Python arithmetic: int with int stays int, else float.
@@ -6098,14 +6403,21 @@ impl Turn {
         if let Some(radius) = field.get("radius") {
             zone["radius"] = radius.clone();
         }
+        if let Some(Value::Object(extra)) = extra {
+            for (key, v) in extra {
+                zone[key.as_str()] = v;
+            }
+        }
         // terrain.validate: the reference raises on a zone it cannot use.
         if !valid_zone(&zone) {
             return unsupported("field zone");
         }
         let zones = self.s.as_object_mut().expect("validated state").entry("zones").or_insert_with(|| json!([]));
-        zones.as_array_mut().expect("validated zones").push(zone.clone());
+        let list = zones.as_array_mut().expect("validated zones");
+        list.push(zone.clone());
+        let index = list.len() - 1;
         self.event(json!({"actor": k, "created": zone}));
-        Ok(())
+        Ok(index)
     }
 
     /// abilities.Turn.effect: the target, immunity, the value, then the op.
@@ -6141,7 +6453,86 @@ impl Turn {
         if op == "energy" && e.get("radius").is_some() {
             return self.burst(i, e);
         }
+        if op == "area" {
+            return self.area(i, e);
+        }
         self.base_effect(i, e, &op)
+    }
+
+    /// roster.Turn.area: a persistent area of effect laid as a zone where it
+    /// is cast (on the caster, or on its target with center "other") for its
+    /// rounds, then applied at once to each enemy inside it.
+    fn area(&mut self, i: usize, e: &Value) -> R<()> {
+        let at = if e.get("center") == Some(&json!("other")) {
+            match self.other(i) {
+                Some(j) => j,
+                None => return unsupported("area without a target"),
+            }
+        } else {
+            i
+        };
+        let radius = e["radius"].clone();
+        let field = json!({"half": [radius.clone(), radius.clone(), radius.clone()], "rounds": e["rounds"].clone(),
+                           "tags": e.get("tags").cloned().unwrap_or(json!([])), "radius": radius});
+        // The kernel's maps are sorted: the reference stores the effects in
+        // that key order.
+        let occupant = e.get("pulse") == Some(&json!("occupant"));
+        let mut extra = json!({"owner": i, "effects": e["effects"].clone()});
+        if occupant {
+            extra["pulse"] = json!("occupant");
+        }
+        let index = self.lay_zone(i, at, &field, Some(extra))?;
+        if occupant {
+            return Ok(());
+        }
+        self.area_tick(i, index, None)
+    }
+
+    /// roster.Turn.area_tick: each enemy of the owner inside the area with a
+    /// clear line from its centre, nearest first, takes each of its effects;
+    /// with `only` (an occupant's turn start) just that creature, and nothing
+    /// is recorded when it is not inside.
+    fn area_tick(&mut self, i: usize, index: usize, only: Option<usize>) -> R<()> {
+        let zone = self.s["zones"][index].clone();
+        let (Some(low), Some(high), Some(radius)) = (coords(&zone["min"]), coords(&zone["max"]), zone["radius"].as_f64()) else {
+            return unsupported("area zone");
+        };
+        let center: P = [(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0];
+        let centre_at = json!([center[0], center[1], center[2]]);
+        let mut targets: Vec<usize> = self
+            .enemies(i)
+            .into_iter()
+            .filter(|&j| {
+                only.map_or(true, |o| o == j)
+                    && dist(center, self.pos(j)) <= radius
+                    && self.clear(&centre_at, &self.s["actors"][j]["position"], &["solid", "barrier"])
+            })
+            .collect();
+        if only.is_some() && targets.is_empty() {
+            return Ok(());
+        }
+        // Python's sort is stable, as is sort_by.
+        targets.sort_by(|a, b| {
+            dist(center, self.pos(*a)).partial_cmp(&dist(center, self.pos(*b))).unwrap_or(std::cmp::Ordering::Equal)
+        });
+        let ids: Vec<Value> = targets.iter().map(|&j| self.s["actors"][j]["id"].clone()).collect();
+        self.event(json!({"actor": i, "area": index, "targets": ids}));
+        let effects = zone["effects"].as_array().cloned().unwrap_or_default();
+        let old = self.pair;
+        for j in targets {
+            for e in &effects {
+                if self.present(j) {
+                    self.pair = Some((i, j));
+                    let result = self.effect(i, e);
+                    if result.is_err() {
+                        self.pair = old;
+                        return result;
+                    }
+                }
+            }
+        }
+        self.pair = old;
+        Ok(())
     }
 
     /// roster.Turn.effect for a radius: every enemy within it, the primary
@@ -6242,6 +6633,67 @@ impl Turn {
             }
         }
         self.pair = old;
+        Ok(())
+    }
+
+    /// abilities.Turn.quick_contest: a GURPS resisted spell (Basic Set 3e
+    /// revised p. 150-151): the caster's roll, capped over 16 at 16 or the
+    /// resistance (for every subject: the turn has no living flag), then the subject's resistance roll unless the caster failed
+    /// or rolled a critical success; the subject resists when it makes the
+    /// roll by at least the caster's margin (ties to the subject, p. 87).
+    fn quick_contest(&mut self, i: usize, j: usize, e: &Value) -> R<()> {
+        let number = |k: &str| match e.get(k) {
+            None => Some(0),
+            Some(v) if is_int(v) => v.as_i64(),
+            Some(_) => None,
+        };
+        let skill = e.get("skill").filter(|v| is_int(v)).and_then(Value::as_i64);
+        let key = e.get("resist").and_then(Value::as_str).filter(|r| RESIST.contains(r)).map(str::to_string);
+        let subs = e.get("effects").and_then(Value::as_array).cloned();
+        let (Some(skill), Some(modifier), Some(offset), Some(key), Some(subs)) =
+            (skill, number("modifier"), number("resist_modifier"), key, subs)
+        else {
+            return unsupported("quick_contest record");
+        };
+        let attrs = &self.sheets[j]["card"]["native_attributes"];
+        let score = match attrs.get(key.as_str()) {
+            None if key == "will" => attrs.get("iq"),
+            found => found,
+        };
+        let Some(score) = score.filter(|v| is_int(v)).and_then(Value::as_i64) else {
+            return reject(format!("quick contest needs the subject's {}", key.to_uppercase()));
+        };
+        let skill_total = skill + modifier;
+        let resistance = score + offset;
+        let target = skill_total.min(resistance.max(16));
+        let rolls = [self.die(6)?, self.die(6)?, self.die(6)?];
+        let total: i64 = rolls.iter().sum();
+        let (success, critical) = gurps_success(total, target);
+        let mut event = json!({"actor": i, "target": j, "quick_contest": key, "skill": target, "rolls": rolls,
+                               "margin": target - total});
+        if target != skill_total {
+            event["capped_from"] = json!(skill_total);
+        }
+        let result = if !success {
+            "failed"
+        } else if critical {
+            "critical"
+        } else {
+            let against = [self.die(6)?, self.die(6)?, self.die(6)?];
+            let opposed: i64 = against.iter().sum();
+            let resisted = gurps_success(opposed, resistance).0 && resistance - opposed >= target - total;
+            event["resistance"] = json!(resistance);
+            event["resist_rolls"] = json!(against);
+            event["resist_margin"] = json!(resistance - opposed);
+            if resisted { "resisted" } else { "overcome" }
+        };
+        event["result"] = json!(result);
+        self.event(event);
+        if matches!(result, "critical" | "overcome") {
+            for sub in &subs {
+                self.effect(i, sub)?;
+            }
+        }
         Ok(())
     }
 
@@ -6394,6 +6846,7 @@ impl Turn {
                 }
                 return Ok(());
             }
+            "quick_contest" => return self.quick_contest(i, j, e),
             "hold" | "trip" => {
                 let turns = self.s["units"][i]["turns"].as_i64().unwrap_or(0);
                 if op == "hold"
@@ -6505,6 +6958,9 @@ impl Turn {
                 self.save(j, kind, dc, &contexts)?
             }
         };
+        if op == "dot" {
+            return self.afflict(i, j, e, saved);
+        }
         if op == "adapt" {
             // abilities.Turn.effect: the actor reads the foe when the foe's
             // save succeeds; repeated reads stack.
@@ -6578,7 +7034,7 @@ impl Turn {
                 if kind == "physical" {
                     let armor = self.op(
                         "armor_damage",
-                        json!({"raw": value, "dr": self.ni(j, "dr"), "ignores_armor": false, "multiplier": 1}),
+                        json!({"raw": value, "dr": self.dr(j), "ignores_armor": false, "multiplier": 1}),
                     )?;
                     value = armor["final"].as_i64().unwrap_or(0);
                 }
@@ -6856,6 +7312,118 @@ impl Turn {
             return self.warblade_bonus(i, "Battle Cunning");
         }
         0
+    }
+
+    /// abilities.Turn.afflict: damage over time on j. A successful save
+    /// negates it or leaves saved_rounds; one record per group.
+    fn afflict(&mut self, i: usize, j: usize, e: &Value, saved: bool) -> R<()> {
+        let rounds = match e.get("rounds") {
+            None => Value::Null,
+            Some(n) if n.as_i64().is_some_and(|n| n >= 0) => n.clone(),
+            Some(_) => return unsupported("damage over time rounds"),
+        };
+        let ends = e.get("ends").cloned();
+        let value = e.get("value").cloned().unwrap_or(Value::Null);
+        let kind = e.get("kind").cloned().unwrap_or(Value::Null);
+        let group = e.get("group").cloned().unwrap_or(json!("dot"));
+        let now = e.get("now").cloned().unwrap_or(json!(false));
+        if !(is_int(&value) || value.is_string())
+            || !kind.as_str().is_some_and(|k| !k.is_empty())
+            || !group.as_str().is_some_and(|g| !g.is_empty())
+            || !now.is_boolean()
+            || (rounds.is_null() && ends.is_none())
+            || ends.as_ref().is_some_and(|x| !ending_save(x))
+            || e.get("saved_rounds").is_some_and(|n| n.as_i64().is_none())
+        {
+            return unsupported("damage over time effect");
+        }
+        let rounds = if saved {
+            match e.get("saved_rounds") {
+                None => return Ok(()),
+                Some(n) => n.clone(),
+            }
+        } else {
+            rounds
+        };
+        let mut record = json!({"source": i, "group": group, "value": value, "kind": kind, "left": rounds});
+        if let Some(x) = ends {
+            record["ends"] = x;
+        }
+        let unit = self.s["units"][j].as_object_mut().expect("validated unit");
+        let mut dots: Vec<Value> = unit
+            .remove("dots")
+            .and_then(|d| d.as_array().cloned())
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|r| r["group"] != group)
+            .collect();
+        if rounds.is_null() || rounds.as_i64().is_some_and(|n| n > 0) {
+            dots.push(record);
+        }
+        if !dots.is_empty() {
+            unit.insert("dots".into(), Value::Array(dots));
+        }
+        self.event(json!({"actor": i, "target": j, "effect": "dot", "group": group, "rounds": rounds}));
+        if now == json!(true) {
+            self.effect(i, &json!({"op": "energy", "target": "other", "value": value, "kind": kind}))?;
+        }
+        Ok(())
+    }
+
+    /// abilities.Turn.dot_tick: at the start of j's turn each record rolls
+    /// its ending save, then deals its packet as the source's energy and
+    /// counts down, source and target paired (roster.Turn.paired).
+    fn dot_tick(&mut self, j: usize) -> R<()> {
+        let dots = self.s["units"][j].as_object_mut().and_then(|u| u.remove("dots"));
+        let mut keep = Vec::new();
+        for record in dots.and_then(|d| d.as_array().cloned()).unwrap_or_default() {
+            if self.done() || !self.present(j) {
+                keep.push(record);
+                continue;
+            }
+            let source = record["source"].as_u64().map(|s| s as usize).filter(|&s| s < self.ids.len());
+            let Some(source) = source else {
+                return unsupported("damage over time source");
+            };
+            let old = self.pair;
+            self.pair = Some((source, j));
+            if let Some(ends) = record.get("ends") {
+                let kind = ends["save"].as_str().unwrap_or("").to_string();
+                let dc = ends["dc"].as_i64().unwrap_or(0);
+                let ended = self.save(j, &kind, dc, &[]);
+                match ended {
+                    Err(err) => {
+                        self.pair = old;
+                        return Err(err);
+                    }
+                    Ok(true) => {
+                        self.pair = old;
+                        self.event(json!({"actor": j, "dot_ended": record["group"]}));
+                        continue;
+                    }
+                    Ok(false) => {}
+                }
+            }
+            let left = record["left"].as_i64().map(|n| n - 1);
+            self.event(json!({"actor": j, "dot": record["group"], "source": source, "left": left}));
+            let packet = json!({"op": "energy", "target": "other", "value": record["value"], "kind": record["kind"]});
+            let dealt = self.effect(source, &packet);
+            self.pair = old;
+            dealt?;
+            if left.map_or(true, |n| n > 0) {
+                let mut next = record.clone();
+                next["left"] = json!(left);
+                keep.push(next);
+            }
+        }
+        let unit = self.s["units"][j].as_object_mut().expect("validated unit");
+        if let Some(added) = unit.remove("dots").and_then(|d| d.as_array().cloned()) {
+            keep.extend(added);
+        }
+        if !keep.is_empty() {
+            unit.insert("dots".into(), Value::Array(keep));
+        }
+        Ok(())
     }
 
     /// abilities.Turn.save: the pre-save window, a substitute, the d20 with
@@ -7351,7 +7919,7 @@ impl Turn {
         };
         let expertise = self.s["units"][i].get("expertise").and_then(Value::as_i64).unwrap_or(0);
         let accuracy = e["accuracy"].as_i64().unwrap_or(0);
-        let strength_damage = if substituted { 0 } else { self.ability_damage(i, e)? };
+        let strength_damage = if substituted { 0 } else { self.ability_damage(i, e)? + self.characteristic_damage(i, e)? };
         let ability_attack = self.ability_attack(i, e)?;
         let bonus = e.get("_cleave_bonus").and_then(Value::as_i64).unwrap_or(
             close + accuracy - exchange - expertise + delta + self.mod_sum(i, "accuracy") + ability_attack - penalty
@@ -7696,7 +8264,7 @@ impl Turn {
             // Points at the hit (a d100 location when they differ by
             // location), after Primitive and Penetration, replace the body's
             // points in this strike's DR.
-            let mut dr = self.ni(j, "dr");
+            let mut dr = self.dr(j);
             if !ignores_armor {
                 if let Some(armour) = self.sheets[j]["card"].get("armour").cloned() {
                     let points = armour["points"].clone();

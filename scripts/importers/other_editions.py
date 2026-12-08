@@ -172,7 +172,6 @@ TARGET_GAPS = (
     ("COMBAT.TOHIT.", "attack modifier limited to melee or ranged"),
     ("COMBAT.AC.", "AC modifier limited by attack type"),
     ("COMBAT.DAMAGE.", "damage modifier limited by attack type"),
-    ("DR.", "damage reduction"),
     ("HP", "hit point or miscellaneous modifier"),
     ("CASTERLEVEL", "caster level modifier"),
     ("SPELLRES", "spell resistance modifier"),
@@ -273,6 +272,20 @@ def item_effects(record, group):
         if type(amount) is not int:
             raise Unsupported("fractional or formula modifier", str(value))
         bonus = bonus_type(mod.get("bonus_type"))
+        if mod["target"].startswith("DR."):
+            # "DR.<bypass>" grants damage reduction N/<bypass>: a "dr"
+            # modifier (abilities DR_MOD) for the encounter. The bypass is
+            # kept verbatim as the label the engine does not read (owner
+            # ruling on 3.5 DR bypass pending).
+            if bonus is not None or amount < 0:
+                raise Unsupported("damage reduction", mod["target"])
+            effect = dict(op="mod", stat="dr", value=amount, until="encounter",
+                          group=f"{group}.dr")
+            bypass = mod["target"][len("DR."):].strip()
+            if bypass not in ("", "-", "—"):
+                effect["dr_bypass"] = bypass
+            effects.append(effect)
+            continue
         for stat in _stats(mod["target"]):
             same = sum(1 for e in effects if e["stat"] == stat)
             effect = dict(op="mod", stat=stat, value=amount, until="encounter",
