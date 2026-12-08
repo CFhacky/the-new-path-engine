@@ -139,6 +139,11 @@ SPECS = {
     MIC + "Rhino Elixir": dict(omit=["melee damage bonus and charge benefits (damage modifier "
                                      "limited by attack type)"]),
     MIC + "Cloak Of Battle": dict(omit=["disarm attempt by the cloak"]),
+    # Codex rows whose text runs several items together: the reader's bonus
+    # belongs to a neighbouring item.
+    MIC + "Hand Of The Oak Father Hat Of Anonymity Headband Of Conscious Effort": dict(
+        worn=False, gap="source: row merges several items"),
+    MIC + "Tabard Of The Great Crusade": dict(worn=False, gap="source: row merges several items"),
     MIC + "Brute Ring": dict(worn=False, gap="needs primitive: bull rush check modifier"),
     MIC + "Crystal Mask Of Languages": dict(worn=False, gap="source: no combat effect"),
     MIC + "Hair Shirt Of Suffering": dict(omit=["the rest of the shirt's effect"]),
@@ -163,7 +168,10 @@ SPECS = {
               "spiked shield bash"]),
     DMG + "Flame Tongue": dict(powers={"Fiery Ray": touch("4d6", "fire", uses=1, ranged=30)}),
     DMG + "Frost Brand": dict(weapon=dict(properties=["frost"]),
-                              omit=["absorbs fire damage and extinguishes fires"]),
+                              omit=["absorbs fire damage and extinguishes fires",
+                                    "dispels lasting fire spells (dispel check)"]),
+    AEG + "Desert’s Heart": dict(weapon=False, gap="needs primitive: energy immunity and vulnerability on the wielder"),
+    AEG + "Everburning Chain": dict(weapon=False, gap="needs primitive: area attack swept from a weapon"),
     DMG + "Javelin of Lightning": dict(weapon=False, gap=LINE),
     DMG + "Sword of the Planes": dict(weapon=dict(enhancement=1),
                                       omit=["higher enhancement on other planes"]),

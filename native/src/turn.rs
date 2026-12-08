@@ -301,7 +301,7 @@ const MOD_STATS: &[&str] = &[
     "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set",
+    "int_set", "wis_set", "cha_set", "initiative",
 ];
 /// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
 /// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's

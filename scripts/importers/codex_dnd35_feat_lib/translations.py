@@ -223,11 +223,9 @@ for key in ("epic_feat|Epic Level Handbook|Epic Dodge", "feat|Complete_Adventure
 # ---------------------------------------------------------------- hand gaps
 # Rows read and judged not to convert, with the specific missing piece.
 G = {
-    "feat|SRD 3.5|Improved Initiative": "needs primitive: initiative modifier",
     "feat|SRD 3.5|Toughness": "needs primitive: hit point modifier",
     "epic_feat|Epic Level Handbook|Epic Toughness": "needs primitive: hit point modifier",
     "feat|Complete_Warrior|Epic Toughness": "needs primitive: hit point modifier",
-    "epic_feat|Epic Level Handbook|Superior Initiative": "needs primitive: initiative modifier",
     "feat|SRD 3.5|Mobility": "needs primitive: AC against attacks of opportunity only",
     "feat|SRD 3.5|Point Blank Shot": "engine built-in: profile point_blank flag",
     "feat|SRD 3.5|Precise Shot": "engine built-in: profile precise_shot flag",
@@ -359,3 +357,72 @@ G.update({
     "feat|Complete_Arcane|TWIN SPELL": "needs primitive: one roll applied to both instances of a spell",
     "feat|Expanded_Psionics_Handbook|TWIN POWER": "needs primitive: one roll applied to both instances of a power",
 })
+
+
+# ---------------------------------------------------------------- skills
+# Skill modifiers (abilities "skill.<name>", PR #245): the turn reads them
+# where it rolls the skill (Concentration, Tumble, Listen, Move Silently ...);
+# the others are carried for checks the engine does not roll yet.
+def skills(name, value, *names, bonus=None, **extra):
+    effects = []
+    for skill in names:
+        e = dict(op="mod", stat="skill." + skill, value=value,
+                 group=f"codex.{_slug(name)}.{skill}", until="encounter")
+        if bonus:
+            e["bonus"] = bonus
+        effects.append(e)
+    return dict(kind="modifier", rule=dict(time="initial", effects=effects), **extra)
+
+
+for name, pair in {
+    "Agile": ("balance", "escape_artist"), "Alertness": ("listen", "spot"),
+    "Deceitful": ("disguise", "forgery"), "Deft Hands": ("sleight_of_hand", "use_rope"),
+    "Diligent": ("appraise", "decipher_script"), "Investigator": ("gather_information", "search"),
+    "Magical Aptitude": ("spellcraft", "use_magic_device"), "Negotiator": ("diplomacy", "sense_motive"),
+    "Nimble Fingers": ("disable_device", "open_lock"), "Persuasive": ("bluff", "intimidate"),
+    "Self-Sufficient": ("heal", "survival"),
+}.items():
+    add(f"feat|SRD 3.5|{name}", skills(name, 2, *pair))
+add("feat|Expanded_Psionics_Handbook|AUTONOMOUS",
+    skills("Autonomous", 2, "autohypnosis", "knowledge_psionics"))
+add("feat|Expanded_Psionics_Handbook|PSIONIC AFFINITY",
+    skills("Psionic Affinity", 2, "psicraft", "use_psionic_device"))
+add("feat|Complete_Adventurer|Epic Reputation",
+    skills("Epic Reputation", 4, "bluff", "diplomacy", "gather_information", "intimidate", "perform"))
+add("feat|Dragon_Magic|INITIATE OF LENDYS",
+    skills("Initiate of Lendys", 1, "gather_information", "sense_motive", bonus="competence",
+           omits="the class skills it adds (a sheet total)"))
+
+
+def chosen_skill(name, value):
+    return dict(kind="modifier",
+                rule=dict(time="initial", effects=[dict(
+                    op="mod", stat="$skill_stat", value=value, group=f"codex.{_slug(name)}",
+                    until="encounter")]),
+                params=["skill"], sample={"skill": "concentration"})
+
+
+add("feat|SRD 3.5|Skill Focus", chosen_skill("Skill Focus", 3))
+add("feat|Complete_Adventurer|Epic Skill Focus", chosen_skill("Epic Skill Focus", 10))
+add("epic_feat|Epic Level Handbook|Epic Skill Focus", chosen_skill("Epic Skill Focus", 10))
+KNOWLEDGE = ("knowledge_arcana", "knowledge_dungeoneering", "knowledge_engineering",
+             "knowledge_geography", "knowledge_history", "knowledge_local", "knowledge_nature",
+             "knowledge_nobility", "knowledge_planes", "knowledge_psionics", "knowledge_religion")
+add("feat|Dragon_Magic|DRACONIC KNOWLEDGE",
+    dict(kind="modifier",
+         rule=dict(time="initial", effects=[
+             dict(op="mod", stat="skill." + k, value="$draconic_feats",
+                  group=f"codex.draconic_knowledge.{k}", until="encounter") for k in KNOWLEDGE]),
+         params=["draconic_feats"], sample={"draconic_feats": 2},
+         omits="Knowledge as a class skill (a sheet total)"))
+
+
+# ---------------------------------------------------------------- initiative
+# "initiative" modifiers are read once, when the encounter rolls initiative.
+add("feat|SRD 3.5|Improved Initiative", modifier("Improved Initiative", ("initiative", 4)))
+add("epic_feat|Epic Level Handbook|Superior Initiative",
+    modifier("Superior Initiative", ("initiative", 8),
+             omits="it does not stack with Improved Initiative: opt in one of the two"))
+add("feat|Complete_Adventurer|QUICK RECONNOITER",
+    modifier("Quick Reconnoiter", ("initiative", 2),
+             omits="one Spot and one Listen check each round as a free action"))

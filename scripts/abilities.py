@@ -305,6 +305,9 @@ MODS = {
     "skip",
     "phase",
     "extra",
+    # Initiative modifiers (Improved Initiative): read once, when the
+    # encounter rolls initiative (initiative()); initial effects only.
+    "initiative",
 }
 # Skill and ability-check modifiers: {op: "mod", stat: S, value: N} where S is
 # "skill.<name>", "skill.*" (every skill), "check.<ability>" or "check.*" (every
@@ -2042,8 +2045,10 @@ def unit(report):
 
 def initiative(report, unit):
     """The card's fused initiative plus an initial Dexterity change (D35E
-    entity.js:3051: init.total += modDiffs.dex)."""
-    return report["card"]["initiative"] + ability_delta(report["card"], unit["mods"], "dex")
+    entity.js:3051: init.total += modDiffs.dex) and initial "initiative"
+    modifiers (consolidated by bonus type, mod_total)."""
+    return (report["card"]["initiative"] + ability_delta(report["card"], unit["mods"], "dex")
+            + mod_total([m for m in unit["mods"] if m["stat"] == "initiative"]))
 
 
 def start(reports, seed=None):

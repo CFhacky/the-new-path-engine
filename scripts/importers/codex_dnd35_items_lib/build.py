@@ -259,6 +259,32 @@ TRIAGE = [
 ]
 
 
+# What else an item can state besides a continuous skill bonus.
+OTHER_EFFECTS = (r"per day|/day|\bactivat|\bcharges?\b|at will|\bcasts?\b|\bvision\b|\bscent\b|\bextra\b|"
+                 r"\bdamage\b|\binstead\b|\bonly\b|effect of|\bif\b|\bbonus to\b|\bcommand\b|\bimmun|"
+                 r"\bresist|\bspeed\b|\bfly\b|\bspell\b|\bpenalty\b|\bAC\b|\bsaves?\b|\battacks?\b")
+
+
+def skill_only(text, sentences):
+    """A row whose only reading is a skill bonus converts when its
+    description states nothing else; another effect would be dropped
+    without a word."""
+    body = parse.clean(text)
+    body = re.split(r"Prerequisites?:", body)[0]
+    if re.search(r"Price \(Item Level\)", body):
+        body = re.split(r"\bWeight: *[^ ]+(?: ?lbs?\.?)?", body, maxsplit=1)[-1]
+    else:
+        body = re.split(r"Caster Level:", body)[0]
+    for sentence in sentences:
+        body = body.replace(sentence, parse._SKILL_BONUS.sub(" ", sentence))
+    m = re.search(OTHER_EFFECTS, body, re.I)
+    if m:
+        for pattern, tag in TRIAGE:
+            if re.search(pattern, body, re.I) and "skill modifier" not in tag:
+                raise Gap(tag)
+        raise Gap("needs converter: item effects besides its skill bonus (" + m.group(0).casefold() + ")")
+
+
 def triage(text):
     t = parse.clean(text)
     for pattern, tag in TRIAGE:
@@ -326,12 +352,16 @@ def compile_row(row, spec):
         bonuses = [(s, v) for s, v, _ in found]
         ranged = re.search(r"\+1 to ?\+(\d)", parse.clean(text))
         if found and ranged:
-            stats = sorted({s for s, _, _ in found}, key=["ac", "accuracy", "fort", "ref", "will"].index)
+            order = ["ac", "accuracy", "fort", "ref", "will"]
+            stats = sorted({s for s, _, _ in found}, key=lambda s: (order.index(s) if s in order else 9, s))
             rules[name + " (worn)" if rules else name] = worn_rule([(s, 0) for s in stats], group, True)
             params["bonus"] = 1
             spec = dict(spec, worn_range=(1, int(ranged.group(1))))
             kinds.append("worn")
             bonuses = None
+    if bonuses and spec.get("worn") is None and not rules and all(
+            st.startswith("skill.") for st, _ in bonuses):
+        skill_only(text, [sentence for _, _, sentence in found])
     if bonuses:
         seen, uniq = set(), []
         for s, v in bonuses:

@@ -119,12 +119,16 @@ def bound_params(entry, params):
     if missing:
         raise KeyError("missing parameter " + ", ".join(missing))
     for p in entry.get("params", []):
-        if p in ("weapon", "save", "allocation", "energy"):
+        if p in ("weapon", "save", "allocation", "energy", "skill"):
             continue
         if type(params[p]) is not int:
             raise ValueError(f"parameter {p} must be an integer")
     if "save" in params and params["save"] not in ("fort", "ref", "will"):
         raise ValueError("save must be fort, ref or will")
+    if "skill" in params:
+        if params["skill"] not in _engine("abilities").SKILL_NAMES:
+            raise ValueError("unknown skill " + str(params["skill"]))
+        params["skill_stat"] = "skill." + params["skill"]
     if "energy" in params:
         choices = entry.get("metamagic", {}).get("choices", ENERGIES)
         if params["energy"] not in choices:

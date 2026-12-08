@@ -311,10 +311,28 @@
   "sha256": "ec8f5e8917cba9730b56837d8c42800831f5a57126a7544443389d50f89cd9be"
  },
  "epic_feat|Epic Level Handbook|Epic Skill Focus": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "params": [
+   "skill"
+  ],
   "prerequisites": {
    "epic": true,
    "review": 1
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_skill_focus",
+     "op": "mod",
+     "stat": "$skill_stat",
+     "until": "encounter",
+     "value": 10
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "skill": "concentration"
   },
   "sha256": "60e21d19a21a9ea52003c2ca8ac74c97f721e199275f21c1dcc3e2b8779a90eb"
  },
@@ -934,7 +952,20 @@
   "sha256": "f4352e03e0504a32c1aa5b0a17c990249a69932ebd2d20d16e1fa0640b7bf77b"
  },
  "epic_feat|Epic Level Handbook|Superior Initiative": {
-  "gap": "needs primitive: initiative modifier",
+  "kind": "modifier",
+  "omits": "it does not stack with Improved Initiative: opt in one of the two",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.superior_initiative.initiative",
+     "op": "mod",
+     "stat": "initiative",
+     "until": "encounter",
+     "value": 8
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "8c4f9bcf82faf971822f0e34bddf9a484b851926ec5d5780b810732f83b53148"
  },
  "epic_feat|Epic Level Handbook|Swarm of Arrows": {
@@ -1375,13 +1406,71 @@
   "sha256": "af42f608d8c7d3aa4e5427ac2f77c2dc7b441cf57def0927565d0a2e8cf5b2dd"
  },
  "feat|Complete_Adventurer|Epic Reputation": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_reputation.bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.gather_information",
+     "op": "mod",
+     "stat": "skill.gather_information",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": 4
+    },
+    {
+     "group": "codex.epic_reputation.perform",
+     "op": "mod",
+     "stat": "skill.perform",
+     "until": "encounter",
+     "value": 4
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "c1c83efc96b5013e0387c3c96ce250c05bdb9206b4a042a88e380a37c8241a46"
  },
  "feat|Complete_Adventurer|Epic Skill Focus": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "params": [
+   "skill"
+  ],
   "prerequisites": {
    "review": 1
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_skill_focus",
+     "op": "mod",
+     "stat": "$skill_stat",
+     "until": "encounter",
+     "value": 10
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "skill": "concentration"
   },
   "sha256": "d20f3e110cef62c24c7e4912db7e18bdbe9e3c06f8beba9ec03afc026921baa6"
  },
@@ -1612,12 +1701,25 @@
   "sha256": "a88e6481db07f6ac4e4a4ae6a2a1dae25162e8a5976940eb9ebca2a61d15ffe9"
  },
  "feat|Complete_Adventurer|QUICK RECONNOITER": {
-  "gap": "needs primitive: initiative modifier",
+  "kind": "modifier",
+  "omits": "one Spot and one Listen check each round as a free action",
   "prerequisites": {
    "review": 1,
    "skills": {
     "Spot": 5
    }
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.quick_reconnoiter.initiative",
+     "op": "mod",
+     "stat": "initiative",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "29332b71c8b73942a4fa477933086300a8e271e3db4865c58e48fe93c63d14dc"
  },
@@ -6601,12 +6703,101 @@
   "sha256": "9130883e39c1137eebf85987eac08ec2908c7e896342d3f5b6ad36d814e50a67"
  },
  "feat|Dragon_Magic|DRACONIC KNOWLEDGE": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "omits": "Knowledge as a class skill (a sheet total)",
+  "params": [
+   "draconic_feats"
+  ],
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1
    },
    "review": 1
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.draconic_knowledge.knowledge_arcana",
+     "op": "mod",
+     "stat": "skill.knowledge_arcana",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_dungeoneering",
+     "op": "mod",
+     "stat": "skill.knowledge_dungeoneering",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_engineering",
+     "op": "mod",
+     "stat": "skill.knowledge_engineering",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_geography",
+     "op": "mod",
+     "stat": "skill.knowledge_geography",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_history",
+     "op": "mod",
+     "stat": "skill.knowledge_history",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_local",
+     "op": "mod",
+     "stat": "skill.knowledge_local",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_nature",
+     "op": "mod",
+     "stat": "skill.knowledge_nature",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_nobility",
+     "op": "mod",
+     "stat": "skill.knowledge_nobility",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_planes",
+     "op": "mod",
+     "stat": "skill.knowledge_planes",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_psionics",
+     "op": "mod",
+     "stat": "skill.knowledge_psionics",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    },
+    {
+     "group": "codex.draconic_knowledge.knowledge_religion",
+     "op": "mod",
+     "stat": "skill.knowledge_religion",
+     "until": "encounter",
+     "value": "$draconic_feats"
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "draconic_feats": 2
   },
   "sha256": "ff96d1844098502cd448257e05a003712c622c15783c7452d8f34fb7c6ce2d00"
  },
@@ -6769,12 +6960,34 @@
   "sha256": "0327760e06ff578507e99bd2751ee9a43a6bd170b86edbbfd46ed8c101c6cf08"
  },
  "feat|Dragon_Magic|INITIATE OF LENDYS": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "omits": "the class skills it adds (a sheet total)",
   "prerequisites": {
    "class_level": {
     "Cleric": 3
    },
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "bonus": "competence",
+     "group": "codex.initiate_of_lendys.gather_information",
+     "op": "mod",
+     "stat": "skill.gather_information",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "bonus": "competence",
+     "group": "codex.initiate_of_lendys.sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "ce3bdc435281d28d31fbf58ece778f971f3f715b18f64e23c3e7aa32d21aa044"
  },
@@ -6869,7 +7082,26 @@
   "sha256": "0d96a15393b0b2b70f29bd207411fae1e1d8da1e6603cefab77f8a69cd4ff15f"
  },
  "feat|Expanded_Psionics_Handbook|AUTONOMOUS": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.autonomous.autohypnosis",
+     "op": "mod",
+     "stat": "skill.autohypnosis",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.autonomous.knowledge_psionics",
+     "op": "mod",
+     "stat": "skill.knowledge_psionics",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "60e39ff4c1276001876770d64f83c79d2dd3c8c2bd8b4f27c9e880da14325307"
  },
  "feat|Expanded_Psionics_Handbook|BODY FUEL": {
@@ -7310,7 +7542,26 @@
   "sha256": "2b33a36da10f71f2e77309a0d1a95573c86ac0bfe5ee7b473614a119e4dc3176"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC AFFINITY": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.psionic_affinity.psicraft",
+     "op": "mod",
+     "stat": "skill.psicraft",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.psionic_affinity.use_psionic_device",
+     "op": "mod",
+     "stat": "skill.use_psionic_device",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "fb1d816b02c0486b58a74e861eb6043486706520fc7a008bd40bf9a2ec76f9de"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC BODY": {
@@ -9712,11 +9963,49 @@
   "sha256": "ec2f50209592a93f46c81dd60810929a9f987db0fb205b580ece0fe98453d630"
  },
  "feat|SRD 3.5|Agile": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.agile.balance",
+     "op": "mod",
+     "stat": "skill.balance",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.agile.escape_artist",
+     "op": "mod",
+     "stat": "skill.escape_artist",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "5c834a4831a7319a6d21c5224dce052289cb6eed8b1a416bced6df15714cf4af"
  },
  "feat|SRD 3.5|Alertness": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.alertness.listen",
+     "op": "mod",
+     "stat": "skill.listen",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.alertness.spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "6f40ae69ec58d9254f20c4c567a19edc3409d60064cfa62e25679d790f26aded"
  },
  "feat|SRD 3.5|Animal Affinity": {
@@ -9833,7 +10122,26 @@
   "sha256": "41d6cb129f9b21b420abcd94d8116ee29b403ef6fca86304b0c67221045f1d05"
  },
  "feat|SRD 3.5|Deceitful": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.deceitful.disguise",
+     "op": "mod",
+     "stat": "skill.disguise",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.deceitful.forgery",
+     "op": "mod",
+     "stat": "skill.forgery",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "4314bc39409e7e71459315c40cdd45b8ab4816176f497e6b8a2a72bd8cfea1cc"
  },
  "feat|SRD 3.5|Deflect Arrows": {
@@ -9849,7 +10157,26 @@
   "sha256": "a5278fead15d989b42290ad521173fc00a8ef2f1aa94c2fc7399627d59f9802d"
  },
  "feat|SRD 3.5|Deft Hands": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.deft_hands.sleight_of_hand",
+     "op": "mod",
+     "stat": "skill.sleight_of_hand",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.deft_hands.use_rope",
+     "op": "mod",
+     "stat": "skill.use_rope",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "c40f7b31e553d3964ea30330cda5afa834378d2576d10d5e082ecfb937b02fe1"
  },
  "feat|SRD 3.5|Diehard": {
@@ -9862,7 +10189,26 @@
   "sha256": "5b4221834da5e98f6e0c9aa6af54075c0ef092097474d6f03580848e403e59ce"
  },
  "feat|SRD 3.5|Diligent": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.diligent.appraise",
+     "op": "mod",
+     "stat": "skill.appraise",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.diligent.decipher_script",
+     "op": "mod",
+     "stat": "skill.decipher_script",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "5b1b82031cd5b281bc37e42e2320b431bd0e46eaa33b3c35d57b36cfc41e1c40"
  },
  "feat|SRD 3.5|Dodge": {
@@ -10151,7 +10497,19 @@
   "sha256": "d5930904171620707c0faea9fdadfaa4f161c00aa8b89685464f2e00b35f0acc"
  },
  "feat|SRD 3.5|Improved Initiative": {
-  "gap": "needs primitive: initiative modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.improved_initiative.initiative",
+     "op": "mod",
+     "stat": "initiative",
+     "until": "encounter",
+     "value": 4
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "aa2a2a695c33fa1099ee638e9d0e731200c6f3d8ec28b6aac5e0fd0f5b923797"
  },
  "feat|SRD 3.5|Improved Overrun": {
@@ -10238,7 +10596,26 @@
   "sha256": "b6c66ba98f73732ae4237e50ad5d8f0eaed4b42391278946ac344754ed5fdc2f"
  },
  "feat|SRD 3.5|Investigator": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.investigator.gather_information",
+     "op": "mod",
+     "stat": "skill.gather_information",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.investigator.search",
+     "op": "mod",
+     "stat": "skill.search",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "6bbd8a97f92bb1e25ebd92e34c1ab256df9f1b5e7e6301cd3c8e5d018d2f21ef"
  },
  "feat|SRD 3.5|Iron Will": {
@@ -10257,7 +10634,26 @@
   "sha256": "4369e1ce7f86ae08e0cb50a219442ed3d5b31e2d4d6665d6e2734c7480791b1d"
  },
  "feat|SRD 3.5|Magical Aptitude": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.magical_aptitude.spellcraft",
+     "op": "mod",
+     "stat": "skill.spellcraft",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.magical_aptitude.use_magic_device",
+     "op": "mod",
+     "stat": "skill.use_magic_device",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "e3f9aab73e16dfb3a9693e7fe014dfb7987b3401ed9c279d96e02caa5a805904"
  },
  "feat|SRD 3.5|Manyshot": {
@@ -10331,15 +10727,72 @@
   "sha256": "7a48a7003071a5116216e84c2bd9a31f886ebbaf6ca25a964daea90d7ea0402d"
  },
  "feat|SRD 3.5|Negotiator": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.negotiator.diplomacy",
+     "op": "mod",
+     "stat": "skill.diplomacy",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.negotiator.sense_motive",
+     "op": "mod",
+     "stat": "skill.sense_motive",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "538ffde1c61087342f8ccfa8599d65b18f43c9c6234bca04d17d412ef6135bc6"
  },
  "feat|SRD 3.5|Nimble Fingers": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.nimble_fingers.disable_device",
+     "op": "mod",
+     "stat": "skill.disable_device",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.nimble_fingers.open_lock",
+     "op": "mod",
+     "stat": "skill.open_lock",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "7af41c9cdb75a4e4399ab912ecfac4a8e3a1a2d13f4136b97890f044fbc5facf"
  },
  "feat|SRD 3.5|Persuasive": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.persuasive.bluff",
+     "op": "mod",
+     "stat": "skill.bluff",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.persuasive.intimidate",
+     "op": "mod",
+     "stat": "skill.intimidate",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "ba4f6462fdb89fc32ec3c6649f183800b78831f514ac80624df1a7d477ed90b7"
  },
  "feat|SRD 3.5|Point Blank Shot": {
@@ -10418,7 +10871,26 @@
   "sha256": "dc845684f8922271f68df779cd9bea8514c4c62a79a9241942921db6e985229c"
  },
  "feat|SRD 3.5|Self-Sufficient": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.self_sufficient.heal",
+     "op": "mod",
+     "stat": "skill.heal",
+     "until": "encounter",
+     "value": 2
+    },
+    {
+     "group": "codex.self_sufficient.survival",
+     "op": "mod",
+     "stat": "skill.survival",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "48572e967a6184e5905aa7c42bdfe340adc512af9aea6e448cec0f7d898f7f9e"
  },
  "feat|SRD 3.5|Shield Proficiency": {
@@ -10454,7 +10926,25 @@
   "sha256": "7b73aafdc4b0af548c91e2f103e2a4a2baf9c7b822d97030e7e9f6c26f126736"
  },
  "feat|SRD 3.5|Skill Focus": {
-  "gap": "needs primitive: skill modifier",
+  "kind": "modifier",
+  "params": [
+   "skill"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.skill_focus",
+     "op": "mod",
+     "stat": "$skill_stat",
+     "until": "encounter",
+     "value": 3
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "skill": "concentration"
+  },
   "sha256": "b73b215e2537da2ee2e02bda8aaff8a1a5b3844d1de012476ade71e435420b99"
  },
  "feat|SRD 3.5|Snatch Arrows": {
