@@ -611,10 +611,10 @@ Records the turn reads while resolving (effects, profiles, holds, Ready triggers
 
 ## Totals
 
-Sites: 251.
+Sites: 252.
 
 - M2 port: 2
 - M2 explicit refusal: 15
-- input guard: 220
+- input guard: 221
 - per value: 6
 - reference failure: 8

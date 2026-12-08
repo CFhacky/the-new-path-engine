@@ -2,7 +2,7 @@
 //! scoped)` (scripts/roster.py).
 //!
 //! Request: `{"version":1,"scope":S,"start":{"reports","actors","seed",
-//! "scoped"}}`. Reply: `{"state": X}` where X is `roster.start` as data, with
+//! "scoped","zones"?,"opening"?}}`. Reply: `{"state": X}` where X is `roster.start` as data, with
 //! every mapping in the reference's insertion order (the request is read
 //! into an order-keeping tree, and the reply is written from it); `{"error":
 //! message}` where `roster.start` raises ValueError, with the same message;
@@ -1268,10 +1268,17 @@ fn actor(
 
 /// `roster.start(reports, actors, seed, scoped)`.
 fn start(request: &J) -> R<J> {
-    let keys = ["reports", "actors", "seed", "scoped", "zones"];
+    let keys = ["reports", "actors", "seed", "scoped", "zones", "opening"];
     if !entries(request, "start request")?.iter().all(|(k, _)| keys.contains(&k.as_str())) {
         return shape("unknown start request field");
     }
+    // roster.start's opening="declared" | "initiative" (PH p.137).
+    let initiative = match request.get("opening") {
+        None => false,
+        Some(o) if o.is_str("declared") => false,
+        Some(o) if o.is_str("initiative") => true,
+        Some(_) => return require(false, "opening is declared or initiative").map(|_| J::Null),
+    };
     let zones = match request.get("zones") {
         Some(z) if z.truthy() => match z {
             J::Arr(v) => v.clone(),
@@ -1330,6 +1337,10 @@ fn start(request: &J) -> R<J> {
     let mut units = reports.iter().map(unit).collect::<R<Vec<J>>>()?;
     for i in 0..n {
         let mut x = actors[i].clone();
+        if initiative {
+            require(x.get("flat_footed").is_none(), "flat_footed is derived from initiative")?;
+            units[i].set("flat_footed", J::Bool(true));
+        }
         actor(i, &mut x, &actors, &reports, &mut units, &names, scoped, &zones)?;
         actors[i] = x;
     }
