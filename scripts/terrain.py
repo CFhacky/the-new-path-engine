@@ -82,10 +82,21 @@ def tags(zones, p):
 def validate(zones):
     for z in zones:
         require(
-            set(z) <= {"min", "max", "tags", "start", "end", "radius"}
+            set(z) <= {"min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse"}
             and all(x <= y for x, y in zip(point(z["min"]), point(z["max"]))),
             "invalid zone",
         )
+        if "owner" in z or "effects" in z or "pulse" in z:
+            # A persistent area (roster.Turn.area): its caster's index and
+            # the effects it applies each round, on a sphere with a lifetime.
+            require(
+                type(z.get("owner")) is int and z["owner"] >= 0
+                and isinstance(z.get("effects"), list) and z["effects"]
+                and all(isinstance(e, dict) for e in z["effects"])
+                and "radius" in z and "start" in z and "end" in z
+                and z.get("pulse", "occupant") == "occupant",
+                "invalid persistent area",
+            )
         require(
             isinstance(z["tags"], list) and all(isinstance(t, str) for t in z["tags"]),
             "invalid tags",

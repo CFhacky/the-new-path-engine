@@ -1001,8 +1001,28 @@ fn finite_point(v: &Value) -> Option<P> {
 /// untyped; the kernel accepts whole numbers only.
 fn valid_zone(z: &Value) -> bool {
     let Some(m) = z.as_object() else { return false };
-    if !m.keys().all(|k| matches!(k.as_str(), "min" | "max" | "tags" | "start" | "end" | "radius")) {
+    if !m.keys().all(|k| matches!(k.as_str(), "min" | "max" | "tags" | "start" | "end" | "radius" | "owner" | "effects" | "pulse")) {
         return false;
+    }
+    // A persistent area (roster.Turn.area): its caster's index and the
+    // damage or modifiers it applies to each creature in it, on a sphere
+    // with a lifetime.
+    if m.contains_key("owner") || m.contains_key("effects") || m.contains_key("pulse") {
+        let effects_ok = m.get("effects").and_then(Value::as_array).is_some_and(|l| {
+            !l.is_empty()
+                && l.iter().all(|e| {
+                    e.get("target") == Some(&json!("other")) && matches!(e.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                })
+        });
+        if !(m.get("owner").is_some_and(|o| is_int(o) && o.as_u64().is_some())
+            && effects_ok
+            && m.contains_key("radius")
+            && m.contains_key("start")
+            && m.contains_key("end")
+            && m.get("pulse").map_or(true, |p| p == "occupant"))
+        {
+            return false;
+        }
     }
     let (Some(low), Some(high)) = (m.get("min").and_then(finite_point), m.get("max").and_then(finite_point)) else {
         return false;
@@ -1321,6 +1341,12 @@ impl Turn {
         // Scene geometry (terrain.validate), pinpoint memory and the actors
         // that keep their concealment.
         if !state.get("zones").map_or(true, |z| z.as_array().is_some_and(|z| z.iter().all(valid_zone))) {
+            return unsupported("zone record");
+        }
+        let actor_count = state["actors"].as_array().map_or(0, Vec::len) as u64;
+        if state.get("zones").and_then(Value::as_array).is_some_and(|z| {
+            z.iter().any(|z| z.get("owner").and_then(Value::as_u64).is_some_and(|o| o >= actor_count))
+        }) {
             return unsupported("zone record");
         }
         if !state.get("fixes").map_or(true, |f| {
@@ -2300,6 +2326,35 @@ impl Turn {
                     if e.keys().any(|k| k != "op" && k != "duration") {
                         return unsupported(format!("summon record on {name}"));
                     }
+                    continue;
+                }
+                // abilities.validate_area: a sphere, its rounds and origin, and
+                // the damage or modifiers it applies to each creature in it.
+                Some("area") => {
+                    let whole = |k: &str| e.get(k).is_some_and(|v| is_int(v) && v.as_i64().is_some_and(|n| n >= 1));
+                    let subs = e.get("effects").and_then(Value::as_array).filter(|l| {
+                        !l.is_empty()
+                            && l.iter().all(|x| {
+                                x.get("target") == Some(&json!("other"))
+                                    && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod"))
+                                    && ["radius", "cone", "packets", "max_range", "reflect_tag"].iter().all(|k| x.get(*k).is_none())
+                            })
+                    });
+                    let ok = e.keys().all(|k| {
+                        matches!(k.as_str(), "op" | "target" | "radius" | "rounds" | "center" | "effects" | "tags" | "max_range" | "pulse")
+                    }) && whole("radius")
+                        && e.get("pulse").map_or(true, |p| p == "owner" || p == "occupant")
+                        && whole("rounds")
+                        && e.get("target") == Some(&json!("other"))
+                        && e.get("center").map_or(true, |c| c == "self" || c == "other")
+                        && e.get("max_range").map_or(true, |_| whole("max_range"))
+                        && e.get("tags").map_or(true, |t| {
+                            t.as_array().is_some_and(|t| t.iter().all(|x| x.as_str().is_some_and(|x| !x.is_empty())))
+                        });
+                    let Some(subs) = subs.filter(|_| ok) else {
+                        return unsupported(format!("area record on {name}"));
+                    };
+                    queue.extend(subs.iter().map(|s| (s, depth + 1)));
                     continue;
                 }
                 // Every other op is resolved, or refused, by Turn::effect.
@@ -3896,6 +3951,27 @@ impl Turn {
             started.2 = added;
         }
         self.target = None;
+        // roster.Turn.start_effects: each persistent area this actor laid in
+        // an earlier round and that lasts into this one acts again, and each
+        // "occupant" area of a present enemy that lasts this round acts on
+        // this actor if it is inside, in the order they were laid.
+        let round = self.round;
+        let count = self.s.get("zones").and_then(Value::as_array).map_or(0, Vec::len);
+        for index in 0..count {
+            let zone = &self.s["zones"][index];
+            let Some(owner) = zone.get("owner").and_then(Value::as_u64).map(|o| o as usize) else {
+                continue;
+            };
+            let start = zone["start"].as_i64().unwrap_or(1);
+            let end = zone["end"].as_i64().unwrap_or(i64::MAX);
+            if zone.get("pulse") == Some(&json!("occupant")) {
+                if owner != i && self.present(owner) && start <= round && round <= end {
+                    self.area_tick(owner, index, Some(i))?;
+                }
+            } else if owner == i && start < round && round <= end {
+                self.area_tick(i, index, None)?;
+            }
+        }
         // A held grapple pulses at the holder's turn start, or ends.
         if let Some(hold) = self.s["units"][i].get("holding").cloned() {
             let target = hold["target"].as_u64().map(|t| t as usize).filter(|&t| t < self.ids.len());
@@ -5413,7 +5489,7 @@ impl Turn {
             }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
-                Some("energy")
+                Some("energy" | "area")
                     if e.get("max_range").is_some()
                         && (max_range.is_some_and(|m| distance > m) || !self.clear(&at, &there, &["solid", "barrier"])) =>
                 {
@@ -6074,6 +6150,13 @@ impl Turn {
         } else {
             k
         };
+        self.lay_zone(k, centre, field, None).map(|_| ())
+    }
+
+    /// roster.Turn.lay_zone: a field's zone on creature `centre` from this
+    /// round for the field's rounds; `extra` adds a persistent area's owner
+    /// and effects. Returns the zone's index.
+    fn lay_zone(&mut self, k: usize, centre: usize, field: &Value, extra: Option<Value>) -> R<usize> {
         let at = self.s["actors"][centre]["position"].as_array().cloned().unwrap_or_default();
         let half = field["half"].as_array().cloned().unwrap_or_default();
         // Python arithmetic: int with int stays int, else float.
@@ -6093,14 +6176,21 @@ impl Turn {
         if let Some(radius) = field.get("radius") {
             zone["radius"] = radius.clone();
         }
+        if let Some(Value::Object(extra)) = extra {
+            for (key, v) in extra {
+                zone[key.as_str()] = v;
+            }
+        }
         // terrain.validate: the reference raises on a zone it cannot use.
         if !valid_zone(&zone) {
             return unsupported("field zone");
         }
         let zones = self.s.as_object_mut().expect("validated state").entry("zones").or_insert_with(|| json!([]));
-        zones.as_array_mut().expect("validated zones").push(zone.clone());
+        let list = zones.as_array_mut().expect("validated zones");
+        list.push(zone.clone());
+        let index = list.len() - 1;
         self.event(json!({"actor": k, "created": zone}));
-        Ok(())
+        Ok(index)
     }
 
     /// abilities.Turn.effect: the target, immunity, the value, then the op.
@@ -6136,7 +6226,86 @@ impl Turn {
         if op == "energy" && e.get("radius").is_some() {
             return self.burst(i, e);
         }
+        if op == "area" {
+            return self.area(i, e);
+        }
         self.base_effect(i, e, &op)
+    }
+
+    /// roster.Turn.area: a persistent area of effect laid as a zone where it
+    /// is cast (on the caster, or on its target with center "other") for its
+    /// rounds, then applied at once to each enemy inside it.
+    fn area(&mut self, i: usize, e: &Value) -> R<()> {
+        let at = if e.get("center") == Some(&json!("other")) {
+            match self.other(i) {
+                Some(j) => j,
+                None => return unsupported("area without a target"),
+            }
+        } else {
+            i
+        };
+        let radius = e["radius"].clone();
+        let field = json!({"half": [radius.clone(), radius.clone(), radius.clone()], "rounds": e["rounds"].clone(),
+                           "tags": e.get("tags").cloned().unwrap_or(json!([])), "radius": radius});
+        // The kernel's maps are sorted: the reference stores the effects in
+        // that key order.
+        let occupant = e.get("pulse") == Some(&json!("occupant"));
+        let mut extra = json!({"owner": i, "effects": e["effects"].clone()});
+        if occupant {
+            extra["pulse"] = json!("occupant");
+        }
+        let index = self.lay_zone(i, at, &field, Some(extra))?;
+        if occupant {
+            return Ok(());
+        }
+        self.area_tick(i, index, None)
+    }
+
+    /// roster.Turn.area_tick: each enemy of the owner inside the area with a
+    /// clear line from its centre, nearest first, takes each of its effects;
+    /// with `only` (an occupant's turn start) just that creature, and nothing
+    /// is recorded when it is not inside.
+    fn area_tick(&mut self, i: usize, index: usize, only: Option<usize>) -> R<()> {
+        let zone = self.s["zones"][index].clone();
+        let (Some(low), Some(high), Some(radius)) = (coords(&zone["min"]), coords(&zone["max"]), zone["radius"].as_f64()) else {
+            return unsupported("area zone");
+        };
+        let center: P = [(low[0] + high[0]) / 2.0, (low[1] + high[1]) / 2.0, (low[2] + high[2]) / 2.0];
+        let centre_at = json!([center[0], center[1], center[2]]);
+        let mut targets: Vec<usize> = self
+            .enemies(i)
+            .into_iter()
+            .filter(|&j| {
+                only.map_or(true, |o| o == j)
+                    && dist(center, self.pos(j)) <= radius
+                    && self.clear(&centre_at, &self.s["actors"][j]["position"], &["solid", "barrier"])
+            })
+            .collect();
+        if only.is_some() && targets.is_empty() {
+            return Ok(());
+        }
+        // Python's sort is stable, as is sort_by.
+        targets.sort_by(|a, b| {
+            dist(center, self.pos(*a)).partial_cmp(&dist(center, self.pos(*b))).unwrap_or(std::cmp::Ordering::Equal)
+        });
+        let ids: Vec<Value> = targets.iter().map(|&j| self.s["actors"][j]["id"].clone()).collect();
+        self.event(json!({"actor": i, "area": index, "targets": ids}));
+        let effects = zone["effects"].as_array().cloned().unwrap_or_default();
+        let old = self.pair;
+        for j in targets {
+            for e in &effects {
+                if self.present(j) {
+                    self.pair = Some((i, j));
+                    let result = self.effect(i, e);
+                    if result.is_err() {
+                        self.pair = old;
+                        return result;
+                    }
+                }
+            }
+        }
+        self.pair = old;
+        Ok(())
     }
 
     /// roster.Turn.effect for a radius: every enemy within it, the primary

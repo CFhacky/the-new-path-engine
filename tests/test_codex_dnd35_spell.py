@@ -111,7 +111,8 @@ class Table(unittest.TestCase):
         gaps = Counter(c.result(k)[1] for k in c.table() if c.result(k)[0] == "gap")
         self.assertNotIn(None, gaps)
         self.assertFalse([g for g in gaps if g.startswith("rule does not compile")])
-        self.assertIn("needs primitive: persistent area of effect", gaps)
+        self.assertNotIn("needs primitive: persistent area of effect", gaps)
+        self.assertIn("needs primitive: area effect on entering creatures", gaps)
 
     def test_existing_adapters_keep_priority(self):
         # Rows D35E, PRC8, TemplePlus or the pinned SRD adapters convert are

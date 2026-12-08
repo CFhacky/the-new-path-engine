@@ -220,8 +220,9 @@ _DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
 _ONGOING = dict.fromkeys(("name", "target", "left"))
 # and records its spell resistance roll in one key order.
 _SPELL = dict.fromkeys(("actor", "spell", "roll", "cl", "sr"))
-# roster.Turn.begin_effects lays a field's zone in one key order.
-_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius"))
+# roster.Turn.lay_zone lays a field's zone (a persistent area's with its
+# owner and effects) in one key order.
+_ZONE = dict.fromkeys(("min", "max", "tags", "start", "end", "radius", "owner", "effects", "pulse"))
 # abilities.Turn.fire builds a choice record (trace_choices) in this order.
 _DECISION = dict.fromkeys(("decision", "actor", "legal", "rejected", "reasons", "preferred"))
 

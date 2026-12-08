@@ -89,15 +89,14 @@ descriptions or OCR text with no usable mechanics.
 | no combat effect: skill or ability check modifier | 59 |
 | needs primitive: compulsion | 53 |
 | needs primitive: wall (persistent area of effect) | 47 |
-| needs primitive: persistent area of effect | 46 |
 | needs primitive: damage form outside the energy vocabulary | 46 |
 | needs primitive: epic spell effect | 39 |
 | needs primitive: ability damage | 36 |
 | needs primitive: dispel magic | 35 |
 | needs primitive: spell resistance grant | 31 |
 | needs primitive: teleport | 30 |
+| needs primitive: blinded condition | 30 |
 | needs primitive: polymorph | 29 |
-| needs primitive: blinded condition | 29 |
 | needs primitive: death effect | 29 |
 | needs primitive: ability score modifier | 25 |
 | needs primitive: creature-type restriction | 24 |
@@ -106,4 +105,5 @@ descriptions or OCR text with no usable mechanics.
 | needs primitive: fear conditions | 20 |
 | needs primitive: damage on later rounds | 20 |
 | needs primitive: illusion | 19 |
+| casting time: immediate action | 18 |
 <!-- end generated -->

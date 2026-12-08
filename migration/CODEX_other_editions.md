@@ -40,7 +40,7 @@ of 8 December 2026 (13:33).
 |---|---:|---:|---:|---:|
 | dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 400 (19 + 381) | 117 |
 | dnd5e_item | 575 | 0 | 104 | 471 |
-| dnd5e_spell | 102 | 0 | 14 | 88 |
+| dnd5e_spell | 102 | 0 | 15 | 87 |
 | ad2e_psionic | 150 | 0 | 4 | 146 |
 | ad2e_spell | 72 | 0 | 3 | 69 |
 | dnd4e_creature | 64 (registry only) | 0 | 0 | 64 |
@@ -50,7 +50,7 @@ with that reason. Two Lemure rows share one book and name; both count once
 each, through the first row's stat block.
 
 Converted spells: Abyssal Blast, Abyssal Burst, Abyssal Eruption, Abyssal
-Howl, Abyssal Spines, Blightfire, Call the Stars, Fel Explosion, Infernal
+Howl, Abyssal Spines, Blightfire, Call the Stars, Fel Explosion, Hellscape, Infernal
 Flame, Infernal Shield, Lunar Manifestation, Tasha's Mind Whip, Tasha's
 Otherworldly Guise, Varalla's Shadow Missile; AD&D 2e Aura of Discomfort,
 Spidercloak Armor, Sunbolt. Psionic powers: Ballistic Attack, Cell
@@ -68,7 +68,7 @@ one reaction item.
 | 357 | source: no combat effect |
 | 65 | source: ability scores not in the row (OCR lost the score line) |
 | 62 | needs primitive: casting a spell from an item |
-| 49 | needs primitive: advantage or disadvantage |
+| 51 | needs primitive: advantage or disadvantage |
 | 39 | needs primitive: 2e psionic combat (contact, attack and defense modes) |
 | 31 | needs primitive: halving damage resistance |
 | 26 | source: summoned creature's stat block is not in the entry |
@@ -80,7 +80,7 @@ one reaction item.
 | 9 | needs primitive: ability score increase |
 | 9 | source: hit dice not in the stat block |
 | 8 | needs primitive: conjured weapon over a duration |
-| 8 | needs primitive: persistent area of effect |
+| 8 | needs primitive: frightened condition |
 
 Converted creatures still list what their cards leave out (special
 abilities, legendary actions, reactions, halving resistances, recharge

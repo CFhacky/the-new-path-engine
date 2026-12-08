@@ -497,7 +497,7 @@
  "spell|Complete Champion|Ravenous Darkness": {
   "sha256": "12a59a92918722b561a85cfbcde240c035cef1bf6024665963a353bc230b6ce1",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: negative energy damage (heals undead)"
  },
  "spell|Complete Champion|Rejuvenating Light": {
   "sha256": "36021c39477c7137658292b3fc4503210337966d14bff8d5486ded98bef87c6e",
@@ -807,12 +807,12 @@
  "spell|Complete Mage|Caustic Mire": {
   "sha256": "95a77e4c7acdd406f41c56d86a901548278b1abf1bedf086c3c3f5b70518e2db",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage per square entered"
  },
  "spell|Complete Mage|Caustic Smoke": {
   "sha256": "04275c89b06ccc9066be3ccb1f03787ed7ffaf932e6310f2a593cfeea8b86467",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|Complete Mage|Channeled Lifetheft": {
   "sha256": "501a950ed6391702074c082089d41013b341ed207eda578b68fa358757437885",
@@ -862,7 +862,7 @@
  "spell|Complete Mage|Choking Cobwebs": {
   "sha256": "31494d0f7c9b3223d6273d87eb3501d3000fbcca0b5c9d0ef5af8bc650e80155",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|Complete Mage|Climbing Tree": {
   "sha256": "3445b8eded0003ca839374491c236d699052eafc15e187fcd4f1e5e662a731f8",
@@ -1072,7 +1072,7 @@
  "spell|Complete Mage|Incendiary Slime": {
   "sha256": "d3dbd66c790eaf5fd76b89a1fb6131cf7ed6e1c1c086b4166a1bdaec8f0606db",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: area that bursts when fire damage is dealt in it"
  },
  "spell|Complete Mage|Incendiary Surge": {
   "sha256": "9e9eb13eb973a7afed3561af758f34f7fde46a019863ea9038c280e67505b1a9",
@@ -1158,7 +1158,7 @@
  "spell|Complete Mage|Lingering Flames": {
   "sha256": "6adb5406cc666ad810dcbf8b095edcc736a9db452b6144b9bde314303ad91ba7",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: area effect on entering creatures"
  },
  "spell|Complete Mage|Luminous Swarm": {
   "sha256": "8413a291786b649d823ce46a5b43a1898885a370a8fd6d71d9cf366bf4b4006b",
@@ -1288,7 +1288,7 @@
  "spell|Complete Mage|Resounding Thunder": {
   "sha256": "5e8438e192296d9dbe1d39d91d15336bf3f55006e28a2641446430526b0c4a6f",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: deafened condition"
  },
  "spell|Complete Mage|Retributive Enervation": {
   "sha256": "3917d298a65b14920c8257101c003078880140c93a23e0f2be3c9e40cbf9afad",
@@ -1417,7 +1417,7 @@
  "spell|Complete Mage|Towering Thunderhead": {
   "sha256": "ac3acf98221b3f0a6299b0d9f935cc85ed22aeb1a412024be4183543abbf6d04",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|Complete Mage|Toxic Tongue": {
   "sha256": "47f6a831658f5995617d021b8c217e75f1e644856835b3b9cfd926adf39143e3",
@@ -1492,7 +1492,7 @@
  "spell|Complete Scoundrel|Assassin’s Darkness": {
   "sha256": "ad6ea14468982a575be555ef4235b73e12322bd1e9750093ba5af48cbf6109a9",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect (concealment)"
+  "gap": "needs primitive: blinded condition"
  },
  "spell|Complete Scoundrel|Blockade": {
   "sha256": "8e4e182bf4828380dd641bddc40867b5ec0e0d7f8e6bba28315e87bd081a0c10",
@@ -1928,7 +1928,7 @@
  "spell|Races of the Dragon|Gnome Blight": {
   "sha256": "91ebf1c44bef773f0e573d3e31cd1c0d0c6409c199c5fa78308991b8923e5834",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|Races of the Dragon|Hoard Life": {
   "sha256": "19bac4a4eed36c4dee4d8ba6c6efa250939f825ca280717fac848f51348ac5fd",
@@ -2123,7 +2123,7 @@
  "spell|SRD 3.5|Acid Fog": {
   "sha256": "5e4ae634fbb8bf8a06f1e0b36274b9b1ca1f896cd9697676bff857c3a7fc71f7",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: solid fog (5-ft. speed and concealment)"
  },
  "spell|SRD 3.5|Air Walk": {
   "sha256": "58409906f4c704ae9bca873102e53da8582a0d6e29cb5dc70caf294d7e32411d",
@@ -2314,7 +2314,7 @@
  "spell|SRD 3.5|Black Tentacles": {
   "sha256": "d39c56350b5347d7bc06fe9a99917de1161d5de70855fd7b16145b3174596702",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect (grappling tentacles)"
+  "gap": "needs primitive: entangled or grappled condition"
  },
  "spell|SRD 3.5|Blade Barrier": {
   "sha256": "50cea0b9182e78bf108dd778cd337551d8bcb28f68dd18e6faf280f038b9471d",
@@ -2624,7 +2624,7 @@
  "spell|SRD 3.5|Cloudkill": {
   "sha256": "5a1c77ceb6c8fc9a62415628d410801f774ee3a24b13ce580a78f71e2f198a7e",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: moving area (drifts 10 ft. a round)"
  },
  "spell|SRD 3.5|Color Spray": {
   "sha256": "3800143b41d7b798b39c49d05f2302b470bcdb8f5d47d6c52a54a690a85edf77",
@@ -2679,7 +2679,7 @@
  "spell|SRD 3.5|Consecrate": {
   "sha256": "08645ae4465263a7ffa6b2b10448a030fa3a91668491aae3272f4f6ca0c9d573",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: modifiers for undead inside an area"
  },
  "spell|SRD 3.5|Contact Other Plane": {
   "sha256": "5d40715f9c925333104ae7fa4cb8fd838c4563c38c735b2c4d22e72a3bbacb59",
@@ -3005,7 +3005,7 @@
  "spell|SRD 3.5|Desecrate": {
   "sha256": "45cbe442022deab170fc3aa4e3ecce6522df0721089e888f8f9dadd2f3974b1c",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: modifiers for undead inside an area"
  },
  "spell|SRD 3.5|Destruction": {
   "sha256": "2e640f85c372854ec52a24c8459f391a4df4f1b5b9f7d832fa01bc353ad6649e",
@@ -3225,7 +3225,7 @@
  "spell|SRD 3.5|Earthquake": {
   "sha256": "b83e5813e1ebbf6a8b3f9f44a1d62b2d6f504fc99799169fab6818a74d604d83",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: terrain change"
  },
  "spell|SRD 3.5|Elemental Swarm": {
   "sha256": "58004eb1b2716ee28069f1fa1436f01fbba23fd0dcfa181fedd06370cb6b1d31",
@@ -3464,7 +3464,7 @@
  "spell|SRD 3.5|Fog Cloud": {
   "sha256": "c5d6134801e037143213f4f49895607d177765dbe0a2401e3cbec2392a32ebb4",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect (concealment)"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|SRD 3.5|Forbiddance": {
   "sha256": "433178783e9b99873b11a122fea86560d476168a5ebaea91484fac14d613f5cc",
@@ -3705,7 +3705,7 @@
  "spell|SRD 3.5|Grease": {
   "sha256": "88afb5a798152ff5962931ac9fb99e07899917f905168e59c6e21cfdc4b8b9cd",
   "spell_level": 1,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: prone rider on a failed save"
  },
  "spell|SRD 3.5|Guards and Wards": {
   "sha256": "9de3925c1f0b434fe91ae8c839f783c6d47216482f80138c19941db021f49fb7",
@@ -4093,7 +4093,7 @@
  "spell|SRD 3.5|Incendiary Cloud": {
   "sha256": "8f649aa2674d2a1c3f680a0735565dab4eef45fc360eda715efef2e373e8a28d",
   "spell_level": 8,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: moving area (drifts 10 ft. a round)"
  },
  "spell|SRD 3.5|Inflict Critical Wounds": {
   "sha256": "fd9611ad8c809ecdaefb93ec03a8be6a1310e05475de6f87f942badec1e15982",
@@ -4703,7 +4703,7 @@
  "spell|SRD 3.5|Obscuring Mist": {
   "sha256": "3252ea69835057e1adcadf1645a297c19802b9c17e70dead713c2bd606c29386",
   "spell_level": 1,
-  "gap": "needs primitive: persistent area of effect (concealment)"
+  "gap": "needs primitive: concealment inside an area"
  },
  "spell|SRD 3.5|Open/Close": {
   "sha256": "1b2c9a9e08805ce1395df3ba7f82d828bfe7cd3534cd7e2ec2306362037fdfbd",
@@ -5018,7 +5018,7 @@
  "spell|SRD 3.5|Repel Vermin": {
   "sha256": "06762e0ab7456fb5f87beaa4538883f350db45cb092347d8009f9facb77564a9",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: barrier against a creature type"
  },
  "spell|SRD 3.5|Repel Wood": {
   "sha256": "5b977943eaefcc2222683b9e400fee05846e83cb56b0db8e86b175548d5ab367",
@@ -5390,12 +5390,12 @@
  "spell|SRD 3.5|Spike Growth": {
   "sha256": "4175fc284847fac6d7983f96d81feb4ab924311fce4b366fc82746707fd40d1e",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage per 5 ft. moved through an area"
  },
  "spell|SRD 3.5|Spike Stones": {
   "sha256": "2cc57a55cf7f25f94b2a201938330a206dc2657832f61494481115243f59c062",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage per 5 ft. moved through an area"
  },
  "spell|SRD 3.5|Spiritual Weapon": {
   "sha256": "632618ba2ba32ac54c4185b262ed0963dfb2e0600e8e5983c93a48ab47bed539",
@@ -5440,7 +5440,7 @@
  "spell|SRD 3.5|Storm of Vengeance": {
   "sha256": "48ac5572b7cdcf31ed9e9b741853fa1832f6fe9339893a72205d8e6ebc526759",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: area whose effect changes each round"
  },
  "spell|SRD 3.5|Suggestion": {
   "sha256": "2efc7d8356d663410d6e38f4ee3ce6d793006ce23ad79bd1b56669dda996b8e8",
@@ -5902,7 +5902,7 @@
  "spell|SRD 3.5|Web": {
   "sha256": "6cd09c309c0a468607a366b0d37dccc7bc17e9579c681d2f6c1d2e4e3d42d935",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: entangled or grappled condition"
  },
  "spell|SRD 3.5|Weird": {
   "sha256": "072a315b2112eb245a602e09d4a1f4fcc8786563bec22d79e5fb867a3bb102de",
@@ -6083,7 +6083,7 @@
  "spell|Spell Compendium|Anarchic Storm": {
   "sha256": "25c38906ef7d039b2a552956bf8a58bad14e410393b42e91b0620363550b8516",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage by alignment"
  },
  "spell|Spell Compendium|Anarchic Water": {
   "sha256": "f0c228c5e4b18480931feb0bb8fcfa238767215f77d6d4ad19975264bcdbafd1",
@@ -6256,7 +6256,7 @@
  "spell|Spell Compendium|Aura Of Evasion": {
   "sha256": "0be57d1f38a2a2e5f57ff00d8f5cea3311e69e2ee7ee287f389e76a0aaf3fd87",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: evasion for allies against breath weapons"
  },
  "spell|Spell Compendium|Aura Of Glory": {
   "sha256": "4ffa195e56d0d3908baa1f789cac3324fa5dd8e577d9cd5f260b999f7bf42f18",
@@ -6311,7 +6311,7 @@
  "spell|Spell Compendium|Axiomatic Storm": {
   "sha256": "a8acc07845f0ea165b0a9fcc210822f48f550074a5dce05e15cdca31579badf5",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage by alignment"
  },
  "spell|Spell Compendium|Axiomatic Water": {
   "sha256": "817bf2a82709ded31fddc6dd3306ab7718a0440da1f9447c0fae36f24b159a14",
@@ -6521,12 +6521,12 @@
  "spell|Spell Compendium|Blistering Radiance": {
   "sha256": "d8ac488ff347a7823b3e9ee591f9659c5264e3ede00ea570efc27f17a9df950e",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: one SR roll for several effects (dazzled and fire)"
  },
  "spell|Spell Compendium|Blood Sirocco": {
   "sha256": "73c99932f25322be19c117caf97323b04afbe503fe07068ede649cc278d23f1a",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: forced movement"
  },
  "spell|Spell Compendium|Blood To Water": {
   "sha256": "b590c788291aa2a873ef2d75b46c905e61decc4da11641fb4c4b0bb272ea1116",
@@ -6666,7 +6666,7 @@
  "spell|Spell Compendium|Breath Of The Jungle": {
   "sha256": "3886cc333ac808f8fbbfbc871810a1e3e0cdbd36233e6e7180c77326cb88589b",
   "spell_level": 1,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: poison and disease"
  },
  "spell|Spell Compendium|Breath Weapon Admixture": {
   "sha256": "87901186bdf6525aac5d49abe7844c0702a4ca594c64e8b177cd1c2ff0d47f2e",
@@ -6950,7 +6950,7 @@
  "spell|Spell Compendium|Cloud Of Bewilderment": {
   "sha256": "8584af94a9e5101867241032abf8c0b73b05e80a81f696ca591a909e52f0de8a",
   "spell_level": 2,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: nauseated condition"
  },
  "spell|Spell Compendium|Cloud Wings": {
   "sha256": "f3f1cd40b332a8b8306e663cef0f914bcb01d89d8c7f945c20e5ae14ad44333b",
@@ -7170,7 +7170,7 @@
  "spell|Spell Compendium|Dance Of The Unicorn": {
   "sha256": "683fed49efd64985ebd9e79e551b95b14f4e4c959ce5df36fb158959ebce5745",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: save bonus for allies against gas effects"
  },
  "spell|Spell Compendium|Dark Way": {
   "sha256": "943e110adbbecc6f9fb33bef345d259c7b1eedaa01531765d56a07479cf4146c",
@@ -7555,7 +7555,7 @@
  "spell|Spell Compendium|Doomtide": {
   "sha256": "215acb97856a351bb131316c9b5185c1ea9b08457ab9069db026751a71d60d63",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: dazed condition"
  },
  "spell|Spell Compendium|Downdraft": {
   "sha256": "d2854904e668f6f1e9566dca95a3df925ddc93b1273d1363aa472882e9e67224",
@@ -7930,7 +7930,7 @@
  "spell|Spell Compendium|Eye Of The Hurricane": {
   "sha256": "37c3393ebb8d62337da5895b32ad7499a4f6744bdecc56fb3bacce3a2ffc9fc9",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: forced movement"
  },
  "spell|Spell Compendium|Eyes Of The King": {
   "sha256": "79748d9a135986f7175513da169c903317d44226861b75e4797a11fda9da095b",
@@ -8030,7 +8030,7 @@
  "spell|Spell Compendium|Fire Spiders": {
   "sha256": "08beb17c5eb7f10bc42a8bb1b8db8886058e22dcf98a2e5d8650ae45bc470df4",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: moving area (directed 30 ft. a round)"
  },
  "spell|Spell Compendium|Fire Stride": {
   "sha256": "2520c274ee45749fe0eb6a2bc6905a5b00a4d0881727c65c7e8c5a309293bdb7",
@@ -8628,7 +8628,7 @@
  "spell|Spell Compendium|Holy Storm": {
   "sha256": "d18bfeda55334f692a133e54e6b60f3b7b982ddcc91a8a9978441a33e5fcc3cf",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage by alignment"
  },
  "spell|Spell Compendium|Holy Transformation": {
   "sha256": "4d5698152f88d63e8dbe06828df05a285f6adee6a6be3adf3f913cd93f166776",
@@ -8750,7 +8750,7 @@
  "spell|Spell Compendium|Illusory Feast": {
   "sha256": "b1d2f9fdf9f8d9a4a32ec7e947f50fa2580b9ff70dd35f5931bcc6d1680702c3",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: dazed condition"
  },
  "spell|Spell Compendium|Illusory Pit": {
   "sha256": "3e90302b04a7bbc4e76143deff8b610f7c230e00dd59f4b69e51d630fe3ca894",
@@ -9140,7 +9140,7 @@
  "spell|Spell Compendium|Maelstrom": {
   "sha256": "a87cd3e58a321f54ebaf36f88f3dc5774dc81304985e0c194ca4c7c1ecbbc9e2",
   "spell_level": 8,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: water terrain"
  },
  "spell|Spell Compendium|Mage Armor, Greater": {
   "sha256": "dfa9193aebd68df722b911fedfcc83bd15928d0fdf055d00045c13480874cb62",
@@ -9370,7 +9370,7 @@
  "spell|Spell Compendium|Maw Of Chaos": {
   "sha256": "f49314996b6e5628c65012e2915eb9167bf09683893d532a1e4d455cf85e815e",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: dazed condition"
  },
  "spell|Spell Compendium|Maw Of Stone": {
   "sha256": "6728d22f91003026f65f02d10b83375d6fc7574ec3a55c54b68e3905d6ab9df6",
@@ -9703,7 +9703,7 @@
  "spell|Spell Compendium|Perinarch": {
   "sha256": "5ed0de64b7d8dff2e651f0b2c8a3cbe2441a9c881151c724a66167878b7ca63b",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: terrain change"
  },
  "spell|Spell Compendium|Perinarch, Planar": {
   "sha256": "b77dbea35f2e3d1e5037624210a654bed117207909881c1555dda9e2e2483f1c",
@@ -11190,7 +11190,7 @@
  "spell|Spell Compendium|Stonehold": {
   "sha256": "3d4132c49332d47855eb40baf4d8c2ea32fdd2a4b8f4b9ecdb03c53dc07e5730",
   "spell_level": 6,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: area effect on entering creatures"
  },
  "spell|Spell Compendium|Stony Grasp": {
   "sha256": "bc1e86d4186cbd023140ea93abf8076e8d2ee035969fcf663b6f9a94aceb7ae2",
@@ -11200,12 +11200,12 @@
  "spell|Spell Compendium|Storm Of Elemental Fury": {
   "sha256": "a015504fc0ce839f7e579c22744d276e25777b58bab2b06ad605b64557baac96",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: area whose effect changes each round"
  },
  "spell|Spell Compendium|Storm Tower": {
   "sha256": "543b6a81b1617676ef6dba7187397f99ccda7f48e87ccb54a15b413ae0f82e6a",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: wind barrier"
  },
  "spell|Spell Compendium|Stormrage": {
   "sha256": "9c3f9b3bf645b0165f101b79bc2248dca9b5bcd4706f8a1e93b5a811ebd5af4b",
@@ -11485,7 +11485,7 @@
  "spell|Spell Compendium|Transfix": {
   "sha256": "84248be6c7fadccef2a671c1536d1ebdff8fca18fc77fb5b321f78086d9350d8",
   "spell_level": 7,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: paralyzed condition"
  },
  "spell|Spell Compendium|Translocation Trick": {
   "sha256": "f135b14fe774d26de0ed1674ae8d550afffaa352f5931a5bcc7f1bd260290411",
@@ -11495,7 +11495,7 @@
  "spell|Spell Compendium|Transmute Rock To Lava": {
   "sha256": "c92d10eb68aa5fb20129e85d9e0c320873007a23a3394cbeaab562611f521099",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: lingering damage after leaving an area"
  },
  "spell|Spell Compendium|Traveler’S Mount": {
   "sha256": "781d3f3601f2fa9c29aa9ddae599ce5d89e956bb8aaa6d34dfdadbdee2e1e63a",
@@ -11580,7 +11580,7 @@
  "spell|Spell Compendium|Unholy Storm": {
   "sha256": "e66aa8230e9c52d1a62ae184da5891b2f5a580f7829a55f813b43e255748a11b",
   "spell_level": 3,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage by alignment"
  },
  "spell|Spell Compendium|Unluck": {
   "sha256": "4542b9533b1aa69c9334f30d0d9ec97411402559ac8e193c6cf2cfb8e0160241",
@@ -11685,7 +11685,7 @@
  "spell|Spell Compendium|Vortex Of Teeth": {
   "sha256": "1ae593d17d2d470d6fb2fd2499a55d212ebef47074c192fe427994b9f16431ab",
   "spell_level": 4,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: hollow cylinder area"
  },
  "spell|Spell Compendium|Vulnerability": {
   "sha256": "62aea0bf566cd4b597819ae9037fd86ec8074ba4b0f5ddb3ed9ff1fc31f0d6c3",
@@ -11854,7 +11854,7 @@
  "spell|Spell Compendium|Whirlwind, Greater": {
   "sha256": "8cd4446b218288b8121ea745d1636474556f48a975a78d92a3cab88ec50081c3",
   "spell_level": 9,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: moving area (directed 60 ft. a round)"
  },
  "spell|Spell Compendium|Wild Runner": {
   "sha256": "948edaf2d3d6f6b1e780ec397c87682887b0044fbd0c9465338f6972203e415b",
@@ -11979,6 +11979,6 @@
  "spell|Spell Compendium|Zone Of Revelation": {
   "sha256": "11a35ced7f59afb418a411c88fe52e876895f4cf7a36a9e730ede8fb0a0c3ec1",
   "spell_level": 5,
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: invisibility purge area"
  }
 }

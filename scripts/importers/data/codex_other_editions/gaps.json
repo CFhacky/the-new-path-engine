@@ -2793,7 +2793,7 @@
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Maelstrom": {
   "sha256": "b983950e2f30432418eca2d844d26bdfb91d1ad9bfaa9d0d81f990315269d443",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: forced movement toward the area centre"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Mark": {
   "sha256": "c483fc6a33d313f33ac5bf90c2242c662d9c10c3239f98494b5c1a593a9e1878",
@@ -2801,7 +2801,7 @@
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Maw": {
   "sha256": "6f9abac11d60e643f5c38423b64daefd9ef1b80799aca73831d513b17a105721",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: area effect on entering creatures"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Abyssal Transformation": {
   "sha256": "9fd8ae4e92a0497f605ed7ce779fa23a6ff418e6016e836a2ef248e573e28896",
@@ -2809,7 +2809,7 @@
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Blight Aura": {
   "sha256": "4aca5c4e8e633ff7a5d670a609b8282e4d32a3f3521c3f5ee51206c901ae0946",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: damage aura"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Channel Evil": {
   "sha256": "3dccdd398a911284cfe4d8b717901e6ec3f2ed97852102ecf5ab5b6adec3bc04",
@@ -2821,7 +2821,7 @@
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Cursed Ground": {
   "sha256": "8029fc1ab2d1a5c04d45c24982e672980ab0f7a2cbdbca7e379206ca11612b26",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: advantage or disadvantage"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Dark Bargain": {
   "sha256": "9c6253848cd73741c36e19a468ae29041d70c25676c29790be3ed3ecfe88368c",
@@ -2853,7 +2853,7 @@
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fiendish Miasma": {
   "sha256": "e47f4272d0a6f62027a1c718f7f8c1e990a9568bd22c3b5c009ad9ec26eb792c",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: cube area"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Fiendish Smite": {
   "sha256": "fa959cbfc55b2bc618ed38f0930c12190222c2b8750f78f43f2fc3c43aa676ba",
@@ -2882,10 +2882,6 @@
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellish Gaze": {
   "sha256": "386c9affcb98d456d1a88de466b44fb7e40d14fddf592cc93fe9e502a03ec174",
   "gap": "needs primitive: disadvantage on the target's next attack"
- },
- "dnd5e_spell|Diabolical Designs (5e, 3pp)|Hellscape": {
-  "sha256": "e9139afa163f2a239badf3278765fd41b14297f826e48a67440ec5fba7b3caab",
-  "gap": "needs primitive: persistent area of effect"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Infernal Command": {
   "sha256": "41df5764fe967d992aa06972ae506c89f8f727a18686008f43c1e2ecb4c3afad",
@@ -2917,11 +2913,11 @@
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Beacon": {
   "sha256": "368f568814541f42b5caaad7ba0f0911db065a694220a24055a3d3c843414d97",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: frightened condition"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Unholy Dominion": {
   "sha256": "b4df5b0618284295edd8acedc8165972f02cfedbd9e44fbe087b271f08a5e9bb",
-  "gap": "needs primitive: persistent area of effect"
+  "gap": "needs primitive: advantage or disadvantage"
  },
  "dnd5e_spell|Diabolical Designs (5e, 3pp)|Vile Blood": {
   "sha256": "96d09b90803185f5c88b9ae227a3b483be827f9ab16b787c0fb55747938c4ef0",

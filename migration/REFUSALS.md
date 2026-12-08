@@ -154,7 +154,18 @@ Field abilities run on the kernel (roster.Turn.begin_effects, roster.py:1659-167
 | --- | --- | --- | --- |
 | `new` | `field record` | 1 | no |
 | `new` | `fields name an unknown rule` | 1 | no |
-| `field` | `field zone` | 2 | no |
+| `lay_zone` | `field zone` | 2 | no |
+
+### area-records
+
+Scope: **input guard**.
+
+Persistent area abilities run on the kernel (roster.Turn.area and area_tick, roster.py:1720-1760). abilities.validate_area rejects an area record with keys or values the engine never runs (abilities.py:835), and terrain.validate rejects a zone without radius or with a malformed owner, effects or pulse; the kernel refuses the same records, and a zone without bounds or radius when it ticks.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_effects` | `area record on {name}` | 1 | no |
+| `area_tick` | `area zone` | 1 | no |
 
 ### field-without-target
 
@@ -246,6 +257,7 @@ An area whose secondary target needs a value it lacks: the reference reads e['va
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
+| `area` | `area without a target` | 1 | no |
 | `burst` | `area without a target` | 1 | no |
 | `burst` | `area without a value` | 1 | no |
 
@@ -296,7 +308,7 @@ State records the merged zones, perception, relocate/plane, sustain and roster p
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
-| `new` | `zone record` | 1 | no |
+| `new` | `zone record` | 2 | no |
 | `new` | `fixes` | 1 | no |
 | `new` | `preserve_concealment actors` | 1 | no |
 | `new` | `roster shape` | 1 | no |
@@ -616,10 +628,10 @@ abilities.py:637 rejects by_type on a cone ('by_type cannot ride a cone: one rol
 
 ## Totals
 
-Sites: 260.
+Sites: 264.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 231
+- input guard: 234
 - per value: 5
-- reference failure: 7
+- reference failure: 8

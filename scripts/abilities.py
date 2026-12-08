@@ -651,6 +651,7 @@ OPS = {
     "relocate",
     "summon",
     "dismiss",
+    "area",
 }
 COMMON = {"reflect_tag", "condition", "contexts", "op", "target", "save", "dc", "half", "sr", "cl",
           "only", "except", "by_type"}
@@ -702,6 +703,7 @@ def type_matches(record, m):
     )
 EXTRA = {
     "summon": {"duration"},
+    "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse"},
     "dismiss": {"rule", "range"},
     "hold": {"bonus", "escape", "pulse", "recharge"},
     "trip": {"bonus", "follow"},
@@ -825,6 +827,46 @@ def validate_type_filters(e, pools, depth):
             validate_effect(alt, pools, depth + 1)
 
 
+# Effects a persistent area applies to each creature in it each round
+# (roster.Turn.area): damage and modifiers on that creature.
+AREA_EFFECTS = ("energy", "mod")
+
+
+def validate_area(e, pools, depth):
+    """A persistent area of effect: a sphere of ``radius`` feet, fixed where
+    it is cast (on the caster, or on its target with center "other"), that
+    lasts ``rounds`` rounds and applies ``effects`` to each enemy inside it
+    when cast and again at each of its caster's turn starts (SRD Acid Fog:
+    "each round on your turn, starting when you cast the spell"; the
+    heartbeat of NWN areas, vendor/prc8 .../spells/nw_s0_acidfogc.nss).
+    With ``pulse: "occupant"`` it acts instead on each enemy that starts
+    its own turn inside it while it lasts, never on the cast (the 5e
+    "starts its turn in the area"). Saves, spell resistance and type
+    filters ride each inner effect."""
+    integer(e["radius"], 1)
+    integer(e["rounds"], 1)
+    require(e.get("target") == "other" and e.get("center", "self") in ("self", "other"),
+            "area origin")
+    require(not set(e) & (COMMON - {"op", "target"}),
+            "put saves, spell resistance and filters on the area's effects")
+    if "max_range" in e:
+        integer(e["max_range"], 1)
+    require(e.get("pulse", "owner") in ("owner", "occupant"), "invalid area pulse")
+    tags = e.get("tags", [])
+    require(isinstance(tags, list) and all(isinstance(t, str) and t for t in tags),
+            "invalid area tags")
+    inner = e["effects"]
+    require(isinstance(inner, list) and inner, "an area needs effects")
+    for sub in inner:
+        require(
+            isinstance(sub, dict) and sub.get("op") in AREA_EFFECTS
+            and sub.get("target") == "other"
+            and not set(sub) & {"radius", "cone", "packets", "max_range", "reflect_tag"},
+            "an area applies damage or modifiers to each creature in it",
+        )
+        validate_effect(sub, pools, depth + 1)
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
@@ -935,6 +977,8 @@ def validate_effect(e, pools, depth=0):
             integer(e.get("limit", 999), 1)
             if "secondary" in e:
                 amount(e["secondary"])
+    if op == "area":
+        validate_area(e, pools, depth)
     if op == "relocate":
         destination = e.get("destination")
         require(
@@ -2621,7 +2665,7 @@ class Turn:
         return result
 
     def effect(self, i, e):
-        require("cone" not in e, "use roster for area geometry")
+        require("cone" not in e and e["op"] != "area", "use roster for area geometry")
         op = e["op"]
         require(op != "disarm", "weapon disarm requires the spatial roster")
         require(op not in ("summon", "dismiss"), "summoning requires the spatial roster")

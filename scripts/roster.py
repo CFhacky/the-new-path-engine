@@ -1038,7 +1038,7 @@ class Turn(a.Turn):
         for e in r["effects"]:
             if e.get("cone") and self.people[j]["position"] == x["position"]:
                 return self.reject("cone requires a nonzero direction")
-            if e["op"] == "energy" and "max_range" in e and (
+            if e["op"] in ("energy", "area") and "max_range" in e and (
                 dist > e["max_range"] or not terrain.clear(
                     self.zones, x["position"], self.people[j]["position"], {"solid", "barrier"}
                 )
@@ -1694,21 +1694,73 @@ class Turn(a.Turn):
                 )
         field = x.get("fields", {}).get(name)
         if field:
-            center = self.people[self.other(i) if field.get("target") else i]["position"]
-            half = field["half"]
-            zone = dict(
-                min=[v - h for v, h in zip(center, half)],
-                max=[v + h for v, h in zip(center, half)],
-                tags=list(field["tags"]),
-                start=self.round,
-                end=self.round + field["rounds"] - 1,
-            )
-            if "radius" in field:
-                zone["radius"] = field["radius"]
-            terrain.validate([zone])
-            self.s.setdefault("zones", []).append(zone)
-            self.events.append(dict(actor=i, created=zone))
+            self.lay_zone(i, self.other(i) if field.get("target") else i, field)
         return True
+
+    def lay_zone(self, i, at, field, **extra):
+        """A field's zone on creature ``at``, from this round for the field's
+        rounds; ``extra`` adds a persistent area's owner and effects."""
+        center = self.people[at]["position"]
+        half = field["half"]
+        zone = dict(
+            min=[v - h for v, h in zip(center, half)],
+            max=[v + h for v, h in zip(center, half)],
+            tags=list(field["tags"]),
+            start=self.round,
+            end=self.round + field["rounds"] - 1,
+        )
+        if "radius" in field:
+            zone["radius"] = field["radius"]
+        zone.update(extra)
+        terrain.validate([zone])
+        self.s.setdefault("zones", []).append(zone)
+        self.events.append(dict(actor=i, created=zone))
+        return len(self.s["zones"]) - 1
+
+    def area(self, i, e):
+        """A persistent area of effect (abilities.validate_area): a zone fixed
+        where it is cast that applies its effects to each enemy inside it now
+        and at each of its caster's later turn starts while it lasts."""
+        radius = e["radius"]
+        at = self.other(i) if e.get("center") == "other" else i
+        # Stored in the kernel's (sorted) key order, so the zone a turn lays
+        # reads the same from either engine.
+        effects = json.loads(json.dumps(e["effects"], sort_keys=True))
+        occupant = e.get("pulse") == "occupant"
+        index = self.lay_zone(
+            i, at, dict(half=[radius] * 3, rounds=e["rounds"], tags=e.get("tags", []), radius=radius),
+            owner=i, effects=effects, **({"pulse": "occupant"} if occupant else {}),
+        )
+        if not occupant:
+            self.area_tick(i, index)
+
+    def area_tick(self, i, index, only=None):
+        """Each enemy of the owner inside the area with a clear line from its
+        centre (the burst's targets, roster.Turn.effect), nearest first, takes
+        each of the area's effects in turn. With ``only`` (an occupant's turn
+        start) just that creature, and nothing is recorded when it is not
+        inside."""
+        zone = self.s["zones"][index]
+        center = [(l + h) / 2 for l, h in zip(zone["min"], zone["max"])]
+        targets = [
+            j for j in self.enemies(i)
+            if (only is None or j == only)
+            and math.dist(center, self.people[j]["position"]) <= zone["radius"]
+            and terrain.clear(self.zones, center, self.people[j]["position"], {"solid", "barrier"})
+        ]
+        if only is not None and not targets:
+            return
+        targets.sort(key=lambda j: math.dist(center, self.people[j]["position"]))
+        self.events.append(dict(actor=i, area=index, targets=[self.ids[j] for j in targets]))
+        prior = getattr(self, "pair", None)
+        try:
+            for j in targets:
+                for effect in zone["effects"]:
+                    if self.present(j):
+                        self.pair = {i: j, j: i}
+                        super().effect(i, effect)
+        finally:
+            self.pair = prior
 
     def start_effects(self, i):
         pending = self.u[i].pop("ongoing", [])
@@ -1736,6 +1788,19 @@ class Turn(a.Turn):
             if entry["left"] and self.present(j):
                 self.u[i].setdefault("ongoing", []).append(entry)
         self.target = None
+        # Each persistent area this actor laid in an earlier round and that
+        # lasts into this one acts again, and each "occupant" area of a
+        # present enemy that lasts this round acts on this actor if it is
+        # inside, in the order they were laid.
+        for index, zone in enumerate(self.s.get("zones", [])):
+            owner = zone.get("owner")
+            if owner is None:
+                continue
+            if zone.get("pulse") == "occupant":
+                if owner != i and self.present(owner) and zone["start"] <= self.round <= zone["end"]:
+                    self.area_tick(owner, index, only=i)
+            elif owner == i and zone["start"] < self.round <= zone["end"]:
+                self.area_tick(i, index)
 
     def before_action(self, i, w, name):
         if i == self.i and w in ("main", "swift", "move"):
@@ -2079,6 +2144,9 @@ class Turn(a.Turn):
             return
         if e["op"] == "energy" and "cone" in e:
             self.cone_effect(i, e)
+            return
+        if e["op"] == "area":
+            self.area(i, e)
             return
         if e["op"] == "energy" and "radius" in e:
             primary = self.other(i)
