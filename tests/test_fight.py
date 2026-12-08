@@ -1,0 +1,104 @@
+"""``fight.py``: the owner's one command for running and reading a fight."""
+
+import contextlib
+import io
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
+import fight  # noqa: E402
+from test_native_combat import NATIVE  # noqa: E402
+
+PAIRS = [
+    (["arik"], ["rilvyr"], 1, "Arik"),
+    (["arik"], ["hobgoblin", "dire-rat"], 0, "Arik"),
+    (["rilvyr"], ["pf2-hobgoblin-soldier"], 3, "Rilvyr"),
+]
+
+
+def cli(*argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        fight.main(list(argv))
+    return out.getvalue()
+
+
+class Fight(unittest.TestCase):
+    def test_reference_fights_finish_with_a_winner(self):
+        for side_a, side_b, seed, expected in PAIRS:
+            trace, final, skipped, engine = fight.run(side_a, side_b, seed, python=True)
+            self.assertEqual(engine, "Python reference")
+            self.assertEqual(skipped, [])
+            self.assertEqual(fight.winner(trace, final), expected, (side_a, side_b))
+
+    @unittest.skipUnless(NATIVE, "Rust unavailable")
+    def test_kernel_is_the_default_and_matches_the_reference(self):
+        for side_a, side_b, seed, _ in PAIRS:
+            kernel, _, _, engine = fight.run(side_a, side_b, seed)
+            reference, _, _, _ = fight.run(side_a, side_b, seed, python=True)
+            self.assertEqual(engine, "Rust kernel")
+            self.assertEqual(kernel["tape"], reference["tape"])
+            self.assertEqual(kernel["final_sha256"], reference["final_sha256"])
+
+    def test_one_fight_prints_rounds_and_the_winner(self):
+        text = cli("arik", "hobgoblin", "--python")
+        self.assertIn("Round 1, Arik: Arik → Hobgoblin Warrior: attack", text)
+        self.assertTrue(text.rstrip().endswith("Winner: Arik"))
+
+    def test_count_prints_a_win_table_and_timing(self):
+        text = cli("hobgoblin", "vs", "pf1-hobgoblin", "--count", "4", "--python")
+        self.assertIn("| Winner | Fights | Share |", text)
+        self.assertIn("ms per fight", text)
+
+    def test_duplicate_sheets_get_distinct_names(self):
+        state, _ = fight.build(["hobgoblin"], ["hobgoblin", "pf1-hobgoblin", "5e-hobgoblin"], 0)
+        ids = [a["id"] for a in state["actors"]]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_an_unbound_ratified_trigger_gets_the_ruled_terms(self):
+        import pit
+
+        reports = pit.prepare("measured", "default")
+        original = fight.campaign
+        try:
+            def unbound():
+                people = pit.actors(reports, 5)
+                people[0].pop("lethal_bindings", None)
+                return {"arik": (reports[0], people[0]), "rilvyr": (reports[1], people[1])}
+
+            fight.campaign = unbound
+            state, skipped = fight.build(["arik"], ["hobgoblin"], 0)
+        finally:
+            fight.campaign = original
+        self.assertEqual(skipped, [])
+        self.assertEqual(state["actors"][0]["lethal_bindings"]["Death Throes"]["dc"], 26)
+
+    def test_an_unruled_trigger_is_skipped_not_fatal(self):
+        import pit
+
+        reports = pit.prepare("measured", "default")
+        original = fight.campaign
+        try:
+            def unruled():
+                card = reports[0]["card"]
+                card["lethal_triggers"]["Unruled Burst"] = card["lethal_triggers"]["Death Throes"]
+                people = pit.actors(reports, 5)
+                return {"arik": (reports[0], people[0]), "rilvyr": (reports[1], people[1])}
+
+            fight.campaign = unruled
+            state, skipped = fight.build(["arik"], ["hobgoblin"], 0)
+        finally:
+            fight.campaign = original
+        self.assertEqual(skipped, ["Arik: Unruled Burst"])
+        self.assertIn("Unruled Burst", state["actors"][0]["omitted_lethal_triggers"])
+
+    def test_unknown_names_list_the_choices(self):
+        with self.assertRaises(SystemExit) as ctx:
+            fight.build(["nobody"], ["hobgoblin"], 0)
+        self.assertIn("hobgoblin", str(ctx.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()
