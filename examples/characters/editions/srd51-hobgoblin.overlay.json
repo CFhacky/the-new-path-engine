@@ -1,0 +1,156 @@
+{
+ "source": "Rebuilt from the 5e export's ability scores and listed equipment with 3.5 rules, as the compiler's 5e notes direct. HP keeps the export's 2d8+2. AC is 10 + chain mail 5 + heavy shield 2 + Dex. BAB is 2 HD at 3/4 progression. The export lists no save proficiencies, so every save is poor: ability modifier only. Longsword is BAB + Str with 3.5 longsword damage and threat range. 5e proficiency is not added. Not an owner ruling.",
+ "reviewed": true,
+ "scope": "Melee longsword, one-handed, only.",
+ "hp": {
+  "$field": [
+   0,
+   "hp"
+  ]
+ },
+ "max_hp": {
+  "$field": [
+   0,
+   "hp"
+  ]
+ },
+ "ac": {
+  "$calc": [
+   "add",
+   17,
+   {
+    "$calc": [
+     "mod35",
+     {
+      "$field": [
+       0,
+       "attributes",
+       "dex"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "touch": {
+  "$calc": [
+   "add",
+   10,
+   {
+    "$calc": [
+     "mod35",
+     {
+      "$field": [
+       0,
+       "attributes",
+       "dex"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "dr": 0,
+ "sr": 0,
+ "defense": 10,
+ "initiative": {
+  "$calc": [
+   "mod35",
+   {
+    "$field": [
+     0,
+     "attributes",
+     "dex"
+    ]
+   }
+  ]
+ },
+ "bab": 1,
+ "saves": {
+  "fort": {
+   "$calc": [
+    "mod35",
+    {
+     "$field": [
+      0,
+      "attributes",
+      "con"
+     ]
+    }
+   ]
+  },
+  "ref": {
+   "$calc": [
+    "mod35",
+    {
+     "$field": [
+      0,
+      "attributes",
+      "dex"
+     ]
+    }
+   ]
+  },
+  "will": {
+   "$calc": [
+    "mod35",
+    {
+     "$field": [
+      0,
+      "attributes",
+      "wis"
+     ]
+    }
+   ]
+  }
+ },
+ "abilities": {
+  "Longsword": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": {
+      "$calc": [
+       "add",
+       1,
+       {
+        "$calc": [
+         "mod35",
+         {
+          "$field": [
+           0,
+           "attributes",
+           "str"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "dice": "1d8",
+     "bonus": {
+      "$calc": [
+       "mod35",
+       {
+        "$field": [
+         0,
+         "attributes",
+         "str"
+        ]
+       }
+      ]
+     },
+     "critical": 19,
+     "power_category": "one_hand"
+    }
+   ]
+  }
+ },
+ "omitted": [
+  "Martial Advantage (+2d6 once per turn beside an ally): no ally-adjacency trigger is executable",
+  "Longsword two-handed 1d10+1",
+  "Longbow +3 ranged (1d8+1)",
+  "Darkvision 60 ft."
+ ]
+}

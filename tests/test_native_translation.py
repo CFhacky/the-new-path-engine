@@ -285,6 +285,47 @@ class Dnd5eSynthetic(PathChecks, unittest.TestCase):
         )
 
 
+class Pf1Bestiary(PathChecks, unittest.TestCase):
+    """The Pathfinder 1e Bestiary hobgoblin: an Open Game Content stat block."""
+
+    sources = ("editions/pf1-hobgoblin.json",)
+    overlay = "editions/pf1-hobgoblin.overlay.json"
+    layout = "editions/pf1-statblock.layout.json"
+    systems = ("pf1",)
+
+    def test_totals_are_carried_unchanged(self):
+        card = self.compiled["card"]
+        self.assertEqual(
+            [card[k] for k in ("hp", "ac", "touch", "initiative", "bab")], [17, 16, 12, 2, 1]
+        )
+        self.assertEqual(card["saves"], dict(fort=5, ref=2, will=1))
+
+    def test_combat_maneuvers_and_skills_are_unsupported(self):
+        unread = {f["field"] for f in self.report["unsupported"] if f.get("stage") == "export"}
+        self.assertLessEqual({"cmb", "cmd", "skills", "feats", "ranged"}, unread)
+
+
+class Dnd5eSrd(PathChecks, unittest.TestCase):
+    """The D&D 5e SRD 5.1 hobgoblin, as the public 5e SRD API exports it."""
+
+    sources = ("editions/srd51-hobgoblin.json",)
+    overlay = "editions/srd51-hobgoblin.overlay.json"
+    layout = "editions/srd51-creature.layout.json"
+    systems = ("5e",)
+
+    def test_totals_are_rebuilt_not_copied(self):
+        card = self.compiled["card"]
+        self.assertEqual([card[k] for k in ("hp", "ac", "touch", "bab")], [11, 18, 11, 1])
+        accuracy = card["abilities"]["Longsword"]["effects"][0]["accuracy"]
+        self.assertEqual(accuracy, 2)  # 3.5 BAB + Str; the export's +3 includes 5e proficiency
+        self.assertEqual(self.compiled["suggestions"]["source.proficiency"], 2)
+
+    def test_martial_advantage_is_unresolved(self):
+        self.assertIn("Martial Advantage", json.dumps(self.report["unresolved"]))
+        unread = {f["field"] for f in self.report["unsupported"] if f.get("stage") == "export"}
+        self.assertLessEqual({"actions", "special_abilities", "senses"}, unread)
+
+
 
 class PreparedParty(unittest.TestCase):
     """The party manifest to a readiness index, conversion reports and a turn."""
