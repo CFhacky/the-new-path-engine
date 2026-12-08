@@ -4,7 +4,7 @@ For ordinary New Path campaign records, follow the [New Path Notion recordkeepin
 
 Before producing or consuming a GM handoff, load the [versioned format](GM_HANDOFF_FORMAT.md). Compare the packet’s format and version with the [schema](../../schemas/gm-handoff/v1.schema.json) you can actually read. If they differ, preserve the original packet and report the mismatch before acting on it. The [shared GM handoff format](https://app.notion.com/p/430e821484b081069f11d7c27860a638) gives a private route for clients without a Git checkout.
 
-The private server exposes eighteen tools. See [on-demand NPC and DMG decisions](GM_SCENES.md)
+The private server includes record filing and recovery. See [ordinary note delivery](GM_ORDINARY_DELIVERY.md) and [on-demand NPC and DMG decisions](GM_SCENES.md)
 for the six scene interfaces and twelve conditional procedures. See [adventure planning and session close](GM_PLANNING.md)
 for the six planning and review tools, the Rust branch evaluator, and worked examples.
 Run any tool through a local MCP client or the Python CLI. They use the
@@ -20,6 +20,8 @@ material, including private beliefs and unpublished adventure details.
 | `resolve_rule` | Existing 3.5e and GURPS checks or a fused combat round, including source sheet links, supplied modifiers, raw dice, resulting state and proposed costs. Unsupported operations return a specific ruling question. |
 | `record_campaign_change` | A read-only preview by default. Commit the exact approved event to the Canon Change Log and any allowlisted scalar fields. Returns stable event and effect IDs with a receipt for each write. |
 | `validate_gm_record` | Checks a saved ordinary GM note in the published Notion format. Pass the authenticated page readback as Markdown or fetch JSON. Supply the expected source, known unsettled effect IDs or superseded receipt URLs from independent reads when available. |
+| `plan_gm_record` | Reads a private page fetch, prepares one exact edit and recognizes the same filing after readback. Works with an already signed-in Notion client. |
+| `keep_gm_record` | Runs private read, targeted write and readback on an installation-designated ordinary-note page. Supports filing, amendment, recovery and adoption of an existing note. |
 
 Before reporting an ordinary GM record as verified, open the saved page through the approved Notion connection and pass that result to `validate_gm_record`. A result of `valid_structure` covers formatting and the explicit comparisons requested. Check the source and any authoritative receipts before certifying the facts or account balance. The private checker can also read a saved fetch via `python -m scripts.gm_record_check note.json`. It accepts no credentials, follows no links and performs no writes. Session Logs, Canon Change Log entries, other native records and handoff packets retain their own validation procedures.
 
