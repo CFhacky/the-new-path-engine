@@ -1,0 +1,2658 @@
+{
+ "maneuver|Tome of Battle|Absolute Steel Stance": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "7c99d295131681f9aa25533c6a36e7a72baac66bbd3d5f677d73d5cb5193b339"
+ },
+ "maneuver|Tome of Battle|Adamantine Bones": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "c58d176e26495fa6ed85b6689257fa1134ce144d056d84d8a70811880fb73073"
+ },
+ "maneuver|Tome of Battle|Assassin’s Stance": {
+  "gap": "needs primitive: stance granting sneak attack dice",
+  "sha256": "7fd0cfc063ede79481979fc6bdcb6ccc3ce5fabf4d0155d0d8c4d1b8426c18b2"
+ },
+ "maneuver|Tome of Battle|Aura of Chaos": {
+  "gap": "needs primitive: exploding damage dice",
+  "sha256": "847c80b8b0b9a1df2d25f2686f39a805b77054a6798918e554927f279b7e749a"
+ },
+ "maneuver|Tome of Battle|Aura of Perfect Order": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "b1502e274cba049bbf356d4c892ae9b3844a0311a7072681f37704ff4bfaaeb2"
+ },
+ "maneuver|Tome of Battle|Aura of Triumph": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "4b92b05024603ac84b3cdd8498bc335eadd19022ea6fcdab726033e255158958"
+ },
+ "maneuver|Tome of Battle|Aura of Tyranny": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "c4396129207a27ad47e63853636218a3ce8f747fbed2c8d30947ac43d788a4cd"
+ },
+ "maneuver|Tome of Battle|Avalanche of Blades": {
+  "gap": "needs primitive: attack chain that stops at the first miss",
+  "sha256": "9b424f0e7ae489700d35f9ec687ff002ae6c1938dbdde5e70e465a61e1b7f042"
+ },
+ "maneuver|Tome of Battle|Blood in the Water": {
+  "gap": "needs primitive: critical-hit trigger or immunity",
+  "sha256": "28bcb3370583bbf90492265fae60807ca0d585e2a70a5031f7d0223cb8c39d0d"
+ },
+ "maneuver|Tome of Battle|Bloodletting Strike": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "9c29f1c422749c28b9a5894de5da788962cb18891ea96c4b794a1316828cef78"
+ },
+ "maneuver|Tome of Battle|Bolstering Voice": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "43f6783390ee64061233d839885fbfa86a7260e74e7db03fc81ab1ed3de3994b"
+ },
+ "maneuver|Tome of Battle|Bonesplitting Strike": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "4edc815590a834de42599b22999a080eb75199bb3d34fd95479b5b2848023381"
+ },
+ "maneuver|Tome of Battle|Boulder Roll": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "d32022ce878cee8e84a73f80cf0c661ede0733e0f7566ff78d1e8d1f38dcd521"
+ },
+ "maneuver|Tome of Battle|Burning Blade": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "9aa9bead60e5b0f747706df7f55f1b306f469b505c46281b90b71559cd118ddf"
+ },
+ "maneuver|Tome of Battle|Burning Brand": {
+  "gap": "needs primitive: reach or size change",
+  "sha256": "c83b3b67da7626263d36552fc01ae9c7babb76afd8a4cdb5d09fc14132780faf"
+ },
+ "maneuver|Tome of Battle|Charging Minotaur": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "9cb6b27dd45d01a6703c6543856c5d24c6dfd42f0a90f2ba9f95da35b5d19a76"
+ },
+ "maneuver|Tome of Battle|Child of Shadow": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "ad161c68facff533cac3377934e2cb810440dc99b7385d6a361cf02c551e5723"
+ },
+ "maneuver|Tome of Battle|Clarion Call": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "33bc5a38fe8fc426b8fbc74a8bf17783c0844062c7216734ea284256995350cc"
+ },
+ "maneuver|Tome of Battle|Claw at the Moon": {
+  "gap": "needs primitive: a check against the target's AC",
+  "sha256": "84abde9dbe9497a30d3c35440359511b5ca6e4b0484d73f5a7b608b287cd38cf"
+ },
+ "maneuver|Tome of Battle|Clever Positioning": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "4e5ff65c20262fb6e215b8823ef90e511e7dfaf828d76780806a2f1006d7301f"
+ },
+ "maneuver|Tome of Battle|Counter Charge": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "ad0aff49b7daed6803b700a1fb17808db516c2012c6e8743298f674d91f62a74"
+ },
+ "maneuver|Tome of Battle|Covering Strike": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "5a2b07d6dc02448270c86d7c7ce682a0318bf5952720dbb9f29fd83ed3356e0d"
+ },
+ "maneuver|Tome of Battle|Crushing Weight of the Mountain": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "4fe0c62d6ffe92933928ac4fd369795c95b58dd005dd76847aa497caace7717a"
+ },
+ "maneuver|Tome of Battle|Dance of the Spider": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "8abba7504f84814b707af6a71a39337c2c80499af17da74a4daf7d9b635c01cc"
+ },
+ "maneuver|Tome of Battle|Dancing Blade Form": {
+  "gap": "needs primitive: reach or size change",
+  "sha256": "eb595923cfb4099b1783372a1bd12b522f380d45571b022e58014a4e9f195ba6"
+ },
+ "maneuver|Tome of Battle|Daunting Strike": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "137a625fba600e79099a74f31a80ef63c0275a6999f1f244043d735baee4bd33"
+ },
+ "maneuver|Tome of Battle|Defensive Rebuke": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "7b96b33c44a4614390db57399b0088196aed9f02e22121417753e3d8bda80483"
+ },
+ "maneuver|Tome of Battle|Disarming Strike": {
+  "gap": "needs primitive: disarm as an on-hit rider",
+  "sha256": "74fbecc54a1dea224814c99bd0d584029db098e1e308b6a76c33f79715448c2d"
+ },
+ "maneuver|Tome of Battle|Distracting Ember": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "baa46d6730bc13f0cec7f66294842f43a678c9e98f00f0c4d6cba7d5aefdc271"
+ },
+ "maneuver|Tome of Battle|Douse the Flames": {
+  "gap": "needs primitive: losing one kind of action (standard, move, full attack, AoO)",
+  "sha256": "5c9a55f8adb65830cae08e01a00f0b072321b936bdbd3fa8a8a59c585e755f1b"
+ },
+ "maneuver|Tome of Battle|Drain Vitality": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "54a400642a53c8d3eddee0b0c872a3dab8c9277202831836b6e9bcc103b1fd20"
+ },
+ "maneuver|Tome of Battle|Earthstrike Quake": {
+  "gap": "needs primitive: knocked prone on a failed save",
+  "sha256": "38519670d7b79017bedcba0099d9d9c394f3ccd8965ed8becdc859381a835faf"
+ },
+ "maneuver|Tome of Battle|Enervating Shadow Strike": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "d4a8c4c9ce53690521e7e654feb442834315f5974b9429f9704a9c95fdc006da"
+ },
+ "maneuver|Tome of Battle|Exorcism of Steel": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "ffe0b96d1ecc572fa0fb3f5c558d32877af7f9d257b8797e61657bcecdd3bdad"
+ },
+ "maneuver|Tome of Battle|Feigned Opening": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "26ec9c89ea2178a0180930593253f86eee921cf4d894eb70ef8cf3960daadbeb"
+ },
+ "maneuver|Tome of Battle|Feral Death Blow": {
+  "gap": "needs primitive: a check against the target's AC",
+  "sha256": "6449de528174fccd972bd180dcfe3f7632049cdceacca44a277c58a94c6c2dd9"
+ },
+ "maneuver|Tome of Battle|Fiery Assault": {
+  "gap": "needs primitive: stance adding typed damage dice to attacks",
+  "sha256": "7199f5f1b8211ad7ef7128567816a758ebbb5f974adc460438dea3f986f42d9e"
+ },
+ "maneuver|Tome of Battle|Finishing Move": {
+  "gap": "needs primitive: damage conditioned on the target's remaining hit points",
+  "sha256": "04fc2d9214b2da6f135521ffa677106245535201ecfb26b024c9e3fda03db9e9"
+ },
+ "maneuver|Tome of Battle|Fire Riposte": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "072eb774e9bf31450be83141bd76167d510669dfa5fb6875cb8a0f2ea03a5af4"
+ },
+ "maneuver|Tome of Battle|Five-Shadow Creeping Ice Enervation Strike": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "c8f2fc4d3d9716f0f70404d8d2f82f57490277e890cf11eb80bdbcc5effbd70e"
+ },
+ "maneuver|Tome of Battle|Flame’s Blessing": {
+  "gap": "needs primitive: energy resistance as an effect",
+  "sha256": "a04c55e9bc88a96434f147162250035775f468b644f490d71a4ebe36ffe179a7"
+ },
+ "maneuver|Tome of Battle|Flanking Maneuver": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "69f6ff3ef753b3a053cd685d9887a605b0cc449e723bb333760fcb4406847ef4"
+ },
+ "maneuver|Tome of Battle|Flesh Ripper": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "1adce9aee3690fe868708daeab0db863486827549a699e881fbaf8990e0f79fb"
+ },
+ "maneuver|Tome of Battle|Fool’s Strike": {
+  "gap": "needs primitive: redirect an attack to another creature",
+  "sha256": "d041109aca90f10cb3865bb27360d071ef021d4c5758560ea467761d01e9485a"
+ },
+ "maneuver|Tome of Battle|Fountain of Blood": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "4544e91f8cc5013e042c40c84e047cad9675fcc2ae12518b59725ec8b6e5a43f"
+ },
+ "maneuver|Tome of Battle|Ghost Blade": {
+  "gap": "needs primitive: flat-footed (lose Dex to AC) as an effect",
+  "sha256": "ca688deb8675ff3f06a7fd3991b54facefd83fb7bb52ec593669ab58fc43f6c6"
+ },
+ "maneuver|Tome of Battle|Ghostly Defense": {
+  "gap": "needs primitive: redirect an attack to another creature",
+  "sha256": "85ac04982c42b561b2929b80c415e4f2db2b52ec937d3089c572bdc1aa431e3d"
+ },
+ "maneuver|Tome of Battle|Giant Killing Style": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "f3b30f804ff2d16a94c439858ddffc104ed4727aca8f81651c3182c98f4d23fd"
+ },
+ "maneuver|Tome of Battle|Giant’s Stance": {
+  "gap": "needs primitive: reach or size change",
+  "sha256": "2377d9477bf3aee42e90fe3fa92ffbb4c71268ab10416eccb5e4a4e216d2eabe"
+ },
+ "maneuver|Tome of Battle|Girallon Windmill Flesh Rip": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "ff73d4e5d4ba2dce1a91dc2fe04fe44b539b116e570214215426a6532d3d8a4b"
+ },
+ "maneuver|Tome of Battle|Hamstring Attack": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "cafd7f135e5cb72bdc8480ff53c6eab5eee621af656539c4522d00771cbea973"
+ },
+ "maneuver|Tome of Battle|Hearing the Air": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "933fd14dca656725d542e41d497942433a9c9d3c9cdd4d7b9471c4d8c964512c"
+ },
+ "maneuver|Tome of Battle|Holocaust Cloak": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "15f6ee6b3350d81cdeb8af944bb4b6f52e603978769abbc1143e18365bb8d2a3"
+ },
+ "maneuver|Tome of Battle|Hunter’s Sense": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "6f324785980ce682bef95c8b2c396d685ef51087d5d92fa7cbd36419156203a2"
+ },
+ "maneuver|Tome of Battle|Hydra Slaying Strike": {
+  "gap": "needs primitive: losing one kind of action (standard, move, full attack, AoO)",
+  "sha256": "a3aa12525c59a8ad80f1139b69e9404dabf3aa00dc3efb5c010648cb079ebdf5"
+ },
+ "maneuver|Tome of Battle|Immortal Fortitude": {
+  "gap": "needs primitive: cannot be killed by hit point loss",
+  "sha256": "54107a762adef505aeff8524f16fd595931cedc7fe1967f34111c43bc7817c3e"
+ },
+ "maneuver|Tome of Battle|Inferno Blade": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "09db4de0e3a7fb6bfce65e364295c9f64e1749f52799154233757d8ea3a1a9d2"
+ },
+ "maneuver|Tome of Battle|Iron Bones": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "093815721045420ab998736dbe028f27cc73d7c4b8b8630724df440666fa2d79"
+ },
+ "maneuver|Tome of Battle|Iron Guard’s Glare": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "6cd0c908bd1547e724e4e843f142fdd17c020a7ecf9de6a680a98487682f2f91"
+ },
+ "maneuver|Tome of Battle|Island of Blades": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "d3ef434405ed0d4725345ff45c23f82add6de43597cf4a563ad2432b47daf648"
+ },
+ "maneuver|Tome of Battle|Leading the Charge": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "659c71050f7662b4189eafc4df61b6fd1aa3e98953f25a8ec4fc184afd6d263b"
+ },
+ "maneuver|Tome of Battle|Leaping Dragon Stance": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "eaec02c5908563fee5c20bfddd354e48f78d8588e2a34c5c7a5d5e985651b327"
+ },
+ "maneuver|Tome of Battle|Leaping Flame": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "ce5ea7cacce01f8b1889e8c420ca6268c56627cfa0951eadf27f71bd9d8c27a6"
+ },
+ "maneuver|Tome of Battle|Lightning Recovery": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "73cf57d06b58e4cbb7446b0c7318a176c7fe69e06aeccd11a7160789c0d210bc"
+ },
+ "maneuver|Tome of Battle|Lion’s Roar": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "68514397fb414dca6798cfd1ff0081aced38c70aaf8c65dcaf7254a284a55f53"
+ },
+ "maneuver|Tome of Battle|Manticore Parry": {
+  "gap": "needs primitive: redirect an attack to another creature",
+  "sha256": "ba48638fc2cc716356b81d2288c7a8f0f2a70c87d2726664aefc41f222662223"
+ },
+ "maneuver|Tome of Battle|Martial Spirit": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "be137f672d194c6196e2962bb35929eea601b137799f62881d8ec324e2ca0ec8"
+ },
+ "maneuver|Tome of Battle|Mind Strike": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "e8f280a3089b392b9cc92717faf99fed399b636a72fda666d6029e4b213478f7"
+ },
+ "maneuver|Tome of Battle|Mirrored Pursuit": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "1d68fcd845fecaa15da9559800e65d27abd16cf2f79f636109649076832476db"
+ },
+ "maneuver|Tome of Battle|Moment of Alacrity": {
+  "gap": "needs primitive: initiative change",
+  "sha256": "78066121d79ccea7cd9a74e340bde01ba519686156bed4c4ce76eb262179ed53"
+ },
+ "maneuver|Tome of Battle|Mountain Avalanche": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "5cf88cc2d4021aaebc11a77de6636d790a46a79ace003660ce4e3a1ae3d0fc06"
+ },
+ "maneuver|Tome of Battle|Mountain Tombstone Strike": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "1aa2e50ece775c9cba9f6f0ed66e4303b496f6fcc4dd5a1724e8d35d0596f17d"
+ },
+ "maneuver|Tome of Battle|One With Shadow": {
+  "gap": "needs primitive: incorporeal or total concealment",
+  "sha256": "429134cbfa96f60f8b7d3c6d0e1c1df23be19950c0815aeea90df40f83888619"
+ },
+ "maneuver|Tome of Battle|Order Forged from Chaos": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "9c70e48aa1147c67e3b7a420433a483855a7c01eae1353af7bf8007f6de2f578"
+ },
+ "maneuver|Tome of Battle|Press the Advantage": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "0e6137c5db2b18203b34610ab5fe5e1e2cced90e9001e7098c50d1cb8ef198c5"
+ },
+ "maneuver|Tome of Battle|Prey on the Weak": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "5f96bd5d9cb25045f9b332c18bea4d520a48a2216874ae6f68753224376a160a"
+ },
+ "maneuver|Tome of Battle|Rapid Counter": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "de34f4403df62958685737408deb96d8297ba2a7c12dea83dc957c4c44aeffdb"
+ },
+ "maneuver|Tome of Battle|Roots of the Mountain": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "3d9f4882eda9e169ddf28119c358034b184424b633fdbf419720b3959a40c940"
+ },
+ "maneuver|Tome of Battle|Salamander Charge": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "eef105e590d2940e5fb11af051b6231352f4528ed2722e76b0ef735eac5c2b35"
+ },
+ "maneuver|Tome of Battle|Scorpion Parry": {
+  "gap": "needs primitive: redirect an attack to another creature",
+  "sha256": "d0a766f17695c4b2ff104a76585c5bc8d5a77f502a3359ea2ef897a1c0397bfa"
+ },
+ "maneuver|Tome of Battle|Scything Blade": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "411f8a13e1d1ca834ba06082e6409d5c3e953b0478a5683865da9c0c4a626b47"
+ },
+ "maneuver|Tome of Battle|Searing Blade": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "928e8d31daaeb0131c1cfcba6ce4f0cc1ba19fc4738f9527bf6061c3e09806b4"
+ },
+ "maneuver|Tome of Battle|Shadow Blade Technique": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "29cdcfd0f7937c25761e0dc183c1b7ceab31a68e5a33d2fa6d5220700bb73cd4"
+ },
+ "maneuver|Tome of Battle|Shadow Blink": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "41ecf22fc9f7433953610cca3c0a991f3005f7aca35f086c7eec779925037a1d"
+ },
+ "maneuver|Tome of Battle|Shadow Jaunt": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "61885fbfcfba11cd55d310da628c2af7b2214989a1b1c1f0ae9ad68677466e88"
+ },
+ "maneuver|Tome of Battle|Shadow Stride": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "60a5ec18092a3cd6674465d021ad5a485e7edec2f7911be385689b8bb451e858"
+ },
+ "maneuver|Tome of Battle|Shield Block": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "4e3992b7cfb6a39dde1d9703ef28bac4291b10e72b6c53e2049f723f5c0d9321"
+ },
+ "maneuver|Tome of Battle|Shield Counter": {
+  "gap": "needs primitive: redirect an attack to another creature",
+  "sha256": "2d672986f847cfa6674b6e2c0ce28aa731c14015755767b59272c58911fe0e2c"
+ },
+ "maneuver|Tome of Battle|Shifting Defense": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "dfd12e4d441f8f11d78feca52b5f859adae65c8041bace367ee5ffa129ebf8f1"
+ },
+ "maneuver|Tome of Battle|Soaring Raptor Strike": {
+  "gap": "needs primitive: a check against the target's AC",
+  "sha256": "69d94a6a13020447a70f4a7588a24dfa20f00d77fe3dca247fd01fe9d5190525"
+ },
+ "maneuver|Tome of Battle|Stalking Shadow": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "393e51ce1bc0f6915ffbb5a26c13d21464ccaea912cb4eebba384a57f164275c"
+ },
+ "maneuver|Tome of Battle|Stance of Alacrity": {
+  "gap": "needs primitive: counters without an immediate action",
+  "sha256": "c7eec53163d1e8e916b003c64c4bd31a4d687368d1b22196e8c5863b983b335e"
+ },
+ "maneuver|Tome of Battle|Step of the Dancing Moth": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "b061caaef1019627348e7d5a121de34b10bfdf55ec6dfb6ef53ed9337dcb61a1"
+ },
+ "maneuver|Tome of Battle|Step of the Wind": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "773b5290756151dcb1cf209c6788906b8a237312855b709dc33900ffe9a8eb57"
+ },
+ "maneuver|Tome of Battle|Stone Bones": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "492d9cac1fd2dec83cba36b80f713e3c07e271b60bbec2d0d0fe75384980ef51"
+ },
+ "maneuver|Tome of Battle|Stone Dragon’s Fury": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "b6cea4fad841b368ada7488ab685321734f419f82c4f7ea5c7dd210bf53e9b75"
+ },
+ "maneuver|Tome of Battle|Stonefoot Stance": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "c1facca4d45f3e1a2cd3f85a33e4660fcfe4025d474b1909e199318a817f2da6"
+ },
+ "maneuver|Tome of Battle|Strength Draining Strike": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "bd6cb45eb1189ce5d7d8e698a688174cb0f064cddf237b294cb187e502682c44"
+ },
+ "maneuver|Tome of Battle|Strength of Stone": {
+  "gap": "needs primitive: critical-hit trigger or immunity",
+  "sha256": "7776eb1c9cf90015764dfe0480a7c8fd48068832728b8eb4350c5323afbe9e08"
+ },
+ "maneuver|Tome of Battle|Strike of Righteous Vitality": {
+  "gap": "needs primitive: heal spell (full heal and conditions)",
+  "sha256": "5fc029f42998fbde1dd8600aa221b3ecf56ce52e03e1c8295f14379299951411"
+ },
+ "maneuver|Tome of Battle|Sudden Leap": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "3df908f6fd6929eebe4f010c9c491ae4dc5de2d63931a53973c60f7d271066f7"
+ },
+ "maneuver|Tome of Battle|Supreme Blade Parry": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "f5971845e1d679167336f0572cff2ce75e2c0c59fb3b489eb3911bdc11068243"
+ },
+ "maneuver|Tome of Battle|Swarm Tactics": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "11aaee17a7ac77bc337438579dd6cf2b9f98a95a0ca51f4b71abcb9210c8a051"
+ },
+ "maneuver|Tome of Battle|Swarming Assault": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "ef96ca3ac1dfab3c49e2dc9a00cfff332e07dfaf5424539312c6fe29f0e8e058"
+ },
+ "maneuver|Tome of Battle|Swooping Dragon Strike": {
+  "gap": "needs primitive: save DC equal to a check result",
+  "sha256": "971d8a728105c91451ea5c0c0c8d89be33f11a83ce4dce0190bff81f81011b08"
+ },
+ "maneuver|Tome of Battle|Tactics of the Wolf": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "2431120a09698221037efcd5d3105350ece768cd17a112efe6c08280e15ab738"
+ },
+ "maneuver|Tome of Battle|Thicket of Blades": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "57a5b5450d457d1468102bcdc2199a664b8edd920a0e677515e169af67e5565d"
+ },
+ "maneuver|Tome of Battle|Tornado Throw": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "a99cfcc0c8e394b2cb9959743a441f3e9da8173751d57eb95a55b02aa3c23979"
+ },
+ "maneuver|Tome of Battle|White Raven Tactics": {
+  "gap": "needs primitive: initiative change",
+  "sha256": "a9c5d96f79ed53bd42de6fdfeadf9559cfcda0e5a9c75d08505b8b57b804059d"
+ },
+ "maneuver|Tome of Battle|Wind Stride": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "4e3cc80e328fd88a9b2c47ec5135f5e3f86b2f511bc614778b08e7a461b77781"
+ },
+ "maneuver|Tome of Battle|Wolf Pack Tactics": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "96e968aae4a89aac2d45ae81a2c4b5b5ef1dcf309618909ee622b512bb84aa38"
+ },
+ "maneuver|Tome of Battle|Wolverine Stance": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "38f4a2b5029660bc729b6f1d38c0e2f15038b6f65240c0e2b7d38c0e1fc5dec4"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Afraid of the Dark": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "c2097fd3fdca28f017c20846ab86a3fb32cc65a4b3202d4c0eebb5b193904187"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Army of Shadow": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "58822c0c13d07bc912a840b3cce8e3ff18b0330f295f8e5e8c6e24f93b7cc9b9"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Arrow of Dusk": {
+  "gap": "needs primitive: nonlethal damage",
+  "sha256": "f829a90d4063473fb920c1fe5ceadbb8acab06a64fdc353c37bd52ec95c66d35"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Aura of Shade": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "f1c92f33a16e7daf3e092d8f4ac6cc125119a6d7c633c0888990285056936095"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Bend Perspective": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "923f714e5e4ecb314c1dbadcde04b3e5b9589edfb1baad78459a5d91a8fea698"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Black Candle": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "b6834ae4611d5e34f67df7d30f2b207af64911d8d7c03a6ba281451f7760d19e"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Black Fire": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "d0a86e7ff8ae54eb947d0a46da71a7e4404f768864d88a87eb4653b6b8f0d508"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Bolster": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "3ef2f2a51717122bd13c065a766aec7005058ce07277ea620d4c9c35c629494a"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Carpet of Shadow": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "a0705d498c38d3a5ad43f594f5a12c8485efe8f9b6f6ccbd669d26e1555d5091"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Clinging Darkness": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "9a54d29c33d8a4d05e6d8b1e3b4cbda9bd7ab973730db1c811473c7b74ac6716"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Congress of Shadows": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "ceec7b7b91433a233bfcb8746fa5d14213e9d31ad9a4e28a0ac93fd924c7522b"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Consume Essence": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "339fdbde5b8c36ae3b1297b1dc0a151ec2c8ef412d0aa2014b59ac728f5c9a2d"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Curtain of Shadows": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "87c1ba984a9a6e7ccff809bc06dffa59117b6756564fab567c41c9130e63c11f"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Dark Air or Water": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "cf5c5e5e059762787b44f18c1611399381b59012bff5471cae621d088ed8b640"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Dark Soul": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "de1599972460d8eb462bdb5207bbada7392f43d90aa784c7cb753ba808d5dc31"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Dusk and Dawn": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "cf0a683651d9c98b546b15cc83326064f3dc0d3b8cb6294c50b5e7ce0d748561"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Echo Spell": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "234d1061f7ee6cd2f38630c8e9c04ae84ef77ad297b9de277a962b0f3e4cba7f"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Ephemeral Image": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "959dc76ac87e1c1c89895f7050eca1ea3d7a9fa5f4c921a998dcf1fa0f8334bb"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Ephemeral Storm": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "aa0af84f2e43b14676f805ec3a0f517d0e7aa3d906a7b64d7c71095e30e8b28b"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Far Sight": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "a1c1fc2ccf162e6cb613e1915ecd7bca54bac7eef061e078123a20e441629610"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Feign Life": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "9ecc0df386d151ef5dd5fdc6af15f25478ce20bb304ba05308b83df8bfe301a2"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Flesh Fails": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "402e869d101878c8c7ace883ed12d81ec690444a0c3d2f9269edecbbd6dc85d4"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Flesh Fails, Greater": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "e9a30f46c1965f1bacf8df39a89f8951f9c3c4338359ef28fdfedc18baa01e7d"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Flicker": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "bea8b354c7e5c1ee202928c978206aa683b04db1f399ad902696d2c0335457e3"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Flood of Shadow": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "7eb3c8c8b1c0088eba38313ea0ef91f083554d0fe2fe7c2f3cdb43ef0f840806"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Languor": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "d6c057fccdbca5657706ada6b9b8fc4f69a9b229fe4cf35d2c7cb8fded19f183"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Life Fades": {
+  "gap": "needs primitive: nonlethal damage",
+  "sha256": "a9616ecb4466c25d05b384cf909db803a4f6e4ef2597c2752d4e54873315739c"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Life Fades, Greater": {
+  "gap": "needs primitive: nonlethal damage",
+  "sha256": "cc75ad7c113247ea8dc9f94498b50aae1860a8858b48e49159225f529313f847"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Liquid Night": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "b32612257989ab78a37b45ba25b1548e13d34c6db5b4ca8e14f796f74521d92f"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Mystic Reflections": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "a5d7000e9c3fde05de3474855b9e94e4b0bd3eeadf0f07a5853ecb81e82eb021"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Pass into Shadow": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "65b271b08f9bb4f86e01de9350f557c2e2def1f4c8199547c6304a4de401baae"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Piercing Sight": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "354950a13a26ce296aaf9605c330e4d0df11e03286e22e477aa3499004c6fcd4"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Prison of Night": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "fd5a1183094d5a4387a3c25b4874b7f73c4fe8a956a0cb548a4b2b2eea4bab65"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Evocation": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "640d8ee73192c6abfbafe59a4530d89f50521cd070cf9ac6fbd11e3b0da888bb"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Evocation, Greater": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "912e151f53218374e42eb36708d20071d419c0b9069e61030a328d7aaef260f2"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Investiture": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "5cde3866767b2ff68090b9ed1479f71f9ee692bb5652430715e14cdf25cd8c0f"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Plague": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "f71f4f21e6ec045060fa6aa3f3f44c12287b946f57e9186896b3406b22602063"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Skin": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "972bbcc154193deb97d9a66dd5d9c11d9cde4ef44102c5ae0652b5190579f505"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Storm": {
+  "gap": "needs primitive: one damage roll split across two energy types",
+  "sha256": "bb009688965a58d88ac83433b4bd0a611aa8785fbf07f7a85a9b6f1f27a1be07"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Surge": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "a5218764459f2085575ced307d74933b9ca0f0ab609f333f23ff9a7f38853520"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Time": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "4673a60f797ae1b8bd1fa257b5776ce8365875a5a0d32ae695743eb8efe60eb9"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadow Vision": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "3a02ed5acf799f53b69dd3aa51c82787eabd21b3b3182052c053e67fc9d939b9"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadows Fade": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "46556efc27c2b83b5dd1f21dad58e687034ffd006908c86e2cf7c1de88ec220a"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Shadows Fade, Greater": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "b7099bcc1e5d930255da7950c7ae7f9688660fc517de775b2d9193847622ba1c"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Sharp Shadows": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "542c1a4b68c337e877438ed0a349c89359de5ac00fa41db68348b5a7b4d00112"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Sight Eclipsed": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "ac5250db6e34bdad5b5068d95a69336f4779a12c12d663c89c84e7d937906821"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Sight Obscured": {
+  "gap": "needs primitive: miss chance on the target's own attacks",
+  "sha256": "4647f922515628794d8dd3600a879530477aca66519a8f3fe017c16ca250d47e"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Soul Puppet": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "0904e0937c80bdd58d2d36f67204fb000387ce1b296e79d60842d2c08772a437"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Step into Shadow": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "4f0f5d40a2f6d1b1506c2354920fc259e9ed21f1847c71b1fe9d15602f50e875"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Summon Umbral Servant": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "bb38adb0d30b94315fcaf1f5a9105f17dcd72b8ca27e319a5c1ab3b9a270ab5d"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Thoughts of Shadow": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "82cdd54f2d8b59d962cf71f5edd653d5d00581a6fbcd72ff167e28386e3aab56"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Tomb of Night": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "a081dafb04d7254cf63c2d637f59b706737f5e927c5d93319ffed3653cedf824"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Truth Revealed": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "f5362174c82b735966da025505e5ac77021e2ea2a8957b138b8e5ef4dbc8f886"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Umbral Body": {
+  "gap": "needs primitive: incorporeal or total concealment",
+  "sha256": "3a038a9c5b5a23424d58f48eddac05c0368873d80667f8454fe5ec3e129fcf1c"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Umbral Hand": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "3164f8a196e15b00b65b8dba27273a658b4dbb84b2000be0dbcaf2a8d4331106"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Unravel Dweomer": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "bcb10d8973dcd6145d5a3af2274df22dca2bdc48a0a8e68713eb52ee7146d810"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Unveil": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "3a59abac3312f823ddc1a2cff1f93d8367a1cd193bdeace68c8dc532934ec15c"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Voice of Shadow": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "ff65bd1f0d858ff451c93e5855a4bebe42b0dc0aeeccaccf0b6075a1a78e8f13"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Voyage into Shadow": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "6aaedd6c259c59113d233a3488ebfc230d0bb714bf682957b829136626b84571"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Warp Spell": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "ed52b18c43a582613e39ec2b41c9fba9cc88558aa4b74ee77a81951226a38c64"
+ },
+ "mystery|Tome of Magic (Shadow Magic)|Widened Eyes": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "f93853432e93596c0754efe51e05050c1a5e47b502c076d140c469f6314b979e"
+ },
+ "power|Complete Psionic|Adrenaline Boost": {
+  "gap": "needs primitive: ability score change",
+  "sha256": "96872285ec84fc26a53a2d77a9964361e8aabdf4fae490114d154d4cddf70cb7"
+ },
+ "power|Complete Psionic|Affinity Field, Pain": {
+  "gap": "needs primitive: shared damage and healing link",
+  "sha256": "5473662564e1d3b4c7ca6656c8da92b1be900940bd43f9944fde4c8eb47d87c3"
+ },
+ "power|Complete Psionic|Analyze Dweomer, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "c342f6625e5e699884d2de696b483499940766cb0d0721544222885ca2b9eb40"
+ },
+ "power|Complete Psionic|Animate Plants, Psionic": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "e49a3031d716feb970b692d2f96b4012df4338d848f45a32c5c0f847ecdd3cff"
+ },
+ "power|Complete Psionic|Anticipatory Strike": {
+  "gap": "needs primitive: initiative change",
+  "sha256": "eea16ec284983a48d6d1d908c11d5b91cedb7674ebfc4e1cd6fe3827c7254fc9"
+ },
+ "power|Complete Psionic|Astral Construct": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "236fb492ed71c60464f098430b5774c66339d83b348b4a5e55b8ebc5c11dc76e"
+ },
+ "power|Complete Psionic|Blackstone Hammer": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "d76dca661267d54736268cbb8279906214c78f0a10b246aa04893a27d265cb22"
+ },
+ "power|Complete Psionic|Breathless": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "1c49e34260b00e8475b0e3b6781f1134ab1c7e75e373cf408dd6f9e2d18cb30e"
+ },
+ "power|Complete Psionic|Call Armor": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "a95bd7c5e15daa21367103bd4c5b6df1199b1ffc8c2f7692a94c216b0dd5bf60"
+ },
+ "power|Complete Psionic|Cerebral Phantasm": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "a9a89030c1eee60201f32187659129e5992bb0e02f9a95602d91bd5c5a621f0b"
+ },
+ "power|Complete Psionic|Chaos Fissure": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "e57c5a90054b3dffd519b7e478fca85ad616acd7977135b2312dc251c8c820db"
+ },
+ "power|Complete Psionic|Claws Of Darkness": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "28d4f565cf0ae9791191e523f0e0bda328a44525ec6d67aec5b1d0861bb94149"
+ },
+ "power|Complete Psionic|Damp Power": {
+  "gap": "needs primitive: minimise the next incoming effect",
+  "sha256": "c0de40a592d833be92f9c72f5a3773b991313010a7cd90b6fbcccba4b2c78b8f"
+ },
+ "power|Complete Psionic|Dark Despair": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "e5468b6eab0e3ce334f1954d853986c51c2c4dbb0aa387f1c33850e784ca22ae"
+ },
+ "power|Complete Psionic|Deaden Blow": {
+  "gap": "needs primitive: nonlethal damage conversion",
+  "sha256": "ff899e67768930e7953fa6a2865612d652590f15309c0c812940c3e63982d85a"
+ },
+ "power|Complete Psionic|Death Knell, Psionic": {
+  "gap": "needs primitive: temporary hit points",
+  "sha256": "6ad0f4392e3ba9cddb7ea67a25ed570cb398669a0ed497858f8cb3da3c9831aa"
+ },
+ "power|Complete Psionic|Detain Ectoplasm": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "ed131ee83d39ccd3c85b6f23501247bd0349f8957035321d61db52ad9f5763cf"
+ },
+ "power|Complete Psionic|Dimension Door, Psionic": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "ad87f813cc580a4f7304ffdd8d4252be609633aae885323b7c9f2868c446fcfb"
+ },
+ "power|Complete Psionic|Dimension Hop": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "bbbb442092e3c561969a2f91aee1f9030abf62111754063d9c7629835e43551d"
+ },
+ "power|Complete Psionic|Dimension Twister": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "1f2bcdcaf67ca7537cc1c11ebd6c2cb144de3865b08c2498d36edf5b1f3dd820"
+ },
+ "power|Complete Psionic|Dimensional Pocket": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "cd8923c7f9d649eb8d68a9b39def4286932cf3d9052f51008d0ddcdac9142c5c"
+ },
+ "power|Complete Psionic|Discern Lies, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "f12bdedb2f084a0828935a3c0a6704683c1b0b67d7b7a999f7244daca065ea5a"
+ },
+ "power|Complete Psionic|Distracting Shout": {
+  "gap": "needs primitive: losing one kind of action (standard, move, full attack, AoO)",
+  "sha256": "a39dc08be86d6219cea5dd57214d823dd5ca911ba0c06603bc8a7190ff01cebc"
+ },
+ "power|Complete Psionic|Earth Walk": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "a98ef05266d0e292931a8a37f2c8f81e3fcecf3e93ab7c0ab7f621135a3f224e"
+ },
+ "power|Complete Psionic|Earthquake, Psionic": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "62ddb82abe11f71114449c73df083fd8c1ac9ebc5218eb8505ae602726bd2416"
+ },
+ "power|Complete Psionic|Ectoplasmic Swarm": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "fbf79da65a5b0262dea1039793905fefb801220ceba732154923f42194719b90"
+ },
+ "power|Complete Psionic|Eidetic Lock": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "d1224b9c4aa3f106d84b87aa159bef11d8baef3e7718c12ea51681bdc22fa9bf"
+ },
+ "power|Complete Psionic|Elemental Steward": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "6ed0afe967574c04986a90a735c89117e427aa149270074ffafadad78da57f92"
+ },
+ "power|Complete Psionic|Empathic Transfer, Hostile": {
+  "gap": "needs primitive: transfer damage to the target",
+  "sha256": "fab161e1d1d8dee5efdd9d9896f03db2fc800378d35c962784866b46e26bd3eb"
+ },
+ "power|Complete Psionic|Empower Weapon": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "b6c4281125741889fa7e8e75b71d1cacb45d241cd5822da136fa610d0598eb43"
+ },
+ "power|Complete Psionic|Endure Elements, Psionic": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "79020bfd7bedd66726dd27931b502115f90dcb6aaf84229165157d430489c08e"
+ },
+ "power|Complete Psionic|Energy Claw": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "d60e525974703d3b729b92d682ac4015675bb1c0ea081d649429a7c44b7f33d9"
+ },
+ "power|Complete Psionic|Energy Emanation": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "4a9ced6579a69ecefa32c694e2f4f250ad3a810b3d5339ace106fef5a5ec00e7"
+ },
+ "power|Complete Psionic|Energy Manipulation": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "f49fdf0564f14c68242a7109687629171ac5e452c7a2795bf959d7826054642a"
+ },
+ "power|Complete Psionic|Energy Nullification Field": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "c4a2bf7d58658a8dda55681bb11ac0990e8f91cddc93b61b58f3ecd4031b1574"
+ },
+ "power|Complete Psionic|Ethereal Abduction": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "8b70e1e3c5417232ee6f26fd9acb69a90f23277195e4b90eaf49dc48699a6668"
+ },
+ "power|Complete Psionic|Ethereal Agent": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "59c7e872e177126c0b81703ecb973720091e34171fa83b1e02b84ea45ad2ee2b"
+ },
+ "power|Complete Psionic|Ethereal Volley": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "8358f3b4eaf5a0633b5fcbbae78b0bdbcd0a8820acfc66b181ed433da038b5a8"
+ },
+ "power|Complete Psionic|Evade Attack": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "b4bc1a282acefd93ba956b0513668f468b0b2ec6cc0ef5de7cb20e92ca1ed224"
+ },
+ "power|Complete Psionic|Exhalation Of The Bronze Dragon": {
+  "gap": "needs primitive: fear (frightened, panicked, fleeing)",
+  "sha256": "9bcd996d174162d47253bcf3fc910bf931dbd18c4864592809f2d4b932f3fff9"
+ },
+ "power|Complete Psionic|Extend Range": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "0985237da8629983d46a24326fcc356e08d07dd343dda036dacf228e4c4fc325"
+ },
+ "power|Complete Psionic|Extend Reach": {
+  "gap": "needs primitive: reach or size change",
+  "sha256": "5647c00f6b3b4bf02332d27fa588c63598af3f291e903b2c237701513753af65"
+ },
+ "power|Complete Psionic|Eyes Of The Basilisk": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "7988f6642de566ff6759a6de81b0bfafc41be7c6e9e23dd8c27a69dba28e57e6"
+ },
+ "power|Complete Psionic|From The Brink": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "50d34aeb708b360ea740a0ca16c919b6b693e34539abb83ca601ce761b75dcb0"
+ },
+ "power|Complete Psionic|Glyph Of Warding, Psionic": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "95d97788d32ec179f49686249d1fee3024aa9951d92789e3cce3719b46a1e9bb"
+ },
+ "power|Complete Psionic|Greater Glory": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "63a78feae47fe31493c6009002c0f8406394306de4d4336f6a771c20671d1037"
+ },
+ "power|Complete Psionic|Heavy Earth": {
+  "gap": "needs primitive: knocked prone on a failed save",
+  "sha256": "d7ca08f11a3dc92667760f37d9d103fce0bc4da60ac05cd4da436733bc3f3dcd"
+ },
+ "power|Complete Psionic|Incite Bravery": {
+  "gap": "needs primitive: fear (frightened, panicked, fleeing)",
+  "sha256": "ea79082ff672a8bdf91314a2708c0ba29a67042800b3818311e3b356eb6bd072"
+ },
+ "power|Complete Psionic|Inconstant Location": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "369367dba47162a987afd0c7645a113379b83f43d828eaafe2838661c997b76b"
+ },
+ "power|Complete Psionic|Inspire Mount": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "c817719528c211c6dc655577a88b474c3bae5f5e13f51f6fe4ea148af4a55995"
+ },
+ "power|Complete Psionic|Intellect Bomb": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "c88f1fd81ded0623d4257016ad606b805f537b954a7d992ca5fc67e07e668317"
+ },
+ "power|Complete Psionic|Larval Flayers": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "a267d259e78d40e5f61710c876a40c9ea987273f4a609f2f8cff0c950d466edb"
+ },
+ "power|Complete Psionic|Living Arrow": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "d6a691886d0d76f8d82f60c19d40b07f6e3e84619af888d211a148953049d350"
+ },
+ "power|Complete Psionic|Mental Turmoil": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "25066390d21db3bf67613d5f1e68a32c265522e8cafc25c99da21410b361eba9"
+ },
+ "power|Complete Psionic|Mighty Spring": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "039abce6d93facd0b0a750e69de196fbe98272e1282b2dfb4ad18aec53e5352b"
+ },
+ "power|Complete Psionic|Mind Over Energy": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "603cc7630f93d12ff678dde7dcabc221d22ded84fc48d5d81423b316cae9b357"
+ },
+ "power|Complete Psionic|Mindfire": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "743f1d621d93962f08bc944328c0f79e298b653cdcb324b306f28fb2461148fc"
+ },
+ "power|Complete Psionic|Moment Of Insight": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "11369c6cade70dd308da0afd3fc601dd894af73fbacdfa8fbce23d8cdff52827"
+ },
+ "power|Complete Psionic|Perfect Archery": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "cc1d6b2df4d7c3635557aebbfb6d24f47fac954333d9ac2532e5b0aee2bc613e"
+ },
+ "power|Complete Psionic|Perfect Riposte": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "2b589eca2a8d77116d62520925cab7c9c85d74c05e722e9cbc9ed96b682e46b8"
+ },
+ "power|Complete Psionic|Planar Apotheosis": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "cf5b868fb4d771fe50a8b66f2e70cccf951ed267992768c18de685ea4b4822e8"
+ },
+ "power|Complete Psionic|Planar Champion": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "73188a5ccd7883eca0cad9b951391b773af3c0323c018dfed2f0b3f4a6c23b95"
+ },
+ "power|Complete Psionic|Planar Embrace": {
+  "gap": "needs primitive: ability score change",
+  "sha256": "0de6e000a6b760454e548b613dd96359c1a231f6f4b3cbc68b323c782732188d"
+ },
+ "power|Complete Psionic|Power Claws": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "1d7e7813d05fe0275ade55738df723cca57b31dd743acac4d0516857e96bfd2b"
+ },
+ "power|Complete Psionic|Power Thief": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "db528711c245d7b3d791918bec9a89a3f1a7ceaeb0a1c661aaba6db6d53af23c"
+ },
+ "power|Complete Psionic|Power Weapon": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "f39d30610d3ed36848dd7572dab6a54bf3bde09d1f60a272e3c4d5c2d8fbe8b0"
+ },
+ "power|Complete Psionic|Primal Fear": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "48b299e63fb574d00023b609f271e3f93565b9d75d07c29265e8b417effe618f"
+ },
+ "power|Complete Psionic|Protection From Evil, Psionic": {
+  "gap": "needs primitive: save bonus against one kind of effect",
+  "sha256": "affd7c684b50878913294f8ec8372022d62263cc87e6f5dc2e7d92a1818e9923"
+ },
+ "power|Complete Psionic|Protection From Good, Psionic": {
+  "gap": "needs primitive: save bonus against one kind of effect",
+  "sha256": "75e442e5f454447b9eb7181e333ed652bf9294dc34e95928d49b2b2c2257db83"
+ },
+ "power|Complete Psionic|Protection From Psionics": {
+  "gap": "needs primitive: save bonus against one kind of effect",
+  "sha256": "90fea916ea0412d91e08ccbd4a49e12661d25487a7677bb3c345e3c07c4c203f"
+ },
+ "power|Complete Psionic|Protection From Spells, Psionic": {
+  "gap": "needs primitive: save bonus against one kind of effect",
+  "sha256": "2bb33289beb30b2ea1289d99531bb95718e9036e5bf5dfa8b750b6f14dd75caa"
+ },
+ "power|Complete Psionic|Psychic Containment": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "124d6d7d24a8d327bb14d35c71e96fca7b35e084eca8915053c7416b3ca5eec5"
+ },
+ "power|Complete Psionic|Psychic Scimitar": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "a75d84b08400a508269e3a4338c475089c7d83f8aa23c8abac91cda98c762d7c"
+ },
+ "power|Complete Psionic|Psychokinetic Weapon": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "fd676d28309c9275baa563e0a9fda555ea824827398991bf7d9fd9e5728449ff"
+ },
+ "power|Complete Psionic|Psychometry": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "cb6ca30db34e87970a8ddd6273a97fcbf11f93becf6d50c6ddc9c5de2349e45b"
+ },
+ "power|Complete Psionic|Psychoportive Shelter": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "767213876b374b6e6d80d389edeb51e9a0030675afe86c7b1753f17c60341aab"
+ },
+ "power|Complete Psionic|Psychotic Break": {
+  "gap": "needs primitive: confusion",
+  "sha256": "3c2f11d73d22336229750862268a0ec4f2416521b8a6d6527d1a12b224e694ac"
+ },
+ "power|Complete Psionic|Rage Of The Remorhaz": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "54a4294899e20292a49b77f3a0e066b9399dfe6def1631a7dcc3a46755a56d39"
+ },
+ "power|Complete Psionic|See Invisibility, Psionic": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "79b867cb79f3e2e565ff79cadac0272212facdff1b17fdf396a9acfa3b678c56"
+ },
+ "power|Complete Psionic|Sensory Gloom": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "3d76aa701f5c1e49ddc087f2a9d594a953aab3f2b92cdd1242391d501f937334"
+ },
+ "power|Complete Psionic|Serenity": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "8ddb79f884fb18a0fda0d1afb9306d896d1e7eee6497cd56d1ae908bfe4ceedf"
+ },
+ "power|Complete Psionic|Shadow Eft": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "1c5cdd2dbee4e28a5dbca3be037927d46c4734dbcf75a8b6150a52f884de9f9c"
+ },
+ "power|Complete Psionic|Shadow Walk, Psionic": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "da19aa587813ee4555a08a33f1b317de36a24c29d735cf601fac75cc17460eca"
+ },
+ "power|Complete Psionic|Slow Breathing": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "9a2de60813765faf9a5cbdc1b919c8e153d5398fdb0caf4cd2360d38fb31dc3a"
+ },
+ "power|Complete Psionic|Speak With Dead, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "0b4782cfbf24f95d7b6cae6430d9837067cdec7d28d9b91e04f1db1c3b4e3e56"
+ },
+ "power|Complete Psionic|Stone Mind": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "62cf86c7ae5bbf9647b1c15cbd9d02220793ad177291978ee83eef92a859040a"
+ },
+ "power|Complete Psionic|Stygian Bane": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "0f1070311f3859c76ad66667470d2844a88f3a5b9fb1ac150e02755247d1faad"
+ },
+ "power|Complete Psionic|Stygian Bolt": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "45f2e1f7d6e3741e33c5ad4f1e8017a074837180705ceed015f5544af4325115"
+ },
+ "power|Complete Psionic|Stygian Conflagration": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "c4ccf274547c9f6ad56fe0c1acc83d255a3a74456c9997fa182e57b1ec34d1d1"
+ },
+ "power|Complete Psionic|Stygian Discernment": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "2a30d589586341396c1fee58577870a4b536464fb5c14c5eb1cdbf58fc332f87"
+ },
+ "power|Complete Psionic|Stygian Disruption": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "12b9798bc1ecd205fca21d3869daf7b4ad36d359d6f298001111efbc8e385800"
+ },
+ "power|Complete Psionic|Stygian Dominion": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "17a0d8acc482137ac9bc84598fbbd809f10a4ea67c440e06b1b4a252ac587c89"
+ },
+ "power|Complete Psionic|Stygian Erasure": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "100b15a946f87a76c2f6a1b4b890470b76b723a9212aab3cc09767a9c39426dd"
+ },
+ "power|Complete Psionic|Stygian Ray": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "3665a4677fce6829e231e61d79bdecf16f13d912f86ed5f9398b52f5f1847f78"
+ },
+ "power|Complete Psionic|Stygian Touch": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "3bc751bc4556c2ef54f209c56963f320c0b7bccfad354976a8ec98010fedda68"
+ },
+ "power|Complete Psionic|Stygian Veil": {
+  "gap": "needs primitive: immunities as an effect",
+  "sha256": "ad5a6b1192e85c4ea8570df8464628ca396317a31730d9460b5adb2aa0ea4247"
+ },
+ "power|Complete Psionic|Stygian Ward": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "fec74acb3ae4c52c11c363b81bf0d0ac0ed68cec83d924c1c29eb4f17e29d73a"
+ },
+ "power|Complete Psionic|Stygian Weapon": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "568ae9e9cd0e8f13a0e6b1049af41b3d61e38eedd6c80a3cd0b43385a78e4e1b"
+ },
+ "power|Complete Psionic|Suggestion, Implanted": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "eeb67e2f0b29a27e511ce142e8ab44527e803f17eddd40f3d7b0b1b61dda90ef"
+ },
+ "power|Complete Psionic|Suppress Schism": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "6d86ded1952a709b493278f22e33609360d921df76f752aa73687d329d015e86"
+ },
+ "power|Complete Psionic|Synchronicity": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "ce1eccc86029eb0a67aaf4aeae55ab2ba944db7344f8a390a792074cae458a13"
+ },
+ "power|Complete Psionic|Telekinetic Boomerang": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "370cee563da92221178bb4c3383e21230c2435b20707f9b84f4b88dd7923bb5f"
+ },
+ "power|Complete Psionic|Telekinetic Buffer": {
+  "gap": "needs primitive: cover or pushing buffer",
+  "sha256": "536fcd5313101d06fa4c290eb0f86a874796ce2f30e8458a4ba64a5a920ce371"
+ },
+ "power|Complete Psionic|Temporal Reiteration": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "25342ebb3a8e19bc84ba1b1a8576cb082cd70a7ffe69ef3dee60da27d9d2a3c9"
+ },
+ "power|Complete Psionic|Urban Strider": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "39e0a59ac1eb9a76ca9725bd3ef4eb6e54c1c5088f65d3bc39fd2ceca0e6a348"
+ },
+ "power|Complete Psionic|Urge Extermination": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "9b3dbca12ca906e6bc662601b4672fab676938ae5be95cb6de0f93d1b967af16"
+ },
+ "power|Complete Psionic|Zone Of Alertness": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "a8ca80c1d324af278a474ef31f6525ffd1561fb07e489d11b0855bd2382304e7"
+ },
+ "power|Complete Psionic|Zone Of Truth, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "c4288449c07f17aa6d0054aa7e19768f24eeb04c2e374b383878cd01707b7487"
+ },
+ "power|Expanded Psionics Handbook|Adapt Body": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "5925c88be4cd4d09a1093f3e329c1225a6b571396fca44a6600d7fb601aef925"
+ },
+ "power|Expanded Psionics Handbook|Affinity Field": {
+  "gap": "needs primitive: shared damage and healing link",
+  "sha256": "296f1e325bfbea57c328c33b60eec01a1c154646d812c0c8fec7aad9c87d63c0"
+ },
+ "power|Expanded Psionics Handbook|Anchored Navigation": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "def4900ee94a71bb015233ca61768785453dae86f2e601463b3d8b91b1967edb"
+ },
+ "power|Expanded Psionics Handbook|Animal Affinity": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "35bc2f21ceb4905f35a109d26ce178423c12016a27ffc777d9e092e86f84a53d"
+ },
+ "power|Expanded Psionics Handbook|Apopsi": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "23b6cd3734961b2910e01c01721508837f3c6233f24a52d6f0ac492c9a1ee1d1"
+ },
+ "power|Expanded Psionics Handbook|Astral Caravan": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "8c91632c8f85f4eefd0567b3525eb87285a8f9ed8975d9246d0e7c29a3112ecd"
+ },
+ "power|Expanded Psionics Handbook|Astral Construct": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "c1e2a2d584243e7eec9091f98981d49b9421bdd15cf2291d88906ecf24e19fa6"
+ },
+ "power|Expanded Psionics Handbook|Astral Seed": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "7db227336a04e879723f0682590bffb62342e1f9a1b83378561c4084cb50ccf9"
+ },
+ "power|Expanded Psionics Handbook|Astral Traveler": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "cd4d7ae887c5e04671f76f34b196c9f2d29a4de60506c126909274a23891b1d3"
+ },
+ "power|Expanded Psionics Handbook|Attraction": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "d756c84b8064f09f93e56d32d4231e57a62915702c4eb2b3e244f5d5e9157ce8"
+ },
+ "power|Expanded Psionics Handbook|Aura Alteration": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "2cc2e2c1ad32e8f57f9e8705e1047b5feedf51e1d6a3715648e44663cd5bbd76"
+ },
+ "power|Expanded Psionics Handbook|Aura Sight": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "96e9b613f8639d1b2b23998f08cbbc924e0ad915d0fe50f6f2dcdda7b8ce1a98"
+ },
+ "power|Expanded Psionics Handbook|Aversion": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "e5eac2a72ab0688e5433a7696b628177939be5c0e0d1247935e6a75dd95272fe"
+ },
+ "power|Expanded Psionics Handbook|Banishment, Psionic": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "aab0b461bcb39aac208b0ee8af09f2b05beb1b73b624c10a3ce8444317f6796c"
+ },
+ "power|Expanded Psionics Handbook|Bend Reality": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "c024c0c9e1803f7b5d1ad1f353e69c836118c51b3dfdb0636531d94d05ab383a"
+ },
+ "power|Expanded Psionics Handbook|Bestow Power": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "e4331c76ab3b1f0ed719a478c0307b74fc537c30ce7f078bb8a73100c9845661"
+ },
+ "power|Expanded Psionics Handbook|Biofeedback": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "230e3ffd39ef0135faff242056c87ffb9ce8091b15a429c48373bab300248b50"
+ },
+ "power|Expanded Psionics Handbook|Bite of the Wolf": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "8967fc3be1c0c7d910049f1e653b0454e09a4d75de8e97e20798e108d6c988fb"
+ },
+ "power|Expanded Psionics Handbook|Body Equilibrium": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "185fd4b8f7db47a888c0b38f9e36f9d0ad7020013a73f6e4269004b5016863df"
+ },
+ "power|Expanded Psionics Handbook|Body Purification": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "9a5bac5801c9e93b0dffee08a6ae63ec4135a3699396399dbf5fe5bc3579b209"
+ },
+ "power|Expanded Psionics Handbook|Bolt": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "c375c00513d4a775a2ce4f57617e759eb8b14b541f551240d44586e60df5d3f3"
+ },
+ "power|Expanded Psionics Handbook|Burst": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "073aee2570bddb7e729d1c8e61ccb06861c3e2b07f2c75ace7cfffaf45e73e3d"
+ },
+ "power|Expanded Psionics Handbook|Call Weaponry": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "366d03d2fce987de52408e58053d14aac6054fad87de750f6b16aba711a76f75"
+ },
+ "power|Expanded Psionics Handbook|Call to Mind": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "71dfb01a264e8bd129fdd40cd87568f3079317366df7551b52558e275c00de49"
+ },
+ "power|Expanded Psionics Handbook|Catapsi": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "fe77ae4a64c4ce4a02dc49ed1e3500c155d85c63bda27cbe8fcccb3b6811a78b"
+ },
+ "power|Expanded Psionics Handbook|Catfall": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "82f4df86e9e41c7a5fcd7e47f67d84f6b2f7245ce01f93eb41aa891cbd202b98"
+ },
+ "power|Expanded Psionics Handbook|Chameleon": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "8f3505fbcccc1194536c6795cfa585fd8391fd513f1fa77bbeeb9db382d13a5c"
+ },
+ "power|Expanded Psionics Handbook|Charm, Psionic": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "53f198459b907156fc73ab130b3c2d1976e6f51f0e262e406166a59aa4d1b74d"
+ },
+ "power|Expanded Psionics Handbook|Clairtangent Hand": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "50d1eafbdbdf5cb01eae559cb9b78df91830356c92b78df80efa352bc1835fd0"
+ },
+ "power|Expanded Psionics Handbook|Clairvoyant Sense": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "06ec6f590ff1e730f9f7615c19e8ccc35203499e443d73df2a1db0fa12be4375"
+ },
+ "power|Expanded Psionics Handbook|Claw of Energy": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "f593afe08f1d237505e2a909e1aa92cd7cec65567afaaa55c2f2a2670ed680b4"
+ },
+ "power|Expanded Psionics Handbook|Claws of the Beast": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "d912bd357c58fb1bebcc025f3162e3d9819c5c467169a6dc254e7519e12bd7a2"
+ },
+ "power|Expanded Psionics Handbook|Claws of the Vampire": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "b4b9951f4584d2b9dc3e7727620f2c84b5875edf14dda0a5adab57409d2a3a6f"
+ },
+ "power|Expanded Psionics Handbook|Cloud Mind": {
+  "gap": "needs primitive: invisible to one creature after its save",
+  "sha256": "a7041e474af719a868c1408338145849208281f6a66c132e5023f4fd421604aa"
+ },
+ "power|Expanded Psionics Handbook|Cloud Mind, Mass": {
+  "gap": "needs primitive: invisible to one creature after its save",
+  "sha256": "cffa0b8366fa438b9c9e807e9c353c77334010ea24f44b9131788f6c7ed5c760"
+ },
+ "power|Expanded Psionics Handbook|Co-Opt Concentration": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "2e46a35aab4a9375dad203528b547925d46176d926b99eb26805149c255335b6"
+ },
+ "power|Expanded Psionics Handbook|Compression": {
+  "gap": "needs primitive: size change",
+  "sha256": "18068516ec181ba008de337b54d0085af48099f6549327aa54ac5121091b389d"
+ },
+ "power|Expanded Psionics Handbook|Conceal Thoughts": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "88d2de37f1a0d86960aadf47cdf1b0bbedda5ef44e3bca673d651a8cd1de0834"
+ },
+ "power|Expanded Psionics Handbook|Contingency, Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "b24ad780d13379d0599ade74c3650ed108048ff1b134e7f4c19d98151d698dd8"
+ },
+ "power|Expanded Psionics Handbook|Control Air": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "a8f7bb1547a98da333f217156225aec241326664a4ed1a6eb485148250d05b5b"
+ },
+ "power|Expanded Psionics Handbook|Control Body": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "6e74b4f327a2929c7d420603bc2a9af5d1d61f76df74ae74ded9b6e9b7647a95"
+ },
+ "power|Expanded Psionics Handbook|Control Flames": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "72d834902af7c6ab10954d72f4ce98e45c24c730e3f3afed57cd44369f53eda5"
+ },
+ "power|Expanded Psionics Handbook|Control Light": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "1563a967b2fbb99156c25dc0e3157d3f0024459da7da220b90dfa9583ae81e91"
+ },
+ "power|Expanded Psionics Handbook|Control Object": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "b613057480377f9a513d4374be353cb76a7167b647f9660a49d8c46ee550c088"
+ },
+ "power|Expanded Psionics Handbook|Control Sound": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "e45dd809293f4d43f642c4ba6fb51183b7ac032a9ced440466b9c68be425db60"
+ },
+ "power|Expanded Psionics Handbook|Correspond": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "f9bc67d11264cc72f720e437791463434c38c0396523bb20291f12c77c170ed5"
+ },
+ "power|Expanded Psionics Handbook|Create Sound": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "40c8766a4597dd282bb1afc8e6c24f81632a3c1a8ec6ce8469600dc5b900e13f"
+ },
+ "power|Expanded Psionics Handbook|Crisis of Breath": {
+  "gap": "needs primitive: suffocation",
+  "sha256": "41af63a03e2a69362ef380785744803b1bf38bd23cac381fa3551e46e3b5a9f8"
+ },
+ "power|Expanded Psionics Handbook|Crisis of Life": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "b6703c622284d860037fe5f573ac8346e3ad9197ccb53747fa9807ad7c4c95f0"
+ },
+ "power|Expanded Psionics Handbook|Crystallize": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "d21e1c1c12f448de27b5a0637621fb7c37690591f07cd59381603b73ec1076ff"
+ },
+ "power|Expanded Psionics Handbook|Danger Sense": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "5150fe4c8a948e45dff8bdfd75a00544f12b0145e54a3ecee42d247ae0d67831"
+ },
+ "power|Expanded Psionics Handbook|Darkvision, Psionic": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "f307c18c2664e37f500a5fe7c06840b291ee84d3d85742c900503bb7f65f3903"
+ },
+ "power|Expanded Psionics Handbook|Daze, Psionic": {
+  "gap": "needs primitive: Hit Dice limit on the target",
+  "sha256": "abf7b5f57f838230bbf539835596d2fab317b786dcd0bfb951e2dc330bb542e2"
+ },
+ "power|Expanded Psionics Handbook|Death Urge": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "32f3354cb73ff158cbced53fbe9cffede8bb53b6fd00c4a807afbb78c562a1f5"
+ },
+ "power|Expanded Psionics Handbook|Deceleration": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "4c4272c17babd27b16f70c84f492d482b9cbee64e543655567c9c5f84ab1074f"
+ },
+ "power|Expanded Psionics Handbook|Decerebrate": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "cf3054ab4d2b8ebdadad9eab3b2873f2eee4b72c3b6bdd45d3eefaea32cad0fe"
+ },
+ "power|Expanded Psionics Handbook|Deja Vu": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "4bbc313ce5603b400dbad51ca4687e41254bb2f892e1a47d4c6557c94b190be5"
+ },
+ "power|Expanded Psionics Handbook|Demoralize": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "ccbec0b033d854c5454c65713281ac79a62da8a9283e5e0a8be0b6468b53b11b"
+ },
+ "power|Expanded Psionics Handbook|Detect Hostile Intent": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "4867dbf6b0636c0bd51510215c470616af0c9073db417f9c20d5cd653110673b"
+ },
+ "power|Expanded Psionics Handbook|Dimension Slide": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "a91fd1dfa153dfa68112baa38717f9573e62044f7f252d7ba44624b5fb68cc7f"
+ },
+ "power|Expanded Psionics Handbook|Dimension Swap": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "d266ca8b793b55f7945572777bc0b8690d66b56134d599d57035e8ddf729e840"
+ },
+ "power|Expanded Psionics Handbook|Dimensional Anchor, Psionic": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "6028062b6ec2d8b4e605ad21fefb285162e34fdc46831e5dea69f30002b9126d"
+ },
+ "power|Expanded Psionics Handbook|Disable": {
+  "gap": "needs primitive: Hit Dice limit on the target",
+  "sha256": "e1d91110a527654d65d3d41ceba482a509b194294fd0b839a04480c83eb170d5"
+ },
+ "power|Expanded Psionics Handbook|Dismiss Ectoplasm": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "2cad939261c4d5c1151066b2ba996559c75f901b774038c0e3bc84ceacdb250a"
+ },
+ "power|Expanded Psionics Handbook|Dispel Psionics": {
+  "gap": "needs primitive: dispel",
+  "sha256": "85c2a245e8589ad75370af5cc6ecb2506516a8f0aaba85e746cdbc4cf69a2e12"
+ },
+ "power|Expanded Psionics Handbook|Dispelling Buffer": {
+  "gap": "needs primitive: dispel",
+  "sha256": "cb86eab000cab6b42b17ab9dfeadb7d8bfbcfdb39c706f7a3b59d5c73a3443e4"
+ },
+ "power|Expanded Psionics Handbook|Dissolving Weapon": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "898c565a633ae83bb3a06621db2117fa131325c95b7575083445bfb3a6d7c8a7"
+ },
+ "power|Expanded Psionics Handbook|Distract": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "c09132366d2fe6078a223cf1e86bf0635af30bd29f3d2139c60ca7e505f46fcd"
+ },
+ "power|Expanded Psionics Handbook|Divert Teleport": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "ae28b392d67067e4d21b0517cf098fa757eff139f499e40b107ca6a2a746bf10"
+ },
+ "power|Expanded Psionics Handbook|Divination, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "0439affa74222d7a1bbf70f921b998582b55e3f1a4cc8ff1dacd9dd400c2d4c3"
+ },
+ "power|Expanded Psionics Handbook|Dominate, Psionic": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "de4290ab7aa282762576dc287c697d4363043f7d3f3db457d156efa1b5eccdaf"
+ },
+ "power|Expanded Psionics Handbook|Dream Travel": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "6cc49305e4ce38725c2db476f3a434a225f83a0062abe6ebff913475790d07cf"
+ },
+ "power|Expanded Psionics Handbook|Duodimensional Claw": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "d76e45f68b7f12b718e6afbb4ee665352f9373b38191099799d5b829be2b316c"
+ },
+ "power|Expanded Psionics Handbook|Ecto Protection": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "ce9f5e5c9be45ad124c69b7750ddb1fad24226a063196a7152c350395f96fafb"
+ },
+ "power|Expanded Psionics Handbook|Ectoplasmic Cocoon, Mass": {
+  "gap": "needs primitive: one saving throw gating several modifiers",
+  "sha256": "fe29a740aca06569216cc5ea5b206ce8ce82b92228ed2c704bace78bdf665572"
+ },
+ "power|Expanded Psionics Handbook|Ectoplasmic Form": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "483bac6dbf7ca18a5b9ffc3ef96d2178a2ecb01996a1be3bf07996153a234cf1"
+ },
+ "power|Expanded Psionics Handbook|Ectoplasmic Shambler": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "29c6cfac17b988b96916731d7a2d062d698ac670689eaee3024bc4241aa11fab"
+ },
+ "power|Expanded Psionics Handbook|Elfsight": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "e7d8a88ea70b3a0bded4edc168b951562f8a79958c4ad52e80a2b9d29caf6175"
+ },
+ "power|Expanded Psionics Handbook|Empathic Feedback": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "2c1fc9e664cacca1e44bb671413653bae66642328341aebc716ae723479857e9"
+ },
+ "power|Expanded Psionics Handbook|Empathic Transfer, Hostile": {
+  "gap": "needs primitive: transfer damage to the target",
+  "sha256": "ef6f0bbc448435dfe562b51706b7c0a938b7496ad3e148cad4392428c9ecc384"
+ },
+ "power|Expanded Psionics Handbook|Empathic Transfert": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "f089c69d6f0e397918cb4fae48b65a2e4e44c6a2b3543ada6892feb869a5dae6"
+ },
+ "power|Expanded Psionics Handbook|Empathy": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "94fd1a5c111fb8681a56b3e8944f94e35a6c55db5e5dc4f0d7b619980f02b075"
+ },
+ "power|Expanded Psionics Handbook|Energy Adaptation": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "b467456ea3aacb129fc1a3b80af9333c9794127ad746908a7b062a0d5e789899"
+ },
+ "power|Expanded Psionics Handbook|Energy Conversion": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "84b77d2adfdd021ce05428640f5f2a9d809a6e4ccc4ffa5b1ce242ba6ac8d6af"
+ },
+ "power|Expanded Psionics Handbook|Energy Retort": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "a14a98160c12fbea8658976806fe1c42070762e7d360e535446847b525500240"
+ },
+ "power|Expanded Psionics Handbook|Energy Wall": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "70e218d769e81a6a8c8623952e4d766a98d40ef6d781fdea99ef66f8a86913c9"
+ },
+ "power|Expanded Psionics Handbook|Enerqu Adaptation, Specified": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "7dc18d41a1dbe63ad70f5a24dd303ee735219c76c2edc090cbf5a02704d50fa4"
+ },
+ "power|Expanded Psionics Handbook|Eradicate Invisibility": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "d6e6a0e4129f99374bd36cafe423c2219bdf5c287122b96f9f2c53347b5b5da6"
+ },
+ "power|Expanded Psionics Handbook|Escape Detection": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "1789ab81fa850ad39da51c64947748787295828f441e3817546fb308e9028f7d"
+ },
+ "power|Expanded Psionics Handbook|Ethereal Jaunt, Psionic": {
+  "gap": "needs primitive: incorporeal or total concealment",
+  "sha256": "7b4037a6c8bcd935a9e6f201b35af1bbe62b5b293200ca33ca7da3aed360c8fa"
+ },
+ "power|Expanded Psionics Handbook|Etherealness, Psionic": {
+  "gap": "needs primitive: incorporeal or total concealment",
+  "sha256": "8a475c007f3d8c2e93da83612d34e3682a283ebc9f8b91e234acbb249a61f54a"
+ },
+ "power|Expanded Psionics Handbook|Evade Burst": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "411d6212cf40cc09fcb1a82ee6969f7e3e635ea67e5eaa2789b9fc7941cbff2c"
+ },
+ "power|Expanded Psionics Handbook|Expansion": {
+  "gap": "needs primitive: size change",
+  "sha256": "0477eb99e2516cbd0cbd0b2ce0b6c520d09cb61da8a19c6a07ecc39b16dde203"
+ },
+ "power|Expanded Psionics Handbook|Fabricate, Greater Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "c6855f05199a880a9264ffa7c421a306ce88c3bce9fbfdaaa5be0d048b5fc99d"
+ },
+ "power|Expanded Psionics Handbook|Fabricate, Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "e1d300c29bd06e67951104c6460b21c999664750f7caed2725677eaec8fb32ee"
+ },
+ "power|Expanded Psionics Handbook|False Sensory Input": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "10f2d721329fb5a2bf49d121ac58674b801df64ded5605bc950ff30025cf792a"
+ },
+ "power|Expanded Psionics Handbook|Far Hand": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "68878c8f65c4b5412372104c6687a312a8711be2649cb637bb57357461783db6"
+ },
+ "power|Expanded Psionics Handbook|Fate Link": {
+  "gap": "needs primitive: shared damage and healing link",
+  "sha256": "7ae8e42f9c4b15ecf8378016dbbc10a0094c565f7bef1e9ab492df4521dbf6c9"
+ },
+ "power|Expanded Psionics Handbook|Feat Leech": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "d34dc4a661800c4cc31e92d3907aee2365c331c95c61a6e3c07b169bb5a078d3"
+ },
+ "power|Expanded Psionics Handbook|Fiery Discorporation": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "de55b2244c22dae565dc2c8e127d828864124784a439866020020c60103f6d0a"
+ },
+ "power|Expanded Psionics Handbook|Fission": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "2e6cd906502d99fd6d83a934967a345b3cbc743eccda5ba1d4c2646af102930c"
+ },
+ "power|Expanded Psionics Handbook|Float": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "2e60f2847f3a9951ba533a71117dae3627500b772f3903c92d493a9e72bb64f7"
+ },
+ "power|Expanded Psionics Handbook|Form of Doom": {
+  "gap": "needs primitive: fear (frightened, panicked, fleeing)",
+  "sha256": "fe328ad7678a3baddad230b4058b9b7b99d82a028b4ceabc2accaa4d65b612c2"
+ },
+ "power|Expanded Psionics Handbook|Freedom of Movement, Psionic": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "87e72edf6d24aa1c794a34b31bd43817d5c9c98312ffda0f8f9b9e868549d4d3"
+ },
+ "power|Expanded Psionics Handbook|Fuse Flesh": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "66e8675fd25e5c866d456c2ace576065b9777ff70d02ed2424d937c5e607b8bb"
+ },
+ "power|Expanded Psionics Handbook|Fusion": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "947afbe2f17a68b757eadcd84efdc8b01760a0322cc8559fbd803405f59ea04b"
+ },
+ "power|Expanded Psionics Handbook|Genesis": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "d048634f543f25171956811f704ae9e910c018fef92b721447230aaec199190c"
+ },
+ "power|Expanded Psionics Handbook|Grease, Psionic": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "551997b6c91d2fb7f9355adde7872a8e400c7a2c49b517a3a6ed40c3e73f6c25"
+ },
+ "power|Expanded Psionics Handbook|Grip of Iron": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "cf5e36993fed20e9ebbadf58c2c4876a85b0e1b4580d5bda941d3294097ed059"
+ },
+ "power|Expanded Psionics Handbook|Hustle": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "c32b012dd634822e2e83e6df5b5090477d18e98c297402ce73f6a35e2243ac38"
+ },
+ "power|Expanded Psionics Handbook|Hypercognition": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "e4765223361a464e50967fc5650341d98072bf1f840b15c8bd0df2d5ba876416"
+ },
+ "power|Expanded Psionics Handbook|Id Insinuation": {
+  "gap": "needs primitive: confusion",
+  "sha256": "ce33a4493bd87b7d812b6322684243a316c23b077dca7f755b5c35af2a2face1"
+ },
+ "power|Expanded Psionics Handbook|Identify, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "d5edf2219305731b753785e39ffe3b4ebc59e6094bcfed98e89e82116361e82a"
+ },
+ "power|Expanded Psionics Handbook|Immovability": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "ef8ccc63b5e10947c655a3dab405d4450f9695faa8e03471f22b5c5a36bef6c1"
+ },
+ "power|Expanded Psionics Handbook|Incarnate": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "43906d2b38c7edd1408df0a9d74b5629b1eac6c19b36b049f274fbea8209e3a0"
+ },
+ "power|Expanded Psionics Handbook|Inertial Barrier": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "2f5e818624101590a3f6812fb419de62b485ab4eeb297c5d18265c5795182277"
+ },
+ "power|Expanded Psionics Handbook|Insanity": {
+  "gap": "needs primitive: confusion",
+  "sha256": "9c54367454f941a0b4fce582a803c821ee83455e3e7c5e2aa0acb6f459136c74"
+ },
+ "power|Expanded Psionics Handbook|Intellect Fortress": {
+  "gap": "needs primitive: halve damage from powers",
+  "sha256": "bf0c83994df79fc893af329ba1769f932f81138370c8ebee0dad6056c27045b8"
+ },
+ "power|Expanded Psionics Handbook|Iron Body, Psionic": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "4e227bb553e7f76e587486dffdcccf57bdbd6f057405f50b60b5259869f286e8"
+ },
+ "power|Expanded Psionics Handbook|Keen Edge, Psionic": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "a41be19a7a4a87688d9419f873417c382f7a34a1b7691385bb46eec007c71733"
+ },
+ "power|Expanded Psionics Handbook|Knock, Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "d6f10b480279cddf8136857ecf930031f4b75a02d16d99096fb2c32d65b13b2e"
+ },
+ "power|Expanded Psionics Handbook|Know Direction and Location": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "86ada45e59acc7bf356c86614f0f4b6ce251654aa73d7ecca00090e408e3f081"
+ },
+ "power|Expanded Psionics Handbook|Leech Field": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "b5c42828fd87252c618708227f473b11a1ca041aeb5ab06267f93804fe2ea7b7"
+ },
+ "power|Expanded Psionics Handbook|Levitate, Psionic": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "2b123a413c737c38f749cb90663e032fdfdaddba69509b539de75a1c4999c2af"
+ },
+ "power|Expanded Psionics Handbook|Major Creation, Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "ea66e23979222348d422acd45d27888a7f6d7d035081f09a6c4dcdb8bfe3253d"
+ },
+ "power|Expanded Psionics Handbook|Matter Agitation": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "ea16c9ca92c462accc624d3bc92d2378245a6ea5fb321f69736f07a10e1fe8aa"
+ },
+ "power|Expanded Psionics Handbook|Matter Manipulation": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "3e2936ca13e9ba1831c960e0644e058f02b2a361e022a2c7c0eb5add59023b2b"
+ },
+ "power|Expanded Psionics Handbook|Metaconcert": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "fef00d7f8a36349945ef521a2987635ac05cd3dbaf897236235928720e61571c"
+ },
+ "power|Expanded Psionics Handbook|Metamorphosis": {
+  "gap": "needs primitive: size change",
+  "sha256": "5ce6962b8abd0b827b6bdb604a2ff846b7523bc82ebbec2434c65aa40cc104ac"
+ },
+ "power|Expanded Psionics Handbook|Metamorphosis, Greater": {
+  "gap": "needs primitive: size change",
+  "sha256": "0df9d947867d859138d4b006b482c0e13bc87d05fcb7a202644f761373062ae4"
+ },
+ "power|Expanded Psionics Handbook|Metaphysical Claw": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "f932a47297dfb2ffab6cb3a3b95c6cba8abdac346eec323b905d644ad357f8f7"
+ },
+ "power|Expanded Psionics Handbook|Microcosm": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "fac6e131036559e3095082e8263a39a4412916694a5d1c8ccdfdf3cc12b78ee8"
+ },
+ "power|Expanded Psionics Handbook|Mind Blank, Personal": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "4a5118a2880db4e71f592c1e840c16f7d527affe7a871f20197a6eaf07b59628"
+ },
+ "power|Expanded Psionics Handbook|Mind Blank, Psionic": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "64b9b952a909a82fcf1f9b6e69235c62cf163c76bde377997f296fc51ee5ceec"
+ },
+ "power|Expanded Psionics Handbook|Mind Probe": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "4b2d1b4da0fdc68ee571bfd041f53327993d56cde38abf6ab731fd88bad2a46f"
+ },
+ "power|Expanded Psionics Handbook|Mind Seed": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "21409d95a7dcc942aaa96902672765012283993ef41a1037f6c650460b85b487"
+ },
+ "power|Expanded Psionics Handbook|Mind Switch": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "7669211bb301ae7d248a608559fde4443f58f3fb3e9bf978c15e888883221e0c"
+ },
+ "power|Expanded Psionics Handbook|Mind Switch, True": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "d00c79ecbef54e1934599567f508e25d5253e23088b2aaed2bddad2562146030"
+ },
+ "power|Expanded Psionics Handbook|Mind Trap": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "29fe1568a4a5f6bfb9f03338d639bb3786095df8518d9c2a868d32c4b3ed7b6f"
+ },
+ "power|Expanded Psionics Handbook|Mindlink": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "766a589ed304e90f681dcb6a16f56c4247aee89c5bd03502602d3d8bed359a7e"
+ },
+ "power|Expanded Psionics Handbook|Mindlink, Thieving": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "433fb511adf89e9da9c5244ad85fde2a27b2bd608543da8c3aa1e768961559c9"
+ },
+ "power|Expanded Psionics Handbook|Mindwipe": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "83bf339d11fc26589436eafb46257f6a935565866541ae1ff8a40b2ed0e5a077"
+ },
+ "power|Expanded Psionics Handbook|Modify Memory, Psionic": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "7ab819c6953811a43ebea050e44f0c0e132433b1e6d59f8076c67eac54be0218"
+ },
+ "power|Expanded Psionics Handbook|My Light": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "688b30fafdce65997f4bab9d71bb8b56b065c187fbd16e9e60675490df763d47"
+ },
+ "power|Expanded Psionics Handbook|Null Psionics Field": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "c2bf17b45df606bfa354daf40aab9a82460075d325e0abd54a12d18257191c74"
+ },
+ "power|Expanded Psionics Handbook|Object Reading": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "7e0a281ec1fdbb076699c6647d91df67f618b9779947b86a207376f9f19edc4f"
+ },
+ "power|Expanded Psionics Handbook|Overland Flight, Psionic": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "2c2413ea62c8d45838dfae71bf23c9231e4ed1f2ff24d5d3fa3fb4697cc83437"
+ },
+ "power|Expanded Psionics Handbook|Painful Strike": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "aac929f3603987b0a7fb6454a7331f2415ee7df3cdb169526597da596eae5d9d"
+ },
+ "power|Expanded Psionics Handbook|Personality Parasite": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "13d4a81f8da40903f03e605be4dcfb0bad65f67136c32c60088bf492d2e8f9d7"
+ },
+ "power|Expanded Psionics Handbook|Phase Door, Psionic": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "a579e05313ce436d2f9dc74b3692b650a5626409a2853cc3519e2d1a2021cdcc"
+ },
+ "power|Expanded Psionics Handbook|Plane Shift, Psionic": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "3043e18a2cc55c77a1b2160f00fe48dace1f39052423efa2091448a5c337890d"
+ },
+ "power|Expanded Psionics Handbook|Power Leech": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "49092f2e50245392e599cb1314859f9023a8e6a98e7aaed1877ce2005256c4f6"
+ },
+ "power|Expanded Psionics Handbook|Power Resistance": {
+  "gap": "needs primitive: grant spell or power resistance",
+  "sha256": "178fe68b0d6279e517f6562b915f4337aa732dfc85223b07ebf6fa167d9ae650"
+ },
+ "power|Expanded Psionics Handbook|Precognition": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "f70f3546482c1a4ed6cf54c4a0a98f52ee9553ae5d5b64a38bf07a9ce68d357b"
+ },
+ "power|Expanded Psionics Handbook|Precognition, Greates": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "bd1f521851617e39e25706be908f2d81fa6aeeefd3a164cab2a09c1fb9b2df76"
+ },
+ "power|Expanded Psionics Handbook|Prevenom": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "af9ee4430110cf976a17f00e3e6f9ddc84e19bf1b343fcd2bbdad36c85439536"
+ },
+ "power|Expanded Psionics Handbook|Prevenom Weapon": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "2fde127aff2075cea2b4d3b21088b7f6bed4f238598f70ea672ad5a8cc430016"
+ },
+ "power|Expanded Psionics Handbook|Prowess": {
+  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "sha256": "30d2c3a358dd414ea26f9cd9ba3a9767cf6be4b2e618cd2d355624514af2e1d0"
+ },
+ "power|Expanded Psionics Handbook|Psioni": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "8c732b86e7169daa9311b3bd9d537ade4aa4684761f545618b570239c67df34d"
+ },
+ "power|Expanded Psionics Handbook|Psionic Lion’s Charge": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "53cac92cb625ed9a828b757a03454edc159eb2d47fcaa7589521f1db76e1bdef"
+ },
+ "power|Expanded Psionics Handbook|Psionic Lock": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "a8a5c46a30c574aac03c84daeea947fd1cb9734f6dd0045201ca273eea77a3bc"
+ },
+ "power|Expanded Psionics Handbook|Psionic Repair Damage": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "5f6309607c3dd0d7dbc47535667d2a175fa5750a90bf626795508c17083ac574"
+ },
+ "power|Expanded Psionics Handbook|Psionic Revivify": {
+  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "sha256": "ed6b67351a6e131bf26292aeeaf552f1a77822a804fbea2f8785c01d8fde06f5"
+ },
+ "power|Expanded Psionics Handbook|Psionic Scent": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "515fd0fae5c8193d3fad732a3721e4ef301463909acf5832a7c455c7a5758f1d"
+ },
+ "power|Expanded Psionics Handbook|Psychic Chirurgery": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "d3108762a658b3946fe5783e5b0815119f15911acdfab410fbef8f508854b087"
+ },
+ "power|Expanded Psionics Handbook|Psychic Crush": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "2af9142f247ddad66716039d61bb64656f8f4baf0ecba38748b51a471fba7385"
+ },
+ "power|Expanded Psionics Handbook|Psychic Reformation": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "dbdf719035f8713e0cc75636691dfd64683d4c69c4cd676da4c0c11c775e0417"
+ },
+ "power|Expanded Psionics Handbook|Psychic Vampire": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "1996a25b60a575facd9d4668f2f28df5f11e40c4fdda37cbc679544f2a77ac00"
+ },
+ "power|Expanded Psionics Handbook|Psychofeedback": {
+  "gap": "needs primitive: ability score change",
+  "sha256": "06cfd1ecfaee21261f6e4736290b16ed5c11d0f9c4e3b33405a5fd293bd583ae"
+ },
+ "power|Expanded Psionics Handbook|Quintessence": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "9f80957da9c3274da996cbf81b44f791085adbcef5068313a75e31b562040177"
+ },
+ "power|Expanded Psionics Handbook|Read Thoughts": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "f35421a0d76f7f3070b7e6aa9577205c2e0d7055bfab990249f75a6b378cb05b"
+ },
+ "power|Expanded Psionics Handbook|Reality Revision": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "c37f44b1fb54f8113a5216d638b62b1149097ad04b0b8e1f2feed9adff9203dd"
+ },
+ "power|Expanded Psionics Handbook|Recall Death": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "fa806ec9ba8c51976452b9317efaf534d2cf46ded8937ae9664277de18e89d4b"
+ },
+ "power|Expanded Psionics Handbook|Reddopsi": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "7823d1f188eb17a7974d019a3f8d668af3932c88d3031d5e8a67d6595cfe3fbe"
+ },
+ "power|Expanded Psionics Handbook|Remote View Trap": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "7af92159137032360e33647942bf7e2c12f028640b83e250ca8fdc2a56edcdfa"
+ },
+ "power|Expanded Psionics Handbook|Remote Viewing": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "ca2d52a1a97c4618179e0808bf522fb1315ab847c2c3ae937c9c5d1f84a3a0fd"
+ },
+ "power|Expanded Psionics Handbook|Restoration, Psionic": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "a027ffe0f6d1325c4e1260560aa1282143361095627035f1649168049f28dfe9"
+ },
+ "power|Expanded Psionics Handbook|Restore Extremity": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "480f5442a409f866f1e9a35ac46088bc168c82fb3461551fae61acd4291c253e"
+ },
+ "power|Expanded Psionics Handbook|Retrieve": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "b06707757ab9dea65c08193b7b59ee75738d07a0cbd636e2b95d4221c8f6d0c7"
+ },
+ "power|Expanded Psionics Handbook|Schism": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "1b8be066f4ebad197f413f8d3ebf019c4e4c8de4302083c3ebf13de3c41d5a97"
+ },
+ "power|Expanded Psionics Handbook|Second Chance": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "0251056191734ee2e65d4944d6576f7fe4f4c75c9719740946069ead3b734b26"
+ },
+ "power|Expanded Psionics Handbook|Sense Link": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "9608094dde5cd409019d5816b113a696de60fb406cfebd4e6150a88ba3a62d68"
+ },
+ "power|Expanded Psionics Handbook|Sense Link, Forced": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "abe5750a2c7fd5f2003e9c347bb2ce6051e8b1cf659ef284d0c9f9fd169037df"
+ },
+ "power|Expanded Psionics Handbook|Sensitivity to Psychic Impressions": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "8cf877465e7cc5818c4a71731b8bfc87bf397ac4da94fe6f5f6cc9d4b6a417c4"
+ },
+ "power|Expanded Psionics Handbook|Sequester, Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "4e643cc85349d711ef3bd515a2ccae879c7b6d322e3c09300ebba3b057f3a27b"
+ },
+ "power|Expanded Psionics Handbook|Shadow Body": {
+  "gap": "needs primitive: incorporeal or total concealment",
+  "sha256": "bb5cd528bca068be47d508ff29ea34ee630fc3f6cfe1dfc7bd73fb7d3bfd92ae"
+ },
+ "power|Expanded Psionics Handbook|Share Pain": {
+  "gap": "needs primitive: shared damage and healing link",
+  "sha256": "6f5833b5d38f0cb6879014b13030ca260e7b23dab3196260dad5bc87679fd822"
+ },
+ "power|Expanded Psionics Handbook|Share Pain, Forced": {
+  "gap": "needs primitive: shared damage and healing link",
+  "sha256": "f057d16425e39b81bfa9bebb549915bf7ee5e433e517d1faf6caff5c649c7f15"
+ },
+ "power|Expanded Psionics Handbook|Shatter Mind Blank": {
+  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "sha256": "77b30ee9fef07df644ae321c48209913e598f45de5e108438ec694bf2d4103a9"
+ },
+ "power|Expanded Psionics Handbook|Skate": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "5be545a8d06264ebefc5b99a4fe4a1610818fd651fd147cd9e4c1b0f11243c06"
+ },
+ "power|Expanded Psionics Handbook|Solicit Psicrystal": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "1161b4c2d0cc7a69cb72ee9239cdeea0f3f145eb69f52f9bd90cd9286c210861"
+ },
+ "power|Expanded Psionics Handbook|Steadfast Perception": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "9209f87f570a9fae39fa7764b3bb8343cd636cd6682b233ce013ab11e58050ff"
+ },
+ "power|Expanded Psionics Handbook|Stomp": {
+  "gap": "needs primitive: knocked prone on a failed save",
+  "sha256": "6ce9b9f1acac9715c2d5e771791fbde201b457a20ad7b4a89921120abb38981c"
+ },
+ "power|Expanded Psionics Handbook|Strength of My Enemy": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "fa02b94afc24f088ac6ec5cc9cb367d0ebbe9831cd1c799cc8b25d6262be9965"
+ },
+ "power|Expanded Psionics Handbook|Suggestion, Psionic": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "d871c921d5849bce862efebf707fb4747b53852005980b3c440b7761b189a745"
+ },
+ "power|Expanded Psionics Handbook|Suspend Life": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "030e2446bfbb54244de69d6e991db3a16eb93d9c33b9587aee3149358cfb2f28"
+ },
+ "power|Expanded Psionics Handbook|Sustenance": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "ca8cd1ba47a69d19a8655c780dd9bcd55b6c5a0df4b00732cd24ef734420c138"
+ },
+ "power|Expanded Psionics Handbook|Synesthete": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "a5f8800847c960e5f9c1c1724fcdac0b823ca5d975945654fbbe90e825a9122a"
+ },
+ "power|Expanded Psionics Handbook|Telekinetic Force": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "c406642fe3f14e57ed9856f4c868fd10d7fbe61ab377b7cb6772e069ea6016a6"
+ },
+ "power|Expanded Psionics Handbook|Telekinetic Sphere, Psionic": {
+  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "sha256": "0559bd40903ed6f4d5c593c84f6f0eaf740a97dcca932b080462ec74a4de21c8"
+ },
+ "power|Expanded Psionics Handbook|Telekinetic Thrust": {
+  "gap": "needs primitive: hurled objects with weight-based damage",
+  "sha256": "6d93c81f02193ded85e6e3e5028b83607737aebdfe783548e31aa7f2042aa79b"
+ },
+ "power|Expanded Psionics Handbook|Telempathic Projection": {
+  "gap": "needs primitive: charm, compulsion or mind control",
+  "sha256": "330907e1a38b070c6e4b250005f56615de60492295ab90c1794344b883e042be"
+ },
+ "power|Expanded Psionics Handbook|Teleport Trigge:": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "3e47377a40673280fbd8f64c47d00c32a26c235b44e1f40fd012c029e96bbad1"
+ },
+ "power|Expanded Psionics Handbook|Teleport, Psionic Greate:": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "5b323510ccb147f06c60c709b3f42da9c34c4eb0a4286470a20227f53d0756cd"
+ },
+ "power|Expanded Psionics Handbook|Teleportation Circle, Psioni:": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "2b73bd87a3738a358c4c98338244f4c22ffe8a591bef4961e415aba774df8b80"
+ },
+ "power|Expanded Psionics Handbook|Temporal Acceleration": {
+  "gap": "needs primitive: extra turn",
+  "sha256": "405f9cdf388e7ca67fc71b1bfd9d4820cad1f347b47c14352f0fcca0f8d0a79e"
+ },
+ "power|Expanded Psionics Handbook|Thought Shield": {
+  "gap": "needs primitive: grant spell or power resistance",
+  "sha256": "0f24612ca492a36b3f0afad917e3b73dd9facdddf6a92c2217286330b624a30a"
+ },
+ "power|Expanded Psionics Handbook|Time Hop": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "3f49c986fadccb19606adf23c3a9139ddf635a117968a506ea43f79e63ddebbd"
+ },
+ "power|Expanded Psionics Handbook|Time Hop, Mass": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "46522aa1f187164f8b1f8c79e7a2361cf2fa601d3a7ecff4e1640bc1db40019e"
+ },
+ "power|Expanded Psionics Handbook|Time Regression": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "ffadc4359dd95be3632df80ccb47bc736adef17b74245bf31eda786ffeaa1347"
+ },
+ "power|Expanded Psionics Handbook|Timeless Body": {
+  "gap": "needs primitive: invulnerability",
+  "sha256": "5b702899ce738179cd901fa0559495bf8abc24ba63665e612c00ac90266dc119"
+ },
+ "power|Expanded Psionics Handbook|Tonques, Psionic": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "18baf0a1a68b2ae144bd25279e4df8f6a41858c40c148e82a55d32038f83e591"
+ },
+ "power|Expanded Psionics Handbook|Touchsight": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "dee7407ebe5b22f0f66409f4edc968a6c12df64b249d1c9424822ff2ff8038fc"
+ },
+ "power|Expanded Psionics Handbook|Tower of Iron Will": {
+  "gap": "needs primitive: grant spell or power resistance",
+  "sha256": "b137da3231931c9a9fb471aab63fd5822b1bf419809caef5f92e605426e74081"
+ },
+ "power|Expanded Psionics Handbook|Trace Teleport": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "ec1a008da1d5ef0dd0b65908b511d82089ce49f94c46d2825ef608ed9c6e595c"
+ },
+ "power|Expanded Psionics Handbook|True Creation": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "6763d12c6b5039abea3444166cc73854b52d1a26ae48d8ce7d0618bbc5d342a7"
+ },
+ "power|Expanded Psionics Handbook|True Metabolism": {
+  "gap": "needs primitive: fast healing as an effect",
+  "sha256": "89a31be88b1ca9ae6bcd81a957fb794a9734d2da072a3f3000f82b50bb1eefd1"
+ },
+ "power|Expanded Psionics Handbook|True Seeing, Psionic": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "c3fb291c3044421489120ac7a7a2502d250cdc3a9998b7ce61ed9c6ecddcdefa"
+ },
+ "power|Expanded Psionics Handbook|Truevenom": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "4284a438da78a88bb4120e4048429c52ee264b04709a37902df5feb68575b925"
+ },
+ "power|Expanded Psionics Handbook|Truevenom Weapon": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "220f3739edf68417e5502a5724956fe19f9650998cb6ed9ac9484d9f19bee4e6"
+ },
+ "power|Expanded Psionics Handbook|Ubiquitous Vision": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "90e0c045b88654204a142bda1a36b04da331098d72057e51e5b2f61283430dbc"
+ },
+ "power|Expanded Psionics Handbook|Vampiric Blade": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "2e00506f41523628d12c857f1444a3faaa735d98c62fdf0fbe3220cf7b10e74b"
+ },
+ "power|Expanded Psionics Handbook|Vigor": {
+  "gap": "needs primitive: temporary hit points",
+  "sha256": "bf9ca6f33b8c4c6ffc6a53187a02d951610ad8fb8d2d9e4d438fd307756d11d4"
+ },
+ "power|Expanded Psionics Handbook|Vismissal, rsioni": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "9c9bd82f3ec006963e78fe63ca88ea78d8d014a4c27ec9b8ee55c46a44d912a8"
+ },
+ "power|Expanded Psionics Handbook|Wall Walker": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "fdc4a8266e44c984c67be40a2028ebfb721801641c0b408b4396636e2170749c"
+ },
+ "power|Expanded Psionics Handbook|Wall of Ectoplasm": {
+  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "sha256": "6e519bcdcb5b5982c65b83ec6ab0730090a8b4b2e20e654493892fadaf8c6cdb"
+ },
+ "power|Expanded Psionics Handbook|Weapon of Enerqy": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "672cd9688434dd8b80bb3118b91aaf9e6b8b7fb4ef80e54da901114498d23548"
+ },
+ "soulmeld|Magic of Incarnum|Acrobat Boots": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "5c9a31d2cb777f1d9aa661df6e1e69e95ffff34df0c8920378e7281f3298516f"
+ },
+ "soulmeld|Magic of Incarnum|Adamant Pauldrons": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "13204d2ebe86f33a6eb99f8deed7b4b82f479df220583cb90f90c18dd1ce9cb9"
+ },
+ "soulmeld|Magic of Incarnum|Airstep Sandals": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "6ea4375ae205cba2f176cb9cfb1d1cf89faa87dcad3586d808e06472918ab426"
+ },
+ "soulmeld|Magic of Incarnum|Apparition Ribbon": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "bf1e96ef04b56f0aae717d99613035693e1cd5bfb2fc1539fae5a2d5fdb1cfa1"
+ },
+ "soulmeld|Magic of Incarnum|Arcane Focus": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "01e45fad55953cbd05bf86e5010b3461580833fa3e43f9052dfbb4dd5ccccdfb"
+ },
+ "soulmeld|Magic of Incarnum|Basilisk Mask": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "7f58a4102b3a11f798d9b6b208649c66b57b154dd435851e9352922ba90df851"
+ },
+ "soulmeld|Magic of Incarnum|Beast Tamer Circlet": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "41f517334928a03d59d6854181b14cdb5db269cad49f018233240781599a12bc"
+ },
+ "soulmeld|Magic of Incarnum|Behir Gorget": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "57b63b24c625dc15ae9cc68d5fad9ab898025a9b5d2206f3710c4aecde11f360"
+ },
+ "soulmeld|Magic of Incarnum|Blink Shirt": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "e26265b04475f65fddd5908249330d26d5ef4536ce9376063ef5b2203a0bd566"
+ },
+ "soulmeld|Magic of Incarnum|Bloodtalons": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "b9ee0287b7d97914ae8ac7df47aaa9c2752e9b106f1051fb2bab07e017809dd4"
+ },
+ "soulmeld|Magic of Incarnum|Brass Mane": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "54fb2451f13a889ce93f8bb0cb003d0a36d1c2a60a23966ca0d4cc498c47b661"
+ },
+ "soulmeld|Magic of Incarnum|Cerulean Sandals": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "b69ebca2cd423332411055d2818901c5b42acf33749f9ab489fbb30463033458"
+ },
+ "soulmeld|Magic of Incarnum|Diadem of Purelight": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "b550c96e72f8bdc84df2e30887393d0abc4b726aeccfd4d49a865f8758b9f9e6"
+ },
+ "soulmeld|Magic of Incarnum|Disenchanter Mask": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "a6371aa27f354b1ae2339655b1ac20bfe8b07cc40050722e3b1debb1324371ca"
+ },
+ "soulmeld|Magic of Incarnum|Displacer Mantle": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "cefd5ad2565f315cb0eb5047510b25686298e659e69d8825b621faa1684153b6"
+ },
+ "soulmeld|Magic of Incarnum|Dread Carapace": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "4093238b887e8806b5a7b29caf085d02405943b3d9932b2d0fa3302556a6b224"
+ },
+ "soulmeld|Magic of Incarnum|Fearsome Mask": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "afe6c6110ad3d24f96de467ee6576c05927aa65b340fa40ad5eda329749352b4"
+ },
+ "soulmeld|Magic of Incarnum|Fellmist Robe": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "f7487bde7c063bc4e45c7da7ff4ecdc3e83fe7b82bf6022bcf760482a494fa5b"
+ },
+ "soulmeld|Magic of Incarnum|Flame Cincture": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "85a8247aa47d307847c88326b3eb101f93d34e3ce9ac740bc665addbb66d3a3d"
+ },
+ "soulmeld|Magic of Incarnum|Frost Helm": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "51436a0a48e81054c5ab66bac0a48e9034fcf1616545039095010b610db96f09"
+ },
+ "soulmeld|Magic of Incarnum|Girallon Arms": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "5be63fabb515da49cff85e1b0238b84c103b3112978ffef7c717be287549c8ab"
+ },
+ "soulmeld|Magic of Incarnum|Gloves of the Poisoned Soul": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "f87f9c81edf74a5ea231ff9610cdf99f699f5f896014a657fa67494df5c01b90"
+ },
+ "soulmeld|Magic of Incarnum|Great Raptor Mask": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "a6911fbeaf0b52b583374e103f41c082ed93b78ed3725b1da4836663107bff0a"
+ },
+ "soulmeld|Magic of Incarnum|Heart of Fire": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "8bb7e609ed851ae6da74132f7f28373fe77fc3a72573ce9bd7c7d98e8c0614c6"
+ },
+ "soulmeld|Magic of Incarnum|Hunter’s Circlet": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "6aeecc483894aca155a75dcf1f337262dffd44bb9d38e08bc7a88675070c422b"
+ },
+ "soulmeld|Magic of Incarnum|Illusion Veil": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "e973b8fc9755b91bc70106f7bf5610bb70b30f56f994ef19725dc4afbcd751e2"
+ },
+ "soulmeld|Magic of Incarnum|Incarnate Avatar": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "d55a009256572edeebbdfba2ea669367a3a04c37b8031b2d77e97f6fc3c4ca4d"
+ },
+ "soulmeld|Magic of Incarnum|Keeneye Lenses": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "85968ad11f5cd1eefc9f5ed15cfb54468779668c40c658da52107d35442618e4"
+ },
+ "soulmeld|Magic of Incarnum|Kraken Mantle": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "f199da9339db94f851b114751143c71ee4fddd7979237235c97874debb0221ca"
+ },
+ "soulmeld|Magic of Incarnum|Krenshar Mask": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "41e31b46f103d9a8561bf8e53c8393012014735f3725978cb091a1de2f1bc0b5"
+ },
+ "soulmeld|Magic of Incarnum|Kruthik Claws": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "1f1c0d6122852ceb8361b8a8ad05a6e373ec1e29ab95ecec8faaa992aa58757c"
+ },
+ "soulmeld|Magic of Incarnum|Lamia Belt": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "3abe0dae6a6b29a35757b2fbe8507bf3149ede9ce1f9333abbf6cc4f2e83116e"
+ },
+ "soulmeld|Magic of Incarnum|Lammasu Mantle": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "865dc90d1bdd58c75cf85591a9505436c2f33fea19eec4ff117bc2780bba0b53"
+ },
+ "soulmeld|Magic of Incarnum|Landshark Boots": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "4b69c623b042249c4bd9093c52e4fcee265d6be6dae9b2ef5a77411d97b5ec75"
+ },
+ "soulmeld|Magic of Incarnum|Lifebond Vestments": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "bd508526c860fb493009205ddd349aad186e38117b005247b8deff6f9ba729ac"
+ },
+ "soulmeld|Magic of Incarnum|Lucky Dice": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "96747a1d32ef085b9572709880b82a9513d46da938f9af87f06d0c600ef15faa"
+ },
+ "soulmeld|Magic of Incarnum|Mage’s Spectacles": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "45167360f05213facb539d80962f7b8d29751189ed854da0d6c185b9068d6c85"
+ },
+ "soulmeld|Magic of Incarnum|Manticore Belt": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "bf235a0e8508f41871570976800b5f2c5e166aef0c909eab07212b29a0db4675"
+ },
+ "soulmeld|Magic of Incarnum|Mantle of Flame": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "efb9f64701c2b212ffbb980accf8171cd8231d8a1f0cc6efded8eb37608277bf"
+ },
+ "soulmeld|Magic of Incarnum|Mauling Gauntlets": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "1208de8a97e04d1489acbea547ec29535d65fb161c72f456d632af080d8290da"
+ },
+ "soulmeld|Magic of Incarnum|Necrocarnum Circlet": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "7bad132d3f2d5fc56f1d541c36af5bb5183802441cb14c562be9ab587e1de79f"
+ },
+ "soulmeld|Magic of Incarnum|Necrocarnum Mantle": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "f375ec43694681e6d9a35536c052546d125c81d038351fc9645a5fd466dbb4bf"
+ },
+ "soulmeld|Magic of Incarnum|Necrocarnum Shroud": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "9545ce4a4c1bda26d29765f07bd611b52f70d18f939d980481883eaa38c2ca00"
+ },
+ "soulmeld|Magic of Incarnum|Necrocarnum Touch": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "ce345f5784c313d6e41c1d9e4923642c5689e86dd976868f0ccbe17905d388a7"
+ },
+ "soulmeld|Magic of Incarnum|Necrocarnum Vestments": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "694b7fb98f9b4d15f67643108fdbd250e1e1a5954d1c673c53bf2e9c3aaefc22"
+ },
+ "soulmeld|Magic of Incarnum|Necrocarnum Weapon": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "e1d023209a0e9449ef5e8e9a7d0dbfd6090bdc8bd65942ae3a916a30c791e356"
+ },
+ "soulmeld|Magic of Incarnum|Pegasus Cloak": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "3acf211a6228d2e47a3981fe4e48fb4d10234af249d4f771be8ce82e71f27775"
+ },
+ "soulmeld|Magic of Incarnum|Phase Cloak": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "f2b59cb5b381a60b1e8d96bb9f72caeb1644e4a769462a93bbc4d6201b1ea801"
+ },
+ "soulmeld|Magic of Incarnum|Phoenix Belt": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "d5463d2b4aac1ff96a6ac9728b05cba8502ed4de959164880197f82ef03dd02a"
+ },
+ "soulmeld|Magic of Incarnum|Planar Chasuble": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "55acd60af53fbffde11ba35b4f447ad3f6f875dacda5e55ddecc440718f7c132"
+ },
+ "soulmeld|Magic of Incarnum|Planar Ward": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "a6b2bee49e8d31728be5e3e957341bde332fc3d858b88e2497a9552eb792a395"
+ },
+ "soulmeld|Magic of Incarnum|Rageclaws": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "92450825d2e3924effc19b7568bfa1047c1a1e1e002ec5e421f7cfdce116ebd3"
+ },
+ "soulmeld|Magic of Incarnum|Riding Bracers": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "6f7ac2e3396655f247aaa821751712d00246df0bcbed1e373934fed44d2c2de5"
+ },
+ "soulmeld|Magic of Incarnum|Sailor’s Bracers": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "35b94926a2e9fd96f930a1d4a43e91af24e537df969bb53d7abbbbe66ac1238f"
+ },
+ "soulmeld|Magic of Incarnum|Shadow Mantle": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "acbe9c2dcf7f4d6b273f80ee1e3d955866741cdf9f42fae9b33c384b659f965c"
+ },
+ "soulmeld|Magic of Incarnum|Shedu Crown": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "00a59a6e4ec5ec3f2879830543afd3976355ac62b53569b6d21d62ca4ee506f0"
+ },
+ "soulmeld|Magic of Incarnum|Sighting Gloves": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "2f5d252051113e20af4fcc532cc318344012a6b97237ef0adf4b7bd8e53e6849"
+ },
+ "soulmeld|Magic of Incarnum|Silvertongue Mask": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "c929f7e4279f6fde73819a76ed086a08ca68f4d5817b0eb7e23052bb63985388"
+ },
+ "soulmeld|Magic of Incarnum|Soulspark Familiar": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "42e7169f6c72e1d32eb7425dfc7aec473ca8d8d28453be3101f922d8d0e42792"
+ },
+ "soulmeld|Magic of Incarnum|Soulspeaker Circlet": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "360ee429fea9fec5e65e4dfef8986453f2ae0d3d7f318b6bc7d4172cd3c9cf35"
+ },
+ "soulmeld|Magic of Incarnum|Spellward Shirt": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "06529d78a1572475c929da2864e92720bd2a26fefc5b39c93d58a31ce310d39d"
+ },
+ "soulmeld|Magic of Incarnum|Sphinx Claws": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "ffc5799087123db81e2557d0c4c3ed4b36d22ef5756ef97a4aaab994f34f05b7"
+ },
+ "soulmeld|Magic of Incarnum|Strongheart Vest": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "2e9959534ee2015ed657a82d670d6a66f8daaa6f4c3bbb608a7fe76558bf86d3"
+ },
+ "soulmeld|Magic of Incarnum|Theft Gloves": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "8023fd56651d75b5d19fd353d68bf0ec43f1550b9e0043ba860a39e433fe1346"
+ },
+ "soulmeld|Magic of Incarnum|Therapeutic Mantle": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "aa9d52bc93504d64badb55cfce362c77876d5d8503323a36af53a2c24f8f743c"
+ },
+ "soulmeld|Magic of Incarnum|Threefold Mask of the Chimera": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "b264d08f31fc873d7860924e265ca95e05bdf7d98e251bfa8ff8afc789e325e7"
+ },
+ "soulmeld|Magic of Incarnum|Thunderstep Boots": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "def8f692c74e5846acdce8461eaecd6c0b78659407b0ad2876a30bfdce501a79"
+ },
+ "soulmeld|Magic of Incarnum|Totem Avatar": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "66091dd5f1978c586dc62a2a94a97837257073f12a2a7a9a02a2f9d7ac0892a8"
+ },
+ "soulmeld|Magic of Incarnum|Truthseeker Goggles": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "c122a55684373a2071070415cf346dd5158d4257013f89fa815da17faf910423"
+ },
+ "soulmeld|Magic of Incarnum|Unicorn Horn": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "8b8b7be8a4ec178170df6d43979de9a520d7903730ac4f82d9a22073ffd1af7d"
+ },
+ "soulmeld|Magic of Incarnum|Urskan Greaves": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "69f271f9312300aee6402c5c721be321ff4da58672bc6aa4411eaf96016f9d44"
+ },
+ "soulmeld|Magic of Incarnum|Vitality Belt": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "306999ec320611add2ed50417e84bb4e8befa16f4520d919d30143bb458533f8"
+ },
+ "soulmeld|Magic of Incarnum|Wind Cloak": {
+  "gap": "needs primitive: skill, utility or out-of-combat benefit",
+  "sha256": "683c3a20e5485579fd48828336d25772a24a5b9b24bd9a9f03eac1c72e2082c0"
+ },
+ "soulmeld|Magic of Incarnum|Winter Mask": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "cd7ce7554d802253fe2f1d8a840ca157a58812cbe22c4b53ca4335cedd69b80c"
+ },
+ "soulmeld|Magic of Incarnum|Worg Pelt": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "66d3086c6d870faaa2a1fed352a31f5f0e9c5726389af00085dc86af968f7985"
+ },
+ "soulmeld|Magic of Incarnum|Yrthak Mask": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "11bf3b5309b7d25caa3fb9a806d0689685df4910937703147e49717854de3b0f"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Accelerated Attack": {
+  "gap": "needs primitive: extra action or feat granted for a turn",
+  "sha256": "14cc88d32576a2d7c5ee9482861f2e2142ae8c46ac24e306997a3cc225f1c82f"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Agitate Metal": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "4d852c3fd0e78994334224c5d32cf377cf9493dab526844c5c83eda20b234a8a"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Analyze Item": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "ce0514193970eaa85674d022216bcf2dde75871f1f9fe654fd74701b73ab2d58"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Anger the Sleeping Earth": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "5e08e81ec7e2a287b5cfe1e20e44b8dedd4a599f2a7002d992bab7cef74a8047"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Archer’s Eye": {
+  "gap": "needs primitive: miss chance on the target's own attacks",
+  "sha256": "b6e8ec8c505a3ae97e95786b8bac69838b5f3f5313e04a88fa56f179599a49bd"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Breath of Cleansing": {
+  "gap": "needs primitive: reroll or fixed result for attacks and checks",
+  "sha256": "8a12760cb2adde5fc2581737db11106dcecfbcfcfd568caa3d1f1e4b5e56318e"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Breath of Recovery": {
+  "gap": "needs primitive: removing conditions or ongoing effects",
+  "sha256": "a50a9065deca7c8802aff833f716265d17014530a8752f0aa65a293894045a9c"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Caster Lens": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "429ade056a9cc804bfce4a399990d76e4bcc514a6cc616fdd3544ba89a83f0ff"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Confounding Resistance": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "aa2af0e8b41a32ed6d7497c674a4951eb8d0536d71a35980d8bc3940fd7e23d9"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Conjunctive Gate": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "a13f431c1a634fcb3605a3b1c9bfb2070fea3fa6331bae9f63f5f20c17144d1f"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Deny Passage": {
+  "gap": "needs primitive: target cannot be attacked (sanctuary-style ward)",
+  "sha256": "d5da285d99da3e3459c88e5b736f94eefb57c44dbfa09490c83fff86d3e57940"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Eldritch Attraction": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "c4b03422fa21baba69bc5a7c5e934262576912e72c28ffd6333ac877da9fa371"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Energy Negation": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "4fcc6650b14b4d49ef01e17d765f60ea591e96d7706e53c09d9fa9d2c71906e4"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Energy Negation, Greater": {
+  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "sha256": "10e15b9ec46b52eb4552829cf6b3c44291cfd80f7d51d89d461ad2fa7a11a7cd"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Energy Vortex": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "9b43926dcd97716225ef4fb4242f37aa3fd10a1e8148646fd9917b958c596830"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Essence of Lifespark": {
+  "gap": "needs primitive: negative levels",
+  "sha256": "bd2a6ca451968d8e472c3d989902bc30a60c802bd5b3a59235bbf5e3c98eb7d0"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Ether Reforged": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "30f10bdc4a4d87c0e751e084e7c7b7324273f642afdcf9a022377d3f68b5f689"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Fog from the Void": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "877bc86680b546ed07b042d0622a223cec6318ba41fdf1541ffc08c049c6745c"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Fortify Armor": {
+  "gap": "needs primitive: fortification (chance to negate critical hits)",
+  "sha256": "ce06ef8687fa264ada79f8586171160316fc250068d361fba8d2b82b44b81993"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Hidden Truth": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "c9b9e0ab7399d6cfe94823a1579296b5853f566c33775736de50bc6b06dc7a92"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Incarnation of Angels": {
+  "gap": "needs primitive: creature template",
+  "sha256": "fb3663458803055b012df23443ec6fb9ffa910eca2c781b842167d7ffb478070"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Inertia Surge": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "4b0c25fc5cccca9c7180ac30471e172d2f5c3f9212fc435e911245266d677f1e"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Keen Weapon": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "ba8f43c8cf8f6936fc42521780859279e0360615b872cbe4d2cfc38c272a911c"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Lore of the World": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "01ce1c28086788e6775e3fbae9c3df64d90da961206b883ff18d8a2490d3be48"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Magic Contraction": {
+  "gap": "needs primitive: spell resistance granted as an effect",
+  "sha256": "120c8f0e54baa3854b490177459d160d923ebcfad4e757519be6b43aab73a926"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Master the Four Winds": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "1c96b0f8bb75c00c4a3b3da507a829fb38b3fee6ab7628ac163e9127fce480f3"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Metamagic Catalyst": {
+  "gap": "needs primitive: object or item effects",
+  "sha256": "29ddad085e20e64bf4bad538f6bfe88726e57c9a8d860d1045e01c0e90dd3bb6"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Morale Boost": {
+  "gap": "needs primitive: fear (frightened, panicked, fleeing)",
+  "sha256": "96fc23df9f6040850acd09c09a530eae10643c034f6d50f6bc5ef2985206230c"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Rebuild Item": {
+  "gap": "needs primitive: object or item effects",
+  "sha256": "83649ddaf9eededc432c2f9d4acfc3696b898f6ead72e0b76ea6e578e4aa52e8"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Seek the Sky": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "ac5fe2349735ba3a7c8f402f9574e73f49ea9104476ca2607fe2bc358edaa5ca"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Seize Item": {
+  "gap": "needs primitive: disarm",
+  "sha256": "ec06b60a3136e1ff73e24fbe7e3a75ef2c55d6cf54513d64dfe012da6c021492"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Sensory Focus": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "dc8e83fb3b5cd5dfda49084461f2d75054ac4d8118a177c4c2aef6da6120d0da"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Shield of the Landscape": {
+  "gap": "needs primitive: terrain, cover or area control",
+  "sha256": "d1905a6d93f80906d4bb6fd226785a21359f9f5d28219c0ad753a66febf01aa1"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Shockwave": {
+  "gap": "needs primitive: nonlethal damage",
+  "sha256": "23fa66ebe8b3eb077f2eae972c204f8e05119329677147088efc6b6733735ff2"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Silent Caster": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "d5e3418c54ddf2bf8f93fb8055e866698d9e220e99858add8069cfa4edbd2a55"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Singular Mind": {
+  "gap": "needs primitive: removing conditions or ongoing effects",
+  "sha256": "691536e7667f50c155b22969e7fee94a49dedc224681a6d249ef25b66e53a222"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Speak Rock to Mud": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "683f18b6c4cfcdcaffd7f47d139a4a83881bccab7b059dba5aa9a324547f1444"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Speed of the Zephyr": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "691738198997f730fc92da63b78366fbaad514a9ded00bbaf39b1d6018005732"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Speed of the Zephyr, Greater": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "fefe8ff7986a3bd4b442ca3421d078f858b4944c48ab95a2de1d1a0fd2ae38bb"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Spell Rebirth": {
+  "gap": "needs primitive: altering, copying or dispelling other spells",
+  "sha256": "c9443f595c417746416c29bf8e016ea6f1e585072085e9e670b396a85e87a40e"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Suppress Item": {
+  "gap": "needs primitive: object or item effects",
+  "sha256": "f40a30dd51025cb4daffaa0c8bd0de76aa2e75823fa2df8353d44a0d15446063"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Suppress Weapon": {
+  "gap": "needs primitive: object or item effects",
+  "sha256": "61c6d4c70227c8ec6fb32dfe009849c5f21066576ae7b8b8fcae1f945dda8346"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Temporal Spiral": {
+  "gap": "needs primitive: extra action or feat granted for a turn",
+  "sha256": "9181e6fc2260596659cbcb2a7f3bcc6e203a9a91e3f14e9baedb5d238b7b8960"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Temporal Twist": {
+  "gap": "needs primitive: extra action or feat granted for a turn",
+  "sha256": "2234878fe711860838ce945c6befbc9c1c0187c16a42cf16bb7086510422edc4"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Thwart the Traveler": {
+  "gap": "source: the text defers to another spell's text",
+  "sha256": "d874b60e485fd8fe37036fb363e10ca2709405dd63f7f776f48eed7182f3e4ad"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Transform the Landscape": {
+  "gap": "needs primitive: terrain, cover or area control",
+  "sha256": "5c476c8c7e85fbdd79907fd70537f959f030cecc7fd51944356e72b722832d7b"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Transmute Weapon": {
+  "gap": "needs primitive: object or item effects",
+  "sha256": "1f37378216973c09e0bb9bc81cbc1daa0648c2796a10df82ee32833c568d01ca"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Universal Aptitude": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "72e8661da1140994c06e1b1bff747d660be8b343e6acbde701ee8e37e679a963"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Vision Sharpened": {
+  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "sha256": "232371588a8d5cf0577e3cecba5a80402866fe3f23ae4c1327a7da89994d677a"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Ward of Peace": {
+  "gap": "needs primitive: target cannot be attacked (sanctuary-style ward)",
+  "sha256": "745d38adf6999b4115fd5f36c3f085af79d615b83bdde26f7de2e5c789e5807d"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Bolstering": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "b3f3b89891fac5e659d3180ab0f50d77d9b7ee156d85ac96fea2d8db987fd688"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Critical": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "9cdff76d7bc17f0c6eab0335908e27ed9e607582c0dc31e64cecbe7e20625767"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Greater": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "ad0bb1523e8dde0061ee55a0e4324de919e2fcfa87d52bd6cbac7a0078bc5293"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Lesser": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "b85a605aeecb0a7de0d1f56d39c3220a9b0c90ea9970dc73417e2b95be4984f3"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Minor": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "d380b901bc289cdde0a8428debdcc19f8ebf8ce09b5cf4b32302edeb8d2cb347"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Moderate": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "04ca8a8422a24158d6115812419f59aef7c7749a33ca10473ab8a2441f8f5843"
+ },
+ "utterance|Tome of Magic (Truename Magic)|Word of Nurturing, Potent": {
+  "gap": "needs primitive: damage that repeats each round",
+  "sha256": "7290bfedc7830a39dffe8bc73131b358f078f637782d4a1e0182bd178ed8d06e"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Acererak": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "c46a90c8053eb6d62567c53dec46a6a56a6d124b1a9d1c6fdcd2549551438861"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Agares": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "e5c510689e78f176bfb78c4c3b4452b7c64bc5d68d2461501aaa0c0893418fa4"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Andras": {
+  "gap": "needs primitive: created or summoned creature",
+  "sha256": "0c1e271963ebe825fc486b16de17aba658af9354e3056087253fef916c825206"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Andromalius": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "df6a9c7ecca80eaa129fe1089506c65ad3f336a49a34995cdf8d19104ae64a38"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Aym": {
+  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "sha256": "f1110bfdb757a63711ac8531e98132885416d280d8cf3bdde5180b1832664fc0"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Chupoclops": {
+  "gap": "needs primitive: aura that penalizes nearby enemies",
+  "sha256": "f179e161d60d70352a4f026a76cbeefc26a686fb80d74ae507ba2d79d4d0b2c4"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Dantalion": {
+  "gap": "needs primitive: divination or information",
+  "sha256": "cd2d37550ce8cf61e077b7a2918db761fbf80e9dc808ed12046ff97f1e46a2fe"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Eurynome": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "e12236740941f7f691d79902f79076def503a057a39cfa44ecfa4a0fb5c3bdd4"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Haagenti": {
+  "gap": "needs primitive: confusion",
+  "sha256": "57b529509e6cc78879523e6107e0bbd252631f35d9876c2350facd405665cd82"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Halphax": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "19a7e894c36edec704187e2f47cf7a758922c695c6eef11f990c9a37f3e447d8"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Haures": {
+  "gap": "needs primitive: incorporeal or total concealment",
+  "sha256": "618db1074648951a59936cf6938a1e1b605d772bcc04e11865a2f66b6048e608"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Ipos": {
+  "gap": "source: the row's text is incomplete for the mechanic",
+  "sha256": "e25127d47cc9e0e7b518d5d5e6ac2750478a3d07be741a1f26e8e4e9b228363f"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Karsus": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "05dc252de1f80f6ab1e0a71aaa444bd0c413d76eb7ecb74e169741e94c885d97"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Leraje": {
+  "gap": "needs primitive: granted feats, skills or immunities",
+  "sha256": "71b4c43c036027a8b93dea74f37fc20586baf857854f84cf548ff7b77387c1ca"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Malphas": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "e003f522945a9306b554a9df8d0dee8fcf113d670ca93fafe3d1d4166b1c1a25"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Marchosias": {
+  "gap": "needs primitive: instant death, petrification or banishment",
+  "sha256": "b3fa9bc473c8ec2037cfb6cfe2cd0cb1bdb6e915475f59b5df2891e7eace2e77"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Naberius": {
+  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "sha256": "31ce2073d40aa94f340c4bb0c341257e8dd06cf0be6ff8451e02b45bc6466c74"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Paimon": {
+  "gap": "needs primitive: ability damage or drain",
+  "sha256": "4be1d6882de299a0e689a8aadf63087093f0b7a874e3712c203bde98e72c6d75"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Ronove": {
+  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "sha256": "57bf6e6c838478cf86e82573f4ce9465f224987d1aceefbad9ca2e79e333fa04"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Savnok": {
+  "gap": "needs primitive: temporary damage reduction",
+  "sha256": "c022aea2017b6d5f98c80b6687a378a33db43a2ec2043e0427f7713f78c307c5"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Shax": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "7247c2046dcdb357735936293ccaf7215a3ea0460bf5282be653acfd82435c7d"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Tenebrous": {
+  "gap": "needs primitive: boost that adds damage or effects to later attacks this turn",
+  "sha256": "0f21a1cf82b262e6489f234ad733a5c5099a5d24355891c9997e789c1feedc21"
+ },
+ "vestige|Tome of Magic (Pact Magic)|Zagan": {
+  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
+  "sha256": "1e0e8eed8d6f8364d8169c8c5219c8c7332245665cc943b09b1ce91d3f0cf902"
+ }
+}
