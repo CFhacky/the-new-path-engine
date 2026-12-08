@@ -526,8 +526,10 @@ def prepare(mode, school, source=None, single_check=False, native_patient=False,
         rr["Pearl of Black Doubt"] = dict(template="Pearl of Black Doubt")
         rr["Wall of Blades"]["when"] = "would_hit"
     rr["Escape"] = rule("main", dict(op="release"), held=True)
-    rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3))
-    rr["Reserve"] = rule("main", profile(27, "1d6", 7, confirm=3, offsets="iterative"), manual=True)
+    rr["Single"] = rule("main", profile(30, "1d8", 12, 17, confirm=3, power_category="one_hand"))
+    rr["Reserve"] = rule(
+        "main", profile(27, "1d6", 7, confirm=3, offsets="iterative", power_category="light"), manual=True
+    )
     for label in ("Ordinary", "Single", "Reserve"):
         rr[label]["melee_attack_action"] = True
     stance, chosen = SETS.get(school, school).split("-")

@@ -12,9 +12,9 @@ Every mechanical entry on the [dated level-20 sheet](https://app.notion.com/p/2f
 | Carried item | 18 |
 | Feat check | 19 |
 | In a supplied total | 17 |
-| Card field | 17 |
+| Card field | 19 |
 | Outside encounter scope | 129 |
-| Open authority | 12 |
+| Open authority | 10 |
 | Total | 274 |
 
 ## Open authority
@@ -30,9 +30,7 @@ These entries are current grants that cannot execute until a value, a rule or a 
 | Zhentarim Ruffian | feat | the per-opportunity bonus has no compiled rider |
 | Sovereign Move | other | the Sovereign window runs strikes only; movement in it is not modelled |
 | Sovereign Shadow Step | other | the Sovereign window runs strikes only; Shadow Step is not modelled |
-| Concentration +24 | skill_trick_or_technique | Concentration is not on the fused card; no Arik casting check reads it yet |
 | Ki Strike (magic, lawful) | class_feature | no damage-reduction type model; Ki Strike's material bypass has nothing to act on |
-| Uncanny Dodge | class_feature | no flat-footed retention rule for Arik on the card |
 | Tempest demon bane | item_power | no creature-type tags; bane damage has no target to apply to |
 | The Maker's Will | other | dated 5 December 2026 with no action economy or numeric effect for an encounter |
 
@@ -151,7 +149,7 @@ Where sections of the sheet disagree. Resolved entries follow the dated level-20
 | Name the Truth (Pale Name) | other | Outside encounter scope | social, downtime, travel or narrative effect; outside encounter scope |
 | Abyssal Sovereignty | rune_or_artifact | Compiled rule | `Abyssal Sovereignty` |
 | Native custom spells (GURPS) | skill_trick_or_technique | Outside encounter scope | native GURPS or Lambda technique; no fused executable mapping yet |
-| Concentration +24 | skill_trick_or_technique | Open authority | Concentration is not on the fused card; no Arik casting check reads it yet |
+| Concentration +24 | skill_trick_or_technique | Card field | `skills` |
 | Monk unarmed training / Improved Unarmed Strike | class_feature | Feat check | `Improved Unarmed Strike` |
 | Flurry of Blows / Greater Flurry | class_feature | Compiled rule | `monk routine` |
 | Improved Evasion | class_feature | Compiled rule | `Improved Evasion` |
@@ -162,7 +160,7 @@ Where sections of the sheet disagree. Resolved entries follow the dated level-20
 | Slow Fall | class_feature | Card field | `slow_fall_ft` |
 | Fast Movement | class_feature | Outside encounter scope | the sheet records no numeric rule to execute |
 | Monk AC bonus and Wis to AC | class_feature | In a supplied total | `ac` |
-| Uncanny Dodge | class_feature | Open authority | no flat-footed retention rule for Arik on the card |
+| Uncanny Dodge | class_feature | Card field | `dex_denial_loss` |
 | Devil's Sight | class_feature | Outside encounter scope | utility spell, sense or detection not imported; the card omits untranslated spells |
 | Master of Intrigue | class_feature | Outside encounter scope | social, downtime, travel or narrative effect; outside encounter scope |
 | Soul Reader | class_feature | Outside encounter scope | social, downtime, travel or narrative effect; outside encounter scope |

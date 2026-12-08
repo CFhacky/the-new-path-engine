@@ -80,6 +80,16 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
 
 - [x] Compile scoped sheet grants and shared definitions. Import existing Codex records. Run controlled legal and rejected examples.
 - [ ] Meet the active repertoire and character completeness gate above. Prefer data definitions and existing operations. Add shared engine operations only where the listed mechanic needs one. [Character inventory](CHARACTER_INVENTORY.md)
+  - Progress (8 December 2026): the gate's remaining gaps, closed first with data and existing operations.
+    - Closed with data and existing operations:
+      - Arik's Uncanny Dodge is now `dex_denial_loss: 0` on his card. Both engines read that field, and flat-footed he keeps Dexterity-dependent defences ([test](../tests/test_arik_uncanny_dodge.py)).
+      - His Concentration +24 is now a card skill.
+      - Rilvyr's longsword profiles (Ordinary, Single, Combat Familiarity) are now `one_hand`, and his reserve sword is `light`, matching the pit's grip fixture. Only Arik's trip touch and Rilvyr's Greater Insightful Strike stay without a Power Attack category, by design: neither deals weapon damage.
+    - Still open on Arik (10 open-authority grants):
+      - Need an owner value or ruling: the GURPS ordinary kick, Frightful Presence (no save, DC or effect on the sheet) and The Maker's Will (no action economy or numeric effect).
+      - Need a shared operation: Sneak Attack and Zhentarim Ruffian riders, movement and Shadow Step in the Sovereign window, damage-reduction types for Ki Strike, creature-type tags for the Tempest's demon bane, and source-tagged fear immunity for the Pale Name.
+    - Still open on Rilvyr: High Pain Threshold (no shock model) and Acute Hearing (a GURPS hearing bonus with no d20 Listen conversion), plus the private dossier (gate item 2).
+    - Assertion, storm Balor and storm Wave are body-sourced by owner ruling. The main session is implementing them.
 
 ## Milestone 4 — Advanced encounters
 

@@ -749,8 +749,8 @@
    "name": "Concentration +24",
    "category": "skill_trick_or_technique",
    "section": "2. Actions > Casting and cosmic authority",
-   "status": "open",
-   "reason": "Concentration is not on the fused card; no Arik casting check reads it yet"
+   "status": "card",
+   "target": "skills"
   },
   {
    "name": "Monk unarmed training / Improved Unarmed Strike",
@@ -830,8 +830,8 @@
    "name": "Uncanny Dodge",
    "category": "class_feature",
    "section": "1. At the table",
-   "status": "open",
-   "reason": "no flat-footed retention rule for Arik on the card"
+   "status": "card",
+   "target": "dex_denial_loss"
   },
   {
    "name": "Devil's Sight",
