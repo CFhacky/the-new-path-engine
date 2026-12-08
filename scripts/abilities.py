@@ -35,6 +35,8 @@ TIMES = {
     "end",
     "save",
 }
+# The one legal profile precision_when: SRD 3.5 sneak attack.
+PRECISION_WHEN = "denied_or_flanked"
 POWER_FACTORS = {"light": 0, "unarmed": 1, "natural": 1, "one_hand": 1, "two_hand": 2}
 
 
@@ -512,6 +514,7 @@ EXTRA = {
         "power_category",
         "best_pair",
         "precision",
+        "precision_when",
         "bypass_electric",
         "accuracy",
         "dice",
@@ -740,6 +743,10 @@ def validate_effect(e, pools, depth=0):
             )
         if "precision" in e:
             amount(e["precision"])
+        require(
+            e.get("precision_when", PRECISION_WHEN) == PRECISION_WHEN,
+            "precision_when must be " + PRECISION_WHEN,
+        )
         integer(e["accuracy"])
         amount(e["dice"])
         require(isinstance(e["dice"], str), "profile needs dice")
@@ -2209,10 +2216,22 @@ class Turn:
             )
         return intelligence
 
+    def flanks(self, i, j):
+        # roster.Turn.flanking_pair: an adjudicated flank for this turn only.
+        return getattr(self, "flanking_pair", None) == (i, j)
+
+    def dex_denied(self, j, loses_dodge):
+        # Whether this strike denies j its Dexterity bonus to AC: a loss the
+        # AC already applied, or flat-footed unless a zero binding records
+        # retained Dexterity (Uncanny Dodge).
+        return loses_dodge or (
+            bool(self.u[j].get("flat_footed")) and self.c[j].get("dex_denial_loss") != 0
+        )
+
     def cunning(self, i, j, e):
         if e.get("ranged") or "check_bonus" in e:
             return 0
-        if self.u[j].get("flat_footed") or getattr(self, "flanking_pair", None) == (i, j):
+        if self.u[j].get("flat_footed") or self.flanks(i, j):
             return self.warblade_bonus(i, "Battle Cunning")
         return 0
 
@@ -2619,13 +2638,26 @@ class Turn:
                                 cunning = self.warblade_bonus(i, "Battle Cunning")
                 else:
                     focus_penalty = 2
+            dex_denied = self.dex_denied(j, loses_dodge)
             self.window = dict(
                 ac=ac,
                 ranged=e.get("ranged", False),
                 deflectable=e.get("deflectable", False),
-                loses_dodge=loses_dodge
-                or (bool(u.get("flat_footed")) and c.get("dex_denial_loss") != 0),
+                loses_dodge=dex_denied,
             )
+
+            def precision_applies():
+                # SRD sneak attack: with precision_when, precision only against
+                # a target denied its Dexterity bonus to AC or flanked by i.
+                return (
+                    bool(e.get("precision"))
+                    and not t.critical_immune
+                    and (
+                        e.get("precision_when") != PRECISION_WHEN
+                        or dex_denied
+                        or self.flanks(i, j)
+                    )
+                )
 
             def before(x, temp):
                 self.window["would_hit"] = x + bonus + e.get("deceptive", 0) >= ac
@@ -2684,14 +2716,12 @@ class Turn:
                 nonlocal precision
                 if substituted:
                     return (sum(dice) + e["check_bonus"]) * e.get("scale", 1), dice
-                if e.get("precision") and not t.critical_immune:
+                if precision_applies():
                     precision = roll(e["precision"])
                 if e.get("best_pair"):
                     alt, faces, _, _ = f.roll_dice_expr(e["dice"])
                     alt += e.get("bonus", 0) + self.mod(i, "bonus") + extra_damage + cunning
-                    extra = (
-                        roll(e["precision"]) if e.get("precision") and not t.critical_immune else 0
-                    )
+                    extra = roll(e["precision"]) if precision_applies() else 0
                     self.events.append(
                         dict(actor=i, damage_pairs=[[total, precision], [alt, extra]])
                     )

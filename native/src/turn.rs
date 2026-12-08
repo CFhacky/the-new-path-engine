@@ -197,9 +197,12 @@ const NATIVE_KEYS: [&str; 25] = [
     "critical_immune",
     "nonlethal",
 ];
+/// abilities.PRECISION_WHEN: the one legal profile precision_when (SRD 3.5
+/// sneak attack).
+const PRECISION_WHEN: &str = "denied_or_flanked";
 const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
-    "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "primary",
+    "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
     "requires_limb", "riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
     "op",
     "accuracy",
@@ -2098,6 +2101,10 @@ impl Turn {
             }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
+            }
+            // abilities.validate: denied_or_flanked is the only gate.
+            if !e.get("precision_when").map_or(true, |w| w == &json!(PRECISION_WHEN)) {
+                return unsupported(format!("precision_when on {name}"));
             }
             // abilities.validate: a paid slot names a pool of an iterative
             // routine; deflectable is a bool on a ranged profile, never a ray;
@@ -6389,12 +6396,26 @@ impl Turn {
         intelligence
     }
 
+    /// abilities.flanks: roster.Turn.flanking_pair names this attacker and target.
+    fn flanks(&self, i: usize, j: usize) -> bool {
+        self.flanking_pair == Some((i, j))
+    }
+
+    /// abilities.dex_denied: this strike denies j its Dexterity bonus to AC,
+    /// either by a loss the AC already applied or by flat-footedness unless a
+    /// zero binding records retained Dexterity (Uncanny Dodge).
+    fn dex_denied(&self, j: usize, loses_dodge: bool) -> bool {
+        let flat_footed = self.s["units"][j].get("flat_footed") == Some(&json!(true));
+        let dex_denial_zero = self.sheets[j]["card"].get("dex_denial_loss") == Some(&json!(0));
+        loses_dodge || (flat_footed && !dex_denial_zero)
+    }
+
     /// abilities.Turn.cunning (no flanking declarations are supported).
     fn cunning(&self, i: usize, j: usize, e: &Value) -> i64 {
         if e.get("ranged").is_some_and(truthy) || e.get("check_bonus").is_some() {
             return 0;
         }
-        if self.s["units"][j].get("flat_footed").is_some_and(truthy) || self.flanking_pair == Some((i, j)) {
+        if self.s["units"][j].get("flat_footed").is_some_and(truthy) || self.flanks(i, j) {
             return self.warblade_bonus(i, "Battle Cunning");
         }
         0
@@ -6835,12 +6856,11 @@ impl Turn {
         };
         let ac = base + self.mod_sum(j, "ac") + dodge_bonus - denied + prone;
         let old_window = std::mem::replace(&mut self.window, Map::new());
-        let flat_footed = unit.get("flat_footed") == Some(&json!(true));
-        let dex_denial_zero = card.get("dex_denial_loss") == Some(&json!(0));
+        let dex_denied = self.dex_denied(j, loses_dodge);
         self.window.insert("ac".into(), json!(ac));
         self.window.insert("ranged".into(), json!(ranged));
         self.window.insert("deflectable".into(), e.get("deflectable").cloned().unwrap_or(json!(false)));
-        self.window.insert("loses_dodge".into(), json!(loses_dodge || (flat_footed && !dex_denial_zero)));
+        self.window.insert("loses_dodge".into(), json!(dex_denied));
 
         let form_j = self.form(j);
         let phase = self.mod_sum(j, "phase").max(form_j.get("phase").and_then(Value::as_i64).unwrap_or(0));
@@ -7164,13 +7184,16 @@ impl Turn {
                 Some(_) => return unsupported("profile scale"),
             };
             let mut precision = 0;
+            // SRD sneak attack: with precision_when, precision only against a
+            // target denied its Dexterity bonus to AC or flanked by i.
+            let sneak = e.get("precision").filter(|p| truthy(Some(p)) && !crit_immune).filter(|_| {
+                e.get("precision_when") != Some(&json!(PRECISION_WHEN)) || dex_denied || self.flanks(i, j)
+            });
             if substituted {
                 dmg_total = (dmg_rolls.iter().sum::<i64>() + e["check_bonus"].as_i64().unwrap_or(0)) * scale;
             } else {
-                if let Some(p) = e.get("precision").filter(|p| truthy(Some(p))) {
-                    if !crit_immune {
-                        precision = self.roll_value(p)?;
-                    }
+                if let Some(p) = sneak {
+                    precision = self.roll_value(p)?;
                 }
                 if e.get("best_pair") == Some(&json!(true)) {
                     let mut faces = Vec::new();
@@ -7179,9 +7202,9 @@ impl Turn {
                     }
                     let alt = faces.iter().sum::<i64>() + dice_mod
                         + e.get("bonus").and_then(Value::as_i64).unwrap_or(0) + self.mod_sum(i, "bonus") + extra_damage + cunning;
-                    let extra = match e.get("precision").filter(|p| truthy(Some(p))) {
-                        Some(p) if !crit_immune => self.roll_value(p)?,
-                        _ => 0,
+                    let extra = match sneak {
+                        Some(p) => self.roll_value(p)?,
+                        None => 0,
                     };
                     self.event(json!({"actor": i, "damage_pairs": [[dmg_total, precision], [alt, extra]]}));
                     if alt + extra > dmg_total + precision {

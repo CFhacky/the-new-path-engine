@@ -475,6 +475,7 @@ The compiled sheet's shape: card keys, pools, forms, rules and effect records as
 | `check_effects` | `profile flag {k} on {name}` | 1 | no |
 | `check_effects` | `ranged profile numbers on {name}` | 1 | no |
 | `check_effects` | `profile key {k} on {name}` | 1 | no |
+| `check_effects` | `precision_when on {name}` | 1 | no |
 | `check_effects` | `paid slot on {name}` | 1 | no |
 | `check_effects` | `deflectable on {name}` | 1 | no |
 | `check_effects` | `{k} on {name}` | 1 | no |

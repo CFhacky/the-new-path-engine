@@ -30,6 +30,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_native_contracts.py -v
       - run: python -m unittest discover -s tests -p test_flat_footed_opening.py -v
       - run: python -m unittest discover -s tests -p test_summon_dismissal.py -v
+      - run: python -m unittest discover -s tests -p test_conditional_precision.py -v
       - run: python -m unittest discover -s tests -p test_characters_kernel.py -v
       - run: python -m unittest discover -s tests -p test_summon_dismissal.py -v
       - run: python -m unittest discover -s tests -p test_native_translation.py -v
