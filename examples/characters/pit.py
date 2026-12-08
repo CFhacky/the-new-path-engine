@@ -2,6 +2,7 @@
 
 import argparse, json, sys, math
 from collections import Counter
+from contextlib import nullcontext
 from copy import deepcopy as cp
 from pathlib import Path
 
@@ -819,18 +820,20 @@ def fight(
     stun_duration="next_target_end",
     death_throes=None,
     omit_death_throes=False,
-    kernel=False,
+    kernel=True,
     caution=None,
     familiar=None,
     skill=None,
 ):
     """A scripted pit fight: (final state, turn logs).
 
-    With ``kernel`` every turn runs on the Rust kernel turn
-    (``kernel_bridge.turn`` inside ``kernel_bridge.native``), rolling the
-    reference's seeded dice: the same fight, data for data, with no Python
-    fallback. The kernel keeps the compiled sheets between turns, and the
-    returned mappings keep the kernel's key order.
+    By default every turn runs on the Rust kernel turn (``kernel_bridge.turn``
+    in a ``kernel_bridge.session``: the open kernel, else the release build),
+    rolling the reference's seeded dice: the same fight, data for data, with
+    no Python fallback. A missing kernel raises
+    ``kernel_bridge.KernelMissing``. The kernel keeps the compiled sheets
+    between turns, and the returned mappings keep the kernel's key order.
+    ``kernel=False`` is the explicit rollback to the Python roster resolver.
     """
     s = r.start(reports, actors(reports, gap, death_throes, omit_death_throes), seed, True, zones=zones)
     if stun_duration not in ("current", "next_target_end"):
@@ -847,14 +850,15 @@ def fight(
     if trace:
         s["trace_choices"] = True
     logs = []
-    while not s["winner"] and s["index"] < 120:
-        t = r.Turn(s)
-        plan = choose(t, mode, logs)
-        if kernel:
-            s, log = kernel_bridge.turn(s, plan, shared_sheets=True, ordered=False)
-        else:
-            log = t.run(plan)
-        logs.append(log)
+    with kernel_bridge.session() if kernel else nullcontext():
+        while not s["winner"] and s["index"] < 120:
+            t = r.Turn(s)
+            plan = choose(t, mode, logs)
+            if kernel:
+                s, log = kernel_bridge.turn(s, plan, shared_sheets=True, ordered=False)
+            else:
+                log = t.run(plan)
+            logs.append(log)
     return s, logs
 
 
@@ -988,8 +992,20 @@ def batch(
     omit_death_throes=False,
     adaptive_v2=False,
     weapon_disarm=False,
+    kernel=True,
 ):
+    """``count`` pit fights from ``seed``, written to ``out``; the summary.
+
+    The fights run on the kernel turn in one kernel session (fail closed);
+    ``kernel=False`` is the explicit Python rollback."""
     reports = prepare(mode, school, source, single_check, native_patient, weapon_disarm=weapon_disarm)
+    with kernel_bridge.session() if kernel else nullcontext():
+        return _batch(reports, mode, school, gap, count, seed, out, single_check, native_patient,
+                      death_throes, omit_death_throes, adaptive_v2, weapon_disarm, kernel)
+
+
+def _batch(reports, mode, school, gap, count, seed, out, single_check, native_patient,
+           death_throes, omit_death_throes, adaptive_v2, weapon_disarm, kernel):
     records = []
     results = Counter()
     scoped = Counter()
@@ -1009,6 +1025,7 @@ def batch(
             omit_death_throes=omit_death_throes,
             adaptive=adaptive_v2,
             revision=2 if adaptive_v2 else 1,
+            kernel=kernel,
         )
         winner = state["winner"] or "unresolved"
         results[winner] += 1
@@ -1100,9 +1117,11 @@ def batch(
     )
 
 
-if __name__ == "__main__":
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("out", type=Path)
+    p.add_argument("--python", action="store_true",
+                   help="rollback: run the Python roster resolver instead of the kernel turn")
     p.add_argument("--source", type=Path)
     p.add_argument(
         "--native-patient",
@@ -1144,7 +1163,7 @@ if __name__ == "__main__":
         action="store_true",
         help="Leave Death Throes unresolved, as before the 7 December 2026 ruling",
     )
-    args = p.parse_args()
+    args = p.parse_args(argv)
     if args.death_throes and args.omit_death_throes:
         p.error("--death-throes and --omit-death-throes conflict")
     binding = None
@@ -1154,6 +1173,8 @@ if __name__ == "__main__":
             p.error("Death Throes requires a scene binding object")
     if args.count < 1:
         p.error("count must be positive")
+    if not args.python:
+        kernel_bridge.executable()  # fail closed before writing anything
     args.out.mkdir()
     with (args.out / "summary.jsonl").open("w") as stream:
         for case in args.cases:
@@ -1199,5 +1220,11 @@ if __name__ == "__main__":
                     omit_death_throes=args.omit_death_throes,
                     adaptive_v2=args.adaptive_v2,
                     weapon_disarm=args.weapon_disarm,
+                    kernel=not args.python,
                 )
                 print(json.dumps(result), file=stream, flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

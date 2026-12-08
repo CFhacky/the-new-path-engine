@@ -8,6 +8,8 @@ Run from the engine root with Python 3.11 or newer. The existing duel commands r
 
 Choose a new output filename. The first command demonstrates a linked pair and a third actor using synthetic sheets. The second runs two historical excerpts through the shared resolver.
 
+Both commands run every turn on the Rust kernel turn, the default step. They look for the release kernel (`cd native && cargo build --locked --release`) or the executable named by `NEW_PATH_KERNEL`, and fail closed when there is none: nothing falls back to Python. A state the kernel does not cover (zones, for example) raises `kernel_bridge.Unsupported`. `--python` is the explicit rollback to the Python roster resolver, which stays the reference.
+
 ## Historical checks
 
 **Retsu, independent rehearsal, round nine.** The [retained journal](https://github.com/CFhacky/campaign-development-vault/blob/2ec811b93ca8c3af5192a79327a40a1deee9aa43/projects/in-progress/arik-stride-interdictor/reviews/AGENT_REHEARSAL_RAW_2026-09-08.jsonl) supplies the three Aspect events and the corrected Dodge label. The checkpoint begins on the Aspect's turn. Relative coordinates preserve the five-foot step and final separation. The first-roll modifier is supplied by the historical declaration. All 56 die sizes and faces are consumed in order. Damage is 62, 98 and 53. Retsu goes from 211 to 149, 51 and −2. Shared HP remains 270. This is separate from the 36-round Bankai rehearsal. No recognition, death or campaign consequence is inferred.

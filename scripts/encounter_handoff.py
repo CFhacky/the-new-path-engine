@@ -67,9 +67,11 @@ def require(ok, message):
 # ---------------------------------------------------------------- committed state
 
 
-def committed(trace, initial=None, step=r.step):
+def committed(trace, initial=None, step=clock.default_step):
     """Replay a saved trace and return ``(initial, final)``.
 
+    ``step`` defaults to the kernel turn (fails closed without a kernel);
+    ``step=roster.step`` is the explicit Python rollback.
     The trace must replay without divergence. The final state is rebuilt by
     re-declaring the accepted attempts against the retained dice and must
     match the trace's final digest.

@@ -1,4 +1,10 @@
-"""Count actual uses and reasons across the held-out duels, including zero-use rules."""
+"""Count actual uses and reasons across the held-out duels, including zero-use rules.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 import collections, json, sys
 from pathlib import Path
@@ -18,7 +24,7 @@ def run():
     totals, bouts = collections.Counter(), collections.Counter()
     for seed in range(5000, 5250):
         state, logs = pit.fight(
-            cards, "measured", "default", 5, seed, adaptive=True, trace=True, revision=2
+            cards, "measured", "default", 5, seed, adaptive=True, trace=True, revision=2, kernel=False
         )
         wins[state["winner"]] += 1
         observations = pit.monk_audit(logs)

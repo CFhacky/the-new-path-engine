@@ -27,7 +27,7 @@ Verify:
 python scripts/combat_log.py verify migration/combat_log/pit-5001.trace.json
 ```
 
-The command rebuilds the opening state from the recorded setup, checks its digest, replays all 128 records against the 74 retained dice, and prints `{"diverged": false, "events": 128, "cursor": 74}`. To regenerate both files, run `python scripts/combat_log.py sample`.
+The command rebuilds the opening state from the recorded setup, checks its digest, replays all 128 records against the 74 retained dice, and prints `{"diverged": false, "events": 128, "cursor": 74}`. To regenerate both files, run `python scripts/combat_log.py sample`. Both commands run on the kernel turn by default and fail closed without a kernel executable; `--python` replays or records on the Python roster resolver instead. The committed samples are the Python rollback's output: the kernel's equal them as data, with some mappings in the kernel's key order.
 
 [`combat_log/interrupt-7.md`](combat_log/interrupt-7.md) is a second sample, built from the independent control sheets. The hobgoblin readies its longsword against Magic Missile. The evoker's first declaration, a 60 ft move, is rejected. The evoker then takes a five-foot step and casts, the readied attack hits for 7, and the evoker's Concentration of 11 against DC 18 loses the spell. On the evoker's next turn Ray of Frost is rejected ("hybrid Dodge unresolved for Hobgoblin Warrior") instead of being resolved against an invented Dodge of 0, and the evoker swings its quarterstaff. Verify with `python scripts/combat_log.py verify migration/combat_log/interrupt-7.trace.json`.
 

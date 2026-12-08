@@ -73,7 +73,7 @@ class KernelPit(unittest.TestCase):
         for seed in (0, 5001):
             setup = dict(cl.SAMPLE, seed=seed)
             trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(setup["mode"], 8, {k: tries for k in range(8)}),
-                                    setup=setup)
+                                    setup=setup, step=cl.r.step)
             kinds = [(a["kind"], a.get("reason")) for a in trace["attempts"]]
             self.assertIn(("turn", None), kinds)
             with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
@@ -100,7 +100,7 @@ class KernelPit(unittest.TestCase):
         ]
         for mode, seed, extra, turns in scenes:
             setup = dict(fixture="pit", mode=mode, school="default", gap=5, seed=seed, adaptive=True, trace=True)
-            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, turns, extra), setup=setup)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, turns, extra), setup=setup, step=cl.r.step)
             with self.subTest(mode=mode, seed=seed), bridge.native(self.exe, "replay"):
                 matched, reason, result = prefix(trace, cl.pit_state(setup))
                 self.assertIsNone(reason, f"attempt {matched}")
@@ -118,7 +118,7 @@ class KernelPit(unittest.TestCase):
         receipt."""
         setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=3, adaptive=True, trace=True)
         tries = {k: [{"main": "Eldritch Blast"}] for k in range(4)}
-        trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 4, tries), setup=setup)
+        trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 4, tries), setup=setup, step=cl.r.step)
         with bridge.native(self.exe, "replay"):
             matched, reason, result = prefix(trace, cl.pit_state(setup))
             self.assertIsNone(reason, f"attempt {matched}")
@@ -139,7 +139,7 @@ class KernelPit(unittest.TestCase):
         for duration in ("next_target_end", "current"):
             setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=5052, adaptive=True,
                          trace=True, revision=2, stun_duration=duration)
-            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 60), setup=setup)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 60), setup=setup, step=cl.r.step)
             applied = next(n for n, a in enumerate(trace["attempts"]) for e in a.get("events") or []
                            if "Rilvyr.mods.stun.skip" in e.get("changes", {}))
             self.assertEqual(trace["attempts"][applied]["actor"], "Rilvyr")
@@ -158,7 +158,7 @@ class KernelPit(unittest.TestCase):
         the stunned defender's lost Dex and dodge bonuses all match."""
         for mode, seed in (("quiet", 2), ("control", 3), ("unarmed", 10)):
             setup = dict(fixture="pit", mode=mode, school="default", gap=5, seed=seed, adaptive=True, trace=True)
-            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, 200), setup=setup)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, 200), setup=setup, step=cl.r.step)
             applied = next(n for n, a in enumerate(trace["attempts"]) for e in a.get("events") or []
                            if any(k.endswith(".mods.stun.skip") for k in e.get("changes", {})))
             self.assertLess(applied + 1, len(trace["attempts"]), (mode, seed))
@@ -176,7 +176,7 @@ class KernelPit(unittest.TestCase):
                                                   ("recover", 30, 7032, [0], {})):
             setup = dict(fixture="pit", mode=mode, school="mobile", gap=gap, seed=seed, adaptive=adaptive,
                          trace=True, **extra)
-            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, 200), setup=setup)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner(mode, 200), setup=setup, step=cl.r.step)
             self.assertTrue(any("stride" in (a.get("plan") or {}) for a in trace["attempts"]), (mode, seed))
             with self.subTest(mode=mode, seed=seed), bridge.native(self.exe, "replay"):
                 matched, reason, result = prefix(trace, cl.pit_state(setup))
@@ -215,7 +215,7 @@ class KernelPit(unittest.TestCase):
         for seed in (8, 19):
             setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
                          trace=True)
-            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 200), setup=setup)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("measured", 200), setup=setup, step=cl.r.step)
             fired = [e["event"] for a in trace["attempts"] for e in a.get("events") or []
                      if "lethal_trigger" in e.get("event", {})]
             self.assertEqual([(e["save"], e["dc"], e["affected"]) for e in fired], [("ref", 26, ["Rilvyr"])])
@@ -234,7 +234,7 @@ class KernelPit(unittest.TestCase):
         for seed in (29, 30):
             setup = dict(fixture="pit", mode="control", school="default", gap=5, seed=seed, adaptive=True,
                          trace=True)
-            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("control", 200), setup=setup)
+            trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("control", 200), setup=setup, step=cl.r.step)
             with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
                 matched, reason, result = prefix(trace, cl.pit_state(setup))
                 self.assertIsNone(reason, f"attempt {matched}")
@@ -254,7 +254,7 @@ class KernelPit(unittest.TestCase):
         for seed in (1, 6, 8):
             setup = dict(fixture="pit", mode="talons", school="default", gap=5, seed=seed, adaptive=True, trace=True)
             trace, _, _ = cl.record(cl.pit_state(setup), cl.pit_planner("talons", 10, {k: tries for k in range(10)}),
-                                    setup=setup)
+                                    setup=setup, step=cl.r.step)
             with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
                 matched, reason, result = prefix(trace, cl.pit_state(setup))
                 self.assertIsNone(reason, f"attempt {matched}")
@@ -281,7 +281,7 @@ class KernelPit(unittest.TestCase):
         for seed, edit in ((5, lambda s: s), (6, plain), (9, plain), (12, plain)):
             setup = dict(fixture="pit", mode="measured", school="default", gap=5, seed=seed, adaptive=True,
                          trace=True, weapon_disarm=True)
-            trace, _, _ = cl.record(edit(cl.pit_state(setup)), cl.pit_planner("measured", 200), setup=setup)
+            trace, _, _ = cl.record(edit(cl.pit_state(setup)), cl.pit_planner("measured", 200), setup=setup, step=cl.r.step)
             with self.subTest(seed=seed), bridge.native(self.exe, "replay"):
                 matched, reason, result = prefix(trace, edit(cl.pit_state(setup)))
                 self.assertIsNone(reason, f"attempt {matched}")

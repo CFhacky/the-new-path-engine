@@ -57,7 +57,7 @@ class Pit(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
             args = ("measured", "default", 5, 1, 0, None, out)
-            default = pit.batch(*args)
+            default = pit.batch(*args, kernel=False)
             self.assertEqual(default["bouts_with_omission"], {})
             self.assertEqual(default["death_throes"], ruled)
             self.assertEqual(default["used"]["Death Throes"], 1)
@@ -69,17 +69,17 @@ class Pit(unittest.TestCase):
             self.assertEqual(bursts[0]["stabilized"], 1)
             self.assertEqual(bursts[0]["affected"], ["Rilvyr"])
             # The comparison run before the ruling.
-            omitted = pit.batch(*args, omit_death_throes=True)
+            omitted = pit.batch(*args, omit_death_throes=True, kernel=False)
             self.assertEqual(omitted["bouts_with_omission"], {"Death Throes": 1})
             self.assertEqual(
                 omitted["outcomes_accounting_for_omissions"], {"pending_lethal_resolution": 1}
             )
             binding = dict(save="fort", dc=100, targets=["Rilvyr"], success="half", odd_to="fire")
-            bound = pit.batch(*args, death_throes=binding)
+            bound = pit.batch(*args, death_throes=binding, kernel=False)
             self.assertEqual(bound["bouts_with_omission"], {})
             self.assertEqual(bound["death_throes"], binding)
             with self.assertRaises(ValueError):
-                pit.batch(*args, death_throes={"dc": 100})
+                pit.batch(*args, death_throes={"dc": 100}, kernel=False)
 
     def test_dated_pit_weapon_disarm_distinct_from_familiarity(self):
         baseline = pit.prepare("measured", "default")
@@ -90,7 +90,7 @@ class Pit(unittest.TestCase):
         self.assertEqual(cards[1]["card"]["forms"]["widow"]["item"], "Widow's Allowance")
         self.assertEqual(actors[0]["disarm_profiles"]["Narrow both"]["grip"], "two_hand")
         for seed, success in ((0, False), (1, True)):
-            _, logs = pit.fight(cards, "measured", "default", 5, seed)
+            _, logs = pit.fight(cards, "measured", "default", 5, seed, kernel=False)
             events = [e for turn in logs for e in turn["events"]]
             contests = [e for e in events if e.get("disarm") == "attempt"]
             self.assertEqual(len(contests), 1)
@@ -124,7 +124,7 @@ class Pit(unittest.TestCase):
     def test_rilvyr_pit_policy_draws_reserve_from_empty(self):
         cards = pit.prepare("measured", "default", weapon_disarm=True)
         cards[1]["card"]["initial_form"] = "empty"
-        _, logs = pit.fight(cards, "measured", "default", 5, 0)
+        _, logs = pit.fight(cards, "measured", "default", 5, 0, kernel=False)
         events = [event for turn in logs for event in turn["events"]]
         self.assertTrue(any(e.get("equipment_transition") == "reserve_sword" for e in events))
         self.assertFalse(any(e.get("ability") == "Weapon Disarm" for e in events))
@@ -234,7 +234,7 @@ class Pit(unittest.TestCase):
 
     def test_dropped_tempest(self):
         reports = pit.prepare("open", "P-FSMQ")
-        s, logs = pit.fight(reports, "open", "P-FSMQ", 5, 1080)
+        s, logs = pit.fight(reports, "open", "P-FSMQ", 5, 1080, kernel=False)
         events = [e for turn in logs for e in turn["events"]]
         self.assertIn("storm talons", [e.get("transition") for e in events])
         self.assertIn("retrieved", [e.get("reason") for e in events])
@@ -260,7 +260,7 @@ class Pit(unittest.TestCase):
 
     def test_monk_telemetry(self):
         reports = pit.prepare("measured", "default")
-        _, logs = pit.fight(reports, "measured", "default", 5, 2)
+        _, logs = pit.fight(reports, "measured", "default", 5, 2, kernel=False)
         counts = pit.monk_audit(logs)
         self.assertEqual(counts["Dodge"], 1)
         self.assertEqual(counts["Parry"], 3)

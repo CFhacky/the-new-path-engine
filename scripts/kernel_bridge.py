@@ -1,7 +1,19 @@
-"""Scoped scheduler selection for simulations and archived replays."""
+"""Scoped scheduler selection for simulations and archived replays.
 
+The kernel turn is the default step. ``session`` opens the release kernel
+(``native/target/release/new-path-kernel[.exe]``, or the executable named by
+``NEW_PATH_KERNEL``) and ``default_step`` runs one roster turn on it. Both
+fail closed with ``KernelMissing`` when there is no executable: nothing falls
+back to the Python roster silently. The Python roster (``roster.step``) stays
+the reference, reached only by an explicit rollback (``--python`` on the
+command lines, ``kernel=False`` or ``step=roster.step`` in code).
+"""
+
+from collections import Counter
 import itertools
 import json
+import os
+from pathlib import Path
 import subprocess
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -13,6 +25,76 @@ else:
 
 start = initiative.start
 _backend = ContextVar("scheduler", default=None)
+# A Counter receiving the transitions of every kernel turn (``counting``).
+_counting = ContextVar("kernel transition counts", default=None)
+
+KERNEL_ENV = "NEW_PATH_KERNEL"
+NATIVE = Path(__file__).resolve().parents[1] / "native"
+RELEASE = NATIVE / "target" / "release" / ("new-path-kernel.exe" if os.name == "nt" else "new-path-kernel")
+ROLLBACK = "pass --python (or step=roster.step) for the Python reference rollback"
+
+
+class KernelMissing(FileNotFoundError):
+    """No kernel executable where the default step looks for one.
+
+    The default step fails closed: it never falls back to the Python roster."""
+
+
+def executable(path=None, build=False):
+    """The kernel executable: ``path``, else ``$NEW_PATH_KERNEL``, else the release build.
+
+    With ``build`` a missing release build is built first
+    (``cargo build --locked --release``). Raises ``KernelMissing`` when there
+    is still no executable."""
+    if path is not None:
+        chosen = Path(path)
+    elif os.environ.get(KERNEL_ENV):
+        chosen = Path(os.environ[KERNEL_ENV])
+    else:
+        chosen = RELEASE
+        if build and not chosen.is_file():
+            subprocess.run(["cargo", "build", "--locked", "--release"], cwd=NATIVE, check=True)
+    if not chosen.is_file():
+        raise KernelMissing(
+            f"no kernel executable at {chosen}: build it with "
+            f"`cd native && cargo build --locked --release` or set {KERNEL_ENV}; {ROLLBACK}"
+        )
+    return chosen.resolve()
+
+
+@contextmanager
+def session(scope="simulation", path=None, build=False):
+    """The kernel for the default step.
+
+    Reuses the kernel already open in this context (``native``); otherwise
+    opens ``executable(path, build)`` for the block. Fails closed with
+    ``KernelMissing``."""
+    if _backend.get() is not None and path is None:
+        yield
+        return
+    with native(executable(path, build), scope):
+        yield
+
+
+def default_step(state, plan=None):
+    """One roster turn on the kernel: ``roster.step``'s contract.
+
+    Uses the open kernel session, or opens one for this turn alone. Raises
+    ``KernelMissing`` without a kernel and ``Unsupported`` outside the
+    kernel's slice; it never falls back to the Python roster."""
+    with session():
+        return turn(state, plan)
+
+
+@contextmanager
+def counting():
+    """A Counter of the kernel transitions every kernel turn in the block used."""
+    seen = Counter()
+    token = _counting.set(seen)
+    try:
+        yield seen
+    finally:
+        _counting.reset(token)
 
 
 @contextmanager
@@ -260,6 +342,8 @@ def turn(state, plan=None, counts=None, *, shared_sheets=False, ordered=True):
         raise Unsupported(reply["unsupported"])
     if counts is not None:
         counts.update(reply.get("transitions", {}))
+    if _counting.get() is not None:
+        _counting.get().update(reply.get("transitions", {}))
     plan = plan or {}
     if sink is not None:
         if "initial" not in sink:

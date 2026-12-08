@@ -132,8 +132,8 @@ class Historical(unittest.TestCase):
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples/roster"))
         import replay
 
-        self.assertEqual(replay.volley()["dice"], 56)
-        self.assertEqual(replay.withdrawal()["escaped"], ["Arauthator"])
+        self.assertEqual(replay.volley(step=r.step)["dice"], 56)
+        self.assertEqual(replay.withdrawal(step=r.step)["escaped"], ["Arauthator"])
 
     def test_tape_error_is_transactional(self):
         x = setup()

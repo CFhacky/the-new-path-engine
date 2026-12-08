@@ -160,7 +160,7 @@ class Integration(unittest.TestCase):
     def test_trace_preserves_dice(self):
         states = []
         for trace in (False, True):
-            s, log = pit.fight(self.cards, "measured", "default", 5, 2, adaptive=True, trace=trace)
+            s, log = pit.fight(self.cards, "measured", "default", 5, 2, adaptive=True, trace=trace, kernel=False)
             states.append((s["winner"], [turn["dice"] for turn in log]))
         self.assertEqual(*states)
         events = [e for turn in log for e in turn["events"]]
@@ -171,7 +171,7 @@ class Integration(unittest.TestCase):
         zones = [dict(min=[-5, -5, -5], max=[100, 5, 5], tags=["dark"])]
         for seed in range(20):
             s, log = pit.fight(
-                self.cards, "measured", "default", 30, seed, adaptive=True, zones=zones
+                self.cards, "measured", "default", 30, seed, adaptive=True, zones=zones, kernel=False
             )
             if any("shadow" in e for e in log[0]["events"]):
                 return
@@ -449,7 +449,7 @@ class Integration(unittest.TestCase):
 
     def test_declared_stun_has_outcome(self):
         _, log = pit.fight(
-            self.cards, "measured", "default", 5, 5000, adaptive=True, trace=True, revision=2
+            self.cards, "measured", "default", 5, 5000, adaptive=True, trace=True, revision=2, kernel=False
         )
         attempts = [
             e for turn in log for e in turn["events"] if e.get("ability") == "Stunning Fist"
@@ -469,7 +469,7 @@ class Integration(unittest.TestCase):
                 adaptive=True,
                 revision=2,
                 trace=True,
-                delay_stun=delay,
+                delay_stun=delay, kernel=False
             )
             events = [e for turn in logs for e in turn["events"]]
             waits = [e for e in events if e.get("reason") == "later comparable attack"]
@@ -505,7 +505,7 @@ class Integration(unittest.TestCase):
                 adaptive=True,
                 trace=True,
                 revision=2,
-                stun_duration=mode,
+                stun_duration=mode, kernel=False
             )
             turn = next(t for t in logs if t["round"] == 9 and t["actor"] == 1)
             self.assertEqual(turn["skipped"], expected)
@@ -513,7 +513,7 @@ class Integration(unittest.TestCase):
                 any("stun.skip" in e.get("turn_suppression", []) for e in turn["events"]), expected
             )
         # Owner ruling 2026-12-07: next_target_end is the default.
-        _, logs = pit.fight(cards, "measured", "default", 5, 5052, adaptive=True, trace=True, revision=2)
+        _, logs = pit.fight(cards, "measured", "default", 5, 5052, adaptive=True, trace=True, revision=2, kernel=False)
         self.assertTrue(next(t for t in logs if t["round"] == 9 and t["actor"] == 1)["skipped"])
 
     def test_save_reserve_obeys_availability_and_manual_choice(self):
@@ -1655,7 +1655,7 @@ class Integration(unittest.TestCase):
             adaptive=True,
             trace=True,
             revision=2,
-            stun_duration="next_target_end",
+            stun_duration="next_target_end", kernel=False
         )
         self.assertEqual(state["winner"], "Arik")
         self.assertEqual(logs[-1]["round"], 14)

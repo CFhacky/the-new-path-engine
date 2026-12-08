@@ -1,4 +1,10 @@
-"""Inventory rules across pit configurations and count decision evidence by configuration."""
+"""Inventory rules across pit configurations and count decision evidence by configuration.
+
+Reference run: the fights run on the Python roster resolver
+(``pit.fight(kernel=False)``), the rollback reference, not on the default
+kernel turn. The kernel's parity with it is checked by
+``migration/compare_pits.py`` and ``migration/release_check.py``.
+"""
 
 from collections import Counter, defaultdict
 from itertools import combinations
@@ -37,7 +43,7 @@ def run():
                         loaded.append(restored)
                     cards = loaded
                 _, logs = pit.fight(
-                    cards, mode, school, 5, 91000 + total, adaptive=True, revision=2, trace=True
+                    cards, mode, school, 5, 91000 + total, adaptive=True, revision=2, trace=True, kernel=False
                 )
                 total += 1
                 seen = defaultdict(set)

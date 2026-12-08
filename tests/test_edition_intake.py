@@ -61,7 +61,7 @@ class EditionIntake(unittest.TestCase):
                 for key in ("hp", "ac", "bab", "initiative"):
                     self.assertIn("missing fused " + key, c["errors"])
                 with self.assertRaisesRegex(ValueError, "unresolved sheet"):
-                    conversion.first_turn([c, HOB], ACTORS)
+                    conversion.first_turn([c, HOB], ACTORS, step=r.step)
 
     def test_report_accounts_for_every_field_of_every_row(self):
         for edition, compiled in self.compiled.items():
@@ -93,7 +93,7 @@ class EditionIntake(unittest.TestCase):
             self.assertTrue(c["ready"], (edition, c["errors"]))
             self.assertEqual(c["card"]["system"], edition)
             for seed in range(4):
-                _, _, log = conversion.first_turn([c, HOB], ACTORS, seed)
+                _, _, log = conversion.first_turn([c, HOB], ACTORS, seed, step=r.step)
                 self.assertFalse(log["skipped"])
                 used = {e["ability"] for e in log["events"] if "ability" in e}
                 self.assertTrue(used & ({"Strike"} if log["actor"] == 0 else {"Longsword"}), used)
@@ -105,7 +105,7 @@ class EditionIntake(unittest.TestCase):
         for edition, rows in self.rows.items():
             c = conversion.compile_row(edition, rows[0], copy.deepcopy(TEST_ONLY_FUSED))
             for seed in range(4):
-                state, _, log = conversion.first_turn([c, HOB], ACTORS, seed)
+                state, _, log = conversion.first_turn([c, HOB], ACTORS, seed, step=r.step)
                 s = nt.taped(state, log)
                 reference = r.step(copy.deepcopy(s), {})
                 with bridge.native(exe, "replay"):

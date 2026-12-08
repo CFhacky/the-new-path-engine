@@ -36,7 +36,7 @@ class SeededKernelTurn(unittest.TestCase):
         for mode, sheets in self.sheets.items():
             for seed in range(5):
                 with self.subTest(mode=mode, seed=seed):
-                    python = pit.fight(sheets, mode, "default", 5, seed)
+                    python = pit.fight(sheets, mode, "default", 5, seed, kernel=False)
                     with bridge.native(self.exe):
                         native = pit.fight(sheets, mode, "default", 5, seed, kernel=True)
                     self.assertEqual(dumps(python), dumps(native))

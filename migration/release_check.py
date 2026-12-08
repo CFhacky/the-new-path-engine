@@ -17,7 +17,9 @@ and reports, as JSON:
   in the same process, so growth across batches is visible;
 - **rollback:** a control duel recorded on the kernel turn replays on the
   Python roster with no divergence, and a missing kernel executable fails
-  closed instead of falling back;
+  closed instead of falling back, both for an explicit ``kernel_bridge.native``
+  and for the default step (``pit.fight``'s default, through
+  ``kernel_bridge.session``);
 - **platform:** Python version, operating system and machine.
 
 ``passed`` covers the zero-difference and rollback gates and sets the exit
@@ -291,14 +293,14 @@ def kernel_turns(exe, repeats):
 
 def rollback(exe):
     """A kernel-recorded duel replays on Python; a missing kernel fails closed."""
-    python_trace, _, initial = cl.duel_sample()
+    python_trace, _, initial = cl.duel_sample(step=cl.r.step)
     retained = deepcopy(initial)
     retained["tape"], retained["cursor"] = [list(f) for f in python_trace["tape"]], 0
     with bridge.native(exe, "replay"):
         kernel_trace, _, _ = cl.record(retained, cl.duel_planner, setup=dict(cl.DUEL),
                                        step=bridge.turn, retained=True)
     same = [a for a in kernel_trace["attempts"]] == [a for a in python_trace["attempts"]]
-    check = cl.replay(kernel_trace, initial)
+    check = cl.replay(kernel_trace, initial, cl.r.step)
     missing = ROOT / "native" / "target" / "no-such-kernel"
     try:
         with bridge.native(missing):
@@ -306,9 +308,24 @@ def rollback(exe):
         fails_closed = False
     except OSError:
         fails_closed = True
+    # The default step looks for the kernel itself; pointed at a missing
+    # executable it must raise, not run the fight on Python.
+    saved = os.environ.get(bridge.KERNEL_ENV)
+    os.environ[bridge.KERNEL_ENV] = str(missing)
+    try:
+        pit.fight(pit.prepare("measured", "default"), "measured", "default", 5, 0)
+        default_fails_closed = False
+    except bridge.KernelMissing:
+        default_fails_closed = True
+    finally:
+        if saved is None:
+            os.environ.pop(bridge.KERNEL_ENV, None)
+        else:
+            os.environ[bridge.KERNEL_ENV] = saved
     return dict(kernel_trace_equals_python_trace=same,
                 kernel_trace_replays_on_python=not check["diverged"],
-                missing_kernel_fails_closed=fails_closed)
+                missing_kernel_fails_closed=fails_closed,
+                default_step_fails_closed=default_fails_closed)
 
 
 # Owner release thresholds, ratified 7 December 2026 ("speed 1.0x, memory 32").

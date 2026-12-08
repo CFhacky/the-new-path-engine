@@ -10,13 +10,19 @@ retained tape (``state["tape"]``), re-declares every attempt, and compares each
 event in order. It reports the first divergent event, the differing path and
 the dice cursor at that event. Unused dice at the end are also a divergence.
 
+Attempts run on the kernel turn by default (``kernel_bridge.default_step``
+inside a ``kernel_bridge.session``), failing closed when there is no kernel
+executable and raising ``kernel_bridge.Unsupported`` outside the kernel's
+slice. ``step=roster.step`` (``--python`` on the command line) is the explicit
+rollback to the Python roster resolver.
+
 ``markdown`` renders the trace as a combat log: one short line per action, with
 a collapsible breakdown of dice, modifiers, thresholds, reactions, resource
 costs and state changes.
 
 Usage:
-  python scripts/combat_log.py sample [--out-dir DIR]   # write the pit sample
-  python scripts/combat_log.py verify TRACE.json        # replay a saved trace
+  python scripts/combat_log.py sample [--out-dir DIR] [--python]  # write the samples
+  python scripts/combat_log.py verify TRACE.json [--python]       # replay a saved trace
 """
 
 from copy import deepcopy
@@ -115,8 +121,11 @@ def changes(before, after, ids):
     return out
 
 
-def attempt(state, plan, cursor, step=r.step):
-    """Run one declaration. Return (entry, new_state or None)."""
+def attempt(state, plan, cursor, step=None):
+    """Run one declaration. Return (entry, new_state or None).
+
+    ``step`` defaults to the kernel turn (``kernel_bridge.default_step``)."""
+    step = step or clock.default_step
     before = digest(state)
     ids = [x["id"] for x in state["actors"]]
     with event_trace.capture() as trace:
@@ -178,13 +187,18 @@ def attempt(state, plan, cursor, step=r.step):
     )
 
 
-def record(state, planner, *, setup=None, limit=200, step=r.step, retained=False):
+def record(state, planner, *, setup=None, limit=200, step=None, retained=False):
     """``planner(state, history)`` returns the declarations to try, in order.
 
     The first accepted declaration ends the turn; earlier ones are recorded as
     rejected. Recording stops at a winner, at ``limit`` turns, or when the
-    planner returns None.
+    planner returns None. ``step`` defaults to the kernel turn, in one kernel
+    session for the whole recording.
     """
+    if step is None:
+        with clock.session():
+            return record(state, planner, setup=setup, limit=limit, step=clock.turn,
+                          retained=retained)
     if ("tape" in state) != retained:
         raise ValueError("record from a live state, or pass retained=True with a tape")
     initial = deepcopy(state)
@@ -216,8 +230,14 @@ def record(state, planner, *, setup=None, limit=200, step=r.step, retained=False
     return trace, state, initial
 
 
-def replay(trace, initial, step=r.step):
-    """Re-declare every attempt against the retained dice and compare."""
+def replay(trace, initial, step=None):
+    """Re-declare every attempt against the retained dice and compare.
+
+    ``step`` defaults to the kernel turn, in one kernel session for the
+    whole replay."""
+    if step is None:
+        with clock.session("replay"):
+            return replay(trace, initial, clock.turn)
     if digest(initial) != trace["initial_sha256"]:
         return dict(diverged=True, at="initial state", path=None, cursor=0)
     # Raw file hashes are reported, never compared as execution.
@@ -573,9 +593,9 @@ def pit_planner(mode, turns, extra=None):
     return planner
 
 
-def sample(turns=6, extra=None, setup=SAMPLE):
+def sample(turns=6, extra=None, setup=SAMPLE, step=None):
     state = pit_state(setup)
-    return record(state, pit_planner(setup["mode"], turns, extra), setup=dict(setup))
+    return record(state, pit_planner(setup["mode"], turns, extra), setup=dict(setup), step=step)
 
 
 def retsu(path):
@@ -671,8 +691,8 @@ def interrupt_planner():
     return planner
 
 
-def interrupt_sample():
-    return record(control_state(INTERRUPT), interrupt_planner(), setup=dict(INTERRUPT))
+def interrupt_sample(step=None):
+    return record(control_state(INTERRUPT), interrupt_planner(), setup=dict(INTERRUPT), step=step)
 
 
 PASSING = dict(fixture="controls-interrupt", seed=0, evoker=[0, 4, 0], hob=[10, 0, 0])
@@ -684,12 +704,12 @@ PASSING_PLANS = [
 ]
 
 
-def passing_sample():
+def passing_sample(step=None):
     def planner(state, history):
         done = sum(1 for e in history if e["kind"] == "turn")
         return PASSING_PLANS[done] if done < len(PASSING_PLANS) else None
 
-    return record(control_state(PASSING), planner, setup=dict(PASSING))
+    return record(control_state(PASSING), planner, setup=dict(PASSING), step=step)
 
 
 DUEL = dict(fixture="controls-duel", seed=0, trace_choices=True)
@@ -747,14 +767,14 @@ def duel_planner(state, history):
     return [{}]
 
 
-def duel_sample(step=r.step):
+def duel_sample(step=None):
     return record(duel_state(DUEL), duel_planner, setup=dict(DUEL), step=step)
 
 
 DUEL_WOUNDS = dict(fixture="controls-duel", seed=0, trace_choices=True, wounds=True)
 
 
-def duel_wounds_sample(step=r.step):
+def duel_wounds_sample(step=None):
     return record(duel_state(DUEL_WOUNDS), duel_planner, setup=dict(DUEL_WOUNDS), step=step)
 
 
@@ -778,7 +798,7 @@ def duel_move_planner(state, history):
     return [{}]
 
 
-def duel_move_sample(step=r.step):
+def duel_move_sample(step=None):
     return record(duel_state(DUEL_MOVE), duel_move_planner, setup=dict(DUEL_MOVE), step=step)
 
 
@@ -824,7 +844,7 @@ def opportunity_planner(state, history):
     return [dict(main="Magic Missile"), {}] if actor == "Evoker" else [{}]
 
 
-def opportunity_sample(step=r.step):
+def opportunity_sample(step=None):
     return record(opportunity_state(OPPORTUNITY), opportunity_planner, setup=dict(OPPORTUNITY),
                   step=step)
 
@@ -833,7 +853,7 @@ BUILDERS = {"pit": pit_state, "controls-interrupt": control_state, "controls-due
             "controls-opportunity": opportunity_state}
 SAMPLES = {
     "pit-5001": ("Arik and Rilvyr, measured pit, seed 5001",
-                 lambda: sample(extra=SAMPLE_REJECTIONS)),
+                 lambda step=None: sample(extra=SAMPLE_REJECTIONS, step=step)),
     "interrupt-7": ("Readied attack interrupts a spell (control fixtures, seed 7)",
                     interrupt_sample),
     "passing-0": ("Readied attack against movement that passes within reach (control fixtures, seed 0)",
@@ -858,12 +878,23 @@ def main(argv):
     s.add_argument("--out-dir", type=Path, default=ROOT / "migration" / "combat_log")
     v = sub.add_parser("verify")
     v.add_argument("trace", type=Path)
+    for parser in (s, v):
+        parser.add_argument("--python", action="store_true",
+                            help="rollback: the Python roster resolver instead of the kernel turn")
     args = p.parse_args(argv)
+    if args.python:
+        return run_main(args, r.step)
+    # Fails closed (KernelMissing) before anything is written.
+    with clock.session("replay"):
+        return run_main(args, clock.turn)
+
+
+def run_main(args, step):
     if args.cmd == "sample":
         args.out_dir.mkdir(parents=True, exist_ok=True)
         for stem, (title, build) in SAMPLES.items():
-            trace, _, initial = build()
-            check = replay(trace, initial)
+            trace, _, initial = build(step=step)
+            check = replay(trace, initial, step)
             if check["diverged"]:
                 raise SystemExit(f"{stem} does not replay: {check}")
             path = args.out_dir / f"{stem}.trace.json"
@@ -880,7 +911,7 @@ def main(argv):
     build = BUILDERS.get((trace.get("setup") or {}).get("fixture"))
     if trace.get("format") != FORMAT or build is None:
         raise SystemExit("this trace cannot be rebuilt from its setup")
-    result = replay(trace, build(trace["setup"]))
+    result = replay(trace, build(trace["setup"]), step)
     print(json.dumps(result, ensure_ascii=False, default=str)[:4000])
     return 1 if result["diverged"] else 0
 

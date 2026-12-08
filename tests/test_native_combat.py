@@ -229,7 +229,7 @@ class FullCombat(unittest.TestCase):
                                .read_text(encoding="utf8"))
             build = cl.BUILDERS[trace["setup"]["fixture"]]
             with self.subTest(trace=name), counted(self.exe) as seen:
-                result = cl.replay(trace, build(trace["setup"]))
+                result = cl.replay(trace, build(trace["setup"]), step=cl.r.step)
                 self.assertFalse(result["diverged"], result)
                 self.assertGreater(seen["attack_roll"], 0)
 
