@@ -1368,7 +1368,7 @@ def analyse(key):
     dice, and what it omits. Raises Unsupported for gaps."""
     info = scripts()[key]
     if info["base"] == "SummonMonsterBase":
-        raise Unsupported("summon")
+        return summon_plan(info)
     w = walk_script(info["file"])
     omitted = list(w.notes)
     acts = [a for a in w.actions if not (
@@ -1377,7 +1377,9 @@ def analyse(key):
         raise Unsupported("script branch", w.opaque[0][0])
     names = {a["name"] for a in acts}
     if "SummonMonsters" in names or {"AddAIFollower", "CreateObject"} <= names:
-        raise Unsupported("summon")
+        # Script-specific summons (Co8 items, monster powers, Planar Ally,
+        # Spiritual Weapon's object): no SummonMonsterBase reading.
+        raise Unsupported("summon outside SummonMonsterBase")
     if "AddAIFollower" in names:
         raise Unsupported("status: charmed")
     if names & {"Kill", "KillWithDeathEffect"}:
@@ -1424,6 +1426,38 @@ def analyse(key):
         except Unsupported as exc:
             plans.append((kind, exc))
     return dict(kind="by_type", plans=plans, omitted=sorted(set(omitted)), legacy=legacy)
+
+
+SUMMON_BASE = "Scripts/Spells/SummonMonsterBase.cs"
+# SummonMonsterBase.OnSpellEffect (SummonMonsterBase.cs:29-49): the duration
+# is one round per caster level (:32); one creature, the radial menu's choice
+# or a random one of the spell's options (:34-40), is summoned (:44) and its
+# initiative set just after the caster's (:47).
+SUMMON_STEPS = (
+    r"spell\.duration = 1 \* spell\.casterLevel;",
+    r"var protoId = spell\.GetMenuArg\(RadialMenuParam\.MinSetting\);",
+    r"spell\.SummonMonsters\(true, protoId\);",
+    r"SummonMonsterTools\.SummonMonster_Rectify_Initiative\(spell, protoId\);",
+)
+# What a SummonMonsterBase subclass may override: its name, particles and
+# radial options key (SummonMonsterI.cs:26-30).
+SUMMON_OVERRIDES = {"SpellName", "ParticleSystemId", "SpellOptionsKey"}
+
+
+def summon_plan(info):
+    """A SummonMonsterBase spell: one creature for one round per caster
+    level. A subclass overriding anything else is a gap."""
+    base = read(SUMMON_BASE)
+    if not all(re.search(step, base) for step in SUMMON_STEPS):
+        raise Unsupported("summon", "SummonMonsterBase changed upstream")
+    overrides = set(re.findall(r"\boverride\s+[\w<>]+\s+(\w+)", read(info["file"])))
+    if overrides - SUMMON_OVERRIDES:
+        raise Unsupported("summon", "overrides " + ", ".join(sorted(overrides - SUMMON_OVERRIDES)))
+    omitted = [
+        "creature initiative set just after the caster's (SummonMonsterBase.cs:47); "
+        "the engine's creature arrives at the start of the caster's next turn",
+    ]
+    return dict(kind="summon", rounds_per_level=1, omitted=omitted)
 
 
 def analyse_acts(acts, w, omitted):
@@ -1802,6 +1836,19 @@ def encode(info, p, meta, rule, level, *, attack, dc):
     kind = p["kind"]
     if kind != "touch" and attack is not None:
         raise ValueError("this spell does not use an attack bonus")
+    if kind == "summon":
+        if dc is not None:
+            raise ValueError("this spell does not accept a save DC")
+        if not rule.get("full_round"):
+            raise Unsupported("summon casting time", str(data["activation"]))
+        if not any((data.get("components") or {}).get(c)
+                   for c in ("verbal", "somatic", "material", "focus", "divineFocus")):
+            # The joined D35E records of Summon Monster II-IX
+            # (packs/spells.db:577-584) leave every component blank.
+            raise Unsupported("source: joined rules record lists no components")
+        rounds = p["rounds_per_level"] * level
+        return ([dict(op="summon", duration=rounds)], "one creature the encounter declares",
+                rounds, [], omitted)
     if kind == "energy":
         effect = dict(op="energy", value=dice_text(p["dice"], level),
                       kind=damage_kind(p["damage_type"]), target="other")

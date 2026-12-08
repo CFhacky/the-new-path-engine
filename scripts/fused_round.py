@@ -323,6 +323,10 @@ def armor_damage(raw, dr, ignores_armor, multiplier):
         r = backend("armor_damage", raw=raw, dr=dr, ignores_armor=ignores_armor,
                     multiplier=multiplier)
         return r["dr_applied"], r["after_dr"], r["final"]
+    # transitions.rs ArmorDamage refuses these: a negative DR (card DR plus
+    # "dr" modifiers, abilities.Turn.dr) or a multiplier below 1.
+    if dr < 0 or multiplier < 1:
+        raise ValueError("invalid armor damage")
     if ignores_armor:
         return 0, raw, raw * multiplier
     after = max(0, raw - dr)

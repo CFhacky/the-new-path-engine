@@ -150,6 +150,17 @@ add("feat|Complete_Champion|Armor of God",
          sample={"base_will": 5},
          omits="immediate action taken on your own turn"))
 
+# ---------------------------------------------------------------- damage reduction
+# DR N/- as a "dr" modifier (abilities DR_MOD).
+add("feat|PHB2|DIVINE ARMOR",
+    dict(kind="activated",
+         rule=dict(time="swift", cost={"turn_undead": 1},
+                   effects=mods("Divine Armor", ("dr", 5), until="start")),
+         needs=["turn_undead"]))
+add("feat|Complete_Warrior|Damage Reduction",
+    modifier("Damage Reduction", ("dr", 3),
+             omits="DR from items or nonpermanent magic should not stack: the engine adds all DR mods"))
+
 
 def _level_scaled(name, stat_param, base, step, cap, sample_level=8, **extra):
     return dict(kind="activated",
@@ -223,6 +234,15 @@ for key in ("epic_feat|Epic Level Handbook|Epic Dodge", "feat|Complete_Adventure
 # ---------------------------------------------------------------- hand gaps
 # Rows read and judged not to convert, with the specific missing piece.
 G = {
+    "feat|Complete_Champion|EVIL DEVOTION": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
+    "feat|Complete_Champion|GOOD DEVOTION": "needs primitive: allied aura (DR to allies) and DR bypass ruling",
+    "feat|Complete_Mage|FEY SKIN": "needs primitive: DR bypass (cold iron; owner ruling pending)",
+    "feat|Complete_Mage|TOUGHENING TRANSMUTATION": "needs primitive: trigger on casting a spell",
+    "feat|Complete_Warrior|GREATER RESILIENCY": "needs primitive: raise an existing DR (bypass stacking; owner ruling pending)",
+    "feat|Dragon_Magic|DRACONIC ARMOR": "needs primitive: trigger on casting a spell",
+    "feat|Expanded_Psionics_Handbook|MENTAL RESISTANCE": "needs primitive: DR against psionic attacks only",
+    "feat|PHB2|TWO-WEAPON REND": "needs primitive: two-weapon fighting",
+    "feat|PHB2|WATER SPLITTING STONE": "needs primitive: DR bypass (owner ruling pending)",
     "feat|SRD 3.5|Improved Initiative": "needs primitive: initiative modifier",
     "feat|SRD 3.5|Toughness": "needs primitive: hit point modifier",
     "epic_feat|Epic Level Handbook|Epic Toughness": "needs primitive: hit point modifier",
@@ -239,7 +259,6 @@ G = {
     "feat|Complete_Champion|CHAOS DEVOTION": "needs primitive: bonus re-rolled each action",
     "feat|Complete_Champion|LUCK DEVOTION": "needs primitive: damage roll floor",
     "feat|Complete_Warrior|DIVINE VIGOR": "needs primitive: temporary hit points",
-    "feat|PHB2|DIVINE ARMOR": "needs primitive: damage reduction modifier",
     "feat|Complete_Adventurer|RAZING STRIKE": "needs primitive: dice-valued damage on every hit",
     "feat|Complete_Scoundrel|Dumb Luck": "needs primitive: natural-1 trigger",
     "feat|Complete_Scoundrel|Better Lucky than Good": "needs primitive: natural-1 trigger",
@@ -261,8 +280,7 @@ G = {
     "epic_feat|Epic Level Handbook|Bulwark of Defense": "needs primitive: defensive stance state",
     "epic_feat|Epic Level Handbook|Self-Concealment": "needs primitive: miss chance only while Dex-denied",
     "epic_feat|Epic Level Handbook|Fast Healing": "needs primitive: fast healing",
-    "epic_feat|Epic Level Handbook|Damage Reduction": "needs primitive: damage reduction modifier",
-    "feat|Complete_Warrior|Damage Reduction": "needs primitive: damage reduction modifier",
+    "epic_feat|Epic Level Handbook|Damage Reduction": "covered elsewhere (D35E)",
     "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance modifier",
     "epic_feat|Epic Level Handbook|Improved Spell Resistance": "needs primitive: spell resistance modifier",
 }

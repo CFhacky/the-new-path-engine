@@ -66,44 +66,46 @@ descriptions or OCR text with no usable mechanics.
 <!-- generated: python scripts/importers/codex_dnd35_spell.py --markdown -->
 | Family | Rows | Converted | Gap |
 |---|---:|---:|---:|
-| spell | 1772 | 74 | 1698 |
+| spell | 1755 | 81 | 1674 |
 | epic_spell | 64 | 0 | 64 |
 
 | Effect kind | Effects |
 |---|---:|
 | buff | 85 |
+| ray | 7 |
 | energy single | 7 |
 | energy burst | 6 |
 | energy cone | 5 |
 | heal | 5 |
-| ray | 5 |
+| summon | 4 |
 | debuff | 3 |
+| dot | 1 |
 
 | Gap | Rows |
 |---|---:|
-| no combat effect: utility | 183 |
+| no combat effect: utility | 188 |
 | casting time longer than a round | 154 |
-| no combat effect: divination | 88 |
-| needs primitive: summoned creature card | 72 |
+| no combat effect: divination | 89 |
 | source: casting time missing | 69 |
 | no combat effect: skill or ability check modifier | 59 |
 | needs primitive: compulsion | 53 |
-| needs primitive: wall (persistent area of effect) | 47 |
-| needs primitive: persistent area of effect | 46 |
+| needs primitive: wall (persistent area of effect) | 48 |
 | needs primitive: damage form outside the energy vocabulary | 46 |
 | needs primitive: epic spell effect | 39 |
-| needs primitive: ability damage | 36 |
-| needs primitive: dispel magic | 35 |
+| needs primitive: ability damage | 37 |
+| needs primitive: dispel magic | 36 |
+| needs primitive: teleport | 32 |
 | needs primitive: spell resistance grant | 31 |
-| needs primitive: teleport | 30 |
+| needs primitive: blinded condition | 30 |
 | needs primitive: polymorph | 29 |
-| needs primitive: blinded condition | 29 |
 | needs primitive: death effect | 29 |
 | needs primitive: ability score modifier | 25 |
 | needs primitive: creature-type restriction | 24 |
 | needs primitive: damage reduction | 22 |
 | epic seed spell: needs primitive: epic spell development | 20 |
 | needs primitive: fear conditions | 20 |
-| needs primitive: damage on later rounds | 20 |
 | needs primitive: illusion | 19 |
+| casting time: immediate action | 18 |
+| needs primitive: entangled or grappled condition | 17 |
+| needs primitive: healing another creature | 16 |
 <!-- end generated -->

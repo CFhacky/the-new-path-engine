@@ -426,7 +426,8 @@ def creature_record(row):
         if um:
             name = um[1]
             if um[3]:
-                usage = dict(type="recharge on roll", min_value=int(um[3]))
+                # "Recharge X-6" is read on a d6 (the 5e-database record's dice).
+                usage = dict(type="recharge on roll", dice="1d6", min_value=int(um[3]))
             elif um[4]:
                 usage = dict(type="per day", times=int(um[4]))
             else:

@@ -21,8 +21,19 @@ Spell table fields:
   dtype     engine damage kind or None (physical)
   max_yards fixed maximum range (missiles)
   mods      [(stat, value)] for buffs
-  cost      fixed energy for buffs
+  cost      fixed energy for buffs and resisted spells
+  resist    resisting attribute of a "resisted" spell (abilities.RESIST)
+  effects   [(stat, value)] modifiers a resisted spell puts on the subject;
+            with ``energy``, the value is per point of energy spent
   omitted   what the text states that the rule leaves out
+
+A "resisted" spell is a ``quick_contest`` (scripts/abilities.py) of the spell
+skill against the subject's attribute, by the Resisted Spells rule of GURPS
+Basic Set 3e (revised) p. 150-151: the caster's roll, a critical success
+working outright, then the subject's resistance roll, which resists when made
+by at least the caster's margin. The rule has no range penalty: a regular
+spell is at -1 per hex to a subject the caster cannot touch (p. 149), which
+the caller folds into ``skill``, as with weapon Accuracy.
 """
 
 import re
@@ -91,9 +102,32 @@ SPELLS = {
     "Shield": dict(kind="level_buff", stat="defense", levels=(1, 5), cost_per_level=2,
                    omitted=["1 minute duration taken as the whole encounter",
                             "half cost to maintain"]),
+    # Armor: adds to the subject's DR as armor DR does. "Cost: Twice the DR
+    # given", up to a DR bonus of 5: param ``level`` is the DR bonus, a
+    # ``dr`` modifier (abilities DR_MOD) for the encounter, like Shield.
+    "Armor": dict(kind="level_buff", stat="dr", levels=(1, 5), cost_per_level=2,
+                  omitted=["1 minute duration taken as the whole encounter",
+                           "half cost to maintain"]),
     "Reflexes": dict(kind="buff", cost=5, mods=[("defense", 1)],
                      omitted=["Combat Reflexes initiative, Fright Check and fast-draw bonuses",
                               "1 minute duration taken as the whole encounter"]),
+    # Grimoire (3e) p. 19: pain leaves the subject helpless; 1 minute,
+    # cost 8, cannot be maintained, no casting time (1 second). Helpless: the
+    # subject loses its turns and its active defenses (the ``skip`` modifier).
+    "Agonize": dict(kind="resisted", resist="ht", cost=8, effects=[("skip", 1)],
+                    omitted=["1 minute duration taken as the whole encounter",
+                             "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                             "the subject's Magic Resistance and Strong or Weak Will",
+                             "critical failure (backfire)"]),
+    # Magic (3e) p. 28: Move and Dodge each drop 1 per energy point spent;
+    # cost 1 to 4; 1 minute. Dodge is the hybrid
+    # ``dodge`` modifier; the engine has no Move modifier.
+    "Hinder": dict(kind="resisted", resist="ht", energy=(1, 4), effects=[("dodge", -1)],
+                   omitted=["Move reduced by 1 per point of energy (no Move modifier)",
+                            "1 minute duration taken as the whole encounter",
+                            "skill -1 per hex to a subject the caster cannot touch (fold into skill)",
+                            "the subject's Magic Resistance and Strong or Weak Will",
+                            "critical failure (backfire)"]),
 }
 
 # Spell rows the text rules out, by name: the gap tag says why.
@@ -123,8 +157,7 @@ SPELL_GAPS = {
     "Stop Bleeding": "needs primitive: bleeding",
     "Initiative": "source: acts on the caster's creations, no combat effect of its own",
     "Distant Blow": "needs primitive: multi-second casting (3 seconds)",
-    "Weapon Self": "needs primitive: quick contest against the subject's attribute (resisted spell)",
-    "Hardiness": "needs primitive: DR modifier",
+    "Hardiness": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
     "Block": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
     "Deathtouch": "needs primitive: damage that ignores PD and DR",
     "Explosive Fireball": "needs primitive: thrown missile with an area burst",
@@ -134,14 +167,13 @@ SPELL_GAPS = {
     "Light Jet": "needs primitive: blinding on a failed HT roll",
     "Sound Jet": "needs primitive: stun on a failed HT roll",
     "Thunderclap": "needs primitive: deafening on a failed HT roll",
-    "Armor": "needs primitive: DR modifier",
     "Missile Shield": "needs primitive: immunity to missiles",
     "Might": "needs primitive: GURPS attribute modifier (ST)",
     "Dexterity": "needs primitive: GURPS attribute modifier (DX)",
     "Vigor": "needs primitive: GURPS attribute modifier (HT)",
     "Resist Pain": "needs primitive: stun and shock immunity",
     "Shatter": "source: affects objects only",
-    "Curse-Missile": "needs primitive: thrown resisted spell (three rolls)",
+    "Curse-Missile": "needs primitive: missile carrying another spell (thrown before the resistance roll)",
     # Recovered-text rows of GURPS Magic (3e) the class/time fallback calls utility.
     "Wisdom": "needs primitive: GURPS attribute modifier (IQ)",
     "Alertness": "needs primitive: sense roll modifier",
@@ -260,6 +292,25 @@ SHIELDS = {
                                              "cold haze within 2 hexes"]),
 }
 
+# Worn armor whose fight numbers are the PD and DR the text states for the
+# whole wearer: PD as the hybrid ``defense`` modifier (as for SHIELDS), DR as
+# a ``dr`` modifier (abilities DR_MOD), both for the encounter. ``pd`` 0 is a
+# DR-only overlay.
+ARMOR = {
+    "Fishscale Mail": dict(pd=3, dr=8, omitted=["water breathing",
+                                                "loses DR out of saltwater (hours, outside the fight)"]),
+    "Mariner’s Mail": dict(pd=3, dr=6, omitted=["buoyancy", "dolphin summoning and Animal Empathy",
+                                                "loses its magic without daily saltwater"]),
+    "Macho Leathers": dict(pd=4, dr=5, omitted=["covers torso, arms and legs (no hit locations)",
+                                                "Resist Pain once per day", "reaction bonus",
+                                                "Overconfidence quirk"]),
+    "Shabby Armor": dict(pd=4, dr=7, omitted=["half weight", "illusion of shabbiness"]),
+    "Hippolyta’s Girdle": dict(pd=3, dr=9, omitted=["Charisma and Leadership-15",
+                                                    "reactions of men at -2"]),
+    "Shimmering Surcoat": dict(pd=0, dr=4, omitted=["worn over chain or lighter armor",
+                                                    "Blur castable at 15 for normal energy"]),
+}
+
 # Items that cast a translated spell (see SPELLS) at a stated skill.
 CASTS = {
     "Sun Staff": dict(spell="Fireball", skill=16,
@@ -279,14 +330,14 @@ ITEM_GAPS = {
     "The Mangier": "needs primitive: damage that ignores armor",
     "Bomb-Prodd": "needs primitive: thrown missile with an area burst",
     "Gremlin Gems": "needs primitive: thrown missile with an area burst",
-    "Animate Armor": "needs primitive: DR modifier",
-    "Demon Armor": "needs primitive: DR modifier",
-    "Equestrian Armor": "needs primitive: DR modifier",
-    "Evasive Armor": "needs primitive: DR modifier",
-    "Sun King's Armor": "needs primitive: DR modifier",
-    "Scabbard": "needs primitive: DR modifier",
-    "Dragonhide": "needs primitive: DR modifier",
-    "Elven Silversilk": "needs primitive: DR modifier",
+    "Animate Armor": "needs primitive: animated servant (Golem)",
+    "Demon Armor": "needs primitive: GURPS attribute modifier (ST, HT)",
+    "Equestrian Armor": "needs primitive: GURPS attribute modifier (ST, HT, DX)",
+    "Evasive Armor": "needs primitive: DR against one damage type (chainmail vs. impaling)",
+    "Sun King's Armor": "needs primitive: GURPS attribute modifier (ST)",
+    "Scabbard": "source: component spells only (PD and DR not stated)",
+    "Dragonhide": "source: PD and DR set by the source dragon's age",
+    "Elven Silversilk": "needs primitive: DR against one damage type (chainmail vs. impaling)",
     "Satyr's Feet": "needs primitive: GURPS attribute modifier (DX)",
     "Brawler's Gauntlets": "needs primitive: GURPS attribute modifier (ST)",
     "Gawain's Belt": "needs primitive: GURPS attribute modifier (ST, HT)",
@@ -303,31 +354,25 @@ ITEM_GAPS = {
     "Tickling Whip": "needs primitive: entangle (Knots, Tickle)",
     "Swashbuckler’s Boots": "needs primitive: per-weapon modifier (kick)",
     "Bowsword": "source: Accuracy and Puissance not quantified",
-    "Tortoise Shell": "needs primitive: DR modifier",
+    "Tortoise Shell": "needs primitive: PD bonus capped at a maximum",
     "Cruel Cesti": "needs primitive: GURPS attribute modifier (ST)",
     "Bearclaw Cesti": "needs primitive: GURPS attribute modifier (ST)",
     "Heddsmann's Axe": "needs primitive: GURPS attribute modifier (DX, ST)",
     "Magical Masks": "source: three different masks in one entry",
-    # Recovered-text rows of Magic Items 2 and 3 (3e). Armor and helms give PD
-    # with DR; the engine has no DR modifier (as gcs_gurps treats GCS armor).
-    "Armor of the Grand Caliph": "needs primitive: DR modifier",
-    "Fishscale Mail": "needs primitive: DR modifier",
-    "Macho Leathers": "needs primitive: DR modifier",
-    "Mariner’s Mail": "needs primitive: DR modifier",
-    "Nimble Plate": "needs primitive: DR modifier",
-    "Rainbow Chainmail": "needs primitive: DR modifier",
-    "Rubber Armor": "needs primitive: DR modifier",
-    "Shabby Armor": "needs primitive: DR modifier",
-    "Strombolt’s Armor": "needs primitive: DR modifier",
-    "Helm of Awareness": "needs primitive: DR modifier",
-    "Helm of Command": "needs primitive: DR modifier",
-    "Helm of Fortitude": "needs primitive: DR modifier",
-    "Medusa Helm": "needs primitive: DR modifier",
-    "Wondrous Waterhelm": "needs primitive: DR modifier",
-    "Ogre’s Shoulders": "needs primitive: DR modifier",
-    "Hippolyta’s Girdle": "needs primitive: DR modifier",
-    "Chainmail Bikini": "needs primitive: DR modifier",
-    "Shimmering Surcoat": "needs primitive: DR modifier",
+    # Recovered-text rows of Magic Items 2 and 3 (3e): armor and helms whose PD
+    # and DR come with more than ARMOR converts.
+    "Armor of the Grand Caliph": "needs primitive: energy resistance (fire and heat)",
+    "Nimble Plate": "needs primitive: GURPS attribute modifier (DX)",
+    "Rainbow Chainmail": "needs primitive: DR against one damage type (chainmail vs. impaling)",
+    "Rubber Armor": "needs primitive: attack rebound (swinging attacks turned on the attacker)",
+    "Strombolt’s Armor": "needs primitive: GURPS attribute modifier (ST, HT)",
+    "Helm of Awareness": "needs primitive: hit-location DR (head)",
+    "Helm of Command": "needs primitive: hit-location DR (head)",
+    "Helm of Fortitude": "needs primitive: hit-location DR (head)",
+    "Medusa Helm": "needs primitive: hit-location DR (head)",
+    "Wondrous Waterhelm": "needs primitive: hit-location DR (head)",
+    "Ogre’s Shoulders": "needs primitive: GURPS attribute modifier (ST)",
+    "Chainmail Bikini": "source: protection given as chainmail (PD and DR not stated)",
     "Watch Spider": "needs primitive: animated servant (Golem)",
     "Animate Furniture": "needs primitive: animated servant (Golem)",
     "Relentless Pursuer": "needs primitive: animated servant (Golem)",
@@ -346,7 +391,7 @@ ITEM_GAPS = {
     "Staff of Cursing": "needs primitive: multi-second casting (Curse)",
     "Explosive Arrows": "needs primitive: explosion (damage in adjacent hexes)",
     "One-Stroke Axe": "source: damage applies to plants only",
-    "Peacemaker’s Staff": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+    "Peacemaker’s Staff": "needs primitive: forced Pacifism over an area (Contest of Wills)",
     "Centaur’s Bow": "needs primitive: mounted-combat modifiers",
     "Swashbuckler’s Cloak": "needs primitive: skill modifier",
     "Juggling Gloves": "needs primitive: skill modifier",
@@ -369,7 +414,7 @@ def spell_gap(name, fields):
     if klass == "blocking":
         return "needs primitive: blocking spell (single-attack defense behind a spell roll)"
     if "resist" in resist:
-        return "needs primitive: quick contest against the subject's attribute (resisted spell)"
+        return resisted_gap(name, f)
     if "area" in klass or "area" in resist:
         return "needs primitive: persistent area of effect"
     if any(w in time for w in ("minute", "hour")) or (
@@ -380,6 +425,103 @@ def spell_gap(name, fields):
         return "needs primitive: multi-second casting (" + (
             plain[1] if plain else "scaled or variable time") + ")"
     return "source: no combat rule in the text (utility spell)"
+
+
+# Resisted spells: the quick contest is in the engine; what each row still
+# needs, for the rows the header alone does not settle (see resisted_gap).
+STUN = "needs primitive: GURPS stun (a roll each turn to recover)"
+CONTROL = "needs primitive: control of the subject's actions by the caster"
+RESISTED_GAPS = {
+    "Stun": STUN,
+    "Mental Stun": STUN,
+    "Enslave": CONTROL,
+    "Bird Control": CONTROL,
+    "Fish Control": CONTROL,
+    "Insect Control": CONTROL,
+    "Mammal Control": CONTROL,
+    "Mollusk Control": CONTROL,
+    "Reptile Control": CONTROL,
+    "Hybrid Control": CONTROL,
+    "Plant Control": CONTROL,
+    "Clumsiness": "needs primitive: GURPS attribute modifier (DX)",
+    "Fatigue": "needs primitive: GURPS attribute modifier (ST)",
+    "Foolishness": "needs primitive: GURPS attribute modifier (IQ)",
+    "Frailty": "needs primitive: GURPS attribute modifier (HT)",
+    "Itch": "needs primitive: GURPS attribute modifier (DX)",
+    "Weaken Will": "needs primitive: Will modifier against spells",
+    "Weaken Blood": "needs primitive: bleeding",
+    "Rooted Feet": "needs primitive: resistance roll each turn to break free",
+    "Spasm": "needs primitive: forced weapon drop (no disarm contest)",
+    "Tanglefoot": "needs primitive: knockdown without a trip contest",
+    "Roundabout": "needs primitive: facing and a Body Sense roll to act",
+    "Total Paralysis": "needs primitive: touch attack delivering a spell (-5 to touch the head)",
+    "Paralyze Limb": "needs primitive: crippled limb",
+    "Wither Limb": "needs primitive: crippled limb",
+    "Sensitize": "needs primitive: Low Pain Threshold (shock penalties)",
+    "Teleport Other": "needs primitive: teleport another creature",
+    "Apportation": "needs primitive: telekinetic movement of the subject",
+    "Poltergeist": "needs primitive: subject hurled as a missile at another target",
+    "Enthrall": "needs primitive: area of listeners (Special spell)",
+    "Garble": "needs primitive: speech loss (spell casting without words)",
+    "Malfunction/TL": "source: affects machines only",
+    "Glitch/TL": "source: affects machines only",
+    "Dull Eyes": "needs primitive: sense roll modifier",
+    "Dull Ears": "needs primitive: sense roll modifier",
+    "Dull Nose": "needs primitive: sense roll modifier",
+    "Dullness": "needs primitive: sense roll modifier",
+    "Vexation": "source: reaction rolls only (no combat effect)",
+    "Glib Tongue": "source: reaction rolls only (no combat effect)",
+    "Compel Lie": "source: no combat rule in the text (utility spell)",
+    "False Tracks": "source: no combat rule in the text (utility spell)",
+    "Imitate Voice": "source: no combat rule in the text (utility spell)",
+    "Perfume": "source: no combat rule in the text (utility spell)",
+    "Remove Reflection": "source: no combat rule in the text (utility spell)",
+    "Remove Shadow": "source: no combat rule in the text (utility spell)",
+    "Slide": "source: no combat rule in the text (utility spell)",
+}
+ATTRIBUTE = re.compile(r"resisted by (st|dx|iq|ht)\s*(?:[+-]\s*\d+)?$")
+BY_SPELL = re.compile(r"\bspells?\b|magelock|hide path|\bthe gate\b")
+
+
+def resisted_gap(name, fields):
+    """What a resisted spell row still needs now that the quick contest of
+    skill against the subject's attribute is in the engine: the named gaps
+    above, else the header's resistance, class, casting time or duration."""
+    if name in RESISTED_GAPS:
+        return RESISTED_GAPS[name]
+    if name in SPELLS:
+        return "source: converted from the hand translation (codex_gurps3e), not this parser"
+    f = fields or {}
+    klass = (f.get("spell_class") or "").casefold()
+    resist = (f.get("resist") or "").strip().rstrip(".").casefold()
+    time = (f.get("time_to_cast") or "").casefold()
+    duration = (f.get("duration") or "").strip().casefold()
+    # "Resists any information spells" (Scryguard, Scrywall) is a spell that
+    # resists others, not an information spell: test it first.
+    if resist.startswith("resists"):
+        return "source: the spell resists other spells (no contest against the subject)"
+    if "information" in resist:
+        return "source: information spell (no combat effect)"
+    if not ATTRIBUTE.search(resist):
+        if "special" in resist or "automatic" in resist:
+            return "source: resistance described only in the text (special resistance)"
+        if BY_SPELL.search(resist):
+            return "needs primitive: resistance by another spell's skill"
+        if re.search(r"\bor\b|\+|/", resist):
+            return "needs primitive: resistance by a choice or sum of attributes"
+        return "source: resisting attribute not named"
+    if "area" in klass or "area" in resist:
+        return "needs primitive: persistent area of effect"
+    if any(w in time for w in ("minute", "hour")) or (
+            "second" in time and not time.startswith("1 ")):
+        plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)
+        return "needs primitive: multi-second casting (" + (
+            plain[1] if plain else "scaled or variable time") + ")"
+    if klass != "regular":
+        return "source: " + (klass or "unknown") + " class resisted spell (effect only in the text)"
+    if re.fullmatch(r"\d+ seconds?\.?", duration):
+        return "needs primitive: duration in seconds (no GURPS second to engine turn mapping)"
+    return "source: resisted spell effect only in the description (no hand translation)"
 
 
 def item_gap(name):

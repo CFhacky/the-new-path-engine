@@ -120,12 +120,12 @@ def _codex(family):
 | needs primitive: bull rush, overrun, grapple or sunder | 11 |
 | needs primitive: temporary damage reduction | 11 |
 | needs primitive: negative levels | 10 |
-| needs primitive: damage that repeats each round | 9 |
 | needs primitive: boost that adds damage or effects to later attacks this turn | 8 |
 | needs primitive: reroll or fixed result for attacks and checks | 8 |
 | needs primitive: area of continuing damage (walls, zones) | 7 |
 | needs primitive: one saving throw gating several modifiers | 7 |
 | source: the row's text is incomplete for the mechanic | 7 |
+| needs primitive: healing that repeats each round | 6 |
 | needs primitive: incorporeal or total concealment | 6 |
 | needs primitive: object or item effects | 5 |
 | needs primitive: redirect an attack to another creature | 5 |
@@ -138,6 +138,7 @@ def _codex(family):
 | needs primitive: size change | 4 |
 | needs primitive: a check against the target's AC | 3 |
 | needs primitive: ability score change | 3 |
+| needs primitive: damage over time on every creature in an area | 3 |
 | needs primitive: extra action or feat granted for a turn | 3 |
 | needs primitive: grant spell or power resistance | 3 |
 | needs primitive: initiative change | 3 |
