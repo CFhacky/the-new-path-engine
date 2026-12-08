@@ -39,9 +39,12 @@ import combat_log  # noqa: E402
 import conversion  # noqa: E402
 import d35e_import  # noqa: E402
 from importers import codex_gurps4  # noqa: E402
+from importers import recovered_gurps  # noqa: E402
 from importers import codex_dnd35_subsystems  # noqa: E402
 from importers import codex_gurps3e  # noqa: E402
+from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
+from importers import codex_recovered_other  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -120,7 +123,8 @@ def d35e_sheet(pack, name):
 
 def print_d35e_notes():
     for name, notes in sorted(D35E_NOTES.items()):
-        print(f"D35E {name}: " + "; ".join(notes))
+        prefix = "" if name.startswith("Codex ") else "D35E "
+        print(f"{prefix}{name}: " + "; ".join(notes))
 
 
 def names():
@@ -157,6 +161,12 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = found
         D35E_NOTES["GURPS 4e " + report["card"]["name"]] = notes
+        return report, actor
+    found = recovered_gurps.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["GURPS " + report["card"]["name"]] = notes
+        return report, actor
     # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
     # vestige fights as codex-<name> on the hobgoblin warrior control.
     found = codex_dnd35_subsystems.fight_sheet(name)
@@ -169,11 +179,21 @@ def sheet(name, pit_cards):
         report, actor, notes = found
         D35E_NOTES["GURPS 3e " + report["card"]["name"]] = notes
         return report, actor
+    found = codex_dnd35_creature.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["Codex " + report["card"]["name"]] = notes
+        return report, actor
     found = codex_other_editions.fighter(name)
     if found:
         return found
+    found = codex_recovered_other.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["Codex " + report["card"]["name"]] = notes
+        return report, actor
     raise SystemExit(f"unknown fighter {name!r}; try: {', '.join(names())} "
-                     "or any D35E or GURPS 4e Codex creature (python fight.py --list)")
+                     "or any D35E or Codex creature (python fight.py --list)")
 
 
 def teams(fighters):
@@ -317,8 +337,12 @@ def main(argv=None):
         print(f"\nCodex 3.5 subsystems ({len(codex)}): " + ", ".join(codex))
         g3 = sorted(codex_gurps3e.creature_names())
         print(f"\nGURPS 3e creatures ({len(g3)}): " + ", ".join(g3))
+        cx = sorted(codex_dnd35_creature.creature_names())
+        print(f"\nCodex 3.5 creatures ({len(cx)}): " + ", ".join(cx))
         codex5e = sorted(codex_other_editions.fighter_names())
         print(f"\n5e Codex creatures ({len(codex5e)}): " + ", ".join(codex5e))
+        rec = sorted(codex_recovered_other.creature_names())
+        print(f"\nCodex AD&D 2e monsters and Warhammer units ({len(rec)}): " + ", ".join(rec))
         return 0
     side_a, side_b = teams([x.lower() for x in args.fighters])
     title = " and ".join(side_a) + " vs " + " and ".join(side_b)

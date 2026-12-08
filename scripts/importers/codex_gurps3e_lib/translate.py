@@ -25,6 +25,8 @@ Spell table fields:
   omitted   what the text states that the rule leaves out
 """
 
+import re
+
 SPELLS = {
     # Grimoire (3e). Touch spells: "Caster must touch the subject"; damage
     # per point of energy, cost 1 to 3, no casting time (1 second).
@@ -140,6 +142,19 @@ SPELL_GAPS = {
     "Resist Pain": "needs primitive: stun and shock immunity",
     "Shatter": "source: affects objects only",
     "Curse-Missile": "needs primitive: thrown resisted spell (three rolls)",
+    # Recovered-text rows of GURPS Magic (3e) the class/time fallback calls utility.
+    "Wisdom": "needs primitive: GURPS attribute modifier (IQ)",
+    "Alertness": "needs primitive: sense roll modifier",
+    "Reverse Missiles": "needs primitive: missile reflection",
+    "Winged Knife": "source: damage and energy depend on the thrown weapon",
+    "Disintegrate": "source: affects objects only",
+    "Lend Health": "needs primitive: healing that expires",
+    "Lend Strength": "needs primitive: fatigue restored to another subject",
+    "Share Strength": "needs primitive: fatigue shared with another caster",
+    "Recover Strength": "source: affects resting recovery only (outside the fight)",
+    "Resist Fire": "needs primitive: granted damage-kind immunity",
+    "Resist Cold": "needs primitive: granted damage-kind immunity",
+    "Instant Regeneration": "needs primitive: limb regrowth",
 }
 
 # GURPS 3e magic weapons: the base weapon the text names (its damage from the
@@ -201,12 +216,56 @@ WEAPONS = {
                          omitted=["invisible blade: defenders at -1 to -3"]),
     "Angelic Alliance": dict(base="Greatsword", puissance=2, accuracy=2,
                              omitted=["other enchantments the text leaves unknown"]),
+    # Recovered-text rows of Magic Items 2 and 3 (3e): a named base weapon with a
+    # stated Accuracy and/or Puissance.
+    "Bloodstlaker": dict(base="Thrusting Broadsword", puissance=0, accuracy=1,
+                         omitted=["fatigue drain on a hit (needs primitive: fatigue damage)"]),
+    "Deathknell": dict(base="Shortsword", puissance=0, accuracy=1,
+                       omitted=["wounds bleed (needs primitive: bleeding)"]),
+    "Gloom": dict(base="Thrusting Broadsword", puissance=0, accuracy=3,
+                  omitted=["darkness on adjacent hexes (needs primitive: area effect)"]),
+    "Infamy": dict(base="Broadsword", puissance=0, accuracy=1,
+                   omitted=["Shatterproof", "reputation modifier"]),
+    "Damnable Dagger": dict(base="Dagger", puissance=2,
+                            omitted=["possessing spirit (Contest of Wills, outside the fight)"]),
+    "Assassin's Knives": dict(base="Large Knife", usage="Thrown", puissance=3,
+                              omitted=["invisible and silent in flight",
+                                       "returns after one hour", "melee use at -1"]),
+    # Weapons whose damage the text states as thrust/swing plus adds
+    # ("modes", GCS damage fields) instead of naming a Basic Set weapon. The
+    # damage is GCS thrust/swing arithmetic at the wielder's ST, as for WEAPONS.
+    "Ogre Club": dict(modes=[dict(usage="Swung", st="sw", base="4", type="cr", strength="15")],
+                      puissance=0,
+                      omitted=["6 extra fatigue points", "Shatterproof and fire immunity",
+                               "breaks weapons as a 25 lb. weapon"]),
+    "Mountaineer’s Pole": dict(modes=[dict(usage="Swung", st="sw", base="1", type="imp"),
+                                      dict(usage="Thrust", st="thr", base="2", type="imp")],
+                               puissance=0,
+                               omitted=["unbalanced; Halberd-3 or Polearm-2 skill (fold into attack)"]),
+    "Diamond Nails": dict(modes=[dict(usage="Swung", st="sw", base="2", type="cut", reach="C")],
+                          puissance=0),
+    "Bishop's Smiter": dict(modes=[dict(usage="Swung", st="sw", base="3", type="cr", reach="2"),
+                                   dict(usage="Thrust", st="thr", base="-1", type="cr", reach="2")],
+                            puissance=0,
+                            omitted=["one turn to ready after a swing",
+                                     "strikes first against a sensed attack"]),
+}
+
+# Shields whose only fight number is the PD they give. GURPS 3e PD adds to
+# every active defense: the hybrid ``defense`` modifier, as for the Shield
+# spell above, held for the whole encounter.
+SHIELDS = {
+    "Chainlash Shield": dict(pd=3, omitted=["entangles a blocked weapon (Contest of Skills)"]),
+    "Salamander Shield": dict(pd=2, omitted=["blocked weapons may shatter (roll per block)",
+                                             "cold haze within 2 hexes"]),
 }
 
 # Items that cast a translated spell (see SPELLS) at a stated skill.
 CASTS = {
     "Sun Staff": dict(spell="Fireball", skill=16,
                       omitted=["immunity to heat, fire and light attacks", "+2 to light spells"]),
+    "Kahlder's Staff": dict(spell="Minor Healing", skill=16,
+                            omitted=["Hinder, Haste and Levitate at 16", "glass made passable"]),
 }
 
 ITEM_GAPS = {
@@ -249,6 +308,48 @@ ITEM_GAPS = {
     "Bearclaw Cesti": "needs primitive: GURPS attribute modifier (ST)",
     "Heddsmann's Axe": "needs primitive: GURPS attribute modifier (DX, ST)",
     "Magical Masks": "source: three different masks in one entry",
+    # Recovered-text rows of Magic Items 2 and 3 (3e). Armor and helms give PD
+    # with DR; the engine has no DR modifier (as gcs_gurps treats GCS armor).
+    "Armor of the Grand Caliph": "needs primitive: DR modifier",
+    "Fishscale Mail": "needs primitive: DR modifier",
+    "Macho Leathers": "needs primitive: DR modifier",
+    "Mariner’s Mail": "needs primitive: DR modifier",
+    "Nimble Plate": "needs primitive: DR modifier",
+    "Rainbow Chainmail": "needs primitive: DR modifier",
+    "Rubber Armor": "needs primitive: DR modifier",
+    "Shabby Armor": "needs primitive: DR modifier",
+    "Strombolt’s Armor": "needs primitive: DR modifier",
+    "Helm of Awareness": "needs primitive: DR modifier",
+    "Helm of Command": "needs primitive: DR modifier",
+    "Helm of Fortitude": "needs primitive: DR modifier",
+    "Medusa Helm": "needs primitive: DR modifier",
+    "Wondrous Waterhelm": "needs primitive: DR modifier",
+    "Ogre’s Shoulders": "needs primitive: DR modifier",
+    "Hippolyta’s Girdle": "needs primitive: DR modifier",
+    "Chainmail Bikini": "needs primitive: DR modifier",
+    "Shimmering Surcoat": "needs primitive: DR modifier",
+    "Watch Spider": "needs primitive: animated servant (Golem)",
+    "Animate Furniture": "needs primitive: animated servant (Golem)",
+    "Relentless Pursuer": "needs primitive: animated servant (Golem)",
+    "Rolling Hill": "needs primitive: animated servant (Golem)",
+    "Glass Turtle": "needs primitive: animated servant (Golem)",
+    "Superior Sledgehammer": "needs primitive: animated servant (Golem)",
+    "Flame-Servant’s Urn": "needs primitive: animated servant (Golem)",
+    "Octopus Harness": "needs primitive: animated servant (Golem)",
+    "Tireless Excavator": "needs primitive: animated servant (Golem)",
+    "Happy Hammer": "source: does not attack living beings",
+    "Dancing Shield": "needs primitive: animated defender (independent blocks)",
+    "Productive Ice Pick": "needs primitive: damage rider conditional on penetrating DR",
+    "Quantrill's Pistol": "source: base firearm not in the GCS Basic Set records",
+    "Orcbalm": "source: healing amount not stated (energy of the Major Healing effect)",
+    "Cesti of Giant Fists": "needs primitive: doubled swing damage",
+    "Staff of Cursing": "needs primitive: multi-second casting (Curse)",
+    "Explosive Arrows": "needs primitive: explosion (damage in adjacent hexes)",
+    "One-Stroke Axe": "source: damage applies to plants only",
+    "Peacemaker’s Staff": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+    "Centaur’s Bow": "needs primitive: mounted-combat modifiers",
+    "Swashbuckler’s Cloak": "needs primitive: skill modifier",
+    "Juggling Gloves": "needs primitive: skill modifier",
 }
 
 
@@ -273,7 +374,11 @@ def spell_gap(name, fields):
         return "needs primitive: persistent area of effect"
     if any(w in time for w in ("minute", "hour")) or (
             "second" in time and not time.startswith("1 ")):
-        return "needs primitive: multi-second casting (" + time.rstrip(".") + ")"
+        # Only a plain "<n> <unit>" casting time goes into the tag; any longer
+        # field (a scaled time or a note) is book text and stays out of Git.
+        plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)
+        return "needs primitive: multi-second casting (" + (
+            plain[1] if plain else "scaled or variable time") + ")"
     return "source: no combat rule in the text (utility spell)"
 
 

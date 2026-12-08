@@ -52,8 +52,9 @@ class Tables(unittest.TestCase):
             self.assertLessEqual(set(e), allowed, k)
         for k, e in rules.items():
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", k)
-            self.assertLessEqual(set(e), {"sha256", "gap", "spell", "weapon", "casts", "params"}, k)
-            self.assertTrue(("gap" in e) != ("spell" in e or "weapon" in e or "casts" in e), k)
+            self.assertLessEqual(set(e), {"sha256", "gap", "spell", "weapon", "casts", "defense",
+                                          "params"}, k)
+            self.assertTrue(("gap" in e) != bool({"spell", "weapon", "casts", "defense"} & set(e)), k)
 
     @unittest.skipUnless(HAVE_EXPORT, "private Codex export not on this machine")
     def test_receipts_match_the_export(self):
@@ -172,12 +173,38 @@ class Conversion(unittest.TestCase):
         self.assertEqual(rules["Titan"]["effects"][0]["dice"], "2d6")  # ST 15 sw 2d+1, +3, +3
         self.assertIn("Accuracy +3 to weapon skill (fold into attack)", rec["omitted"])
 
+    def test_stated_damage_weapon_shield_and_staff(self):
+        # Recovered-text Magic Items rows: damage stated as swing + adds, a
+        # shield's PD, and an item casting a translated spell at a fixed skill.
+        rules, rec = g.compile_item("Ogre Club", st=12, attack=6)
+        self.assertEqual(rules["Ogre Club"]["effects"],
+                         [dict(op="profile", accuracy=6, dice="1d6", bonus=6)])  # sw 1d+2, +4
+        self.assertEqual(rec["base"], dict(stated="damage stated in the item text"))
+        rules, _ = g.compile_item("Bishop's Smiter", st=12, attack=6, usage="Thrust")
+        self.assertEqual(rules["Bishop's Smiter"]["effects"][0]["dice"], "1d6")
+        self.assertEqual(rules["Bishop's Smiter"]["effects"][0]["bonus"], -2)  # thr 1d-1, -1
+        rules, _ = g.compile_item("Assassin's Knives", st=10, attack=6)
+        effect = rules["Assassin's Knives"]["effects"][0]
+        self.assertEqual((effect["dice"], effect["bonus"], effect["ranged"]), ("1d6", 1, True))
+        rules, rec = g.compile_item("Chainlash Shield")
+        self.assertEqual(rules["Chainlash Shield"], dict(time="initial", effects=[dict(
+            op="mod", stat="defense", value=3, until="encounter", group="g3.chainlash-shield.pd")]))
+        self.assertEqual(rec["pd"], 3)
+        rules, _ = g.compile_item("Kahlder's Staff", energy=2)
+        rule = rules["Kahlder's Staff: Minor Healing"]
+        self.assertEqual((rule["fatigue"], rule["effects"][0]["skill"]), (2, 16))
+        self.assertEqual(rule["effects"][0]["effects"], [dict(op="heal", value=2)])
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
         self.assertIn("resisted spell", ctx.exception.tag)
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Grimoire (3e)", "Concussion"),
                          "needs primitive: thrown missile with an area burst")
+        self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 2 (3e)",
+                                     "Fishscale Mail"), "needs primitive: DR modifier")
+        self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Wisdom"),
+                         "needs primitive: GURPS attribute modifier (IQ)")
 
     def test_plugin_contract(self):
         self.assertTrue(g.codex_converted("gurps 3e", "gurps3e_creature", "GURPS Bestiary (3e)", "Wolf"))
@@ -237,7 +264,8 @@ class KernelParity(unittest.TestCase):
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
                 report = characters.compile_files([tmp])
                 self.assertTrue(report["ready"], (x["name"], report["errors"]))
-                plan = {"main": "G3 " + label}
+                passive = rule["time"] == "initial"
+                plan = {} if passive else {"main": "G3 " + label}
                 for seed in range(3):
                     with self.subTest(row=x["name"], seed=seed):
                         state = r.start(
@@ -252,7 +280,9 @@ class KernelParity(unittest.TestCase):
                         for u in state["units"]:
                             u["native"]["hp"] = 60
                         log = same_turn(self, self.exe, state, plan)
-                        self.assertTrue(any(e.get("ability") == plan["main"] for e in log["events"]))
+                        if not passive:
+                            self.assertTrue(any(e.get("ability") == plan["main"]
+                                                for e in log["events"]))
                 kinds[x["kind"]] += 1
                 inner = rule["effects"][0]
                 inner = inner["effects"][0] if inner["op"] == "native_check" else inner

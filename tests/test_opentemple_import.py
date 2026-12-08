@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests")]
 
+import abilities as a_  # noqa: E402
 import characters  # noqa: E402
 import combat_spells  # noqa: E402
 import d35e_import  # noqa: E402
@@ -18,6 +19,7 @@ import kernel_bridge as bridge  # noqa: E402
 import opentemple_import as ot  # noqa: E402
 import roster as r  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
+from test_native_turn import refusal  # noqa: E402
 
 CONTROLS = ROOT / "examples" / "characters" / "controls"
 
@@ -128,8 +130,12 @@ class Parsing(unittest.TestCase):
     def test_touch_gated_reflex_damage_is_refused(self):
         """Sunbeam's 4d6 Reflex half lands only on a touch hit."""
         with self.assertRaises(ot.Unsupported) as cm:
-            ot.analyse(ot.rule_key("Sunbeam"))
+            ot.compile_spell("Sunbeam", 15, spell_level=7, concentration=5,
+                             cost={"slot1": 1}, dc=20)
         self.assertEqual(cm.exception.tag, "touch attack with a saving throw")
+        # Each creature-type arm (undead, plant, ooze, other) hits the same gap.
+        plans = ot.analyse(ot.rule_key("Sunbeam"))["plans"]
+        self.assertTrue(all(isinstance(plan, ot.Unsupported) for _, plan in plans))
 
     def test_cosmetic_handlers_are_not_gaps(self):
         """sp-Shield's TakingDamage callback only spawns a particle effect."""
@@ -248,6 +254,20 @@ class Conversion(unittest.TestCase):
         self.assertEqual(ours["effects"], theirs["effects"])
 
 
+# Creature types for the type-filtered spells (migration/CREATURE_TYPES.md).
+# The hobgoblin is "Medium Humanoid (Goblinoid)" (MM1 p.154, the control
+# sheet's source); the evoker is a constructed human. On odd seeds the target
+# is an undead fixture so the undead-only and by_type branches run too.
+EVOKER_TYPE = {"type": "humanoid", "subtypes": ["human"]}
+HOB_TYPE = {"type": "humanoid", "subtypes": ["goblinoid"]}
+UNDEAD_FIXTURE = {"type": "undead", "subtypes": []}
+
+
+def set_types(state, seed):
+    state["sheets"][0]["card"]["type"] = dict(EVOKER_TYPE)
+    state["sheets"][1]["card"]["type"] = dict(UNDEAD_FIXTURE if seed % 2 else HOB_TYPE)
+
+
 def duel(sheet, seed):
     report = characters.compile_files([sheet])
     assert report["ready"], report["errors"]
@@ -264,6 +284,7 @@ def duel(sheet, seed):
     for u in state["units"]:
         u["native"]["hp"] = 60
     state["units"][0]["native"]["hp"] = 6
+    set_types(state, seed)
     return state
 
 
@@ -299,6 +320,21 @@ class KernelParity(unittest.TestCase):
                 sheet = copy.deepcopy(base)
                 sheet["abilities"][label] = {"opentemple": item["name"], "params": item["params"]}
                 tmp.write_text(json.dumps(sheet), encoding="utf8")
+                if any(e.get("op") == "mod" and e["stat"].removesuffix("_set") in a_.ABILITIES
+                       for e in item["rule"]["effects"]):
+                    # The control sheets carry no base scores: both engines refuse,
+                    # never default (tests/test_ability_scores.py plays scores on
+                    # bestiary cards).
+                    with self.subTest(spell=item["name"]):
+                        state = duel(tmp, 0)
+                        state["tape"], state["cursor"] = [], 0
+                        ref = refusal(r.step, copy.deepcopy(state), {"main": label})
+                        with bridge.native(self.exe, "replay"):
+                            kern = refusal(bridge.turn, copy.deepcopy(state), {"main": label})
+                        self.assertEqual(ref, ("missing base score", True))
+                        self.assertEqual(kern, ref)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(spell=item["name"], seed=seed):
                         log = self.same_turn(duel(tmp, seed), {"main": label})
@@ -327,6 +363,15 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([p]) for p in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], report["errors"])
+                if any(e.get("op") == "mod" and e["stat"].removesuffix("_set") in a_.ABILITIES
+                       for e in item["rule"]["effects"]):
+                    # No base scores on the control sheets: refused, never defaulted.
+                    with self.subTest(condition=item["name"]),                             self.assertRaisesRegex(ValueError, "missing base score"):
+                        r.start(copy.deepcopy(reports),
+                                [dict(id="Evoker", team="a", position=[0, 0, 0]),
+                                 dict(id="Hob", team="b", position=[5, 0, 0])], 0, scoped=True)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(condition=item["name"], seed=seed):
                         state = r.start(

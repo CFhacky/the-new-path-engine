@@ -442,13 +442,14 @@ def start(reports, actors, seed=0, scoped=False, zones=None, opening="declared")
         for j, y in enumerate(actors):
             if y["team"] != x["team"]:
                 cli.check_pair([reports[i], reports[j]], scoped)
+    bonus = [a.initiative(x, u) for x, u in zip(reports, units)]
     rng = random.Random(f"{seed}/initiative")
     rolls = [rng.randint(1, 20) for _ in actors]
     order = sorted(
         range(n),
         key=lambda i: (
-            rolls[i] + reports[i]["card"]["initiative"],
-            reports[i]["card"]["initiative"],
+            rolls[i] + bonus[i],
+            bonus[i],
             rng.random(),
         ),
         reverse=True,
@@ -514,9 +515,10 @@ class Turn(a.Turn):
             spell = self.people[i]["spells"][record["rule"]]
             for damage in vars(self.d[i]).pop("watch", []):
                 dc = 10 + damage + spell["level"]
-                total = self.die(20) + spell["concentration"]
-                self.events.append(dict(actor=i, concentration=total, dc=dc,
-                                        interrupted=record["rule"]))
+                skill_mod = self.skill_mod(i, "concentration")
+                total = self.die(20) + spell["concentration"] + skill_mod
+                event = dict(actor=i, concentration=total, dc=dc, interrupted=record["rule"])
+                self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
                 if total < dc:
                     record["state"] = "failed"
                     self.events.append(dict(actor=i, summon_failed=key, reason="concentration"))
@@ -697,7 +699,10 @@ class Turn(a.Turn):
             move_silently = None
             if kind != "combat":
                 face = self.die(20)
-                move_silently = dict(face=face, bonus=ms_bonus, total=face + ms_bonus)
+                ms_mod = self.skill_mod(j, "move_silently")
+                move_silently = dict(face=face, bonus=ms_bonus, total=face + ms_bonus + ms_mod)
+                if ms_mod:
+                    move_silently["skill_mod"] = ms_mod
             a_, b_ = self.people[i]["position"], self.people[j]["position"]
             obstacles = [
                 tag for z in self.zones if terrain.interval(a_, b_, z)
@@ -706,12 +711,13 @@ class Turn(a.Turn):
             parts = sensing.listen_dc(kind, move_silently["total"] if move_silently else 0,
                                       math.dist(a_, b_), obstacles)
             face = self.die(20)
-            total = face + bonus
+            skill_mod = self.skill_mod(i, "listen")
+            total = face + bonus + skill_mod
             result = ("pinpointed" if total >= parts["dc"] + sensing.PINPOINT_MARGIN
                       else "detected" if total >= parts["dc"] else "not heard")
-            self.events.append(dict(event, **parts, move_silently=move_silently,
-                                    obstacles=obstacles, roll=face, bonus=bonus,
-                                    listen_total=total, result=result))
+            event = dict(event, **parts, move_silently=move_silently, obstacles=obstacles,
+                         roll=face, bonus=bonus, listen_total=total, result=result)
+            self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
             if result == "not heard":
                 continue
             self.aware(i, j)
@@ -1509,8 +1515,9 @@ class Turn(a.Turn):
         actor = self.people[mover]
         sheet_bonus = sheet_tumble(self.c[mover])
         bonus = actor.get("tumble", sheet_bonus)
-        total = face + bonus - check["penalty"]
-        self.events.append(
+        skill_mod = self.skill_mod(mover, "tumble")
+        total = face + bonus + skill_mod - check["penalty"]
+        event = (
             dict(
                 surface=check["surface"],
                 speed_penalty=check["penalty"],
@@ -1528,6 +1535,7 @@ class Turn(a.Turn):
                 source=a.skill_check.TUMBLE_DCS["source"],
             )
         )
+        self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
         return total >= dc
 
     def ready_crossing(self, i, start, end):
@@ -1811,8 +1819,10 @@ class Turn(a.Turn):
         if not spell:
             return True
         dc = 10 + damage + spell["level"]
-        total = self.die(20) + spell["concentration"]
-        self.events.append(dict(actor=i, concentration=total, dc=dc, interrupted=name))
+        skill_mod = self.skill_mod(i, "concentration")
+        total = self.die(20) + spell["concentration"] + skill_mod
+        event = dict(actor=i, concentration=total, dc=dc, interrupted=name)
+        self.events.append(dict(event, skill_mod=skill_mod) if skill_mod else event)
         if total >= dc:
             return True
         for pool, n in self.rules[i][name].get("cost", {}).items():
@@ -2015,7 +2025,8 @@ class Turn(a.Turn):
         grip = {"light": -4, "one_hand": 0, "two_hand": 4}
         attack = self.held_disarm_profile(attacker)
         defense = self.held_disarm_profile(defender)
-        accuracy = [self.mod(i, "accuracy") - self.u[i].get("expertise", 0)
+        # A disarm is a melee attack roll: Strength's delta (SRD Disarm).
+        accuracy = [self.mod(i, "accuracy") - self.u[i].get("expertise", 0) + self.ability(i, "str")
                     for i in (attacker, defender)]
         faces = [self.die(20), self.die(20)]
         backend = a.f._transition_backend.get()

@@ -213,7 +213,7 @@ _READY = dict.fromkeys(("against", "when", "action", "within"))
 _SUMMON = dict.fromkeys(("by", "state", "rule", "from", "duration", "until"))
 _ACTIVITY = dict.fromkeys(("index", "feet", "speed", "combat", "speaking", "physical", "silent"))
 # abilities.Turn appends every modifier in one key order.
-_MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry"))
+_MOD = dict.fromkeys(("stat", "value", "group", "until", "expiry", "bonus"))
 # combat_log prints a strike's defense options in the reference's order.
 _DEFENSE = dict.fromkeys(("dodge", "parry", "prior_parries", "dodge_basis"))
 # roster.Turn.begin_effects queues a sustained spell in one key order.

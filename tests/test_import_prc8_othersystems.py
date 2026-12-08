@@ -11,10 +11,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tests"), str(ROOT)]
 
+import abilities as a_  # noqa: E402
 import characters  # noqa: E402
 import kernel_bridge as bridge  # noqa: E402
 import roster as r  # noqa: E402
 from native_gate import NATIVE, kernel  # noqa: E402
+from test_native_turn import refusal  # noqa: E402
 from scripts.importers import prc8_othersystems as p  # noqa: E402
 from scripts.importers.prc8_othersystems_lib import catalog, nss, source, trace  # noqa: E402
 
@@ -133,9 +135,8 @@ class Conversion(unittest.TestCase):
     def test_gaps_name_the_missing_primitive(self):
         cases = {
             ("mystery", "Life Fades"): "untyped damage on a touch attack",
-            ("mystery", "Flesh Fails"): "ability score modifier",
+            ("mystery", "Flesh Fails"): "modifier delivered by a touch attack",
             ("mystery", "Black Fire"): "persistent area effect",
-            ("utterance", "Universal Aptitude"): "skill modifier",
             ("soulmeld", "Behir Gorget"): "energy resistance",
         }
         for (family, name), tag in cases.items():
@@ -144,6 +145,13 @@ class Conversion(unittest.TestCase):
                     p.compile_entry(family, name, level=9, dc=16, attack=6, cost={"slot1": 1},
                                     essentia=1, concentration=9)
                 self.assertEqual(ctx.exception.tag, tag)
+
+    def test_skill_modifiers_convert(self):
+        """Universal Aptitude's EffectSkillIncrease(SKILL_ALL_SKILLS, 5) is a
+        skill.* modifier for the utterance's duration."""
+        rule, _ = p.compile_entry("utterance", "Universal Aptitude", level=9, dc=16, attack=6,
+                                  cost={"slot1": 1}, essentia=1, concentration=9)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"]], [("skill.*", 5)])
 
     def test_every_entry_converts_or_names_its_gap(self):
         total = 0
@@ -199,6 +207,27 @@ class KernelParity(unittest.TestCase):
         self.assertEqual(dumps(a), dumps(b))
         return la
 
+    def refused_alike(self, reports, label, receipt, passive):
+        """The control sheets carry no base scores, so an ability-score rule is
+        refused alike by both engines, never defaulted (tests/test_ability_scores.py
+        plays scores on bestiary cards)."""
+        actors = [dict(id="Evoker", team="a", position=[0, 0, 0], speed=30, living=True),
+                  dict(id="Hob", team="b", position=[10, 0, 0], speed=30)]
+        with self.subTest(entry=label):
+            if passive:
+                with self.assertRaisesRegex(ValueError, "missing base score"):
+                    r.start(copy.deepcopy(reports), actors, 0, scoped=True)
+                return
+            actors[0]["spells"] = {label: receipt["casting"]}
+            state = r.start(copy.deepcopy(reports), actors, 0, scoped=True)
+            state["order"], state["tape"], state["cursor"] = [0, 1], [], 0
+            plan = {"main": label}
+            ref = refusal(r.step, copy.deepcopy(state), plan)
+            with bridge.native(self.exe, "replay"):
+                kern = refusal(bridge.turn, copy.deepcopy(state), plan)
+            self.assertEqual(ref, ("missing base score", True))
+            self.assertEqual(kern, ref)
+
     def test_converted_rules_match_on_the_kernel(self):
         evoker = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
         hob = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
@@ -217,6 +246,11 @@ class KernelParity(unittest.TestCase):
                 reports = [characters.compile_files([path]) for path in tmp]
                 for report in reports:
                     self.assertTrue(report["ready"], (name, report["errors"]))
+                if any(e.get("op") == "mod" and e["stat"].removesuffix("_set") in a_.ABILITIES
+                       for e in rule["effects"]):
+                    self.refused_alike(reports, label, receipt, passive)
+                    count += 1
+                    continue
                 for seed in range(3):
                     with self.subTest(family=family, entry=name, variant=variant, seed=seed):
                         state = r.start(

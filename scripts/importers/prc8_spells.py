@@ -117,6 +117,14 @@ def compile_row(rid, level, *, spell_level, concentration, cost, attack=None, dc
     key = rule_key(name or row_name(rid))
     enemy = _run(rid, level, "enemy")
     on_enemy, on_side = emit.classify(enemy.apps)
+    if emit.typed(on_enemy):
+        # A spell that branches on the target's creature type (Close Wounds
+        # harms undead and heals the rest): its branches on the same target
+        # convert together.
+        moved = [a for a in on_side if emit.target_of(a["obj"]) == "target" and emit.typed([a])
+                 and emit.literals(a)["ally"] is not True]
+        on_enemy = on_enemy + moved
+        on_side = [a for a in on_side if a not in moved]
     needs = set()
     code = (row.get("Range") or "").upper()
     harm_gap = None

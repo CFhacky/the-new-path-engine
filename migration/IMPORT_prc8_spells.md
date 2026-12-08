@@ -34,9 +34,9 @@
 | `EffectACIncrease`, `EffectAttackIncrease`, `EffectSavingThrowIncrease` (all saves, any descriptor-free type), `EffectDamageIncrease` (`DAMAGE_BONUS_n`) on the caster | `mod` `ac`/`accuracy`/`fort`/`ref`/`will`/`bonus`, lasting the applied duration (`RoundsToSeconds`, `TurnsToSeconds` = 10 rounds, `HoursToSeconds` = 600 rounds) or the encounter when permanent; the group carries the NWN bonus type |
 | the matching `…Decrease` on an enemy | `mod` with `target: other` and the save and SR gates |
 
-Damage types: fire, cold, acid, electrical, sonic and PRC's `DAMAGE_TYPE_FORCE` map to the engine energies. Magical (untyped), divine, negative, positive and physical damage are gaps. `RADIUS_SIZE_*` constants map to 5/10/15/20/25/30 ft. Other sizes in metres convert at 0.3048 m per foot and round to 5 ft. The 2DA range letters S/M/L are close/medium/long by caster level, and T/P are touch/personal. Casting is a standard action that provokes. It is verbal when the 2DA `VS` column has `v`. This is the same cast contract as D35E: explicit `level`, `spell_level`, `concentration`, `cost`, and `attack`/`dc` when the rule uses them.
+Damage types: fire, cold, acid, electrical, sonic and PRC's `DAMAGE_TYPE_FORCE` map to the engine energies. `DAMAGE_TYPE_POSITIVE` and `DAMAGE_TYPE_NEGATIVE` map to the engine energies `positive` and `negative`. Magical (untyped), divine and physical damage are gaps. `RADIUS_SIZE_*` constants map to 5/10/15/20/25/30 ft. Other sizes in metres convert at 0.3048 m per foot and round to 5 ft. The 2DA range letters S/M/L are close/medium/long by caster level, and T/P are touch/personal. Casting is a standard action that provokes. It is verbal when the 2DA `VS` column has `v`. This is the same cast contract as D35E: explicit `level`, `spell_level`, `concentration`, `cost`, and `attack`/`dc` when the rule uses them.
 
-Anything else raises `Unsupported` with the exact idiom or engine primitive it lacks. Examples: `needs primitive: EffectSkillIncrease`, `needs primitive: persistent area of effect`, `condition: target creature type`.
+Anything else raises `Unsupported` with the exact idiom or engine primitive it lacks. Examples: `needs primitive: persistent area of effect`, `condition: target creature type`. A test `MyPRCGetRacialType(oTarget) == RACIAL_TYPE_X` converts to `only`, `except` or `by_type` ([CREATURE_TYPES.md](CREATURE_TYPES.md)) when X is both a racialtypes.2da label and an OpenTemple category. Humanoid race rows keep the gap.
 
 ## Codex binding
 
@@ -70,41 +70,43 @@ The tables between the markers come from `python scripts/importers/prc8_spells.p
 <!-- generated: python scripts/importers/prc8_spells.py --markdown -->
 | Family | Distinct Codex names | Matched to a PRC8 row | Converted | Gap named | No PRC8 row |
 |---|---:|---:|---:|---:|---:|
-| spell | 1868 | 514 | 35 | 479 | 1354 |
-| epic_spell | 70 | 24 | 4 | 20 | 46 |
+| spell | 1868 | 514 | 53 | 461 | 1354 |
+| epic_spell | 70 | 24 | 6 | 18 | 46 |
 
 | Converted rule kind | Names |
 |---|---:|
-| buff | 9 |
-| energy burst save | 9 |
-| heal | 9 |
-| ranged touch | 6 |
+| buff | 21 |
+| energy burst save | 10 |
+| heal | 10 |
+| ranged touch | 7 |
+| debuff | 4 |
 | energy cone save | 3 |
-| debuff | 2 |
+| energy single save | 2 |
 | energy packets | 1 |
+| energy single | 1 |
 
 | Rank | Gap | Names blocked | Examples |
 |---:|---|---:|---|
 | 1 | source: no combat effect in script | 58 | Alter Self; Animate Objects; Bless Weapon; Break Enchantment |
 | 2 | needs primitive: persistent area of effect | 41 | Acid Fog; Black Tentacles; Blackfire; Blade Barrier |
-| 3 | condition: target creature type | 29 | Armor Of Darkness; Chill Touch; Close Wounds; Command Undead |
-| 4 | area buff of allies | 24 | Aid, Mass; Aura Of Glory; Aura Of Vitality; Bless |
-| 5 | needs primitive: effect on a later round | 24 | Acid Arrow; Calm Emotions; Clenched Fist; Clutch Of Orcus |
-| 6 | needs primitive: EffectSummonCreature at a location | 22 | Animate Dead; Animate Dead; Black Blade Of Disaster; Changestaff |
-| 7 | condition: target creature type (one of several) | 20 | Charm Person; Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass |
-| 8 | needs primitive: EffectSkillIncrease | 16 | Amplify; Camouflage; Forestfold; Glibness |
-| 9 | needs primitive: EffectAreaOfEffect | 15 | Antimagic Field; Blacklight; Daylight; Hallow |
-| 10 | effects on several target groups | 14 | Animal Trance; Avascular Mass; Chain Lightning; Circle of Death |
-| 11 | condition: target hit dice | 11 | Animal Shapes; Cause Fear; Color Spray; Daze Monster |
-| 12 | needs primitive: EffectAbilityIncrease | 10 | Blood Frenzy; Bull's Strength; Cat's Grace; Draconic Might |
-| 13 | needs primitive: EffectImmunity | 9 | Death Ward; Foresight; Freedom of Movement; Lionheart |
-| 14 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
-| 15 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
+| 3 | area buff of allies | 24 | Aid, Mass; Aura Of Glory; Aura Of Vitality; Bless |
+| 4 | needs primitive: effect on a later round | 24 | Acid Arrow; Calm Emotions; Clenched Fist; Clutch Of Orcus |
+| 5 | needs primitive: EffectSummonCreature at a location | 22 | Animate Dead; Animate Dead; Black Blade Of Disaster; Changestaff |
+| 6 | condition: target creature type (one of several) | 20 | Charm Person; Cure Critical Wounds, Mass; Cure Light Wounds, Mass; Cure Moderate Wounds, Mass |
+| 7 | needs primitive: EffectAreaOfEffect | 15 | Antimagic Field; Blacklight; Daylight; Hallow |
+| 8 | condition: target hit dice | 13 | Animal Shapes; Cause Fear; Color Spray; Control Undead |
+| 9 | effects on several target groups | 12 | Animal Trance; Avascular Mass; Chain Lightning; Circle of Death |
+| 10 | needs primitive: EffectImmunity | 11 | Death Ward; Draconic Might; Foresight; Freedom of Movement |
+| 11 | source: effect in another script | 8 | Darkvision; Dimensional Lock; Distract; Glyph of Warding |
+| 12 | condition: comparison of a conditional value | 7 | Ball Lightning; Firebrand; Force Missiles; Hellball |
+| 13 | source: casts another spell | 7 | Charm Animal; Ethereal Jaunt; Fire Shield; Languor |
+| 14 | source: interactive conversation | 7 | Discern Location; Epic Repulsion; Gate; Limited Wish |
+| 15 | source: target object not resolved | 7 | Arcane Eye; Dancing Lights; Deep Slumber; Mirror Image |
 <!-- end generated -->
 
 Reading the gaps:
 
-- **Most of the shortfall is the engine, not the extractor.** Persistent areas of effect (clouds, walls, zones), summons, skill and ability-score modifiers, immunities, creature-type conditions, effects on later rounds (damage over time) and ally buffs at range or in an area have no engine primitive. Each one, once added, unblocks the counted names directly. Once a converter maps the NWN effect onto it, that counts too.
+- **Most of the shortfall is the engine, not the extractor.** Persistent areas of effect (clouds, walls, zones), summons, ability-score modifiers, immunities, creature-type conditions, effects on later rounds (damage over time) and ally buffs at range or in an area have no engine primitive. Each one, once added, unblocks the counted names directly. Once a converter maps the NWN effect onto it, that counts too.
 - **No PRC8 row** (1,400 names): the Codex lists many Spell Compendium, Complete Mage and Dragon Magic spells that PRC8 does not implement under that name. Spells whose Bioware name differs from the SRD name (Endurance for Bear's Endurance, for example) are not matched, because that would need a hand-written alias table.
 - **`source: no combat effect in script`**: utility spells (detections, item and weapon enchantments through item properties, raise dead, teleports, conversations).
 

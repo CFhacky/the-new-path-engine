@@ -23,6 +23,11 @@ import re
 
 from . import nss, source
 
+try:
+    from .. import _skill_ids as skill_ids
+except ImportError:
+    import _skill_ids as skill_ids
+
 ROOTS = (("include/prc_inc_function.nss", "EvalPRCFeats"),)
 MAX_HOPS = 4
 
@@ -41,8 +46,6 @@ PHYSICAL = {"DAMAGE_TYPE_BLUDGEONING", "DAMAGE_TYPE_PIERCING", "DAMAGE_TYPE_SLAS
 
 PRIM = "needs primitive: "
 IP_GAPS = {
-    "ITEM_PROPERTY_SKILL_BONUS": PRIM + "skill modifier",
-    "ITEM_PROPERTY_DECREASED_SKILL_MODIFIER": PRIM + "skill modifier",
     "ITEM_PROPERTY_ABILITY_BONUS": PRIM + "ability-score modifier",
     "ITEM_PROPERTY_DECREASED_ABILITY_SCORE": PRIM + "ability-score modifier",
     "ITEM_PROPERTY_REGENERATION": PRIM + "fast healing",
@@ -61,8 +64,6 @@ IP_GAPS = {
     "ITEM_PROPERTY_BONUS_SPELL_SLOT_OF_LEVEL_N": PRIM + "spell slots",
 }
 EFFECT_GAPS = {
-    "EffectSkillIncrease": PRIM + "skill modifier",
-    "EffectSkillDecrease": PRIM + "skill modifier",
     "EffectAbilityIncrease": PRIM + "ability-score modifier",
     "EffectAbilityDecrease": PRIM + "ability-score modifier",
     "EffectMovementSpeedIncrease": PRIM + "speed modifier",
@@ -305,6 +306,18 @@ def mods(stats, value):
     return [(s, value) for s in stats]
 
 
+def skill_stats(text, env):
+    """The engine skill stat of a skill argument: a SKILL_* constant or a
+    skills.2da row (_skill_ids.prc8)."""
+    text = (text or "").strip()
+    try:
+        skill = int_value(text, env) if not text.startswith("SKILL_") else text
+        return (skill_ids.stat(skill_ids.prc8(skill)),)
+    except skill_ids.UnknownSkill as exc:
+        # An NWN-only skill (Lore, Persuade, ...) has no engine skill.
+        raise Gap("needs primitive: " + exc.tag) from None
+
+
 def effect_mods(expr, env):
     """[(stat, value)] for an effect expression, or Gap."""
     expr = nss.strip_parens(expr)
@@ -337,6 +350,11 @@ def effect_mods(expr, env):
             raise Gap(PRIM + "save bonus against a descriptor", args[2].strip())
         v = int_value(args[1], env)
         return mods(stats, v if name.endswith("Increase") else -v)
+    if name in ("EffectSkillIncrease", "EffectSkillDecrease"):
+        if len(args) < 2:
+            raise Gap("needs idiom: skill modifier arguments", expr)
+        v = int_value(args[1], env)
+        return mods(skill_stats(args[0], env), v if name.endswith("Increase") else -v)
     if name in ("EffectDamageIncrease", "EffectDamageDecrease"):
         kind = args[1].strip() if len(args) > 1 else "DAMAGE_TYPE_BASE_WEAPON"
         if kind not in PHYSICAL:
@@ -365,6 +383,9 @@ def ip_mods(args, env):
         return mods(("accuracy",), value)
     if kind == "ITEM_PROPERTY_DECREASED_ATTACK_MODIFIER":
         return mods(("accuracy",), -value)
+    if kind in ("ITEM_PROPERTY_SKILL_BONUS", "ITEM_PROPERTY_DECREASED_SKILL_MODIFIER"):
+        # SetCompositeBonus(oSkin, tag, N, ITEM_PROPERTY_SKILL_BONUS, SKILL_X).
+        return mods(skill_stats(sub, env), -value if "DECREASED" in kind else value)
     if kind in ("ITEM_PROPERTY_SAVING_THROW_BONUS_SPECIFIC", "ITEM_PROPERTY_DECREASED_SAVING_THROWS_SPECIFIC",
                 "ITEM_PROPERTY_SAVING_THROW_BONUS", "ITEM_PROPERTY_DECREASED_SAVING_THROWS"):
         stats = SAVE_BASE.get(sub) or SAVE_UNIVERSAL.get(sub)
