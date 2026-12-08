@@ -1983,7 +1983,7 @@ class Turn(a.Turn):
             and terrain.within_cone(origin, aim, self.people[j]["position"], effect["cone"])
             and terrain.clear(self.zones, origin, self.people[j]["position"], {"solid", "barrier"})
         ]
-        value = a.roll(effect["value"])
+        value = a.effect_value(effect)
         self.events.append(dict(actor=caster, cone=effect["cone"], damage_roll=value,
                                 targets=[self.ids[j] for j in targets]))
         packet = dict(effect, value=value)

@@ -48,6 +48,7 @@ from importers import codex_wh40krp  # noqa: E402
 from importers import codex_dnd35_creature  # noqa: E402
 from importers import codex_other_editions  # noqa: E402
 from importers import codex_recovered_other  # noqa: E402
+from importers import _codex_fighters  # noqa: E402
 import kernel_bridge  # noqa: E402
 import pit  # noqa: E402
 import retsu_fresh  # noqa: E402
@@ -214,6 +215,9 @@ CONVERTED_FIGHTERS = [
     ("", codex_other_editions.fighter, "5e Codex creatures", codex_other_editions.fighter_names),
     ("Codex ", codex_recovered_other.fight_sheet, "Codex AD&D 2e monsters and Warhammer units",
      codex_recovered_other.creature_names),
+    # Any converted Codex 3.5 spell (codex-spell-<name>) or feat
+    # (codex-feat-<name>; metamagic feats on a sample spell) on the hobgoblin.
+    ("Codex ", _codex_fighters.fight_sheet, "Codex 3.5 spells and feats", _codex_fighters.names),
 ]
 
 

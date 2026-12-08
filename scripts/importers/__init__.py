@@ -123,6 +123,25 @@ def _dnd5e_weapon(name, params, raw):
     return rule, receipt, None
 
 
+def _codex_spell(name, params, raw):
+    from . import codex_dnd35_spell
+    params = dict(params)
+    level = params.pop("level")
+    rule, receipt = codex_dnd35_spell.compile_entry(
+        name, level, book=raw.get("book"), family=raw.get("family"), **params)
+    return rule, receipt, codex_dnd35_spell.casting(receipt)
+
+
+def _codex_subsystem(name, params, raw):
+    from . import codex_dnd35_subsystems
+    return codex_dnd35_subsystems.compile_entry(raw["family"], name, **params)
+
+
+def _codex_feat(name, params, raw):
+    from . import codex_dnd35_feat
+    return codex_dnd35_feat.sheet_entry(name, params, raw)
+
+
 def _gcs(kind):
     def run(name, params, raw):
         from . import gcs_gurps
@@ -139,6 +158,9 @@ SHEET_KEYS = {
     "maneuver": (_maneuver, set(), True),
     "prc8": (_prc8_other, {"family"}, True),
     "templeplus": (_templeplus, set(), True),
+    "codex_spell": (_codex_spell, {"book", "family"}, True),
+    "codex_feat": (_codex_feat, {"book", "family"}, True),
+    "codex_subsystem": (_codex_subsystem, {"family"}, True),
     "5e_spell": (_dnd5e_spell, set(), False),
     "5e_weapon": (_dnd5e_weapon, set(), False),
     "gurps_trait": (_gcs("trait"), set(), False),
@@ -147,6 +169,57 @@ SHEET_KEYS = {
     "gurps_technique": (_gcs("technique"), set(), False),
     "gurps_spell": (_gcs("spell"), set(), False),
 }
+
+
+def _listed_level(key, raw):
+    """The unaltered spell's level: the Codex table's for codex_spell, else
+    the sheet's "listed_level"."""
+    if key == "codex_spell":
+        from . import codex_dnd35_spell
+        k = codex_dnd35_spell.find(raw[key], raw.get("book"), raw.get("family"))
+        return codex_dnd35_spell.table()[k].get("spell_level")
+    if key == "codex_subsystem":
+        from . import codex_dnd35_subsystems
+        k, entry = codex_dnd35_subsystems.find(raw["family"], raw[key])
+        return (entry or {}).get("spell_level")
+    return raw.get("listed_level")
+
+
+def _metamagic(result, receipt, casting, feats, slot, base):
+    """Alter a compiled spell or power with metamagic feats named by their
+    Codex feat rows (codex_dnd35_feat kind "metamagic")."""
+    from . import codex_dnd35_feat
+    import importlib
+    metamagic = importlib.import_module("metamagic")
+
+    if not (isinstance(result, dict) and "effects" in result):
+        raise ValueError("metamagic applies to a single spell or power rule")
+    if type(base) is not int or type(slot) is not int:
+        raise ValueError("metamagic needs the spell's listed level and the slot's spell_level")
+    alterations, increase, pools, names = [], 0, {}, []
+    for spec in feats:
+        spec = {"feat": spec} if isinstance(spec, str) else dict(spec)
+        feat = spec.pop("feat")
+        alteration, cost, extra = codex_dnd35_feat.metamagic(feat, spec.pop("book", None), **spec)
+        alterations.append(alteration)
+        increase += cost
+        for pool, n in extra.items():
+            pools[pool] = pools.get(pool, 0) + n
+        names.append(feat)
+    rule, slots = metamagic.alter(result, alterations, spell_level=base)
+    # A feat's own slot cost (Sudden: none) replaces the generic increase;
+    # heighten's raise is counted by alter().
+    heightened = sum(a.get("to", base) - base for a in alterations if a["op"] == "heighten")
+    if base + increase + heightened != slot:
+        raise ValueError(f"metamagic {', '.join(names)} on a level {base} spell uses a "
+                         f"level {base + increase + heightened} slot, not {slot}")
+    rule["cost"] = dict(rule.get("cost", {}))
+    for pool, n in pools.items():
+        rule["cost"][pool] = rule["cost"].get(pool, 0) + n
+    receipt = dict(receipt, spell_level=slot, metamagic=names)
+    if casting:
+        casting = dict(casting, level=slot)
+    return rule, receipt, casting
 
 
 def sheet_key(raw):
@@ -165,10 +238,18 @@ def compile_sheet_entry(label, raw, system):
     fn, extra, native = SHEET_KEYS[key]
     if native and system not in ("35", "hybrid"):
         raise ValueError(f"{key} requires a 3.5 or hybrid sheet")
-    unexpected = set(raw) - {key, "params"} - extra
+    unexpected = set(raw) - {key, "params", "metamagic", "listed_level"} - extra
     if unexpected:
         raise ValueError(f"unexpected {key} override: " + ", ".join(sorted(unexpected)))
-    result, receipt, casting = fn(raw[key], dict(raw.get("params", {})), raw)
+    params = dict(raw.get("params", {}))
+    result, receipt, casting = fn(raw[key], params, raw)
+    if raw.get("metamagic"):
+        # params name the altered spell: spell_level is the slot it uses and
+        # dc the unaltered spell's save DC (Heighten raises it).
+        base = _listed_level(key, raw)
+        # A power keeps its level: metapsionic feats cost power points instead.
+        slot = params.get("spell_level", base if key == "codex_subsystem" else None)
+        result, receipt, casting = _metamagic(result, receipt, casting, raw["metamagic"], slot, base)
     if isinstance(result, dict) and ("effects" in result or "time" in result):
         rules = {label: result}
     else:

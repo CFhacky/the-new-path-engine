@@ -268,3 +268,94 @@ G = {
 }
 for ability in ("Charisma", "Constitution", "Dexterity", "Intelligence", "Strength", "Wisdom"):
     G[f"epic_feat|Epic Level Handbook|Great {ability}"] = "needs primitive: ability score modifier"
+
+
+# ---------------------------------------------------------------- spellcasting
+# Spellcasting modifiers (abilities.SPELL_STATS): the save DC and the caster
+# level check against spell resistance of the caster's tagged spell effects.
+# "Caster level +N" also scales a spell's dice, range and duration, which a
+# sheet sets when it compiles the spell (its "level" parameter); the engine
+# stat covers the spell resistance check only, so those rows say so.
+CL_OMIT = "caster level for other numbers: compile the spell at the raised level"
+for key in ("feat|SRD 3.5|Spell Penetration", "feat|SRD 3.5|Greater Spell Penetration",
+            "feat|Complete_Arcane|Epic Spell Penetration"):
+    add(key, modifier(key.split("|")[2], ("spell_penetration", 2)))
+add("feat|Complete_Psionic|Epic Power Penetration",
+    modifier("Epic Power Penetration", ("spell_penetration.psionic", 2)))
+add("feat|Complete_Mage|FEY POWER",
+    modifier("Fey Power", ("spell_dc.enchantment", 1), ("spell_penetration.enchantment", 1),
+             omits=CL_OMIT + "; warlock invocations"))
+add("feat|Complete_Mage|FIENDISH POWER",
+    modifier("Fiendish Power", ("spell_dc.evil", 1), ("spell_penetration.evil", 1),
+             omits=CL_OMIT + "; warlock invocations"))
+add("feat|Complete_Psionic|ILLITHID COMPULSION",
+    modifier("Illithid Compulsion", ("spell_dc.compulsion", 1), ("spell_penetration.compulsion", 1),
+             scope="condition: psionic powers only (a manifester's sheet)", omits=CL_OMIT))
+for key in ("feat|Complete_Arcane|DRACONIC POWER", "feat|Races_of_the_Dragon|DRACONIC POWER"):
+    add(key, dict(kind="modifier",
+                  rule=dict(time="initial", effects=[
+                      dict(op="mod", stat="spell_penetration", value=1,
+                           group="codex.draconic_power.spell_penetration", until="encounter"),
+                      dict(op="mod", stat="$energy_dc", value=1,
+                           group="codex.draconic_power.spell_dc", until="encounter")]),
+                  params=["energy"], derive={}, sample={"energy": "fire"},
+                  scope="condition: arcane spells (an arcane caster's sheet)",
+                  omits=CL_OMIT + "; the heritage's subschool where it names one"))
+
+
+# ---------------------------------------------------------------- metamagic
+# A metamagic feat alters a spell as it is cast (scripts/metamagic.py): the
+# entry records the alteration, the slot-level increase and any other cost.
+# A sheet applies it with "metamagic": [<feat>] on a spell entry.
+def meta(op, slots, cost=None, params=None, sample=None, pools=None, omits=None, **fixed):
+    out = dict(kind="metamagic", metamagic=dict(op=op, slots=slots, cost=cost or {}, **fixed))
+    if params:
+        out.update(params=params, sample=sample)
+    if pools:
+        out["pools"] = pools
+    if omits:
+        out["omits"] = omits
+    return out
+
+
+SRD_META = {"Empower Spell": ("empower", 2), "Enlarge Spell": ("enlarge", 1),
+            "Extend Spell": ("extend", 1), "Maximize Spell": ("maximize", 3),
+            "Silent Spell": ("silent", 1), "Widen Spell": ("widen", 3)}
+for name, (op, slots) in SRD_META.items():
+    add(f"feat|SRD 3.5|{name}", meta(op, slots))
+add("feat|SRD 3.5|Heighten Spell", meta("heighten", 0, params=["to"], sample={"to": 9}))
+for name, op in (("EMPOWER", "empower"), ("EXTEND", "extend"), ("MAXIMIZE", "maximize"),
+                 ("QUICKEN", "quicken"), ("SILENT", "silent"), ("WIDEN", "widen")):
+    slug = f"codex.sudden_{op}"
+    add(f"feat|Complete_Arcane|SUDDEN {name}",
+        meta(op, 0, cost={slug: 1}, pools=pool(slug),
+             omits="using the feat on a spell that already carries the full metamagic feat"))
+add("feat|Complete_Arcane|ENERGY SUBSTITUTION",
+    meta("energy", 0, params=["energy"], sample={"energy": "cold"}, choices=["acid", "cold",
+                                                                          "electricity", "fire"]))
+# Metapsionic feats: expend psionic focus (pool "psionic_focus", regained by
+# the Psionic Focus rule: a full-round DC 20 Concentration check) and pay
+# extra power points. Power Penetration and Psionic Endowment are alterations
+# of one manifestation too.
+FOCUS = "psionic_focus"
+for name, op, points in (("ENLARGE POWER", "enlarge", 0), ("EXTEND POWER", "extend", 2),
+                         ("MAXIMIZE POWER", "maximize", 4), ("MPOWER POWER", "empower", 2),
+                         ("QUICKEN POWER", "quicken", 6), ("WIDEN POWER", "widen", 4)):
+    cost = {FOCUS: 1, **({"pp": points} if points else {})}
+    add(f"feat|Expanded_Psionics_Handbook|{name}", meta(op, 0, cost=cost))
+add("feat|Expanded_Psionics_Handbook|PSIONIC ENDOWMENT", meta("dc", 0, cost={FOCUS: 1}, value=1))
+add("feat|Expanded_Psionics_Handbook|GREATER PSIONIC ENDOWMENT",
+    meta("dc", 0, cost={FOCUS: 1}, value=2,
+         omits="used in place of Psionic Endowment, whose prerequisite it is"))
+add("feat|Expanded_Psionics_Handbook|POWER PENETRATION",
+    meta("penetration", 0, cost={FOCUS: 1}, value=4))
+add("feat|Expanded_Psionics_Handbook|GREATER POWER PENETRATION",
+    meta("penetration", 0, cost={FOCUS: 1}, value=4,
+         omits="stacking with Power Penetration on one manifestation (each expends the focus)"))
+
+G.update({
+    "feat|SRD 3.5|Still Spell": "needs primitive: somatic components (casting while bound or grappled)",
+    "feat|Complete_Arcane|SUDDEN STILL": "needs primitive: somatic components (casting while bound or grappled)",
+    "feat|Complete_Arcane|TWIN SPELL": "needs primitive: one roll applied to both instances of a spell",
+    "feat|Expanded_Psionics_Handbook|TWIN POWER": "needs primitive: one roll applied to both instances of a power",
+})

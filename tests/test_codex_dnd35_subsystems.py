@@ -48,7 +48,7 @@ class Table(unittest.TestCase):
             data = json.loads(path.read_text(encoding="utf8"))
             for entry in data.values():
                 self.assertLessEqual(set(entry), {"sha256", "rule", "params", "omits",
-                                                  "spell_level", "gap"})
+                                                  "spell_level", "gap", "tags"})
 
     def test_every_family_converts_something(self):
         families = Counter(c.family_of(k) for k in c.table())

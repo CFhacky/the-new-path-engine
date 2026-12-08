@@ -33,6 +33,8 @@ import re
 from pathlib import Path
 
 NAME = "codex_dnd35_feat"
+ENERGIES = ("acid", "cold", "electricity", "fire", "sonic")
+FOCUS = "psionic_focus"
 FAMILIES = ("feat", "epic_feat")
 SHEET_KEY = "codex_feat"
 TABLE = Path(__file__).resolve().parent / "data" / "codex_dnd35_feat" / "rules.json"
@@ -117,12 +119,17 @@ def bound_params(entry, params):
     if missing:
         raise KeyError("missing parameter " + ", ".join(missing))
     for p in entry.get("params", []):
-        if p in ("weapon", "save", "allocation"):
+        if p in ("weapon", "save", "allocation", "energy"):
             continue
         if type(params[p]) is not int:
             raise ValueError(f"parameter {p} must be an integer")
     if "save" in params and params["save"] not in ("fort", "ref", "will"):
         raise ValueError("save must be fort, ref or will")
+    if "energy" in params:
+        choices = entry.get("metamagic", {}).get("choices", ENERGIES)
+        if params["energy"] not in choices:
+            raise ValueError("energy must be one of " + ", ".join(choices))
+        params["energy_dc"] = "spell_dc." + params["energy"]
     if "allocation" in params and params["allocation"] not in ("accuracy", "ac"):
         raise ValueError("allocation must be accuracy or ac")
     for name, formula in entry.get("derive", {}).items():
@@ -182,8 +189,68 @@ def validate_rule(rule, pools):
         raise ValueError("before window accepts only AC replacement or cancellation")
 
 
+def metamagic_entry(entry, params=None):
+    """(alteration, slot increase, extra cost) for a metamagic table entry:
+    what scripts/metamagic.alter applies to a spell cast with the feat."""
+    spec = dict(entry["metamagic"])
+    params = bound_params(entry, params or {})
+    alteration = dict(op=spec["op"])
+    for k in ("value",):
+        if k in spec:
+            alteration[k] = spec[k]
+    for p in entry.get("params", []):
+        alteration[p] = params[p]
+    return alteration, spec["slots"], dict(spec.get("cost", {}))
+
+
+def metamagic(name, book=None, **params):
+    """The alteration a metamagic feat row makes (importers._metamagic)."""
+    k, entry = find(name, book)
+    if "metamagic" not in entry:
+        raise ValueError(f"{name} is not a metamagic feat")
+    return metamagic_entry(entry, params)
+
+
+# A spell (or power) for each alteration to act on when a metamagic row is
+# checked or fought: the Codex 3.5 rows below carry the effect it alters.
+SAMPLE_SPELL = {"extend": "spell|SRD 3.5|Haste"}
+SAMPLE_DEFAULT = "spell|SRD 3.5|Delayed Blast Fireball"
+
+
+def sample_spell(op):
+    """(rule, receipt) of the Codex spell a metamagic alteration is shown on."""
+    from . import codex_dnd35_spell as spells
+
+    k = SAMPLE_SPELL.get(op, SAMPLE_DEFAULT)
+    family, book, name = k.split("|", 2)
+    return spells.compile_entry(name, book=book, family=family, **spells.sample_params(k))
+
+
+def check_metamagic(entry):
+    alteration, _, cost = metamagic_entry(entry, entry.get("sample", {}))
+    rule, receipt = sample_spell(alteration["op"])
+    altered, _ = _engine("metamagic").alter(rule, [alteration], spell_level=receipt["spell_level"])
+    altered["cost"] = dict(altered["cost"], **cost)
+    pools = {k: dict(max=9, reset="day") for k in altered["cost"]}
+    validate_rule(altered, pools)
+    return altered
+
+
+def psionic_focus_rule(concentration):
+    """Regaining psionic focus (Expanded Psionics Handbook, Concentration):
+    a full-round action and a DC 20 Concentration check. The sheet's pool
+    "psionic_focus" (max 1) starts full: a manifester begins a fight focused."""
+    if type(concentration) is not int:
+        raise ValueError("explicit Concentration bonus required")
+    return dict(time="main", full_round=True, manual=True, adaptive_use=True,
+                effects=[dict(op="check", dc=20, modifier=concentration,
+                              effects=[dict(op="restore", pool=FOCUS, value=1)])])
+
+
 def compile_entry(entry, params=None):
     """(rule, receipt) for a table entry and sheet parameters."""
+    if "rule" not in entry and "metamagic" in entry:
+        raise Unsupported("metamagic feat: name it under a spell's \"metamagic\" list")
     if "rule" not in entry:
         raise Unsupported(entry.get("gap", "source: no translation"))
     ab = _engine("abilities")
@@ -221,11 +288,11 @@ def find(name, book=None, family=None):
     found = entries(name, book, family)
     if not found:
         raise KeyError(f"no Codex feat {name!r}" + (f" in {book}" if book else ""))
-    converted = [(k, v) for k, v in found if "rule" in v]
+    converted = [(k, v) for k, v in found if "rule" in v or "metamagic" in v]
     if not converted:
         raise Unsupported(found[0][1]["gap"])
-    rules = {json.dumps([v["rule"], v.get("params"), v.get("derive")], sort_keys=True)
-             for _, v in converted}
+    rules = {json.dumps([v.get("rule"), v.get("metamagic"), v.get("params"), v.get("derive")],
+                        sort_keys=True) for _, v in converted}
     if len(rules) > 1:
         raise ValueError(f"{name!r} differs between books; name one of: "
                          + ", ".join(k.split("|")[1] for k, _ in converted))
@@ -317,13 +384,16 @@ def _result(family, book, name):
     entry = table().get(key(family, book, name))
     if entry is None:
         return dict(status="unmatched")
-    if "rule" not in entry:
+    if "rule" not in entry and "metamagic" not in entry:
         return dict(status="unsupported", tag=entry["gap"])
     digests = export_digests()
     if digests is not None and digests.get(key(family, book, name)) not in (None, entry["sha256"]):
         return dict(status="unsupported", tag="source: text changed since translation")
     try:
-        compile_entry(entry, entry.get("sample", {}))
+        if "metamagic" in entry:
+            check_metamagic(entry)
+        else:
+            compile_entry(entry, entry.get("sample", {}))
     except (ValueError, KeyError, TypeError) as exc:
         return dict(status="unsupported", tag="invalid translation: " + str(exc))
     return dict(status="converted")
@@ -348,8 +418,8 @@ def summary():
     """{"rows", "converted", "gaps": {tag: count}} over the committed table."""
     from collections import Counter
 
-    gaps = Counter(v["gap"] for v in table().values() if "rule" not in v)
-    return dict(rows=len(table()), converted=sum("rule" in v for v in table().values()),
+    gaps = Counter(v["gap"] for v in table().values() if "gap" in v)
+    return dict(rows=len(table()), converted=sum("gap" not in v for v in table().values()),
                 gaps=dict(gaps.most_common()))
 
 

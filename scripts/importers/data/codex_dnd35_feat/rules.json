@@ -1814,10 +1814,38 @@
   "sha256": "fb45f181e30d77e23d72c1225483ae8409d52801eeaa18051487e4a2f94427a9"
  },
  "feat|Complete_Arcane|DRACONIC POWER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "derive": {},
+  "kind": "modifier",
+  "omits": "caster level for other numbers: compile the spell at the raised level; the heritage's subschool where it names one",
+  "params": [
+   "energy"
+  ],
   "prerequisites": {
    "review": 1
   },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.draconic_power.spell_penetration",
+     "op": "mod",
+     "stat": "spell_penetration",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.draconic_power.spell_dc",
+     "op": "mod",
+     "stat": "$energy_dc",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "energy": "fire"
+  },
+  "scope": "condition: arcane spells (an arcane caster's sheet)",
   "sha256": "dfdac62f8017736e37beb2ee9ef8e93db032dc95dc0b870ba9567a3850970527"
  },
  "feat|Complete_Arcane|DRACONIC PRESENCE": {
@@ -1861,12 +1889,29 @@
   "sha256": "6479a1fe4d84e6d5cd5d6fd63dd2faeb32dac983f187d2435a02c74df0721bf6"
  },
  "feat|Complete_Arcane|ENERGY SUBSTITUTION": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "choices": [
+    "acid",
+    "cold",
+    "electricity",
+    "fire"
+   ],
+   "cost": {},
+   "op": "energy",
+   "slots": 0
+  },
+  "params": [
+   "energy"
+  ],
   "prerequisites": {
    "review": 1,
    "skills": {
     "Knowledge (arcana)": 5
    }
+  },
+  "sample": {
+   "energy": "cold"
   },
   "sha256": "adf9395c9b40cb0aa7827cf8e725d32650c78a607c4c972c570ca00d68e97987"
  },
@@ -1916,11 +1961,23 @@
   "sha256": "66d1243ae85c2fc87331b36943726ee9617c4069cb65f16d8a33594878782e1b"
  },
  "feat|Complete_Arcane|Epic Spell Penetration": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
   "prerequisites": {
    "feats": [
     "Greater Spell Penetration"
    ]
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_spell_penetration.spell_penetration",
+     "op": "mod",
+     "stat": "spell_penetration",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "45e01a8202f74788b8da340718e94637ac320db6c592891a1dedd43a76c74d1b"
  },
@@ -2160,25 +2217,85 @@
   "sha256": "64a3fdee826f1f0c939dadbac97c14abf1affaf4218e1522e9b29b2165500030"
  },
  "feat|Complete_Arcane|SUDDEN EMPOWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "codex.sudden_empower": 1
+   },
+   "op": "empower",
+   "slots": 0
+  },
+  "omits": "using the feat on a spell that already carries the full metamagic feat",
+  "pools": {
+   "codex.sudden_empower": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "prerequisites": {
    "review": 1
   },
   "sha256": "b4261aa6c48d5188138694679f812fc6d7249fc3737d190c221c29ab57ce5b19"
  },
  "feat|Complete_Arcane|SUDDEN EXTEND": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "codex.sudden_extend": 1
+   },
+   "op": "extend",
+   "slots": 0
+  },
+  "omits": "using the feat on a spell that already carries the full metamagic feat",
+  "pools": {
+   "codex.sudden_extend": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "sha256": "bcf49ef2f5d5f18ba50f2be98a6c009811c6d3f44a7559954d4ac17f5c82c1be"
  },
  "feat|Complete_Arcane|SUDDEN MAXIMIZE": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "codex.sudden_maximize": 1
+   },
+   "op": "maximize",
+   "slots": 0
+  },
+  "omits": "using the feat on a spell that already carries the full metamagic feat",
+  "pools": {
+   "codex.sudden_maximize": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "prerequisites": {
    "review": 1
   },
   "sha256": "8a85314e49e124733754448c48dcd47533e3424dc2f7aed45fb0b8928c1bd6b2"
  },
  "feat|Complete_Arcane|SUDDEN QUICKEN": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "codex.sudden_quicken": 1
+   },
+   "op": "quicken",
+   "slots": 0
+  },
+  "omits": "using the feat on a spell that already carries the full metamagic feat",
+  "pools": {
+   "codex.sudden_quicken": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "prerequisites": {
    "feats": [
     "Quicken Spell"
@@ -2188,15 +2305,45 @@
   "sha256": "c2de9847a53fca06b88221545c45a174fc005eb013ff401498170362e4f615d0"
  },
  "feat|Complete_Arcane|SUDDEN SILENT": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "codex.sudden_silent": 1
+   },
+   "op": "silent",
+   "slots": 0
+  },
+  "omits": "using the feat on a spell that already carries the full metamagic feat",
+  "pools": {
+   "codex.sudden_silent": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "sha256": "6ab54d4c4902fe0165b9b3ea60c21d32362205883b4d53423969ab37d82f68e4"
  },
  "feat|Complete_Arcane|SUDDEN STILL": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: somatic components (casting while bound or grappled)",
   "sha256": "aa8d7f9d2d57a8f950600e358f3eb5539e063860d5399f029259a79dda2c451e"
  },
  "feat|Complete_Arcane|SUDDEN WIDEN": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "codex.sudden_widen": 1
+   },
+   "op": "widen",
+   "slots": 0
+  },
+  "omits": "using the feat on a spell that already carries the full metamagic feat",
+  "pools": {
+   "codex.sudden_widen": {
+    "max": 1,
+    "reset": "day",
+    "shared": false
+   }
+  },
   "sha256": "6365816b50870bc8a84e5e05ff385a7341885371f836e52bb08ced87ee6f6238"
  },
  "feat|Complete_Arcane|TOUCH SPELL SPECIALIZATION": {
@@ -2211,7 +2358,7 @@
   "sha256": "ccb5ccbb76484132e8cabaaad878294ae536c82255745050c961edbcdd60876d"
  },
  "feat|Complete_Arcane|TWIN SPELL": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: one roll applied to both instances of a spell",
   "prerequisites": {
    "review": 1
   },
@@ -3335,9 +3482,29 @@
   "sha256": "d0032f54204a642eecd5a110c04d6524076367eeeaa120401c78098fb0431d17"
  },
  "feat|Complete_Mage|FEY POWER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
+  "omits": "caster level for other numbers: compile the spell at the raised level; warlock invocations",
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.fey_power.spell_dc_enchantment",
+     "op": "mod",
+     "stat": "spell_dc.enchantment",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.fey_power.spell_penetration_enchantment",
+     "op": "mod",
+     "stat": "spell_penetration.enchantment",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "57d86a6d11ea5f26abd58bf747cd4baa47f6336137a8029085f156a157d1faed"
  },
@@ -3372,9 +3539,29 @@
   "sha256": "67a547be7e1608258a74315945b028362ad4dc29657aab8433feb2081b831963"
  },
  "feat|Complete_Mage|FIENDISH POWER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
+  "omits": "caster level for other numbers: compile the spell at the raised level; warlock invocations",
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.fiendish_power.spell_dc_evil",
+     "op": "mod",
+     "stat": "spell_dc.evil",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.fiendish_power.spell_penetration_evil",
+     "op": "mod",
+     "stat": "spell_penetration.evil",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "5b35cea28920a38ecd07cc47b4509bc78522dfe3484a85c49bee9f52d590adfe"
  },
@@ -3882,9 +4069,21 @@
   "sha256": "1455d98694de6127ad606c5d6389922e01882c94fa15d4cf17dd708b39bc3388"
  },
  "feat|Complete_Psionic|Epic Power Penetration": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
   "prerequisites": {
    "review": 2
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.epic_power_penetration.spell_penetration_psionic",
+     "op": "mod",
+     "stat": "spell_penetration.psionic",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "5561517bdd4db66f87a1c0717722239666d8b4f897f89d4cd7cbcac52c4d53fa"
  },
@@ -4041,10 +4240,31 @@
   "sha256": "5d5d5a90707c77ede7359bbcd1d0d8aa561c7ccba41cb297c1add17cc92c88b0"
  },
  "feat|Complete_Psionic|ILLITHID COMPULSION": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
+  "omits": "caster level for other numbers: compile the spell at the raised level",
   "prerequisites": {
    "review": 1
   },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.illithid_compulsion.spell_dc_compulsion",
+     "op": "mod",
+     "stat": "spell_dc.compulsion",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.illithid_compulsion.spell_penetration_compulsion",
+     "op": "mod",
+     "stat": "spell_penetration.compulsion",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "scope": "condition: psionic powers only (a manifester's sheet)",
   "sha256": "26bb5ba32f94e76364e31624d12958674f403bf7c2fc2e2ba98be8ce676969a1"
  },
  "feat|Complete_Psionic|ILLITHID ENTHUSIAST": {
@@ -6730,7 +6950,14 @@
   "sha256": "0e00b805fc1f11776141fbe018fe70a99600257facda47927316a8c02e18a8ad"
  },
  "feat|Expanded_Psionics_Handbook|ENLARGE POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "psionic_focus": 1
+   },
+   "op": "enlarge",
+   "slots": 0
+  },
   "sha256": "34e9eb6e5cea8cd46e4b23e80943adc35ece0270b5f951e037e6ac6d1a787346"
  },
  "feat|Expanded_Psionics_Handbook|EXPANDED KNOWLEDGE": {
@@ -6741,7 +6968,15 @@
   "sha256": "491787222de17d230d690994fb1fe4941f969dd8f6b8b608f686d44205db9e69"
  },
  "feat|Expanded_Psionics_Handbook|EXTEND POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "pp": 2,
+    "psionic_focus": 1
+   },
+   "op": "extend",
+   "slots": 0
+  },
   "sha256": "5ccbf06af76b81351ea939915eaea5c8c562c5017ede98ee9e0b03022dc0be72"
  },
  "feat|Expanded_Psionics_Handbook|Epic Expanded Knowledge": {
@@ -6819,7 +7054,16 @@
   "sha256": "7fbd6de7e0f7c0cf9d03e571d7276eec0d17a21dee6f3e013925d4c76981e85a"
  },
  "feat|Expanded_Psionics_Handbook|GREATER POWER PENETRATION": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "psionic_focus": 1
+   },
+   "op": "penetration",
+   "slots": 0,
+   "value": 4
+  },
+  "omits": "stacking with Power Penetration on one manifestation (each expends the focus)",
   "prerequisites": {
    "review": 1
   },
@@ -6833,7 +7077,16 @@
   "sha256": "cf89c9e8d3cbdfa0062e42f7a925b376477bc785b8e19be857752edeb5394346"
  },
  "feat|Expanded_Psionics_Handbook|GREATER PSIONIC ENDOWMENT": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "psionic_focus": 1
+   },
+   "op": "dc",
+   "slots": 0,
+   "value": 2
+  },
+  "omits": "used in place of Psionic Endowment, whose prerequisite it is",
   "prerequisites": {
    "review": 1
   },
@@ -6930,7 +7183,15 @@
   "sha256": "2326cbfd52e743e9dccbd98cb8ecd189c0b161a1ddb61c6cf436d731a73d096c"
  },
  "feat|Expanded_Psionics_Handbook|MAXIMIZE POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "pp": 4,
+    "psionic_focus": 1
+   },
+   "op": "maximize",
+   "slots": 0
+  },
   "sha256": "e2cd55f8b8a3a43051eed9f55c244d7fe4cd6f4e7b5d3a66e3bfadd4241e55c2"
  },
  "feat|Expanded_Psionics_Handbook|MENTAL LEAP": {
@@ -6972,7 +7233,15 @@
   "sha256": "7f7d133840b013cec2c5c63fc25c7a15943047617dd1f97273b65e807c6f9141"
  },
  "feat|Expanded_Psionics_Handbook|MPOWER POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "pp": 2,
+    "psionic_focus": 1
+   },
+   "op": "empower",
+   "slots": 0
+  },
   "sha256": "429cd0e3501cc473e51b4d411e54621fa9b754d92d4b01a377285778e261c08e"
  },
  "feat|Expanded_Psionics_Handbook|NARROW MIND": {
@@ -7008,7 +7277,15 @@
   "sha256": "1913ddf944588467762dc13916dc1deeedf8a0e897c0395bd4d43659b1615cac"
  },
  "feat|Expanded_Psionics_Handbook|POWER PENETRATION": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "psionic_focus": 1
+   },
+   "op": "penetration",
+   "slots": 0,
+   "value": 4
+  },
   "sha256": "71cacd70d71958e5b1a681b5b2ec25198dedbdf7731e35161c8edeeacca4f8a8"
  },
  "feat|Expanded_Psionics_Handbook|POWER SPECIALIZATION": {
@@ -7063,7 +7340,15 @@
   "sha256": "05025de7350b3bf966dc62c24f226c0f5c41ff74e3216b6cb04ac8f0080ef1e3"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC ENDOWMENT": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "psionic_focus": 1
+   },
+   "op": "dc",
+   "slots": 0,
+   "value": 1
+  },
   "sha256": "0c4d5e0d2a5ed689f4c01bb8dec60e97ad94593d61219a3addae41c9929e96c4"
  },
  "feat|Expanded_Psionics_Handbook|PSIONIC FIST": {
@@ -7138,7 +7423,15 @@
   "sha256": "96516c9966eed6abe521ea262fc17b2805f5c23c3565a1e511d0196eed38241e"
  },
  "feat|Expanded_Psionics_Handbook|QUICKEN POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "pp": 6,
+    "psionic_focus": 1
+   },
+   "op": "quicken",
+   "slots": 0
+  },
   "sha256": "261322884dc73bd5b5cc11d0a58c0188cafbf62f390925d0ac4b0dfb397223fb"
  },
  "feat|Expanded_Psionics_Handbook|RAPID METABOLISM": {
@@ -7242,7 +7535,7 @@
   "sha256": "f07b85a7cfde6445759818294020d3e6fb5ad3d1b1047bd87eeae1cbc04c88d6"
  },
  "feat|Expanded_Psionics_Handbook|TWIN POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "gap": "needs primitive: one roll applied to both instances of a power",
   "sha256": "f8cdc48dde43308c4db4c929eb23aa313ae1eb54326dfe2fd67d92e6a68bb46e"
  },
  "feat|Expanded_Psionics_Handbook|UNCONDITIONAL POWER": {
@@ -7259,7 +7552,15 @@
   "sha256": "23b2a9ec1999e703e6745a8daa438e7ee349c90e0e58b1755f0194d0a404e301"
  },
  "feat|Expanded_Psionics_Handbook|WIDEN POWER": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {
+    "pp": 4,
+    "psionic_focus": 1
+   },
+   "op": "widen",
+   "slots": 0
+  },
   "sha256": "a491d4d75bbccb1d74ff5969633a3311c30310299aa2be3d9be60ee445e4be3d"
  },
  "feat|Expanded_Psionics_Handbook|WILD TALENT": {
@@ -8870,13 +9171,41 @@
   "sha256": "3727e025abc8b8f609664a843769a08acd1a1fb1c5b2b3903e772ffbc72b4232"
  },
  "feat|Races_of_the_Dragon|DRACONIC POWER": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "derive": {},
+  "kind": "modifier",
+  "omits": "caster level for other numbers: compile the spell at the raised level; the heritage's subschool where it names one",
+  "params": [
+   "energy"
+  ],
   "prerequisites": {
    "class_level": {
     "Sorcerer": 1
    },
    "review": 1
   },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.draconic_power.spell_penetration",
+     "op": "mod",
+     "stat": "spell_penetration",
+     "until": "encounter",
+     "value": 1
+    },
+    {
+     "group": "codex.draconic_power.spell_dc",
+     "op": "mod",
+     "stat": "$energy_dc",
+     "until": "encounter",
+     "value": 1
+    }
+   ],
+   "time": "initial"
+  },
+  "sample": {
+   "energy": "fire"
+  },
+  "scope": "condition: arcane spells (an arcane caster's sheet)",
   "sha256": "e6cfc15cc2040fc80cab0d9d9ea043c444e45310d39396d8b5966435368b8521"
  },
  "feat|Races_of_the_Dragon|DRACONIC PRESENCE": {
@@ -9560,7 +9889,12 @@
   "sha256": "a6419fa1c65c3e676367afc79d4b55cc867da770a414d5a250076468b320a412"
  },
  "feat|SRD 3.5|Empower Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "empower",
+   "slots": 2
+  },
   "sha256": "a98b213d2a2b543fde60683df8f3269127c65e5d586ac6fc3daccdb7f00b225f"
  },
  "feat|SRD 3.5|Endurance": {
@@ -9568,7 +9902,12 @@
   "sha256": "12a8e5c81899b57146543b7b7b361371403ed356c3d60cfa5ff34070f1237016"
  },
  "feat|SRD 3.5|Enlarge Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "enlarge",
+   "slots": 1
+  },
   "sha256": "acd99b21ca6de8bdc163e8fdbc73d70d6f14b373b1e0574fb94b83e32485eeef"
  },
  "feat|SRD 3.5|Eschew Materials": {
@@ -9583,7 +9922,12 @@
   "sha256": "f6cd1782bd5d6d89c9dee262afee5aacace06d843c51c06bdcb4e942da70443a"
  },
  "feat|SRD 3.5|Extend Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "extend",
+   "slots": 1
+  },
   "sha256": "1bb91962a6ec2a1cf8450fb1ae1024735950ed55b5f5a5c1e9aa6f5ea226b107"
  },
  "feat|SRD 3.5|Extra Turning": {
@@ -9632,11 +9976,23 @@
   "sha256": "7590db871e695c761e906b0f4315abab4f24f0aab6d9521a2a35c342a96a7a65"
  },
  "feat|SRD 3.5|Greater Spell Penetration": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
   "prerequisites": {
    "feats": [
     "Spell Penetration"
    ]
+  },
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.greater_spell_penetration.spell_penetration",
+     "op": "mod",
+     "stat": "spell_penetration",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
   },
   "sha256": "4ccedaad10677353b87ea07cef4eb3a70218a9e1f2d64fc1403f2e08dc204903"
  },
@@ -9713,7 +10069,18 @@
   "sha256": "529d476cd090e00255f89df43095b2ccae10b6328e609c5aeed62ec53d5ac29c"
  },
  "feat|SRD 3.5|Heighten Spell": {
-  "gap": "needs primitive: metamagic or metapsionic alteration",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "heighten",
+   "slots": 0
+  },
+  "params": [
+   "to"
+  ],
+  "sample": {
+   "to": 9
+  },
   "sha256": "da7b180ba29053126cf6daec0b2b8fc99d2daa3d63703c73b144a4044c7f2064"
  },
  "feat|SRD 3.5|Improved Bull Rush": {
@@ -9912,7 +10279,12 @@
   "sha256": "df00f436c80de266beb78eb60f5210f6182dd9407dbf333f1ee6c3aa84a3b1bf"
  },
  "feat|SRD 3.5|Maximize Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "maximize",
+   "slots": 3
+  },
   "sha256": "85ac11798ade4d87247f890075040057e617317dd11d4fbcd4546d5d703fdd8e"
  },
  "feat|SRD 3.5|Mobility": {
@@ -10069,7 +10441,12 @@
   "sha256": "ec96ca2f3b0b0d30c0a2f1d04ecc07a90ca5f04536d95b4c5ec30e8db6e65328"
  },
  "feat|SRD 3.5|Silent Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "silent",
+   "slots": 1
+  },
   "sha256": "94b00288e5b53043c81a12257d762c4db50fc24c65f54aeccb457034f478c0ec"
  },
  "feat|SRD 3.5|Simple Weapon Proficiency": {
@@ -10107,7 +10484,19 @@
   "sha256": "6ade67f3325c5bac74f7474d793ed6e0f275c59b44ece093621d41e080bd6d22"
  },
  "feat|SRD 3.5|Spell Penetration": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "modifier",
+  "rule": {
+   "effects": [
+    {
+     "group": "codex.spell_penetration.spell_penetration",
+     "op": "mod",
+     "stat": "spell_penetration",
+     "until": "encounter",
+     "value": 2
+    }
+   ],
+   "time": "initial"
+  },
   "sha256": "271695f535bd48b84b939ba5bd59ec8672dad5f3d666fd208c20f331f6f8bcf6"
  },
  "feat|SRD 3.5|Spirited Charge": {
@@ -10142,7 +10531,7 @@
   "sha256": "ce2f7ae4a8c1f3c92fc7e9f1628832cee1b2503877fc4f62cb92f1108e824b0d"
  },
  "feat|SRD 3.5|Still Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "gap": "needs primitive: somatic components (casting while bound or grappled)",
   "sha256": "2ea02b740a1033a1828bc27385e874af5c5c6bfb691f1ea354badc8babc3505d"
  },
  "feat|SRD 3.5|Stunning Fist": {
@@ -10304,7 +10693,12 @@
   "sha256": "4adf068782e3bbfbd446815c68133ba23f9bec120283ac8abe358c10c6f0c749"
  },
  "feat|SRD 3.5|Widen Spell": {
-  "gap": "needs primitive: spellcasting or manifesting modifier",
+  "kind": "metamagic",
+  "metamagic": {
+   "cost": {},
+   "op": "widen",
+   "slots": 3
+  },
   "sha256": "8e8940a2cd64312a491bac3fd77b753dc339e6d9a76b846064379ac6020f2291"
  },
  "feat|Tome_of_Battle|ADAPTIVE STYLE": {

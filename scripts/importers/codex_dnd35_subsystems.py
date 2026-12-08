@@ -234,6 +234,13 @@ def compile_entry(family, name, **params):
         elif type(v) is not int:
             raise ValueError(f"parameter {k} must be an integer")
     rule = expr.render(copy.deepcopy(entry["rule"]), params)
+    if family == "power":
+        # Spellcasting modifiers read the power's tags (abilities.SPELL_TAGS):
+        # psionic, its discipline and descriptors (scripts/importers/_spell_tags.py).
+        from .codex_dnd35_spell import tag_effects
+        tag_effects(rule["effects"] if "effects" in rule else
+                    [e for sub in rule.values() for e in sub["effects"]],
+                    ["psionic"] + entry.get("tags", []))
     casting = None
     if "level" in params and params["level"] < 1:
         raise ValueError("level must be at least 1")
