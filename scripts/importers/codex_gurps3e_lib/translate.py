@@ -1,0 +1,281 @@
+"""Hand translations of GURPS 3e spell and magic-item prose into engine rules.
+
+Each entry below was written by reading the row's full text in the owner's
+Codex export (never committed). Only what the text states is translated; a
+mechanic the effect vocabulary (scripts/abilities.py) lacks is recorded as a
+gap instead of approximated. ``build_rules`` turns these into the committed
+table data/codex_gurps3e/rules.json, keyed "<family>|<book>|<name>" with the
+sha256 of the row's full text as the receipt.
+
+Spell rules follow scripts/importers/gcs_gurps.compile_spell: a 3d6
+``native_check`` against the spell skill (param ``skill``) whose success fires
+the effect, paying ``energy`` as fatigue. The d20 accuracy of an attack is the
+caller's (param ``attack``), as with every GURPS conversion here: no GURPS to
+d20 skill conversion is approved (migration/GM_RULINGS_REQUIRED.md).
+
+Spell table fields:
+  kind      "touch" (melee), "jet" (ranged, range = dice in hexes),
+            "missile" (ranged, fixed max range), "buff" (self modifier)
+  energy    (min, max) energy the caster may spend
+  per       (dice, adds) of damage per point of energy
+  dtype     engine damage kind or None (physical)
+  max_yards fixed maximum range (missiles)
+  mods      [(stat, value)] for buffs
+  cost      fixed energy for buffs
+  omitted   what the text states that the rule leaves out
+"""
+
+SPELLS = {
+    # Grimoire (3e). Touch spells: "Caster must touch the subject"; damage
+    # per point of energy, cost 1 to 3, no casting time (1 second).
+    "Shocking Touch": dict(kind="touch", energy=(1, 3), per=(1, 0), dtype="electricity",
+                           omitted=["metal conductors extend the touch",
+                                    "armor protects as for electrical damage"]),
+    "Burning Touch": dict(kind="touch", energy=(1, 3), per=(1, 0), dtype="fire",
+                          omitted=["armor, Toughness and insulators protect normally"]),
+    # Jets: "Range is equal to the number of dice"; dodged or blocked, not
+    # parried (a ranged profile allows Dodge only); 1 second duration.
+    "Steam Jet": dict(kind="jet", energy=(1, 3), per=(1, -1), dtype=None,
+                      omitted=["knockback", "blinding on a face hit (no hit locations)",
+                               "maintained for further seconds at the same cost",
+                               "scalding damage carries no engine damage kind"]),
+    "Acid Jet": dict(kind="jet", energy=(1, 3), per=(1, -1), dtype="acid",
+                     omitted=["knockback", "blinding on a face hit (no hit locations)",
+                              "maintained for further seconds at the same cost"]),
+    # Missiles: thrown with Spell Throwing; 1 to 3 seconds to cast is charged
+    # and thrown in one main action (as gcs_gurps does for 4e missiles).
+    "Acid Ball": dict(kind="missile", energy=(1, 3), per=(1, 0), dtype="acid", max_yards=50,
+                      omitted=["half damage beyond 25 yards", "GURPS Acc +1",
+                               "missile charged and thrown in one main action"]),
+    "Sunbolt": dict(kind="missile", energy=(1, 3), per=(1, -1), dtype=None, max_yards=150,
+                    omitted=["impaling wounding modifier", "half damage beyond 75 yards",
+                             "GURPS Acc +2", "blinding and double damage on face or eye hits",
+                             "mirror reflection", "double damage to vampires and shadow creatures",
+                             "missile charged and thrown in one main action"]),
+    # "The subject gains the benefit of the Combat Reflexes advantage": +1 to
+    # every active defense (the hybrid ``defense`` modifier, as gcs_gurps maps
+    # Combat Reflexes). Cost 5; 1 minute, the whole fight.
+    # GURPS Magic (3e) missiles: "Time to cast: 1 to 3 seconds" (charged).
+    "Fireball": dict(kind="missile", energy=(1, 3), per=(1, 0), dtype="fire", max_yards=50,
+                     omitted=["half damage beyond 25 yards", "GURPS Acc +1", "ignites flammables",
+                              "missile charged and thrown in one main action"]),
+    "Lightning": dict(kind="missile", energy=(1, 3), per=(1, -1), dtype="electricity",
+                      max_yards=100,
+                      omitted=["metal armor counts as PD 0, DR 1", "half damage beyond 50 yards",
+                               "GURPS Acc +3", "missile charged and thrown in one main action"]),
+    "Stone Missile": dict(kind="missile", energy=(1, 3), per=(1, 1), dtype=None, max_yards=80,
+                          omitted=["half damage beyond 40 yards", "GURPS Acc +2",
+                                   "missile charged and thrown in one main action"]),
+    "Ice Sphere": dict(kind="missile", energy=(1, 3), per=(1, 0), dtype=None, max_yards=80,
+                       omitted=["double damage to creatures of fire", "half damage beyond 40 yards",
+                                "GURPS Acc +2", "missile charged and thrown in one main action"]),
+    "Ice Dagger": dict(kind="missile", energy=(1, 3), per=(1, -1), dtype=None, max_yards=60,
+                       omitted=["impaling wounding modifier", "half damage beyond 30 yards",
+                                "GURPS Acc +3", "missile charged and thrown in one main action"]),
+    # "Treat it as a hand weapon"; range in hexes equals the dice; dodged or
+    # blocked, not parried.
+    "Flame Jet": dict(kind="jet", energy=(1, 3), per=(1, 0), dtype="fire",
+                      omitted=["second jet as an off-hand weapon",
+                               "maintained for further seconds at the same cost"]),
+    # Healing: "the same amount is restored" (Minor), "twice the amount spent"
+    # (Major). Cast here on the caster.
+    "Minor Healing": dict(kind="heal", energy=(1, 3), per=1,
+                          omitted=["cast on another by touch", "-3 per repeat on a subject per day"]),
+    "Major Healing": dict(kind="heal", energy=(1, 4), per=2,
+                          omitted=["cast on another by touch", "-3 per repeat on a subject per day"]),
+    # "Adds to the passive defense": PD adds to every active defense. "Cost:
+    # Twice the PD given, up to a maximum PD bonus of 5". Param ``level`` is
+    # the PD bonus.
+    "Shield": dict(kind="level_buff", stat="defense", levels=(1, 5), cost_per_level=2,
+                   omitted=["1 minute duration taken as the whole encounter",
+                            "half cost to maintain"]),
+    "Reflexes": dict(kind="buff", cost=5, mods=[("defense", 1)],
+                     omitted=["Combat Reflexes initiative, Fright Check and fast-draw bonuses",
+                              "1 minute duration taken as the whole encounter"]),
+}
+
+# Spell rows the text rules out, by name: the gap tag says why.
+SPELL_GAPS = {
+    "Concussion": "needs primitive: thrown missile with an area burst",
+    "Explode": "source: affects objects only",
+    "Rive": "source: affects objects only",
+    "Toughen": "source: affects objects only",
+    "Lightning Whip": "needs primitive: multi-second casting (2 seconds)",
+    "Electric Weapon": "needs primitive: multi-second casting (2 seconds)",
+    "Electric Missiles": "needs primitive: multi-second casting (3 seconds)",
+    "Icy Missiles": "needs primitive: multi-second casting (3 seconds)",
+    "Lightning Stare": "needs primitive: multi-second casting (2 seconds)",
+    "Icy Breath": "needs primitive: multi-second casting (2 seconds)",
+    "Breathe Steam": "needs primitive: multi-second casting (2 seconds)",
+    "Spit Acid": "needs primitive: multi-second casting (2 seconds)",
+    "Breathe Radiation": "needs primitive: radiation dose",
+    "Radiation Jet": "needs primitive: radiation dose",
+    "Ball of Lightning": "needs primitive: persistent area of effect",
+    "Mud Jet": "needs primitive: knockback",
+    "Snow Jet": "needs primitive: knockback",
+    "Flaming Armor": "needs primitive: damage aura (backlash on melee hit)",
+    "Electric Armor": "needs primitive: damage aura (backlash on melee hit)",
+    "Balance": "needs primitive: knockdown and footing rolls",
+    "Ambidexterity": "needs primitive: off-hand penalty",
+    "Strengthen Will": "needs primitive: Will modifier against spells",
+    "Stop Bleeding": "needs primitive: bleeding",
+    "Initiative": "source: acts on the caster's creations, no combat effect of its own",
+    "Distant Blow": "needs primitive: multi-second casting (3 seconds)",
+    "Weapon Self": "needs primitive: quick contest against the subject's attribute (resisted spell)",
+    "Hardiness": "needs primitive: DR modifier",
+    "Block": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
+    "Deathtouch": "needs primitive: damage that ignores PD and DR",
+    "Explosive Fireball": "needs primitive: thrown missile with an area burst",
+    "Water Jet": "needs primitive: knockback",
+    "Air Jet": "needs primitive: knockback",
+    "Sand Jet": "needs primitive: blinding on a failed HT roll",
+    "Light Jet": "needs primitive: blinding on a failed HT roll",
+    "Sound Jet": "needs primitive: stun on a failed HT roll",
+    "Thunderclap": "needs primitive: deafening on a failed HT roll",
+    "Armor": "needs primitive: DR modifier",
+    "Missile Shield": "needs primitive: immunity to missiles",
+    "Might": "needs primitive: GURPS attribute modifier (ST)",
+    "Dexterity": "needs primitive: GURPS attribute modifier (DX)",
+    "Vigor": "needs primitive: GURPS attribute modifier (HT)",
+    "Resist Pain": "needs primitive: stun and shock immunity",
+    "Shatter": "source: affects objects only",
+    "Curse-Missile": "needs primitive: thrown resisted spell (three rolls)",
+}
+
+# GURPS 3e magic weapons: the base weapon the text names (its damage from the
+# GCS Basic Set record, which prints the same thrust/swing formula as the 3e
+# weapon table for these weapons), Puissance (+damage) and Might (+ST, which
+# raises thrust/swing damage). Accuracy adds to the wielder's weapon skill:
+# the caller folds it into ``attack``; it is listed in the receipt.
+WEAPONS = {
+    "Alarum": dict(base="Broadsword", puissance=3, accuracy=2),
+    "The Bickering Brothers": dict(base="Thrusting Broadsword", puissance=3, accuracy=3),
+    "Deceiver": dict(base="Thrusting Broadsword", puissance=1, accuracy=3),
+    "Defender": dict(base="Thrusting Broadsword", puissance=1, accuracy=2),
+    "Loosefingers": dict(base="Broadsword", puissance=1, accuracy=1,
+                         omitted=["Spasm variant on a successful parry"]),
+    "Mentor": dict(base="Broadsword", puissance=2, accuracy=2),
+    "Phantom": dict(base="Broadsword", puissance=3, accuracy=1,
+                    omitted=["Invisibility (defender penalty)"]),
+    "Smiter": dict(base="Broadsword", puissance=3,
+                   omitted=["critical hit range widened by one"]),
+    "Steadfast": dict(base="Broadsword", puissance=2, accuracy=2),
+    "Surtur's and Ymir's Swords": dict(base="Greatsword", puissance=3, accuracy=3, might=5,
+                                      omitted=["Flaming Weapon or Icy Weapon"]),
+    "Titan": dict(base="Thrusting Greatsword", puissance=3, accuracy=3, might=5,
+                  omitted=["Dexterity +5", "Vigor +5"]),
+    "Paragon": dict(base="Thrusting Broadsword", puissance=3, accuracy=2, might=5,
+                    omitted=["Dexterity +3", "Dancing Sword", "Flash", "Shatter"]),
+    "Woodlands Sword": dict(base="Shortsword", puissance=1, accuracy=1),
+    "Needle Sword": dict(base="Broadsword", puissance=1, accuracy=1),
+    "The Merciful Bow": dict(base="Longbow", puissance=3, accuracy=3),
+    "Siege-Bow": dict(base="Composite Bow", puissance=3,
+                      omitted=["Disintegrate on inanimate targets"]),
+    "The Shimmery Axe": dict(base="Great Axe", puissance=3, accuracy=3,
+                             omitted=["Blur +5 (defender penalty)"]),
+    "Thrym's Axe": dict(base="Great Axe", puissance=3, accuracy=1,
+                        omitted=["Icy Weapon"]),
+    "Thulin's Axe": dict(base="Axe", puissance=3, accuracy=3,
+                         omitted=["Disintegrate, Earthquake and elemental spells"]),
+    "Dervish Blades": dict(base="Large Knife", puissance=3, accuracy=3,
+                           omitted=["paired-knife Great Haste and Berserker"]),
+    "Treacher's Lance": dict(base="Lance", puissance=3, accuracy=3, might=5),
+    "Beast Staff": dict(base="Quarterstaff", puissance=2, accuracy=1,
+                        omitted=["animals of IQ 6 or less will not harm the holder"]),
+    # Magic Items 2 and 3 (3e).
+    "Coldblood": dict(base="Thrusting Broadsword", puissance=1, accuracy=1,
+                      omitted=["Resist Pain and Strong Will +3 while fighting"]),
+    "Ellthiessin": dict(base="Rapier", puissance=1, accuracy=2,
+                        omitted=["Fencing and Acrobatics at 16", "Stealth +2 in wilderness"]),
+    "Intimidator": dict(base="Thrusting Greatsword", puissance=4, accuracy=2,
+                        omitted=["+2 to intimidate; reactions"]),
+    "Whisperlight": dict(base="Rapier", puissance=1, accuracy=2,
+                         omitted=["parries against it and attacks on the wielder at -2"]),
+    "Returning Axe": dict(base="Throwing Axe", puissance=3, accuracy=3,
+                          omitted=["returns when thrown; second pass at skill-2"]),
+    "Harvester’s Scythe": dict(base="Scythe", puissance=1,
+                                   omitted=["double damage to plants", "no fatigue from use"]),
+    "Barricade": dict(base="Thrusting Greatsword", puissance=1, accuracy=1,
+                      omitted=["PD 3 and DR 6 around the wielder and allies", "+5 HP and +5 fatigue"]),
+    "Broken Sword": dict(base="Broadsword", puissance=1, accuracy=1,
+                         omitted=["invisible blade: defenders at -1 to -3"]),
+    "Angelic Alliance": dict(base="Greatsword", puissance=2, accuracy=2,
+                             omitted=["other enchantments the text leaves unknown"]),
+}
+
+# Items that cast a translated spell (see SPELLS) at a stated skill.
+CASTS = {
+    "Sun Staff": dict(spell="Fireball", skill=16,
+                      omitted=["immunity to heat, fire and light attacks", "+2 to light spells"]),
+}
+
+ITEM_GAPS = {
+    "Berserker's": "source: Accuracy and Puissance not quantified",
+    "Variable Polearm": "source: Accuracy and Puissance not quantified",
+    "Mountebank's Stick": "source: base weapon not identified",
+    "Multitudinous Sword": "source: base weapon not identified",
+    "Equalizer": "needs primitive: damage drained to the wielder (Steal Health)",
+    "Wound Wand": "needs primitive: damage drained to the wielder (Steal Health)",
+    "Shocking Mace": "needs primitive: per-weapon modifier (electrical damage rider)",
+    "The Mangier": "needs primitive: damage that ignores armor",
+    "Bomb-Prodd": "needs primitive: thrown missile with an area burst",
+    "Gremlin Gems": "needs primitive: thrown missile with an area burst",
+    "Animate Armor": "needs primitive: DR modifier",
+    "Demon Armor": "needs primitive: DR modifier",
+    "Equestrian Armor": "needs primitive: DR modifier",
+    "Evasive Armor": "needs primitive: DR modifier",
+    "Sun King's Armor": "needs primitive: DR modifier",
+    "Scabbard": "needs primitive: DR modifier",
+    "Dragonhide": "needs primitive: DR modifier",
+    "Elven Silversilk": "needs primitive: DR modifier",
+    "Satyr's Feet": "needs primitive: GURPS attribute modifier (DX)",
+    "Brawler's Gauntlets": "needs primitive: GURPS attribute modifier (ST)",
+    "Gawain's Belt": "needs primitive: GURPS attribute modifier (ST, HT)",
+    "Pugilist's Gloves": "needs primitive: skill modifier",
+    "Kickboxer's Shirt": "needs primitive: skill modifier",
+    "Stonefist Bracers": "needs primitive: per-weapon modifier (unarmed damage by ST)",
+    "Hotfinger Ring": "needs primitive: per-weapon modifier (unarmed burning damage)",
+    "Frenzy": "needs primitive: forced All-Out Attack (no active defense)",
+    "Axe of the Dwarven Thanes": "source: base weapon not identified",
+    "Hell Razor": "source: base weapon varies (longsword, broadsword, bastard sword or greatsword)",
+    "Nature's Wrath": "needs primitive: armor divisor (Penetrating Blade)",
+    "Diamond Dagger": "needs primitive: armor divisor (DR divided by 2)",
+    "The Handy Blade": "needs primitive: armor divisor (Penetrating Blade)",
+    "Tickling Whip": "needs primitive: entangle (Knots, Tickle)",
+    "Swashbuckler’s Boots": "needs primitive: per-weapon modifier (kick)",
+    "Bowsword": "source: Accuracy and Puissance not quantified",
+    "Tortoise Shell": "needs primitive: DR modifier",
+    "Cruel Cesti": "needs primitive: GURPS attribute modifier (ST)",
+    "Bearclaw Cesti": "needs primitive: GURPS attribute modifier (ST)",
+    "Heddsmann's Axe": "needs primitive: GURPS attribute modifier (DX, ST)",
+    "Magical Masks": "source: three different masks in one entry",
+}
+
+
+def spell_gap(name, fields):
+    """The gap tag for a spell row with no hand translation, from the
+    structured header the codex build split out (class, resistance, time)."""
+    if name in SPELL_GAPS:
+        return SPELL_GAPS[name]
+    f = fields or {}
+    klass = (f.get("spell_class") or "").casefold()
+    resist = (f.get("resist") or "").casefold()
+    time = (f.get("time_to_cast") or "").casefold()
+    if "enchantment" in klass:
+        return "needs primitive: enchantment (item creation)"
+    if "information" in klass or "information" in resist:
+        return "source: information spell (no combat effect)"
+    if klass == "blocking":
+        return "needs primitive: blocking spell (single-attack defense behind a spell roll)"
+    if "resist" in resist:
+        return "needs primitive: quick contest against the subject's attribute (resisted spell)"
+    if "area" in klass or "area" in resist:
+        return "needs primitive: persistent area of effect"
+    if any(w in time for w in ("minute", "hour")) or (
+            "second" in time and not time.startswith("1 ")):
+        return "needs primitive: multi-second casting (" + time.rstrip(".") + ")"
+    return "source: no combat rule in the text (utility spell)"
+
+
+def item_gap(name):
+    return ITEM_GAPS.get(name, "source: no combat rule in the text (utility or plot item)")

@@ -1,0 +1,98 @@
+# Codex 3.5 feats and epic feats
+
+`scripts/importers/codex_dnd35_feat.py` makes the owner's Codex feat rows
+(families `feat`, 1,244 rows, and `epic_feat`, 154 rows) executable in fights.
+
+## How it works
+
+Each row's full text in the private export was read and translated into a
+`scripts/abilities.py` rule by hand (`codex_dnd35_feat_lib/translations.py`).
+`codex_dnd35_feat_lib/build.py` stamps every row with the sha256 of its text,
+parses the prerequisite line into machine-checkable prerequisites, and writes
+`scripts/importers/data/codex_dnd35_feat/rules.json`. Rows without a
+translation get a gap: a hand verdict where one was made, otherwise a keyword
+classification naming the engine piece the row would need. The table holds no
+source text.
+
+    python -m scripts.importers.codex_dnd35_feat_lib.build PATH/engine_data.json
+
+A row counts as converted only when its rule validates in abilities.py; the
+test compiles every converted row onto a real sheet and runs each one in
+fights on the Python reference and the Rust kernel, turn by turn on the same
+dice tape. With `NPE_CODEX_EXPORT` pointing at the export, a row whose text
+changed since translation stops converting and the receipt test fails.
+
+Rows that D35E or PRC8 already execute (the SRD and ELH save feats, Power
+Attack, Combat Expertise, Epic Prowess) stay theirs.
+
+## Counts (export of 2026-12-05, 18,352 rows)
+
+| family | rows | converted before | converted after |
+|---|---:|---:|---:|
+| feat | 1,244 | 4 (PRC8) | 39 (+35 here) |
+| epic_feat | 154 | 5 (D35E) | 10 (+5 here) |
+
+Converted here: Weapon Focus, Greater Weapon Focus, Weapon Specialization,
+Greater Weapon Specialization, Epic Weapon Focus (2 books), Epic Weapon
+Specialization, Power Critical, Dodge, Epic Dodge (2 books), Two-Weapon
+Defense, Greater Two-Weapon Defense, Armor Skin (Complete Warrior), Draconic
+Skin (2 books), Thri-Kreen Carapace, Illithid Skin, Phalanx Fighting, Shield
+Specialization, Mage Slayer, Cerulean Fortitude/Reflexes/Will, Midnight
+Augmentation, Word Given Form, Unbelievable Luck, Survivor's Luck, Reckless
+Offense, Divine Might, Armor of God, Air/Law/Protection Devotion, Ascetic Mage,
+True Believer, Divine Fortune, Enhanced Elan Resistance, Dexterous Fortitude,
+Dexterous Will.
+
+Run `python scripts/importers/codex_dnd35_feat.py gaps` for every gap reason
+with its count. The largest: spellcasting or manifesting modifiers (144),
+rows with no recognised combat mechanic (123), metamagic (87), no full text
+in the export (63), movement (61), item creation (61), skill modifiers (51).
+The engine primitives that would unlock the most combat feats: a modifier
+that applies only to ranged attacks, one that applies only against a
+designated foe or condition (flanking, charging, favored enemy), hit point and
+initiative modifiers, damage reduction, and a psionic focus state.
+
+## Using a feat
+
+Feats are never bound automatically. A sheet opts in:
+
+    python scripts/importers/codex_dnd35_feat.py fight hobgoblin \
+        "Weapon Focus:weapon=Longsword" "Dodge" vs owlbear --count 20
+    python scripts/importers/codex_dnd35_feat.py opt-in my.json \
+        "Air Devotion:character_level=8" --out my-feats.json
+    python scripts/importers/codex_dnd35_feat.py list
+
+`Name@Book` picks a book where two books' translations differ. Weapon feats
+refuse a sheet that also attacks with another weapon. Feats spending a class
+resource (turn undead, spell slots, power points) need that pool on the sheet;
+pools a feat grants itself (luck rerolls, once per day uses) are added.
+
+Prerequisites: `codex_dnd35_feat.check_prerequisites(name, card, feats)`
+returns pass/fail/review rows in the `prc8_feats` format; prerequisite items
+the parser could not read are listed as one review row.
+
+## Sheet key (pending #225)
+
+When `SHEET_KEYS` from PR #225 is on main, add one entry to
+`scripts/importers/__init__.py`:
+
+    def _codex_feat(name, params, raw):
+        from . import codex_dnd35_feat
+        return codex_dnd35_feat.sheet_entry(name, params, raw)
+
+    "codex_feat": (_codex_feat, {"book", "family"}, True),
+
+after which a sheet can list `{"codex_feat": "Weapon Focus", "params":
+{"weapon": "Longsword"}}` under `abilities`.
+
+## Known limits
+
+* "Designate an opponent" feats (Dodge, Epic Dodge, Midnight Augmentation,
+  Word Given Form) are exact one on one; in a group fight they apply against
+  every foe.
+* Conditional feats (two weapons, heavy shield and light weapon, the chosen
+  shield) are the sheet author's assertion that the condition holds.
+* Reckless Offense is taken every turn while opted in.
+* combat_log.line raises on a hit that deals no damage without a parry (an
+  Epic Dodge cancellation or a concealment miss); the fight command prints
+  those as "negated". The shared printer is not changed here.
