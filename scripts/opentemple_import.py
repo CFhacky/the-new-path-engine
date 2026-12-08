@@ -761,6 +761,12 @@ class Walk:
             return ("rsad",)
         if "IsFriendly" in cond:
             return ("friendly",) if not negated else ("neg", "friendly")
+        aligned = re.fullmatch(ALIGNMENT_TEST, text)
+        if aligned:
+            # alignment.IsGood() and kin (AlignmentExtensions.cs:33-51) on the
+            # target's GetAlignment(): HolySmite.cs:43-46.
+            label = ("alignment", aligned[1].casefold())
+            return label if not negated else ("neg",) + label
         if "IsMonsterCategory" in cond:
             found = re.findall(r"MonsterCategory \. (\w+)", text)
             label = ("category", "/".join(dict.fromkeys(found)) if found else text)
@@ -776,6 +782,10 @@ class Walk:
                 return ("neg", "touch")
             return ("touch-other", text)
         return ("cond", text)
+
+
+# A condition that is one alignment flag test of the target's alignment.
+ALIGNMENT_TEST = r"[!( ]*alignment \. Is(Good|Evil|Lawful|Chaotic) \( \)[) ]*"
 
 
 def norm_label(label):
@@ -1386,6 +1396,20 @@ def analyse(key):
         raise Unsupported("death effect")
     if not acts:
         raise Unsupported(NO_EFFECT)
+    if any(lab[0] == "alignment" for a in acts for lab, _ in a["path"]):
+        # The engine gates by alignment (only / except / by_type
+        # "alignments", migration/ALIGNMENT.md). Every script that branches
+        # on one alignment flag (HolySmite.cs, OrdersWrath.cs, ChaosHammer.cs,
+        # UnholyBlight.cs) deals DamageType.Magic, which has no engine kind,
+        # and quarter damage on a neutral target's save; those are reported
+        # first, before any join of the alignment arms.
+        for a in acts:
+            if a["name"] in DAMAGE_ACTIONS:
+                damage_kind(kind_arg(a["args"]))
+        if any(x[1] == script_constants()["DAMAGE_REDUCTION_QUARTER"] for a in acts
+               for x in a["args"] if x[0] == "k"):
+            raise Unsupported("quarter damage on a save")
+        raise Unsupported("alignment branches not joined")
     kinds = []
     for a in acts:
         for lab, _ in a["path"]:

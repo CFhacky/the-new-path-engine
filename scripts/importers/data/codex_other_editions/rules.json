@@ -448,6 +448,64 @@
    "shatters on a d20 of 10 or less after each use"
   ]
  },
+ "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Knight": {
+  "sha256": "66faf8116a56416121464f6ede82ad19b159ff0b67d6519a0c0cfbc71279df46",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "by_type": [
+      {
+       "alignments": [
+        "evil"
+       ],
+       "effect": {
+        "op": "profile",
+        "accuracy": "$accuracy",
+        "dice": "1d4",
+        "bonus": "$bonus",
+        "critical": 20,
+        "multiplier": 2,
+        "power_category": "light",
+        "riders": [
+         {
+          "kind": "radiant",
+          "value": "2d6"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus; +2d6 radiant on a hit against an evil creature (alignment by_type branch)",
+  "base": "Dagger",
+  "omitted": [
+   "4 charges: 2 to heal 2d8 and cure disease and poison by touch, 4 to teleport up to 1 mile",
+   "attunement by a good creature"
+  ]
+ },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Bracers of Asmodeus": {
   "sha256": "6601b71be2d0653d17432b52b556ca2f3dc611773145659b98a77f4f297cb0f0",
   "rule": {

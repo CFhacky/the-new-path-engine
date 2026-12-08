@@ -271,6 +271,12 @@
    "reference": "Shapes abilities.py validation rejects before a fight: validate_creature_type (abilities.py:500, 'invalid creature type'), the match lists (abilities.py:522, 'invalid creature type match'), and validate_type_filters (abilities.py:627-651: filters on guard/summon/dismiss/disarm, by_type list, branch effect, branch kind and placement). A card without a type is a rule outcome, not this class: both engines reject 'creature type filter needs the target's creature type'."
   },
   {
+   "id": "card-alignment-shape",
+   "match": "^card\\ alignment$",
+   "scope": "input guard",
+   "reference": "abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMENTS ('invalid alignment') before a fight. A card without an alignment is a rule outcome, not this class: both engines reject 'alignment filter needs the target's alignment' when an alignment test meets it."
+  },
+  {
    "id": "by-type-cone",
    "match": "^by_type\\ on\\ a\\ cone$",
    "scope": "M2 explicit refusal",

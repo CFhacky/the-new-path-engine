@@ -429,10 +429,10 @@ RESISTS = {"Acid Resistance": "acid", "Cold Resistance": "cold",
            "Sonic Resistance": "sonic"}
 # The primitive each other DMG ability needs.
 DMG_GAPS = {
-    "Anarchic": "needs primitive: alignment-conditional damage rider",
-    "Axiomatic": "needs primitive: alignment-conditional damage rider",
-    "Holy": "needs primitive: alignment-conditional damage rider",
-    "Unholy": "needs primitive: alignment-conditional damage rider",
+    "Anarchic": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
+    "Axiomatic": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
+    "Holy": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
+    "Unholy": "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)",
     "Bane": "needs primitive: creature-type-conditional attack and damage bonus",
     "Brilliant Energy": "needs primitive: ignore armor and shield AC bonuses",
     "Dancing": "needs primitive: autonomous animated weapon",

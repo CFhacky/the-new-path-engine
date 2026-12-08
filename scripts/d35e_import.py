@@ -25,9 +25,12 @@ import sys
 
 try:
     from . import pcgen_lst, skill_check as skills
+    from .importers import _alignment as alignments
 except ImportError:
     import pcgen_lst
     import skill_check as skills
+    sys.path.append(str(Path(__file__).resolve().parent / "importers"))
+    import _alignment as alignments
 
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "d35e-community"
@@ -1622,6 +1625,14 @@ def creature_card(name, *, defense, pack_name="bestiary"):
     else:
         gaps[why] += 1
         card["omitted"].append(why)
+    # data.details.alignment is the stat block's alignment line, as text
+    # ("Always chaotic evil"); one that names no single alignment ("None",
+    # "Any", "Usually evil (any)") leaves the card without one.
+    alignment = alignments.from_text(data.get("details", {}).get("alignment"))
+    if alignment:
+        card["alignment"] = alignment
+    else:
+        card["omitted"].append("alignment: the record names no single alignment")
     if resistance:
         card["resistance"] = resistance
     if immunities:

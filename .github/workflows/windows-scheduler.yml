@@ -46,6 +46,7 @@ jobs:
       - run: python -m unittest discover -s tests -p test_opentemple_import.py -v
       - run: python -m unittest discover -s tests -p test_skill_mods.py -v
       - run: python -m unittest discover -s tests -p test_creature_type.py -v
+      - run: python -m unittest discover -s tests -p test_alignment.py -v
       - run: python -m unittest discover -s tests -p test_ability_scores.py -v
       - run: python -m unittest discover -s tests -p test_dot.py -v
       - run: python -m unittest discover -s tests -p test_summon_converters.py -v

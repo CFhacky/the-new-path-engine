@@ -207,7 +207,7 @@ class Parsers(unittest.TestCase):
         with self.assertRaisesRegex(c.Unsupported, "unreadable"):
             c.dmg_affix("Acid Resistance", "Acid Resistance, Improved: absorbs the first 20 "
                         "points of acid damage.")
-        with self.assertRaisesRegex(c.Unsupported, "alignment-conditional"):
+        with self.assertRaisesRegex(c.Unsupported, "untyped weapon damage rider"):
             c.dmg_affix("Holy", "")
         patch, kind = c.dmg_affix("Keen", "Made up: it doubles the threat range of a blade.")
         self.assertEqual((kind, patch), ("weapon", {"threat_multiplier": 2}))
@@ -265,7 +265,7 @@ class Rules(unittest.TestCase):
         dmg = ("35", "terms_and_affixes", "Dungeon Masters Guide v3.5")
         self.assertTrue(c.codex_converted(*dmg, "Shock"))
         self.assertIsNone(c.codex_gap(*dmg, "Shock"))
-        self.assertIn("alignment-conditional", c.codex_gap(*dmg, "Holy"))
+        self.assertIn("untyped weapon damage rider", c.codex_gap(*dmg, "Holy"))
         self.assertFalse(c.codex_converted("gurps4", *dmg[1:], "Shock"))
         self.assertIsNone(c.codex_gap("35", "terms_and_affixes", "No Book", "Shock"))
         self.assertIn(c, importers.converters())

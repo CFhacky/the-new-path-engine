@@ -33,11 +33,11 @@ BURSTS = {"flaming burst": "flaming", "icy burst": "frost", "shocking burst": "s
           "corrosive burst": "corrosive", "acidic burst": "corrosive"}
 # Properties and materials the engine leaves out, with the reason.
 OMIT = {
-    "holy": "holy: +2d6 against evil targets (needs primitive: damage rider limited by target alignment)",
-    "unholy": "unholy: +2d6 against good targets (needs primitive: damage rider limited by target alignment)",
-    "axiomatic": "axiomatic: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)",
-    "anarchic": "anarchic: +2d6 against lawful targets (needs primitive: damage rider limited by target alignment)",
-    "lawful": "lawful: +2d6 against chaotic targets (needs primitive: damage rider limited by target alignment)",
+    "holy": "holy: +2d6 against evil targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
+    "unholy": "unholy: +2d6 against good targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
+    "axiomatic": "axiomatic: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
+    "anarchic": "anarchic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
+    "lawful": "lawful: +2d6 against chaotic targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
     "bane": "bane: bonus against one creature type (needs primitive: modifier limited by target type)",
     "dragonbane": "bane: bonus against dragons (needs primitive: modifier limited by target type)",
     "wounding": "wounding: Constitution damage (needs primitive: ability damage)",
@@ -74,7 +74,7 @@ for burst, base in BURSTS.items():
 
 OCR_WORDS = ((r"flam ?ing?", "flaming"), (r"frest", "frost"))
 OMIT.update({
-    "chaotic": "chaotic: +2d6 against lawful targets (needs primitive: damage rider limited by target alignment)",
+    "chaotic": "chaotic: +2d6 against lawful targets (needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling))",
     "shadowstrike": "shadowstrike: extra reach once per day (needs primitive: reach change)",
     "eager": "eager: initiative and readiness benefits (needs primitive: initiative modifier)",
 })

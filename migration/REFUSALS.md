@@ -661,6 +661,16 @@ Shapes abilities.py validation rejects before a fight: validate_creature_type (a
 | `creature_type_gate` | `by_type branch` | 2 | no |
 | `base_effect` | `creature type filter on {op}` | 1 | no |
 
+### card-alignment-shape
+
+Scope: **input guard**.
+
+abilities.validate_alignment rejects a card alignment outside abilities.ALIGNMENTS ('invalid alignment') before a fight. A card without an alignment is a rule outcome, not this class: both engines reject 'alignment filter needs the target's alignment' when an alignment test meets it.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `creature_type_gate` | `card alignment` | 1 | no |
+
 ### by-type-cone
 
 Scope: **M2 explicit refusal**.
@@ -684,10 +694,10 @@ Shapes abilities.py validation rejects before a fight: validate_quick_contest (a
 
 ## Totals
 
-Sites: 285.
+Sites: 286.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 255
+- input guard: 256
 - per value: 5
 - reference failure: 8

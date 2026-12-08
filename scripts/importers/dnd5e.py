@@ -68,6 +68,11 @@ DEFENSE = 10
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
+try:
+    from . import _alignment as alignments
+except ImportError:  # pragma: no cover - script use
+    import _alignment as alignments
+
 
 class Unsupported(ValueError):
     """A structured 5e field with no engine primitive. ``tag`` names it."""
@@ -777,6 +782,13 @@ def overlay_from_record(row, *, reviewed=False, source):
         overlay["pools"] = pools
     if resistance:
         overlay["resistance"] = resistance
+    # 5e-database "alignment" ("chaotic evil"); "unaligned", "any alignment"
+    # and split alignments name none (scripts/importers/_alignment.py).
+    alignment = alignments.from_text(row.get("alignment"))
+    if alignment:
+        overlay["alignment"] = alignment
+    else:
+        omitted.append("alignment: " + str(row.get("alignment") or "none given"))
     walk = re.match(r"(\d+)", str(speed.get("walk", "")))
     actor = dict(speed=int(walk[1]) if walk and int(walk[1]) else 30)
     if reaches:

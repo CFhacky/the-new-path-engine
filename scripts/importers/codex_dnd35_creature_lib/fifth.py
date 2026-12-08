@@ -18,7 +18,7 @@ type is "immune". The Multiattack sentence is read only in its fixed forms
 from collections import Counter
 import re
 
-from .statblock import Unsupported
+from .statblock import Unsupported, alignments
 
 NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
        "seven": 7, "eight": 8, "twice": 2, "thrice": 3}
@@ -214,6 +214,14 @@ def parse(text, name, dnd5e):
     }
     if resistance:
         card["resistance"] = dict(sorted(resistance.items()))
+    # The size and type line ends with the alignment: "Medium elemental,
+    # neutral evil" (5e "unaligned" and "any alignment" name none).
+    line = t[head.start():].split("\n", 1)[0]
+    alignment = alignments.from_text(line.rsplit(",", 1)[1]) if "," in line else None
+    if alignment:
+        card["alignment"] = alignment
+    else:
+        card["omitted"].append("alignment: the block names no single alignment")
     actor = dict(speed=land)
     if reaches and max(reaches) != 5:
         actor["reach"] = max(reaches)

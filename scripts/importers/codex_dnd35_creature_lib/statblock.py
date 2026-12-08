@@ -48,6 +48,10 @@ from collections import Counter
 import re
 
 from . import ocr
+try:
+    from .. import _alignment as alignments
+except ImportError:  # pragma: no cover - script use
+    import _alignment as alignments
 
 
 class Unsupported(ValueError):
@@ -294,7 +298,7 @@ def parse_damage(text, omitted, label):
             value = f"{r['n']}d{r['s']}" + (r["b"] or "")
             riders.append(dict(kind=kind, value=value))
         elif r and word.split()[:1] and word.split()[0] in ALIGNED:
-            omitted.append(f"{label}: {piece} (damage against an alignment)")
+            omitted.append(f"{label}: {piece} (untyped damage against an alignment; DR treatment awaits an owner ruling)")
         elif r and word.split()[:1] and word.split()[0] in ABILITY_WORDS:
             omitted.append(f"{label}: {piece} (ability damage)")
         else:
@@ -533,6 +537,19 @@ def mode_of(alt, mode=None):
         except Unsupported:
             continue
     return None
+
+
+def block_alignment(text, f, kind):
+    """The block's alignment (scripts/importers/_alignment.py): the old
+    format's "Alignment:" line, or the abbreviation that opens the later
+    format's type line ("Always CE Large outsider (chaotic, evil)"); None
+    when the block names no single one."""
+    if kind == "old":
+        return alignments.from_text(_flat(f.get("Alignment", "")))
+    found = {alignments.from_code(m[1]) for m in re.finditer(
+        rf"(?m)^[ \t]*(?:(?:Always|Usually|Often)[ \t]+)?(LG|NG|CG|LN|N|CN|LE|NE|CE)"
+        rf"[ \t]+(?i:{SIZES})\b", text)}
+    return found.pop() if len(found) == 1 else None
 
 
 def parse(text, name, dnd5e=None, ranges=None):
@@ -797,6 +814,11 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
         card["pools"] = pools
     if resistance:
         card["resistance"] = dict(sorted(resistance.items()))
+    alignment = block_alignment(text, f, kind)
+    if alignment:
+        card["alignment"] = alignment
+    else:
+        card["omitted"].append("alignment: the block names no single alignment")
     actor = dict(speed=land)
     if reach != 5:
         actor["reach"] = reach

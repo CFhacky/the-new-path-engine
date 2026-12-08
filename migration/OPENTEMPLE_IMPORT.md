@@ -61,7 +61,7 @@ and a condition as an encounter-long modifier:
 |---:|---|---:|---|
 | 1 | status query | 73 | Chill Touch; Command; Confusion; Dispel Chaos |
 | 2 | persistent area | 61 | Acid Fog; Bless Water; Cloudkill; Consecrate |
-| 3 | script branch | 58 | Analyze Dweomer; Antidote; Bestow Curse; Blindness Deafness |
+| 3 | script branch | 54 | Analyze Dweomer; Antidote; Bestow Curse; Blindness Deafness |
 | 4 | on-add side effect | 38 | Endure Elements; Guidance; Heal; Neutralize Poison |
 | 5 | summon outside SummonMonsterBase | 25 | Flaming Sphere; Giant Vermin; Greater Planar Ally; Lesser Planar Ally |
 | 6 | death effect | 20 | Ahobm; Banishment; Blasphemy; Circle Of Death |
@@ -79,34 +79,34 @@ and a condition as an encounter-long modifier:
 | 18 | per-round effect | 6 | sp-Chill Metal; sp-Cloudkill-Damage; sp-Control Plants Entangle Pre; sp-Entangle Off |
 | 19 | status: charmed | 6 | Charm Monster; Charm Person; Charm Person Or Animal; Control Undead |
 | 20 | concentration duration | 5 | Animal Trance; Calm Emotions; sp-Animal Trance; sp-Calm Emotions |
-| 21 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
-| 22 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
-| 23 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
-| 24 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
-| 25 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
-| 26 | applies outside combat only | 3 | Glibness; Wall Of Fire; sp-Glibness |
-| 27 | bonus of zero | 3 | Eyebite; sp-Endurance; sp-Owls Wisdom |
-| 28 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
-| 29 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
-| 30 | skipped for some ability queries | 3 | Eagles Splendor; Mass Eagles Splendor; sp-Eagles Splendor |
-| 31 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
-| 32 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
-| 33 | unmapped skill callback | 3 | Find Traps; sp-Control Plants Tracking; sp-Find Traps |
-| 34 | bonus spent on one attack | 2 | True Strike; sp-True Strike |
-| 35 | casting time 1 minute | 2 | Break Enchantment; Raise Dead |
-| 36 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
-| 37 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
-| 38 | signal handler | 2 | Sanctuary; sp-Sanctuary |
-| 39 | size change | 2 | Righteous Might; sp-Righteous Might |
-| 40 | summon | 2 | Summon Monster IV; sp-Animate Dead |
-| 41 | area template ray | 1 | Lightning Bolt |
-| 42 | attack roll with an area | 1 | Polar Ray |
-| 43 | branch-dependent value | 1 | Sunburst |
-| 44 | buff duration not traced | 1 | Mass Heal |
-| 45 | casting time 3 round | 1 | Restoration |
-| 46 | condition argument missing | 1 | sp-Magic Vestment |
-| 47 | creature type condition | 1 | Bolt Of Glory |
-| 48 | damage type magic | 1 | Blight |
+| 21 | damage type magic | 5 | Blight; Chaos Hammer; Holy Smite; Orders Wrath |
+| 22 | script loop | 5 | Fire Storm; Frozen Breath; Goodberry; Ice Breath Weapon |
+| 23 | touch attack with a saving throw | 5 | Inflict Critical Wounds; Inflict Light Wounds; Inflict Moderate Wounds; Inflict Serious Wounds |
+| 24 | area healing of allies | 4 | Healing Circle; Mass Cure Critical Wounds; Mass Cure Moderate Wounds; Mass Cure Serious Wounds |
+| 25 | damage on add | 4 | sp-Harm; sp-Ice Storm Hit; sp-Magic Missile; sp-Repel Vermin Hit |
+| 26 | held touch charge | 4 | Shocking Grasp; sp-Hold Touch Spell; sp-Magic Circle Inward; sp-Shocking Grasp |
+| 27 | applies outside combat only | 3 | Glibness; Wall Of Fire; sp-Glibness |
+| 28 | bonus of zero | 3 | Eyebite; sp-Endurance; sp-Owls Wisdom |
+| 29 | healing outside the spell damage system | 3 | Greater Vigor; Lesser Vigor; Vigor |
+| 30 | item condition | 3 | sp-Greater Magic Weapon; sp-Keen Edge; sp-Magic Weapon |
+| 31 | skipped for some ability queries | 3 | Eagles Splendor; Mass Eagles Splendor; sp-Eagles Splendor |
+| 32 | spell resistance modifier | 3 | Spell Resistance; sp-Protection From Magic; sp-Spell Resistance |
+| 33 | status: fleeing | 3 | sp-Emotion Fear; sp-Emotion Friendship; sp-Emotion Hate |
+| 34 | unmapped skill callback | 3 | Find Traps; sp-Control Plants Tracking; sp-Find Traps |
+| 35 | bonus spent on one attack | 2 | True Strike; sp-True Strike |
+| 36 | casting time 1 minute | 2 | Break Enchantment; Raise Dead |
+| 37 | casting time 10 minute | 2 | Clairaudience Clairvoyance; Heroes Feast |
+| 38 | dispatcher ReflexThrow | 2 | Fire Shield; sp-Fire Shield |
+| 39 | signal handler | 2 | Sanctuary; sp-Sanctuary |
+| 40 | size change | 2 | Righteous Might; sp-Righteous Might |
+| 41 | summon | 2 | Summon Monster IV; sp-Animate Dead |
+| 42 | area template ray | 1 | Lightning Bolt |
+| 43 | attack roll with an area | 1 | Polar Ray |
+| 44 | branch-dependent value | 1 | Sunburst |
+| 45 | buff duration not traced | 1 | Mass Heal |
+| 46 | casting time 3 round | 1 | Restoration |
+| 47 | condition argument missing | 1 | sp-Magic Vestment |
+| 48 | creature type condition | 1 | Bolt Of Glory |
 | 49 | dice count | 1 | Avasculate |
 | 50 | dice not traced | 1 | Searing Light |
 | 51 | multiple damage effects | 1 | Inflict Minor Wounds |

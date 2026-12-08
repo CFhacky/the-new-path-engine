@@ -73,6 +73,13 @@ const CREATURE_TYPES: &[&str] = &[
     "magical_beast", "monstrous_humanoid", "ooze", "outsider", "plant", "shapechanger", "undead", "vermin",
 ];
 const TYPE_FILTERS: [&str; 3] = ["only", "except", "by_type"];
+/// abilities.ALIGNMENTS: OpenTemple Alignment.cs:14-22, lower-cased.
+const ALIGNMENTS: &[&str] = &[
+    "lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
+    "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil",
+];
+/// abilities.ALIGNMENT_COMPONENTS: AlignmentExtensions.cs:33-51.
+const ALIGNMENT_COMPONENTS: &[&str] = &["lawful", "chaotic", "good", "evil"];
 /// abilities.RESIST and abilities.QUICK_CONTEST_KEYS: a GURPS resisted spell.
 const RESIST: [&str; 5] = ["st", "dx", "iq", "ht", "will"];
 const QUICK_CONTEST_KEYS: [&str; 7] = ["op", "target", "skill", "modifier", "resist", "resist_modifier", "effects"];
@@ -106,15 +113,40 @@ fn creature_type(v: &Value) -> bool {
         && seen.len() == subs.len()
 }
 
+/// abilities.validate_alignment.
+fn alignment_name(v: &Value) -> bool {
+    v.as_str().is_some_and(|a| ALIGNMENTS.contains(&a))
+}
+
 /// abilities.validate_type_match.
 fn type_match_shape(v: &Value) -> bool {
     let Some(m) = v.as_object() else { return false };
     let list = |k: &str| m.get(k).map_or(Some(&[][..]), |x| x.as_array().map(Vec::as_slice));
-    let (Some(types), Some(subs)) = (list("types"), list("subtypes")) else { return false };
-    m.keys().all(|k| k == "types" || k == "subtypes")
-        && !(types.is_empty() && subs.is_empty())
+    let (Some(types), Some(subs), Some(aligns)) = (list("types"), list("subtypes"), list("alignments")) else {
+        return false;
+    };
+    m.keys().all(|k| k == "types" || k == "subtypes" || k == "alignments")
+        && !(types.is_empty() && subs.is_empty() && aligns.is_empty())
         && types.iter().all(|t| t.as_str().is_some_and(|t| CREATURE_TYPES.contains(&t)))
         && subs.iter().all(subtype_name)
+        && aligns.iter().all(|a| a.as_str().is_some_and(|a| ALIGNMENT_COMPONENTS.contains(&a)))
+}
+
+/// abilities.match_parts: (tests the creature type, tests the alignment).
+fn match_parts(m: &Value) -> (bool, bool) {
+    let listed = |k: &str| m.get(k).and_then(Value::as_array).is_some_and(|l| !l.is_empty());
+    (listed("types") || listed("subtypes"), listed("alignments"))
+}
+
+/// abilities.target_matches: every part of the match holds.
+fn target_matches(card: &Value, m: &Value) -> bool {
+    let (by_type, by_alignment) = match_parts(m);
+    let alignment = card.get("alignment").and_then(Value::as_str).unwrap_or("");
+    (!by_type || type_matches(&card["type"], m))
+        && (!by_alignment
+            || alignment.split('_').filter(|x| ALIGNMENT_COMPONENTS.contains(x)).any(|x| {
+                m["alignments"].as_array().is_some_and(|l| l.iter().any(|a| a.as_str() == Some(x)))
+            }))
 }
 
 /// abilities.type_matches: the type is listed, or any subtype is.
@@ -192,6 +224,8 @@ const CARD_KEYS: &[&str] = &[
     "traits",
     // abilities.validate_creature_type; read by the only/except/by_type gate.
     "type",
+    // abilities.validate_alignment; read by the same gate's alignment tests.
+    "alignment",
     // abilities.CHARACTERISTICS: the d100 characteristics a "char.<k>"
     // modifier changes (Strength and Toughness Bonus deltas).
     "characteristics",
@@ -2324,6 +2358,7 @@ impl Turn {
             && card.get("warblade_features").map_or(true, strings)
             && card.get("effect_immunities").map_or(true, strings)
             && card.get("type").map_or(true, creature_type)
+            && card.get("alignment").map_or(true, alignment_name)
             && card.get("natural_limits").map_or(true, Value::is_boolean)
             && card.get("free_hand").map_or(true, Value::is_boolean)
             && card.get("dodge").map_or(true, int_or_null)
@@ -6844,19 +6879,34 @@ impl Turn {
     /// abilities.Turn.creature_type_gate: None to go on, Some(None) when
     /// creature j is unaffected, Some(Some(effect)) for a by_type branch.
     fn creature_type_gate(&mut self, j: usize, e: &Value, profile: bool) -> R<Option<Option<Value>>> {
-        let record = self.sheets[j]["card"].get("type").cloned();
-        let Some(record) = record else {
-            return reject("creature type filter needs the target's creature type");
-        };
-        if !creature_type(&record) {
-            return unsupported("card creature type");
+        let card = self.sheets[j]["card"].clone();
+        let mut matches: Vec<&Value> = ["only", "except"].iter().filter_map(|k| e.get(*k)).collect();
+        if let Some(branches) = e.get("by_type").and_then(Value::as_array) {
+            matches.extend(branches.iter());
+        }
+        let parts: Vec<(bool, bool)> = matches.iter().map(|m| match_parts(m)).collect();
+        if parts.iter().any(|p| p.0) {
+            let Some(record) = card.get("type") else {
+                return reject("creature type filter needs the target's creature type");
+            };
+            if !creature_type(record) {
+                return unsupported("card creature type");
+            }
+        }
+        if parts.iter().any(|p| p.1) {
+            let Some(alignment) = card.get("alignment") else {
+                return reject("alignment filter needs the target's alignment");
+            };
+            if !alignment_name(alignment) {
+                return unsupported("card alignment");
+            }
         }
         for key in ["only", "except"] {
             if let Some(m) = e.get(key) {
                 if !type_match_shape(m) {
                     return unsupported(format!("creature type match {key}"));
                 }
-                if type_matches(&record, m) != (key == "only") {
+                if target_matches(&card, m) != (key == "only") {
                     self.event(json!({"actor": j, "unaffected": key}));
                     return Ok(Some(None));
                 }
@@ -6882,7 +6932,7 @@ impl Turn {
             {
                 return unsupported("by_type branch");
             }
-            if type_matches(&record, &shape) {
+            if target_matches(&card, &shape) {
                 self.event(json!({"actor": j, "by_type": n}));
                 return Ok(Some(Some(alt.clone())));
             }

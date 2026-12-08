@@ -96,7 +96,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 40,
@@ -161,7 +162,8 @@
     "acid": 10,
     "cold": 10,
     "electricity": "immune"
-   }
+   },
+   "alignment": "chaotic_good"
   },
   "actor": {
    "speed": 20,
@@ -243,7 +245,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 60,
@@ -330,9 +333,9 @@
    },
    "omitted": [
     "fly speed 90 ft.",
-    "Large +5 holy flaming quarterstaff: 2d6 holy (damage against an alignment)",
+    "Large +5 holy flaming quarterstaff: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)",
     "Large +5 holy flaming quarterstaff: plus 1deé fire",
-    "Large +5 holy frost quarterstaff: 2d6 holy (damage against an alignment)",
+    "Large +5 holy frost quarterstaff: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)",
     "Large +5 holy frost quarterstaff: plus 1dé6 cold",
     "special attack: Spells",
     "special attack: spell-like abilities",
@@ -346,7 +349,8 @@
     "special quality: magic circle against evil",
     "special quality: teleport",
     "special quality: tongues",
-    "DR 15/evil"
+    "DR 15/evil",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "electricity": "immune"
@@ -457,7 +461,8 @@
     "cold": 10,
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 60,
@@ -559,7 +564,8 @@
     "cold": 10,
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 40,
@@ -630,7 +636,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 40,
@@ -828,7 +835,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 30,
@@ -924,7 +932,8 @@
     "special quality: tongues",
     "special quality: wholeness of body",
     "DR 20/evil"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 90,
@@ -984,7 +993,8 @@
     "special quality: deathless traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 20
@@ -1161,7 +1171,8 @@
     "cold": 10,
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 40
@@ -1241,8 +1252,9 @@
    },
    "omitted": [
     "fly speed 90 ft.",
-    "Large +5 holy flaming greatclub: 2d6 holy (damage against an alignment)"
-   ]
+    "Large +5 holy flaming greatclub: 2d6 holy (untyped damage against an alignment; DR treatment awaits an owner ruling)"
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 40,
@@ -1331,7 +1343,8 @@
     "acid": 10,
     "cold": 10,
     "electricity": "immune"
-   }
+   },
+   "alignment": "chaotic_good"
   },
   "actor": {
    "speed": 40,
@@ -1440,7 +1453,8 @@
     "cold": 10,
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 60,
@@ -1540,7 +1554,8 @@
     "cold": 10,
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 50
@@ -1626,7 +1641,8 @@
     "special quality: low-light vision",
     "special quality: tongues",
     "special quality: uncanny dodge",
-    "DR 20/evil and cold iron"
+    "DR 20/evil and cold iron",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 10,
@@ -1821,7 +1837,8 @@
    ],
    "resistance": {
     "cold": 10
-   }
+   },
+   "alignment": "chaotic_good"
   },
   "actor": {
    "speed": 40
@@ -1919,7 +1936,8 @@
     "acid": 10,
     "cold": 10,
     "electricity": "immune"
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 30,
@@ -2006,7 +2024,8 @@
     "cold": 10,
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 70,
@@ -2160,7 +2179,8 @@
     "special quality: regeneration 10",
     "special quality: summon baatezu",
     "DR 20/+7"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -2223,7 +2243,8 @@
     "special quality: uncanny dodge (Dex bonus to AC)",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -2391,7 +2412,8 @@
     "special quality: undead traits",
     "special quality: uncanny dodge (Dex bonus to AC)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -2457,7 +2479,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50
@@ -2571,7 +2594,8 @@
     "special quality: summon tanar'ri",
     "special quality: tanar'ri traits",
     "DR 20/+7"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -2656,7 +2680,8 @@
     "special quality: regeneration 8",
     "special quality: summon baatezu",
     "DR 20/+7"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -2749,7 +2774,8 @@
     "special attack: telepathic sensory conduit",
     "special quality: scent",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -2835,7 +2861,8 @@
     "special quality: summon tanar'ri",
     "special quality: tanar'ri traits",
     "DR 15/+6"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -2909,7 +2936,8 @@
     "special quality: summon tanar'i",
     "special quality: tanar'ri traits 4",
     "DR 30/+5"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -2994,7 +3022,8 @@
     "special quality: regeneration 10",
     "special quality: summon baatezu",
     "DR 20/+7"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -3077,7 +3106,8 @@
     "special quality: regeneration 8",
     "special quality: summon baatezu",
     "DR 15/+6"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -3357,7 +3387,8 @@
     "special quality: outsider traits",
     "special quality: summon baatezu",
     "DR 15/+6"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -3464,7 +3495,8 @@
     "cold": 20,
     "electricity": 20,
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -3569,7 +3601,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: gaseous form",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -3733,7 +3766,8 @@
    "resistance": {
     "cold": "immune",
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -3983,7 +4017,8 @@
     "special attack: Frightful presence",
     "special attack: sandstorm",
     "special quality: Desert adaptation"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -4068,7 +4103,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -4227,7 +4263,8 @@
     "cold": 20,
     "electricity": 20,
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -4342,7 +4379,8 @@
     "DR 5/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -4420,7 +4458,8 @@
     "special attack: Rake 1d6+2",
     "special quality: Darkvision 60 ft.",
     "special quality: detect magic"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -4535,7 +4574,8 @@
     "DR 10/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -4639,7 +4679,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: tremorsense 60 ft."
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20
@@ -4732,7 +4773,8 @@
     "special quality: low-light vision",
     "special quality: scent",
     "special quality: water breathing"
-   ]
+   ],
+   "alignment": "chaotic_good"
   },
   "actor": {
    "speed": 30
@@ -4821,7 +4863,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 40
@@ -4952,7 +4995,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -5041,7 +5085,8 @@
     "special attack: Frightful presence",
     "special quality: Forest adaptation",
     "special quality: commune with nature"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 60
@@ -5129,7 +5174,8 @@
     "burrow speed 10 ft.",
     "special attack: Frightful presence",
     "special attack: improved grab"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -5227,7 +5273,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -5360,7 +5407,8 @@
     "DR 15/magic and adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -5451,7 +5499,8 @@
     "special attack: rend",
     "special attack: snatch",
     "special quality: Jungle adaptation"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -5562,7 +5611,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -5651,7 +5701,8 @@
     "special attack: Frightful presence",
     "special attack: snatch",
     "special attack: thunderous roar"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -5781,7 +5832,8 @@
     "special quality: Amphibious",
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -5870,7 +5922,8 @@
     "special attack: Burst of speed",
     "special attack: frightful presence",
     "special attack: poison"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 60
@@ -5989,7 +6042,8 @@
    "resistance": {
     "acid": "immune",
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 60,
@@ -6097,7 +6151,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -6189,7 +6244,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -6297,7 +6353,8 @@
    "resistance": {
     "cold": 30,
     "electricity": 30
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 60,
@@ -6391,7 +6448,8 @@
    ],
    "resistance": {
     "acid": 30
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -6487,7 +6545,8 @@
    ],
    "resistance": {
     "cold": 20
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -6579,7 +6638,8 @@
     "special attack: obscuring mist",
     "special attack: wounding",
     "special quality: Blindsense 60 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 60
@@ -6683,7 +6743,8 @@
     "special quality: Amphibious",
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -6797,7 +6858,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 60
@@ -6931,7 +6993,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -7017,7 +7080,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -7104,7 +7168,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -7194,7 +7259,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -7295,7 +7361,8 @@
     "cold": "immune",
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -7378,7 +7445,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -7464,7 +7532,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -7551,7 +7620,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -7616,7 +7686,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -7707,7 +7778,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -7815,7 +7887,8 @@
     "acid": 5,
     "cold": 5,
     "electricity": 5
-   }
+   },
+   "alignment": "chaotic_good"
   },
   "actor": {
    "speed": 50
@@ -7941,7 +8014,8 @@
     "cold": 5,
     "electricity": 5,
     "fire": 5
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -8011,7 +8085,8 @@
    "resistance": {
     "acid": "immune",
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -8118,7 +8193,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -8210,7 +8286,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -8324,7 +8401,8 @@
     "acid": 10,
     "cold": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -8414,7 +8492,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -8477,7 +8556,8 @@
    "resistance": {
     "cold": 5,
     "fire": 5
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -8566,7 +8646,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -8654,7 +8735,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -8737,7 +8819,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -8828,7 +8911,8 @@
     "acid": 10,
     "cold": 20,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -8922,7 +9006,8 @@
     "special attack: Power Attack",
     "special attack: Vengeful Surge",
     "special quality: stonecunning (PH 15)"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 20
@@ -9042,7 +9127,8 @@
     "special quality: special mount 1/day",
     "special quality: 20 hours (heavy warhorse)",
     "special quality: strong aura of good"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 20
@@ -9127,7 +9213,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -9191,7 +9278,8 @@
     "special attack: Great Cleave",
     "special attack: Improved Bull Rush",
     "special attack: Power Attack"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -9264,7 +9352,8 @@
      ]
     }
    },
-   "omitted": []
+   "omitted": [],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -9347,7 +9436,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -9430,7 +9520,8 @@
    ],
    "resistance": {
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -9490,7 +9581,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -9573,7 +9665,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -9659,7 +9752,8 @@
     "acid": 10,
     "cold": 20,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -9743,7 +9837,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -9814,7 +9909,8 @@
     "acid": 10,
     "cold": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -9940,7 +10036,8 @@
     "acid": 10,
     "cold": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50,
@@ -10032,7 +10129,8 @@
    ],
    "resistance": {
     "sonic": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50
@@ -10133,7 +10231,8 @@
     "cold": 20,
     "electricity": "immune",
     "fire": 20
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -10221,7 +10320,8 @@
     "special attack: improved grab",
     "special quality: Darkvision 60 ft.",
     "special quality: voice mimicry"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -10328,7 +10428,8 @@
     "special quality: low-light vision",
     "special quality: varrangoin traits",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -10435,7 +10536,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 40
@@ -10518,7 +10620,8 @@
     "special quality: summon armor",
     "special quality: summon weapon",
     "DR 30/+3"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -10602,7 +10705,8 @@
    "resistance": {
     "acid": 10,
     "electricity": 10
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -10665,7 +10769,8 @@
     "special quality: undead traits",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50
@@ -10726,7 +10831,8 @@
     "special quality: material jaunt",
     "special quality: immunity to spells",
     "special quality: total vision"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -10808,7 +10914,8 @@
     "special quality: animate statue",
     "special quality: construct traits",
     "DR 30/+5",
-    "no Con score (nonability)"
+    "no Con score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": 20,
@@ -10923,7 +11030,8 @@
     "cold": 20,
     "electricity": "immune",
     "fire": 20
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -11013,7 +11121,8 @@
     "special attack: Wounding",
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10
@@ -11078,7 +11187,8 @@
     "special quality: see in darkness",
     "special quality: transfusion",
     "DR 5/silver"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -11156,7 +11266,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: rock catching"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -11255,7 +11366,8 @@
    "resistance": {
     "fire": 10,
     "sonic": 10
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -11313,7 +11425,8 @@
     "special quality: inertial armor",
     "DR 20/+2",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -11379,7 +11492,8 @@
    ],
    "resistance": {
     "acid": 20
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -11443,7 +11557,8 @@
     "special quality: mouth tube",
     "special quality: symbiont traits",
     "special quality: telepathy 100 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5,
@@ -11561,7 +11676,8 @@
     "electricity": 20,
     "fire": 20,
     "sonic": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -11644,7 +11760,8 @@
     "special quality: leg regeneration",
     "special quality: sonic vulnerability",
     "special quality: tremorsense 60 ft."
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -11746,7 +11863,8 @@
    "resistance": {
     "electricity": "immune",
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -11823,7 +11941,8 @@
     "special quality: Turn resistance +4",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -11947,7 +12066,8 @@
     "special quality: trap sense",
     "special quality: uncanny dodge",
     "DR 20/+2"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -12024,7 +12144,8 @@
     "special quality: Blindsight 60 ft.",
     "special quality: evasion",
     "special quality: light sensitivity"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -12104,7 +12225,8 @@
     "special attack: sneak attack +3d6",
     "special quality: Blindsight 60 ft.",
     "special quality: light sensitivity"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -12176,7 +12298,8 @@
    ],
    "resistance": {
     "cold": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -12254,7 +12377,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: lowlight vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50
@@ -12357,7 +12481,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60,
@@ -12459,7 +12584,8 @@
     "cold": 20,
     "electricity": "immune",
     "fire": 20
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -12518,7 +12644,8 @@
     "special attack: trample",
     "special quality: Low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -12614,7 +12741,8 @@
     "special quality: detect magic",
     "special quality: low-light vision",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -12677,7 +12805,8 @@
     "special quality: resistances",
     "special quality: spell-like abilities",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -12800,7 +12929,8 @@
    ],
    "resistance": {
     "fire": 20
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -12900,7 +13030,8 @@
     "acid": "immune",
     "cold": 10,
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -12961,7 +13092,8 @@
     "special quality: low-light vision",
     "special quality: rock catching",
     "special quality: sense twin",
-    "special quality: sunlight vulnerability"
+    "special quality: sunlight vulnerability",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -13041,7 +13173,8 @@
     "special quality: outsider traits",
     "special quality: rilmani traits",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -13115,7 +13248,8 @@
     "shortbow: range increment 60 ft. penalties are not modelled",
     "special attack: Charm person",
     "special quality: Immunity to mind-affecting effects",
-    "special quality: low-light vision"
+    "special quality: low-light vision",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -13177,7 +13311,8 @@
     "special quality: Ferocity",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -13263,7 +13398,8 @@
    ],
    "resistance": {
     "sonic": 20
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -13324,7 +13460,8 @@
     "special quality: ooze traits",
     "special quality: transparent",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10
@@ -13401,7 +13538,8 @@
     "special attack: True strike (in water only)",
     "special quality: low-light vision",
     "special quality: waterfall dependency"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -13492,7 +13630,8 @@
     "special quality: low-light vision",
     "special quality: outsider traits",
     "DR 20/+2"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -13633,7 +13772,8 @@
     "special quality: low-light vision",
     "special quality: scent",
     "special quality: uncanny dodge",
-    "DR 15/+2"
+    "DR 15/+2",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -13713,7 +13853,8 @@
     "Greatclub: source: damage only in text",
     "mighty composite longbow (+4 Str bonus): range increment 110 ft. penalties are not modelled",
     "special attack: Spell-like abilities",
-    "special quality: Half-fey traits"
+    "special quality: Half-fey traits",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -13789,7 +13930,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -13873,7 +14015,8 @@
     "acid": 20,
     "cold": 20,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -13955,7 +14098,8 @@
     "special quality: undead traits",
     "DR 15/silver",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -14072,7 +14216,8 @@
     "electricity": "immune",
     "fire": 15,
     "sonic": 15
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60,
@@ -14163,7 +14308,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -14223,7 +14369,8 @@
     "DR 10/+1",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -14323,7 +14470,8 @@
     "cold": "immune",
     "electricity": "immune",
     "sonic": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10,
@@ -14418,7 +14566,8 @@
     "special attack: summon jackals",
     "special quality: Darkvision 60 ft.",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -14497,7 +14646,8 @@
     "special quality: Material vulnerability",
     "special quality: outsider traits",
     "special quality: poison immunity"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -14563,7 +14713,8 @@
    ],
    "resistance": {
     "fire": 20
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -14658,7 +14809,8 @@
    "resistance": {
     "cold": 20,
     "fire": 20
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50
@@ -14761,7 +14913,8 @@
     "acid": "immune",
     "cold": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -14848,7 +15001,8 @@
     "special quality: see invisibility",
     "special quality: tanar'ri traits",
     "DR 30/+5"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -14954,7 +15108,8 @@
     "special quality: immunities",
     "special quality: low-light vision",
     "special quality: share defenses"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -15055,7 +15210,8 @@
     "special quality: fire subtype",
     "special quality: low-light vision",
     "special quality: scent",
-    "special quality: uncanny dodge"
+    "special quality: uncanny dodge",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -15164,7 +15320,8 @@
     "special quality: low-light vision",
     "special quality: varrangoin traits",
     "DR 10/silver"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -15262,7 +15419,8 @@
     "special quality: regeneration 5",
     "DR 25/+3",
     "no Str score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50
@@ -15357,7 +15515,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: hold breath",
     "special quality: telepathy 100 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -15422,7 +15581,8 @@
     "special quality: low-light vision",
     "special quality: tremorsense 60 ft.",
     "DR 20/+2"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -15517,7 +15677,8 @@
     "special quality: outsider traits",
     "special quality: scent",
     "DR 20/+1"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -15592,7 +15753,8 @@
     "special quality: Dwarf traits",
     "special quality: fiend hammer",
     "special quality: outsider traits"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -15651,7 +15813,8 @@
     "special quality: grafts",
     "special quality: rapid repair",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 40,
@@ -15750,7 +15913,8 @@
     "special quality: tremorsense 60 ft.",
     "special quality: xorn movement",
     "DR 30/+4"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60,
@@ -15847,7 +16011,8 @@
     "special quality: summon creatures",
     "special quality: tanar'ri traits",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -15907,7 +16072,8 @@
    "resistance": {
     "cold": 5,
     "fire": 5
-   }
+   },
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20
@@ -15998,7 +16164,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -16067,7 +16234,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: fire subtype",
     "special quality: low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -16148,7 +16316,8 @@
     "special quality: outsider traits",
     "special quality: protective aura",
     "special quality: uncanny dodge",
-    "DR 10/+1"
+    "DR 10/+1",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -16223,7 +16392,8 @@
     "sling: range increment 50 ft. penalties are not modelled",
     "special quality: Emulate race",
     "special quality: sound imitation"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20
@@ -16315,7 +16485,8 @@
     "special quality: outsider traits",
     "special quality: protective aura",
     "special quality: soothing presence of nature",
-    "DR 10/+1"
+    "DR 10/+1",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": 20
@@ -16420,7 +16591,8 @@
     "special quality: tanar'ri traits",
     "special quality: unholy ichor",
     "DR 30/+3"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -16481,7 +16653,8 @@
     "special quality: Construct traits",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -16582,7 +16755,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10,
@@ -16654,7 +16828,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10
@@ -16736,7 +16911,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -16838,7 +17014,8 @@
    ],
    "resistance": {
     "cold": 20
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -16929,7 +17106,8 @@
     "acid": "immune",
     "electricity": 20,
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -17013,7 +17191,8 @@
     "special quality: outsider traits",
     "special quality: yugoloth traits",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -17090,7 +17269,8 @@
     "special quality: fast healing 15",
     "DR 40/+4",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 50
@@ -17187,7 +17367,8 @@
     "acid": "immune",
     "electricity": 15,
     "fire": 15
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -17297,7 +17478,8 @@
     "special quality: uncanny dodge",
     "special quality: varrangoin traits",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -17378,7 +17560,8 @@
     "special quality: low-light vision",
     "special quality: rock catching",
     "special quality: sunlight vulnerability"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40,
@@ -17451,7 +17634,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -17566,7 +17750,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -17630,7 +17815,8 @@
     "special quality: Dragon traits",
     "special quality: ink cloud",
     "special quality: regeneration 2"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 15,
@@ -17693,7 +17879,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 30,
@@ -17755,7 +17942,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: incorporeal form",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -17840,7 +18028,8 @@
     "special quality: light sensitivity",
     "special quality: low-light vision",
     "special quality: rock catching"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50,
@@ -17912,7 +18101,8 @@
     "acid": "immune",
     "cold": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -18003,7 +18193,8 @@
     "electricity": 5,
     "fire": 5,
     "sonic": 5
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 30
@@ -18083,7 +18274,8 @@
     "cold": 5,
     "fire": 5,
     "sonic": 5
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -18148,7 +18340,8 @@
     "cold": 15,
     "electricity": 15,
     "fire": 15
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -18231,7 +18424,8 @@
     "special quality: Cringe",
     "special quality: outsider traits",
     "special quality: yugoloth traits"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -18306,7 +18500,8 @@
     "special quality: Innate nondetection",
     "special quality: peerless camouflage",
     "special quality: trackless path"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -18398,7 +18593,8 @@
     "special quality: outsider traits",
     "special quality: scent",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10,
@@ -18486,7 +18682,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -18583,7 +18780,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -18671,7 +18869,8 @@
     "special attack: Poison",
     "special attack: wing slash",
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -18769,7 +18968,8 @@
     "special quality: incorporeal subtype",
     "DR 20/+2",
     "no Str score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -18860,7 +19060,8 @@
     "special quality: mask scent",
     "special quality: scent",
     "special quality: spell absorption"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -18925,7 +19126,8 @@
     "special quality: spell-like abilities",
     "special quality: split",
     "DR 10/+2"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -19032,7 +19234,8 @@
     "special quality: low-light vision",
     "special quality: scent",
     "DR 15/+1"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -19126,7 +19329,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 5
@@ -19224,7 +19428,8 @@
     "special quality: resistances",
     "special quality: scent",
     "DR 20/+4"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -19322,7 +19527,8 @@
     "special quality: immunity to blindness",
     "special quality: keen senses",
     "DR 20/+2"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40
@@ -19398,7 +19604,8 @@
     "special quality: undead traits",
     "DR 10/+2",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -19458,7 +19665,8 @@
     "special attack: improved grab",
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60
@@ -19514,7 +19722,8 @@
    "omitted": [
     "special attack: Improved grab",
     "special quality: Low-light vision"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -19608,7 +19817,8 @@
     "special quality: mask scent",
     "special quality: resist blows",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -19684,7 +19894,8 @@
    "resistance": {
     "electricity": "immune",
     "sonic": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 60,
@@ -19763,7 +19974,8 @@
     "special quality: Camouflage",
     "special quality: darkvision 60 ft.",
     "special quality: tremorsense 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -19831,7 +20043,8 @@
    "resistance": {
     "acid": "immune",
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -19911,7 +20124,8 @@
     "special quality: fast healing 20",
     "DR 50/+5",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 50,
@@ -19996,7 +20210,8 @@
     "cold": 5,
     "electricity": 5,
     "fire": 5
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -20074,7 +20289,8 @@
     "special quality: Half damage from piercing and slashing",
     "special quality: malleability",
     "special quality: plant traits"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -20165,7 +20381,8 @@
     "special quality: scent",
     "special quality: shadow form",
     "special quality: shadow jump"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -20263,7 +20480,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -20330,7 +20548,8 @@
     "special quality: lowlight vision",
     "special quality: regeneration 5",
     "special quality: wind walk"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 120
@@ -20413,7 +20632,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -20508,7 +20728,8 @@
     "special quality: Immunities",
     "special quality: outsider traits",
     "special quality: resistances"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20
@@ -20582,7 +20803,8 @@
     "light crossbow: range increment 80 ft. penalties are not modelled",
     "special quality: Change self",
     "special quality: halfling traits",
-    "special quality: outsider traits"
+    "special quality: outsider traits",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -20712,7 +20934,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50,
@@ -20796,7 +21019,8 @@
     "special quality: plant traits",
     "special quality: regeneration 5",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 5,
@@ -20873,7 +21097,8 @@
     "swim speed 20 ft.",
     "special quality: Darkvision 60 ft.",
     "special quality: limited regeneration"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -20951,7 +21176,8 @@
     "special quality: wish",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 60
@@ -21029,7 +21255,8 @@
     "special quality: light sensitivity",
     "special quality: plant traits",
     "special quality: seeded"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -21092,7 +21319,8 @@
     "special quality: unholy grace",
     "DR 10/adamantine and magic",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -21179,7 +21407,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -21248,7 +21477,8 @@
     "special quality: undead traits",
     "special quality: unholy grace",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -21307,7 +21537,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -21368,7 +21599,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -21433,7 +21665,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -21502,7 +21735,8 @@
     "special quality: undead traits",
     "special quality: +2 turn resistance",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -21567,7 +21801,8 @@
     "DR 10/—",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -21636,7 +21871,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -21713,7 +21949,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -21805,7 +22042,8 @@
     "burrow speed 10 ft.",
     "special attack: Blood frenzy",
     "special quality: Low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -21864,7 +22102,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -21931,7 +22170,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -21994,7 +22234,8 @@
     "special quality: +2 turn resistance",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -22052,7 +22293,8 @@
     "special quality: undead traits",
     "special quality: +2 turn resistance",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -22151,7 +22393,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -22217,7 +22460,8 @@
     "special quality: inescapable craving",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -22305,7 +22549,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -22385,7 +22630,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -22447,7 +22693,8 @@
     "special attack: Paralytic saliva",
     "special quality: Darkvision 60 ft.",
     "special quality: vermin traits",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -22506,7 +22753,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -22568,7 +22816,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -22661,7 +22910,8 @@
     "DR 10/—",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -22750,7 +23000,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -22816,7 +23067,8 @@
     "special quality: undead traits",
     "DR 5/silver",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -22897,7 +23149,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -22958,7 +23211,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -23024,7 +23278,8 @@
     "special quality: undead traits",
     "special quality: +2 turn resistance",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -23124,7 +23379,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -23185,7 +23441,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -23246,7 +23503,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -23304,7 +23562,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -23362,7 +23621,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -23444,7 +23704,8 @@
     "DR 5/adamantine and bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -23529,7 +23790,8 @@
     "special quality: undead traits",
     "special quality: +2 turn resistance",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -23585,7 +23847,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -23676,7 +23939,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -23800,7 +24064,8 @@
    ],
    "resistance": {
     "cold": 5
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -23859,7 +24124,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -23952,7 +24218,8 @@
     "DR 5/bludgeoning and magic",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -24009,7 +24276,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -24072,7 +24340,8 @@
     "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60,
@@ -24158,7 +24427,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -24247,7 +24517,8 @@
     "special quality: undead traits",
     "DR 5/—",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -24311,7 +24582,8 @@
     "special quality: vulnerability to fire",
     "DR 5/—",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -24371,7 +24643,8 @@
     "special quality: unnatural resilience",
     "special quality: +2 turn resistance",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -24453,7 +24726,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -24514,7 +24788,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -24582,7 +24857,8 @@
     "special quality: +4 turn resistance",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 60
@@ -24660,7 +24936,8 @@
     "DR 5/magic",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -24740,7 +25017,8 @@
     "special quality: undead traits",
     "DR 10/cold iron and lawful",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -24844,7 +25122,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60,
@@ -24936,7 +25215,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -25061,7 +25341,8 @@
     "special quality: launch kite",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10,
@@ -25152,7 +25433,8 @@
     "special quality: diet dependent",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -25234,7 +25516,8 @@
     "special attack: undead traits",
     "special attack: +2 turn resistance",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -25294,7 +25577,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -25358,7 +25642,8 @@
     "special quality: undead traits",
     "special quality: vicious slammer",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -25417,7 +25702,8 @@
     "special quality: undead pale aura",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -25478,7 +25764,8 @@
     "special quality: undead traits",
     "DR 2/cold iron or magic",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -25535,7 +25822,8 @@
     "special quality: undead traits",
     "DR 5/bludgeoning",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": "immune"
@@ -25625,7 +25913,8 @@
     "special quality: +4 turn resistance",
     "DR 10/magic",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -25689,7 +25978,8 @@
     "special quality: inescapable craving",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60
@@ -25748,7 +26038,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -25809,7 +26100,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -25894,7 +26186,8 @@
     "special quality: +4 turn resistance",
     "DR 5/magic and piercing",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -25952,7 +26245,8 @@
     "special quality: undead traits",
     "DR 5/slashing",
     "no Con score (nonability)",
-    "no Int score (nonability)"
+    "no Int score (nonability)",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -26061,7 +26355,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 5
@@ -26171,7 +26466,8 @@
     "special attack: poison",
     "special quality: Darkvision 60 ft.",
     "special quality: neogi traits"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -26269,7 +26565,8 @@
    ],
    "resistance": {
     "cold": 15
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 15,
@@ -26361,7 +26658,8 @@
     "special quality: immunities",
     "special quality: telepathy 250 ft.",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -26455,7 +26753,8 @@
     "special attack: spell-like abilities",
     "special quality: Darkvision 60 ft.",
     "special quality: tremorsense 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -26550,7 +26849,8 @@
     "special quality: deflection",
     "special quality: flight",
     "special quality: verminbond"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5
@@ -26642,7 +26942,8 @@
    "resistance": {
     "cold": 10,
     "fire": 10
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 10,
@@ -26757,7 +27058,8 @@
     "DR 10/adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -26849,7 +27151,8 @@
     "special quality: immunities",
     "special quality: telepathy 250 ft.",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -26942,7 +27245,8 @@
     "special attack: poison",
     "special attack: psionics",
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -27038,7 +27342,8 @@
     "special attack: persistent image",
     "special quality: All-around vision",
     "special quality: darkvision 60 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5
@@ -27100,7 +27405,8 @@
     "special quality: flight",
     "special quality: low light vision",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 5
@@ -27191,7 +27497,8 @@
     "special quality: immunities",
     "special quality: telepathy 250 ft.",
     "DR 15/magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -27252,7 +27559,8 @@
     "special attack: spit spawn",
     "special quality: Darkvision 60 ft.",
     "special quality: neogi traits"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -27360,7 +27668,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 5
@@ -27479,7 +27788,8 @@
    "resistance": {
     "acid": 10,
     "electricity": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -27544,7 +27854,8 @@
     "special quality: antimagic cone",
     "special quality: darkvision 60 ft.",
     "special quality: flight"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5,
@@ -27650,7 +27961,8 @@
     "special attack: pounce",
     "special quality: Darkvision 60 ft.",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -27741,7 +28053,8 @@
     "special attack: rake 1d6+2 plus poison",
     "special quality: Darkvision 60 ft.",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -27834,7 +28147,8 @@
     "special attack: mind blast",
     "special attack: psionics",
     "special quality: telepathy 200 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -27948,7 +28262,8 @@
    "resistance": {
     "cold": 10,
     "electricity": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -28007,7 +28322,8 @@
     "special attack: Poison",
     "special quality: Darkvision 60 ft.",
     "special quality: neogi traits"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -28199,7 +28515,8 @@
     "special quality: All-around vision",
     "special quality: darkvision 60 ft.",
     "special quality: fungus"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5,
@@ -28291,7 +28608,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: lowlight vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -28377,7 +28695,8 @@
     "special attack: Psionics",
     "special attack: screech",
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -28466,7 +28785,8 @@
    "resistance": {
     "acid": "immune",
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -28551,7 +28871,8 @@
    ],
    "resistance": {
     "cold": 8
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -28658,7 +28979,8 @@
    "resistance": {
     "cold": "immune",
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -28721,7 +29043,8 @@
     "special quality: flight",
     "special quality: planar fast healing",
     "special quality: spell turning"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 5
@@ -28799,7 +29122,8 @@
    ],
    "resistance": {
     "cold": 5
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -28883,7 +29207,8 @@
     "special attack: spell resistance 30",
     "special attack: telepathy 100 ft.",
     "special attack: vulnerability to fire"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 10,
@@ -28953,7 +29278,8 @@
     "special quality: feather fall",
     "special quality: immunity to poison",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -29070,7 +29396,8 @@
     "javelin: range increment 30 ft. penalties are not modelled",
     "special attack: Stench",
     "special quality: Darkvision 90 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -29128,7 +29455,8 @@
     "special quality: Change shape",
     "special quality: darkvision 60 ft.",
     "special quality: immunity to sleep and charm effects"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -29203,7 +29531,8 @@
     "special attack: Daylight",
     "special quality: Darkvision 60 ft.",
     "special quality: cold 5",
-    "special quality: and electricity 5"
+    "special quality: and electricity 5",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": 5,
@@ -29298,7 +29627,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -29384,7 +29714,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -29445,7 +29776,8 @@
     "special quality: antimagic cone",
     "special quality: darkvision 60 ft.",
     "special quality: flight"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5
@@ -29548,7 +29880,8 @@
     "electricity": 5,
     "fire": 5,
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -29643,7 +29976,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -29703,7 +30037,8 @@
     "special attack: Paralysis",
     "special quality: Darkvision 60 ft.",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -29782,7 +30117,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -29886,7 +30222,8 @@
     "electricity": 5,
     "fire": 5,
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -30038,7 +30375,8 @@
     "special quality: All-around vision",
     "special quality: darkvision 60 ft.",
     "special quality: flight"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 5
@@ -30112,7 +30450,8 @@
     "composite longbow (+1 Str bonus): range increment 110 ft. penalties are not modelled",
     "special attack: Psionics",
     "special quality: Darkvision 60 ft.",
-    "special quality: psionics"
+    "special quality: psionics",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -30187,7 +30526,8 @@
     "composite longbow (+1 Str bonus): range increment 110 ft. penalties are not modelled",
     "special quality: Darkvision 60 ft.",
     "special quality: psionics",
-    "special quality: inertial armor"
+    "special quality: inertial armor",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -30261,7 +30601,8 @@
    "omitted": [
     "javelin: range increment 30 ft. penalties are not modelled",
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -30362,7 +30703,8 @@
     "electricity": 5,
     "fire": 5,
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -30462,7 +30804,8 @@
     "electricity": 5,
     "fire": 5,
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -30545,7 +30888,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -30642,7 +30986,8 @@
     "acid": 10,
     "cold": 10,
     "electricity": 10
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 30
@@ -30753,7 +31098,8 @@
     "special quality: cold 10",
     "special quality: electricity 10",
     "special quality: and fire 10",
-    "DR 5/magic"
+    "DR 5/magic",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": 10,
@@ -30833,7 +31179,8 @@
    "omitted": [
     "light crossbow: range increment 80 ft. penalties are not modelled",
     "special quality: Halfling traits"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -30929,7 +31276,8 @@
    ],
    "resistance": {
     "fire": 10
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -31002,7 +31350,8 @@
    "omitted": [
     "javelin: range increment 30 ft. penalties are not modelled",
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -31117,7 +31466,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -31194,7 +31544,8 @@
     "special quality: Alternate form",
     "special quality: darkvision 60 ft.",
     "special quality: detect poison"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -31307,7 +31658,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -31382,7 +31734,8 @@
     "sling: range increment 50 ft. penalties are not modelled",
     "special quality: Darkvision 60 ft.",
     "special quality: light sensitivity"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -31468,7 +31821,8 @@
     "special quality: low-light vision",
     "DR 10/chaotic",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20
@@ -31562,7 +31916,8 @@
    ],
    "resistance": {
     "electricity": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -31644,7 +31999,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -31787,7 +32143,8 @@
     "heavy crossbow: range increment 120 ft. penalties are not modelled",
     "special quality: Amphibious",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 5
@@ -31912,7 +32269,8 @@
     "special quality: vampire weaknesses",
     "special quality: wholeness of body",
     "DR 10/silver and magic",
-    "no Con score (nonability)"
+    "no Con score (nonability)",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 10,
@@ -31992,7 +32350,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: light sensitivity",
     "special quality: orc traits"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -32094,7 +32453,8 @@
     "electricity": 5,
     "fire": 5,
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -32159,7 +32519,8 @@
     "special quality: unnatural aura",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -32414,7 +32775,8 @@
     "special attack: Darkness",
     "special quality: Darkvision 60 ft.",
     "special quality: electricity 5",
-    "special quality: and fire 5"
+    "special quality: and fire 5",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "cold": 5,
@@ -32519,7 +32881,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: detect poison",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -32614,7 +32977,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: detect poison",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -32678,7 +33042,8 @@
     "special quality: fast healing 5",
     "special quality: Unlike zombies",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -32768,7 +33133,8 @@
     "special attack: Improved grab",
     "special attack: power sunder",
     "special attack: rending bite"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -32979,7 +33345,8 @@
     "acid": 20,
     "electricity": 20,
     "fire": 20
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -33309,7 +33676,8 @@
     "special attack: Berserk rage",
     "special attack: trample 1d8+6",
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -33484,7 +33852,8 @@
     "DR 20/42",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -33578,7 +33947,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -33644,7 +34014,8 @@
     "special quality: undead traits",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 80
@@ -33750,7 +34121,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision",
     "DR 15/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -33916,7 +34288,8 @@
     "special quality: telepathy",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40,
@@ -33979,7 +34352,8 @@
     "special quality: elemental traits",
     "special quality: invisibility",
     "DR 10/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 80
@@ -34046,7 +34420,8 @@
    ],
    "resistance": {
     "electricity": 10
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -34127,7 +34502,8 @@
     "special quality: resistance to ranged attacks",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -34217,7 +34593,8 @@
      "max": 1,
      "reset": "encounter"
     }
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -34363,7 +34740,8 @@
     "special quality: zombie-spawn",
     "DR 10/42",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -34574,7 +34952,8 @@
     "special quality: low-light vision",
     "special quality: shadow walk",
     "DR 15/+1"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -34631,7 +35010,8 @@
    "omitted": [
     "base attack +2 derived from 2 HD and the creature type (3.0 block prints none)",
     "special quality: Dragon traits",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -34730,7 +35110,8 @@
     "special quality: gallop",
     "special quality: scent",
     "special quality: speak with bats"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 20,
@@ -35292,7 +35673,8 @@
     "special attack: immunities",
     "special attack: vermin ies: All-around traits",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -35557,7 +35939,8 @@
     "special quality: prescience",
     "special quality: regeneration 10",
     "DR 20/+2"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -35636,7 +36019,8 @@
     "special quality: fast healing 5",
     "special quality: scent",
     "DR 5/-"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -35837,7 +36221,8 @@
     "special quality: flight",
     "special quality: immunities",
     "special quality: tentacle regeneration"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 5
@@ -36008,7 +36393,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: empathy",
     "special quality: polymorph"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -36098,7 +36484,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -36302,7 +36689,8 @@
     "special quality: undead traits",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 60,
@@ -36408,7 +36796,8 @@
     "special quality: tanar'ti traits",
     "special quality: uncanny dodge",
     "DR 20/42",
-    "DR 30/43"
+    "DR 30/43",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -36505,7 +36894,8 @@
     "special quality: telepathy",
     "special quality: uncanny dodge",
     "special quality: wind immunity"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 60
@@ -36601,7 +36991,8 @@
    ],
    "resistance": {
     "fire": 20
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -36692,7 +37083,8 @@
     "attack entry: source: attack entry not in stat-block form",
     "attack totals marked * are printed with a feat adjustment applied (usually Power Attack); used as printed",
     "special quality: Darkvision 60 ft"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 5
@@ -37051,7 +37443,8 @@
      "max": 1,
      "reset": "encounter"
     }
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -37142,7 +37535,8 @@
     "special attack: spell-like abilities",
     "special quality: All-around vision",
     "special quality: darkvision 60 ft"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -37203,7 +37597,8 @@
     "special quality: low-light vision",
     "special quality: lunar mind",
     "special quality: scent",
-    "special quality: uncanny dodge"
+    "special quality: uncanny dodge",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -37300,7 +37695,8 @@
     "special quality: low-light vision",
     "special quality: scent",
     "DR 10/41"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -37536,7 +37932,8 @@
     "special attack: Spores",
     "special quality: Plant traits",
     "special quality: spores"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20
@@ -37600,7 +37997,8 @@
     "special quality: fire subtype",
     "special quality: low-light vision",
     "special quality: smoky hide"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40
@@ -37692,7 +38090,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: telepathy",
     "DR 10/1"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -37777,7 +38176,8 @@
     "special quality: water breathing",
     "special quality: water walk",
     "DR 30/+3"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 50,
@@ -37857,7 +38257,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: fast healing 3",
     "special quality: rock catching"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -38016,7 +38417,8 @@
     "special quality: low-light vision",
     "special quality: poison immunity",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -38110,7 +38512,8 @@
     "special quality: low-light vision",
     "special quality: protection from arrows",
     "special quality: telekinesis"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -38174,7 +38577,8 @@
     "special quality: ooze traits",
     "DR 20/41",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10
@@ -38525,7 +38929,8 @@
     "special attack: spell-like abilities",
     "special quality: e profane alacrity",
     "DR 20/42"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 70,
@@ -38611,7 +39016,8 @@
     "DR 30/+3",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -38706,7 +39112,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision",
     "DR 15/+1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -38801,7 +39208,8 @@
     "special quality: undead traits",
     "DR 5/+1",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -38944,7 +39352,8 @@
     "special quality: outsider traits",
     "special quality: spells",
     "special quality: summon elemental"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -39054,7 +39463,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -39193,7 +39603,8 @@
     "claws: plus poison",
     "special quality: Partial immunity to piercing weapons",
     "special quality: plant tra"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -39314,7 +39725,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: see invisibility"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -39380,7 +39792,8 @@
     "special quality: Fast healing 3",
     "special quality: flight",
     "special quality: immunities",
-    "special quality: true seeing"
+    "special quality: true seeing",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -39655,7 +40068,8 @@
     "special quality: haste",
     "special quality: low- light vision",
     "special quality: masterful dodge"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -39725,7 +40139,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60,
@@ -39787,7 +40202,8 @@
     "special attack: stun",
     "special quality: Darkvision 60 ft.",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -39850,7 +40266,8 @@
     "special attack: swallow whole Special Qualities",
     "special attack: DR 20/+3",
     "special attack: SR 33"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40,
@@ -39947,7 +40364,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: immunity to sleep",
     "special quality: leap"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40
@@ -40009,7 +40427,8 @@
     "special quality: low- light vision",
     "special quality: scent",
     "special quality: true sight"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -40071,7 +40490,8 @@
     "special quality: Deflection",
     "special quality: low-light vision",
     "special quality: soothing touch"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -40157,7 +40577,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -40249,7 +40670,8 @@
     "special quality: outsider traits",
     "special quality: plane shift",
     "DR 20/42"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -40346,7 +40768,8 @@
    ],
    "resistance": {
     "fire": 5
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -40613,7 +41036,8 @@
     "special attack: Constrict 1d8+12",
     "special attack: enhanced multi- weapon fighting",
     "special attack: weapon use"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 20,
@@ -40709,7 +41133,8 @@
     "special quality: Outsider traits",
     "special quality: protection from arrows",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -40871,7 +41296,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: dimension door",
     "special quality: telepathy"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -40952,7 +41378,8 @@
     "DR 10/adamantine and 20/piercing",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -41047,7 +41474,8 @@
     "special quality: low-light vision",
     "special quality: scent",
     "special quality: telepathic link 30 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -41153,7 +41581,8 @@
     "alternative full attack: greatclub +7 melee (2d8+6) and bite +5 (1d6+2)",
     "javelin: range increment 30 ft. penalties are not modelled",
     "special quality: Darkvision 60 ft.",
-    "special quality: hold breath"
+    "special quality: hold breath",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": 5
@@ -41263,7 +41692,8 @@
     "special quality: scent",
     "special quality: swift tracker",
     "special quality: unearthly grace"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50
@@ -41350,7 +41780,8 @@
    "resistance": {
     "electricity": 20,
     "fire": 20
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -41447,7 +41878,8 @@
    ],
    "resistance": {
     "cold": 10
-   }
+   },
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 40
@@ -41509,7 +41941,8 @@
     "special quality: vulnerability to fire",
     "DR 10/slashing",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -41592,7 +42025,8 @@
     "special quality: low-light vision",
     "DR 10/adamantine",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 40,
@@ -41687,7 +42121,8 @@
     "DR 10/silver and magic",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -41753,7 +42188,8 @@
     "special quality: ooze traits",
     "DR 10/magic",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -41859,7 +42295,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -41961,7 +42398,8 @@
     "special attack: swallow whole",
     "special quality: Low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -42023,7 +42461,8 @@
     "special quality: darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: keen scent"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60
@@ -42167,7 +42606,8 @@
     "special quality: undead traits",
     "special quality: unholy toughness",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -42239,7 +42679,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -42343,7 +42784,8 @@
     "special quality: rock catching",
     "special quality: sprint",
     "DR 10/adamantine and magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 70,
@@ -42475,7 +42917,8 @@
     "special quality: low-light vision",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -42530,7 +42973,8 @@
    },
    "omitted": [
     "special quality: Darkvision 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -42601,7 +43045,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 15
@@ -42682,7 +43127,8 @@
     "special quality: low-light vision",
     "DR 10/adamantine",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 40,
@@ -42833,7 +43279,8 @@
     "special quality: and paralysis",
     "special quality: low-light vision",
     "DR 15/magic"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -42918,7 +43365,8 @@
     "special quality: low-light vision",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -42981,7 +43429,8 @@
     "special quality: immunity to blindness and fire",
     "special quality: sand form",
     "special quality: vulnerability to cold"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -43076,7 +43525,8 @@
     "cold": "immune",
     "electricity": 25,
     "fire": 25
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -43169,7 +43619,8 @@
     "special quality: grafted armor",
     "special quality: light fortification",
     "special quality: low-light vision"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -43248,7 +43699,8 @@
     "special quality: immunity to paralysis",
     "special quality: outsider traits",
     "DR 10/chaotic"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30,
@@ -43428,7 +43880,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -43519,7 +43972,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: low-light vision",
     "special quality: scent."
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -43613,7 +44067,8 @@
     "special quality: vulner ability to fire",
     "DR 10/slashing",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -43702,7 +44157,8 @@
     "alternative full attack: gore +20 melee 3d8+16)",
     "special attack: Trample 2412416",
     "special quality: Low-light vision",
-    "special quality: scent"
+    "special quality: scent",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -43766,7 +44222,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: thought sense 20 ft.",
     "special quality: transformation"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -43847,7 +44304,8 @@
     "special quality: low-light vision",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -43931,7 +44389,8 @@
     "special quality: unholy grace",
     "special quality: vulnerability to fire",
     "DR 10/slashing"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10,
@@ -44036,7 +44495,8 @@
    "resistance": {
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -44132,7 +44592,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -44189,7 +44650,8 @@
     "special attack: Sleep songs",
     "special quality: lowlight vision",
     "DR 5/cold iron"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 15,
@@ -44273,7 +44735,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_good"
   },
   "actor": {
    "speed": 30
@@ -44376,7 +44839,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -44436,7 +44900,8 @@
     "special quality: low-light vision",
     "special quality: plant traits",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 60,
@@ -44596,7 +45061,8 @@
     "special quality: low-light vision",
     "special quality: repel missiles",
     "DR 10/cold iron"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -44679,7 +45145,8 @@
     "special quality: Change shape",
     "special quality: darkvision 60 ft.",
     "special quality: outsider traits"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -44743,7 +45210,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -44824,7 +45292,8 @@
     "special attack: poison",
     "special quality: Darkvision 60 ft.",
     "special quality: rremorsense 60 ft."
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 10,
@@ -44884,7 +45353,8 @@
     "special quality: extended reach",
     "special quality: fast healing 3",
     "special quality: psychic scent",
-    "special quality: uncanny blindsight"
+    "special quality: uncanny blindsight",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -44974,7 +45444,8 @@
     "swim speed 50 ft.",
     "special quality: Blindsight 100 ft.",
     "special quality: hold breath",
-    "special quality: low-light vision"
+    "special quality: low-light vision",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -45037,7 +45508,8 @@
     "special quality: ooze traits",
     "DR 10/magic",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -45117,7 +45589,8 @@
     "special quality: reactive skin",
     "special quality: scent",
     "DR 15/special"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -45217,7 +45690,8 @@
     "special quality: Darkvision 60 ft.",
     "special quality: spell absorption",
     "special quality: superior two-weapon fighting"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -45384,7 +45858,8 @@
     "special quality: low-light vision",
     "special quality: scent",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -45656,7 +46131,8 @@
    "resistance": {
     "acid": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -45737,7 +46213,8 @@
     "special quality: blindsight 60 ft.",
     "special quality: darkvision 60 ft.",
     "special quality: detect undead"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -45904,7 +46381,8 @@
     "special attack: sneak attack +2d6",
     "special quality: low-light vision",
     "DR 5/cold iron"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 20
@@ -45999,7 +46477,8 @@
     "special quality: fast healing 8",
     "special quality: low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -46094,7 +46573,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -46187,7 +46667,8 @@
     "special quality: lowlight vision",
     "special quality: scent",
     "special quality: stability"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -46261,7 +46742,8 @@
     "cold": "immune",
     "electricity": 5,
     "fire": 5
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -46339,7 +46821,8 @@
     "special attack: gaze",
     "special quality: outsider traits",
     "DR 5/chaotic"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -46430,7 +46913,8 @@
     "special quality: mind flayer host",
     "special quality: scent",
     "DR 5/magic"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -46507,7 +46991,8 @@
     "special quality: Composite plating",
     "special quality: light fortification",
     "special quality: living construct traits"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -46604,7 +47089,8 @@
     "DR 10/adamantine",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -46701,7 +47187,8 @@
     "special quality: plant traits",
     "special quality: treewalk",
     "special quality: vulnerability to fire"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -46761,7 +47248,8 @@
     "special quality: low-light vision",
     "special quality: plant traits",
     "special quality: vulnerability to fire",
-    "DR 5/slashing"
+    "DR 5/slashing",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -46844,7 +47332,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50
@@ -46949,7 +47438,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -47053,7 +47543,8 @@
     "special attack: rake 1d6+2",
     "special quality: Low-light vision",
     "special quality: scent"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -47176,7 +47667,8 @@
     "special quality: ghost step",
     "special quality: poison use",
     "special quality: trapfinding",
-    "DR 5/magic or good"
+    "DR 5/magic or good",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune"
@@ -47260,7 +47752,8 @@
     "special attack: magic strike",
     "special quality: camouflage",
     "DR 15/magic"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 50,
@@ -47344,7 +47837,8 @@
     "special attack: metal strike",
     "special quality: elemental traits",
     "DR 10/adamantine and magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -47440,7 +47934,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -47508,7 +48003,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -47576,7 +48072,8 @@
     "acid": 10,
     "electricity": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -47633,7 +48130,8 @@
     "special quality: undead traits",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -47690,7 +48188,8 @@
     "special quality: undead traits",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -47746,7 +48245,8 @@
     "special quality: undead traits",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -47803,7 +48303,8 @@
    "omitted": [
     "climb speed 20 ft.",
     "blood web: ranged attack: weapon range not known"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -47880,7 +48381,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -47944,7 +48446,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -48008,7 +48511,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -48086,7 +48590,8 @@
     "special attack: thorn burrow",
     "special quality: plant traits",
     "DR 5/slashing"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -48178,7 +48683,8 @@
    "omitted": [
     "spear: range increment 20 ft. penalties are not modelled",
     "special quality: ambidexterity"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -48313,7 +48819,8 @@
     "special attack: produce acid",
     "special quality: alternate form",
     "special quality: chameleon power"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -48388,7 +48895,8 @@
     "mwk composite longbow: range increment 110 ft. penalties are not modelled",
     "special attack: favored enemy humans +2",
     "special quality: wild empathy +0 (-4 magical beasts)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -48468,7 +48976,8 @@
     "special quality: poison use",
     "special quality: trackless step",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -48547,7 +49056,8 @@
     "special quality: link with companion",
     "special quality: share spells",
     "special quality: wild empathy +6 (+2 magical beasts)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -48606,7 +49116,8 @@
    "resistance": {
     "cold": 5,
     "fire": 5
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -48682,7 +49193,8 @@
     "special attack: rage 2/day (7 rounds)",
     "special quality: fast movement",
     "special quality: trap sense +1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -48756,7 +49268,8 @@
     "javelin: range increment 30 ft. penalties are not modelled",
     "special attack: rage 1/day (6 rounds)",
     "special quality: fast movement"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -48828,7 +49341,8 @@
    },
    "omitted": [
     "spear: range increment 20 ft. penalties are not modelled"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -48945,7 +49459,8 @@
     "special quality: chameleon power",
     "special quality: fast movement",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -49061,7 +49576,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -49147,7 +49663,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -49223,7 +49740,8 @@
     "special quality: construct traits",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -49283,7 +49801,8 @@
     "special quality: construct traits",
     "special quality: repairing touch",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 10
@@ -49359,7 +49878,8 @@
     "special quality: upgrades",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -49435,7 +49955,8 @@
     "special quality: upgrades",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50
@@ -49522,7 +50043,8 @@
     "cold": "immune",
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -49644,7 +50166,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -49714,7 +50237,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20,
@@ -49794,7 +50318,8 @@
     "special attack: Power Attack",
     "special attack: rend 4d8+15",
     "DR 5/—"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -49884,7 +50409,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 35,
@@ -49962,7 +50488,8 @@
     "special quality: undead traits",
     "DR 10/silver",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -50042,7 +50569,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -50101,7 +50629,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -50189,7 +50718,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -50247,7 +50777,8 @@
     "special attack: Power Attack",
     "special quality: blink out",
     "DR 10/adamantine"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 20,
@@ -50325,7 +50856,8 @@
     "DR 5/adamantine or bludgeoning",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -50383,7 +50915,8 @@
     "special attack: Power Attack",
     "special quality: natural cunning",
     "DR 5/—"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -50442,7 +50975,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -50541,7 +51075,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50
@@ -50603,7 +51138,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -50667,7 +51203,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -50756,7 +51293,8 @@
     "fly speed 60 ft.",
     "special attack: poison (DC 13, 1d6 Dex/1d6 Dex)",
     "special quality: inciting pheromone"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10
@@ -50812,7 +51350,8 @@
    "omitted": [
     "special attack: poison (DC 18, 1d8 Dex/1d8 Dex)",
     "special quality: inciting pheromone"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -50870,7 +51409,8 @@
     "web: ranged attack: weapon range not known",
     "special attack: poison (DC 16, 1d6 Str/1d6 Str)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -50934,7 +51474,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -51004,7 +51545,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -51079,7 +51621,8 @@
     "mwk composite longbow: range increment 110 ft. penalties are not modelled",
     "special attack: Point Blank Shot",
     "special attack: Power Attack"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -51153,7 +51696,8 @@
     "mwk composite longbow: range increment 110 ft. penalties are not modelled",
     "special attack: Point Blank Shot",
     "special attack: Precise Shot"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -51269,7 +51813,8 @@
     "special attack: Power Attack",
     "special quality: aura of evil",
     "special quality: poison use"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -51345,7 +51890,8 @@
     "special quality: battle fortitude +1",
     "special quality: trackless step",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 70
@@ -51434,7 +51980,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -51513,7 +52060,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 20
@@ -51572,7 +52120,8 @@
     "special attack: Power Attack",
     "special quality: magnetic defense",
     "special quality: stability"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -51636,7 +52185,8 @@
     "special attack: poison (DC 27, 1d6 Con/2d6 Con)",
     "special attack: rend armor",
     "DR 10/good"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -51731,7 +52281,8 @@
     "special attack: Power Attack",
     "special quality: moon rider",
     "DR 5/magic and cold iron"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -51789,7 +52340,8 @@
     "sting: plus poison",
     "special attack: poison (DC 14, 1d6 Dex/1d6 Dex)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -51865,7 +52417,8 @@
     "burrow speed 10 ft.",
     "special attack: poison (DC 17, 2d4 Wis/2d4 Wis)",
     "special quality: viper's speed"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10
@@ -51940,7 +52493,8 @@
    "omitted": [
     "special attack: aligned strike (chaotic, evil)",
     "DR 5/cold iron or good"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -52011,7 +52565,8 @@
     "acid": 15,
     "electricity": 15,
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -52108,7 +52663,8 @@
     "special quality: fast movement",
     "special quality: trackless step",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -52189,7 +52745,8 @@
     "special quality: ki power 4/day",
     "special quality: poison use",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 35
@@ -52262,7 +52819,8 @@
    "omitted": [
     "mwk hand crossbow: plus poison) Reach 5 ft. (10 ft. with spiked chain",
     "mwk hand crossbow: range increment 30 ft. penalties are not modelled"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -52335,7 +52893,8 @@
    "omitted": [
     "mwk dagger: plus poison",
     "special attack: smite 1/day (+4 attack, +8 damage)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -52409,7 +52968,8 @@
     "mwk dagger: range increment 10 ft. penalties are not modelled",
     "special attack: sneak attack +2d6",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -52483,7 +53043,8 @@
     "javelin: range increment 30 ft. penalties are not modelled",
     "special attack: Blind-Fight",
     "special quality: hold breath (64 rounds)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -52560,7 +53121,8 @@
     "special quality: fast movement",
     "special quality: hold breath (80 rounds)",
     "special quality: trap sense +1"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -52633,7 +53195,8 @@
    "omitted": [
     "javelin: range increment 30 ft. penalties are not modelled",
     "special quality: hold breath (64 rounds)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -52713,7 +53276,8 @@
     "special quality: share spells",
     "special quality: trackless step",
     "special quality: wild empathy +8 (+4 magical beasts)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -52777,7 +53341,8 @@
     "special quality: vermin companion",
     "special quality: vermin empathy",
     "special quality: wild empathy +9 (+5 magical beasts)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -52895,7 +53460,8 @@
     "special quality: alternate form",
     "special quality: poison use",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -52957,7 +53523,8 @@
     "acid": 5,
     "cold": 5,
     "fire": 5
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -53013,7 +53580,8 @@
     "special attack: necrotic touch",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -53076,7 +53644,8 @@
     "special quality: find oaken defender",
     "special quality: plant traits",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 20,
@@ -53131,7 +53700,8 @@
    "omitted": [
     "special quality: guard mind flayer",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -53209,7 +53779,8 @@
     "special quality: bloated target",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -53267,7 +53838,8 @@
     "sting: plus controlling sting or devouring larvae",
     "special attack: controlling sting",
     "special attack: devouring larvae"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -53333,7 +53905,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -53389,7 +53962,8 @@
    "omitted": [
     "fly speed 30 ft.",
     "climb speed 20 ft."
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -53449,7 +54023,8 @@
     "special attack: poison (DC 18,1d4 hp/1d4 hp)",
     "special quality: tomb-tainted soul",
     "DR 5/good"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -53501,7 +54076,8 @@
      ]
     }
    },
-   "omitted": []
+   "omitted": [],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60
@@ -53575,7 +54151,8 @@
     "special quality: oath bond",
     "special quality: unearthly grace",
     "DR 10/cold iron"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -53653,7 +54230,8 @@
     "special quality: unholy grace",
     "DR 10/good",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -53741,7 +54319,8 @@
     "cold": 10,
     "electricity": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -53801,7 +54380,8 @@
     "special quality: elemental traits",
     "special quality: one with water",
     "DR 10/—"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -53878,7 +54458,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -53960,7 +54541,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -54037,7 +54619,8 @@
     "climb speed 10 ft.",
     "special attack: fearsome critical",
     "special attack: rend 2d4+2"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10
@@ -54132,7 +54715,8 @@
     "special attack: augmented critical",
     "special attack: fearsome critical",
     "special attack: rend 2d6+7"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10,
@@ -54211,7 +54795,8 @@
    ],
    "resistance": {
     "cold": 5
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 20
@@ -54320,7 +54905,8 @@
    ],
    "resistance": {
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -54413,7 +54999,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -54474,7 +55061,8 @@
     "special attack: warping energy",
     "special quality: shifting guise",
     "special quality: transmutation affinity"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -54546,7 +55134,8 @@
      ]
     }
    },
-   "omitted": []
+   "omitted": [],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -54618,7 +55207,8 @@
    },
    "omitted": [
     "net: source: damage only in text"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -54700,7 +55290,8 @@
     "special attack: blade rend",
     "special attack: magic strike",
     "special attack: wrath"
-   ]
+   ],
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 30
@@ -54776,7 +55367,8 @@
     "special attack: strength from magic",
     "special quality: arcane talent",
     "DR 5/slashing or piercing"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -54892,7 +55484,8 @@
     "special attack: spell-like abilities",
     "special attack: Stunning Fist 3/day (DC 19)",
     "DR 10/cold iron"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60
@@ -54974,7 +55567,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -55054,7 +55648,8 @@
     "special attack: Power Attack",
     "special attack: pounce",
     "special attack: rend 4d6+13"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,
@@ -55119,7 +55714,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 10,
@@ -55202,7 +55798,8 @@
     "special quality: undead traits",
     "no Str score (nonability)",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -55263,7 +55860,8 @@
     "special attack: Improved Bull Rush",
     "special attack: Power Attack",
     "special quality: plant traits"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -55349,7 +55947,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -55463,7 +56062,8 @@
     "special attack: Power Attack",
     "special attack: rage 2/day (7 rounds)",
     "special quality: trap sense +1"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -55525,7 +56125,8 @@
     "special quality: undead traits",
     "special quality: see incorporeal jaunt",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -55677,7 +56278,8 @@
    "resistance": {
     "cold": 10,
     "electricity": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -55744,7 +56346,8 @@
     "special quality: create exarchs",
     "special quality: sound imitation",
     "DR 15/magic"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 60,
@@ -55819,7 +56422,8 @@
     "light crossbow: range increment 80 ft. penalties are not modelled",
     "special quality: armored mage",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -55879,7 +56483,8 @@
    ],
    "resistance": {
     "electricity": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -55956,7 +56561,8 @@
     "claws: plus disease",
     "special attack: disease",
     "special attack: foul breath"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10
@@ -56015,7 +56621,8 @@
     "DR 5/slashing",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10
@@ -56096,7 +56703,8 @@
    "resistance": {
     "electricity": 10,
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -56179,7 +56787,8 @@
     "special attack: Power Attack",
     "special quality: elemental traits",
     "DR 10/—"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -56276,7 +56885,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -56364,7 +56974,8 @@
    "resistance": {
     "cold": 20,
     "fire": 20
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -56429,7 +57040,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -56512,7 +57124,8 @@
    ],
    "resistance": {
     "sonic": 10
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -56610,7 +57223,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -56681,7 +57295,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -56756,7 +57371,8 @@
     "electricity": "immune",
     "fire": "immune",
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 80,
@@ -56815,7 +57431,8 @@
     "burrow speed 15 ft.",
     "climb speed 10 ft.",
     "special attack: spell-like abilities"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40
@@ -56882,7 +57499,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -56964,7 +57582,8 @@
     "special attack: Power Attack",
     "special quality: elemental traits",
     "DR 5/—"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -57058,7 +57677,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -57126,7 +57746,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -57192,7 +57813,8 @@
    "resistance": {
     "cold": "immune",
     "fire": 15
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60,
@@ -57275,7 +57897,8 @@
     "special attack: speed from pain",
     "special attack: dagger dance",
     "DR 10/slashing and piercing"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -57327,7 +57950,8 @@
      ]
     }
    },
-   "omitted": []
+   "omitted": [],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -57406,7 +58030,8 @@
     "special attack: magic strike",
     "special quality: arcane talent",
     "DR 5/magic"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -57524,7 +58149,8 @@
     "special quality: arcane talent",
     "special quality: cult of power",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -57594,7 +58220,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": 10
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 90,
@@ -57674,7 +58301,8 @@
     "special attack: magic strike",
     "special quality: shared strength",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30,
@@ -57755,7 +58383,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -57836,7 +58465,8 @@
     "special attack: Improved Bull Rush",
     "special attack: Power Attack",
     "special quality: shared strength"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50,
@@ -57945,7 +58575,8 @@
    ],
    "resistance": {
     "electricity": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -58020,7 +58651,8 @@
    "omitted": [
     "special attack: lesser strength from pain",
     "DR 5/slashing or piercing"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -58096,7 +58728,8 @@
     "special attack: shocking grasp (+5 melee touch)",
     "special attack: ray of frost (+5 ranged touch)",
     "special quality: armored mage"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -58169,7 +58802,8 @@
    "omitted": [
     "spear: range increment 20 ft. penalties are not modelled",
     "special attack: immolate"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -58251,7 +58885,8 @@
    ],
    "resistance": {
     "electricity": 10
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -58332,7 +58967,8 @@
     "special attack: Power Attack",
     "special quality: elemental traits",
     "DR 5/—"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -58417,7 +59053,8 @@
    "resistance": {
     "acid": "immune",
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_good"
   },
   "actor": {
    "speed": 40
@@ -58483,7 +59120,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -58546,7 +59184,8 @@
    "resistance": {
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -58604,7 +59243,8 @@
     "special attack: avalanche wave",
     "special attack: stunning roar",
     "special attack: Combat Reflexes"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -58752,7 +59392,8 @@
     "cold": 20,
     "electricity": "immune",
     "fire": 20
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30,
@@ -58840,7 +59481,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60,
@@ -58917,7 +59559,8 @@
     "climb speed 30 ft.",
     "special attack: barbs",
     "special attack: spit acid"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -58984,7 +59627,8 @@
     "special attack: spawn mockery drone",
     "special attack: Cleave",
     "special attack: Power Attack"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -59058,7 +59702,8 @@
     "special attack: Combat Reflexes",
     "special attack: sneak attack +4d6",
     "special quality: trapfinding"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -59140,7 +59785,8 @@
     "special attack: spells",
     "special attack: Improved Disarm",
     "special attack: improved grab"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -59201,7 +59847,8 @@
    ],
    "resistance": {
     "electricity": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -59336,7 +59983,8 @@
    "resistance": {
     "cold": 10,
     "electricity": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -59414,7 +60062,8 @@
     "special attack: infirmity of body",
     "special attack: spell-like abilities",
     "DR 15/cold iron and magic"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40
@@ -59495,7 +60144,8 @@
     "special attack: Power Attack",
     "special quality: elemental traits",
     "DR 5/—"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -59563,7 +60213,8 @@
     "special attack: magic strike",
     "special quality: hive mind",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 10,
@@ -59627,7 +60278,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -59696,7 +60348,8 @@
    ],
    "resistance": {
     "fire": 10
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -59774,7 +60427,8 @@
     "special attack: Combat Reflexes",
     "special quality: undead traits",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -59830,7 +60484,8 @@
     "special quality: construct traits",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -59909,7 +60564,8 @@
     "special quality: structural integrity",
     "no Con score (nonability)",
     "no Int score (nonability)"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -59989,7 +60645,8 @@
    "resistance": {
     "acid": "immune",
     "electricity": 10
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -60074,7 +60731,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50
@@ -60176,7 +60834,8 @@
     "special attack: Quick Draw",
     "special attack: improved grab",
     "special quality: poison use"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -60261,7 +60920,8 @@
     "special attack: sleeping curse",
     "special attack: wall of darkness",
     "DR 5/cold iron"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -60340,7 +61000,8 @@
     "special quality: construct traits",
     "DR 3/—",
     "no Con score (nonability)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -60427,7 +61088,8 @@
     "electricity": "immune",
     "fire": 10,
     "sonic": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 40,
@@ -60521,7 +61183,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -60610,7 +61273,8 @@
     "cold": 10,
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -60677,7 +61341,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20
@@ -60770,7 +61435,8 @@
     "special quality: adamantine shell",
     "special quality: putrid form",
     "DR 15/adamantine"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -60832,7 +61498,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -60898,7 +61565,8 @@
     "acid": 10,
     "cold": 10,
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30,
@@ -60983,7 +61651,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -61086,7 +61755,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -61170,7 +61840,8 @@
     "electricity": 20,
     "fire": 20,
     "sonic": 20
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -61249,7 +61920,8 @@
     "special attack: spell-like abilities",
     "special attack: throat dart",
     "special attack: poison (DC 15, 1d6 Wis/1d6 Wis)"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -61330,7 +62002,8 @@
    ],
    "resistance": {
     "fire": 10
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30
@@ -61390,7 +62063,8 @@
    ],
    "resistance": {
     "cold": 15
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -61451,7 +62125,8 @@
     "special attack: poison",
     "special attack: spell-like abilities",
     "special attack: strength in numbers"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -61515,7 +62190,8 @@
     "special attack: magic strike",
     "special attack: skirmish (+1d6, +1 AC)",
     "DR 5/magic"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -61598,7 +62274,8 @@
     "special attack: Power Attack",
     "special attack: magic strike",
     "DR 10/magic"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -61678,7 +62355,8 @@
     "special attack: Combat Reflexes",
     "special attack: Power Attack",
     "DR 10/slashing or piercing"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -61732,7 +62410,8 @@
      ]
     }
    },
-   "omitted": []
+   "omitted": [],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 80
@@ -61813,7 +62492,8 @@
     "special attack: verdant growth",
     "special attack: verdant rend 1d8+7",
     "special quality: plant traits"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -61894,7 +62574,8 @@
     "special attack: Power Attack",
     "special quality: plant traits",
     "DR 5/slashing"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -61979,7 +62660,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -62054,7 +62736,8 @@
     "special ability: Sneak Attack",
     "special ability: Stone Strength",
     "fly speed 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -62127,7 +62810,8 @@
     "special ability: Hounds of the Gloom",
     "special ability: Hunting Pack of Hel",
     "fly speed 60 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -62213,7 +62897,8 @@
     "special ability: Lords of the Caves",
     "fly speed 60 ft.",
     "climb speed 30 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -62295,7 +62980,8 @@
    ],
    "resistance": {
     "electricity": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 60,
@@ -62357,7 +63043,8 @@
     "special ability: Magic Weapons",
     "special ability: Blade Field",
     "special ability: Origin",
-    "special ability: Tenebrous Cabal by many years"
+    "special ability: Tenebrous Cabal by many years",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": "immune"
@@ -62451,7 +63138,8 @@
     "special ability: Sand Walker",
     "special ability: Sneak Attack",
     "special ability: From Conquerors to Slaves",
-    "special ability: Immortal Rulers"
+    "special ability: Immortal Rulers",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -62594,7 +63282,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -62689,7 +63378,8 @@
     "special ability: Swamp Scavengers",
     "swim speed 30 ft.",
     "climb speed 30 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -62750,7 +63440,8 @@
     "special ability: Patient and Solitary",
     "special ability: Gathering of Spears",
     "climb speed 30 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30,
@@ -62812,7 +63503,8 @@
     "special ability: Fierce Defenders",
     "special ability: Song of Sorrow",
     "climb speed 40 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40
@@ -62872,7 +63564,8 @@
     "special ability: Wilderness Watchers",
     "special ability: Uneasy Friendship",
     "special ability: Peaceable Kingdoms",
-    "fly speed 40 ft."
+    "fly speed 40 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune"
@@ -62939,7 +63632,8 @@
     "special ability: Goats of Black Ice",
     "special ability: Beasts of Laerth Struum",
     "climb speed 40 ft."
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40
@@ -63007,7 +63701,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -63085,7 +63780,8 @@
     "special ability: Living Embodiments of Destruction",
     "special ability: The Nightmare Eye",
     "special ability: Maladomini",
-    "burrow speed 40 ft."
+    "burrow speed 40 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -63166,7 +63862,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 30
@@ -63266,7 +63963,8 @@
    "resistance": {
     "acid": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 20,
@@ -63333,7 +64031,8 @@
     "special ability: Regeneration",
     "special ability: Predator of the Mists",
     "special ability: Foggy Strike"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -63397,7 +64096,8 @@
     "special ability: Celestia",
     "special ability: Magical Item Components",
     "burrow speed 20 ft.",
-    "climb speed 20 ft."
+    "climb speed 20 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune"
@@ -63481,7 +64181,8 @@
     "special ability: Spell Turning",
     "special ability: Scintillating Color",
     "special ability: Cruel Hunters",
-    "special ability: Unwilling Agents of Satassis"
+    "special ability: Unwilling Agents of Satassis",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune"
@@ -63575,7 +64276,8 @@
     "special ability: Frightful Keening",
     "special ability: Not From Around Here",
     "special ability: Angles of Space"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 50,
@@ -63681,7 +64383,8 @@
     "special ability: Plane back to the Ethereal Plane",
     "special ability: Ethereal Plane against their will",
     "special ability: Flock of Diakka",
-    "special ability: Fiendish Culinary Staple"
+    "special ability: Fiendish Culinary Staple",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -63768,7 +64471,8 @@
    "resistance": {
     "cold": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -63829,7 +64533,8 @@
     "special ability: Odin and his godly fellows",
     "special ability: Undead Nature",
     "burrow speed 60 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60,
@@ -63910,7 +64615,8 @@
     "special ability: Ancient Calamity",
     "special ability: Plane of Ice",
     "special ability: Alien Creators",
-    "fly speed 100 ft."
+    "fly speed 100 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "force": "immune"
@@ -63993,7 +64699,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20
@@ -64098,7 +64805,8 @@
     "special ability: Conflagration closer to the Plane of Fire",
     "fly speed 10 ft.",
     "swim speed 40 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 10
@@ -64164,7 +64872,8 @@
     "special ability: Control Fate",
     "special ability: Legacy of Ottar",
     "special ability: Fosstrand and the Golden Hammer"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -64239,7 +64948,8 @@
     "special ability: Undead Fortitude",
     "special ability: Emotional Predator",
     "special ability: Down with the Dawn"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -64298,7 +65008,8 @@
     "special ability: Frightful Presence",
     "special ability: Curious Cats",
     "special ability: Solitary Hoarders"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -64361,7 +65072,8 @@
     "special ability: Trigger Magic",
     "special ability: Voracious Swarms",
     "special ability: Cycle of Life"
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -64417,7 +65129,8 @@
     "special ability: Burst",
     "special ability: Glow",
     "special ability: Hunting Hounds",
-    "special ability: Cinderjaws the Untamed"
+    "special ability: Cinderjaws the Untamed",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": "immune"
@@ -64484,7 +65197,8 @@
     "special ability: Pack Tactics",
     "special ability: Flaming Jaws",
     "special ability: Debated Origin",
-    "special ability: Fluid Gender"
+    "special ability: Fluid Gender",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": "immune"
@@ -64559,7 +65273,8 @@
     "cold": "immune",
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 40
@@ -64677,7 +65392,8 @@
     "special ability: Body Language",
     "special ability: Will of the Queen",
     "fly speed 60 ft."
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 60,
@@ -64768,7 +65484,8 @@
     "special ability: The First Thirteen",
     "special ability: Criminal Pursuit",
     "fly speed 50 ft."
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50
@@ -64845,7 +65562,8 @@
     "special ability: Sunlight Sensitivity",
     "special ability: Feuding Roving Bands",
     "special ability: Deeply Distrustful"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -64942,7 +65660,8 @@
    ],
    "resistance": {
     "force": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 50,
@@ -65076,7 +65795,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 10
@@ -65133,7 +65853,8 @@
     "special ability: Pack Tactics",
     "special ability: Sunlight Sensitivity",
     "fly speed 30 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -65216,7 +65937,8 @@
    "resistance": {
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 50,
@@ -65277,7 +65999,8 @@
     "special ability: Magic Resistance",
     "special ability: Frightful Presence",
     "fly speed 60 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -65337,7 +66060,8 @@
     "special ability: Gremlin Jinx",
     "special ability: Dance the Night Away",
     "special ability: Lilah and the Glitterbuds"
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -65397,7 +66121,8 @@
     "special ability: Aged Wisdom",
     "special ability: Grizzled Guardians of Great Bear Mountain",
     "fly speed 30 ft."
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 30
@@ -65490,7 +66215,8 @@
     "special ability: Shadow Gardens",
     "special ability: Circle of Rot",
     "climb speed 50 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50,
@@ -65570,7 +66296,8 @@
     "special ability: Magic Resistance",
     "special ability: Apocalypse Heralds",
     "special ability: Dead Furnace Worms"
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 40
@@ -65659,7 +66386,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 50
@@ -65714,7 +66442,8 @@
     "condition immunities: charmed, exhaustion, frightened,",
     "Multiattack: not in a fixed form (or a choice)",
     "special ability: Factory Born",
-    "special ability: Active Outside of Mechanus"
+    "special ability: Active Outside of Mechanus",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -65807,7 +66536,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -65882,7 +66612,8 @@
     "condition immunities: exhaustion, poisoned",
     "special ability: Iron Body",
     "special ability: Tragedy of Anarch Felz'zanna"
-   ]
+   ],
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 30
@@ -65974,7 +66705,8 @@
     "special ability: Inferno Rage",
     "special ability: Fire and Fury",
     "fly speed 60 ft."
-   ]
+   ],
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 60
@@ -66080,7 +66812,8 @@
     "special ability: Immortal Beings",
     "special ability: Ruk'uzz'karr'thass the Witness",
     "burrow speed 40 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -66170,7 +66903,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 10,
@@ -66231,7 +66965,8 @@
     "special ability: Birthed on the Plateau of Leng",
     "special ability: Spinners of Plots and Webs",
     "special ability: Master Trap Builders",
-    "swim speed 50 ft."
+    "swim speed 50 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": "immune"
@@ -66296,7 +67031,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20
@@ -66367,7 +67103,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -66429,7 +67166,8 @@
     "special ability: Stone Steady",
     "special ability: Constructed Nature",
     "special ability: Magical Essence",
-    "burrow speed 20 ft."
+    "burrow speed 20 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "electricity": "immune"
@@ -66491,7 +67229,8 @@
     "special ability: Limited Magic Immunity",
     "special ability: Unwelcome Pests",
     "special ability: Clock of Luck",
-    "fly speed 60 ft."
+    "fly speed 60 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -66549,7 +67288,8 @@
     "Slam: conditional damage part",
     "special ability: Limbo Native",
     "special ability: Surge",
-    "fly speed 120 ft."
+    "fly speed 120 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "force": "immune"
@@ -66617,7 +67357,8 @@
     "special ability: Tendrils of Hhallashaa",
     "special ability: Enhanced Spell Components",
     "climb speed 40 ft."
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -66697,7 +67438,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40
@@ -66782,7 +67524,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 30,
@@ -66848,7 +67591,8 @@
     "special ability: Engulf",
     "special ability: Willing Slaves",
     "special ability: Rakrozz and the Hornclaws",
-    "swim speed 40 ft."
+    "swim speed 40 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": "immune"
@@ -66922,7 +67666,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -67002,7 +67747,8 @@
     "special ability: Buried Secrets",
     "special ability: A Splash of Nereids",
     "special ability: Ciellieri's Shawl",
-    "swim speed 30 ft."
+    "swim speed 30 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune"
@@ -67070,7 +67816,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -67136,7 +67883,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -67205,7 +67953,8 @@
     "special ability: Feywild",
     "special ability: Guardians of the Uncared For",
     "fly speed 50 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -67262,7 +68011,8 @@
     "special ability: Wood Immunity",
     "special ability: Best of the Best",
     "special ability: Compelled to Hunt"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -67357,7 +68107,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 40,
@@ -67476,7 +68227,8 @@
    ],
    "resistance": {
     "cold": "immune"
-   }
+   },
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -67555,7 +68307,8 @@
     "special ability: Hall of Welcome",
     "fly speed 30 ft.",
     "burrow speed 30 ft."
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 130
@@ -67632,7 +68385,8 @@
     "special ability: Spell",
     "special ability: Title is Power",
     "special ability: Sultan",
-    "fly speed 90 ft."
+    "fly speed 90 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "electricity": "immune",
@@ -67722,7 +68476,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 40
@@ -67814,7 +68569,8 @@
     "special ability: Guardians",
     "special ability: Energy Healing",
     "fly speed 40 ft.",
-    "swim speed 40 ft."
+    "swim speed 40 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "force": "immune"
@@ -67910,7 +68666,8 @@
     "electricity": "immune",
     "fire": "immune",
     "force": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60
@@ -67988,7 +68745,8 @@
     "special ability: Lizards of Prophecy",
     "special ability: Legends of Stinky Billy",
     "special ability: Pandemonium",
-    "climb speed 40 ft."
+    "climb speed 40 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune",
@@ -68078,7 +68836,8 @@
    ],
    "resistance": {
     "acid": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 20
@@ -68136,7 +68895,8 @@
     "special ability: Sunlight Sensitivity",
     "special ability: Ancient Heritage",
     "special ability: Tender Meat"
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 30
@@ -68213,7 +68973,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 15
@@ -68338,7 +69099,8 @@
     "cold": "immune",
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -68440,7 +69202,8 @@
     "fly speed 40 ft.",
     "swim speed 60 ft.",
     "burrow speed 40 ft."
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 60,
@@ -68502,7 +69265,8 @@
     "special ability: Wind Immunity",
     "special ability: Like a Fish to the Astral Sea",
     "special ability: Hidden Crystalline Fortresses",
-    "fly speed 30 ft."
+    "fly speed 30 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -68564,7 +69328,8 @@
     "special ability: Abbathor never invites creatures inside",
     "special ability: Hungry for Metal",
     "special ability: Pests of Glitterhell"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -68628,7 +69393,8 @@
     "special ability: Limited Control",
     "special ability: Eyes and Ears",
     "climb speed 30 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 30
@@ -68718,7 +69484,8 @@
     "special ability: Magnetize",
     "special ability: Genderless Immortal Fiends",
     "special ability: Fight for Dominance",
-    "climb speed 20 ft."
+    "climb speed 20 ft.",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune",
@@ -68820,7 +69587,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 60
@@ -68909,7 +69677,8 @@
     "special ability: Noxious Aura",
     "special ability: Water Breathing",
     "special ability: Poisonous Cloud",
-    "swim speed 30 ft."
+    "swim speed 30 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -68974,7 +69743,8 @@
     "special ability: Aura of Drowsiness",
     "special ability: Apex Predators",
     "special ability: Bony Appetites"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -69034,7 +69804,8 @@
     "special ability: Magic Resistance",
     "special ability: Scrap Spray",
     "special ability: Divine Punishment",
-    "special ability: Hunters of Chaos"
+    "special ability: Hunters of Chaos",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "fire": "immune"
@@ -69135,7 +69906,8 @@
    ],
    "resistance": {
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_evil"
   },
   "actor": {
    "speed": 60
@@ -69208,7 +69980,8 @@
     "special ability: Marauding Packs",
     "special ability: Broad Territories",
     "swim speed 30 ft."
-   ]
+   ],
+   "alignment": "chaotic_neutral"
   },
   "actor": {
    "speed": 30
@@ -69299,7 +70072,8 @@
     "special ability: Pandemonium",
     "special ability: Incomprehensible",
     "special ability: Eldritch Nature"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 20,
@@ -69399,7 +70173,8 @@
    ],
    "resistance": {
     "sonic": "immune"
-   }
+   },
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 40,
@@ -69482,7 +70257,8 @@
    "resistance": {
     "electricity": "immune",
     "fire": "immune"
-   }
+   },
+   "alignment": "lawful_neutral"
   },
   "actor": {
    "speed": 50,
@@ -69542,7 +70318,8 @@
     "special ability: Spider Climb",
     "special ability: Colonies",
     "special ability: Spawn Cycle",
-    "climb speed 20 ft."
+    "climb speed 20 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -69604,7 +70381,8 @@
     "special ability: Slugs of the River Styx",
     "special ability: Planes as well",
     "special ability: Glue Harvest",
-    "fly speed 30 ft."
+    "fly speed 30 ft.",
+    "alignment: the block names no single alignment"
    ]
   },
   "actor": {
@@ -69691,7 +70469,8 @@
    "resistance": {
     "electricity": "immune",
     "sonic": "immune"
-   }
+   },
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 60
@@ -69753,7 +70532,8 @@
     "special ability: Ethereal",
     "special ability: Immortal Scavengers",
     "fly speed 60 ft."
-   ]
+   ],
+   "alignment": "neutral_good"
   },
   "actor": {
    "speed": 30
@@ -69856,7 +70636,8 @@
     "special ability: Relentless",
     "special ability: Vengeful Tricksters",
     "special ability: Eyes of the Blind Rat"
-   ]
+   ],
+   "alignment": "true_neutral"
   },
   "actor": {
    "speed": 50,
@@ -69946,7 +70727,8 @@
     "special ability: Magic Weapons",
     "special ability: Siege Monster",
     "special ability: Wrack Aura",
-    "special ability: Pack of the Damned"
+    "special ability: Pack of the Damned",
+    "alignment: the block names no single alignment"
    ],
    "resistance": {
     "acid": "immune",
@@ -70012,7 +70794,8 @@
     "special ability: Caretakers of the Lost and Confused",
     "special ability: Sacred Life",
     "special ability: Restless Wandering"
-   ]
+   ],
+   "alignment": "neutral_evil"
   },
   "actor": {
    "speed": 30
@@ -70090,7 +70873,8 @@
     "special ability: Magic Resistance",
     "special ability: Rejuvenation",
     "climb speed 10 ft."
-   ]
+   ],
+   "alignment": "chaotic_evil"
   },
   "actor": {
    "speed": 20,

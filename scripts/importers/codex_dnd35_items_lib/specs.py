@@ -26,7 +26,7 @@ AEG = "magic_item|Arms and Equipment Guide|"
 ELH = "epic_item|Epic Level Handbook|"
 
 CRIT = "needs primitive: critical-hit damage rider"
-ALIGN = "needs primitive: damage rider limited by target alignment"
+ALIGN = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
 TYPE = "needs primitive: damage rider limited by target type"
 RETALIATE = "needs primitive: damage to a creature that strikes the wearer"
 LINE = "needs primitive: line area"

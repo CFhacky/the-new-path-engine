@@ -322,7 +322,7 @@
  "spell|Complete Champion|Aligned Aura": {
   "sha256": "b06ff7eb18289a2621d692dc0c3c89385ded1d43f82deddf619a7c359cc2fffd",
   "spell_level": 4,
-  "gap": "needs primitive: aura by alignment"
+  "gap": "needs primitive: emanation that moves with the caster (modifiers end on leaving the area)"
  },
  "spell|Complete Champion|Benediction": {
   "sha256": "9c135be314e1f20b67ff58435acfa41fe9bb346df470b6c89180a6fd44618a8e",
@@ -687,7 +687,7 @@
  "spell|Complete Champion|Weight Of Sin": {
   "sha256": "f93a4779dd60b29a9b4fce300a9011edb973c4a1a395118068d220a2dc2083fd",
   "spell_level": 6,
-  "gap": "needs primitive: effect by alignment"
+  "gap": "needs primitive: effect by the target's alignment compared with the caster's"
  },
  "spell|Complete Champion|Wooden Blight": {
   "sha256": "45cc4b00a5472b1ae630cd6bdf5aac8ad7448a5c1f217dcf999cc5885682ab39",
@@ -2539,7 +2539,7 @@
  "spell|SRD 3.5|Chaos Hammer": {
   "sha256": "642885296ac714cd12050b5ea06d7075df602108393ea7608145607f53a8dafe",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target"
  },
  "spell|SRD 3.5|Charm Animal": {
   "sha256": "565cd71bbee516b265267f33c313fe5c8df07e18e27348a1b77cf79076bfb8a8",
@@ -4079,7 +4079,7 @@
  "spell|SRD 3.5|Holy Smite": {
   "sha256": "1214241d29f309f9e45751e6f0cd59ca15dcd65a1b6ada399460d0baeae568fb",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target"
  },
  "spell|SRD 3.5|Holy Sword": {
   "sha256": "201dc0a770db2a8ead528081f3529e99bc297961e0e42546d0c9b4240461b72d",
@@ -4802,7 +4802,7 @@
  "spell|SRD 3.5|Order's Wrath": {
   "sha256": "dad164d89b501e12b497b874dfccd1e78b3a6db3872af85a940ea30e59ff4e52",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target"
  },
  "spell|SRD 3.5|Overland Flight": {
   "sha256": "4a47799b85e43e10fb37ffce98e084af382cb26ef9c598116551a89ea1f0dad9",
@@ -5811,7 +5811,7 @@
  "spell|SRD 3.5|Unholy Blight": {
   "sha256": "eb6b130c77cdd817a20954d0d72c3b3092be40bfca6e9075e6f504276000fe26",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: one save for damage and a condition; half damage before the save on a neutral target"
  },
  "spell|SRD 3.5|Unseen Servant": {
   "sha256": "7fd4febdfa3ed7b2e2d500ce5fcfa6da5808311364f4eb19bbf2b86e287f7aba",
@@ -6087,7 +6087,7 @@
  "spell|Spell Compendium|Anarchic Storm": {
   "sha256": "25c38906ef7d039b2a552956bf8a58bad14e410393b42e91b0620363550b8516",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)"
  },
  "spell|Spell Compendium|Anarchic Water": {
   "sha256": "f0c228c5e4b18480931feb0bb8fcfa238767215f77d6d4ad19975264bcdbafd1",
@@ -6315,7 +6315,7 @@
  "spell|Spell Compendium|Axiomatic Storm": {
   "sha256": "a8acc07845f0ea165b0a9fcc210822f48f550074a5dce05e15cdca31579badf5",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)"
  },
  "spell|Spell Compendium|Axiomatic Water": {
   "sha256": "817bf2a82709ded31fddc6dd3306ab7718a0440da1f9447c0fae36f24b159a14",
@@ -6580,7 +6580,7 @@
  "spell|Spell Compendium|Bolt Of Glory": {
   "sha256": "c2756a8812ff18ea4a994e3e997c6b9a25fb6bf8bd26639fa63fa8df99273125",
   "spell_level": 6,
-  "gap": "needs primitive: damage by creature type or alignment"
+  "gap": "needs primitive: damage by the target's native plane"
  },
  "spell|Spell Compendium|Bolts Of Bedevilment": {
   "sha256": "38210598b122e1d826d2f29ca7194a90c6c1b23e63781a39609dea4940dd7b77",
@@ -6770,7 +6770,7 @@
  "spell|Spell Compendium|Castigate": {
   "sha256": "2b73644f0f9cea4fef0b13cab22de0cb09fea4565051f702e6732f1cad70bfda",
   "spell_level": 4,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: damage by the target's alignment compared with the caster's"
  },
  "spell|Spell Compendium|Celebration": {
   "sha256": "16705f3eee9102d34b8d47d4e10673da0234c88e8cf51551b06a2df82e0707e4",
@@ -8632,7 +8632,7 @@
  "spell|Spell Compendium|Holy Storm": {
   "sha256": "d18bfeda55334f692a133e54e6b60f3b7b982ddcc91a8a9978441a33e5fcc3cf",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)"
  },
  "spell|Spell Compendium|Holy Transformation": {
   "sha256": "4d5698152f88d63e8dbe06828df05a285f6adee6a6be3adf3f913cd93f166776",
@@ -11812,7 +11812,7 @@
  "spell|Spell Compendium|Unholy Storm": {
   "sha256": "e66aa8230e9c52d1a62ae184da5891b2f5a580f7829a55f813b43e255748a11b",
   "spell_level": 3,
-  "gap": "needs primitive: damage by alignment"
+  "gap": "needs primitive: doubled damage roll (aligned outsiders take double damage)"
  },
  "spell|Spell Compendium|Unluck": {
   "sha256": "4542b9533b1aa69c9334f30d0d9ec97411402559ac8e193c6cf2cfb8e0160241",

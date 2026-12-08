@@ -824,6 +824,15 @@ CREATURE_TYPES = frozenset(
 # bestiary records more: swarm, native, psionic ...): lower-case snake names.
 SUBTYPE = re.compile(r"[a-z][a-z_]*")
 TYPE_FILTERS = ("only", "except", "by_type")
+# Alignments: OpenTemple's Alignment enum (vendor/opentemple/Core/Systems/D20/
+# Alignment.cs:14-22), lower-cased. A card's "alignment" is one of them.
+ALIGNMENTS = ("lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "true_neutral",
+              "chaotic_neutral", "lawful_evil", "neutral_evil", "chaotic_evil")
+# What a filter's "alignments" may list: the four flags its spell scripts test
+# (AlignmentExtensions.cs:33-51 IsLawful, IsChaotic, IsGood, IsEvil). A neutral
+# target has none of a pair; a filter reaches it by its order (HolySmite.cs:44-49
+# tests good, then evil, and leaves neutral to the last arm).
+ALIGNMENT_COMPONENTS = ("lawful", "chaotic", "good", "evil")
 
 
 def validate_creature_type(record):
@@ -839,15 +848,21 @@ def validate_creature_type(record):
     )
 
 
+def validate_alignment(value):
+    """A card's "alignment": one of ALIGNMENTS."""
+    require(isinstance(value, str) and value in ALIGNMENTS, "invalid alignment")
+
+
 def validate_type_match(m):
-    """{"types": [...], "subtypes": [...]}: either list, not both empty."""
+    """{"types": [...], "subtypes": [...], "alignments": [...]}: not all empty."""
     require(
         isinstance(m, dict)
-        and set(m) <= {"types", "subtypes"}
-        and all(isinstance(m.get(k, []), list) for k in ("types", "subtypes"))
-        and (m.get("types") or m.get("subtypes"))
+        and set(m) <= {"types", "subtypes", "alignments"}
+        and all(isinstance(m.get(k, []), list) for k in ("types", "subtypes", "alignments"))
+        and (m.get("types") or m.get("subtypes") or m.get("alignments"))
         and all(x in CREATURE_TYPES for x in m.get("types", []))
-        and all(isinstance(x, str) and SUBTYPE.fullmatch(x) for x in m.get("subtypes", [])),
+        and all(isinstance(x, str) and SUBTYPE.fullmatch(x) for x in m.get("subtypes", []))
+        and all(x in ALIGNMENT_COMPONENTS for x in m.get("alignments", [])),
         "invalid creature type match",
     )
 
@@ -858,6 +873,27 @@ def type_matches(record, m):
     return record["type"] in m.get("types", ()) or any(
         x in m.get("subtypes", ()) for x in record["subtypes"]
     )
+
+
+def alignment_components(alignment):
+    """The flags an alignment sets (Alignment.cs:8-12): "lawful_evil" is
+    lawful and evil, "true_neutral" none."""
+    return [x for x in alignment.split("_") if x in ALIGNMENT_COMPONENTS]
+
+
+def match_parts(m):
+    """(tests the creature type, tests the alignment) of one match."""
+    return bool(m.get("types") or m.get("subtypes")), bool(m.get("alignments"))
+
+
+def target_matches(card, m):
+    """A match's parts all hold: the creature type test (any-of, above) and
+    the alignment test, any listed flag set (HolySmite.cs:44 alignment.IsGood();
+    OpenTemple ItemEffects.cs:1579 alignment & EVIL)."""
+    by_type, by_alignment = match_parts(m)
+    return (not by_type or type_matches(card["type"], m)) and (
+        not by_alignment
+        or any(x in m["alignments"] for x in alignment_components(card["alignment"])))
 EXTRA = {
     "summon": {"duration"},
     "area": {"radius", "rounds", "center", "effects", "tags", "max_range", "pulse"},
@@ -1868,6 +1904,8 @@ def validate(report):
     require(isinstance(c.get("effect_immunities", []), list), "invalid effect immunities")
     if "type" in c:
         validate_creature_type(c["type"])
+    if "alignment" in c:
+        validate_alignment(c["alignment"])
     try:
         validate_inventory(c.get("inventory", {}))
     except (ValueError, KeyError, TypeError) as exc:
@@ -3542,17 +3580,26 @@ class Turn:
                 self.effect(i, sub)
 
     def creature_type_gate(self, j, e):
-        """only / except / by_type against creature j: (go on, replacement)."""
-        record = self.c[j].get("type")
-        require(record is not None, "creature type filter needs the target's creature type")
-        if "only" in e and not type_matches(record, e["only"]):
+        """only / except / by_type against creature j: (go on, replacement).
+        A card is refused when a filter tests what it does not record: its
+        creature type, or its alignment (never assumed neutral)."""
+        card = self.c[j]
+        parts = [match_parts(m) for m in [e[k] for k in ("only", "except") if k in e]
+                 + list(e.get("by_type", ()))]
+        if any(t for t, _ in parts):
+            require(card.get("type") is not None,
+                    "creature type filter needs the target's creature type")
+        if any(a for _, a in parts):
+            require(card.get("alignment") is not None,
+                    "alignment filter needs the target's alignment")
+        if "only" in e and not target_matches(card, e["only"]):
             self.events.append(dict(actor=j, unaffected="only"))
             return False, None
-        if "except" in e and type_matches(record, e["except"]):
+        if "except" in e and target_matches(card, e["except"]):
             self.events.append(dict(actor=j, unaffected="except"))
             return False, None
         for n, branch in enumerate(e.get("by_type", ())):
-            if type_matches(record, branch):
+            if target_matches(card, branch):
                 self.events.append(dict(actor=j, by_type=n))
                 return False, branch["effect"]
         return True, None
