@@ -4687,6 +4687,11 @@
    "extra_attack": 0,
    "attacks": [
     {
+     "trait": "Hooves",
+     "skill": 9,
+     "skill_from": "DX"
+    },
+    {
      "trait": "Weak Bite",
      "skill": 9,
      "skill_from": "DX"
@@ -4700,7 +4705,6 @@
     "DR 1 with a limitation (not applied)",
     "Domesticated Animal",
     "Enhanced Move 1",
-    "Hooves: needs primitive: DR modifier (GCS Hooves carries DR)",
     "Immunity to Disease",
     "Immunity to Poison",
     "Incurious",
@@ -5178,13 +5182,66 @@
  "gurps_creature|GURPS Fantasy|Satyr": {
   "sha256": "29cd930c76fdc1b3a443840d5e3d7143e3e3bce61159ebb984bc065e2161ddfc",
   "page": "214",
-  "gap": "needs primitive: DR modifier (GCS Hooves carries DR)",
-  "detail": "Acute Hearing 2; Bad Grip 1; Crushing Striker with modifiers (not applied); Hooves: needs primitive: DR modifier (GCS Hooves carries DR); Impulsiveness; Night Vision 4; Perfect Balance; Wild Animal"
+  "spec": {
+   "st": 7,
+   "dx": 14,
+   "iq": 7,
+   "ht": 10,
+   "hp": 7,
+   "hp_from": "ST (B16)",
+   "dodge": 9,
+   "dodge_from": "printed",
+   "dr": 0,
+   "striking_st": 0,
+   "extra_attack": 0,
+   "attacks": [
+    {
+     "trait": "Hooves",
+     "skill": 14,
+     "skill_from": "DX"
+    }
+   ],
+   "omitted": [
+    "Acute Hearing 2",
+    "Bad Grip 1",
+    "Crushing Striker with modifiers (not applied)",
+    "Impulsiveness",
+    "Night Vision 4",
+    "Perfect Balance",
+    "Wild Animal"
+   ]
+  }
  },
  "gurps_creature|GURPS Fantasy|Unicorn": {
   "sha256": "3ff590429d50fd6edd3e56126236e6681f0a9d61000b451d5c6c6bbdb756d56d",
   "page": "51",
-  "gap": "needs primitive: DR modifier (GCS Hooves carries DR)",
-  "detail": "Combat Reflexes; Hooves: needs primitive: DR modifier (GCS Hooves carries DR); Penetrating Voice; Peripheral Vision; Quadruped; Striker: source: Striker without a stated damage type; other trait or note"
+  "spec": {
+   "st": 18,
+   "dx": 13,
+   "iq": 4,
+   "ht": 11,
+   "hp": 18,
+   "hp_from": "ST (B16)",
+   "dodge": 10,
+   "dodge_from": "printed",
+   "dr": 0,
+   "striking_st": 0,
+   "extra_attack": 0,
+   "attacks": [
+    {
+     "trait": "Hooves",
+     "skill": 13,
+     "skill_from": "Brawling"
+    }
+   ],
+   "omitted": [
+    "Combat Reflexes",
+    "Penetrating Voice",
+    "Peripheral Vision",
+    "Quadruped",
+    "Striker: source: Striker without a stated damage type",
+    "other trait or note"
+   ]
+  }
  }
 }

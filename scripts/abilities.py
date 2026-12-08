@@ -359,7 +359,19 @@ MODS = {
     "skip",
     "phase",
     "extra",
+    "dr",
 }
+# DR_MOD: {op: "mod", stat: "dr", value: N} adds N (an integer, 0 or more) to
+# the damage reduction a strike's damage and physical energy meet, for the
+# modifier's duration. Several active "dr" modifiers and the card's own DR
+# add: OpenTemple keeps every DR entry apart (DamagePacket.AddPhysicalDR and
+# AddDR, vendor/opentemple/Core/Systems/D20/Damage.cs:142-171), each reduces
+# the damage by its amount (CalcDamageModFromDR, :345-360) and the reductions
+# sum (GetOverallDamageByType, :260-297), as GCS sums a sheet's dr_bonus
+# features into one DR per location (gcs_gurps). An optional
+# "dr_bypass" string records the source's bypass (adamantine, magic, ...)
+# verbatim. Which attacks bypass is an owner ruling not yet made: the engine
+# never reads the label and applies the DR to every physical strike.
 # Skill and ability-check modifiers: {op: "mod", stat: S, value: N} where S is
 # "skill.<name>", "skill.*" (every skill), "check.<ability>" or "check.*" (every
 # ability check). The names and each skill's key ability are D35E's
@@ -786,7 +798,7 @@ EXTRA = {
     "native_check": {"skill", "modifier", "effects"},
     "opposed": {"modifier", "opponent", "effects"},
     "heal": {"value", "from_pool"},
-    "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus"},
+    "mod": {"stat", "value", "until", "turns", "stack", "group", "bonus", "dr_bypass"},
     "restore": {"pool", "value"},
     "profile": {
         "ability_terms",
@@ -1114,6 +1126,11 @@ def validate_effect(e, pools, depth=0):
         if e["stat"] in ABILITY_SET:
             integer(e["value"], 0)
             require(not e.get("half"), "a score replacement cannot be halved")
+        if e["stat"] == "dr":
+            integer(e["value"], 0)
+        if "dr_bypass" in e:
+            require(e["stat"] == "dr" and isinstance(e["dr_bypass"], str)
+                    and bool(e["dr_bypass"].strip()), "invalid DR bypass label")
         require(e.get("until", "start") in ("start", "end", "encounter"), "invalid expiry")
         integer(e.get("turns", 1), 1)
         require(BONUS.fullmatch(str(e.get("bonus", "untyped"))) is not None
@@ -1853,7 +1870,7 @@ def validate(report):
                 for e in spec["effects"]:
                     require(
                         e.get("op") == "mod"
-                        and not set(e) - {"op", "stat", "value", "until", "turns", "group", "bonus"}
+                        and not set(e) - {"op", "stat", "value", "until", "turns", "group", "bonus", "dr_bypass"}
                         and type(e.get("value")) is int
                         and e.get("until") in ("end", "encounter"),
                         "initial effects require fixed self modifiers with explicit expiry",
@@ -2169,6 +2186,11 @@ class Turn:
 
     def mod(self, i, k):
         return mod_total([m for m in self.u[i]["mods"] if m["stat"] == k])
+
+    def dr(self, j):
+        """j's damage reduction: the card's plus its active "dr" modifiers
+        (DR_MOD)."""
+        return self.d[j].dr + self.mod(j, "dr")
 
     def skill_mod(self, i, name):
         """Active modifiers to one skill: its own and every skill's (MODS)."""
@@ -2905,7 +2927,7 @@ class Turn:
             require(value >= 0, "negative restoration")
         if op == "energy":
             if e["kind"] == "physical":
-                value = f.armor_damage(value, d.dr, False, 1)[1]
+                value = f.armor_damage(value, self.dr(j), False, 1)[1]
             resistance = 0 if e.get("bypass") else self.c[j].get("resistance", {}).get(e["kind"], 0)
             if resistance == "immune" and e.get("ignore_immunity"):
                 resistance = 0
@@ -3527,13 +3549,20 @@ class Turn:
             t.critical_immune = old_immune or self.form(j).get("critical_immune", False)
             was = t.all_out
             t.all_out = was or bool(self.mod(j, "skip"))
-            event = f.resolve_strike(
-                actor,
-                t,
-                f.Strike(t.name, bonus, e.get("deceptive", 0)),
-                f.STANCES["Guarded"],
-                hooks,
-            )
+            # resolve_strike reads the defender's DR; an active "dr"
+            # modifier raises it for this strike only.
+            card_dr = t.dr
+            t.dr = self.dr(j)
+            try:
+                event = f.resolve_strike(
+                    actor,
+                    t,
+                    f.Strike(t.name, bonus, e.get("deceptive", 0)),
+                    f.STANCES["Guarded"],
+                    hooks,
+                )
+            finally:
+                t.dr = card_dr
             if cunning:
                 event["battle_cunning"] = cunning
             if mobility:

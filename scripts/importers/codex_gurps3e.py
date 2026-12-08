@@ -130,6 +130,9 @@ def rule_entry(row):
         elif name in translate.SHIELDS:
             entry["defense"] = copy.deepcopy(translate.SHIELDS[name])
             entry["params"] = []
+        elif name in translate.ARMOR:
+            entry["armor"] = copy.deepcopy(translate.ARMOR[name])
+            entry["params"] = []
         elif name in translate.CASTS:
             entry["casts"] = copy.deepcopy(translate.CASTS[name])
             entry["casts"]["translation"] = copy.deepcopy(translate.SPELLS[entry["casts"]["spell"]])
@@ -415,6 +418,20 @@ def compile_item(name, *, st=10, attack=0, usage=None, energy=None, book=None):
                        skill=cast["skill"], energy=spent,
                        omitted=list(cast.get("omitted", [])) + omitted)
         return {f"{row_name}: {cast['spell']}": rule}, receipt
+    if "armor" in entry:
+        # Worn armor: PD as the defense modifier, DR as a dr modifier.
+        spec = entry["armor"]
+        group = f"g3.{slug(row_name)}"
+        effects = [dict(op="mod", stat="defense", value=spec["pd"], until="encounter",
+                        group=group + ".pd")] if spec["pd"] else []
+        effects.append(dict(op="mod", stat="dr", value=spec["dr"], until="encounter",
+                            group=group + ".dr"))
+        rule = dict(time="initial", effects=effects)
+        validate_rule(rule)
+        receipt = dict(source=f"{book_name} (Codex export sha256 {entry['sha256']})",
+                       sha256=entry["sha256"], name=row_name, pd=spec["pd"], dr=spec["dr"],
+                       omitted=list(spec.get("omitted", [])))
+        return {row_name: rule}, receipt
     if "defense" in entry:
         spec = entry["defense"]
         rule = dict(time="initial", effects=[dict(op="mod", stat="defense", value=spec["pd"],

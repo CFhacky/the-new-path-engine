@@ -565,6 +565,8 @@ CHANGE_STATS = {
     ("savingThrows", "fort"): ["fort"],
     ("savingThrows", "ref"): ["ref"],
     ("savingThrows", "will"): ["will"],
+    # Damage reduction with no bypass (pcgen_lst TARGETS BONUS:DR|-|N).
+    ("damageReduction", "-"): ["dr"],
 }
 CHANGE_GAPS = {
     ("misc", "init"): "initiative modifier",

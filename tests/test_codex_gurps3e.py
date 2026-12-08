@@ -53,8 +53,9 @@ class Tables(unittest.TestCase):
         for k, e in rules.items():
             self.assertRegex(e["sha256"], r"^[0-9a-f]{64}$", k)
             self.assertLessEqual(set(e), {"sha256", "gap", "spell", "weapon", "casts", "defense",
-                                          "params"}, k)
-            self.assertTrue(("gap" in e) != bool({"spell", "weapon", "casts", "defense"} & set(e)), k)
+                                          "armor", "params"}, k)
+            self.assertTrue(("gap" in e) != bool({"spell", "weapon", "casts", "defense", "armor"}
+                                                 & set(e)), k)
 
     @unittest.skipUnless(HAVE_EXPORT, "private Codex export not on this machine")
     def test_receipts_match_the_export(self):
@@ -195,6 +196,22 @@ class Conversion(unittest.TestCase):
         self.assertEqual((rule["fatigue"], rule["effects"][0]["skill"]), (2, 16))
         self.assertEqual(rule["effects"][0]["effects"], [dict(op="heal", value=2)])
 
+    def test_armor_spell_and_worn_armor_give_dr(self):
+        # Armor: DR bonus = level at twice the level in fatigue (abilities DR_MOD).
+        rules, _ = g.compile_spell("Armor", skill=13, level=3)
+        rule = rules["Armor"]
+        self.assertEqual(rule["fatigue"], 6)
+        self.assertEqual(rule["effects"][0]["effects"], [dict(
+            op="mod", stat="dr", value=3, until="encounter", group="g3.armor.dr")])
+        rules, rec = g.compile_item("Fishscale Mail")
+        self.assertEqual(rules["Fishscale Mail"], dict(time="initial", effects=[
+            dict(op="mod", stat="defense", value=3, until="encounter",
+                 group="g3.fishscale-mail.pd"),
+            dict(op="mod", stat="dr", value=8, until="encounter", group="g3.fishscale-mail.dr")]))
+        self.assertEqual((rec["pd"], rec["dr"]), (3, 8))
+        rules, _ = g.compile_item("Shimmering Surcoat")
+        self.assertEqual([e["stat"] for e in rules["Shimmering Surcoat"]["effects"]], ["dr"])
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)
@@ -202,7 +219,7 @@ class Conversion(unittest.TestCase):
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Grimoire (3e)", "Concussion"),
                          "needs primitive: thrown missile with an area burst")
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_item", "GURPS Magic Items 2 (3e)",
-                                     "Fishscale Mail"), "needs primitive: DR modifier")
+                                     "Medusa Helm"), "needs primitive: hit-location DR (head)")
         self.assertEqual(g.codex_gap("gurps 3e", "gurps3e_spell", "GURPS Magic (3e)", "Wisdom"),
                          "needs primitive: GURPS attribute modifier (IQ)")
 

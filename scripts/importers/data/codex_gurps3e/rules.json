@@ -29,7 +29,7 @@
   "sha256": "361fb7e9d8aa68857a616e7dfc25ad2c93e43890c4dd904c99ef84a41e3c9472"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Animate Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "9eedeb98b28f98a1dced07d7cf0b8e3d1d5c2b7a0d666a66ab08fefe7393eaae"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Aper's Prompter": {
@@ -247,7 +247,7 @@
   "sha256": "d401a73b6d46dad1db4fb01f80964564066df0f68a172c2188a5a0b0809a3cc4"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
   "sha256": "ac9092140aa1150fb582f4c33dcd0f0081308d41ae0ad661cbcc1f26b943e203"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Wand": {
@@ -287,7 +287,7 @@
   "sha256": "9eb6203fced82915383aeaf2b073ab8981fdb50c4e667f783fe290fe2f8bfe11"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Dragonhide": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "source: PD and DR set by the source dragon's age",
   "sha256": "327febdcb16e1a71df9948dfecfe4dabfd2c3b6ed2a05833c44e4a6e6510b846"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Druid's Revenge": {
@@ -315,7 +315,7 @@
   "sha256": "af048c24096a55b34fef3dae2e288fc86b179af2bea2c27a95816a4a4bbc0dfe"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Elven Silversilk": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: DR against one damage type (chainmail vs. impaling)",
   "sha256": "6fc0ce331bfeede737085177ff7eecac02f48bab757ac3cf221b6a148631f14e"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Emergency Rope": {
@@ -343,7 +343,7 @@
   "sha256": "ebbc543008fcddbcaf25041316cd72a596035d526021309e5dfb9004249c9613"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Equestrian Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT, DX)",
   "sha256": "64b6fb61801a06d45f3b7934d09b1a5392b2e75c9a605eb558e061b7c51d17cd"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Erindir's Endless Path": {
@@ -359,7 +359,7 @@
   "sha256": "49ef2f3c90c0131b246511dadd8e7dd106366abb75f5db52e42a6abe3824b4cb"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Evasive Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: DR against one damage type (chainmail vs. impaling)",
   "sha256": "e026cbac552bedb16aa0e897e4a089a0c9e2710a1bdd940f581e2b141561cf20"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Everfull Coin Purse": {
@@ -969,7 +969,7 @@
   "sha256": "91ee8d2d6532b42d1cb4ac34dbc8cf661325d604844dda633317dcd3cef45017"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Scabbard": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "source: component spells only (PD and DR not stated)",
   "sha256": "66ec4451e278aad1d865b7b090b27a57215a361a4442b0fdfc053f226b640af9"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Secret Jimmy": {
@@ -1128,7 +1128,7 @@
   "sha256": "eb0e98cc348cf72d307764f6d208ea6b886c0d7ad57dd3a2d0fcf884b2d97d09"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Sun King's Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: GURPS attribute modifier (ST)",
   "sha256": "71d802665d7bc5a4cc861d82dba149b6507e671bc33968b96f1770a95482ae1f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Sunlight Gems": {
@@ -1448,7 +1448,7 @@
   "sha256": "8d4fcb34f5e2a6f65414658f8feb02be09014d1d91847ad7a43a85debefd93c7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Armor of the Grand Caliph": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: energy resistance (fire and heat)",
   "sha256": "bc65c29f36d4cbdced7ce08cdb605ad3f07d297d5db6c92533f7e5e4b963e4be"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Arreniken’s Arcane Atlas": {
@@ -1599,7 +1599,7 @@
   "sha256": "561c59b1ca2ec479d4068839190dae506b858d675b0db81dc42544e7dc49f418"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Chainmail Bikini": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "source: protection given as chainmail (PD and DR not stated)",
   "sha256": "66e4dab33914056b619534111f1f45ca87ba2ded023be00c19638b178e74cbb7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Chime of Impressive Service": {
@@ -1911,7 +1911,15 @@
   "sha256": "3329dabb67cbbeb235cb1cc62337c45eb66876ee931c926ccd1563095dc71ea2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Fishscale Mail": {
-  "gap": "needs primitive: DR modifier",
+  "armor": {
+   "dr": 8,
+   "omitted": [
+    "water breathing",
+    "loses DR out of saltwater (hours, outside the fight)"
+   ],
+   "pd": 3
+  },
+  "params": [],
   "sha256": "f7c46353a2da3ab369d91cd6a08765b8d98d226e3ddd01451a0afce3c5f12609"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Flame-Servant’s Urn": {
@@ -2031,15 +2039,15 @@
   "sha256": "95057e55b11d54c946c2a8ef9804fd3d9a3d246668b4cd6c92ae876f6f7a09e4"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helm of Awareness": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: hit-location DR (head)",
   "sha256": "80dd9af38b4a728b0e7a52e0388ed62799f78163624fcd9c2d43771514c658b3"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helm of Command": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: hit-location DR (head)",
   "sha256": "881b143552bf7e358c97c450a20da4e4743625a4c299de5af3aac39dbc293285"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helm of Fortitude": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: hit-location DR (head)",
   "sha256": "2676eb4e1940740ad55441458bd987a20cbd891832ea35299c7f311a752d65d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helpful Bookcase": {
@@ -2051,7 +2059,15 @@
   "sha256": "8e37c5794d77059f506930edf3c4226ee3ed1d9c1c1950134acaed6ff54746b6"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Hippolyta’s Girdle": {
-  "gap": "needs primitive: DR modifier",
+  "armor": {
+   "dr": 9,
+   "omitted": [
+    "Charisma and Leadership-15",
+    "reactions of men at -2"
+   ],
+   "pd": 3
+  },
+  "params": [],
   "sha256": "4bc51a1c0e87d9b3ef3457e7e763703dd52c38cd07020d1ee3f90b9e55e4a51b"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Hiram’s Hat": {
@@ -2232,7 +2248,17 @@
   "sha256": "cb20b37980cc67e52aff190477a93e1e78e909eb939c39a13c2635b842e8b1e1"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Macho Leathers": {
-  "gap": "needs primitive: DR modifier",
+  "armor": {
+   "dr": 5,
+   "omitted": [
+    "covers torso, arms and legs (no hit locations)",
+    "Resist Pain once per day",
+    "reaction bonus",
+    "Overconfidence quirk"
+   ],
+   "pd": 4
+  },
+  "params": [],
   "sha256": "3db8727628f52edfe38f36bf0dd171dc81dc2a1fd07c62181a109cc25aa3600d"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Madness Mirror": {
@@ -2288,7 +2314,16 @@
   "sha256": "a3b7c9223903aa2b16ec4d939b0988da840b281fab1612a050b61c33cd5c4291"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Mariner’s Mail": {
-  "gap": "needs primitive: DR modifier",
+  "armor": {
+   "dr": 6,
+   "omitted": [
+    "buoyancy",
+    "dolphin summoning and Animal Empathy",
+    "loses its magic without daily saltwater"
+   ],
+   "pd": 3
+  },
+  "params": [],
   "sha256": "6fe6fe0f0626ff5c9d980b8ab7967e378bb6f5b6318e21133149d36b76019f69"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Martial Bagpipes": {
@@ -2300,7 +2335,7 @@
   "sha256": "2710ed601492247476fcd2d19395f8b41a634e0c33e94572dd8cd33771ab5484"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Medusa Helm": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: hit-location DR (head)",
   "sha256": "033f52b21eba913f4e200b79a9bcd417d9e10d68e5cbfa38a7ee796ce353afd3"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Midas Glove": {
@@ -2380,7 +2415,7 @@
   "sha256": "6f750925c682c8225393c05edde6d7f03deb750b7d23574aa5a7f1b7aafe7478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: GURPS attribute modifier (DX)",
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu’s Nightmare": {
@@ -2433,7 +2468,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Ogre’s Shoulders": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: GURPS attribute modifier (ST)",
   "sha256": "62170c41e41fcef4a91e12f4a5ce08599d0e2729c92ff1c16da806ee41284478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|One-Stroke Axe": {
@@ -2529,7 +2564,7 @@
   "sha256": "52a2749ab1936a43fc8c43335a98e023d7af614f62241712d45161dc71fbf8ff"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rainbow Chainmail": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: DR against one damage type (chainmail vs. impaling)",
   "sha256": "5dbdf9f396462dfe95f348558ca1719f4224e055dca28e82e61be922e9971b11"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rapunzel’s Shampoo": {
@@ -2601,7 +2636,7 @@
   "sha256": "911b26d65f934dcf704df259a34f25e58a323581b7e614fc571da3cde7d16ab7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rubber Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: attack rebound (swinging attacks turned on the attacker)",
   "sha256": "b44d6d5a03b4c149485121ea833337c9dfeed5718e5ebe878126a1bba3b14bff"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sacred Ewer": {
@@ -2672,7 +2707,15 @@
   "sha256": "2b3c1e693efe7e1eee0aba4211acd6d82531f9abf7a82ed6901d30163b0ba269"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shabby Armor": {
-  "gap": "needs primitive: DR modifier",
+  "armor": {
+   "dr": 7,
+   "omitted": [
+    "half weight",
+    "illusion of shabbiness"
+   ],
+   "pd": 4
+  },
+  "params": [],
   "sha256": "dcf6439f362ba9fe914154c8624cc899d39664e04fb6cb26d073c77b750076ff"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shadow Gown": {
@@ -2684,7 +2727,15 @@
   "sha256": "60f6b527f625ef91ccedc32e18678a8ed1ad303c41b0462945c6c2925a3ed1ac"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shimmering Surcoat": {
-  "gap": "needs primitive: DR modifier",
+  "armor": {
+   "dr": 4,
+   "omitted": [
+    "worn over chain or lighter armor",
+    "Blur castable at 15 for normal energy"
+   ],
+   "pd": 0
+  },
+  "params": [],
   "sha256": "e286bd0b20bf97e915ab58dd2a4978fe26aaad1dab77bc3f9ee4b6e6eba6dc84"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shoe Fly Powder": {
@@ -2812,7 +2863,7 @@
   "sha256": "193c06530dbb6325f9041ab2b7ec6344796ad3366ef983cb10fcfd263a393aa2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Strombolt’s Armor": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: GURPS attribute modifier (ST, HT)",
   "sha256": "10aa0dc5f64a4ff15842a13f2b9f445edce3f105c6f3f3d094e6fbb89ee589d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sturdyfoot Ring": {
@@ -2950,7 +3001,7 @@
   "sha256": "c68b7f77005173e50101c578abf75f284a3bef33e81312dcae9e49fa9f0389d3"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Tortoise Shell": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: PD bonus capped at a maximum",
   "sha256": "59689b5fc1f38932f0f5596a69e5536f946c9c331f0f4a8c33a1c070d088732b"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Traveler’s Friend": {
@@ -3050,7 +3101,7 @@
   "sha256": "dd99e06bc9b4b7a7b1963af57ae79a1b5b65099e5082cfb2c99b0e3203c4f6f0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Wondrous Waterhelm": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: hit-location DR (head)",
   "sha256": "4ff47d3f77e508b90bcab1222c174dc1c2a9cc7deec5d444e7123db506950bcd"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Woodland Guide": {
@@ -4208,7 +4259,7 @@
   "sha256": "911b13bc2e35aa9c73310198364b2423b8997292b95dacf8964139498041e1a4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Hardiness": {
-  "gap": "needs primitive: DR modifier",
+  "gap": "needs primitive: blocking spell (single-attack defense behind a spell roll)",
   "sha256": "54cc30ea7b14889285b892277fac054c1ec989c20bfc4ddb07b5209e298ddfbc"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Healing Slumber": {
@@ -5260,8 +5311,24 @@
   "sha256": "f5cfc7088c419185ad62002fe2446fc21b7fda96bb6d730ad8fa37fe545fccce"
  },
  "gurps3e_spell|GURPS Magic (3e)|Armor": {
-  "gap": "needs primitive: DR modifier",
-  "sha256": "0bd6a568e3c31b36fc4a18aa3294c396ca25bee64ecd5db792616f05558ee806"
+  "params": [
+   "skill",
+   "level"
+  ],
+  "sha256": "0bd6a568e3c31b36fc4a18aa3294c396ca25bee64ecd5db792616f05558ee806",
+  "spell": {
+   "cost_per_level": 2,
+   "kind": "level_buff",
+   "levels": [
+    1,
+    5
+   ],
+   "omitted": [
+    "1 minute duration taken as the whole encounter",
+    "half cost to maintain"
+   ],
+   "stat": "dr"
+  }
  },
  "gurps3e_spell|GURPS Magic (3e)|Aura": {
   "gap": "source: information spell (no combat effect)",

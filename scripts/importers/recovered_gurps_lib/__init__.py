@@ -48,9 +48,11 @@ NATURAL = {
     "sharp beak": "Sharp Beak",
     "teeth (sharp)": "Sharp Teeth",
     "teeth (fangs)": "Fangs",
+    # GCS Hooves: the Trample attack; its foot DR is listed as omitted
+    # (gcs_gurps.dr_feature: the engine's DR is the torso's).
+    "hooves": "Hooves",
 }
-NATURAL_UNSUPPORTED = {"hooves": "needs primitive: DR modifier (GCS Hooves carries DR)",
-                       "horns": "source: Horns without a stated damage type",
+NATURAL_UNSUPPORTED = {"horns": "source: Horns without a stated damage type",
                        "teeth": "source: Teeth without a stated type",
                        "claws": "source: Claws without a stated type",
                        "striker": "source: Striker without a stated damage type"}

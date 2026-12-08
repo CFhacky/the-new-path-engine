@@ -44,8 +44,9 @@ A 3.5 `magic_item` or `epic_item` row converts when its record's typed modifiers
 | `COMBAT.TOHIT` | accuracy |
 | `COMBAT.DAMAGE` | bonus |
 | `SAVE.ALL`, `SAVE.Fortitude,Reflex,Will`, single saves | fort, ref, will |
+| `DR.<bypass>` | dr (abilities DR_MOD); the bypass is kept verbatim as `dr_bypass`, which the engine does not read |
 
-The modifier must be `add`, with an integer value (denominator 1), phase `equipment`, and no extra condition field. A record that also carries damage reduction or spell resistance is refused, so no partial item is counted. The D35E magic-items record of the same name is used first when D35E converts it, through `d35e_import.compile_modifier`.
+The modifier must be `add`, with an integer value (denominator 1), phase `equipment`, and no extra condition field. A record that also carries a `damage_reduction` field (races and templates) or spell resistance is refused, so no partial item is counted. The D35E magic-items record of the same name is used first when D35E converts it, through `d35e_import.compile_modifier`.
 
 A Codex row that names an item family takes every `+N` variant. The DMG ring rows, such as "Protection", also take `Ring of <name> +N`. All variants must compile, and the sheet picks one:
 
@@ -123,16 +124,15 @@ Each row is tagged with the first gap it hits (`python scripts/importers/other_e
 | 13 | source: specific weapon (enhancement and powers only in summary prose) | 47 | Stormbrand; Souldrinker; Backstabber |
 | 14 | needs primitive: d100 WS/BS test with Strength Bonus damage | 31 | Buckler; Demilance (Cavalry Spear); Flail |
 | 15 | needs primitive: d100 WS/BS test with damage, Penetration and rate of fire | 31 | Chain Axe; Chain Axe; Shock Glove |
-| 16 | armor item (max Dex and check penalty) | 29 | Shapeshifter's armor; Warlord's breastplate; Armor of the celestial battalion |
+| 16 | armor item (max Dex and check penalty) | 31 | Shapeshifter's armor; Warlord's breastplate; Armor of the celestial battalion |
 | 17 | needs primitive: per-location armour points | 15 | Leather Skullcap; Leather Jerkin; Leather Jack |
-| 18 | damage reduction | 14 | Exoskeleton Armor; Zombie Hide Armor; Shirt Of Angels |
-| 19 | conditional modifier | 13 | Amulet Of Wordtwisting; Belt Of The Champion; Boots Of The Unending Journey |
-| 20 | source: no structured record in this book's tricalc folder | 8 | Ghostly Visage; Gibbering Mouther; Legendary Bear |
-| 21 | unknown skill Perform (String Instruments) | 7 | Anstruth Harp; Canaith Mandolin; Cli Lyre |
-| 22 | speed modifier | 6 | Quickness; Boots Of Skating; Finned Gauntlets |
-| 23 | initiative modifier | 5 | Roaring; Eager; Warning |
-| 24 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
-| 25 | specific weapon (enhancement and weapon powers not emitted) | 2 | Quarterstaff of alacrity; Runestaff Of Power |
+| 18 | conditional modifier | 13 | Amulet Of Wordtwisting; Belt Of The Champion; Boots Of The Unending Journey |
+| 19 | source: no structured record in this book's tricalc folder | 8 | Ghostly Visage; Gibbering Mouther; Legendary Bear |
+| 20 | unknown skill Perform (String Instruments) | 7 | Anstruth Harp; Canaith Mandolin; Cli Lyre |
+| 21 | speed modifier | 6 | Quickness; Boots Of Skating; Finned Gauntlets |
+| 22 | initiative modifier | 5 | Roaring; Eager; Warning |
+| 23 | source: granted feature without modifiers | 4 | Mobility; Precise; Sundering |
+| 24 | specific weapon (enhancement and weapon powers not emitted) | 2 | Quarterstaff of alacrity; Runestaff Of Power |
 | 26 | attack modifier limited to melee or ranged | 2 | Wrapped Tower; Goggles Of The Ebon Hunter |
 | 27 | source: special ability named only (effect in summary prose) | 1 | Vampire Hide Armor |
 | 28 | unknown skill Perform (Sing) | 1 | Harmonizing |

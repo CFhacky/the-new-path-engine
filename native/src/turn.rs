@@ -301,12 +301,12 @@ const RULE_TIMES: &[&str] = &[
 /// Also the saves, extra attacks, flight speed, phasing, sovereignty and
 /// the dodge, confirmation and reaction-silencing modifiers the strike
 /// reads; evasion only matters on area saves (refused) and trackless only
-/// to tracking.
+/// to tracking; "dr" adds to the DR a strike or physical energy meets.
 const MOD_STATS: &[&str] = &[
     "skip", "forgo_turn", "accuracy", "bonus", "ac", "defense", "fort", "ref", "will", "extra", "flight",
     "phase", "sovereignty", "dodge", "confirm", "silence_reactions", "evasion", "improved_evasion",
     "trackless", "invisible", "str", "dex", "con", "int", "wis", "cha", "str_set", "dex_set", "con_set",
-    "int_set", "wis_set", "cha_set",
+    "int_set", "wis_set", "cha_set", "dr",
 ];
 /// abilities.SKILL_NAMES: the skills a "skill.<name>" modifier may name (D35E's
 /// skill labels, casefolded with spaces and parentheses as "_", plus PRC8's
@@ -2908,6 +2908,11 @@ impl Turn {
     /// modifiers, consolidated by bonus type.
     fn mod_sum(&self, k: usize, stat: &str) -> i64 {
         mod_total(self.s["units"][k]["mods"].as_array().into_iter().flatten().filter(|m| m["stat"] == stat))
+    }
+    /// abilities.Turn.dr: the card's DR plus k's active "dr" modifiers. A
+    /// modifier's dr_bypass label is not read.
+    fn dr(&self, k: usize) -> i64 {
+        self.ni(k, "dr") + self.mod_sum(k, "dr")
     }
     /// abilities.Turn.skill_mod: modifiers to one skill and to every skill.
     fn skill_mod(&self, k: usize, name: &str) -> i64 {
@@ -6834,7 +6839,7 @@ impl Turn {
                 if kind == "physical" {
                     let armor = self.op(
                         "armor_damage",
-                        json!({"raw": value, "dr": self.ni(j, "dr"), "ignores_armor": false, "multiplier": 1}),
+                        json!({"raw": value, "dr": self.dr(j), "ignores_armor": false, "multiplier": 1}),
                     )?;
                     value = armor["final"].as_i64().unwrap_or(0);
                 }
@@ -8050,7 +8055,7 @@ impl Turn {
             };
             let armor = self.op(
                 "armor_damage",
-                json!({"raw": dmg_total, "dr": self.ni(j, "dr"), "ignores_armor": ignores_armor, "multiplier": multiplier}),
+                json!({"raw": dmg_total, "dr": self.dr(j), "ignores_armor": ignores_armor, "multiplier": multiplier}),
             )?;
             let mut packet = if immune_base { 0 } else { armor["final"].as_i64().unwrap_or(0) };
             if let Some(kind) = e.get("damage_kind").and_then(Value::as_str) {

@@ -186,6 +186,7 @@ Each bonus becomes a D35E-style change row. The rows then go through the same mo
 | `COMBAT\|AC` | ac |
 | `COMBAT\|DAMAGE` (melee and ranged together) | bonus |
 | `SAVE\|ALL/Fortitude/Reflex/Will` | fort, ref, will |
+| `DR\|-` (damage reduction with no bypass; epic Damage Reduction) | dr (abilities DR_MOD) |
 
 A bonus with a `PRE` prerequisite, a `%CHOICE`, a PCGen variable (for example `PowerAttackMax` or `FeatDodgeBonus`), or a target the engine has no stat for is tagged, never guessed. The receipt records the PCGen commit and a digest of the merged tokens.
 
@@ -210,7 +211,7 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | damage-types | 22 | 0 | 22 | 0 |
 | documentation | 3 | 0 | 3 | 0 |
 | enhancements | 88 | 0 | 74 | 14 |
-| feats | 388 | 32 | 299 | 57 |
+| feats | 388 | 33 | 299 | 56 |
 | item-roll-tables | 4 | 0 | 4 | 0 |
 | itembuffs | 2 | 2 | 0 | 0 |
 | items | 133 | 2 | 131 | 0 |
@@ -340,26 +341,25 @@ A **source gap** is an entry whose effect exists only in the description. D35E c
 | 98 | modifier PCGen COMBAT.TOHIT.Finesseable | 1 | Weapon Finesse |
 | 99 | modifier PCGen DC.FEATBONUS | 1 | Heighten Spell |
 | 100 | modifier PCGen DOMAIN.NUMBER | 1 | Bonus Domain |
-| 101 | modifier PCGen DR.- | 1 | Damage Reduction |
-| 102 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
-| 103 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
-| 104 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
-| 105 | modifier PCGen SLOTS.LIST | 1 | Additional Magic Item Space |
-| 106 | modifier PCGen SPELLKNOWN.%LIST | 1 | Spell Knowledge |
-| 107 | modifier PCGen VISION.Darkvision | 1 | Improved Darkvision |
-| 108 | modifier PCGen WEAPONPROF=%LIST.DAMAGE | 1 | Epic Weapon Specialization |
-| 109 | modifier attack. | 1 | Frightened (Scare) |
-| 110 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
-| 111 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
-| 112 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
-| 113 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
-| 114 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
-| 115 | ranged healing of allies | 1 | Heal, Mass |
-| 116 | set of combat.ac | 1 | Dying |
-| 117 | skill group by PCGen type | 1 | Epic Reputation |
-| 118 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
-| 119 | spell slot modifier | 1 | Improved Spell Capacity |
-| 120 | turn undead | 1 | Extra Turning |
+| 101 | modifier PCGen RANGEMULT.PROJECTILE | 1 | Far Shot |
+| 102 | modifier PCGen SITUATION.Concentration=Cast defensively | 1 | Combat Casting |
+| 103 | modifier PCGen SITUATION.Swim=Avoid taking nonlethal fatigue damage | 1 | Endurance |
+| 104 | modifier PCGen SLOTS.LIST | 1 | Additional Magic Item Space |
+| 105 | modifier PCGen SPELLKNOWN.%LIST | 1 | Spell Knowledge |
+| 106 | modifier PCGen VISION.Darkvision | 1 | Improved Darkvision |
+| 107 | modifier PCGen WEAPONPROF=%LIST.DAMAGE | 1 | Epic Weapon Specialization |
+| 108 | modifier attack. | 1 | Frightened (Scare) |
+| 109 | modifier prestigeCl.arcaneCl | 1 | Bonus Arcane Spellcaster Level |
+| 110 | modifier prestigeCl.divineCl | 1 | Bonus Divine Spellcaster Level |
+| 111 | modifier spells.spells.spellbooks.primary.spells.spell5.bonus | 1 | Ring of Epic Wizardry V |
+| 112 | modifier spells.spells.spellbooks.primary.spells.spell8.bonus | 1 | Ring of Epic Wizardry VIII |
+| 113 | modifier spells.spells.spellbooks.primary.spells.spell9.bonus | 1 | Ring of Epic Wizardry IX |
+| 114 | ranged healing of allies | 1 | Heal, Mass |
+| 115 | set of combat.ac | 1 | Dying |
+| 116 | skill group by PCGen type | 1 | Epic Reputation |
+| 117 | spell resistance on a melee touch attack | 1 | Shocking Grasp |
+| 118 | spell slot modifier | 1 | Improved Spell Capacity |
+| 119 | turn undead | 1 | Extra Turning |
 
 Features left out of converted creatures (each creature counted once per feature, listed in its card's `omitted`):
 
@@ -418,7 +418,7 @@ Converted documentation: none.
 
 Converted enhancements: none.
 
-Converted feats: Acrobatic, Agile, Alertness, Animal Affinity, Armor Skin, Athletic, Autonomous, Deceitful, Deft Hands, Diligent, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Charisma, Great Constitution, Great Dexterity, Great Fortitude, Great Intelligence, Great Strength, Great Wisdom, Improved Natural Armor, Investigator, Iron Will, Lightning Reflexes, Magical Aptitude, Negotiator, Nimble Fingers, Persuasive, Psionic Affinity, Self-Sufficient, Stealthy.
+Converted feats: Acrobatic, Agile, Alertness, Animal Affinity, Armor Skin, Athletic, Autonomous, Damage Reduction, Deceitful, Deft Hands, Diligent, Epic Fortitude, Epic Prowess, Epic Reflexes, Epic Will, Great Charisma, Great Constitution, Great Dexterity, Great Fortitude, Great Intelligence, Great Strength, Great Wisdom, Improved Natural Armor, Investigator, Iron Will, Lightning Reflexes, Magical Aptitude, Negotiator, Nimble Fingers, Persuasive, Psionic Affinity, Self-Sufficient, Stealthy.
 
 Converted item-roll-tables: none.
 
