@@ -161,7 +161,12 @@ def sheet(name, pit_cards):
     if found:
         report, actor, notes = found
         D35E_NOTES["Warhammer " + report["card"]["name"]] = notes
+        return report, actor
     found = recovered_gurps.fight_sheet(name)
+    if found:
+        report, actor, notes = found
+        D35E_NOTES["GURPS " + report["card"]["name"]] = notes
+        return report, actor
     # Any converted Codex 3.5 power, maneuver, mystery, utterance, soulmeld or
     # vestige fights as codex-<name> on the hobgoblin warrior control.
     found = codex_dnd35_subsystems.fight_sheet(name)
