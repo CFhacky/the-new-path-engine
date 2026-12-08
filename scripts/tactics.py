@@ -7,7 +7,12 @@ def select(turn, i, window, legal):
     hp = turn.d[i].hp
     maximum = turn.d[i].max_hp
     reasons = {}
-    cautious = turn.s.get("tactics_revision", 1) == 2
+    # The revision is global (1 or 2) or one entry per actor, and the
+    # caution step is one entry per actor: 0 neutral, -1 slightly lower
+    # (owner rulings, 7 December 2026).
+    revision = turn.s.get("tactics_revision", 1)
+    cautious = (revision[i] if isinstance(revision, list) else revision) == 2
+    caution = turn.s.get("caution", [0] * len(turn.u))[i]
     target = turn.other(i)
     known = u.get("assessed", {}).get(str(target))
 
@@ -59,8 +64,15 @@ def select(turn, i, window, legal):
                 return score(70, "recover expended options while an ordinary action is legal")
             if rule.get("stance_change"):
                 want_guard = hp * 2 <= maximum or bool(u.get("pressure"))
-                if cautious:
-                    want_guard = want_guard or not u.get("saw_idle")
+                unseen = cautious and not u.get("saw_idle")
+                if unseen and not want_guard and caution < 0:
+                    # Slightly lower caution drops only the guard for an
+                    # opponent not yet seen idle; health and pressure still count.
+                    return score(
+                        -1 if rule["stance_change"] == "guard" else 45,
+                        "press before seeing the opponent idle (lower caution)",
+                    )
+                want_guard = want_guard or unseen
                 if (rule["stance_change"] == "guard") == want_guard:
                     return score(
                         45,

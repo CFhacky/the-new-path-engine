@@ -49,6 +49,20 @@ The controller considers its own condition, recent pressure, resources, observed
 
 This runs both actors adaptive (revision 2) with the choice trace on. For each actor it reports the plans the pit driver supplied, legal and refused options with their reasons, declined options, overrides of sheet order, distinct choice sequences and choices that rely on observed information. It follows each preferred choice to the ability that resolved it, counts Rilvyr's opening opportunities and their effect on Arik's form and next decision, and checks each Wall of Blades replacement against the guarded attack. Use `--gap 40` to include the approach, where the driver supplies routes only. Use `--school` to compare preparations. [The tests](../tests/test_independent_choices.py) pin the findings recorded in the checklist. The audit changes no sheet, policy or rule.
 
+## Per-fighter policy settings
+
+The owner's 7 December 2026 rulings ([recorded here](GM_RULINGS_REQUIRED.md#milestone-6-policy-inputs-7-december-2026)) add three per-fighter settings to the fight setup. `roster` reads them from the request, and `pit.setup` and `pit.fight` take them as keywords:
+
+* `caution`: maps an actor ID to 0 (neutral) or -1 (slightly lower). At -1 the cautious ranking drops the guard it takes only because the opponent has not yet been seen idle.
+* `skill`: maps every actor ID to `novice` (sheet order), `middle` (revision 1) or `veteran` (revision 2). It writes `adaptive` and a per-actor `tactics_revision`. `tactics_revision` also accepts a mapping of actor IDs directly.
+* `familiar`: maps an actor ID to the opponents it already knows. It pre-fills what an inspection would have revealed.
+
+The ruled setup (`owner_settings.RULED`) is both fighters veteran, Rilvyr at -1 and no familiarity. Absent settings leave play unchanged. The kernel refuses `caution` and per-actor tiers until they are ported.
+
+    python migration/owner_settings.py --count 24 --start 5000
+
+This runs each pre-registered comparison on the same seeds with one setting changed. For each seed it reports the first differing decision with both runs' reasons, and each side's win rate with a 95% Wilson interval. [The tests](../tests/test_owner_settings.py) pin them.
+
 ## Import and qualification
 
 The source adapters are reusable in the Engine. Use the [first release guide](EXECUTABLE_TRANSCRIPTIONS.md) for the original recipe format.

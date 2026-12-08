@@ -12,17 +12,27 @@ Still open, unchanged:
 
 * What fused d20 values does a standalone GURPS 4e sheet take in an encounter? Rilvyr's native GURPS sheet compiles, but it is refused for play until a reviewed overlay supplies fused HP, max HP, AC, DR, initiative, BAB, saves and an executable main action, and maps or excludes Rapid Strike (`repeat`). Its attributes give only candidate d20 ranges. The [translation test](../tests/test_native_translation.py) runs the path with labelled test-only values. Those values are not a conversion.
 
-* What do personality, familiarity and skill level mean for a combat policy, and where does each value come from? Milestone 6 asks for them for Arik and Rilvyr. No sheet, source or ruling defines them.
-  * Personality: the policy could read the bands in `scripts/personality_roll.py` (Baseline, Pressured, Breaking) and the Notion axis state. It could instead take named tactical traits such as caution or aggression.
-  * Familiarity: this could be prior knowledge of a specific opponent, carried from earlier encounters or journals. It could instead be familiarity with a style of fighting.
-  * Skill level: this could be tiers of tactical competence, for example a novice who takes the first legal option and a veteran who uses the full revision 2 ranking. It could instead follow the character's own sheet skills.
-  The independent-choices audit (`migration/independent_choices.py`) will measure whichever is chosen. Until then, the engine leaves these inputs out and adds no numbers for them.
-
 These questions do not block scheduler work. Label affected runs provisional.
 
 ## Ratified 7 December 2026
 
 The owner's words are quoted. No book text is involved, and no SHA-256 receipt changes.
+
+### Milestone 6 policy inputs (7 December 2026)
+
+Owner ruling: "M6 as suggested, 10 none", on the Milestone 6 proposal's sixteen questions (personality, familiarity, skill level, opponent modelling). Answers 2, 12 and 13 fall away with the options not taken.
+
+* **Personality (1, 3, 4, 5).** Combat caution settings, not the personality engine. They live per fighter in the fight setup, like `reserve_save` and `adaptive`. Arik is neutral, as before. Overconfidence and Stubbornness lower Rilvyr's caution slightly. "Slightly" is one step (`caution: -1`): under the cautious ranking he no longer takes the guard stance only because he has not yet seen Arik idle. Half health and pressure still put him on guard. The reason is recorded as "press before seeing the opponent idle (lower caution)".
+* **Heal cut-off (6).** A third of maximum HP replaces the fixed 22. With Arik's 232 HP that is 77. This changes the Rust ranking too, so it ships with its Rust port. Until then, the Python ranking keeps 22.
+* **Combat Familiarity (7).** Once per bout, unchanged.
+* **What Rilvyr can see (8).** Opening eligibility no longer reads the opponent's sheet `contests`. When the opponent has no entry for the opening, the attempt spends the once-per-bout check without a roll, and the window chooses again.
+* **Familiarity (9, 10).** Knowledge of the specific opponent, set per fighter (`familiar`). It counts as already having inspected that opponent. Arik and Rilvyr have no prior contact, so the default is none.
+* **Skill level (11).** Tiers set per fighter (`skill`): novice plays sheet order, middle the plain ranking (revision 1), veteran the cautious ranking (revision 2). Both fighters are veteran. A novice's trace records "sheet order (novice tier)".
+* **Opponent modelling (14).** Deferred until Milestones 2 and 3 close.
+* **Training (15).** Rilvyr-only training evidence is enough.
+* **Int and Wis (16).** They do not feed choices yet.
+
+The paired comparisons are in `migration/owner_settings.py`. They run seeds 5000–5023 with values fixed before the run, compare the first differing decision on each seed with its recorded reasons, and give win rates with a 95% Wilson interval. The Rust ranking (`native/src/turn.rs`, `select`) has neither caution nor per-fighter tiers: a bout using them is refused as unsupported until they are ported. Familiarity needs no port, because the kernel already reads `assessed`.
 
 ### Death Throes scene terms (7 December 2026)
 

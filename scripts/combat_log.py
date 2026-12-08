@@ -38,7 +38,7 @@ from divergence import difference  # noqa: E402
 
 FORMAT = "new-path-combat-trace/2"
 # Keys of a checkpoint state that are bookkeeping, not table state.
-QUIET = {"cursor", "seed", "trace_choices", "adaptive", "tactics_revision", "index"}
+QUIET = {"cursor", "seed", "trace_choices", "adaptive", "tactics_revision", "caution", "index"}
 
 
 # Raw input-file metadata on compiled sheets. These hashes cover file bytes,

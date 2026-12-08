@@ -114,6 +114,49 @@ def ordinary_melee(rule):
     )
 
 
+def per_actor(value, actors, allowed, default, message):
+    """A setting for every actor, or a mapping of actor IDs to their own value.
+
+    Owner rulings, 7 December 2026: the tactical revision (skill tier) and the
+    caution step are set per fighter in the fight setup. A single value keeps
+    the old form; a mapping becomes one entry per actor, in actor order.
+    """
+    if not isinstance(value, dict):
+        require(value in allowed and not isinstance(value, bool), message)
+        return value
+    names = [x["id"] for x in actors]
+    require(set(value) <= set(names), message)
+    require(all(v in allowed and not isinstance(v, bool) for v in value.values()), message)
+    return [value.get(k, default) for k in names]
+
+
+def familiarize(state, familiar):
+    """Prior knowledge of a specific opponent, as if already inspected.
+
+    ``familiar`` maps an actor ID to the IDs of opponents it knows (owner
+    ruling, 7 December 2026: familiarity is knowledge of the specific
+    opponent; Arik and Rilvyr have none of each other).
+    """
+    names = [x["id"] for x in state["actors"]]
+    require(
+        isinstance(familiar, dict)
+        and set(familiar) <= set(names)
+        and all(isinstance(v, list) and set(v) <= set(names) - {k} for k, v in familiar.items()),
+        "unknown familiar actor",
+    )
+    for k, known in familiar.items():
+        u = state["units"][names.index(k)]
+        for other in known:
+            j = names.index(other)
+            card, target = state["sheets"][j]["card"], state["units"][j]
+            u.setdefault("assessed", {})[str(j)] = a.knowledge(
+                card,
+                card.get("forms", {}).get(target.get("form"), {}),
+                target["native"].get("critical_immune"),
+                sum(m["value"] for m in target["mods"] if m["stat"] == "sovereignty"),
+            )
+
+
 def start(reports, actors, seed=0, scoped=False, zones=None):
     zones = deepcopy(zones or [])
     terrain.validate(zones)
@@ -2270,8 +2313,13 @@ def run(path, rounds, seed, scoped):
         )
         state["adaptive"] = [i for i, x in enumerate(actors) if x["id"] in names]
     if "tactics_revision" in data:
-        require(data["tactics_revision"] in (1, 2), "unsupported tactical revision")
-        state["tactics_revision"] = data["tactics_revision"]
+        state["tactics_revision"] = per_actor(
+            data["tactics_revision"], actors, (1, 2), 1, "unsupported tactical revision"
+        )
+    if "caution" in data:
+        state["caution"] = per_actor(data["caution"], actors, (-1, 0), 0, "unsupported caution")
+    if "familiar" in data:
+        familiarize(state, data["familiar"])
     if data.get("trace_choices"):
         state["trace_choices"] = True
     history = []
