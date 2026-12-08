@@ -1,0 +1,269 @@
+"""40K Roleplay Codex rows made executable (scripts/importers/codex_wh40krp.py).
+
+Runs without the private Codex export: the committed tables carry the parsed
+stat-block numbers, the hand translations and a sha256 of each row's full
+text. When the export is present (CODEX_EXPORT or the default private path),
+the receipts and the stat-block parse are checked against it.
+"""
+
+import copy
+import json
+import os
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "scripts"), str(ROOT / "tests")]
+
+import characters  # noqa: E402
+import kernel_bridge as bridge  # noqa: E402
+import roster as r  # noqa: E402
+from native_gate import NATIVE, kernel  # noqa: E402
+
+from scripts.importers import codex_wh40krp as c  # noqa: E402
+from scripts.importers.codex_wh40krp_lib import idioms, statblock, translate  # noqa: E402
+
+CONTROLS = ROOT / "examples" / "characters" / "controls"
+EXPORT = Path(os.environ.get("CODEX_EXPORT", ROOT.parent / "private" / "codex-build" / "engine_data.json"))
+
+
+def dumps(x):
+    return json.dumps(x, sort_keys=True)
+
+
+class Idioms(unittest.TestCase):
+    def test_hit_and_test_chances_match_the_d100_source(self):
+        # Standard Attack (+10) at WS 30 hits 40% of the time: d20 + 3 >= 15.
+        self.assertEqual(idioms.attack(30), 2)
+        self.assertEqual((21 - (idioms.AC - idioms.attack(30))) * 5, 40)
+        # A Challenging test at 50 succeeds 50%: d20 + 4 >= 15.
+        self.assertEqual(idioms.save(50), 4)
+        self.assertEqual((21 - (idioms.REFERENCE_DC - idioms.save(50))) * 5, 50)
+
+    def test_scales(self):
+        self.assertEqual(idioms.hp(12), 60)
+        self.assertEqual(idioms.damage(1, 10, 3), ("2d10", 6))
+        self.assertEqual(idioms.defense(50), 10)
+        self.assertEqual(idioms.defense(0), 0)
+        self.assertEqual(idioms.feet(100), 328)
+        self.assertEqual(idioms.speed(6), 20)
+
+    def test_power_roll_threshold(self):
+        # Psy Rating 1, WP Bonus 3, Threshold 6: d10 >= 3 is 80%, 16/20 on d20.
+        self.assertEqual(c.threshold(1, 3, 6), 16 - 6)
+        self.assertEqual(c.focus(40, 3, 0), 55 // 5 - 6)
+
+
+class StatBlock(unittest.TestCase):
+    # A constructed block in the published layout (not book text).
+    BLOCK = ("Test Trooper Profile\nMove: 3/6/9/18\nWounds: 12\n"
+             "Skills: Awareness (Per), Dodge (Ag) +10.\nTalents: Swift Attack.\n"
+             "Traits: Unnatural Toughness (x2).\n"
+             "Armour: Flak armour (Body 4, Arms 3).\n"
+             "Weapons: Lasgun (100m; S/3/–; 1d10+3 E; Pen 0; Clip 60; Reliable), "
+             "knife (1d5+3† R; Primitive) or bolt pistol (30m; S/2/–; 1d10+5 X; Pen 4).\n"
+             "Gear: Nothing.\n")
+
+    def test_reads_every_field(self):
+        fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
+        s = statblock.parse(fields, self.BLOCK)
+        self.assertEqual(s["wounds"], 12)
+        self.assertEqual(s["move"], [3.0, 6.0])
+        self.assertEqual(s["armour"], 4)
+        self.assertEqual(s["unnatural"]["t"], ("x", 2))
+        self.assertEqual(s["dodge"], 10)
+        self.assertTrue(s["swift_attack"])
+        names = [w["name"] for w in s["weapons"]]
+        self.assertEqual(names, ["Lasgun", "knife", "bolt pistol"])
+        las, knife, bolt = s["weapons"]
+        self.assertEqual((las["dice"], las["faces"], las["bonus"], las["range"], las["single"]),
+                         (1, 10, 3, 100.0, True))
+        self.assertTrue(knife["melee"])
+        self.assertEqual(bolt["pen"], 4)
+
+    def test_card(self):
+        fields = dict(ws="35", bs="40", s="30", t="35", ag="30", int="20", per="30", wp="30", fel="20")
+        entry = dict(name="Test Trooper", book="Constructed", page=1, sha256="0" * 64,
+                     stats=json.loads(json.dumps(statblock.parse(fields, self.BLOCK))))
+        card, actor = c.creature_card(entry)
+        self.assertEqual(card["hp"], 60)
+        self.assertEqual(card["dr"], 4 + 6)  # AP 4 + TB 3 x 2
+        self.assertEqual(card["abilities"]["Lasgun"]["effects"][0],
+                         dict(op="profile", accuracy=idioms.attack(40), dice="2d10", bonus=6,
+                              ranged=True, max_range=328))
+        self.assertEqual(card["abilities"]["Knife"]["effects"][0]["offsets"], [0, 0])
+        self.assertTrue(any("Pen 4" in x for x in card["omitted"]))
+        self.assertEqual(card["dodge"], idioms.defense(40))
+        self.assertEqual(actor, dict(speed=20))
+
+
+class Weapons(unittest.TestCase):
+    def test_lasgun(self):
+        rule, receipt = c.compile_weapon("Lasgun", characteristic=40, book="Dark Heresy — Core Rulebook")
+        self.assertEqual(rule["effects"][0], dict(op="profile", accuracy=4, dice="2d10", bonus=6,
+                                                  ranged=True, max_range=328))
+        self.assertEqual(receipt["no_engine_effect"], ["reliable"])
+
+    def test_pen_is_a_gap(self):
+        with self.assertRaises(c.Unsupported) as e:
+            c.compile_weapon("Boltgun", characteristic=40)
+        self.assertEqual(e.exception.tag, "needs primitive: armour penetration (Pen)")
+
+
+class Rows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.counts, cls.gaps, _ = c.report()
+
+    def test_counts(self):
+        self.assertGreaterEqual(self.counts["wh40krp_adversary", True], 500)
+        self.assertGreaterEqual(self.counts["wh40krp_weapon", True], 60)
+        self.assertGreaterEqual(self.counts["wh40krp_talent", True], 25)
+        self.assertGreaterEqual(self.counts["wh40krp_psychic", True], 3)
+
+    def test_every_unconverted_row_names_a_gap(self):
+        for family, book, name in c.codex_rows():
+            ok, gap = c._result(family, book, name)
+            self.assertTrue(ok or gap, (family, name))
+
+    def test_registry_routes_to_this_converter(self):
+        from scripts import importers
+        self.assertEqual(importers.status("wh40k roleplay", "wh40krp_weapon",
+                                          "Dark Heresy — Core Rulebook", "Lasgun")[0],
+                         "codex_wh40krp_converted")
+        self.assertFalse(c.codex_converted("35", "creature", "SRD 3.5", "Owlbear"))
+
+    def test_translated_rules_validate_and_have_receipts(self):
+        for label, entry in c.rules_table().items():
+            self.assertRegex(entry["sha256"], r"^[0-9a-f]{64}$")
+            if "rule" in entry:
+                family, book, name = entry["label"].split("|", 2)
+                rule, _ = c.compile_entry(family, name, book,
+                                          **{p: c.SAMPLE[p] for p in entry["params"]})
+                self.assertTrue(rule["effects"])
+            else:
+                self.assertTrue(entry["gap"])
+
+    def test_fighter_names(self):
+        names = c.creature_names()
+        self.assertGreaterEqual(len(names), 500)
+        self.assertIn("imperial-guardsman-40k", names)
+        report, actor, notes = c.fight_sheet("imperial-guardsman-40k")
+        self.assertTrue(report["ready"], report["errors"])
+        self.assertIn(c.FIXTURE_LABEL, notes)
+
+
+@unittest.skipUnless(EXPORT.is_file(), "private Codex export not present")
+class PrivateExport(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from scripts import rule_sources
+        cls.rows = list(rule_sources.exported(EXPORT))
+
+    def test_receipts_match_the_export(self):
+        self.assertEqual(c.check_receipts(self.rows), [])
+
+    def test_committed_parse_matches_the_export(self):
+        built = json.loads(json.dumps(c.build_adversaries(self.rows)))
+        self.assertEqual(built, c.adversaries())
+
+    def test_committed_rules_match_the_translator(self):
+        table = translate.build(self.rows, c.digest)
+        self.assertEqual(json.loads(json.dumps(table)), json.loads(c.RULES.read_text(encoding="utf8")))
+
+
+def sheet_with(rule, label):
+    base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+    # The control's longsword stays as the sheet's plain main action.
+    base.update(name="40K Tester", hp=60, abilities={label: rule, **base["abilities"]}, omitted=[])
+    base["pools"] = {k: {"max": 3, "reset": "day"} for k in rule.get("cost", {})}
+    return base
+
+
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelParity(unittest.TestCase):
+    """Converted rows, spread over every effect kind, take the same first turn
+    against the control hobgoblin on the Python reference and the kernel."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.exe = kernel()
+        cls.hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+
+    def turn(self, report, plan, hurt=False):
+        state = r.start(
+            [report, copy.deepcopy(self.hob)],
+            [dict(id="Tester", team="a", position=[0, 0, 0], speed=30, living=True),
+             dict(id="Hob", team="b", position=[5, 0, 0], speed=30, standard=["Longsword"],
+                  dodge_override=dict(value=8, label="parity fixture"))],
+            0, scoped=True,
+        )
+        state["order"] = [0, 1]
+        state["units"][1]["native"]["hp"] = 200
+        if hurt:
+            state["units"][0]["native"]["hp"] = 10
+        _, live = r.step(copy.deepcopy(state), plan)
+        state["tape"], state["cursor"] = [list(f) for f in live["dice"]], 0
+        a, la = r.step(copy.deepcopy(state), plan)
+        with bridge.native(self.exe, "replay"):
+            b, lb = bridge.turn(copy.deepcopy(state), plan)
+        self.assertEqual(dumps(la), dumps(lb))
+        self.assertEqual(dumps(a), dumps(b))
+        return la
+
+    def compiled(self, card):
+        tmp = ROOT / "tests" / "_wh40krp_sheet.json"
+        try:
+            card = dict(card, reviewed=True)
+            tmp.write_text(json.dumps(card), encoding="utf8")
+            report = characters.compile_files([tmp])
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.assertTrue(report["ready"], report["errors"])
+        return report
+
+    def test_converted_rows_match_on_the_kernel(self):
+        kinds = Counter()
+        # Every translated talent and psychic power.
+        for entry in c.rules_table().values():
+            if "rule" not in entry or entry["kind"] == "disarm":
+                # Disarm runs only between sheets with weapon forms (the
+                # roster's disarm_profiles); tests/test_weapon_disarm.py covers
+                # the engine's disarm contest on both engines.
+                continue
+            family, book, name = entry["label"].split("|", 2)
+            params = {p: c.SAMPLE[p] for p in entry["params"]}
+            params["max_range"] = 30
+            rule, _ = c.compile_entry(family, name, book, **params)
+            report = self.compiled(sheet_with(rule, name))
+            with self.subTest(row=entry["label"]):
+                log = self.turn(report, {"main" if rule["time"] == "main" else "swift": name},
+                                hurt=entry.get("kind") == "healing")
+                self.assertTrue(log["events"])
+            kinds[entry["kind"]] += 1
+        # Every converted armoury weapon.
+        for key, w in c.weapon_index().items():
+            if not c._result("wh40krp_weapon", w["book"], w["name"])[0]:
+                continue
+            rule, _ = c.compile_weapon(w["name"], characteristic=40, book=w["book"])
+            if rule["effects"][0].get("ranged"):
+                rule["effects"][0]["max_range"] = max(rule["effects"][0]["max_range"], 5)
+            with self.subTest(weapon=w["name"]):
+                self.turn(self.compiled(sheet_with(rule, w["name"])), {"main": w["name"]})
+            kinds["weapon " + ("ranged" if rule["effects"][0].get("ranged") else "melee")] += 1
+        # A spread of adversary cards: each card's best attack.
+        names = sorted(c.creature_names().items())
+        for fighter, key in names[:: max(1, len(names) // 40)]:
+            report, _ = c.creature_report(key, reviewed=True)
+            label = next(iter(report["card"]["abilities"]))
+            with self.subTest(adversary=fighter):
+                self.turn(report, {"main": label})
+            kinds["adversary card"] += 1
+        self.assertGreaterEqual(sum(kinds.values()), 40)
+        self.assertGreaterEqual(len(kinds), 8, kinds)
+
+
+if __name__ == "__main__":
+    unittest.main()
