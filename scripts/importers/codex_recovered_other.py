@@ -501,12 +501,20 @@ def dmg_affix(name, full):
     raise Unsupported(DMG_GAPS.get(name, "needs primitive: unlisted DMG special ability"))
 
 
-def gurps_modifier_gap(f):
+def gurps_modifier_gap(name, f):
+    """GURPS 4e power modifiers on attacks are gcs_gurps.apply_power_modifiers
+    (the gurps_power_modifiers converter); the others name what they need."""
+    gcs = importlib.import_module(__package__ + ".gcs_gurps") if __package__ else (
+        importlib.import_module("gcs_gurps"))
+    if name in gcs.POWER_MODIFIERS:
+        return "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)"
+    if name in gcs.POWER_MODIFIER_GAPS:
+        return gcs.POWER_MODIFIER_GAPS[name]
     cost = (f.get("cost") or "").strip()
     sign = ("enhancement" if cost.startswith("+") else "limitation" if cost.startswith("-")
             else "modifier")
-    return (f"needs primitive: GURPS 4e power {sign} ({cost or 'no cost'}) on an advantage's "
-            "point cost (the engine has no advantage builder)")
+    return (f"needs primitive: GURPS 4e power {sign} ({cost or 'no cost'}) not among the "
+            "modifiers the engine applies to attacks (gcs_gurps.POWER_MODIFIERS)")
 
 
 def apply_weapon(profile, patch):
@@ -698,7 +706,7 @@ def convert(row, prestige_names=()):
                 validate_patch(kind, patch)
                 entry.update(kind=kind, rule=patch)
             else:
-                raise Unsupported(gurps_modifier_gap(f))
+                raise Unsupported(gurps_modifier_gap(row["name"], f))
         elif family == "prestige_class":
             rule = prestige_progression(row["name"], f, full, set(prestige_names) | {row["name"]})
             validate_progression(rule)

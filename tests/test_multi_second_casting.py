@@ -196,26 +196,54 @@ class MultiSecondCasting(unittest.TestCase):
 
     def test_kernel_refuses_bad_shapes(self):
         for spell in (rule(seconds=1), dict(rule(), time="swift"), rule(full_round=True),
-                      rule(seconds="3")):
+                      rule(seconds="3"), rule(ready_time=1), rule(ready_time=0)):
             with self.subTest(spell=spell):
                 state = dict(scene(spell), tape=[], cursor=0)
                 with bridge.native(self.exe), self.assertRaises(bridge.Unsupported) as caught:
                     bridge.turn(state, CAST)
                 self.assertEqual(str(caught.exception), "multi-second casting on MS")
 
+    def test_reference_refuses_a_non_flag_ready_time(self):
+        """ready_time is a JSON boolean on both engines: 1 and 0 are refused
+        by the reference validator as the kernel refuses them."""
+        for value in (1, 0, "yes"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "ready_time"):
+                a.validate_seconds(rule(ready_time=value))
+        a.validate_seconds(rule(ready_time=True))
+
     def test_two_second_gurps_spell_converts(self):
-        """A converted two-second GURPS 3e spell carries ``seconds`` and fires
-        on the second main action on both turns."""
+        """A converted two-second GURPS 3e spell (Magic Breathe Fire)
+        carries ``seconds`` and fires on the second main action on both turns."""
         from importers import codex_gurps3e as g
-        rules, receipt = g.compile_spell("Lightning Whip", skill=14, energy=1)
+        rules, receipt = g.compile_spell("Breathe Fire", skill=14, energy=2, attack=8)
         (spell,) = rules.values()
         self.assertEqual(spell["seconds"], 2)
+        self.assertEqual(spell["fatigue"], 2)
         state = scene(spell)
-        state["sheets"][0]["card"].setdefault("native_attributes", {"ht": 12})
         state, logs = self.walk(state, [CAST, IDLE, AUTO])
         self.assertEqual(events(logs[0], "casting")[0]["seconds"], 2)
         self.assertEqual([e["ability"] for e in events(logs[2], "ability") if e["time"] == "main"], ["MS"])
+        self.assertEqual(state["units"][1].get("fatigue"), 2)
 
+    def test_ready_time_skips_the_will_roll(self):
+        """A GURPS 4e attack with Takes Extra Time readies (no Concentrate):
+        injury during the Ready calls for no Will-3 roll."""
+        from importers import gcs_gurps
+        rules, _ = gcs_gurps.compile_trait("Innate Attack (Burning)", level=2, attack=8,
+                                           modifiers=[{"name": "Takes Extra Time", "level": 1}])
+        (attack,) = rules.values()
+        self.assertEqual((attack["seconds"], attack["ready_time"]), (2, True))
+        hit = 0
+        for seed in range(16):
+            state, (_, log) = self.walk(scene(dict(attack, manual=True), seed=seed), [CAST, AUTO])
+            casting = state["units"][1].get("casting")
+            if not casting or not (casting.get("distracted")
+                                   or state["units"][1]["native"]["hp"] < casting["hp"]):
+                continue
+            state, (log,) = self.walk(state, [AUTO])
+            self.assertFalse(events(log, "concentration_roll"))
+            hit += 1
+        self.assertTrue(hit, "no seed attacked the readying attacker")
 
 if __name__ == "__main__":
     unittest.main()

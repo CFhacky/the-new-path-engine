@@ -666,12 +666,23 @@ Shapes abilities.py validation rejects before a fight: validate_quick_contest (a
 | `check_effects` | `quick_contest record on {name}` | 1 | no |
 | `quick_contest` | `quick_contest record` | 1 | no |
 
+### multi-second-casting-shapes
+
+Scope: **input guard**.
+
+Shapes abilities.py validation rejects before a fight: validate_seconds (a main-action rule of 2 to 3600 seconds, not full_round, an optional boolean ready_time, which needs seconds), and the unit's casting record that abilities.Turn.fire writes (rule name, seconds left >= 1, hp, turn, optional distracted flag). A caster without Will or IQ owing a concentration roll is a rule outcome, not this class: both engines reject 'concentration needs the caster's Will'.
+
+| Function | Reason | Sites | Reached by the grid |
+| --- | --- | --- | --- |
+| `check_sheet` | `multi-second casting on {name}` | 2 | no |
+| `check_unit` | `casting record` | 1 | no |
+
 ## Totals
 
-Sites: 277.
+Sites: 280.
 
 - M2 port: 1
 - M2 explicit refusal: 16
-- input guard: 247
+- input guard: 250
 - per value: 5
 - reference failure: 8

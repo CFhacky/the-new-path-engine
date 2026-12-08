@@ -211,8 +211,13 @@ class Parsers(unittest.TestCase):
                                         patch)["critical"], 19)
         with self.assertRaisesRegex(c.Unsupported, "unreadable"):
             c.dmg_affix("Keen", "Made up: sharp.")
-        self.assertIn("(+20%)", c.gurps_modifier_gap({"cost": "+20%"}))
-        self.assertIn("limitation", c.gurps_modifier_gap({"cost": "-10%/level"}))
+        self.assertIn("(+20%)", c.gurps_modifier_gap("Made Up", {"cost": "+20%"}))
+        self.assertIn("limitation", c.gurps_modifier_gap("Made Up", {"cost": "-10%/level"}))
+        # Modifiers the engine applies to attacks, and the DR ruling left open.
+        self.assertIn("gurps_power_modifiers", c.gurps_modifier_gap("Takes Recharge", {}))
+        self.assertEqual(c.gurps_modifier_gap("Armor Divisor", {}),
+                         "needs primitive: DR bypass (armor divisor divides the target's DR; "
+                         "owner ruling pending)")
 
 
 class Rules(unittest.TestCase):

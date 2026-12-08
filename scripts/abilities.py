@@ -752,6 +752,7 @@ KEYS = {
     "cooldown",
     "recharge",
     "seconds",
+    "ready_time",
     "when",
     "requires",
     "source",
@@ -1085,7 +1086,9 @@ def gurps_success(total, target):
 # cost; a passed or lost turn breaks the concentration. Injury, or a rolled
 # active defense, while concentrating calls for a Will-3 roll on the next
 # second (Concentrate, B366): a failure loses the spell, which must start
-# over. Will is the card's native_attributes "will", else IQ.
+# over. Will is the card's native_attributes "will", else IQ. With
+# "ready_time": true the seconds are Ready maneuvers, not Concentrate (a GURPS
+# 4e attack with Takes Extra Time, p. B117): no Will-3 roll is owed.
 CONCENTRATION_PENALTY = 3
 
 
@@ -1093,6 +1096,7 @@ def validate_seconds(spec):
     integer(spec["seconds"], 2, 3600)
     require(spec["time"] == "main" and not spec.get("full_round"),
             "multi-second casting is a main action")
+    require(type(spec.get("ready_time", False)) is bool, "ready_time is a flag")
 
 
 def validate_effect(e, pools, depth=0):
@@ -2046,6 +2050,7 @@ def validate(report):
                 validate_recharge(spec)
             if "seconds" in spec:
                 validate_seconds(spec)
+            require("ready_time" not in spec or "seconds" in spec, "ready_time needs seconds")
             if "max_current_hp" in spec:
                 integer(spec["max_current_hp"], 1)
             require(isinstance(spec["effects"], list) and spec["effects"], "empty effects")
@@ -2768,7 +2773,8 @@ class Turn:
         if chosen is not None and chosen != name:
             self.casting_lost(i, "aborted")
             return None
-        if casting.pop("distracted", False) or self.d[i].hp < casting["hp"]:
+        distracted = casting.pop("distracted", False) or self.d[i].hp < casting["hp"]
+        if distracted and not self.rules[i][name].get("ready_time"):
             attrs = self.c[i].get("native_attributes", {})
             will = attrs.get("will", attrs.get("iq"))
             require(type(will) is int, "concentration needs the caster's Will")

@@ -36,8 +36,8 @@ Spells and magic items compile from code:
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 632 |
-| gurps3e_item | 752 | 45 |
-| gurps3e_spell | 766 | 18 |
+| gurps3e_item | 752 | 51 |
+| gurps3e_spell | 766 | 27 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
 table. The largest gaps:
@@ -46,12 +46,13 @@ table. The largest gaps:
 |---|---:|
 | source: no combat rule in the text (utility or plot item) | 628 |
 | source: no combat rule in the text (utility spell) | 134 |
-| needs primitive: persistent area of effect | 113 |
+| source: area spell effect only in the description (no hand translation; persistent areas are supported) | 108 |
 | source: damage not legible in the stat block (OCR) | 79 |
 | source: information spell (no combat effect) | 51 |
 | needs primitive: enchantment (item creation) | 49 |
-| source: dodge not legible in the stat block (OCR) | 40 |
-| needs primitive: multi-second casting (various durations) | 140+ |
+| source: effect only in the description (no hand translation; the N seconds casting time is supported) | 170+ |
+| needs primitive: casting time that varies with the energy or subject (fixed multi-second casting is supported) | 25 |
+| needs primitive: blocking spell (single-attack defense behind a spell roll) | 21 |
 
 ## How rows are converted
 
@@ -81,9 +82,33 @@ table. The largest gaps:
     encounter) and Hinder (Magic; Dodge -1 per point of energy, 1 to 4, for the
     encounter; the Move reduction is omitted, the engine has no Move modifier).
 
+  - Multi-second (rule key `seconds`, see below): Breathe Fire, Breathe
+    Steam, Spit Acid and Lightning Stare (2-second jets), Frostbite (3 s,
+    resisted by HT, cold damage), Sickness (4 s, resisted by HT, the subject
+    loses its turns).
+  - Area, through the persistent area op (`area`, pulse `occupant`): Rain of
+    Stones (1d-1 crushing) and Hail (1d-2), intensity 1 or 2 per hex ring,
+    radius `3 * (rings - 1)` ft (minimum 1), one minute, cost base x
+    intensity x rings with the book's minimum.
+
   Damage and healing scale with the energy spent, and fatigue equals the
-  energy cost. Every other spell is classified into a named gap: area,
-  enchantment, information, blocking, multi-second casting, or utility.
+  energy cost. Every other spell is classified into a named gap: area effect
+  not translated, enchantment, information, blocking, a casting time that
+  varies, or utility. A spell whose only obstacle was its fixed casting time
+  now says so (`source: effect only in the description ...; the N seconds
+  casting time is supported`).
+
+- **Multi-second casting.** Rule key `seconds: N` (scripts/abilities.py
+  `validate_seconds`, `Turn.concentrate`; native/src/turn.rs `concentrate`;
+  tests/test_multi_second_casting.py). One engine turn is one GURPS second.
+  GURPS Basic Set 4e p. B236: the first main action starts the casting (unit
+  record `casting`), each later own main action is a Concentrate, and the
+  Nth fires the rule with its fatigue and effects. Another declared main
+  action aborts at no cost; a passed or lost turn loses it. Injury or a
+  rolled active defense since the last second calls for Will-3 (p. B366;
+  Will from `native_attributes`, falling back to IQ); failure loses the
+  spell. `ready_time: true` marks a Ready rather than a Concentrate (4e
+  Takes Extra Time) and skips the Will roll.
 
 - **Resisted spells.** The `quick_contest` effect (scripts/abilities.py and
   native/src/turn.rs, tests/test_quick_contest.py) is the Resisted Spells rule

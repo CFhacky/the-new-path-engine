@@ -302,7 +302,7 @@ const PROFILE_KEYS: &[&str] = &[
 /// dependency that no turn reads.
 const RULE_KEYS: &[&str] = &[
     "time", "effects", "manual", "verbal", "cost", "provokes", "needs_sight", "full_round", "cooldown",
-    "recharge", "seconds",
+    "recharge", "seconds", "ready_time",
     "prepared", "adaptive_use", "deflect", "fatigue", "forms", "free", "held", "holding", "lock_prepared",
     "max_current_hp", "melee_attack_action", "melee_trigger", "opening", "opportunity_exemption",
     "ranged_trigger", "requires_effect", "requires_free", "spoken_command", "stance_change",
@@ -2369,12 +2369,16 @@ impl Turn {
             if !rule.get("prepared").map_or(true, Value::is_boolean) {
                 return unsupported(format!("prepared on {name}"));
             }
+            if rule.get("ready_time").is_some() && rule.get("seconds").is_none() {
+                return unsupported(format!("multi-second casting on {name}"));
+            }
             // abilities.validate_seconds: a main action of 2 to 3600 seconds.
             if let Some(n) = rule.get("seconds") {
                 let ok = is_int(n)
                     && n.as_i64().is_some_and(|n| (2..=3600).contains(&n))
                     && rule.get("time") == Some(&json!("main"))
-                    && !rule.get("full_round").is_some_and(truthy);
+                    && !rule.get("full_round").is_some_and(truthy)
+                    && rule.get("ready_time").map_or(true, Value::is_boolean);
                 if !ok {
                     return unsupported(format!("multi-second casting on {name}"));
                 }
@@ -6129,7 +6133,8 @@ impl Turn {
             .and_then(|c| c.remove("distracted"))
             .is_some_and(|d| d == json!(true));
         let hp = self.ni(i, "hp");
-        if distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0) {
+        let ready = self.rule(i, &name).get("ready_time") == Some(&json!(true));
+        if (distracted || hp < self.s["units"][i]["casting"]["hp"].as_i64().unwrap_or(0)) && !ready {
             let attrs = &self.sheets[i]["card"]["native_attributes"];
             let will = match attrs.get("will") {
                 None => attrs.get("iq"),
