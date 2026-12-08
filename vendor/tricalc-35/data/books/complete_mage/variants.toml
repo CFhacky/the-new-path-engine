@@ -1,0 +1,228 @@
+format = "gladius.module"
+
+# Complete Mage — Chapter 2: Alternative Class Features (pp. 32–36)
+
+[[variants]]
+id = "cm:acf:ranger_arcane_hunter"
+name = "Arcane Hunter"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["1st Favored Enemy"]
+grants = [
+  { level = 1, name = "Favored Enemy (Arcanists)", summary = "Gain Favored Enemy (+2 Bluff, Listen, Sense Motive, Spot, Survival, and weapon damage; eligible for normal +2 increases at 5th/10th/15th/20th) against any creature capable of casting arcane spells or using invocations." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces 1st-level Favored Enemy with Favored Enemy (Arcanists), applying against arcane spellcasters and invocation users."
+page = 32
+
+[[variants]]
+id = "cm:acf:swashbuckler_arcane_stunt"
+name = "Arcane Stunt"
+target_class = "Swashbuckler"
+kind = "acf"
+replaces = ["Grace +1", "Grace +2", "Grace +3"]
+grants = [
+  { level = 2, name = "Arcane Stunt (1st SLA, 1 round)", summary = "Choose 1 spell from blur, expeditious retreat, feather fall, jump, or spider climb; cast as swift action (immediate for feather fall) for 1 round, 1 + Int mod/day (min 1) shared across all stunts, CL = Swashbuckler level." },
+  { level = 11, name = "Arcane Stunt (2nd SLA, 2 rounds)", summary = "Choose a 2nd SLA from the Arcane Stunt list; all Arcane Stunt durations increase to 2 rounds." },
+  { level = 20, name = "Arcane Stunt (3rd SLA, 3 rounds)", summary = "Choose a 3rd SLA from the Arcane Stunt list; all Arcane Stunt durations increase to 3 rounds." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Grace progression with 1 + Int mod/day (min 1) swift/immediate mobility/defense SLAs (1–3 rounds)."
+page = 32
+
+[[variants]]
+id = "cm:acf:fighter_armored_mage"
+name = "Armored Mage"
+target_class = "Fighter"
+kind = "acf"
+replaces = ["Medium Armor Proficiency", "Heavy Armor Proficiency"]
+grants = [
+  { level = 1, name = "Armored Mage (Light Armor & Light Shield)", summary = "Choose 1 arcane spellcasting class; ignore arcane spell failure in light armor and light shields for spells from that class of spell level <= Fighter level + 1." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Trades Fighter medium/heavy armor proficiency for 0% ASF in light armor and light shields on one arcane class (max spell level = Fighter level + 1)."
+page = 32
+
+[[variants]]
+id = "cm:acf:paladin_curse_breaker"
+name = "Curse Breaker"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Remove Disease 1/week", "Remove Disease 2/week", "Remove Disease 3/week", "Remove Disease 4/week", "Remove Disease 5/week"]
+grants = [
+  { level = 6, name = "Curse Breaker (Remove Curse 1/week)", summary = "Use remove curse SLA 1/week (+1/week every 3 Paladin levels beyond 6th: 2/week at 9th, 3/week at 12th, 4/week at 15th, 5/week at 18th)." },
+  { level = 12, name = "Curse Breaker (Break Enchantment)", summary = "Expend 2 weekly Curse Breaker uses to produce a break enchantment SLA." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Paladin Remove Disease with weekly remove curse SLA (1/week at 6th, +1/3 lvls) and break enchantment (2 uses at 12th+)."
+page = 33
+
+[[variants]]
+id = "cm:acf:cleric_divine_counterspell"
+name = "Divine Counterspell (Cleric)"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Turn or Rebuke Undead"]
+grants = [
+  { level = 1, name = "Divine Counterspell", summary = "Su, 1 + Cha mod/day (min 1): counterspell as dispel magic using 1d20 + Cleric level (no Spellcraft check needed to identify target spell; +2 bonus with 5+ ranks in Knowledge [Arcana])." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Turn/Rebuke Undead with 1 + Cha mod/day supernatural counterspell (1d20 + Cleric level; +2 with Knowledge [Arcana] 5+ ranks)."
+page = 33
+
+[[variants]]
+id = "cm:acf:paladin_divine_counterspell"
+name = "Divine Counterspell (Paladin)"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Turn Undead"]
+grants = [
+  { level = 4, name = "Divine Counterspell", summary = "Su, 1 + Cha mod/day (min 1): counterspell as dispel magic using 1d20 + (Paladin level - 3) without needing to identify target spell (+2 bonus with 5+ ranks in Knowledge [Arcana])." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Paladin Turn Undead at 4th level with 1 + Cha mod/day supernatural counterspell using effective turning level (Paladin level - 3)."
+page = 33
+
+[[variants]]
+id = "cm:acf:cleric_divine_magician"
+name = "Divine Magician"
+target_class = "Cleric"
+kind = "acf"
+replaces = ["Second Cleric Domain"]
+grants = [
+  { level = 1, name = "Divine Magician", summary = "Gain only 1 domain at 1st level; add one abjuration, divination, or necromancy Wizard spell per spell level (1st–9th) to your Cleric spell list as each spell level is unlocked." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Trades one 1st-level Cleric domain to add 1 Abjuration, Divination, or Necromancy Wizard spell per Cleric spell level (1st–9th) to your Cleric spell list."
+page = 33
+
+[[variants]]
+id = "cm:acf:druid_elemental_companion"
+name = "Elemental Companion"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Animal Companion", "Wild Empathy"]
+grants = [
+  { level = 1, name = "Elemental Companion (Small)", summary = "Gain a Small air, earth, fire, or water elemental companion (Link, Share Spells; Evasion at 3rd, Devotion at 6th, Improved Evasion at 15th; no Multiattack or standard animal bonus HD/NA)." },
+  { level = 4, name = "Elemental Companion (Medium)", summary = "Elemental companion advances to a Medium elemental of the same kind." },
+  { level = 10, name = "Elemental Companion (Large or Fortified)", summary = "Elemental companion either grows to Large or stays Medium with +2 HD, +2 Str, +2 Con, and DR 5/—." },
+  { level = 16, name = "Elemental Companion (Huge or Fortified)", summary = "Elemental companion either grows to Huge or keeps size with +4 HD, +4 Str, +4 Con, and DR 5/— (stats stack except DR)." },
+]
+summary = "Req: Knowledge (The Planes) 1 rank and Aquan/Auran/Ignan/Terran. Replaces Animal Companion and Wild Empathy with a scaling Elemental Companion (Small 1st, Medium 4th, Large 10th, Huge 16th)."
+page = 33
+
+[[variants]]
+id = "cm:acf:wizard_focused_specialist"
+name = "Focused Specialist"
+target_class = "Wizard"
+kind = "acf"
+replaces = ["1 General Wizard Spell Slot per Spell Level", "Standard 2-School Prohibition Limit"]
+grants = [
+  { level = 1, name = "Focused Specialist", summary = "Prohibit 1 additional school (cannot be Divination; 3 prohibited total, 2 for Diviner) and lose 1 general Wizard spell slot per castable spell level (1st–9th); prepare +2 extra specialty-school spells per spell level each day (+3 specialty slots/level total)." },
+]
+summary = "Req: Specialist Wizard. Trades 1 general spell slot per level and 1 extra prohibited school for +2 additional specialty-school spell slots per spell level (+3 specialty slots/level total)."
+page = 34
+
+[[variants]]
+id = "cm:acf:monk_soulwarp_strike"
+name = "Soulwarp Strike"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Bonus Feat (1st)"]
+grants = [
+  { level = 1, name = "Soulwarp Strike", summary = "Su, Monk level/day (max 1/round), declare before unarmed attack: living target struck takes normal damage and is nauseated 1 round (Fort DC 10 + 1/2 character level + Wis mod reduces to sickened 1 round; necromancy immunity negates)." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces 1st-level Monk Bonus Feat with Monk level/day necromantic unarmed strike causing nausea for 1 round (Fort partial: sickened 1 round)."
+page = 34
+
+[[variants]]
+id = "cm:acf:monk_spell_reflection"
+name = "Spell Reflection (Monk)"
+target_class = "Monk"
+kind = "acf"
+replaces = ["Evasion"]
+grants = [
+  { level = 2, name = "Spell Reflection", summary = "Su, 1 + Dex mod/day (min 1), immediate action when an enemy's attack-roll spell or SLA misses you: reflect missed ray/attack back at caster using original attack bonus (Improved Evasion at 9th grants Evasion instead)." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Monk Evasion at 2nd level with 1 + Dex mod/day immediate reflection of missed attack-roll spells and SLAs back at their caster."
+page = 35
+
+[[variants]]
+id = "cm:acf:ranger_spell_reflection"
+name = "Spell Reflection (Ranger)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Evasion"]
+grants = [
+  { level = 9, name = "Spell Reflection", summary = "Su, 1 + Dex mod/day (min 1), immediate action when an enemy's attack-roll spell or SLA misses you: reflect missed ray/attack back at caster using original attack bonus." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Ranger Evasion at 9th level with 1 + Dex mod/day immediate reflection of missed attack-roll spells and SLAs back at their caster."
+page = 35
+
+[[variants]]
+id = "cm:acf:rogue_spell_reflection"
+name = "Spell Reflection (Rogue)"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Evasion"]
+grants = [
+  { level = 2, name = "Spell Reflection", summary = "Su, 1 + Dex mod/day (min 1), immediate action when an enemy's attack-roll spell or SLA misses you: reflect missed ray/attack back at caster using original attack bonus (selecting Improved Evasion grants Evasion instead)." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Rogue Evasion at 2nd level with 1 + Dex mod/day immediate reflection of missed attack-roll spells and SLAs back at their caster."
+page = 35
+
+[[variants]]
+id = "cm:acf:scout_spell_reflection"
+name = "Spell Reflection (Scout)"
+target_class = "Scout"
+kind = "acf"
+replaces = ["Evasion"]
+grants = [
+  { level = 5, name = "Spell Reflection", summary = "Su, 1 + Dex mod/day (min 1), immediate action when an enemy's attack-roll spell or SLA misses you: reflect missed ray/attack back at caster using original attack bonus." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Scout Evasion at 5th level with 1 + Dex mod/day immediate reflection of missed attack-roll spells and SLAs back at their caster."
+page = 35
+
+[[variants]]
+id = "cm:acf:barbarian_spell_sense"
+name = "Spell Sense (Barbarian)"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Trap Sense +1", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 3, name = "Spell Sense", summary = "Ex: +1 dodge bonus to AC against spells and spell-like abilities at 3rd level, increasing by +1 every 3 Barbarian levels thereafter (+2 at 6th, +3 at 9th, +4 at 12th, +5 at 15th, +6 at 18th)." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Barbarian Trap Sense progression with +1 to +6 dodge bonus to AC against spells and spell-like abilities."
+page = 35
+
+[[variants]]
+id = "cm:acf:rogue_spell_sense"
+name = "Spell Sense (Rogue)"
+target_class = "Rogue"
+kind = "acf"
+replaces = ["Trap Sense +1", "Trap Sense +2", "Trap Sense +3", "Trap Sense +4", "Trap Sense +5", "Trap Sense +6"]
+grants = [
+  { level = 3, name = "Spell Sense", summary = "Ex: +1 dodge bonus to AC against spells and spell-like abilities at 3rd level, increasing by +1 every 3 Rogue levels thereafter (+2 at 6th, +3 at 9th, +4 at 12th, +5 at 15th, +6 at 18th)." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Replaces Rogue Trap Sense progression with +1 to +6 dodge bonus to AC against spells and spell-like abilities."
+page = 35
+
+[[variants]]
+id = "cm:acf:bard_spellbreaker_song"
+name = "Spellbreaker Song"
+target_class = "Bard"
+kind = "acf"
+replaces = ["Countersong"]
+grants = [
+  { level = 1, name = "Spellbreaker Song", summary = "Su: Expend 1 Bardic Music use (standard action, maintain up to 3 rounds) to impose 20% arcane/divine spell failure on spells with verbal components cast by enemies within 30 ft." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank, Perform 3 ranks. Replaces Countersong with Bardic Music aura (30 ft., up to 3 rounds) imposing 20% spell failure on enemy verbal-component spells."
+page = 35
+
+[[variants]]
+id = "cm:acf:sorcerer_stalwart_sorcerer"
+name = "Stalwart Sorcerer"
+target_class = "Sorcerer"
+kind = "acf"
+replaces = ["1 Highest-Level Sorcerer Spell Known"]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "HP", expression = "2*ClassLevel_sorcerer", source = { source = "complete_mage", reason = "Stalwart Sorcerer (+2 HP/Sorcerer level)" } }, source = { source = "complete_mage", reason = "Stalwart Sorcerer" } },
+]
+grants = [
+  { level = 1, name = "Stalwart Sorcerer", summary = "Know 1 fewer Sorcerer spell of your current highest castable spell level (min 1 known); gain +2 HP per Sorcerer level, plus Martial Weapon Proficiency and Weapon Focus with one chosen melee weapon." },
+]
+summary = "Req: Knowledge (Arcana) 1 rank. Reduces highest-level Sorcerer spells known by 1 (min 1) in exchange for +2 HP/Sorcerer level, Martial Weapon Proficiency (1 melee weapon), and Weapon Focus."
+page = 36

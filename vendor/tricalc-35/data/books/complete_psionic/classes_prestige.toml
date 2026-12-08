@@ -1,0 +1,470 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Psionic Prestige Classes (Chapter 2, pp. 17–47)
+# ==============================================================================
+
+[[classes]]
+id = "Anarchic Initiate"
+name = "Anarchic Initiate"
+zh_name = "无政府启蒙者"
+description = "10-level chaotic wild-surge manifester advancing full psionic manifesting (10/10) while infusing surges with Limbo's randomness via Chaotic Surge, Anarchic Grace, Wild Surge (+1/+2), and Chaotic Breaches."
+kind = "prestige"
+psionic = true
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Autohypnosis", "Bluff", "Concentration", "Diplomacy", "Intimidate", "Knowledge (Psionics)", "Knowledge (The Planes)", "Listen", "Psicraft", "Sense Motive", "Spot"]
+page = 17
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Psionics)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Overchannel" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "psionic" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AnarchicInitiateWildSurgeBonus", expression = "if(ClassLevel_anarchic_20initiate>=7,2,if(ClassLevel_anarchic_20initiate>=3,1,0))" }, source = { source = "cp_w8", rule_id = "35e:cp_w8:class:anarchic_initiate:anarchicinitiatewildsurgebonus", reason = "Complete Psionic p. 18" } },
+  { phase = "class", action = { action = "define_variable", name = "AnarchicInitiateChaoticSurgeActive", expression = "if(ClassLevel_anarchic_20initiate>=1,1,0)" }, source = { source = "cp_w8", rule_id = "35e:cp_w8:class:anarchic_initiate:anarchicinitiatechaoticsurgeactive", reason = "Complete Psionic p. 18" } },
+  { phase = "class", action = { action = "define_variable", name = "AnarchicInitiateChaoticBreachMinor", expression = "if(ClassLevel_anarchic_20initiate>=4,1,0)" }, source = { source = "cp_w8", rule_id = "35e:cp_w8:class:anarchic_initiate:anarchicinitiatechaoticbreachminor", reason = "Complete Psionic p. 18" } },
+  { phase = "class", action = { action = "define_variable", name = "AnarchicInitiatePostponeEnervation", expression = "if(ClassLevel_anarchic_20initiate>=6,1,0)" }, source = { source = "cp_w8", rule_id = "35e:cp_w8:class:anarchic_initiate:anarchicinitiatepostponeenervation", reason = "Complete Psionic p. 18" } },
+  { phase = "class", action = { action = "define_variable", name = "AnarchicInitiateChaoticBreachComplete", expression = "if(ClassLevel_anarchic_20initiate>=10,1,0)" }, source = { source = "cp_w8", rule_id = "35e:cp_w8:class:anarchic_initiate:anarchicinitiatechaoticbreachcomplete", reason = "Complete Psionic p. 18" } },
+]
+advancement = [
+  { level = 1, scope = "psionic" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 9, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Anarchic Initiate 1: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 1: AnarchicInitiateWildSurgeBonus = if(1>=7,2,if(1>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(1>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(1>=4,1,0); AnarchicInitiatePostponeEnervation = if(1>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 2, name = "Anarchic Initiate 2: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 2: AnarchicInitiateWildSurgeBonus = if(2>=7,2,if(2>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(2>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(2>=4,1,0); AnarchicInitiatePostponeEnervation = if(2>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 3, name = "Anarchic Initiate 3: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 3: AnarchicInitiateWildSurgeBonus = if(3>=7,2,if(3>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(3>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(3>=4,1,0); AnarchicInitiatePostponeEnervation = if(3>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 4, name = "Anarchic Initiate 4: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 4: AnarchicInitiateWildSurgeBonus = if(4>=7,2,if(4>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(4>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(4>=4,1,0); AnarchicInitiatePostponeEnervation = if(4>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 5, name = "Anarchic Initiate 5: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 5: AnarchicInitiateWildSurgeBonus = if(5>=7,2,if(5>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(5>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(5>=4,1,0); AnarchicInitiatePostponeEnervation = if(5>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 6, name = "Anarchic Initiate 6: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 6: AnarchicInitiateWildSurgeBonus = if(6>=7,2,if(6>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(6>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(6>=4,1,0); AnarchicInitiatePostponeEnervation = if(6>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 7, name = "Anarchic Initiate 7: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 7: AnarchicInitiateWildSurgeBonus = if(7>=7,2,if(7>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(7>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(7>=4,1,0); AnarchicInitiatePostponeEnervation = if(7>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 8, name = "Anarchic Initiate 8: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 8: AnarchicInitiateWildSurgeBonus = if(8>=7,2,if(8>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(8>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(8>=4,1,0); AnarchicInitiatePostponeEnervation = if(8>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 9, name = "Anarchic Initiate 9: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 9: AnarchicInitiateWildSurgeBonus = if(9>=7,2,if(9>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(9>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(9>=4,1,0); AnarchicInitiatePostponeEnervation = if(9>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+  { level = 10, name = "Anarchic Initiate 10: Anarchic Initiate Wild Surge Bonus, Anarchic Initiate Chaotic Surge Active, Anarchic Initiate Chaotic Breach Minor, Anarchic Initiate Postpone Enervation, Anarchic Initiate Chaotic Breach Complete / +1 psionic", summary = "Complete Psionic p. 18, level 10: AnarchicInitiateWildSurgeBonus = if(10>=7,2,if(10>=3,1,0)); AnarchicInitiateChaoticSurgeActive = if(10>=1,1,0); AnarchicInitiateChaoticBreachMinor = if(10>=4,1,0); AnarchicInitiatePostponeEnervation = if(10>=6,1,0); AnarchicInitiateChaoticBreachComplete = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Surge results, psychic enervation timing, breach placement and planar effects require explicit rolls and encounter context." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 8, feat = "Postpone Enervation" },
+]
+feature_values = [
+  { at_level = 2, name = "Anarchic Grace", values = { miss_chance_percent = "20", duration_rounds = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CPsi p.18" } },
+  { at_level = 3, name = "Wild Surge", values = { bonus = "1 + if(CLASSLEVEL>=7,1,0)" }, classification = { kind = "supernatural", source = "CPsi p.18" } },
+  { at_level = 4, name = "Clarity of Confusion", values = { save_bonus = "2" }, classification = { kind = "supernatural", source = "CPsi p.19" } },
+  { at_level = 6, name = "Chaotic Breach (Minor)", values = { radius_feet = "20", duration_rounds = "CLASSLEVEL" }, daily_uses = "CLASSLEVEL", classification = { kind = "supernatural", source = "CPsi p.19" } },
+  { at_level = 10, name = "Chaotic Breach (Complete)", values = { portal_radius_feet = "10", spread_radius_feet = "50" }, daily_uses = "1", classification = { kind = "supernatural", source = "CPsi p.19" } },
+  { at_level = 1, name = "AnarchicInitiateWildSurgeBonus", values = { value = "if(CLASSLEVEL>=7,2,if(CLASSLEVEL>=3,1,0))" } },
+  { at_level = 1, name = "AnarchicInitiateChaoticSurgeActive", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "AnarchicInitiateChaoticBreachMinor", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "AnarchicInitiatePostponeEnervation", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+  { at_level = 1, name = "AnarchicInitiateChaoticBreachComplete", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Ebon Saint"
+name = "Ebon Saint"
+zh_name = "乌檀圣徒"
+description = "5-level covert psionic infiltrator advancing psionic manifesting (4/5) with studied Dire Strikes, Dire Augments (Thought Theft, Mind Interrogation, Steal Form, Disappear from the Mind), Shadowfriend, and Sneak Attack."
+kind = "prestige"
+psionic = true
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Disguise",
+  "Escape Artist",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Move Silently",
+  "Psicraft",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 22
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }, { name = "Disguise", is_type = false, min_ranks = 8 }, { name = "Hide", is_type = false, min_ranks = 8 }, { name = "Move Silently", is_type = false, min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Feint" }], excluded = [], min_count = 1 } },
+  { any = [
+    { variable = { name = "SneakAttackDice", min = 1 } },
+    { variable = { name = "PsionicSneakAttackDice", min = 1 } },
+    { special_ability = { prefixes = ["Sneak Attack", "Psionic Sneak Attack"], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Dire Strike", summary = "Study a conscious target 1 round and land a sneak attack within 3 rounds to gain +CL attack and +max(1, floor(CL/2)) dodge AC against that foe for the encounter, enabling Dire Augments (Ex)." },
+  { level = 1, name = "Dire Augments", summary = "Swift action (3 + CL uses/day; max PP spent <= character level): apply dire augments to a Dire Strike (combine 2 augments at 3rd level, 3 augments at 5th level)." },
+  { level = 1, name = "Shadowfriend", summary = "While psionically focused, gain enhancement bonus = Ebon Saint level on Hide and Move Silently checks (Ex)." },
+  { level = 2, name = "Powers Known (+1 Existing Manifesting Class)", summary = "Advances power points/day, manifester level, and powers known in an existing psionic class at levels 2, 3, 4, and 5." },
+  { level = 2, name = "Thought Theft (Dire Augment)", summary = "Spend 3 PP on a Dire Strike (Will DC 10 + 1/2 character level + Int mod + 1/2 extra PP): learn general awareness of traps, enemies, and hazards within 50 ft. known to the victim (Su)." },
+  { level = 3, name = "Mind Interrogation (Dire Augment) & Sneak Attack +1d6", summary = "Spend 4 PP on a damaging Dire Strike to learn the answer to 1 mental question known by the victim (Su); gain +1d6 Sneak Attack or Psionic Sneak Attack (Ex)." },
+  { level = 4, name = "Steal Form (Dire Augment)", summary = "Spend 5 PP on a Dire Strike to assume the victim's form as Alter Self (full-round action, up to 50 min total over 24 hours; store up to 5 forms/day) (Su)." },
+  { level = 5, name = "Disappear from the Mind (Dire Augment)", summary = "Spend 5 PP on a nonlethal Dire Strike (Will DC 10 + 1/2 character level + Int mod): erase presence as Cloud Mind and, after breaking line of sight within 1 round for 1 minute, erase the victim's memory of the encounter (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Dire Strike", values = { attack_bonus = "CLASSLEVEL", dodge_ac = "max(1, floor(CLASSLEVEL/2))" }, classification = { kind = "extraordinary", source = "CPsi p.23" } },
+  { at_level = 1, name = "Dire Augments", values = { max_simultaneous = "1 + if(CLASSLEVEL>=3,1,0) + if(CLASSLEVEL>=5,1,0)" }, daily_uses = "3 + CLASSLEVEL", classification = { kind = "supernatural", source = "CPsi p.23" } },
+  { at_level = 1, name = "Shadowfriend", values = { stealth_bonus = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "CPsi p.23" } },
+]
+
+[[classes]]
+id = "Ectopic Adept"
+name = "Ectopic Adept"
+zh_name = "星质行家"
+description = "5-level astral construct sculptor advancing psionic manifesting (4/5) with +2d6 construct temporary hp, 2 bonus Ectopic Form feats, standard-action Rapid Creation, and simultaneous Double Creation."
+kind = "prestige"
+psionic = true
+hit_die = 4
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Craft (Sculpting)", "Disguise", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Psionics)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Psicraft", "Use Psionic Device", "Autohypnosis", "TYPE.Craft", "TYPE.Profession"]
+page = 26
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Psicraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectopic Form" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "psionic" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "EctopicAdeptResilientCreationHPBonus", expression = "if(ClassLevel_ectopic_20adept>=1,5,0)" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:class:ectopic_adept:ectopicadeptresilientcreationhpbonus", reason = "Complete Psionic p. 52" } },
+  { phase = "class", action = { action = "define_variable", name = "EctopicAdeptBonusEctopicForms", expression = "if(ClassLevel_ectopic_20adept>=4,2,if(ClassLevel_ectopic_20adept>=2,1,0))" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:class:ectopic_adept:ectopicadeptbonusectopicforms", reason = "Complete Psionic p. 52" } },
+  { phase = "class", action = { action = "define_variable", name = "EctopicAdeptDoubleCreationDailyUses", expression = "if(ClassLevel_ectopic_20adept>=5,2,if(ClassLevel_ectopic_20adept>=3,1,0))" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:class:ectopic_adept:ectopicadeptdoublecreationdailyuses", reason = "Complete Psionic p. 52" } },
+  { phase = "class", action = { action = "define_variable", name = "EctopicAdeptRapidCreationFullRoundActive", expression = "if(ClassLevel_ectopic_20adept>=5,1,0)" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:class:ectopic_adept:ectopicadeptrapidcreationfullroundactive", reason = "Complete Psionic p. 52" } },
+]
+feat_pools = [
+  { id = "EctopicAdeptBonusFeat", name = "Ectopic Adept Bonus Feat", levels = [2, 4], allowed_types = ["Ectopic Form"], allowed_feats = ["Ectopic Form"] },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Ectopic Adept 1: Ectopic Adept Resilient Creation HPBonus, Ectopic Adept Bonus Ectopic Forms, Ectopic Adept Double Creation Daily Uses, Ectopic Adept Rapid Creation Full Round Active", summary = "Complete Psionic p. 52, level 1: EctopicAdeptResilientCreationHPBonus = if(1>=1,5,0); EctopicAdeptBonusEctopicForms = if(1>=4,2,if(1>=2,1,0)); EctopicAdeptDoubleCreationDailyUses = if(1>=5,2,if(1>=3,1,0)); EctopicAdeptRapidCreationFullRoundActive = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ectopic form selection, construct identity, bonus HP, simultaneous creation costs and rapid-creation actions require explicit power, menu and encounter evidence." },
+  { level = 2, name = "Ectopic Adept 2: Ectopic Adept Resilient Creation HPBonus, Ectopic Adept Bonus Ectopic Forms, Ectopic Adept Double Creation Daily Uses, Ectopic Adept Rapid Creation Full Round Active / +1 psionic", summary = "Complete Psionic p. 52, level 2: EctopicAdeptResilientCreationHPBonus = if(2>=1,5,0); EctopicAdeptBonusEctopicForms = if(2>=4,2,if(2>=2,1,0)); EctopicAdeptDoubleCreationDailyUses = if(2>=5,2,if(2>=3,1,0)); EctopicAdeptRapidCreationFullRoundActive = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ectopic form selection, construct identity, bonus HP, simultaneous creation costs and rapid-creation actions require explicit power, menu and encounter evidence." },
+  { level = 3, name = "Ectopic Adept 3: Ectopic Adept Resilient Creation HPBonus, Ectopic Adept Bonus Ectopic Forms, Ectopic Adept Double Creation Daily Uses, Ectopic Adept Rapid Creation Full Round Active / +1 psionic", summary = "Complete Psionic p. 52, level 3: EctopicAdeptResilientCreationHPBonus = if(3>=1,5,0); EctopicAdeptBonusEctopicForms = if(3>=4,2,if(3>=2,1,0)); EctopicAdeptDoubleCreationDailyUses = if(3>=5,2,if(3>=3,1,0)); EctopicAdeptRapidCreationFullRoundActive = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ectopic form selection, construct identity, bonus HP, simultaneous creation costs and rapid-creation actions require explicit power, menu and encounter evidence." },
+  { level = 4, name = "Ectopic Adept 4: Ectopic Adept Resilient Creation HPBonus, Ectopic Adept Bonus Ectopic Forms, Ectopic Adept Double Creation Daily Uses, Ectopic Adept Rapid Creation Full Round Active / +1 psionic", summary = "Complete Psionic p. 52, level 4: EctopicAdeptResilientCreationHPBonus = if(4>=1,5,0); EctopicAdeptBonusEctopicForms = if(4>=4,2,if(4>=2,1,0)); EctopicAdeptDoubleCreationDailyUses = if(4>=5,2,if(4>=3,1,0)); EctopicAdeptRapidCreationFullRoundActive = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ectopic form selection, construct identity, bonus HP, simultaneous creation costs and rapid-creation actions require explicit power, menu and encounter evidence." },
+  { level = 5, name = "Ectopic Adept 5: Ectopic Adept Resilient Creation HPBonus, Ectopic Adept Bonus Ectopic Forms, Ectopic Adept Double Creation Daily Uses, Ectopic Adept Rapid Creation Full Round Active / +1 psionic", summary = "Complete Psionic p. 52, level 5: EctopicAdeptResilientCreationHPBonus = if(5>=1,5,0); EctopicAdeptBonusEctopicForms = if(5>=4,2,if(5>=2,1,0)); EctopicAdeptDoubleCreationDailyUses = if(5>=5,2,if(5>=3,1,0)); EctopicAdeptRapidCreationFullRoundActive = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ectopic form selection, construct identity, bonus HP, simultaneous creation costs and rapid-creation actions require explicit power, menu and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Resilient Construct", values = { temp_hp_dice = "2d6" }, classification = { kind = "supernatural", source = "CPsi p.27" } },
+  { at_level = 3, name = "Rapid Creation", values = { action = "standard" }, daily_uses = "CLASSLEVEL", classification = { kind = "extraordinary", source = "CPsi p.27" } },
+  { at_level = 5, name = "Double Creation", values = { max_constructs = "2" }, daily_uses = "1", classification = { kind = "supernatural", source = "CPsi p.27" } },
+  { at_level = 1, name = "EctopicAdeptResilientCreationHPBonus", values = { value = "if(CLASSLEVEL>=1,5,0)" } },
+  { at_level = 1, name = "EctopicAdeptBonusEctopicForms", values = { value = "if(CLASSLEVEL>=4,2,if(CLASSLEVEL>=2,1,0))" } },
+  { at_level = 1, name = "EctopicAdeptDoubleCreationDailyUses", values = { value = "if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=3,1,0))" } },
+  { at_level = 1, name = "EctopicAdeptRapidCreationFullRoundActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Flayerspawn Psychic"
+name = "Flayerspawn Psychic"
+zh_name = "夺心裔灵能者"
+description = "10-level illithid-blooded telepath advancing psionic manifesting (6/10) while gaining 3 bonus Illithid Heritage feats and expanding Illithid Blast up to 6/day in a 60-ft. cone stunning for 3d4 rounds."
+kind = "prestige"
+psionic = true
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Disguise", "Hide", "Intimidate", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Psionics)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Psicraft", "Sense Motive", "Spot", "Use Psionic Device", "Autohypnosis"]
+page = 30
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Psionics)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Heritage" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "psionic" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FlayerspawnPsychicIllithidBonusFeats", expression = "floor((ClassLevel_flayerspawn_20psychic+2)/3)" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:class:flayerspawn_psychic:flayerspawnpsychicillithidbonusfeats", reason = "Complete Psionic p. 58" } },
+  { phase = "class", action = { action = "define_variable", name = "FlayerspawnPsychicIllithidBlastBonusUses", expression = "floor(ClassLevel_flayerspawn_20psychic/3)" }, source = { source = "cp_w13", rule_id = "35e:cp_w13:class:flayerspawn_psychic:flayerspawnpsychicillithidblastbonususes", reason = "Complete Psionic p. 58" } },
+]
+feat_pools = [
+  { id = "FlayerspawnIllithidFeat", name = "Flayerspawn Illithid Feat", levels = [2, 4, 8], allowed_types = ["Illithid Heritage"] },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+  { level = 7, scope = "psionic" },
+  { level = 8, scope = "psionic" },
+  { level = 10, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Flayerspawn Psychic 1: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses", summary = "Complete Psionic p. 58, level 1: FlayerspawnPsychicIllithidBonusFeats = floor((1+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(1/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 2, name = "Flayerspawn Psychic 2: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses / +1 psionic", summary = "Complete Psionic p. 58, level 2: FlayerspawnPsychicIllithidBonusFeats = floor((2+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(2/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 3, name = "Flayerspawn Psychic 3: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses", summary = "Complete Psionic p. 58, level 3: FlayerspawnPsychicIllithidBonusFeats = floor((3+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(3/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 4, name = "Flayerspawn Psychic 4: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses / +1 psionic", summary = "Complete Psionic p. 58, level 4: FlayerspawnPsychicIllithidBonusFeats = floor((4+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(4/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 5, name = "Flayerspawn Psychic 5: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses / +1 psionic", summary = "Complete Psionic p. 58, level 5: FlayerspawnPsychicIllithidBonusFeats = floor((5+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(5/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 6, name = "Flayerspawn Psychic 6: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses", summary = "Complete Psionic p. 58, level 6: FlayerspawnPsychicIllithidBonusFeats = floor((6+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(6/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 7, name = "Flayerspawn Psychic 7: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses / +1 psionic", summary = "Complete Psionic p. 58, level 7: FlayerspawnPsychicIllithidBonusFeats = floor((7+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(7/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 8, name = "Flayerspawn Psychic 8: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses / +1 psionic", summary = "Complete Psionic p. 58, level 8: FlayerspawnPsychicIllithidBonusFeats = floor((8+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(8/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 9, name = "Flayerspawn Psychic 9: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses", summary = "Complete Psionic p. 58, level 9: FlayerspawnPsychicIllithidBonusFeats = floor((9+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(9/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+  { level = 10, name = "Flayerspawn Psychic 10: Flayerspawn Psychic Illithid Bonus Feats, Flayerspawn Psychic Illithid Blast Bonus Uses / +1 psionic", summary = "Complete Psionic p. 58, level 10: FlayerspawnPsychicIllithidBonusFeats = floor((10+2)/3); FlayerspawnPsychicIllithidBlastBonusUses = floor(10/3).", qualification = "partial", execution = "partial", note = "Boundary: Bonus illithid selections, blast use expenditure, illithid lineage and actual mind-blast targets require explicit character choices and encounter resolution." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Illithid Blast" },
+]
+feature_values = [
+  { at_level = 1, name = "Illithid Blast", values = { cone_feet = "15 + if(CLASSLEVEL>=6,15,0) + if(CLASSLEVEL>=10,30,0)", stun_dice_d4 = "1 + if(CLASSLEVEL>=6,1,0) + if(CLASSLEVEL>=10,1,0)" }, daily_uses = "1 + floor((CLASSLEVEL-1)/2)", classification = { kind = "supernatural", source = "CPsi p.30" } },
+  { at_level = 1, name = "FlayerspawnPsychicIllithidBonusFeats", values = { value = "floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "FlayerspawnPsychicIllithidBlastBonusUses", values = { value = "floor(CLASSLEVEL/3)" } },
+]
+
+[[classes]]
+id = "Illumine Soul"
+name = "Illumine Soul"
+zh_name = "辉魂剑士"
+description = "5-level non-evil Soulknife prestige class linking the mind blade to the Positive Energy Plane to strike undead with Psychic Strike (+2d8), add Undead Bane, fire Positive Energy Rays, and trigger emergency Positive Energy Healing."
+kind = "prestige"
+psionic = true
+hit_die = 10
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Psionics)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Spot",
+  "Tumble",
+]
+page = 33
+requirements = [
+  { not = { alignment = { allowed = ["LE", "NE", "CE"] } } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Psionics)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Psychic Strike"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Improved Mind Blade", summary = "Illumine Soul levels stack with Soulknife levels for Mind Blade enhancement bonus and Mind Blade Enhancement special abilities, adding Ghost Touch to the selectable list (Ex)." },
+  { level = 1, name = "Positive Energy Conduit & Psychic Strike +1d8", summary = "Psychic Strike is charged with positive energy and deals full damage to mindless and intelligent undead; Psychic Strike damage increases by +1d8 (Su)." },
+  { level = 2, name = "Positive Energy Ray & Death Ward", summary = "Standard action (CL/day, 60-ft. ranged touch): deal 2d6/CL positive energy damage to an undead target (Ps). Also expend psionic focus for 1 minute of immunity to death effects, energy drain, and negative energy (Ps)." },
+  { level = 3, name = "Undead Mind Bane", summary = "Mind blade permanently gains the Undead Bane weapon special ability (+2 effective enhancement and +2d6 damage vs. undead) on top of other enhancements (Su)." },
+  { level = 4, name = "Positive Energy Healing 1/day & Psychic Strike +2d8", summary = "Once per 24 hours when reduced to <=0 hp, automatically heal 5d8+5 hp (preventing death if restored to -9 hp or higher) (Su); Psychic Strike increases by a second +1d8 (+2d8 total)." },
+  { level = 5, name = "Positive Energy Flare", summary = "Standard action + expend psionic focus: 30-ft.-radius burst deals 2d6/CL positive energy damage to all undead (Will DC 10 + CL + Cha mod half) (Ps)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Psychic Strike", values = { extra_dice_d8 = "1 + if(CLASSLEVEL>=4,1,0)" }, classification = { kind = "supernatural", source = "CPsi p.33" } },
+  { at_level = 2, name = "Positive Energy Ray", values = { range_feet = "60", dice_d6 = "2 * CLASSLEVEL" }, daily_uses = "CLASSLEVEL", classification = { kind = "psi_like", source = "CPsi p.33" } },
+  { at_level = 4, name = "Positive Energy Healing", values = { heal = "5d8+5" }, daily_uses = "1", classification = { kind = "supernatural", source = "CPsi p.33" } },
+  { at_level = 5, name = "Positive Energy Flare", values = { radius_feet = "30", dice_d6 = "2 * CLASSLEVEL" }, classification = { kind = "psi_like", source = "CPsi p.33" } },
+]
+
+[[classes]]
+id = "Soulbow"
+name = "Soulbow"
+zh_name = "魂弓手"
+description = "10-level ranged Soulknife specialist projecting Wisdom-fueled semisolid Mind Arrows (110-ft. range increment, +1/+2 enhancement, +1 to +3 weapon abilities), 5 bonus archery feats, Close Combat Shot, and Phase Arrow."
+kind = "prestige"
+psionic = true
+hit_die = 10
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Autohypnosis", "Climb", "Concentration", "Craft", "Hide", "Jump", "Knowledge (Psionics)", "Listen", "Move Silently", "Profession", "Spot", "Tumble", "TYPE.Craft", "TYPE.Profession"]
+page = 36
+requirements = [
+  { skill_ranks = { specs = [{ name = "Autohypnosis", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MindArrowEnhancement", expression = "1+floor(ClassLevel_soulbow/3)" }, source = { source = "cpsi_w4", rule_id = "35e:cpsi_w4:class:soulbow:mindarrowenhancement", reason = "MindArrowEnhancement" } },
+  { phase = "class", action = { action = "define_variable", name = "MindArrowWisToDamage", expression = "1" }, source = { source = "cpsi_w4", rule_id = "35e:cpsi_w4:class:soulbow:mindarrowwistodamage", reason = "MindArrowWisToDamage" } },
+  { phase = "class", action = { action = "define_variable", name = "PhaseArrowActive", expression = "if(ClassLevel_soulbow>=10,1,0)" }, source = { source = "cpsi_w4", rule_id = "35e:cpsi_w4:class:soulbow:phasearrowactive", reason = "PhaseArrowActive" } },
+]
+feat_pools = [
+  { id = "SoulbowBonusFeat", name = "Soulbow Bonus Feat", levels = [1, 3, 5, 7, 9], allowed_types = [], allowed_feats = ["Far Shot", "Precise Shot", "Psionic Shot", "Greater Psionic Shot", "Fell Shot", "Rapid Shot", "Manyshot", "Greater Manyshot", "Shot on the Run", "Improved Precise Shot", "Mounted Archery"] },
+]
+features = [
+  { level = 1, name = "Mind Arrow, Bonus Feat", summary = "Complete Psionic, Soulbow p. 60. Level 1: Mind Arrow, Bonus Feat; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 2, name = "Mind Arrow Enhancement", summary = "Complete Psionic, Soulbow p. 60. Level 2: Mind Arrow Enhancement; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 3, name = "Close Combat Shot, Mind Arrow +2", summary = "Complete Psionic, Soulbow p. 60. Level 3: Close Combat Shot, Mind Arrow +2; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 4, name = "Bonus Feat", summary = "Complete Psionic, Soulbow p. 60. Level 4: Bonus Feat; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 5, name = "Mind Arrow Enhancement", summary = "Complete Psionic, Soulbow p. 60. Level 5: Mind Arrow Enhancement; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 6, name = "Mind Arrow +3", summary = "Complete Psionic, Soulbow p. 60. Level 6: Mind Arrow +3; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 7, name = "Bonus Feat", summary = "Complete Psionic, Soulbow p. 60. Level 7: Bonus Feat; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 8, name = "Mind Arrow Enhancement", summary = "Complete Psionic, Soulbow p. 60. Level 8: Mind Arrow Enhancement; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 9, name = "Mind Arrow +4", summary = "Complete Psionic, Soulbow p. 60. Level 9: Mind Arrow +4; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+  { level = 10, name = "Phase Arrow, Bonus Feat", summary = "Complete Psionic, Soulbow p. 60. Level 10: Phase Arrow, Bonus Feat; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Mind Blade entry and target-dependent mind-arrow interactions require explicit adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Mind Arrow", values = { enhancement = "if(CLASSLEVEL>=3,1,0) + if(CLASSLEVEL>=7,1,0)" }, classification = { kind = "supernatural", source = "CPsi p.36" } },
+  { at_level = 2, name = "Mind Arrow Enhancement", values = { special_ability_plus = "floor((CLASSLEVEL+2)/4)" }, classification = { kind = "supernatural", source = "CPsi p.37" } },
+  { at_level = 1, name = "MindArrowEnhancement", values = { value = "1+floor(CLASSLEVEL/3)" } },
+  { at_level = 1, name = "MindArrowWisToDamage", values = { value = "1" } },
+  { at_level = 1, name = "PhaseArrowActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Storm Disciple"
+name = "Storm Disciple"
+zh_name = "风暴门徒"
+description = "5-level full-BAB chaotic tempest warrior-manifester advancing psionic manifesting (3/5) with an always-on Shocking Aura (5–15 ft.), Electricity Resistance (5/15), Stormwalker, and Thunderblade."
+kind = "prestige"
+psionic = true
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "Psicraft",
+  "Sense Motive",
+]
+page = 40
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Shocking Aura (5 ft.)", summary = "Continuous 5-ft. aura (entry also requires Energy or Natural World mantle): you and allies within range deal +1 electricity damage on weapon damage rolls (Ex)." },
+  { level = 2, name = "Manifesting & Resistance to Electricity 5", summary = "Advances manifesting in an existing psionic class at levels 2, 3, and 4; gain electricity resistance 5 (Ex)." },
+  { level = 3, name = "Shocking Aura (10 ft.) & Stormwalker", summary = "Shocking Aura expands to 10 ft.; you and your mount move at normal speed unaffected by natural/magical/psionic winds, precipitation, waves, thunder, or natural lightning (Ex)." },
+  { level = 4, name = "Resistance to Electricity 15", summary = "Electricity resistance increases to 15 (Ex)." },
+  { level = 5, name = "Shocking Aura (15 ft.) & Thunderblade", summary = "Shocking Aura expands to 15 ft.; any wielded melee weapon gains the Thundering special ability (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Shocking Aura", values = { radius_feet = "5 * floor((CLASSLEVEL+1)/2)", bonus_electricity = "1" }, classification = { kind = "extraordinary", source = "CPsi p.40" } },
+  { at_level = 2, name = "Resistance to Electricity", values = { resistance = "if(CLASSLEVEL>=4, 15, 5)" }, classification = { kind = "extraordinary", source = "CPsi p.40" } },
+]
+
+[[classes]]
+id = "Zerth Cenobite"
+name = "Zerth Cenobite"
+zh_name = "泽斯修道士"
+description = "10-level temporal psionic monk advancing Monk unarmed damage, AC, and speed alongside Wisdom-based Psychic Warrior manifesting (1st–4th level) and time-stream mastery (Temporal Distillation, Backslip, Timeless Step, Temporal Strike, Timeless Body)."
+kind = "prestige"
+psionic = true
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Concentration",
+  "Craft",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Psionics)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Psicraft",
+  "Sense Motive",
+  "Spot",
+  "Tumble",
+]
+page = 43
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { special_ability = { prefixes = ["Still Mind"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Power Points/Day & Powers Known", summary = "Wis-based psionic manifesting from the Psychic Warrior power list (entry requires PP reserve >= 2; base PP 1 at 1st to 27 at 10th; 1 power known/level up to 10 at 10th; max power level 1st at 1st, 2nd at 4th, 3rd at 7th, 4th at 10th)." },
+  { level = 1, name = "Monk Abilities", summary = "Zerth Cenobite levels stack with Monk levels for unarmed strike damage, unarmored AC bonus, and unarmored speed bonus; may freely multiclass back into Monk." },
+  { level = 1, name = "Temporal Distillation (Move Action) 1/day", summary = "Once per day gain 1 extra move action on your turn (Su)." },
+  { level = 2, name = "Backslip 1/day", summary = "Immediate action 1/day: reroll one roll you just made before success/failure is declared; must keep the reroll (Ps)." },
+  { level = 3, name = "Timeless Step 1/day", summary = "Standard action 1/day: vanish into the future for up to Wis mod rounds, reappearing in the closest unoccupied space with no time elapsed for you (Ps)." },
+  { level = 4, name = "Precognition 1/day", summary = "1/day apply +2 insight bonus to an attack roll, damage roll, saving throw, or skill check after rolling before outcome is known (Ps)." },
+  { level = 5, name = "Temporal Distillation (Standard Action)", summary = "Temporal Distillation upgrades to grant 1 extra standard action (or move action) 1/day." },
+  { level = 6, name = "Backslip 2/day", summary = "Backslip usable twice per day." },
+  { level = 7, name = "Precognition 2/day", summary = "Precognition usable twice per day." },
+  { level = 8, name = "Temporal Strike 1/day", summary = "Swift action after hitting with an unarmed strike 1/day: target makes Will save (DC 10 + 1/2 character level + Wis mod) or is hurled 10 rounds into the future (DC 15 Wis check each round on its turn to return early) (Ps)." },
+  { level = 9, name = "Precognitive Surge 1/day", summary = "Immediate action 1/day (declare before roll): gain insight bonus = Monk + Zerth Cenobite levels (max +25) on one attack, opposed check, save, or AC against one attack (Ps)." },
+  { level = 10, name = "Temporal Distillation (Full-Round Action) & Timeless Body 1/day", summary = "Temporal Distillation grants 1 extra full-round action 1/day; Timeless Body (standard action 1/day) renders you invulnerable to all attacks, powers, and helpful/harmful effects until end of your next turn (Ps)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Temporal Distillation", values = { tier = "1 + floor(CLASSLEVEL/5)" }, daily_uses = "1", classification = { kind = "supernatural", source = "CPsi p.43" } },
+  { at_level = 2, name = "Backslip", values = {}, daily_uses = "1 + if(CLASSLEVEL>=6,1,0)", classification = { kind = "psi_like", source = "CPsi p.44" } },
+  { at_level = 3, name = "Timeless Step", values = { max_rounds = "max(WIS,0)" }, daily_uses = "1", classification = { kind = "psi_like", source = "CPsi p.44" } },
+  { at_level = 4, name = "Precognition", values = { insight_bonus = "2" }, daily_uses = "1 + if(CLASSLEVEL>=7,1,0)", classification = { kind = "psi_like", source = "CPsi p.44" } },
+  { at_level = 8, name = "Temporal Strike", values = { rounds_forward = "10" }, daily_uses = "1", classification = { kind = "psi_like", source = "CPsi p.44" } },
+  { at_level = 9, name = "Precognitive Surge", values = {}, daily_uses = "1", classification = { kind = "psi_like", source = "CPsi p.44" } },
+  { at_level = 10, name = "Timeless Body", values = {}, daily_uses = "1", classification = { kind = "psi_like", source = "CPsi p.44" } },
+]
+[classes.magic.psionic]
+ability = "WIS"
+repertoire_mode = "known_list"
+power_points_by_level = { "1" = 1, "2" = 2, "3" = 3, "4" = 5, "5" = 7, "6" = 11, "7" = 15, "8" = 19, "9" = 23, "10" = 27 }
+powers_known_by_level = { "1" = 1, "2" = 2, "3" = 3, "4" = 4, "5" = 5, "6" = 6, "7" = 7, "8" = 8, "9" = 9, "10" = 10 }
+max_power_level_by_level = { "1" = 1, "2" = 1, "3" = 1, "4" = 2, "5" = 2, "6" = 2, "7" = 3, "8" = 3, "9" = 3, "10" = 4 }

@@ -1,0 +1,705 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Scoundrel — Chapter 5: Scoundrel Equipment, Poisons, Magic & Living Items
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Hidden Space Equipment Modifiers (8) — CS p. 108
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "False Bottom"
+name = "False Bottom"
+cost_gp = 50.0
+type_tags = ["HiddenSpace", "Container"]
+item_types = ["HiddenSpace"]
+summary = "Concealed compartment in a hard-based container (Search DC 25 to locate; max capacity 2 size categories smaller than container)."
+page = 108
+
+[[equipment_modifiers]]
+id = "False Hold"
+name = "False Hold"
+cost_gp = 400.0
+type_tags = ["HiddenSpace", "Vessel"]
+item_types = ["HiddenSpace"]
+summary = "Concealed smuggling bay built into a ship or boat (Search DC 25; max capacity 2 size categories smaller than vessel, or 3 sizes smaller if vessel lacks a hold)."
+page = 108
+
+[[equipment_modifiers]]
+id = "False Scabbard Tip"
+name = "False Scabbard Tip"
+cost_gp = 10.0
+type_tags = ["HiddenSpace", "Scabbard"]
+item_types = ["HiddenSpace"]
+summary = "Hollow compartment at the tip of a blade sheath (Search DC 25; max capacity 2 size categories smaller than weapon; +100 gp adds move-action quick-release)."
+page = 108
+
+[[equipment_modifiers]]
+id = "Hidden Flap"
+name = "Hidden Flap"
+cost_gp = 1.0
+type_tags = ["HiddenSpace", "Container"]
+item_types = ["HiddenSpace"]
+summary = "Concealed inner pocket or flap sewn into a backpack, sack, or satchel (Search DC 25; max capacity 2 size categories smaller than bag)."
+page = 108
+
+[[equipment_modifiers]]
+id = "Hollow Book"
+name = "Hollow Book"
+cost_gp = 5.0
+type_tags = ["HiddenSpace", "Book"]
+item_types = ["HiddenSpace"]
+summary = "Glued and hollowed-out tome interior (Search DC 25; max capacity 1 size category smaller than the book)."
+page = 108
+
+[[equipment_modifiers]]
+id = "Hollow Boot Heel"
+name = "Hollow Boot Heel"
+cost_gp = 20.0
+type_tags = ["HiddenSpace", "Boot"]
+item_types = ["HiddenSpace"]
+summary = "Unscrewing compartment inside a boot heel (Search DC 30; max capacity 4 size categories smaller than boot, or Fine for Small/Medium boots)."
+page = 108
+
+[[equipment_modifiers]]
+id = "Inside Pocket"
+name = "Inside Pocket"
+cost_gp = 1.0
+type_tags = ["HiddenSpace", "Clothing"]
+item_types = ["HiddenSpace"]
+summary = "Concealed lining pocket in clothing (max 2 per garment; Search DC 20 or Sleight of Hand +5 circumstance; max capacity 2 size categories smaller than garment)."
+page = 108
+
+[[equipment_modifiers]]
+id = "Lead Lining"
+name = "Lead Lining"
+cost_gp = 10.0
+type_tags = ["HiddenSpace", "Container"]
+item_types = ["LeadLined"]
+summary = "Thin lead sheet or lead-threaded lining built into a hidden space at creation (+10% item weight), blocking Detect Magic and similar divinations."
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 2: Surprise Weapons — Bayonets & Hidden Blades (9) — CS pp. 109–110
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bow Blade"
+name = "Bow Blade"
+cost_gp = 4.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Finesseable", "SurpriseWeapon", "Bayonet"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Punching Dagger"
+material = "Steel"
+summary = "Blade affixed to a bow riser; functions as a punching dagger with a -2 surprise-weapon penalty on melee attack rolls."
+page = 109
+
+[[equipment]]
+id = "Crossbow Bayonet, Knife"
+name = "Crossbow Bayonet, Knife"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "SurpriseWeapon", "Bayonet"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+material = "Steel"
+summary = "Knife bayonet mounted under a light or heavy crossbow; functions as a shortspear (can set against a charge, cannot be thrown; -2 surprise-weapon attack penalty)."
+page = 109
+
+[[equipment]]
+id = "Crossbow Bayonet, Sword"
+name = "Crossbow Bayonet, Sword"
+cost_gp = 4.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "SurpriseWeapon", "Bayonet"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Spear"
+material = "Steel"
+summary = "Sword bayonet mounted under a light or heavy crossbow; functions as a two-handed spear (can set against a charge, cannot be thrown; -2 surprise-weapon attack penalty)."
+page = 109
+
+[[equipment]]
+id = "Hand Crossbow Blade"
+name = "Hand Crossbow Blade"
+cost_gp = 4.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Slashing", "Finesseable", "SurpriseWeapon", "Bayonet"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Short blade mounted to the front of a hand crossbow; functions as a dagger with a -2 surprise-weapon penalty on melee attack rolls."
+page = 109
+
+[[equipment]]
+id = "Boot Blade"
+name = "Boot Blade"
+cost_gp = 4.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Slashing", "Finesseable", "SurpriseWeapon", "HiddenBlade"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Sole-concealed blade (+2 Sleight of Hand to hide; move action to extend; functions as a dagger at -2 attack; halves land speed while extended; unaware foe is flat-footed on first strike)."
+page = 110
+
+[[equipment]]
+id = "Elbow Blade"
+name = "Elbow Blade"
+cost_gp = 4.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Finesseable", "SurpriseWeapon", "HiddenBlade"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Punching Dagger"
+material = "Steel"
+summary = "Bracer-concealed rear blade (+2 Sleight of Hand to hide; move action to extend; functions as a punching dagger at -2 attack; unaware foe is flat-footed on first strike)."
+page = 110
+
+[[equipment]]
+id = "Instrument Blade"
+name = "Instrument Blade"
+cost_gp = 10.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Slashing", "Finesseable", "SurpriseWeapon", "HiddenBlade"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Spring blade concealed inside a stringed or wind instrument (+2 Sleight of Hand to hide; move action to extend; functions as a dagger at -2 attack; unaware foe is flat-footed on first strike)."
+page = 110
+
+[[equipment]]
+id = "Knee Blade"
+name = "Knee Blade"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable", "SurpriseWeapon", "HiddenBlade"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "Greave-mounted extending blade (+2 Sleight of Hand to hide; move action to extend; functions as a short sword at -2 attack; unaware foe is flat-footed on first strike)."
+page = 110
+
+[[equipment]]
+id = "Sleeve Blade"
+name = "Sleeve Blade"
+cost_gp = 4.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing", "Slashing", "Finesseable", "SurpriseWeapon", "HiddenBlade"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Forearm-strapped spring blade (+2 Sleight of Hand to hide; move action to extend; functions as a dagger at -2 attack; unaware foe is flat-footed on first strike)."
+page = 110
+
+# ------------------------------------------------------------------------------
+# Section 3: Tools & Alchemical Gear (12) — CS p. 34 & pp. 110–111
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Combat Trapsmith's Kit"
+name = "Combat Trapsmith's Kit"
+cost_gp = 100.0
+weight_lb = 10.0
+type_tags = ["Tools", "Goods", "Consumable"]
+slot = "none"
+summary = "Specialized tools and raw components sufficient for a Combat Trapsmith to set 10 battlefield combat traps."
+page = 34
+
+[[equipment]]
+id = "Clearwater Tablets"
+name = "Clearwater Tablets"
+cost_gp = 1.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Tar-scented alchemical pellet (Craft [alchemy] DC 15) that purifies 1 gallon of nonmagical water of mundane disease, poison, and toxins."
+page = 110
+
+[[equipment]]
+id = "Daystrider Capsule"
+name = "Daystrider Capsule"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical capsule (Craft [alchemy] DC 20) allowing a humanoid to walk 10 hours instead of 8 hours before making forced-march Constitution checks (max 1/24 hours)."
+page = 110
+
+[[equipment]]
+id = "Endurance Elixir"
+name = "Endurance Elixir"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical draught (Craft [alchemy] DC 20) granting +4 alchemical bonus on ability checks, skill checks, and saves against natural hot or cold weather extremes for 12 hours."
+page = 110
+
+[[equipment]]
+id = "Ferrous Aqua"
+name = "Ferrous Aqua"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable", "Splash"]
+slot = "none"
+summary = "Glass pellet (Craft [alchemy] DC 20; 5-ft. ranged touch or sling bullet) dealing 1d6 damage and sickening for 1 round (Fort DC 12 negates sickening) against creatures with DR/cold iron."
+page = 110
+
+[[equipment]]
+id = "Forger's Paper"
+name = "Forger's Paper"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Single-use alchemical sheet (Craft [alchemy] DC 20) that turns transparent for 1 hour when warmed, granting +2 alchemical bonus on Forgery checks."
+page = 110
+
+[[equipment]]
+id = "Liquid Sunlight"
+name = "Liquid Sunlight"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable", "Splash"]
+slot = "none"
+summary = "Torch-bright glass pellet (Craft [alchemy] DC 25; 5-ft. ranged touch or sling bullet) that dazzles light-sensitive creatures for 1 round and deals 1d6 damage to vampires and daylight-vulnerable foes."
+page = 110
+
+[[equipment]]
+id = "Nerv"
+name = "Nerv"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical syrup (Craft [alchemy] DC 20) granting a +2 alchemical bonus on saving throws against fear effects for 1 hour."
+page = 110
+
+[[equipment]]
+id = "Powdered Silver"
+name = "Powdered Silver"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable", "Splash"]
+slot = "none"
+summary = "Glass pellet (Craft [alchemy] DC 20; 5-ft. ranged touch or sling bullet) dealing 1d6 damage and sickening for 1 round (Fort DC 12 negates sickening) against creatures with DR/silver."
+page = 110
+
+[[equipment]]
+id = "Rust Cube"
+name = "Rust Cube"
+cost_gp = 30.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Rusted iron cube (Craft [alchemy] DC 25; 5-ft. ranged attack or sling stone) dealing 1d6 damage ignoring hardness to metal objects/creatures, plus 1d6/round for 2 rounds unless wiped off (move action)."
+page = 111
+
+[[equipment]]
+id = "Toxic Tooth"
+name = "Toxic Tooth"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "False tooth holding 1 dose of contact or inhaled poison; bite and spit/exhale as a standard-action ranged touch vs. an adjacent target without AoO (also exposes wearer)."
+page = 111
+
+[[equipment]]
+id = "Trail Bar"
+name = "Trail Bar"
+cost_gp = 20.0
+weight_lb = 0.0
+type_tags = ["Alchemical", "Consumable"]
+slot = "none"
+summary = "Compact 4-inch alchemical ration bar (Craft [alchemy] DC 15; 10 min to eat) providing 1 full day of nourishment; eating a second bar within 24 hours sickens for 1 hour."
+page = 111
+
+# ------------------------------------------------------------------------------
+# Section 4: Poisons (8) — CS pp. 111–113 (Table 5–4)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Blasphemix"
+name = "Blasphemix"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 22; Craft DC 22 + Knowledge [Religion] DC 15). Initial: divine spells require DC 15 + spell level CL check for 10 rounds or are lost. Secondary: -1 CL on divine spells for 12 hours."
+page = 111
+
+[[equipment]]
+id = "Elemental Rime"
+name = "Elemental Rime"
+cost_gp = 200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 16; Craft DC 18 + Knowledge [The Planes] DC 15). Initial: 1d4 Dex damage + vulnerability to fire for 10 rounds. Secondary: 1d4 Dex damage."
+page = 112
+
+[[equipment]]
+id = "Goodbye Kiss"
+name = "Goodbye Kiss"
+cost_gp = 350.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Ingested or Injury poison (Fort DC 15; Craft DC 15). Initial or Secondary failure: exhausted for 1 hour; failing both saves renders victim unconscious for 1 hour."
+page = 112
+
+[[equipment]]
+id = "Gorgon's Hair"
+name = "Gorgon's Hair"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Contact poison (Fort DC 16; Craft DC 18). Initial: 1d6 Str damage. Secondary: 1d4 Str damage. Ingesting a dose beforehand grants 24-hour immunity, letting you coat a hand/natural weapon for 1 attack."
+page = 112
+
+[[equipment]]
+id = "Salvo"
+name = "Salvo"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 15; Craft DC 12). Initial and Secondary: 1d4 damage to one random ability score rolled per dose (1 Str, 2 Dex, 3 Con, 4 Int, 5 Wis, 6 Cha)."
+page = 113
+
+[[equipment]]
+id = "Siren's Breath"
+name = "Siren's Breath"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Inhaled poison (Fort DC 18; Craft DC 16). Initial or Secondary failure: -5 penalty on Sense Motive checks and Will saves against enchantment effects for 10 rounds."
+page = 113
+
+[[equipment]]
+id = "Slow Death"
+name = "Slow Death"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 14; Craft DC 19). Deals 1d6 HP damage on failed initial save, repeating Fort DC 14 each round (up to 5 additional rounds) for 1d6 HP damage per failure until a save passes."
+page = 113
+
+[[equipment]]
+id = "Zealot's Blade"
+name = "Zealot's Blade"
+cost_gp = 350.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 14; Craft DC 19) brewed for one chosen Ranger Favored Enemy type/subtype. Initial: 1d4 Con. Secondary: 1d4 Con. Non-matching creatures gain +5 on saves."
+page = 113
+
+# ------------------------------------------------------------------------------
+# Section 5: Magic Items & Panic Buttons (18) — CS pp. 113–117
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Aspect Mirror"
+name = "Aspect Mirror"
+cost_gp = 4000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Handheld mirror linked to up to 5 attuned Aspect Mirrors on the same plane for two-way audio-visual viewing, or 1/day Disguise Self (1 hour). Moderate illusion/divination; CL 7th."
+page = 113
+
+[[equipment]]
+id = "Bands of Fortune"
+name = "Bands of Fortune"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "wrist"
+summary = "Gold armbands: spend 1 daily luck reroll as a swift action to gain +2 luck on attack and damage rolls, +2 luck to AC, or +2 luck on saving throws for 1 round. Faint evocation; CL 5th."
+page = 114
+
+[[equipment]]
+id = "Bladeshimmer"
+name = "Bladeshimmer"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Oil", "Consumable"]
+slot = "none"
+summary = "Single-use oil rendering a melee weapon invisible for 1 minute; each target struck for the first time is treated as flat-footed against that attack. Faint illusion; CL 3rd."
+page = 114
+
+[[equipment]]
+id = "Lucky Charm"
+name = "Lucky Charm"
+cost_gp = 7000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Held gold charm bracelet (requires >=1 Luck feat or luck reroll source): 3/day rub a figurine (immediate action) in place of expending one of your daily luck rerolls. Moderate transmutation; CL 11th."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Bolstering)"
+name = "Panic Button (Bolstering)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): grants 10 temporary hit points for 1 round (requires False Life). Faint necromancy; CL 3rd."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Dodging)"
+name = "Panic Button (Dodging)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): grants +2 dodge bonus to AC against the next attack within 1 round (requires Haste). Faint transmutation; CL 5th."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Escaping)"
+name = "Panic Button (Escaping)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): teleports user up to 30 ft. with line of sight as Dimension Door. Moderate conjuration; CL 7th."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Flexing)"
+name = "Panic Button (Flexing)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): grants +5 competence bonus on Dexterity checks and Dex-based skill checks for 1 round. Faint transmutation; CL 3rd."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Meandering)"
+name = "Panic Button (Meandering)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use bead (standard action thrown up to 20 ft.): target in square is slowed for 1 round as Slow (Will DC 14 negates). Faint transmutation; CL 5th."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Protecting)"
+name = "Panic Button (Protecting)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): grants +2 resistance bonus on your next saving throw within 1 round. Faint abjuration; CL 3rd."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Retreating)"
+name = "Panic Button (Retreating)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): grants +30-ft. enhancement bonus to land speed for 1 round. Faint transmutation; CL 3rd."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Silencing)"
+name = "Panic Button (Silencing)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift in own square or standard thrown 20 ft.): emanates Silence (20-ft. radius) for 1 round. Faint illusion; CL 3rd."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Standing)"
+name = "Panic Button (Standing)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use bead (standard action ranged touch up to 20 ft.): anchors target for 1 round as Dimensional Anchor. Moderate abjuration; CL 7th."
+page = 115
+
+[[equipment]]
+id = "Panic Button (Strengthening)"
+name = "Panic Button (Strengthening)"
+cost_gp = 750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use clasp/bead (swift action in own square): grants +5 competence bonus on Strength checks and Str-based skill checks for 1 round. Faint transmutation; CL 3rd."
+page = 115
+
+[[equipment]]
+id = "Rod of Ropes"
+name = "Rod of Ropes"
+cost_gp = 4000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Held dark-teak rod with 3 at-will functions (1 active at a time): extrude up to 300 ft. of rope, fire a 60-ft. grappling hook that reels up to 400 lb. at 30 ft./round, or bull rush/trip a target within 30 ft. (+8 Str check). Moderate transmutation; CL 10th."
+page = 116
+
+[[equipment]]
+id = "Shrunken Shrieker"
+name = "Shrunken Shrieker"
+cost_gp = 500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Tiny shrunken fungus charm affixed to a weapon, shield, or suit of armor; shrieks loudly (Listen DC 0 within 100 ft.) for 3 rounds if touched or wielded by anyone without speaking the password. Faint evocation; CL 3rd."
+page = 116
+
+[[equipment]]
+id = "Trinket of Trickery"
+name = "Trinket of Trickery"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Carried token encoded with one specific Skill Trick; allows a bearer who meets that trick's prerequisites to perform the Skill Trick 1/encounter without spending skill points. Faint transmutation; CL 5th."
+page = 117
+
+[[equipment]]
+id = "Wheel of Fortune"
+name = "Wheel of Fortune"
+cost_gp = 6000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Carried spinning dial (1/24 hours per user, standard action): spin randomly grants a 24-hour effect (+2 enhancement to one ability score, +2 resistance to saves, or -2 penalty). Moderate transmutation; CL 8th."
+page = 117
+
+# ------------------------------------------------------------------------------
+# Section 6: Living Items (8) — CS pp. 118–120 (Table 5–6)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Green Air Bramble"
+name = "Green Air Bramble"
+cost_gp = 80.0
+weight_lb = 0.0
+type_tags = ["Goods", "LivingItem"]
+slot = "none"
+summary = "Living vine worn or wrapped on gear: grants +1 bonus on saves against inhaled poisons and airborne sickening/nauseating odors (requires 6 hours/week in moist soil; dies upon poison exposure)."
+page = 118
+
+[[equipment]]
+id = "Gut Mites"
+name = "Gut Mites"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "LivingItem", "Consumable"]
+slot = "none"
+summary = "Flask of parasitic grubs opened when swallowed whole: deals 1d6 damage/round inside the swallower's stomach and forces a DC 16 Fortitude save each round or regurgitates swallowed prey."
+page = 118
+
+[[equipment]]
+id = "Jabberweed"
+name = "Jabberweed"
+cost_gp = 60.0
+weight_lb = 1.0
+type_tags = ["Goods", "LivingItem"]
+slot = "none"
+summary = "Planar sprout wrapped in moist cloth: when unwrapped, whispers and hisses to impose -4 penalty on all Listen checks within 100 ft. (lives 1 week unless maintained via weekly DC 18 Knowledge [Nature])."
+page = 119
+
+[[equipment]]
+id = "Planar Mote"
+name = "Planar Mote"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "LivingItem"]
+slot = "none"
+summary = "Jarred Outer Planes globule (lives 1 week): radiates a faint alignment aura matching its home plane, masking the bearer's alignment against alignment-detection spells."
+page = 119
+
+[[equipment]]
+id = "Planar Mote, Greater"
+name = "Planar Mote, Greater"
+cost_gp = 600.0
+weight_lb = 1.0
+type_tags = ["Goods", "LivingItem"]
+slot = "none"
+summary = "Potent Outer Planes globule (lives 1 month + 2d6 days): radiates a moderate/strong alignment aura matching its home plane to spoof alignment-detection divinations."
+page = 119
+
+[[equipment]]
+id = "Rust Monster Wand"
+name = "Rust Monster Wand"
+cost_gp = 160.0
+weight_lb = 2.0
+type_tags = ["Goods", "LivingItem"]
+slot = "none"
+summary = "Mesh-tipped tube housing rust monster larvae (lives 2 months fed 5 metal coins/day): 1 full round of contact corrodes a Tiny ferrous metal object such as a lock, hinge, or chain."
+page = 120
+
+[[equipment]]
+id = "Torch Bug Paste"
+name = "Torch Bug Paste"
+cost_gp = 25.0
+weight_lb = 0.0
+type_tags = ["Goods", "LivingItem", "Splash", "Consumable"]
+slot = "none"
+summary = "Bioluminescent splash bladder (10-ft. range increment): coats creatures in a 5-ft. radius for 1 hour as nonmagical Faerie Fire, negating concealment from darkness, blur, displacement, or invisibility."
+page = 120
+
+[[equipment]]
+id = "Torch Bug Tube"
+name = "Torch Bug Tube"
+cost_gp = 30.0
+weight_lb = 1.0
+type_tags = ["Goods", "LivingItem"]
+slot = "none"
+summary = "Glass cylinder with live torch bug: shaking (move action) sheds torchlight (20-ft. bright, 40-ft. shadowy) for 3 minutes per shake, up to 1 hour total illumination per day."
+page = 120

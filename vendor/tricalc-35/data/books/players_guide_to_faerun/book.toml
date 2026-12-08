@@ -1,0 +1,16 @@
+format = "gladius.book"
+id = "players_guide_to_faerun"
+title = "Player's Guide to Faerun"
+zh_title = "费伦玩家指南"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Forgotten Realms"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/forgotten_realms/players_guide_to_faerun/_players_guide_to_faerun.pcc"
+includes = [
+  "classes.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment_and_races.toml",
+]

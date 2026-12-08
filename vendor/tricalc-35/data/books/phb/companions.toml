@@ -1,0 +1,341 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Animal Companion Progression (PHB p.36, p.48 + 2006-02 Errata)
+# Incremental deltas per tier: pcgen-engine sums hit_dice_bonus, COMBAT.AC, and
+# STAT.* across all matched rows with master_level <= AnimalCompanionLVL.
+# Errata 2006-02: Animal companion remains an Animal (not Magical Beast).
+# Base PHB animal choices are modeled natively in pcgen-engine (animal_companion.rs):
+#   L1 (0): Badger, Camel, Dire Rat, Dog, Riding Dog, Eagle, Hawk, Light/Heavy Horse,
+#           Owl, Pony, Small/Medium Viper, Wolf (Aquatic: Porpoise, Medium Shark, Squid;
+#           Ranger aquatic adds Manta Ray).
+#   L4 (-3), L7 (-6), L10 (-9), L13 (-12), L16 (-15) options apply offset to Druid/Ranger level.
+# ==============================================================================
+
+[[companion_mods]]
+id = "AnimalCompanion_1"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Link", "Share Spells", "Bonus Tricks (+1)"]
+page = 36
+
+[[companion_mods]]
+id = "AnimalCompanion_3"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 3
+hit_dice_bonus = 2
+abilities = ["Evasion", "Bonus Tricks (+2)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 36
+
+[[companion_mods]]
+id = "AnimalCompanion_6"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 6
+hit_dice_bonus = 2
+abilities = ["Devotion", "Bonus Tricks (+3)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 36
+
+[[companion_mods]]
+id = "AnimalCompanion_9"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 9
+hit_dice_bonus = 2
+abilities = ["Multiattack", "Bonus Tricks (+4)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 36
+
+[[companion_mods]]
+id = "AnimalCompanion_12"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 12
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+5)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 36
+
+[[companion_mods]]
+id = "AnimalCompanion_15"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 15
+hit_dice_bonus = 2
+abilities = ["Improved Evasion", "Bonus Tricks (+6)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 36
+
+[[companion_mods]]
+id = "AnimalCompanion_18"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 18
+hit_dice_bonus = 2
+abilities = ["Bonus Tricks (+7)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 36
+
+# ==============================================================================
+# Familiar Progression (PHB p.52-53)
+# Sorcerer and Wizard levels stack in FamiliarLVL.
+# Natural Armor = (1 + MasterLevel) / 2 (+1 at L1-2 .. +10 at L19-20).
+# Intelligence = 5 + (1 + MasterLevel) / 2 (6 at L1-2 .. 15 at L19-20).
+# ==============================================================================
+
+[[companion_mods]]
+id = "Familiar_1"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+abilities = ["Alertness", "Improved Evasion", "Share Spells", "Empathic Link"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "(1+MasterLevel)/2", bonus_type = "NaturalArmor" },
+  { target = "STAT.INT", formula = "5+(1+MasterLevel)/2" },
+]
+page = 53
+
+[[companion_mods]]
+id = "Familiar_3"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 3
+abilities = ["Deliver Touch Spells"]
+page = 53
+
+[[companion_mods]]
+id = "Familiar_5"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 5
+abilities = ["Speak with Master"]
+page = 53
+
+[[companion_mods]]
+id = "Familiar_7"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 7
+abilities = ["Speak with Animals of Its Kind"]
+page = 53
+
+[[companion_mods]]
+id = "Familiar_11"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 11
+spell_resistance = "MasterLevel+5"
+abilities = ["Spell Resistance"]
+page = 53
+
+[[companion_mods]]
+id = "Familiar_13"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 13
+abilities = ["Scry on Familiar"]
+page = 53
+
+# ==============================================================================
+# 10 PHB Familiar Species & Master Grants (PHB p.52)
+# ==============================================================================
+
+[[companion_mods]]
+id = "Familiar_Bat"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Bat"]
+abilities = ["Master: +3 Listen"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Cat"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Cat"]
+abilities = ["Master: +3 Move Silently"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Hawk"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Hawk"]
+abilities = ["Master: +3 Spot (Bright Light)"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Lizard"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Lizard"]
+abilities = ["Master: +3 Climb"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Owl"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Owl"]
+abilities = ["Master: +3 Spot (Shadows)"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Rat"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Rat"]
+abilities = ["Master: +2 Fortitude"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Raven"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Raven"]
+abilities = ["Master: +3 Appraise", "Speak One Language"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Tiny_Viper_Snake"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Tiny Viper Snake", "Snake (Tiny Viper)"]
+abilities = ["Master: +3 Bluff"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Toad"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Toad"]
+abilities = ["Master: +3 HP"]
+page = 52
+
+[[companion_mods]]
+id = "Familiar_Weasel"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+races = ["Weasel"]
+abilities = ["Master: +2 Reflex"]
+page = 52
+
+# ==============================================================================
+# Paladin Special Mount Progression (PHB p.44-45 + 2006-02 Errata)
+# Incremental deltas per tier: L5/8/11/15 sum to +8 HD, +10 AC, +4 STR, INT 9.
+# Errata 2006-02: Calling Special Mount is (Sp) equiv. to floor(Paladin/3) spell level.
+# ==============================================================================
+
+[[companion_mods]]
+id = "SpecialMount_5"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 5
+hit_dice_bonus = 2
+abilities = ["Empathic Link", "Improved Evasion", "Share Spells", "Share Saving Throws"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.INT", formula = "6" },
+]
+page = 45
+
+[[companion_mods]]
+id = "SpecialMount_8"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 8
+hit_dice_bonus = 2
+abilities = ["Improved Speed (+10 ft.)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.INT", formula = "1" },
+]
+page = 45
+
+[[companion_mods]]
+id = "SpecialMount_11"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 11
+hit_dice_bonus = 2
+abilities = ["Command Creatures of Its Kind"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.INT", formula = "1" },
+]
+page = 45
+
+[[companion_mods]]
+id = "SpecialMount_15"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 15
+hit_dice_bonus = 2
+spell_resistance = "MasterLevel+5"
+abilities = ["Spell Resistance"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.INT", formula = "1" },
+]
+page = 45
+
+[[companion_mods]]
+id = "SpecialMount_Heavy_Warhorse"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 5
+races = ["Heavy Warhorse"]
+abilities = ["Magical Beast (Medium Paladin Mount)"]
+page = 44
+
+[[companion_mods]]
+id = "SpecialMount_Warpony"
+companion_type = "Special Mount"
+master_variable = "SpecialMountLVL"
+master_level = 5
+races = ["Warpony"]
+abilities = ["Magical Beast (Small Paladin Mount)"]
+page = 44

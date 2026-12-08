@@ -1,0 +1,165 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Wizards of the Coast Web Enhancement — Spellbook Archive (pp. 1–19)
+# Source Archive: WotC Official "Spellbook" Web Column (sb20000901a–sb20030504x)
+#
+# Cross-Book Canonical Deduplication & Disambiguation Notes:
+#   - 20 of the 33 WotC Spellbook Archive spells were canonically updated and
+#     reprinted in Spell Compendium (and/or Complete Adventurer, Complete Arcane,
+#     Complete Divine, Player's Handbook II) and are omitted here:
+#       * Bite of the Werebear (spell_compendium)
+#       * Bite of the Wereboar (spell_compendium)
+#       * Bite of the Wererat (spell_compendium)
+#       * Bite of the Weretiger (spell_compendium)
+#       * Bite of the Werewolf (spell_compendium)
+#       * Bladesong -> renamed Bladeweave (complete_adventurer / spell_compendium)
+#       * Delay Disease (spell_compendium)
+#       * Dirge of Discord (complete_adventurer / spell_compendium)
+#       * Divine Interdiction (spell_compendium)
+#       * Exacting Shot (complete_adventurer / spell_compendium)
+#       * Fearsome Grapple (spell_compendium)
+#       * Foebane (complete_adventurer / spell_compendium)
+#       * Heal Animal Companion (spell_compendium)
+#       * Hindsight (complete_adventurer / spell_compendium)
+#       * Leomund's Hidden Lodge -> Hidden Lodge (complete_arcane / spell_compendium)
+#       * Master's Touch (complete_adventurer / players_handbook_2 / spell_compendium)
+#       * Mindless Rage (complete_adventurer / spell_compendium)
+#       * Mordenkainen's Force Missiles -> Force Missiles (spell_compendium)
+#       * Nature's Rampart (spell_compendium)
+#       * Recitation (complete_divine / spell_compendium)
+#   - All 13 Spellbook Archive-exclusive Vancian spells are authored below.
+#   - Sonic Blast (p. 16, Sor/Wiz 3 sonic bull-rush line) is disambiguated as
+#     `Sonic Blast (Spellbook Archive)` because `spell_compendium` owns the
+#     distinct Sor/Wiz 1 single-target spell `Sonic Blast` (formerly Lesser
+#     Sonic Orb) and `epic_level_handbook` owns the weapon property `Sonic Blast`.
+#   - RAW Errata vs. PCGen .lst Fixes:
+#     * Restored swapped descriptions, components (`V, S, M`), and durations
+#       (`1 minute/level (D)`) between `Sonic Blast` (sb20020713a) and
+#       `Sirellyn's Superior Magnetism` (sb20021011a).
+#     * Restored the missing `[Evil]` descriptor on `Summon Blood Elemental`
+#       (sb20030208a).
+# ==============================================================================
+
+[[spells]]
+id = "Animate Dead Familiar"
+name = "Animate Dead Familiar"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, XP (100 XP); 1 full round; Touch (corpse of your dead familiar); Instantaneous; None, SR No. Reanimates your dead familiar as a non-slowed zombielike Undead (Con —, HD = CL, HP = 1/2 master's HP, retains natural armor, Int, and familiar abilities except speaking with animals; loses species master bonus; unturnable within 1-mile empathic link) with a melee rider fixed at casting: CL 9–10 paralysis 1d6+2 min (Fort DC 14, elves immune), CL 11–14 1d6 Str damage, CL 15–18 1 negative level (Fort DC 16), or CL 19–20 1d6 Con drain (Fort DC 18); destruction triggers familiar XP loss again and prevents raise dead."
+page = 1
+profile = { verbal = true, somatic = true, material_or_focus = false, xp_cost = 100, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Arcane Bolt"
+name = "Arcane Bolt"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 std; Medium (up to 5 creatures within 15 ft. of each other); Instantaneous; Reflex half, SR Yes. Fires 1 force bolt plus 1 bolt per 2 CL above 1st (max 5 bolts at CL 9th), each dealing 1d6+1 force damage; counts as magic missile against shield, brooch of shielding, and similar wards."
+page = 2
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Elemental Familiar"
+name = "Elemental Familiar"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M, XP (500 XP); 10 min; Touch (your living familiar); Instantaneous; Fortitude negates (harmless), SR Yes (harmless). Permanently transforms your familiar into a Tiny Air, Earth, Fire, or Water Elemental (reversible only via limited wish, miracle, or wish), replacing its former species master bonus with Air (+2 Initiative, stacks with Improved Initiative), Earth (+1 natural armor), Fire (+3 resistance on saves vs. fire), or Water (+1 resistance on Fortitude saves)."
+page = 6
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 500, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Guidance of the Avatar"
+name = "Guidance of the Avatar"
+school = "Divination"
+class_levels = { Cleric = 2 }
+summary = "V, S; 1 std; Touch (1 creature); 1 minute or until discharged; None, SR Yes (harmless). Grants the touched creature a +20 competence bonus on a single skill check, chosen before rolling."
+page = 9
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute or until discharged", instantaneous = false, discharged = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Hemorrhage"
+name = "Hemorrhage"
+school = "Necromancy"
+class_levels = { Cleric = 1 }
+summary = "V, S, DF; 1 std; Touch (1 creature); 1 round/2 levels (max 5 rounds); Will negates, SR Yes. Inflicts a profuse bleeding wound dealing 1d3 damage/round; nonmagical healing neither stops bleeding nor restores lost HP, cure spells heal HP without stopping bleed, and styptic or heal stops bleeding (counters styptic)."
+page = 9
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/2 levels (max 5 rounds)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Mirror Move"
+name = "Mirror Move"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (reflective surface); 1 std; Personal; 1 minute/level; None, SR No. Temporarily reproduces up to max(1, Int mod) observable physical General feats you watched another creature perform within the past 10 rounds while you meet all prerequisites (excludes Item Creation, Metamagic, and non-physical Special feats; new casting replaces prior)."
+page = 12
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Planar Familiar"
+name = "Planar Familiar"
+school = "Transmutation"
+class_levels = { Cleric = 3 }
+summary = "V, S, DF, XP (500 XP); 10 min; Touch (your living non-outsider, non-undead familiar, special mount, or animal/class companion); Instantaneous; Fortitude negates (harmless), SR Yes (harmless). Permanently applies the Celestial (Good), Fiendish (Evil), Axiomatic (LN; linked minds applies solely to you), or Anarchic (CN) template matching your deity's (or your) alignment; familiars scale template HD-based traits off your character level."
+page = 14
+profile = { verbal = true, somatic = true, material_or_focus = false, xp_cost = 500, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Ray of Depletion"
+name = "Ray of Depletion"
+school = "Necromancy"
+class_levels = { Bard = 3, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (ray); Instantaneous; Fortitude negates, SR Yes. Ranged touch ray drains 1 + floor(CL/2) psionic power points from a psionic target (min 0 PP remaining, regained normally)."
+page = 15
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, ranged_touch = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sirellyn's Superior Magnetism"
+name = "Sirellyn's Superior Magnetism"
+school = "Transmutation"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M (small lodestone); 1 std; Medium (1 metal object or metallic/metal-bearing creature); 1 minute/level (D); None, SR Yes. Ranged touch ray magnetizes target (instantly grappling a metallic/metal-armored creature) with a 30-ft.-radius magnetic field (effective Str 10 + CL, max 25): metal/armored foes failing opposed Str checks are entangled and pulled 10 + margin ft. inward until grappled fast; loose metal <=50 lb. and metal projectiles hurl into target for 1d6 damage per 5 lb. (max 10d6), heavier objects drag 10 ft./round, or metal >2x target weight pulls the target to itself."
+page = 16
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 minute/level (D)", instantaneous = false, ranged_touch = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sonic Blast (Spellbook Archive)"
+name = "Sonic Blast"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (tiny glass cone); 1 std; Close (5-ft.-wide line to Close range); Instantaneous; Reflex half, SR Yes. 5-ft.-wide sonic beam deals 1d6 sonic damage/CL (max 10d6) and shatters barriers like lightning bolt; foes failing Reflex save must pass a Strength check (DC = damage dealt) or be bull rushed away as by a Large creature with Str = damage dealt (+1d4 bludgeoning if driven into a solid barrier)."
+page = 16
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, energy = "sonic", hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Styptic"
+name = "Styptic"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Cleric = 0 }
+summary = "S, M (wax-tipped carved stick); 1 std; Touch (1 creature); Instantaneous; Will negates (harmless), SR Yes (harmless). Immediately stops bleeding from slashing/piercing weapons or wounding effects, stabilizes a creature dying from such wounds, and counters/dispels hemorrhage."
+page = 17
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Summon Blood Elemental"
+name = "Summon Blood Elemental"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Evil"]
+class_levels = { Cleric = 5 }
+summary = "V, S, M (drop of blood from a good creature), DF; 1 full round; Close (1 summoned Medium blood elemental); 1 round/level; None, SR No. Summons a Medium Blood Elemental to attack foes designated by pointing on arrival; cannot be verbally commanded or dismissed early, and once designated foes fall (or if none exist) it either departs (25%) or attacks the nearest creature (75%, including you)."
+page = 17
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Understand Object"
+name = "Understand Object"
+school = "Divination"
+class_levels = { Bard = 1, Sorcerer = 2, Wizard = 2 }
+summary = "S, M; 1 min; Touch (1 object handled throughout); Instantaneous; None, SR No. Reveals the primary nonmagical mechanical or technological operation of a touched object, puzzle mechanism, or exotic/anachronistic device (repeat castings reveal secondary functions; does not detect magic or distinguish mechanical traps from normal operation)."
+page = 19
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }

@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "tome_of_magic"
+title = "Tome of Magic"
+zh_title = "魔法宝典"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/tome_of_magic/_tome_of_magic.pcc"
+includes = [
+  "pact_magic.toml",
+  "shadow_magic.toml",
+  "truename_magic.toml",
+]

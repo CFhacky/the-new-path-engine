@@ -1,0 +1,580 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Arms and Equipment Guide — Chapter 5: Specific Magic Weapons D–H (32)
+# (pp. 103–110)
+# ==============================================================================
+
+[[equipment]]
+id = "Dagger of Entry"
+name = "Dagger of Entry"
+cost_gp = 18502.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Dagger"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "+1 dagger allowing 1/day each of detect secret doors, find traps, and knock (CL 9th)."
+page = 104
+
+[[equipment]]
+id = "Dart of Pinning"
+name = "Dart of Pinning"
+cost_gp = 18300.5
+weight_lb = 0.5
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Dart"
+proficiency = "WEAPON|Dart"
+material = "Wood"
+summary = "+2 dart: any creature struck must pass Fortitude DC 13 or be paralyzed for 7 rounds."
+page = 104
+
+[[equipment]]
+id = "Deathwand Crossbow"
+name = "Deathwand Crossbow"
+cost_gp = 10335.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Light Crossbow"
+proficiency = "WEAPON|Light Crossbow"
+material = "Wood"
+summary = "+2 light crossbow housing two stock channels that hold 2 wands, treating both wands as wielded in hand while holding the crossbow."
+page = 103
+
+[[equipment]]
+id = "Desert's Heat"
+name = "Desert's Heat"
+cost_gp = 71175.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Falchion"
+proficiency = "WEAPON|Falchion"
+material = "Steel"
+summary = "+2 flaming falchion granting the wielder fire immunity (bestows 1 negative level on wielders with the Cold subtype while held)."
+page = 104
+
+[[equipment]]
+id = "Disarming Flail"
+name = "Disarming Flail"
+cost_gp = 18395.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Heavy Flail"
+proficiency = "WEAPON|Heavy Flail"
+material = "Steel"
+summary = "+2 heavy flail granting Improved Disarm and an additional +2 circumstance bonus on disarm checks."
+page = 104
+
+[[equipment]]
+id = "Doorbreaker"
+name = "Doorbreaker"
+cost_gp = 8310.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Battleaxe"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "+1 battleaxe that deals double damage against wooden objects and plant creatures."
+page = 105
+
+[[equipment]]
+id = "Dragontooth"
+name = "Dragontooth"
+cost_gp = 40720.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Rapier"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "+2 shock rapier carved from a blue dragon fang: foes within 5 ft. must pass Will DC 16 or suffer fear (CL 8th)."
+page = 105
+
+[[equipment]]
+id = "Dwarven Mauler Crossbow"
+name = "Dwarven Mauler Crossbow"
+cost_gp = 18700.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Heavy Crossbow"
+proficiency = "WEAPON|Heavy Crossbow"
+material = "Wood"
+summary = "Oversized Large +2 heavy crossbow (1d12 base damage) whose critical multiplier increases to x4 against giants and goblinoids."
+page = 104
+
+[[equipment]]
+id = "Electric Lash"
+name = "Electric Lash"
+cost_gp = 50301.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Slashing", "Finesseable", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Whip"
+proficiency = "WEAPON|Whip"
+material = "Leather"
+summary = "+2 shock whip: 3/day make an arcing strike dealing +2d6 electricity damage to the primary target and half that electricity damage to a secondary foe within 5 ft."
+page = 105
+
+[[equipment]]
+id = "Equestrian's Spear"
+name = "Equestrian's Spear"
+cost_gp = 26615.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Simple", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Longspear"
+proficiency = "WEAPON|Longspear"
+material = "Wood"
+summary = "+2 longspear on foot that automatically reshapes into a +2 lance whenever wielded while mounted."
+page = 106
+
+[[equipment]]
+id = "Erythnul's Slaughter"
+name = "Erythnul's Slaughter"
+cost_gp = 72308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Morningstar"
+proficiency = "WEAPON|Morningstar"
+material = "Steel"
+summary = "+2 unholy morningstar granting a cleric wielder access to the War domain granted power and domain spells."
+page = 106
+
+[[equipment]]
+id = "Everburning Chain"
+name = "Everburning Chain"
+cost_gp = 22725.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Spiked Chain"
+proficiency = "WEAPON|Spiked Chain"
+material = "Steel"
+summary = "+2 flaming spiked chain: whirl overhead as a standard action to deal 1d6 fire damage to all creatures within 10 ft. (Reflex DC 13 half); trip attacks can ignite flammable gear."
+page = 106
+
+[[equipment]]
+id = "Fellstone"
+name = "Fellstone"
+cost_gp = 32308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x4"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Heavy Pick"
+proficiency = "WEAPON|Heavy Pick"
+material = "Stone"
+summary = "+3 stone heavy pick (+4 when both wielder and foe stand on earth/stone, -4 attack penalty vs. airborne/waterborne foes): earth creatures hit pass Fort DC 13 or are dazed 1 round; wielder initiates bull rushes without provoking AoOs."
+page = 106
+
+[[equipment]]
+id = "Flail of Shadows"
+name = "Flail of Shadows"
+cost_gp = 48155.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Heavy Flail"
+proficiency = "WEAPON|Heavy Flail"
+material = "Steel"
+summary = "+2 shadowstrike heavy flail (1/day +5 ft. reach denying Dex to AC) that also casts dimension door 1/day (CL 11th)."
+page = 106
+
+[[equipment]]
+id = "Flameshroud Axe"
+name = "Flameshroud Axe"
+cost_gp = 51510.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Battleaxe"
+proficiency = "WEAPON|Battleaxe"
+material = "Steel"
+summary = "+3 flaming battleaxe: 1/day as a full-round action (provokes AoO), surrounds the wielder with chill fire shield (CL 11th)."
+page = 107
+
+[[equipment]]
+id = "Foe Reaper"
+name = "Foe Reaper"
+cost_gp = 32318.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x4"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Scythe"
+proficiency = "WEAPON|Scythe"
+material = "Steel"
+summary = "+2 mighty cleaving scythe whose critical threat range doubles (19-20/x4) on bonus cleave attacks (does not stack with keen edge)."
+page = 107
+
+[[equipment]]
+id = "Force Web"
+name = "Force Web"
+cost_gp = 72320.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Magic", "Specific"]
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Net"
+proficiency = "WEAPON|Net"
+material = "Rope"
+summary = "+4 force-strand net affecting incorporeal foes normally; escaping requires Escape Artist DC 30 or a full-round Strength DC 40 check."
+page = 107
+
+[[equipment]]
+id = "Foretelling Blade"
+name = "Foretelling Blade"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+2 longsword: at dawn each day, roll 1d20 and record the result; 1/day substitute that recorded roll for any one attack roll made with the blade before rolling."
+page = 107
+
+[[equipment]]
+id = "Frost Shard Dagger"
+name = "Frost Shard Dagger"
+cost_gp = 1052.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Light", "Piercing", "Slashing", "Magic", "Consumable", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+base_item = "Dagger"
+proficiency = "WEAPON|Dagger"
+material = "Ice"
+summary = "Single-use +1 ice dagger: on its first hit, shatters in a 5-ft.-radius cold burst dealing 3d6 cold damage (no save to struck target; Reflex DC 17 half to adjacent creatures), destroying the dagger."
+page = 107
+
+[[equipment]]
+id = "Ghost Hands"
+name = "Ghost Hands"
+cost_gp = 18302.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Light", "Unarmed", "Gauntlet", "Bludgeoning", "Magic", "Specific"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+base_item = "Gauntlet"
+proficiency = "WEAPON|Gauntlet"
+material = "Steel"
+summary = "Pair of +1 ghost touch gauntlets rendering the wearer immune to magic jar and a ghost's malevolence possession."
+page = 107
+
+[[equipment]]
+id = "Glaive of Torment"
+name = "Glaive of Torment"
+cost_gp = 74308.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Glaive"
+proficiency = "WEAPON|Glaive"
+material = "Steel"
+summary = "+1 wounding glaive: when wielded by a bearded devil (barbazu) or creature with innate infernal wound, struck foes suffer wracking pain (-4 on attacks, skills, and ability checks for 3 rounds; Fort DC 16 reduces to -2)."
+page = 107
+
+[[equipment]]
+id = "Gnome Steam Bow"
+name = "Gnome Steam Bow"
+cost_gp = 18530.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Shortbow"
+proficiency = "WEAPON|Shortbow"
+material = "Wood"
+summary = "+1 shortbow with miniature steam piston: each round choose one benefit—ignore Strength damage penalty, add Int modifier to the next attack roll, or double range increment to 120 ft."
+page = 107
+
+[[equipment]]
+id = "Gnome's Toolkit"
+name = "Gnome's Toolkit"
+cost_gp = 10335.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Crossbow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Light Crossbow"
+proficiency = "WEAPON|Light Crossbow"
+material = "Wood"
+summary = "+2 light crossbow concealing masterwork thieves' tools, a magnifying glass, a small steel mirror, and compartments for 6 tiny items (keys or vials)."
+page = 108
+
+[[equipment]]
+id = "Grasping Dagger"
+name = "Grasping Dagger"
+cost_gp = 50302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Light", "Piercing", "Finesseable", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+base_item = "Punching Dagger"
+proficiency = "WEAPON|Punching Dagger"
+material = "Steel"
+summary = "+3 keen punching dagger: on a critical hit, initiate a free-action grapple that hooks the target on barbed tines while letting the wielder attack normally."
+page = 108
+
+[[equipment]]
+id = "Gray Snare"
+name = "Gray Snare"
+cost_gp = 74320.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Exotic", "Magic", "Specific"]
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Net"
+proficiency = "WEAPON|Net"
+material = "Rope"
+summary = "Masterwork magic net that transforms on command 1/day into an uncontrolled gray ooze (returns to net form on command)."
+page = 108
+
+[[equipment]]
+id = "Gruumsh's Revenge"
+name = "Gruumsh's Revenge"
+cost_gp = 50305.0
+weight_lb = 9.0
+type_tags = ["Weapon", "Melee", "Simple", "Reach", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Longspear"
+proficiency = "WEAPON|Longspear"
+material = "Wood"
+summary = "+3 longspear allowing the wielder to expend a rebuke undead attempt to deal +1d6 + Cha modifier bonus damage on a hit against an elf."
+page = 109
+
+[[equipment]]
+id = "Guardian Bow"
+name = "Guardian Bow"
+cost_gp = 50700.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Composite Longbow"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "+2 composite longbow (+3 Str bonus): firing in melee provokes an attack of opportunity only from the specific target of that shot, not other threatening foes."
+page = 109
+
+[[equipment]]
+id = "Guisarme of Long Falls"
+name = "Guisarme of Long Falls"
+cost_gp = 18309.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Reach", "Slashing", "Trip", "Magic", "Specific"]
+damage = "2d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Guisarme"
+proficiency = "WEAPON|Guisarme"
+material = "Steel"
+summary = "+2 guisarme: any foe successfully tripped with this polearm must pass Fortitude DC 16 or be stunned for 1 round."
+page = 109
+
+[[equipment]]
+id = "Halberd of Vaulting"
+name = "Halberd of Vaulting"
+cost_gp = 20310.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Halberd"
+proficiency = "WEAPON|Halberd"
+material = "Steel"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Competence", source = { source = "arms_and_equipment", reason = "Halberd of Vaulting" } } }, source = { source = "arms_and_equipment", reason = "Halberd of Vaulting" } },
+]
+summary = "+2 halberd granting +30 competence bonus on Jump checks with no maximum height limit; a vaulting charge clearing 5 ft. vertically and 10 ft. horizontally deals double damage."
+page = 109
+
+[[equipment]]
+id = "Hammer of Sacrifice"
+name = "Hammer of Sacrifice"
+cost_gp = 32312.0
+weight_lb = 16.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Warhammer"
+proficiency = "WEAPON|Warhammer"
+material = "Iron"
+summary = "Heavy solid-iron +2 warhammer: at the start of your turn, sacrifice up to 5 hit points to add that exact bonus to damage on every hit made with the hammer that round."
+page = 109
+
+[[equipment]]
+id = "Hammer of the Magesmith"
+name = "Hammer of the Magesmith"
+cost_gp = 45912.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Martial", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Warhammer"
+proficiency = "WEAPON|Warhammer"
+material = "Steel"
+summary = "+1 warhammer that reduces raw material gp costs when crafting magic arms and armor by 5%, and 1/day casts greater magic weapon (CL 10th) on another weapon."
+page = 109
+
+[[equipment]]
+id = "Hand of Kelemvor"
+name = "Hand of Kelemvor"
+cost_gp = 50315.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Bastard Sword"
+proficiency = "WEAPON|Bastard Sword"
+material = "Steel"
+summary = "+3 bastard sword allowing the wielder to expend a turn undead attempt to smite undead for +1d6 + Cha modifier bonus damage on a hit."
+page = 110
+
+[[equipment]]
+id = "Havoc Blade"
+name = "Havoc Blade"
+cost_gp = 98320.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Greataxe"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "+3 anarchic keen greataxe: on a critical hit, target must pass Will DC 19 or suffer confusion for 5 rounds."
+page = 110

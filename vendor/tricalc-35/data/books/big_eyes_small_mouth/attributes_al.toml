@@ -1,0 +1,379 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 4: Chapter 6 Character Attributes A–M (44 Attributes, pp. 36–55)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Represents BESM d20 Character Attributes (surfaced in `besm_abilities.lst`
+#     and Table 6-1: Character Attributes) as repeatable `CharacterAttribute`
+#     entries with exact Character Point (CP) rank costs and governing abilities.
+#   - `.lst` placeholder `Enhanced [Ability]` is normalized to `Enhanced Ability`.
+#   - Homonym IDs/names (`Animal Friendship`, `Duplicate`, `Exorcism`, `Flight`,
+#     `Healing`, `Invisibility`, `Jumping`, `Magic`, `Metamorphosis`, `Mimic`)
+#     carry ` (BESM d20)` for zero-collision multi-book compilation.
+# ==============================================================================
+
+[[feats]]
+id = "Adaptation"
+name = "Adaptation"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Con): Survive comfortably in one hostile environment per rank (underwater, vacuum/space, extreme heat, extreme cold, high gravity, radiation, or toxic atmosphere) without suffocation or environmental damage."
+page = 38
+
+[[feats]]
+id = "Alternate Form"
+name = "Alternate Form"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2, 3, or 9 CP/rank; Con): Transform into an alternate body, battle form, or creature (0 CP Cosmetic only; 2 CP/rank Focused form; 3 CP/rank Standard alternate form granting +5 CP of form traits per rank; 9 CP/rank Full-Powered transformation)."
+page = 38
+
+[[feats]]
+id = "Animal Friendship (BESM d20)"
+name = "Animal Friendship (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Cha): Empathically calm, befriend, and communicate basic intent with normal animals; grants +2 bonus per rank on Handle Animal and wild-animal Diplomacy checks."
+page = 39
+
+[[feats]]
+id = "Armour"
+name = "Armour"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 or 4 CP/rank; Con): Innate tough hide, subdermal plating, mystical aura, or mecha hull providing Damage Reduction per rank (2 CP/rank standard physical/energy DR; 4 CP/rank hardened/impervious Armour)."
+page = 39
+
+[[feats]]
+id = "Art of Distraction"
+name = "Art of Distraction"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Cha): Use dramatic speeches, roll-call poses, or captivating charm to distract foes within sight/hearing (Will save DC 10 + rank + Cha mod or suffer -2 penalty on attacks, Spot, and initiative while distracted)."
+page = 40
+
+[[feats]]
+id = "Attack Combat Mastery"
+name = "Attack Combat Mastery"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Attack Combat Mastery rank" } } }, source = { source = "big_eyes_small_mouth", reason = "Attack Combat Mastery" } },
+]
+summary = "BESM Attribute (3 CP/rank): Pure martial precision granting a +1 bonus per rank on all melee, ranged, and unarmed attack rolls."
+page = 40
+
+[[feats]]
+id = "Aura of Command"
+name = "Aura of Command"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Cha): Radiate natural authority, noble presence, or battlefield leadership granting +2 per rank on Diplomacy, Intimidate, and command checks to rally allies or cow subordinates."
+page = 40
+
+[[feats]]
+id = "Combination Attack"
+name = "Combination Attack"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 CP/rank): Coordinate synchronized finishers with one or more willing allies who also participate in the maneuver, pooling Special Attack damage and granting +2 attack bonus and +1d8 damage per rank."
+page = 41
+
+[[feats]]
+id = "Computer Scanning"
+name = "Computer Scanning"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Int): Mentally or cybernetically interface with, scan, and read electronic networks, wireless transmissions, and computer databases at range (+2 Computer Use per rank; increased transmission range per rank)."
+page = 41
+
+[[feats]]
+id = "Contamination"
+name = "Contamination"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 or 4 CP/rank): Infect touched targets or surrounding area with a supernatural taint, nanotech virus, spore, or corrupting aura (Fortitude or Will save DC 10 + 2 x rank negates)."
+page = 41
+
+[[feats]]
+id = "Damn Healthy!"
+name = "Damn Healthy!"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "HP", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Damn Healthy! rank" } } }, source = { source = "big_eyes_small_mouth", reason = "Damn Healthy!" } },
+]
+summary = "BESM Attribute (2 CP/rank): Cinematic anime vitality granting +5 bonus Hit Points per rank."
+page = 42
+
+[[feats]]
+id = "Defence Combat Mastery"
+name = "Defence Combat Mastery"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Dodge", source = { source = "big_eyes_small_mouth", reason = "Defence Combat Mastery rank" } } }, source = { source = "big_eyes_small_mouth", reason = "Defence Combat Mastery" } },
+]
+summary = "BESM Attribute (2 CP/rank): Uncanny defensive footwork and instincts granting a +1 dodge bonus per rank to Armor Class / Defence."
+page = 42
+
+[[feats]]
+id = "Divine Relationship"
+name = "Divine Relationship"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Favored by fate, karma, or a higher cosmic power; once per session per rank, invoke miraculous luck, subtle divine guidance, or a reroll / favourable coincidence."
+page = 42
+
+[[feats]]
+id = "Duplicate (BESM d20)"
+name = "Duplicate (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (6 or 8 CP/rank; Dex): Split into autonomous physical clones or afterimage duplicates (up to 2^(rank-1) or rank duplicates depending on tier) capable of acting and fighting independently."
+page = 43
+
+[[feats]]
+id = "Dynamic Sorcery"
+name = "Dynamic Sorcery"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (8 CP/rank; Int/Wis/Cha): Free-form anime magic system allowing spontaneous improvisation of minor, moderate, and major magical effects within chosen thematic spheres by spending Energy Points."
+page = 43
+
+[[feats]]
+id = "Elasticity"
+name = "Elasticity"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Wis): Stretch, compress, and contort limbs and torso across extended reach (+5 ft. reach per rank, +2 Escape Artist per rank, squeeze through narrow openings)."
+page = 45
+
+[[feats]]
+id = "Energy Bonus"
+name = "Energy Bonus"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Deep internal ki, mana, or reactor reserve granting +10 bonus Energy Points per rank to fuel Dynamic Sorcery, Magic, and Energy-consuming Special Attacks."
+page = 45
+
+[[feats]]
+id = "Enhanced Ability"
+name = "Enhanced Ability"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Permanently increase one chosen core Ability Score (Strength, Dexterity, Constitution, Intelligence, Wisdom, or Charisma) by +1 per rank (or +2 per 2 CP invested)."
+page = 45
+
+[[feats]]
+id = "Environmental Control"
+name = "Environmental Control"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Manipulate ambient environmental conditions per chosen sphere (Darkness, Light, Silence, Temperature, Weather, Gravity, or Magnetism) across an expanding radius per rank."
+page = 45
+
+[[feats]]
+id = "Exorcism (BESM d20)"
+name = "Exorcism (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Wis): Banish possessing spirits, purify haunted sites, and break supernatural curses via an opposed Will check (+2 bonus per rank; deals spirit disruption on success)."
+page = 46
+
+[[feats]]
+id = "Extra Arms"
+name = "Extra Arms"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank): Possess extra prehensile arms, tentacles, mech manipulators, or tails capable of holding weapons/shields, climbing, or grappling."
+page = 46
+
+[[feats]]
+id = "Extra Attacks"
+name = "Extra Attacks"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (8 CP/rank): Blinding anime combat speed granting +1 extra attack action per round per rank at full attack bonus."
+page = 46
+
+[[feats]]
+id = "Extra Defences"
+name = "Extra Defences"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 CP/rank): Rapid reactive parrying and dodging under BESM active-defense combat rules, negating multi-opponent defense penalties or granting extra active defense rolls each round."
+page = 47
+
+[[feats]]
+id = "Features"
+name = "Features"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank): Minor built-in biological, cybernetic, or robotic accessories (2 minor features per rank: internal clock, compass, radio transceiver, flashlight eyes, voice synthesizer, waterproof storage, etc.)."
+page = 47
+
+[[feats]]
+id = "Flight (BESM d20)"
+name = "Flight (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 or 8 CP/rank): Fly through the air via wings, thrusters, levitation, or ki aura, scaling tactical and overland flight speed with each rank."
+page = 47
+
+[[feats]]
+id = "Flunkies"
+name = "Flunkies"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 or 2 CP/rank; Cha): Command a retinue of loyal minions, fans, club members, pit crew, or security guards whose headcount and competence scale with rank."
+page = 48
+
+[[feats]]
+id = "Force Field"
+name = "Force Field"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 to 5 CP/rank; Con): Project a personal or area energy barrier granting ablative/regenerating Damage Reduction against physical and energy attacks (expandable to protect nearby allies)."
+page = 48
+
+[[feats]]
+id = "Healing (BESM d20)"
+name = "Healing (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 CP/rank; Wis): Restore lost Hit Points, neutralize toxins/diseases, or mend injuries in living creatures by touch (spending Energy Points or daily uses scaling by rank)."
+page = 49
+
+[[feats]]
+id = "Heightened Awareness"
+name = "Heightened Awareness"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Wis): Constant 360-degree situational alertness granting +2 per rank on Listen and Spot checks to avoid surprise and retaining Dexterity bonus to AC when flat-footed."
+page = 49
+
+[[feats]]
+id = "Heightened Senses"
+name = "Heightened Senses"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Wis): Superhuman acuity in one chosen sense per rank (Sight/Low-Light/Infrared/Telescopic, Hearing/Ultrasonic, Smell/Scent, Taste, or Touch), granting +4 on sensory checks with that sense."
+page = 49
+
+[[feats]]
+id = "Highly Skilled"
+name = "Highly Skilled"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Int): Polymathic training granting +4 bonus skill points per rank to invest across class or cross-class skills."
+page = 50
+
+[[feats]]
+id = "Hyperflight"
+name = "Hyperflight"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 or 9 CP/rank): Hypersonic atmospheric, interplanetary, or faster-than-light starship/super-robot flight speed for long-distance cosmic transit."
+page = 50
+
+[[feats]]
+id = "Immunity"
+name = "Immunity"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank): Complete immunity to specific hazards, poisons, diseases, aging, suffocation, mind-affecting effects, or narrow attack descriptors (number/breadth of immunities scales with rank)."
+page = 50
+
+[[feats]]
+id = "Insubstantial"
+name = "Insubstantial"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 CP/rank; Dex): Become gaseous, liquid, energy-form, or ghostly intangible, passing through barriers and ignoring non-magical physical weapons (higher ranks achieve full astral/phased intangibility)."
+page = 51
+
+[[feats]]
+id = "Invisibility (BESM d20)"
+name = "Invisibility (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 CP/rank; Dex): Vanish from normal sight (and additional sensory spectra such as infrared, radar, or scent at higher ranks), gaining concealment and stealth bonuses."
+page = 51
+
+[[feats]]
+id = "Item of Power"
+name = "Item of Power"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank): Wield a signature enchanted sword, transformation wand, cyber-deck, or prototype super-gadget built with 4 Character Points of embedded Attributes per rank."
+page = 51
+
+[[feats]]
+id = "Jumping (BESM d20)"
+name = "Jumping (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (1 CP/rank; Str): Wire-fu and rooftop anime leaping that multiplies vertical and horizontal jump distances and eliminates falling damage from heights up to maximum jump height."
+page = 52
+
+[[feats]]
+id = "Magic (BESM d20)"
+name = "Magic (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (4 CP/rank; Int/Wis/Cha): Learn and cast structured d20 arcane/divine spells fueled by Energy Points (unlocking spells up to spell level equal to Magic rank)."
+page = 52
+
+[[feats]]
+id = "Massive Damage"
+name = "Massive Damage"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 or 5 CP/rank): Devastating anime strike power adding bonus damage dice or multipliers per rank (2 CP/rank for one specific weapon or unarmed attack; 5 CP/rank for all attacks)."
+page = 53
+
+[[feats]]
+id = "Mechanical Genius"
+name = "Mechanical Genius"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (2 CP/rank; Int): Prodigious engineering talent granting +2 per rank on Craft, Disable Device, Knowledge (Electronics/Mechanics), and Repair checks, plus rapid field jury-rigging and invention."
+page = 53
+
+[[feats]]
+id = "Metamorphosis (BESM d20)"
+name = "Metamorphosis (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (5 CP/rank): Transform other willing or unwilling creatures into harmless animals, stone statues, or alternate forms (Fortitude/Will save DC 10 + 2 x rank negates)."
+page = 54
+
+[[feats]]
+id = "Mimic (BESM d20)"
+name = "Mimic (BESM d20)"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (7 or 10 CP/rank; Int): Temporarily copy the Attributes, combat skills, or superpowers of observed or touched subjects (up to 5 CP of copied traits per rank; 7 CP focused, 10 CP all powers)."
+page = 54
+
+[[feats]]
+id = "Mind Control"
+name = "Mind Control"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+summary = "BESM Attribute (3 to 6 CP/rank; Wis): Telepathically charm, suggest, or dominate intelligent targets (Will save DC 10 + rank + Wis/Cha mod negates; scope and number of subjects scale with rank)."
+page = 54
+
+[[feats]]
+id = "Mind Shield"
+name = "Mind Shield"
+feat_types = ["CharacterAttribute"]
+repeatable = true
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "big_eyes_small_mouth", reason = "Mind Shield vs mental intrusion" } } }, source = { source = "big_eyes_small_mouth", reason = "Mind Shield" } },
+]
+summary = "BESM Attribute (1 CP/rank; Wis): Psychic and willpower barrier granting +2 bonus per rank on Will saves against Telepathy, Mind Control, illusions, and mental intrusion."
+page = 55

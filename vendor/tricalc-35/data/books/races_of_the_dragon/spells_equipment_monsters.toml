@@ -1,0 +1,1158 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of the Dragon — Chapters 7–8, Appendix & Web Enhancements:
+# Spells, Psionic Powers, Domains, Deities, Equipment, Grafts & Monsters
+#
+# Governance & Cross-Book Deduplication Notes:
+# - Spells: `Hoard Gullet` belongs to `dragon_magic` (p. 68); `Create Magic Tattoo`
+#   belongs to `spell_compendium` (p. 55); `Unfettered Heroism` belongs to
+#   `races_of_eberron` (p. 197), whereas RotD p. 118 introduces `Unfettered Grasp`.
+# - Domains: Core/SC draconic pantheon domains (`Dragon`, `Wealth`, `Greed`,
+#   `Cavern`, `Charm`, `Darkness`, `Fate`, `Hatred`, `Illusion`, `Metal`,
+#   `Nobility`, `Planning`, `Renewal`, `Retribution`, `Rune`, `Scalykind`,
+#   `Spell`, `Storm`, `Time`, `Trade`, `Tyranny`, `Undeath`) are already authored
+#   in `phb` and `spell_compendium`; Web Enhancement `Kobold` domain is authored below.
+# - Deities: `Bahamut`, `Tiamat`, and `Kurtulmak` are already authored in
+#   `complete_divine` (omitted here to prevent duplicate IDs); `Task` and `Zorquan`
+#   are 2e lore deities without 3.5e Appendix deity stat blocks.
+# - Equipment: `Memento Magica (1)`..`(9)` are already authored in
+#   `magic_item_compendium` (omitted here to prevent duplicate IDs).
+# - Monsters: `Aspect of Bahamut` (p. 152) and `Aspect of Tiamat` (p. 159) are
+#   already authored in `dragon_magic` (pp. 108, 110).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Chapter 7: Vancian Spells (35 Spells, pp. 112–119)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Create Trap"
+name = "Create Trap"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+domains = ["Kobold"]
+summary = "V, S, M (miniature bronze gear); 1 full round; Medium; 12 hours; None, SR No. Conjures and arms 1 CR 1 mechanical trap (basic arrow, fusillade of darts, scything blade, or spear trap; DMG pp. 70–71) with a 5-ft.-by-5-ft. trigger square."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "medium", duration = "12 hours", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Essence of the Dragon"
+name = "Essence of the Dragon"
+school = "Transmutation"
+class_levels = { Sorcerer = 2 }
+summary = "S, M (drop of dragon/dragonblood blood); 1 std; Touch (willing living creature); 1 min/level; None, SR No. Confers the Dragon creature type (counts as Dragon for spells, items, and dragonbane/favored enemy effects), immunity to magic sleep, paralysis, and dragon frightful presence, Darkvision 60 ft., and Low-light vision."
+page = 112
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ghostly Reload"
+name = "Ghostly Reload"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F (crossbow); 1 std; Touch (hand, light, or heavy crossbow); 1 hour or until expended; None (object), SR No (object). Spectral hands automatically recock the crossbow after each shot (1/CL up to 10 shots for hand/light crossbow, or 1/2 CL up to 5 shots for heavy crossbow), enabling iterative full attacks."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour or until expended", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Ghostly Tail"
+name = "Ghostly Tail"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1 }
+summary = "V, S; 1 std; Personal; 1 hour/level; None, SR Yes. Evokes a translucent force tail that threatens adjacent squares and makes melee touch Attacks of Opportunity dealing 2d6 force damage (+1 damage/CL, max +20, if caster is Dragon or Dragonblood)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Gnome Blight"
+name = "Gnome Blight"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+domains = ["Kobold"]
+summary = "V, S, M (pollen & mandrake); 1 std; Medium (20-ft.-radius, 20-ft.-high spread); 1 round/level (D); Fortitude negates, SR Yes. Obscuring itchy pollen cloud (as fog cloud) sickens living creatures inside and for 1d4+1 rounds after leaving (-4 save penalty for gnomes and creatures with scent)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hoard Life"
+name = "Hoard Life"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Sorcerer = 4 }
+summary = "V, S, F (50+ gp gem); 1 min; Personal and touch; 1 hour/level (D); None, SR No. Inflicts 2 nonlethal damage/CL on you and fatigues you, storing that vitality in the gem (+1 CL if Dragon/Dragonblood); std action (no AoO) while holding gem heals you for the stored amount and ends the spell."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "personal", duration = "1 hour/level (D)", instantaneous = false, discharged = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Instant Diversion"
+name = "Instant Diversion"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 swift; Personal; 1 round; None, SR No. Spins out 1 + 1/4 CL (max 5) illusory doubles (AC 10 + size mod + Dex mod; destroyed on any hit) that move, withdraw, or run at your speed as you direct while you move elsewhere."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Local Tremor"
+name = "Local Tremor"
+school = "Evocation"
+descriptors = ["Earth"]
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; 30-ft. line; 1 min/level or until expended; Reflex negates, SR No. Unleashes up to 1 ground shock wave per CL (max 5; 1/rd, std action on later rounds), knocking standing creatures in the 30-ft. line prone (Ref negates) and forcing DC 20 + spell level Concentration checks."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "1 min./level or until expended", instantaneous = false, widenable = true, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Manifest Dragon Heritage"
+name = "Manifest Dragon Heritage"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 5 }
+summary = "V, S; 1 full round; Close; 1 round/level (D); None, SR No. Conjures a wyvern (+2 bonus HP/CL) from your own flesh to fight for you (directed in Draconic or telepathy); if the wyvern is slain, you take 2d6 damage."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Manifest Dragon Heritage (Greater)"
+name = "Manifest Dragon Heritage (Greater)"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 8 }
+summary = "V, S; 1 full round; Close; 1 round/level (D); None, SR No. Functions as manifest dragon heritage, except you conjure a dragon turtle (+2 bonus HP/CL; caster takes 2d6 damage if slain)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Mighty Wallop"
+name = "Mighty Wallop"
+school = "Transmutation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, F (melee weapon); 1 std; Touch (1 bludgeoning melee weapon); 1 min/level; None (object), SR No (object). Increases the effective damage die of a bludgeoning melee weapon by 1 size category without changing its actual size or weight."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mighty Wallop (Greater)"
+name = "Mighty Wallop (Greater)"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F (melee weapon); 1 std; Touch (1 bludgeoning melee weapon); 1 hour/level; None (object), SR No (object). Functions as mighty wallop, except weapon damage increases by +1 size category per 4 caster levels (max +5 size categories, up to effective Colossal size) for 1 hour/level."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Peaceful Serenity of Io"
+name = "Peaceful Serenity of Io"
+school = "Abjuration"
+class_levels = { Bard = 2, Cleric = 2, Druid = 2 }
+summary = "V; 1 std; Close (1 creature + 1/4 levels within 30 ft.); 10 minutes; Will negates (harmless), SR Yes (harmless). Grants +4 morale bonus on Concentration checks and saves against compulsions and fear, and suppresses active compulsion and fear effects for the duration."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "10 minutes", instantaneous = false, spellguard_defensive = true, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Deafen"
+name = "Power Word Deafen"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; Close (1 living creature with <=100 HP); See text; None, SR Yes. Deafens target based on current HP: <=25 HP Permanent, 26–50 HP 1d4+1 minutes, 51–100 HP 1d4+1 rounds (>=101 HP unaffected)."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Disable"
+name = "Power Word Disable"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V; 1 std; Close (1 living creature with <=50 HP); Instantaneous; None, SR Yes. Instantly reduces a creature with 50 or fewer current HP to 0 HP (disabled; >=51 HP unaffected)."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Distract"
+name = "Power Word Distract"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V; 1 std; Close (1 living creature with <=150 HP); Instantaneous; None, SR Yes. Renders a creature with 150 or fewer current HP flat-footed until its next turn (>=151 HP unaffected)."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Fatigue"
+name = "Power Word Fatigue"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 std; Close (1 living creature with <=100 HP); See text; None, SR Yes. Fatigues target (or exhausts an already fatigued target) based on current HP: <=25 HP 1d4+1 hours, 26–50 HP 1d4+1 minutes, 51–100 HP 1d4+1 rounds (>=101 HP unaffected)."
+page = 115
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Maladroit"
+name = "Power Word Maladroit"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; Close (1 living creature with <=75 HP); See text; None, SR Yes. Inflicts 2 points of Dexterity damage based on current HP: <=25 HP 2 Dex drain (permanent), 26–50 HP lasts 1d4+1 minutes, 51–75 HP lasts 1d4+1 rounds (>=76 HP unaffected)."
+page = 116
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Nauseate"
+name = "Power Word Nauseate"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "V; 1 std; Close (1 living creature with <=150 HP); See text; None, SR Yes. Nauseates target based on current HP: <=50 HP 2d4+2 rounds, 51–100 HP 1d4+1 rounds, 101–150 HP 1 round (>=151 HP unaffected)."
+page = 116
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Pain"
+name = "Power Word Pain"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 std; Close (1 living creature with <=100 HP); See text; None, SR Yes. Deals 1d6 damage immediately and 1d6 damage per round thereafter based on current HP: <=50 HP 4d4 rounds, 51–75 HP 2d4 rounds, 76–100 HP 1d4 rounds (>=101 HP unaffected)."
+page = 116
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Petrify"
+name = "Power Word Petrify"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V; 1 std; Close (1 living creature with <=100 HP); Instantaneous; None, SR Yes. Instantly turns a living creature with 100 or fewer current HP into stone (>=101 HP unaffected)."
+page = 116
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Sicken"
+name = "Power Word Sicken"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 std; Close (1 living creature with <=100 HP); See text; None, SR Yes. Sickens target based on current HP: <=25 HP 1d4+1 hours, 26–50 HP 1d4+1 minutes, 51–100 HP 1d4+1 rounds (>=101 HP unaffected)."
+page = 116
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Power Word Weaken"
+name = "Power Word Weaken"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V; 1 std; Close (1 living creature with <=75 HP); See text; None, SR Yes. Inflicts 2 points of Strength damage based on current HP: <=25 HP 2 Str drain (permanent), 26–50 HP lasts 1d4+1 minutes, 51–75 HP lasts 1d4+1 rounds (>=76 HP unaffected)."
+page = 117
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "See text", instantaneous = false, variable_numeric_effect = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sense of the Dragon"
+name = "Sense of the Dragon"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M (worn dragon scale); 1 std; Touch; 1 min/level; Will negates (harmless), SR Yes (harmless). Grants 30-ft. nonvisual blindsense-like pinpointing of creatures with line of effect (concealment miss chance still applies; eligible for permanency on self at 1,500 XP)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Steal Size"
+name = "Steal Size"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M (powdered iron); 1 std; Close (1 humanoid larger than you); 1 min/level (D); Fortitude negates, SR Yes. Shrinks target by 1 size category (as reduce person) while growing you by 1 size category (as enlarge person); ending on either ends both."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level (D)", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Sticky Floor"
+name = "Sticky Floor"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M (hardened sap); 1 std; Close (10-ft.-by-10-ft. square); 1 hour/level; Reflex partial, SR No. Grounded creatures in/entering the square are entangled and stuck in place (Ref allows movement while remaining entangled; DC 15 Str or Escape Artist std breaks free; re-save each round)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level", instantaneous = false, widenable = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Summon Aspect of Bahamut"
+name = "Summon Aspect of Bahamut"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Good"]
+class_levels = { Cleric = 7, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, F/DF (silver dragon scale; Good casters only); 1 round; Close; Concentration (max 1 round/level) + 1 round; None, SR No. Summons 1 Huge Aspect of Bahamut (CR 12) to fight your enemies."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "close", duration = "Concentration (max 1 round/level) + 1 round", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Tail Slap"
+name = "Tail Slap"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 2 }
+summary = "V, S; 1 std; Personal; 1 round/level; None, SR Yes. Evokes a force dragon tail usable 1/rd (std) for a melee touch attack dealing 1d6 force damage/2 CL (max 10d6); first strike (or every strike if Dragon/Dragonblood) pushes foes <=1 size larger back 5 ft. + 5 ft./5 damage on failed DC 12 + CL Str check (+2d6 if blocked by wall)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tail Sweep"
+name = "Tail Sweep"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4 }
+summary = "V, S; 1 std; 10-ft.-radius burst centered on you; Instantaneous; Reflex half, SR Yes. Sweeping force tail deals 1d6 force damage/CL (+1 CL if Dragon/Dragonblood) and knocks creatures that fail their Reflex save prone."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Unfettered Grasp"
+name = "Unfettered Grasp"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 std; Close (1 grappling or pinned creature); Instantaneous; None, SR Yes. Target immediately makes an opposed grapple check out of turn; on success, it immediately escapes any grapple or pin."
+page = 118
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Wall of Scales"
+name = "Wall of Scales"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 4 }
+summary = "V, S, M (pristine dragon scale); 1 std; Medium (up to one 5-ft. square/level, shapeable); 1 min/level; See text, SR No. Creates an anchored barrier of living dragonhide (1 in./2 CL thick, 10 HP/in. per square, immune to acid & fire, unbreakable by Str checks, DR 5/magic +5 per 5 CL above 5th up to 20/magic)."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 minute/level", instantaneous = false, defense = { save = "reflex", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wings of Bounding"
+name = "Wings of Bounding"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1 }
+summary = "V, S; 1 swift; Personal; Instantaneous; None, SR No. Grants +20 circumstance bonus (+1 extra per 2 CL, max +10, if Dragon/Dragonblood) on 1 Jump check this round and reduces intentional jump-down falling distance by 30 ft. on a DC 15 Jump check."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "Instantaneous", instantaneous = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wings of Cover"
+name = "Wings of Cover"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 2 }
+summary = "V, S; 1 immediate; Personal; Instantaneous; None, SR No. Force dragon wings grant total cover against 1 incoming weapon, spell, or psionic attack (negating line of effect, or granting +8 AC and +4 Reflex vs. an area attack); Dragon/Dragonblood casters also shield 1 adjacent ally per 3 CL."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "immediate", range = "personal", duration = "Instantaneous", instantaneous = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wings of Flurry"
+name = "Wings of Flurry"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 4 }
+summary = "V, S; 1 std; 30-ft.-radius burst (selective targets); Instantaneous; Reflex half, SR Yes. Force dragon wings batter designated foes within 30 ft. for 1d6 uncapped force damage/CL (+1 CL if Dragon/Dragonblood) and daze targets that fail their Reflex save for 1 round."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, targets_creatures = true, defense = { save = "reflex", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wings of Swift Flying"
+name = "Wings of Swift Flying"
+school = "Evocation"
+descriptors = ["Force"]
+class_levels = { Sorcerer = 1 }
+summary = "V, S; 1 std; Personal; 1 hour/level (or until underlying flight ends); None, SR No. Adds +30 ft. (+40 ft. if Dragon/Dragonblood) to an already active temporary magical or psionic fly speed."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 hour/level", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Chapter 7: Psionic Powers (4 Powers, p. 120 — strictly in [[powers]])
+# ------------------------------------------------------------------------------
+
+[[powers]]
+id = "Breath Barrier"
+name = "Breath Barrier"
+discipline = "Metacreativity"
+classes = { Psion = 3, "Psychic Warrior" = 3, Wilder = 3 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "10 ft."
+target_or_area = "10-ft.-radius emanation centered on you"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 5
+augment = "For every 2 additional PP spent, the barrier absorbs an additional 12 points of breath weapon damage before collapsing."
+summary = "Mobile 10-ft. sphere blocks fogs and gaseous breaths (fog cloud, cloudkill, poison gas) and absorbs up to 60 HP of direct breath weapon damage before collapsing."
+page = 120
+
+[[powers]]
+id = "Dragon Hearted"
+name = "Dragon Hearted"
+discipline = "Psychometabolism"
+classes = { Psion = 4, "Psychic Warrior" = 4, Wilder = 4 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 min./level (D)"
+power_resistance = false
+power_points = 7
+augment = "Spend 4 additional PP to manifest this power as an immediate action."
+summary = "Emulate a red dragon (immunity to fire, vulnerability to cold) or a white dragon (immunity to cold, vulnerability to fire) for 1 min/level."
+page = 120
+
+[[powers]]
+id = "Evade Breath"
+name = "Evade Breath"
+discipline = "Psychometabolism"
+classes = { "Psychic Warrior" = 2, Psion = 4, Wilder = 4 }
+display = "Material"
+manifesting_time = "1 immediate action"
+range = "Personal"
+target_or_area = "You"
+duration = "Instantaneous"
+power_resistance = false
+power_points = 3
+augment = "Spend 4 additional PP to take only half damage even on a failed Reflex save."
+summary = "Immediate action when making a successful Reflex save against a half-damage breath weapon (3 PP Psychic Warrior / 7 PP Psion-Wilder): take 0 damage instead of half."
+page = 120
+
+[[powers]]
+id = "Sense of the Dragon, Psionic"
+name = "Sense of the Dragon, Psionic"
+discipline = "Psychometabolism"
+classes = { Psion = 5, "Psychic Warrior" = 5, Wilder = 5 }
+display = "Visual"
+manifesting_time = "1 standard action"
+range = "Personal"
+target_or_area = "You"
+duration = "1 hour/level (D)"
+power_resistance = false
+power_points = 9
+augment = "For every 2 additional PP spent, increase the pinpointing range by +5 feet."
+summary = "Pinpoint creatures with line of effect within 30 ft. without Spot or Listen checks for 1 hour/level (as sense of the dragon)."
+page = 120
+
+# ------------------------------------------------------------------------------
+# Web Enhancement ('Kobolds: Playing to Their Strengths'): Kobold Domain
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Kobold"
+name = "Kobold"
+granted_power = "Add Disable Device and Search to your Cleric class skills; use Search to find traps with DC > 20, use Disable Device to disarm magic traps, and beat a trap's DC by 10+ to bypass it with your party without disarming."
+spells = { "1" = "Create Trap", "2" = "Gnome Blight", "3" = "Fire Trap", "4" = "Stone Sphere", "5" = "Transmute Rock to Mud", "6" = "Contingency", "7" = "Maze", "8" = "Ironguard", "9" = "Imprisonment" }
+page = 150
+
+# ------------------------------------------------------------------------------
+# Appendix: Draconic Pantheon Deities (9 RotD-Exclusive Deities, pp. 150–157)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Aasterinian"
+name = "Aasterinian"
+alignment = "CN"
+domains = ["Chaos", "Charm", "Dragon", "Illusion", "Luck", "Trade", "Travel", "Trickery"]
+favored_weapon = "Scimitar"
+pantheon = "Draconic"
+page = 150
+
+[[deities]]
+id = "Astilabor"
+name = "Astilabor"
+alignment = "TN"
+domains = ["Cavern", "Dragon", "Metal", "Protection", "Wealth"]
+favored_weapon = "Scimitar"
+pantheon = "Draconic"
+page = 150
+
+[[deities]]
+id = "Chronepsis"
+name = "Chronepsis"
+alignment = "TN"
+domains = ["Death", "Dragon", "Fate", "Knowledge", "Planning", "Time"]
+favored_weapon = "Scythe"
+pantheon = "Draconic"
+page = 152
+
+[[deities]]
+id = "Falazure"
+name = "Falazure"
+alignment = "NE"
+domains = ["Darkness", "Death", "Dragon", "Evil", "Undeath"]
+favored_weapon = "Scimitar"
+pantheon = "Draconic"
+page = 153
+
+[[deities]]
+id = "Garyx"
+name = "Garyx"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Dragon", "Evil", "Fire", "Renewal"]
+favored_weapon = "Sickle"
+pantheon = "Draconic"
+page = 154
+
+[[deities]]
+id = "Hlal"
+name = "Hlal"
+alignment = "CG"
+domains = ["Chaos", "Dragon", "Good", "Rune", "Trickery"]
+favored_weapon = "Sword (Short)"
+pantheon = "Draconic"
+page = 155
+
+[[deities]]
+id = "Io"
+name = "Io"
+alignment = "TN"
+domains = ["Dragon", "Knowledge", "Magic", "Spell", "Strength", "Travel", "Wealth"]
+favored_weapon = "Scimitar"
+pantheon = "Draconic"
+page = 155
+
+[[deities]]
+id = "Lendys"
+name = "Lendys"
+alignment = "LN"
+domains = ["Destruction", "Dragon", "Law", "Protection", "Retribution"]
+favored_weapon = "Longsword"
+pantheon = "Draconic"
+page = 156
+
+[[deities]]
+id = "Tamara"
+name = "Tamara"
+alignment = "NG"
+domains = ["Dragon", "Family", "Good", "Healing", "Strength", "Sun"]
+favored_weapon = "Scimitar"
+pantheon = "Draconic"
+page = 157
+
+# ------------------------------------------------------------------------------
+# Chapter 8: Special Materials (3 Equipment Modifiers, p. 122)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Chitin"
+name = "Chitin"
+cost_gp = 300.0
+max_dex_bonus_delta = 1
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor", "Shield"]
+item_types = ["Armor", "Shield"]
+replaces = ["MWORKA"]
+summary = "Giant-beetle nonmetal masterwork carapace for breastplate, half-plate, full plate, and shields: costs 2x standard masterwork price, increases Max Dex Bonus by +1, hardness 5, 10 HP/inch."
+page = 122
+
+[[equipment_modifiers]]
+id = "Colored Metal (Basic)"
+name = "Colored Metal (Basic)"
+cost_gp = 10.0
+type_tags = ["Cosmetic", "Weapon", "Armor", "Shield"]
+item_types = ["Weapon", "Armor", "Shield"]
+summary = "Mineral-smelted single-color alloyed steel/iron (+10% base item cost; retains full steel hardness and hit points)."
+page = 122
+
+[[equipment_modifiers]]
+id = "Colored Metal (Custom)"
+name = "Colored Metal (Custom)"
+cost_gp = 25.0
+type_tags = ["Cosmetic", "Weapon", "Armor", "Shield"]
+item_types = ["Weapon", "Armor", "Shield"]
+summary = "Multicolored gradient or dragon-scale patterned mineral-smelted metal (+25% base item cost; retains full steel hardness and hit points)."
+page = 122
+
+# ------------------------------------------------------------------------------
+# Chapter 8 & Web Enhancement: Alchemical Gear, Exotic Weapons, Wondrous Items &
+# Draconic Grafts (39 Items, pp. 122–130)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bitterleaf Oil"
+name = "Bitterleaf Oil"
+cost_gp = 25.0
+weight_lb = 0.5
+slot = "none"
+type_tags = ["Alchemical", "Consumable"]
+summary = "Salve flask (10 daily full-round applications): prevents kobold scale shedding and heals +1 extra HP per HD (max +5) with a full night's rest."
+page = 122
+
+[[equipment]]
+id = "Ditherbomb (Weak)"
+name = "Ditherbomb (Weak)"
+cost_gp = 100.0
+weight_lb = 0.5
+slot = "weapon"
+type_tags = ["Alchemical", "Thrown", "Splash"]
+summary = "Move action shake arms bomb to detonate 1d3 rounds later; std throw deals 1d6 acid damage in a 5-ft.-radius burst (Ref DC 10 half; ignores stone hardness)."
+page = 122
+
+[[equipment]]
+id = "Ditherbomb (Strong)"
+name = "Ditherbomb (Strong)"
+cost_gp = 300.0
+weight_lb = 0.5
+slot = "weapon"
+type_tags = ["Alchemical", "Thrown", "Splash"]
+summary = "Move action shake arms bomb to detonate 1d3 rounds later; std throw deals 1d4 x 1d6 acid damage in a 10-ft.-radius burst (Ref DC 12 half; ignores stone hardness)."
+page = 122
+
+[[equipment]]
+id = "Ditherbomb (Wyrm)"
+name = "Ditherbomb (Wyrm)"
+cost_gp = 1000.0
+weight_lb = 1.0
+slot = "weapon"
+type_tags = ["Alchemical", "Thrown", "Splash"]
+summary = "Move action shake arms bomb to detonate 1d3 rounds later; std throw deals 1d6 x 1d8 acid damage in a 15-ft.-radius burst (Ref DC 15 half; ignores stone hardness)."
+page = 122
+
+[[equipment]]
+id = "Fire Beetle Lamp"
+name = "Fire Beetle Lamp"
+cost_gp = 10.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Alchemical", "Adventuring Gear", "LightSource"]
+summary = "Alchemically preserved fire beetle gland lamp shedding 15-ft. bright / 30-ft. shadowy illumination for 6 days after creation."
+page = 123
+
+[[equipment]]
+id = "Sundark Goggles"
+name = "Sundark Goggles"
+cost_gp = 10.0
+weight_lb = 0.0
+slot = "head"
+type_tags = ["Adventuring Gear", "Eyegear"]
+summary = "Smoked lenses negate Light Sensitivity dazzled penalties in bright light and grant +2 circumstance on saves vs. gaze attacks (blocks using own gaze attacks; -2 Search/Spot if wearer lacks darkvision and low-light vision)."
+page = 123
+
+[[equipment]]
+id = "Double Crossbow (Hand)"
+name = "Double Crossbow (Hand)"
+cost_gp = 200.0
+weight_lb = 3.0
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 19
+wield = "Light"
+proficiency = "Double Crossbow (Hand)"
+slot = "weapon"
+type_tags = ["Weapon", "Exotic", "Ranged", "Piercing", "Crossbow"]
+summary = "Web Enhancement ('Kobolds: Playing to Their Strengths'): Twin-limbed exotic hand crossbow (30-ft. increment) capable of firing 1 bolt normally or 2 bolts simultaneously on a single attack action at a -2 penalty on each shot."
+page = 121
+
+[[equipment]]
+id = "Double Crossbow (Light)"
+name = "Double Crossbow (Light)"
+cost_gp = 70.0
+weight_lb = 6.0
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 19
+wield = "TwoHanded"
+proficiency = "Double Crossbow (Light)"
+slot = "weapon"
+type_tags = ["Weapon", "Exotic", "Ranged", "Piercing", "Crossbow"]
+summary = "Web Enhancement ('Kobolds: Playing to Their Strengths'): Twin-limbed exotic light crossbow (80-ft. increment) capable of firing 1 bolt normally or 2 bolts simultaneously at a -2 penalty on each shot."
+page = 121
+
+[[equipment]]
+id = "Double Crossbow (Heavy)"
+name = "Double Crossbow (Heavy)"
+cost_gp = 100.0
+weight_lb = 12.0
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 19
+wield = "TwoHanded"
+proficiency = "Double Crossbow (Heavy)"
+slot = "weapon"
+type_tags = ["Weapon", "Exotic", "Ranged", "Piercing", "Crossbow"]
+summary = "Web Enhancement ('Kobolds: Playing to Their Strengths'): Twin-limbed exotic heavy crossbow (120-ft. increment) capable of firing 1 bolt normally or 2 bolts simultaneously at a -2 penalty on each shot."
+page = 121
+
+[[equipment]]
+id = "Amulet of Warmth"
+name = "Amulet of Warmth"
+cost_gp = 1000.0
+weight_lb = 0.5
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Maintains a 70°F ambient cocoon around wearer and gear (as endure elements); ceases functioning for 24 hours if dealt any cold damage."
+page = 123
+
+[[equipment]]
+id = "Angriz's Chest"
+name = "Angriz's Chest"
+cost_gp = 1000.0
+weight_lb = 50.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Container"]
+summary = "Preserves any dead flesh stored inside fresh and unspoiled indefinitely, halting decay until removed."
+page = 124
+
+[[equipment]]
+id = "Folding Trap (Ceiling Pendulum)"
+name = "Folding Trap (Ceiling Pendulum)"
+cost_gp = 28200.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Trap"]
+summary = "Wooden sphere that unfolds on Draconic command ('turalisjth', std) into an armed ceiling pendulum trap and refolds within 30 ft. ('kosjth', std)."
+page = 124
+
+[[equipment]]
+id = "Folding Trap (Scything Blade)"
+name = "Folding Trap (Scything Blade)"
+cost_gp = 3400.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Trap"]
+summary = "Wooden sphere that unfolds on Draconic command ('turalisjth', std) into an armed scything blade trap and refolds within 30 ft. ('kosjth', std)."
+page = 124
+
+[[equipment]]
+id = "Folding Trap (Tripping Chain)"
+name = "Folding Trap (Tripping Chain)"
+cost_gp = 7600.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Trap"]
+summary = "Wooden sphere that unfolds on Draconic command ('turalisjth', std) into an armed tripping chain trap and refolds within 30 ft. ('kosjth', std)."
+page = 124
+
+[[equipment]]
+id = "Folding Trap (Wall Blade)"
+name = "Folding Trap (Wall Blade)"
+cost_gp = 5000.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Trap"]
+summary = "Wooden sphere that unfolds on Draconic command ('turalisjth', std) into an armed wall blade trap and refolds within 30 ft. ('kosjth', std)."
+page = 124
+
+[[equipment]]
+id = "Folding Trap (Wall Scythe)"
+name = "Folding Trap (Wall Scythe)"
+cost_gp = 34400.0
+weight_lb = 1.0
+slot = "none"
+type_tags = ["Magic", "Wondrous", "Trap"]
+summary = "Wooden sphere that unfolds on Draconic command ('turalisjth', std) into an armed wall scythe trap and refolds within 30 ft. ('kosjth', std)."
+page = 124
+
+[[equipment]]
+id = "Necklace of Dragon's Teeth"
+name = "Necklace of Dragon's Teeth"
+cost_gp = 24000.0
+weight_lb = 0.5
+slot = "special"
+type_tags = ["Magic", "Wondrous"]
+summary = "Slotless leather cord holding 12 pierced dragon fangs; std action throw 1 fang to summon a loyal CR 4 Draconic Myrmidon on the next round for 10 rounds (CL 10th)."
+page = 124
+
+[[equipment]]
+id = "Medallion of Io (Black)"
+name = "Medallion of Io (Black)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Acid Resistance 10 and +4 bonus on Handle Animal checks with reptiles (single-attunement Medallion of Io)."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Blue)"
+name = "Medallion of Io (Blue)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Electricity Resistance 10 and +4 bonus on Bluff checks."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Brass)"
+name = "Medallion of Io (Brass)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Fire Resistance 10 and +4 bonus on Handle Animal checks."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Bronze)"
+name = "Medallion of Io (Bronze)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Electricity Resistance 10 and +4 bonus on Sense Motive checks."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Copper)"
+name = "Medallion of Io (Copper)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Acid Resistance 10 and +4 bonus on Perform checks."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Gold)"
+name = "Medallion of Io (Gold)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Fire Resistance 10 and +4 bonus on Fortitude saves against ability damage, ability drain, and ability score penalties."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Green)"
+name = "Medallion of Io (Green)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Acid Resistance 10 and allows untrained Diplomacy checks (+5 DC) to influence plant creatures."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Red)"
+name = "Medallion of Io (Red)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Fire Resistance 10 and +4 bonus on Will saves against illusion spells and effects."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (Silver)"
+name = "Medallion of Io (Silver)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Cold Resistance 10 and +4 bonus on checks to resist being tripped or knocked down."
+page = 125
+
+[[equipment]]
+id = "Medallion of Io (White)"
+name = "Medallion of Io (White)"
+cost_gp = 1000.0
+weight_lb = 0.0
+slot = "neck"
+type_tags = ["Magic", "Wondrous", "Amulet"]
+summary = "Grants Cold Resistance 10 and +4 bonus on Balance checks."
+page = 125
+
+[[equipment]]
+id = "Softhands Gloves"
+name = "Softhands Gloves"
+cost_gp = 2000.0
+weight_lb = 0.0
+slot = "hands"
+type_tags = ["Magic", "Wondrous", "Gloves"]
+summary = "Blends invisibly into skin, concealing scales, horns, slit pupils, and draconic features (negating cross-race Disguise penalty while suppressing natural claw attacks)."
+page = 125
+
+[[equipment]]
+id = "Spellflinging Spear"
+name = "Spellflinging Spear"
+cost_gp = 21302.0
+weight_lb = 6.0
+damage = "1d8"
+crit_mult = "x3"
+wield = "TwoHanded"
+base_item = "Spear"
+proficiency = "Spear"
+slot = "weapon"
+type_tags = ["Magic", "Weapon", "Simple", "Melee", "Ranged", "Thrown", "Piercing"]
+summary = "+1 resizing spear (shifts on command between shortspear, spear, and longspear; hardness 12, 20 HP) that stores a touch/ray spell and discharges it on a thrown hit."
+page = 125
+
+# Draconic Grafts (10 Grafts, pp. 126–130)
+
+[[equipment]]
+id = "Buffeting Wings"
+name = "Buffeting Wings"
+cost_gp = 100000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+summary = "Draconic Graft (shoulders; permanent HP cost + -2 Dex): Grants fly speed = base land speed (average, light load only, no shield larger than buckler) and 2 secondary grounded wing slam attacks (1d4 Medium)."
+page = 127
+
+[[equipment]]
+id = "Dragonbone Legs"
+name = "Dragonbone Legs"
+cost_gp = 8000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb,Jump,Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Dragonbone Legs" } } }, source = { source = "races_of_the_dragon", reason = "Dragonbone Legs" } },
+]
+summary = "Draconic Graft (legs): Grants +4 bonus on Climb, Jump, and Swim checks."
+page = 128
+
+[[equipment]]
+id = "Dragonheart Presence"
+name = "Dragonheart Presence"
+cost_gp = 12000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+summary = "Draconic Graft (chest): Grants immunity to paralysis and dragon frightful presence, plus +2 on Bluff, Diplomacy, Gather Information, and Intimidate checks with dragonblood creatures."
+page = 128
+
+[[equipment]]
+id = "Frightful Crest"
+name = "Frightful Crest"
+cost_gp = 28000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+summary = "Draconic Graft (head): Activates when charging or attacking to force living non-dragon enemies within 30 ft. to save (Will DC 10 + 1/2 HD + Cha mod, 24-hr immunity on pass) or be panicked 1 rd (if HD < yours) or shaken 1 rd (if HD >= yours)."
+page = 128
+
+[[equipment]]
+id = "Glaring Eye"
+name = "Glaring Eye"
+cost_gp = 10000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Glaring Eye" } } }, source = { source = "races_of_the_dragon", reason = "Glaring Eye" } },
+]
+summary = "Draconic Graft (eye): Grants Blindsense 30 ft., +2 on Search and Spot checks, and immunity to magic sleep effects."
+page = 128
+
+[[equipment]]
+id = "Gleaming Scales"
+name = "Gleaming Scales"
+cost_gp = 9000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Gleaming Scales" } } }, source = { source = "races_of_the_dragon", reason = "Gleaming Scales" } },
+]
+summary = "Draconic Graft (skin): Improves natural armor by +1 (stacking with Amulet of Natural Armor) and grants +5 resistance to the donor dragon's energy type (stacking with existing resistance)."
+page = 129
+
+[[equipment]]
+id = "Metabolic Fire"
+name = "Metabolic Fire"
+cost_gp = 56000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+summary = "Draconic Graft (throat/chest): Grants a 6d8 breath weapon usable every 1d4 rounds (30-ft. cone or 60-ft. line of donor dragon's energy type; Ref DC 10 + 1/2 HD + Con mod half)."
+page = 129
+
+[[equipment]]
+id = "Resilient Scales"
+name = "Resilient Scales"
+cost_gp = 70000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+summary = "Draconic Graft (skin): Grants Energy Resistance 30 matching donor dragon's immunity and counts as 2 grafts toward draconic graft DR X/magic scaling when paired with another graft."
+page = 129
+
+[[equipment]]
+id = "Smashing Tail"
+name = "Smashing Tail"
+cost_gp = 30000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Balance,Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "races_of_the_dragon", reason = "Smashing Tail" } } }, source = { source = "races_of_the_dragon", reason = "Smashing Tail" } },
+]
+summary = "Draconic Graft (spine): Grants a secondary tail slam dealing damage as a dragon 1 size larger (1d8 Medium + 1.5x Str mod) and +2 on Balance and Swim checks."
+page = 130
+
+[[equipment]]
+id = "Taloned Arm"
+name = "Taloned Arm"
+cost_gp = 34000.0
+weight_lb = 0.0
+slot = "special"
+type_tags = ["Draconic Graft", "Magic"]
+summary = "Draconic Graft (arm): Grants a secondary claw natural attack (1d4 Small, 1d6 Medium, 1d8 Large) usable alongside weapon attacks in a full attack."
+page = 130
+
+# ------------------------------------------------------------------------------
+# Monsters: Draconic Myrmidon & Spawn of Tiamat (7 Creatures)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Draconic Myrmidon"
+name = "Draconic Myrmidon"
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dragonblood", "Human"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Draconic Myrmidon natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Draconic Myrmidon natural armor" } },
+]
+summary = "Medium dragonblood human warrior summoned by Necklace of Dragon's Teeth (CR 4; 4d8 HD, 26 HP, AC 18; +1 NA, Darkvision 60 ft., Low-light vision, +4 saves vs. sleep/paralysis, 2 claws 1d3 + masterwork longsword & heavy shield)."
+page = 124
+
+[[races]]
+id = "Greenspawn Sneak"
+name = "Greenspawn Sneak"
+size = "S"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Dragonblood"]
+ability_adjustments = { DEX = 6, CON = 2, WIS = 4 }
+favored_class = "Rogue"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Greenspawn Sneak natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Greenspawn Sneak natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Hide,Move Silently", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_the_dragon", reason = "Greenspawn Sneak stealth" } } }, source = { source = "races_of_the_dragon", reason = "Greenspawn Sneak stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Acid, Sleep, and Paralysis & Sneak Attack +1d6" }, source = { source = "races_of_the_dragon", reason = "Greenspawn Sneak traits" } },
+]
+summary = "Small NE Spawn of Tiamat Monstrous Humanoid (Dragonblood); +6 Dex, +2 Con, +4 Wis; 2d8 RHD; speed 30 ft.; +3 NA; Darkvision 60 ft., Low-light vision; immune acid, magic sleep, and paralysis; +1d6 Sneak Attack, Two-Weapon Fighting bonus feat, +5 racial Bluff/Hide/Move Silently; Favored Class: Rogue; CR 2, LA +4."
+page = 133
+
+[[races]]
+id = "Greenspawn Leaper"
+name = "Greenspawn Leaper"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Greenspawn Leaper natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Greenspawn Leaper natural armor" } },
+]
+summary = "Medium NE Spawn of Tiamat Magical Beast (Dragonblood; CR 2; 3d10 HD; speed 40 ft.; +4 NA). Immune to acid, magic sleep, and paralysis; arboreal gliding flaps, +15 Jump, bite 1d6+3 plus acid/poison ambush."
+page = 133
+
+[[races]]
+id = "Bluespawn Burrower"
+name = "Bluespawn Burrower"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Bluespawn Burrower natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Bluespawn Burrower natural armor" } },
+]
+summary = "Large LE Spawn of Tiamat Magical Beast (Dragonblood; CR 9; 9d10 HD; speed 30 ft., burrow 30 ft. through solid stone, tremorsense 60 ft.; +8 NA). Immune to electricity, sleep, and paralysis; Electrified Tail & Stone Swim."
+page = 133
+
+[[races]]
+id = "Redspawn Arcaniss"
+name = "Redspawn Arcaniss"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Dragonblood", "Fire"]
+ability_adjustments = { DEX = 6, INT = 6, CHA = 6 }
+favored_class = "Sorcerer"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Redspawn Arcaniss natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Redspawn Arcaniss natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Innate 6th-Level Sorcerer Casting & Armored Mage (Light/Medium Armor & Light Shield)" }, source = { source = "races_of_the_dragon", reason = "Redspawn Arcaniss traits" } },
+]
+summary = "Medium CE Spawn of Tiamat Monstrous Humanoid (Dragonblood, Fire); +6 Dex, +6 Int, +6 Cha; 8d8 RHD; speed 30 ft.; +5 NA; immune fire, sleep, and paralysis, vulnerable to cold; casts spells as a 6th-level Sorcerer (stacking with Sorcerer class levels) and ignores ASF in light/medium armor and light shields; Favored Class: Sorcerer; CR 6, LA +4."
+page = 133
+
+[[races]]
+id = "Blackspawn Raider"
+name = "Blackspawn Raider"
+size = "M"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 10, INT = -2, WIS = 4, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 3
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Blackspawn Raider natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Blackspawn Raider natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Breath Weapon (Su, 60-ft. line, 4d6 acid, every 1d4 rds)" }, source = { source = "races_of_the_dragon", reason = "Blackspawn Raider breath" } },
+]
+summary = "Medium CE Spawn of Tiamat Monstrous Humanoid (Dragonblood); +10 Str, +4 Dex, +10 Con, -2 Int, +4 Wis, -2 Cha; 8d8 RHD; speed 40 ft.; +6 NA; Darkvision 60 ft., Low-light vision, scent; immune acid, sleep, and paralysis; 60-ft. line of 4d6 acid breath weapon every 1d4 rds (Ref DC 10 + 1/2 HD + Con mod half); Favored Class: Barbarian; CR 4, LA +3."
+page = 133
+
+[[races]]
+id = "Whitespawn Hunter"
+name = "Whitespawn Hunter"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold", "Dragonblood"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, INT = -2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_the_dragon", reason = "Whitespawn Hunter natural armor" } } }, source = { source = "races_of_the_dragon", reason = "Whitespawn Hunter natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Icewalk (Ex), Scent & Cold Immunity" }, source = { source = "races_of_the_dragon", reason = "Whitespawn Hunter traits" } },
+]
+summary = "Medium CE Spawn of Tiamat Monstrous Humanoid (Cold, Dragonblood); +6 Str, +2 Dex, +4 Con, -2 Int; 6d8 RHD; speed 30 ft., climb 20 ft.; +4 NA; Darkvision 60 ft., Low-light vision, scent; immune cold, sleep, and paralysis, vulnerable to fire; Icewalk (move across ice/snow at full speed without Balance checks); Favored Class: Ranger; CR 4, LA +2."
+page = 133

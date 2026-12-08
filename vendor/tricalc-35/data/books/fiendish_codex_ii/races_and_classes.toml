@@ -1,0 +1,341 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Fiendish Codex II: Tyrants of the Nine Hells — Chapter 3
+#   - Playable Race: Hellbred (Base + Body & Spirit Aspects, pp. 77–80)
+#   - Prestige Classes (4, pp. 86–98):
+#       1. Hellbreaker (10 levels, pp. 86–89)
+#       2. Hellfire Warlock (3 levels, pp. 89–92)
+#       3. Hellreaver (10 levels, pp. 92–95)
+#       4. Soulguard (10 levels, pp. 95–98)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Race — Hellbred (pp. 77–80)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Hellbred"
+name = "Hellbred"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Hellbred"]
+favored_class = "Paladin"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Infernal" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred automatic languages" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiendish Codex II p.78", reason = "Infernal Mien" } } }, source = { source = "Fiendish Codex II p.78", reason = "Infernal Mien" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "fiendish_codex_ii", entity_type = "feat", key = "Devil's Favor" }, ignore_prerequisites = true }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Infernal Mien (Ex: +2 racial bonus on Intimidate checks)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evil Exception (Ex: cast [Evil] spells regardless of alignment/class and wield evil magic items without negative levels; still subject to class conduct codes)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hellbound (Su: soul claimed by Baator; can be restored to life only by resurrection or greater magic)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Infernal Aspect (choose permanently at creation: Body [+2 Con, -2 Int, +4 poison saves, bonus Devil-Touched feats at 4 & 14 HD] or Spirit [+2 Cha, -2 Con, +2 Sense Motive, Darkvision 30/60/120 ft., See in Darkness at 12 HD, Telepathy 100 ft. at 15 HD])" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred Infernal Aspect" } },
+]
+summary = "Medium Humanoid (Hellbred); speed 30 ft.; Infernal Mien (+2 racial Intimidate); Evil Exception (Ex: cast [Evil] spells and wield evil magic items without negative levels regardless of alignment); Hellbound (Su: revivable only by resurrection or greater magic); bonus feat Devil's Favor (ignoring prerequisite); permanent Infernal Aspect choice — Body (+2 Con, -2 Int, +4 saves vs. poison, bonus Devil-Touched feats at 4 HD and 14 HD) or Spirit (+2 Cha, -2 Con, +2 racial Sense Motive, Darkvision 30 ft. [60 ft. at 6 HD, 120 ft. at 9 HD], See in Darkness at 12 HD, Telepathy 100 ft. at 15 HD); Automatic Languages: Common, Infernal (plus pre-Scourging languages); Favored Class: Paladin (free Paladin multiclassing); LA +0."
+page = 77
+
+[[races]]
+id = "Hellbred (Body)"
+name = "Hellbred (Body Aspect)"
+species_family = "Hellbred"
+branch_axis = "heritage"
+counts_as = ["Hellbred"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Hellbred"]
+ability_adjustments = { CON = 2, INT = -2 }
+favored_class = "Paladin"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Infernal" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred automatic languages" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiendish Codex II p.78", reason = "Infernal Mien" } } }, source = { source = "Fiendish Codex II p.78", reason = "Infernal Mien" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "fiendish_codex_ii", entity_type = "feat", key = "Devil's Favor" }, ignore_prerequisites = true }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Infernal Aspect: Body (Ex: +4 bonus on saves against poison; bonus Devil-Touched feat at 4 HD and 14 HD)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred Body Aspect" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evil Exception (Ex) & Hellbound (Su)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred racial traits" } },
+]
+summary = "Medium Humanoid (Hellbred — Body Aspect); +2 Con, -2 Int; speed 30 ft.; +4 saves vs. poison; +2 racial Intimidate; Devil's Favor bonus feat at 1st HD plus bonus Devil-Touched feats at 4 HD and 14 HD; Evil Exception (cast [Evil] spells and wield evil items without negative levels); Hellbound (requires resurrection or greater to revive); Favored Class: Paladin (free Paladin multiclassing); LA +0."
+page = 78
+
+[[races]]
+id = "Hellbred (Spirit)"
+name = "Hellbred (Spirit Aspect)"
+species_family = "Hellbred"
+branch_axis = "heritage"
+counts_as = ["Hellbred"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Hellbred"]
+ability_adjustments = { CON = -2, CHA = 2 }
+vision = ["Darkvision (30 ft.)"]
+favored_class = "Paladin"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Infernal" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred automatic languages" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiendish Codex II p.78", reason = "Infernal Mien & Spirit Aspect" } } }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred racial skills" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "fiendish_codex_ii", entity_type = "feat", key = "Devil's Favor" }, ignore_prerequisites = true }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Infernal Aspect: Spirit (Su: Darkvision 30 ft. [60 ft. at 6 HD, 120 ft. at 9 HD], See in Darkness at 12 HD, Telepathy 100 ft. at 15 HD)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred Spirit Aspect" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Evil Exception (Ex) & Hellbound (Su)" }, source = { source = "Fiendish Codex II p.78", reason = "Hellbred racial traits" } },
+]
+summary = "Medium Humanoid (Hellbred — Spirit Aspect); +2 Cha, -2 Con; speed 30 ft.; +2 racial Intimidate and Sense Motive; Devil's Favor bonus feat; Darkvision 30 ft. (60 ft. at 6 HD, 120 ft. at 9 HD), See in Darkness (including deeper darkness) at 12 HD, and Telepathy 100 ft. at 15 HD; Evil Exception (cast [Evil] spells and wield evil items without negative levels); Hellbound (requires resurrection or greater to revive); Favored Class: Paladin (free Paladin multiclassing); LA +0."
+page = 78
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Classes (4, pp. 86–98)
+# ------------------------------------------------------------------------------
+
+# --- 1. Hellbreaker (10 Levels, pp. 86–89) ---
+
+[[classes]]
+id = "Hellbreaker"
+name = "Hellbreaker"
+zh_name = "破狱者"
+description = "10-level chaotic anti-baatezu infiltrator prestige class emitting a 20-ft. Telepathic Static aura that blocks telepathy, divination, and summoning while stealing or neutralizing fiendish spell-like and supernatural abilities via +3d6 Sneak Attack."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Tumble",
+]
+page = 86
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { language = { names = ["Infernal"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Improved Feint" },
+    { kind = "name", value = "Undo Resistance" },
+  ], excluded = [], min_count = 3 } },
+  { special_ability = { prefixes = ["Sneak Attack", "Skirmish", "Sudden Strike"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires Sneak Attack +2d6, Skirmish +2d6, or Sudden Strike +2d6)." },
+  { level = 1, anchor = "mantle_of_darkness", name = "Mantle of Darkness", summary = "Ex: Make Hide checks in any kind of darkness, even while observed by creatures with see in darkness." },
+  { level = 1, anchor = "telepathic_static", name = "Telepathic Static", summary = "Su: 20-ft. emanation negates all telepathy within range and impedes divination spells and SLAs cast or used in the area (requires DC 20 + spell level Spellcraft check or effect fails and slot/use is lost; free action to suppress for 1 round)." },
+  { level = 2, anchor = "steal_sla", name = "Steal Spell-Like Ability", summary = "Su: Forgo 2d6 sneak attack dice on a hit (or std-action touch on a willing target) to steal 1 available use of a target's SLA of spell level <= floor(class level / 2) for up to 1 minute (uses target's CL/DC; target cannot use that SLA until discharged or 1 min elapses)." },
+  { level = 3, anchor = "sneak_attack", name = "Sneak Attack +1d6", summary = "Ex: Deal +1d6 sneak attack damage (stacks with other sources); increases to +2d6 at 6th level and +3d6 at 9th level." },
+  { level = 4, anchor = "stowaway", name = "Stowaway", summary = "Su: Immediate action when a conjuration (teleportation) spell or SLA is used within 30 ft. (automatic if willing, or level check DC 10 + effect CL if unwilling) to teleport alongside the caster in the same relative position." },
+  { level = 5, anchor = "neutralize_sla", name = "Neutralize Spell-Like Ability", summary = "Su: Forgo 2d6 sneak attack dice (as Steal SLA, spell level <= floor(class level / 2)) to lock out a target's SLA for a number of rounds equal to your Hellbreaker level (cannot use while holding a stolen ability)." },
+  { level = 6, name = "Sneak Attack +2d6", summary = "Ex: Class sneak attack bonus increases to +2d6." },
+  { level = 7, anchor = "foil_summoning", name = "Foil Summoning", summary = "Su: Telepathic Static also impedes conjuration (calling) and conjuration (summoning) spells and SLAs within 20 ft. (DC 20 + spell level Spellcraft check)." },
+  { level = 8, anchor = "steal_su", name = "Steal Supernatural Ability", summary = "Su: Forgo 2d6 sneak attack dice (as Steal SLA) to steal 1 supernatural ability from a target for up to 1 minute (cannot hold more than one stolen SLA/Su or use Neutralize while holding one)." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Ex: Class sneak attack bonus increases to +3d6." },
+  { level = 10, anchor = "plane_hop", name = "Plane Hop", summary = "Sp: 1/day as an immediate action, use plane shift (personal range, self only)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Telepathic Static", values = { radius_feet = "20" }, classification = { kind = "supernatural", source = "Fiendish Codex II p.86" } },
+  { at_level = 2, name = "Steal Spell-Like Ability", values = { max_spell_level = "floor(CLASSLEVEL/2)" }, classification = { kind = "supernatural", source = "Fiendish Codex II p.86" } },
+  { at_level = 3, name = "Sneak Attack", values = { dice = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "Fiendish Codex II p.86" } },
+  { at_level = 10, name = "Plane Hop", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "Fiendish Codex II p.87" } },
+]
+
+# --- 2. Hellfire Warlock (3 Levels, pp. 89–92) ---
+
+[[classes]]
+id = "Hellfire Warlock"
+name = "Hellfire Warlock"
+zh_name = "狱火魔契师"
+description = "3-level diabolic Warlock prestige class advancing 3/3 invocations and eldritch blast while channeling raw Baatorian hellfire for +2d6 to +6d6 untyped blast damage, metamagic item infusion, stacking fire resistance 10, and retaliatory Hellfire Shield."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Disguise", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Knowledge (The Planes)", "Spellcraft", "Use Magic Device", "Bluff"]
+page = 89
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "HellfireBlastBonusDice", expression = "2*ClassLevel_hellfire_20warlock" }, source = { source = "fc2_w4", rule_id = "35e:fc2_w4:class:hellfire_warlock:hellfireblastbonusdice", reason = "HellfireBlastBonusDice" } },
+  { phase = "class", action = { action = "define_variable", name = "HellfireShieldActive", expression = "if(ClassLevel_hellfire_20warlock>=3,1,0)" }, source = { source = "fc2_w4", rule_id = "35e:fc2_w4:class:hellfire_warlock:hellfireshieldactive", reason = "HellfireShieldActive" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Hellfire Blast +2d6 / +1 Arcane Spellcasting", summary = "Fiendish Codex II, Hellfire Warlock p. 89. Level 1: Hellfire Blast +2d6; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Hellfire Constitution damage and Naberius recovery require explicit pact and damage adjudication; immunity does not pay the cost.", anchor = "invoking" },
+  { level = 2, name = "Hellfire Blast +4d6, Hellfire Infusion / +1 Arcane Spellcasting", summary = "Fiendish Codex II, Hellfire Warlock p. 89. Level 2: Hellfire Blast +4d6, Hellfire Infusion; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Hellfire Constitution damage and Naberius recovery require explicit pact and damage adjudication; immunity does not pay the cost.", anchor = "hellfire_infusion" },
+  { level = 3, name = "Hellfire Blast +6d6, Hellfire Shield / +1 Arcane Spellcasting", summary = "Fiendish Codex II, Hellfire Warlock p. 89. Level 3: Hellfire Blast +6d6, Hellfire Shield; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Hellfire Constitution damage and Naberius recovery require explicit pact and damage adjudication; immunity does not pay the cost.", anchor = "hellfire_shield" },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Hellfire Blast", values = { bonus_dice = "2*CLASSLEVEL", con_damage = "1" }, classification = { kind = "spell_like", source = "Fiendish Codex II p.90" } },
+  { at_level = 2, name = "Resistance to Fire 10", values = { fire_resistance = "10" }, classification = { kind = "extraordinary", source = "Fiendish Codex II p.90" } },
+  { at_level = 2, name = "Hellfire Infusion", values = { uses = "max(1,CHA)" }, daily_uses = "max(1,CHA)", classification = { kind = "supernatural", source = "Fiendish Codex II p.90" } },
+  { at_level = 3, name = "Hellfire Shield", values = { con_damage = "1" }, classification = { kind = "spell_like", source = "Fiendish Codex II p.90" } },
+  { at_level = 1, name = "HellfireBlastBonusDice", values = { value = "2*CLASSLEVEL" } },
+  { at_level = 1, name = "HellfireShieldActive", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+]
+
+[[classes]]
+id = "Hellreaver"
+name = "Hellreaver"
+zh_name = "裂狱勇士"
+description = "10-level full-BAB d10 good-aligned fiend-slayer prestige class entering per-encounter Holy Fury to fuel swift-action Furious Strikes (+2/+1d6 to +8/+4d6), swift Divine Succor healing (10–30 HP), immediate AC/save boosts, Mettle, Call to Judgment dimensional anchor, and Divine Retribution."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Craft",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Sense Motive",
+  "Spot",
+]
+page = 92
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "HolyFuryPoints", initial = { numerator = 0, denominator = 1 } }, source = { source = "Fiendish Codex II p.93", reason = "Hellreaver Holy Fury pool" } },
+  { phase = "class", action = { action = "modify_variable", names = ["HolyFuryPoints"], expression = "ClassLevel_hellreaver+CHA", source = { source = "Fiendish Codex II p.93", reason = "Hellreaver Holy Fury pool" } }, source = { source = "Fiendish Codex II p.93", reason = "Holy Fury" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (entry requires having slain an outsider with the [Evil] subtype)." },
+  { level = 1, anchor = "holy_fury", name = "Holy Fury", summary = "Ex: 1/encounter as a free action until end of encounter, melee attacks count as good-aligned, gain immunity to fear, and gain a pool of Holy Fury points equal to Hellreaver level + Cha modifier." },
+  { level = 1, anchor = "furious_strike", name = "Furious Strike (+2/+1d6)", summary = "Su: Swift action, spend 1 Holy Fury point to grant your next attack against an evil creature +2 attack and +1d6 damage (+4/+2d6 at 4th, +6/+3d6 at 7th, +8/+4d6 at 10th)." },
+  { level = 2, anchor = "divine_succor", name = "Divine Succor (10 pts)", summary = "Su: Swift action, spend 1 Holy Fury point to heal 10 HP to yourself or a good-aligned creature within 20 ft. (20 HP at 5th, 30 HP at 8th)." },
+  { level = 3, anchor = "divine_resolve", name = "Divine Resolve (+2)", summary = "Su: Immediate action (usable after rolling but before result is revealed), spend 1 Holy Fury point for +2 bonus on a saving throw." },
+  { level = 3, anchor = "divine_shield", name = "Divine Shield (+2)", summary = "Su: Immediate action (usable after attack roll but before result is revealed), spend 1 Holy Fury point for +2 bonus to AC against 1 attack." },
+  { level = 4, name = "Furious Strike (+4/+2d6)", summary = "Su: Furious Strike improves to +4 attack and +2d6 damage against evil creatures." },
+  { level = 4, anchor = "mettle", name = "Mettle", summary = "Ex: Successful Fortitude or Will saves against effects with partial or half results (such as Fortitude half or Will partial) completely negate the effect." },
+  { level = 5, name = "Divine Succor (20 pts)", summary = "Su: Divine Succor healing increases to 20 HP." },
+  { level = 5, anchor = "heroic_sacrifice", name = "Heroic Sacrifice", summary = "Su: Swift action, voluntarily take 2 points of Constitution damage to fully replenish your Holy Fury point pool." },
+  { level = 6, anchor = "call_to_judgment", name = "Call to Judgment", summary = "Su: Swift action, spend 3 Holy Fury points; if your next melee attack hits an evil outsider, it is affected by dimensional anchor (CL = Hellreaver level)." },
+  { level = 7, name = "Furious Strike (+6/+3d6)", summary = "Su: Furious Strike improves to +6 attack and +3d6 damage against evil creatures." },
+  { level = 8, name = "Divine Succor (30 pts)", summary = "Su: Divine Succor healing increases to 30 HP." },
+  { level = 9, anchor = "improved_divine_resolve", name = "Improved Divine Resolve (+4)", summary = "Su: Spend 2 Holy Fury points as an immediate action via Divine Resolve to gain a +4 bonus on a saving throw." },
+  { level = 9, anchor = "improved_divine_shield", name = "Improved Divine Shield (+4)", summary = "Su: Spend 2 Holy Fury points as an immediate action via Divine Shield to gain a +4 bonus to AC against 1 attack." },
+  { level = 10, name = "Furious Strike (+8/+4d6)", summary = "Su: Furious Strike reaches +8 attack and +4d6 damage against evil creatures." },
+  { level = 10, anchor = "divine_retribution", name = "Divine Retribution", summary = "Su: 1/day swift action, spend 4 Holy Fury points; if your next attack hits an [Evil] outsider, it must pass Fort DC 10 + 1/2 character level + Cha mod or explode (slain, blinding all evil creatures in a 60-ft. burst for 1 round with no save; on a successful save, takes +10d6 holy damage without blindness)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Holy Fury", values = { pool = "CLASSLEVEL+CHA" }, classification = { kind = "extraordinary", source = "Fiendish Codex II p.93" } },
+  { at_level = 1, name = "Furious Strike", values = { attack_bonus = "2*(1+floor((CLASSLEVEL-1)/3))", damage_dice = "1+floor((CLASSLEVEL-1)/3)" }, classification = { kind = "supernatural", source = "Fiendish Codex II p.93" } },
+  { at_level = 2, name = "Divine Succor", values = { heal_hp = "10*(1+floor((CLASSLEVEL-2)/3))" }, classification = { kind = "supernatural", source = "Fiendish Codex II p.93" } },
+  { at_level = 10, name = "Divine Retribution", values = { uses = "1" }, daily_uses = "1", classification = { kind = "supernatural", source = "Fiendish Codex II p.93" } },
+]
+
+# --- 4. Soulguard (10 Levels, pp. 95–98) ---
+
+[[classes]]
+id = "Soulguard"
+name = "Soulguard"
+zh_name = "护魂卫士"
+description = "10-level lawful divine prestige class advancing 9/10 divine spellcasting while protecting mortal souls from Faustian corruption via Pierce Deception true seeing, Divine Rebuke, charm/compulsion immunities, Dispel Evil, Absolution, Purging Radiance, and a 20-ft. Dimensional Anchor aura."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Decipher Script",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 95
+requirements = [
+  { alignment = { allowed = ["LG", "LN"] } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 9 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { language = { names = ["Infernal"] } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Multiclass Note", summary = "Gains no new weapon, armor, or shield proficiencies. A Paladin who becomes a Soulguard may continue advancing as a Paladin freely." },
+  { level = 1, anchor = "pierce_deception", name = "Pierce Deception", summary = "Sp: Wis mod/day (min 1) as a standard action, sacrifice a prepared spell or spell slot of level S to gain personal true seeing (no material component, CL = divine CL) for S rounds." },
+  { level = 2, anchor = "spellcasting", name = "Spellcasting (9/10 Divine)", summary = "Advances spells per day, spells known (if applicable), and caster level in an existing divine spellcasting class at every level from 2nd through 10th." },
+  { level = 2, anchor = "divine_rebuke", name = "Divine Rebuke", summary = "Su: Swift action, sacrifice a prepared spell or spell slot of level S to rebuke 1 evil outsider within 30 ft.; target must pass Will DC 10 + S + Cha mod or cower for S rounds (ends if attacked)." },
+  { level = 2, anchor = "immunity_charm", name = "Immunity to Charm", summary = "Ex: Gain immunity to all enchantment (charm) spells and effects." },
+  { level = 3, anchor = "dispel_evil", name = "Dispel Evil (1/day)", summary = "Sp: Use dispel evil 1/day (CL = divine CL, Cha-based DC); increases to 2/day at 6th level and 3/day at 9th level." },
+  { level = 4, anchor = "absolution", name = "Absolution", summary = "Sp: Use atonement 1/day, OR purify a willing penitent who abandons all evil gains (removes all corruption points if <=3, or reduces total by 1 if >=4; 1/creature lifetime)." },
+  { level = 5, anchor = "immunity_compulsion", name = "Immunity to Compulsion", summary = "Ex: Gain immunity to all enchantment (compulsion) spells and effects." },
+  { level = 6, name = "Dispel Evil (2/day)", summary = "Sp: Dispel Evil daily uses increase to 2/day." },
+  { level = 7, anchor = "purging_radiance", name = "Purging Radiance", summary = "Su: Standard action (does not provoke AoOs), expend 1 daily Turn Undead attempt to deal 1d6 holy damage per Soulguard level to all evil outsiders within 30 ft." },
+  { level = 8, anchor = "resistance_aura", name = "Resistance Aura", summary = "Su: You and all allies within 20 ft. gain a +2 bonus on saving throws against spells and effects generated by evil outsiders." },
+  { level = 9, name = "Dispel Evil (3/day)", summary = "Sp: Dispel Evil daily uses increase to 3/day." },
+  { level = 10, anchor = "dimensional_anchor", name = "Dimensional Anchor", summary = "Su: Continuous 20-ft. aura prevents any evil outsider within 20 ft. of you from using teleportation spells or effects." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Pierce Deception", values = { uses = "max(1,WIS)" }, daily_uses = "max(1,WIS)", classification = { kind = "spell_like", source = "Fiendish Codex II p.96" } },
+  { at_level = 3, name = "Dispel Evil", values = { uses = "floor(CLASSLEVEL/3)" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "spell_like", source = "Fiendish Codex II p.96" } },
+  { at_level = 4, name = "Absolution", values = { uses = "1" }, daily_uses = "1", classification = { kind = "spell_like", source = "Fiendish Codex II p.96" } },
+  { at_level = 7, name = "Purging Radiance", values = { damage_dice = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "Fiendish Codex II p.96" } },
+]

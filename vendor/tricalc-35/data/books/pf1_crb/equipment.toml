@@ -1,0 +1,438 @@
+format = "gladius.module"
+
+# Pathfinder 1e Core Weapons, Armor, Shields & Iconic Magic Gear
+
+[[equipment]]
+id = "Unarmed Strike"
+name = "Unarmed Strike"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Weapon", "Melee", "Simple", "Unarmed", "Monk", "Bludgeoning", "Finesseable"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Unarmed Strike"
+summary = "Light bludgeoning strike; deals lethal damage and does not provoke with Improved Unarmed Strike or Monk levels."
+page = 142
+
+[[equipment]]
+id = "Dagger"
+name = "Dagger"
+cost_gp = 2.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Dagger"
+material = "Steel"
+summary = "Multi-modal light melee/thrown blade (10 ft. range increment, 19-20/x2); +2 Sleight of Hand to conceal."
+page = 142
+
+[[equipment]]
+id = "Rapier"
+name = "Rapier"
+cost_gp = 20.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Rapier"
+material = "Steel"
+summary = "Finesseable one-handed piercing blade (18-20/x2); ineligible for 1.5x Str or +50% Power Attack in two hands."
+page = 142
+
+[[equipment]]
+id = "Longsword"
+name = "Longsword"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "Classic one-handed martial slashing sword (19-20/x2)."
+page = 142
+
+[[equipment]]
+id = "Scimitar"
+name = "Scimitar"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Scimitar"
+material = "Steel"
+summary = "Curved martial slashing blade (18-20/x2)."
+page = 142
+
+[[equipment]]
+id = "Greatsword"
+name = "Greatsword"
+cost_gp = 50.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Greatsword"
+material = "Steel"
+summary = "Heavy two-handed martial blade (2d6, 19-20/x2)."
+page = 143
+
+[[equipment]]
+id = "Falchion"
+name = "Falchion"
+cost_gp = 75.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 3
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Falchion"
+material = "Steel"
+summary = "Heavy curved two-handed blade (2d4, 18-20/x2)."
+page = 143
+
+[[equipment]]
+id = "Longbow"
+name = "Longbow"
+cost_gp = 75.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Projectile", "Martial", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "Martial projectile bow (1d8, x3, 100 ft. range increment)."
+page = 143
+
+[[equipment]]
+id = "Chain Shirt"
+name = "Chain Shirt"
+cost_gp = 100.0
+weight_lb = 25.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Metal"]
+slot = "body"
+material = "Steel"
+summary = "Light steel armor (+4 AC, max Dex +4, ACP -2, 20% ASF)."
+page = 151
+
+[[equipment]]
+id = "Breastplate"
+name = "Breastplate"
+cost_gp = 200.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Metal"]
+slot = "body"
+material = "Steel"
+summary = "PF1 medium steel armor (+6 AC, max Dex +3, ACP -4, 25% ASF)."
+page = 151
+
+[[equipment]]
+id = "Full Plate"
+name = "Full Plate"
+cost_gp = 1500.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -6
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Metal"]
+slot = "body"
+material = "Steel"
+summary = "PF1 heavy steel armor (+9 AC, max Dex +1, ACP -6, 35% ASF)."
+page = 151
+
+[[equipment]]
+id = "Buckler"
+name = "Buckler"
+cost_gp = 5.0
+weight_lb = 5.0
+armor_bonus = 1
+armor_check_penalty = -1
+arcane_failure_percent = 5
+type_tags = ["Shield", "Buckler", "Metal"]
+slot = "shield"
+material = "Steel"
+summary = "+1 shield AC; loses shield AC until start of next turn when shared arm attacks unless Unhindering Shield is active."
+page = 151
+
+[[equipment]]
+id = "Heavy Steel Shield"
+name = "Heavy Steel Shield"
+cost_gp = 20.0
+weight_lb = 15.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Metal"]
+slot = "shield"
+material = "Steel"
+summary = "+2 shield AC; can shield bash (1d4 bludgeoning)."
+page = 151
+
+[[equipment]]
+id = "Tower Shield"
+name = "Tower Shield"
+cost_gp = 30.0
+weight_lb = 45.0
+armor_bonus = 4
+max_dex_bonus = 2
+armor_check_penalty = -10
+arcane_failure_percent = 50
+type_tags = ["Shield", "Tower", "Wood"]
+slot = "shield"
+material = "Wood"
+summary = "+4 shield AC, max Dex +2, -2 attack penalty (negated by Tower Shield Specialist); may grant total cover as a standard action."
+page = 151
+
+[[equipment]]
+id = "Cloak of Resistance +1"
+name = "Cloak of Resistance +1"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Cape"]
+slot = "none"
+summary = "Grants +1 resistance bonus on all saving throws."
+page = 506
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Resistance", source = { source = "PF1 CRB", reason = "Cloak of Resistance +1" } } }, source = { source = "PF1 CRB", reason = "Cloak of Resistance +1" } },
+]
+
+[[equipment]]
+id = "Gloves of Dueling"
+name = "Gloves of Dueling"
+cost_gp = 15000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic"]
+slot = "hands"
+summary = "Increases Fighter Weapon Training bonus by +2 (`wt.global_delta`) and grants +4 CMD against disarm and sunder."
+page = 305
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "wt.global_delta", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "PF1 APG", reason = "Gloves of Dueling" } } }, source = { source = "PF1 APG", reason = "Gloves of Dueling" } },
+]
+
+[[equipment]]
+id = "Starknife"
+name = "Starknife"
+cost_gp = 24.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Finesseable"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Starknife"
+material = "Steel"
+summary = "Multi-modal light martial piercing melee/thrown blade (20 ft. range increment, 20/x3); Desna's favored weapon."
+page = 142
+
+[[equipment]]
+id = "Spear"
+name = "Spear"
+cost_gp = 2.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Spear"
+material = "Wood"
+summary = "Multi-modal two-handed simple piercing melee/thrown polearm (20 ft. range increment, brace, 20/x3)."
+page = 142
+
+[[equipment]]
+id = "Quarterstaff"
+name = "Quarterstaff"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Monk", "Bludgeoning"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "Simple double bludgeoning Monk weapon (1d6/1d6, 20/x2); usable two-handed or as a two-weapon double weapon."
+page = 142
+
+[[equipment]]
+id = "Heavy Spiked Shield"
+name = "Heavy Spiked Shield"
+cost_gp = 30.0
+weight_lb = 20.0
+armor_bonus = 2
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Weapon", "Melee", "Martial", "Shield", "Heavy", "Metal", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+proficiency = "WEAPON|Heavy Spiked Shield"
+material = "Steel"
+summary = "Multi-modal heavy steel shield (+2 shield AC) fitted with martial piercing shield spikes (1d6, x2); retains shield AC on bash with Improved Shield Bash."
+page = 151
+
+[[equipment]]
+id = "Ring of Protection +2"
+name = "Ring of Protection +2"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Ring", "Magic"]
+slot = "special"
+summary = "Grants a +2 deflection bonus to Armor Class and CMD."
+page = 483
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "PF1 CRB", reason = "Ring of Protection +2" } } }, source = { source = "PF1 CRB", reason = "Ring of Protection +2" } },
+]
+
+[[equipment]]
+id = "Amulet of Natural Armor +2"
+name = "Amulet of Natural Armor +2"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Wondrous", "Magic", "Amulet"]
+slot = "neck"
+summary = "Grants a +2 enhancement bonus to natural armor."
+page = 497
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmorEnhancement", source = { source = "PF1 CRB", reason = "Amulet of Natural Armor +2" } } }, source = { source = "PF1 CRB", reason = "Amulet of Natural Armor +2" } },
+]
+
+[[equipment]]
+id = "Blinkback Belt"
+name = "Blinkback Belt"
+cost_gp = 5000.0
+weight_lb = 2.0
+type_tags = ["Wondrous", "Magic"]
+slot = "waist"
+summary = "Holds up to two one-handed or four light melee weapons; thrown weapons clipped to the belt teleport back immediately after the attack resolves (PostThrowState::ImmediateReturn)."
+page = 238
+
+[[equipment]]
+id = "Cloak of Resistance +2"
+name = "Cloak of Resistance +2"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Wondrous", "Magic", "Cape"]
+slot = "none"
+summary = "Grants +2 resistance bonus on all saving throws."
+page = 506
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Resistance", source = { source = "PF1 CRB", reason = "Cloak of Resistance +2" } } }, source = { source = "PF1 CRB", reason = "Cloak of Resistance +2" } },
+]
+
+[[equipment]]
+id = "Studded Leather"
+name = "Studded Leather"
+cost_gp = 25.0
+weight_lb = 20.0
+armor_bonus = 3
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light"]
+slot = "body"
+material = "Leather"
+summary = "Light leather armor reinforced with metal studs (+3 AC, max Dex +5, ACP -1, 15% ASF)."
+page = 151
+
+[[equipment]]
+id = "Mithral Chain Shirt"
+name = "Mithral Chain Shirt"
+cost_gp = 1100.0
+weight_lb = 12.5
+armor_bonus = 4
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Metal", "Mithral"]
+slot = "body"
+material = "Mithral"
+summary = "Masterwork mithral chain shirt (+4 AC, max Dex +6, ACP 0, 10% ASF)."
+page = 154
+
+[[equipment]]
+id = "Short Sword"
+name = "Short Sword"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Short Sword"
+material = "Steel"
+summary = "Light martial piercing blade (1d6, 19-20/x2)."
+page = 142
+
+[[equipment]]
+id = "Shortspear"
+name = "Shortspear"
+cost_gp = 1.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Shortspear"
+material = "Wood"
+summary = "Multi-modal one-handed simple piercing melee/thrown spear (20 ft. range increment, 20/x2)."
+page = 142
+
+[[equipment]]
+id = "Greataxe"
+name = "Greataxe"
+cost_gp = 20.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "WEAPON|Greataxe"
+material = "Steel"
+summary = "Heavy two-handed martial axe (1d12, 20/x3)."
+page = 143

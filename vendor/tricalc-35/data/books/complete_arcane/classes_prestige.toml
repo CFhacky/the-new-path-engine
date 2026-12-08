@@ -1,0 +1,1032 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Arcane Prestige-Prerequisite Craft & Profession Subskills (5)
+# ==============================================================================
+
+[[skills]]
+id = "Craft (Leatherworking)"
+name = "Craft (Leatherworking)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 30
+
+[[skills]]
+id = "Craft (Metalworking)"
+name = "Craft (Metalworking)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 30
+
+[[skills]]
+id = "Craft (Woodworking)"
+name = "Craft (Woodworking)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 30
+
+[[skills]]
+id = "Profession (Astrologer)"
+name = "Profession (Astrologer)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 60
+
+[[skills]]
+id = "Profession (Gambler)"
+name = "Profession (Gambler)"
+key_stat = "WIS"
+trained_only = true
+type_tags = ["Profession"]
+page = 37
+
+# ==============================================================================
+# Complete Arcane Prestige Classes (19)
+# ==============================================================================
+
+[[classes]]
+id = "Acolyte of the Skin"
+name = "Acolyte of the Skin"
+zh_name = "魔皮侍僧"
+description = "10-level fiend-bonded caster prestige class fusing a living fiendish hide onto the body for natural armor, ability boosts, fire/cold resistance, fiendish glares, Outsider apotheosis, and half-rate spellcasting progression."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Intimidate", "Knowledge (Arcana)", "Knowledge (The Planes)", "TYPE.Profession", "Spellcraft", "Bluff"]
+page = 19
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "AcolyteOfTheSkinNaturalArmorBonus", expression = "if(ClassLevel_acolyte_20of_20the_20skin>=5,2,if(ClassLevel_acolyte_20of_20the_20skin>=1,1,0))" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:acolyte_of_the_skin:acolyteoftheskinnaturalarmorbonus", reason = "Complete Arcane p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "AcolyteOfTheSkinDexBonus", expression = "if(ClassLevel_acolyte_20of_20the_20skin>=1,2,0)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:acolyte_of_the_skin:acolyteoftheskindexbonus", reason = "Complete Arcane p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "AcolyteOfTheSkinConBonus", expression = "if(ClassLevel_acolyte_20of_20the_20skin>=3,2,0)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:acolyte_of_the_skin:acolyteoftheskinconbonus", reason = "Complete Arcane p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "AcolyteOfTheSkinIntBonus", expression = "if(ClassLevel_acolyte_20of_20the_20skin>=5,2,0)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:acolyte_of_the_skin:acolyteoftheskinintbonus", reason = "Complete Arcane p. 19" } },
+  { phase = "class", action = { action = "define_variable", name = "AcolyteOfTheSkinSymbiosisOutsiderType", expression = "if(ClassLevel_acolyte_20of_20the_20skin>=10,1,0)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:acolyte_of_the_skin:acolyteoftheskinsymbiosisoutsidertype", reason = "Complete Arcane p. 19" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Acolyte of the Skin 1: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type", summary = "Complete Arcane p. 19, level 1: AcolyteOfTheSkinNaturalArmorBonus = if(1>=5,2,if(1>=1,1,0)); AcolyteOfTheSkinDexBonus = if(1>=1,2,0); AcolyteOfTheSkinConBonus = if(1>=3,2,0); AcolyteOfTheSkinIntBonus = if(1>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 2, name = "Acolyte of the Skin 2: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type / +1 arcane", summary = "Complete Arcane p. 19, level 2: AcolyteOfTheSkinNaturalArmorBonus = if(2>=5,2,if(2>=1,1,0)); AcolyteOfTheSkinDexBonus = if(2>=1,2,0); AcolyteOfTheSkinConBonus = if(2>=3,2,0); AcolyteOfTheSkinIntBonus = if(2>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 3, name = "Acolyte of the Skin 3: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type", summary = "Complete Arcane p. 19, level 3: AcolyteOfTheSkinNaturalArmorBonus = if(3>=5,2,if(3>=1,1,0)); AcolyteOfTheSkinDexBonus = if(3>=1,2,0); AcolyteOfTheSkinConBonus = if(3>=3,2,0); AcolyteOfTheSkinIntBonus = if(3>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 4, name = "Acolyte of the Skin 4: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type / +1 arcane", summary = "Complete Arcane p. 19, level 4: AcolyteOfTheSkinNaturalArmorBonus = if(4>=5,2,if(4>=1,1,0)); AcolyteOfTheSkinDexBonus = if(4>=1,2,0); AcolyteOfTheSkinConBonus = if(4>=3,2,0); AcolyteOfTheSkinIntBonus = if(4>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 5, name = "Acolyte of the Skin 5: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type", summary = "Complete Arcane p. 19, level 5: AcolyteOfTheSkinNaturalArmorBonus = if(5>=5,2,if(5>=1,1,0)); AcolyteOfTheSkinDexBonus = if(5>=1,2,0); AcolyteOfTheSkinConBonus = if(5>=3,2,0); AcolyteOfTheSkinIntBonus = if(5>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 6, name = "Acolyte of the Skin 6: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type / +1 arcane", summary = "Complete Arcane p. 19, level 6: AcolyteOfTheSkinNaturalArmorBonus = if(6>=5,2,if(6>=1,1,0)); AcolyteOfTheSkinDexBonus = if(6>=1,2,0); AcolyteOfTheSkinConBonus = if(6>=3,2,0); AcolyteOfTheSkinIntBonus = if(6>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 7, name = "Acolyte of the Skin 7: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type", summary = "Complete Arcane p. 19, level 7: AcolyteOfTheSkinNaturalArmorBonus = if(7>=5,2,if(7>=1,1,0)); AcolyteOfTheSkinDexBonus = if(7>=1,2,0); AcolyteOfTheSkinConBonus = if(7>=3,2,0); AcolyteOfTheSkinIntBonus = if(7>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 8, name = "Acolyte of the Skin 8: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type / +1 arcane", summary = "Complete Arcane p. 19, level 8: AcolyteOfTheSkinNaturalArmorBonus = if(8>=5,2,if(8>=1,1,0)); AcolyteOfTheSkinDexBonus = if(8>=1,2,0); AcolyteOfTheSkinConBonus = if(8>=3,2,0); AcolyteOfTheSkinIntBonus = if(8>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 9, name = "Acolyte of the Skin 9: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type", summary = "Complete Arcane p. 19, level 9: AcolyteOfTheSkinNaturalArmorBonus = if(9>=5,2,if(9>=1,1,0)); AcolyteOfTheSkinDexBonus = if(9>=1,2,0); AcolyteOfTheSkinConBonus = if(9>=3,2,0); AcolyteOfTheSkinIntBonus = if(9>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+  { level = 10, name = "Acolyte of the Skin 10: Acolyte Of The Skin Natural Armor Bonus, Acolyte Of The Skin Dex Bonus, Acolyte Of The Skin Con Bonus, Acolyte Of The Skin Int Bonus, Acolyte Of The Skin Symbiosis Outsider Type / +1 arcane", summary = "Complete Arcane p. 19, level 10: AcolyteOfTheSkinNaturalArmorBonus = if(10>=5,2,if(10>=1,1,0)); AcolyteOfTheSkinDexBonus = if(10>=1,2,0); AcolyteOfTheSkinConBonus = if(10>=3,2,0); AcolyteOfTheSkinIntBonus = if(10>=5,2,0); AcolyteOfTheSkinSymbiosisOutsiderType = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Fiendish graft consent and rituals, natural armor stacking, ability changes and outsider symbiosis are requested feature counters requiring explicit campaign and encounter resolution." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "AcolyteOfTheSkinNaturalArmorBonus", values = { value = "if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=1,1,0))" } },
+  { at_level = 1, name = "AcolyteOfTheSkinDexBonus", values = { value = "if(CLASSLEVEL>=1,2,0)" } },
+  { at_level = 1, name = "AcolyteOfTheSkinConBonus", values = { value = "if(CLASSLEVEL>=3,2,0)" } },
+  { at_level = 1, name = "AcolyteOfTheSkinIntBonus", values = { value = "if(CLASSLEVEL>=5,2,0)" } },
+  { at_level = 1, name = "AcolyteOfTheSkinSymbiosisOutsiderType", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Alienist"
+name = "Alienist"
+zh_name = "异界召唤师"
+description = "10-level Far Realm summoner prestige class advancing full spellcasting, converting summoned creatures to pseudonatural forms, granting bonus metamagic secrets, pseudonatural familiar traits, and Outsider transcendence."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Gather Information", "TYPE.Knowledge", "Listen", "TYPE.Profession", "Spellcraft", "Spot"]
+page = 21
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Augment Summoning" }], excluded = [], min_count = 1 } },
+  { spell_school_sub = { specs = [{ subschool = "Summoning", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FamiliarLVL", expression = "0" }, source = { source = "CAr p.22", reason = "Alienist Familiar base level" } },
+  { phase = "class", action = { action = "modify_variable", names = ["FamiliarLVL"], expression = "ClassLevel_alienist", source = { source = "CAr p.22", reason = "Alienist Familiar progression" } }, source = { source = "CAr p.22", reason = "Alienist Familiar progression" } },
+]
+feat_pools = [
+  { id = "alienist_metamagic_secret", name = "Alienist Metamagic Secret", levels = [3, 7], allowed_types = ["Metamagic"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Summon Alien & Familiar Abilities", summary = "Summon monster spells apply the Pseudonatural template instead of Celestial/Fiendish (cannot summon non-templatable creatures); Alienist levels stack for Familiar progression; +1 existing spellcasting class at every level (1–10)." },
+  { level = 2, name = "Alien Blessing", summary = "Gain +1 insight bonus on all saving throws, at the cost of a permanent -2 penalty to Wisdom." },
+  { level = 3, name = "Metamagic Secret", summary = "Select one Metamagic bonus feat." },
+  { level = 4, name = "Mad Certainty", summary = "-4 penalty on Bluff, Diplomacy, and Handle Animal with non-pseudonatural creatures; develop phobia imposing -2 on attacks, saves, and skill checks within 30 ft. of a chosen creature type." },
+  { level = 5, name = "Pseudonatural Familiar", summary = "Existing or newly called familiar gains the Pseudonatural template." },
+  { level = 6, name = "Extra Summoning", summary = "Gain one extra spell slot at your highest castable spell level, usable solely to prepare/cast a summon monster spell." },
+  { level = 7, name = "Metamagic Secret", summary = "Select a second Metamagic bonus feat." },
+  { level = 8, name = "Insane Certainty", summary = "Mad Certainty phobia penalty worsens to -4 on attacks, saves, and skill checks, and -6 on charisma-based interaction checks." },
+  { level = 9, name = "Timeless Body", summary = "Take no further aging ability penalties and cannot be magically aged." },
+  { level = 10, name = "Alien Transcendence", summary = "Become an Outsider (Native) with DR 10/magic, resistance to acid 10 and electricity 10, -4 Disguise penalty, and +2 Intimidate bonus when revealing unnatural anatomy." },
+]
+
+[[classes]]
+id = "Argent Savant"
+name = "Argent Savant"
+zh_name = "银辉学者"
+description = "5-level force-magic specialist prestige class enhancing force attack rolls, damage per die, force AC bonuses, force spell durations, force resistance, and explosive force unbinding."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft"]
+page = 24
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 }, { name = "Spellcraft", is_type = false, min_ranks = 12 }], min_count = 2 } },
+  { spell_descriptor = { specs = [{ descriptor = "Force", min_level = 1 }], count = 5 } },
+  { spell_descriptor = { specs = [{ descriptor = "Force", min_level = 5 }], count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Force Specialization", summary = "+2 bonus on attack rolls with [Force] spells and +1 damage per die (or +1 flat damage if dice-free) on damaging [Force] spells." },
+  { level = 2, name = "Force Armor", summary = "Increase armor or shield AC bonus granted by any [Force] spell you cast by +2; +1 existing arcane spellcasting class." },
+  { level = 3, name = "Enduring Force", summary = "All [Force] spells with a duration longer than instantaneous last twice as long (stacks additively with Extend Spell); +1 existing arcane spellcasting class." },
+  { level = 4, name = "Ablate Force", summary = "Subtract Argent Savant level from any force damage taken; dispelling a [Force] effect heals 1d4 hp per spell level dispelled; +1 existing arcane spellcasting class." },
+  { level = 5, name = "Unbind Force", summary = "1/day standard action detonate one [Force] spell/effect within 60 ft., dealing 1d6 force damage per spell level in a 20-ft. burst (Reflex DC 15 + spell level + Int/Cha mod half); +1 existing arcane spellcasting class." },
+]
+
+[[classes]]
+id = "Blood Magus"
+name = "Blood Magus"
+zh_name = "鲜血魔导师"
+description = "10-level hemomantic arcane prestige class fueling spells with self-inflicted blood sacrifice, skin-scar scrolls, bloodstream potions, blood homunculus, and living-conduit teleportation."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Heal", "Spellcraft"]
+page = 26
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "BloodMagusBloodComponentCasterLevelBonus", expression = "if(ClassLevel_blood_20magus>=1,1,0)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:blood_magus:bloodmagusbloodcomponentcasterlevelbonus", reason = "Complete Arcane p. 26" } },
+  { phase = "class", action = { action = "define_variable", name = "BloodMagusScarificationSlotCount", expression = "min(5,ClassLevel_blood_20magus)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:blood_magus:bloodmagusscarificationslotcount", reason = "Complete Arcane p. 26" } },
+  { phase = "class", action = { action = "define_variable", name = "BloodMagusDurableCastingConcentrationBonus", expression = "ClassLevel_blood_20magus" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:blood_magus:bloodmagusdurablecastingconcentrationbonus", reason = "Complete Arcane p. 26" } },
+  { phase = "class", action = { action = "define_variable", name = "BloodMagusDamageReduction", expression = "if(ClassLevel_blood_20magus>=9,3,if(ClassLevel_blood_20magus>=6,2,if(ClassLevel_blood_20magus>=3,1,0)))" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:blood_magus:bloodmagusdamagereduction", reason = "Complete Arcane p. 26" } },
+  { phase = "class", action = { action = "define_variable", name = "BloodMagusBloodwalkActive", expression = "if(ClassLevel_blood_20magus>=10,1,0)" }, source = { source = "car_w11", rule_id = "35e:car_w11:class:blood_magus:bloodmagusbloodwalkactive", reason = "Complete Arcane p. 26" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Blood Magus 1: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active", summary = "Complete Arcane p. 26, level 1: BloodMagusBloodComponentCasterLevelBonus = if(1>=1,1,0); BloodMagusScarificationSlotCount = min(5,1); BloodMagusDurableCastingConcentrationBonus = 1; BloodMagusDamageReduction = if(1>=9,3,if(1>=6,2,if(1>=3,1,0))); BloodMagusBloodwalkActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 2, name = "Blood Magus 2: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 2: BloodMagusBloodComponentCasterLevelBonus = if(2>=1,1,0); BloodMagusScarificationSlotCount = min(5,2); BloodMagusDurableCastingConcentrationBonus = 2; BloodMagusDamageReduction = if(2>=9,3,if(2>=6,2,if(2>=3,1,0))); BloodMagusBloodwalkActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 3, name = "Blood Magus 3: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 3: BloodMagusBloodComponentCasterLevelBonus = if(3>=1,1,0); BloodMagusScarificationSlotCount = min(5,3); BloodMagusDurableCastingConcentrationBonus = 3; BloodMagusDamageReduction = if(3>=9,3,if(3>=6,2,if(3>=3,1,0))); BloodMagusBloodwalkActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 4, name = "Blood Magus 4: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 4: BloodMagusBloodComponentCasterLevelBonus = if(4>=1,1,0); BloodMagusScarificationSlotCount = min(5,4); BloodMagusDurableCastingConcentrationBonus = 4; BloodMagusDamageReduction = if(4>=9,3,if(4>=6,2,if(4>=3,1,0))); BloodMagusBloodwalkActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 5, name = "Blood Magus 5: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active", summary = "Complete Arcane p. 26, level 5: BloodMagusBloodComponentCasterLevelBonus = if(5>=1,1,0); BloodMagusScarificationSlotCount = min(5,5); BloodMagusDurableCastingConcentrationBonus = 5; BloodMagusDamageReduction = if(5>=9,3,if(5>=6,2,if(5>=3,1,0))); BloodMagusBloodwalkActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 6, name = "Blood Magus 6: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 6: BloodMagusBloodComponentCasterLevelBonus = if(6>=1,1,0); BloodMagusScarificationSlotCount = min(5,6); BloodMagusDurableCastingConcentrationBonus = 6; BloodMagusDamageReduction = if(6>=9,3,if(6>=6,2,if(6>=3,1,0))); BloodMagusBloodwalkActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 7, name = "Blood Magus 7: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 7: BloodMagusBloodComponentCasterLevelBonus = if(7>=1,1,0); BloodMagusScarificationSlotCount = min(5,7); BloodMagusDurableCastingConcentrationBonus = 7; BloodMagusDamageReduction = if(7>=9,3,if(7>=6,2,if(7>=3,1,0))); BloodMagusBloodwalkActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 8, name = "Blood Magus 8: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 8: BloodMagusBloodComponentCasterLevelBonus = if(8>=1,1,0); BloodMagusScarificationSlotCount = min(5,8); BloodMagusDurableCastingConcentrationBonus = 8; BloodMagusDamageReduction = if(8>=9,3,if(8>=6,2,if(8>=3,1,0))); BloodMagusBloodwalkActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 9, name = "Blood Magus 9: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 9: BloodMagusBloodComponentCasterLevelBonus = if(9>=1,1,0); BloodMagusScarificationSlotCount = min(5,9); BloodMagusDurableCastingConcentrationBonus = 9; BloodMagusDamageReduction = if(9>=9,3,if(9>=6,2,if(9>=3,1,0))); BloodMagusBloodwalkActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+  { level = 10, name = "Blood Magus 10: Blood Magus Blood Component Caster Level Bonus, Blood Magus Scarification Slot Count, Blood Magus Durable Casting Concentration Bonus, Blood Magus Damage Reduction, Blood Magus Bloodwalk Active / +1 arcane", summary = "Complete Arcane p. 26, level 10: BloodMagusBloodComponentCasterLevelBonus = if(10>=1,1,0); BloodMagusScarificationSlotCount = min(5,10); BloodMagusDurableCastingConcentrationBonus = 10; BloodMagusDamageReduction = if(10>=9,3,if(10>=6,2,if(10>=3,1,0))); BloodMagusBloodwalkActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Blood components and conditional caster level, scarification slots, DR bypass, bloodwalk targets and prior death or revival require explicit choices and campaign evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "BloodMagusBloodComponentCasterLevelBonus", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "BloodMagusScarificationSlotCount", values = { value = "min(5,CLASSLEVEL)" } },
+  { at_level = 1, name = "BloodMagusDurableCastingConcentrationBonus", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "BloodMagusDamageReduction", values = { value = "if(CLASSLEVEL>=9,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=3,1,0)))" } },
+  { at_level = 1, name = "BloodMagusBloodwalkActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Effigy Master"
+name = "Effigy Master"
+zh_name = "机关兽大师"
+description = "5-level construct-artificer prestige class building clockwork Effigy creatures at reduced cost with enhanced combat bonuses, sensory scrying, and spell sharing."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft"]
+page = 30
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Leatherworking)", is_type = false, min_ranks = 10 }, { name = "Craft (Metalworking)", is_type = false, min_ranks = 10 }, { name = "Craft (Woodworking)", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Spellcraft", is_type = false, min_ranks = 5 }, { name = "Use Magic Device", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+  { known_spell = { names = ["Simulacrum"] } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Craft Effigy", summary = "Create clockwork Effigy constructs (max HD = caster level + Effigy Master level) without needing Craft Construct." },
+  { level = 2, name = "+1 Existing Spellcasting Class", summary = "Advances spells per day/spells known and caster level in an existing spellcasting class." },
+  { level = 3, name = "Improved Effigy", summary = "Reduce Effigy gold and XP crafting costs by 10%; optionally pay +2,000 gp to grant an Effigy +2 bonus on attacks, damage, and saves; +1 existing spellcasting class." },
+  { level = 4, name = "+1 Existing Spellcasting Class", summary = "Advances spells per day/spells known and caster level in an existing spellcasting class." },
+  { level = 5, name = "Effigy Link", summary = "Bond with one created Effigy (10-min ritual): perceive through its senses within 1 mile, gain +2 circumstance AC when adjacent, and deliver personal/touch spells through it; +1 existing spellcasting class." },
+]
+
+[[classes]]
+id = "Elemental Savant"
+name = "Elemental Savant"
+zh_name = "元素学者"
+description = "10-level elemental specialist prestige class converting all energy spells to a chosen element (Air/Electricity, Earth/Acid, Fire/Fire, or Water/Cold), gaining spell penetration, save DC boosts, and full Elemental apotheosis."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Knowledge (Arcana)", "Knowledge (The Planes)", "TYPE.Profession", "Spellcraft"]
+page = 32
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Energy Substitution" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "any" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ElementalSavantResistanceAmount", expression = "if(ClassLevel_elemental_20savant>=7,20,if(ClassLevel_elemental_20savant>=4,10,5))" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:elemental_savant:elementalsavantresistanceamount", reason = "Complete Arcane p. 32" } },
+  { phase = "class", action = { action = "define_variable", name = "ElementalSavantEnergyFocusBonus", expression = "if(ClassLevel_elemental_20savant>=8,2,if(ClassLevel_elemental_20savant>=3,1,0))" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:elemental_savant:elementalsavantenergyfocusbonus", reason = "Complete Arcane p. 32" } },
+  { phase = "class", action = { action = "define_variable", name = "ElementalSavantEnergyPenetrationBonus", expression = "if(ClassLevel_elemental_20savant>=9,4,if(ClassLevel_elemental_20savant>=6,2,0))" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:elemental_savant:elementalsavantenergypenetrationbonus", reason = "Complete Arcane p. 32" } },
+  { phase = "class", action = { action = "define_variable", name = "ElementalSavantElementalPerfectionImmunity", expression = "if(ClassLevel_elemental_20savant>=10,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:elemental_savant:elementalsavantelementalperfectionimmunity", reason = "Complete Arcane p. 32" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+]
+features = [
+  { level = 1, name = "Elemental Savant 1: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 1: ElementalSavantResistanceAmount = if(1>=7,20,if(1>=4,10,5)); ElementalSavantEnergyFocusBonus = if(1>=8,2,if(1>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(1>=9,4,if(1>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 2, name = "Elemental Savant 2: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 2: ElementalSavantResistanceAmount = if(2>=7,20,if(2>=4,10,5)); ElementalSavantEnergyFocusBonus = if(2>=8,2,if(2>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(2>=9,4,if(2>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 3, name = "Elemental Savant 3: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 3: ElementalSavantResistanceAmount = if(3>=7,20,if(3>=4,10,5)); ElementalSavantEnergyFocusBonus = if(3>=8,2,if(3>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(3>=9,4,if(3>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 4, name = "Elemental Savant 4: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 4: ElementalSavantResistanceAmount = if(4>=7,20,if(4>=4,10,5)); ElementalSavantEnergyFocusBonus = if(4>=8,2,if(4>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(4>=9,4,if(4>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 5, name = "Elemental Savant 5: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity", summary = "Complete Arcane p. 32, level 5: ElementalSavantResistanceAmount = if(5>=7,20,if(5>=4,10,5)); ElementalSavantEnergyFocusBonus = if(5>=8,2,if(5>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(5>=9,4,if(5>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 6, name = "Elemental Savant 6: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 6: ElementalSavantResistanceAmount = if(6>=7,20,if(6>=4,10,5)); ElementalSavantEnergyFocusBonus = if(6>=8,2,if(6>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(6>=9,4,if(6>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 7, name = "Elemental Savant 7: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 7: ElementalSavantResistanceAmount = if(7>=7,20,if(7>=4,10,5)); ElementalSavantEnergyFocusBonus = if(7>=8,2,if(7>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(7>=9,4,if(7>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 8, name = "Elemental Savant 8: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 8: ElementalSavantResistanceAmount = if(8>=7,20,if(8>=4,10,5)); ElementalSavantEnergyFocusBonus = if(8>=8,2,if(8>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(8>=9,4,if(8>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 9, name = "Elemental Savant 9: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity / +1 any", summary = "Complete Arcane p. 32, level 9: ElementalSavantResistanceAmount = if(9>=7,20,if(9>=4,10,5)); ElementalSavantEnergyFocusBonus = if(9>=8,2,if(9>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(9>=9,4,if(9>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+  { level = 10, name = "Elemental Savant 10: Elemental Savant Resistance Amount, Elemental Savant Energy Focus Bonus, Elemental Savant Energy Penetration Bonus, Elemental Savant Elemental Perfection Immunity", summary = "Complete Arcane p. 32, level 10: ElementalSavantResistanceAmount = if(10>=7,20,if(10>=4,10,5)); ElementalSavantEnergyFocusBonus = if(10>=8,2,if(10>=3,1,0)); ElementalSavantEnergyPenetrationBonus = if(10>=9,4,if(10>=6,2,0)); ElementalSavantElementalPerfectionImmunity = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Chosen element, resistance applicability, energy conversion, penetration and elemental transformation require explicit spell and creature context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "ElementalSavantResistanceAmount", values = { value = "if(CLASSLEVEL>=7,20,if(CLASSLEVEL>=4,10,5))" } },
+  { at_level = 1, name = "ElementalSavantEnergyFocusBonus", values = { value = "if(CLASSLEVEL>=8,2,if(CLASSLEVEL>=3,1,0))" } },
+  { at_level = 1, name = "ElementalSavantEnergyPenetrationBonus", values = { value = "if(CLASSLEVEL>=9,4,if(CLASSLEVEL>=6,2,0))" } },
+  { at_level = 1, name = "ElementalSavantElementalPerfectionImmunity", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Enlightened Fist"
+name = "Enlightened Fist"
+zh_name = "明拳武僧"
+description = "10-level Monk/Arcane hybrid prestige class stacking unarmed strike, AC bonus, speed, and flurry of blows with 8/10 arcane spellcasting, channeling touch and ray spells through unarmed attacks."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Balance", "Climb", "Concentration", "TYPE.Craft", "Escape Artist", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Religion)", "Listen", "Move Silently", "TYPE.Profession", "Spellcraft", "Spot", "Swim", "Tumble"]
+page = 34
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }, { name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 2, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "EnlightenedFistMonkProgressionLevel", expression = "ClassLevel_enlightened_20fist" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:enlightened_fist:enlightenedfistmonkprogressionlevel", reason = "Complete Arcane p. 34" } },
+  { phase = "class", action = { action = "define_variable", name = "EnlightenedFistArcaneFistActive", expression = "if(ClassLevel_enlightened_20fist>=3,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:enlightened_fist:enlightenedfistarcanefistactive", reason = "Complete Arcane p. 34" } },
+  { phase = "class", action = { action = "define_variable", name = "EnlightenedFistArcaneRejuvenationActive", expression = "if(ClassLevel_enlightened_20fist>=5,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:enlightened_fist:enlightenedfistarcanerejuvenationactive", reason = "Complete Arcane p. 34" } },
+  { phase = "class", action = { action = "define_variable", name = "EnlightenedFistHoldRayActive", expression = "if(ClassLevel_enlightened_20fist>=7,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:enlightened_fist:enlightenedfistholdrayactive", reason = "Complete Arcane p. 34" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Enlightened Fist 1: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active", summary = "Complete Arcane p. 34, level 1: EnlightenedFistMonkProgressionLevel = 1; EnlightenedFistArcaneFistActive = if(1>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(1>=5,1,0); EnlightenedFistHoldRayActive = if(1>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 2, name = "Enlightened Fist 2: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 2: EnlightenedFistMonkProgressionLevel = 2; EnlightenedFistArcaneFistActive = if(2>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(2>=5,1,0); EnlightenedFistHoldRayActive = if(2>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 3, name = "Enlightened Fist 3: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 3: EnlightenedFistMonkProgressionLevel = 3; EnlightenedFistArcaneFistActive = if(3>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(3>=5,1,0); EnlightenedFistHoldRayActive = if(3>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 4, name = "Enlightened Fist 4: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 4: EnlightenedFistMonkProgressionLevel = 4; EnlightenedFistArcaneFistActive = if(4>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(4>=5,1,0); EnlightenedFistHoldRayActive = if(4>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 5, name = "Enlightened Fist 5: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 5: EnlightenedFistMonkProgressionLevel = 5; EnlightenedFistArcaneFistActive = if(5>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(5>=5,1,0); EnlightenedFistHoldRayActive = if(5>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 6, name = "Enlightened Fist 6: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active", summary = "Complete Arcane p. 34, level 6: EnlightenedFistMonkProgressionLevel = 6; EnlightenedFistArcaneFistActive = if(6>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(6>=5,1,0); EnlightenedFistHoldRayActive = if(6>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 7, name = "Enlightened Fist 7: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 7: EnlightenedFistMonkProgressionLevel = 7; EnlightenedFistArcaneFistActive = if(7>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(7>=5,1,0); EnlightenedFistHoldRayActive = if(7>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 8, name = "Enlightened Fist 8: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 8: EnlightenedFistMonkProgressionLevel = 8; EnlightenedFistArcaneFistActive = if(8>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(8>=5,1,0); EnlightenedFistHoldRayActive = if(8>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 9, name = "Enlightened Fist 9: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 9: EnlightenedFistMonkProgressionLevel = 9; EnlightenedFistArcaneFistActive = if(9>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(9>=5,1,0); EnlightenedFistHoldRayActive = if(9>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+  { level = 10, name = "Enlightened Fist 10: Enlightened Fist Monk Progression Level, Enlightened Fist Arcane Fist Active, Enlightened Fist Arcane Rejuvenation Active, Enlightened Fist Hold Ray Active / +1 arcane", summary = "Complete Arcane p. 34, level 10: EnlightenedFistMonkProgressionLevel = 10; EnlightenedFistArcaneFistActive = if(10>=3,1,0); EnlightenedFistArcaneRejuvenationActive = if(10>=5,1,0); EnlightenedFistHoldRayActive = if(10>=7,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Monk stacking is exposed as a progression contribution; arcane fist, rejuvenation costs, held rays and unarmed spell delivery require explicit spell and encounter choices." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "EnlightenedFistMonkProgressionLevel", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "EnlightenedFistArcaneFistActive", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "EnlightenedFistArcaneRejuvenationActive", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+  { at_level = 1, name = "EnlightenedFistHoldRayActive", values = { value = "if(CLASSLEVEL>=7,1,0)" } },
+]
+
+[[classes]]
+id = "Fatespinner"
+name = "Fatespinner"
+zh_name = "织命师"
+description = "5-level probability-warping arcane prestige class shifting spell save DCs via daily Spin points, forcing immediate rerolls, stabilizing against death, and sealing a target's saving throw fate by +/-10."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Concentration", "TYPE.Craft", "Knowledge (Arcana)", "TYPE.Profession", "Sleight of Hand", "Spellcraft"]
+page = 37
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 }], min_count = 1 } },
+  { spellcasting_level = { level = 4, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FatespinnerSpinPool", expression = "ClassLevel_fatespinner" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:fatespinner:fatespinnerspinpool", reason = "Complete Arcane p. 37" } },
+  { phase = "class", action = { action = "define_variable", name = "FatespinnerFickleFingerRerollUses", expression = "if(ClassLevel_fatespinner>=2,1,0)" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:fatespinner:fatespinnerficklefingerrerolluses", reason = "Complete Arcane p. 37" } },
+  { phase = "class", action = { action = "define_variable", name = "FatespinnerDenyFateActive", expression = "if(ClassLevel_fatespinner>=4,1,0)" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:fatespinner:fatespinnerdenyfateactive", reason = "Complete Arcane p. 37" } },
+  { phase = "class", action = { action = "define_variable", name = "FatespinnerSealFateSavePenalty", expression = "if(ClassLevel_fatespinner>=5,10,0)" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:fatespinner:fatespinnersealfatesavepenalty", reason = "Complete Arcane p. 37" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Fatespinner 1: Fatespinner Spin Pool, Fatespinner Fickle Finger Reroll Uses, Fatespinner Deny Fate Active, Fatespinner Seal Fate Save Penalty / +1 arcane", summary = "Complete Arcane p. 37, level 1: FatespinnerSpinPool = 1; FatespinnerFickleFingerRerollUses = if(1>=2,1,0); FatespinnerDenyFateActive = if(1>=4,1,0); FatespinnerSealFateSavePenalty = if(1>=5,10,0).", qualification = "partial", execution = "partial", note = "Boundary: Spin spending, reroll timing, deny-fate resolution and seal-fate eligible targets require explicit encounter adjudication." },
+  { level = 2, name = "Fatespinner 2: Fatespinner Spin Pool, Fatespinner Fickle Finger Reroll Uses, Fatespinner Deny Fate Active, Fatespinner Seal Fate Save Penalty / +1 arcane", summary = "Complete Arcane p. 37, level 2: FatespinnerSpinPool = 2; FatespinnerFickleFingerRerollUses = if(2>=2,1,0); FatespinnerDenyFateActive = if(2>=4,1,0); FatespinnerSealFateSavePenalty = if(2>=5,10,0).", qualification = "partial", execution = "partial", note = "Boundary: Spin spending, reroll timing, deny-fate resolution and seal-fate eligible targets require explicit encounter adjudication." },
+  { level = 3, name = "Fatespinner 3: Fatespinner Spin Pool, Fatespinner Fickle Finger Reroll Uses, Fatespinner Deny Fate Active, Fatespinner Seal Fate Save Penalty / +1 arcane", summary = "Complete Arcane p. 37, level 3: FatespinnerSpinPool = 3; FatespinnerFickleFingerRerollUses = if(3>=2,1,0); FatespinnerDenyFateActive = if(3>=4,1,0); FatespinnerSealFateSavePenalty = if(3>=5,10,0).", qualification = "partial", execution = "partial", note = "Boundary: Spin spending, reroll timing, deny-fate resolution and seal-fate eligible targets require explicit encounter adjudication." },
+  { level = 4, name = "Fatespinner 4: Fatespinner Spin Pool, Fatespinner Fickle Finger Reroll Uses, Fatespinner Deny Fate Active, Fatespinner Seal Fate Save Penalty / +1 arcane", summary = "Complete Arcane p. 37, level 4: FatespinnerSpinPool = 4; FatespinnerFickleFingerRerollUses = if(4>=2,1,0); FatespinnerDenyFateActive = if(4>=4,1,0); FatespinnerSealFateSavePenalty = if(4>=5,10,0).", qualification = "partial", execution = "partial", note = "Boundary: Spin spending, reroll timing, deny-fate resolution and seal-fate eligible targets require explicit encounter adjudication." },
+  { level = 5, name = "Fatespinner 5: Fatespinner Spin Pool, Fatespinner Fickle Finger Reroll Uses, Fatespinner Deny Fate Active, Fatespinner Seal Fate Save Penalty", summary = "Complete Arcane p. 37, level 5: FatespinnerSpinPool = 5; FatespinnerFickleFingerRerollUses = if(5>=2,1,0); FatespinnerDenyFateActive = if(5>=4,1,0); FatespinnerSealFateSavePenalty = if(5>=5,10,0).", qualification = "partial", execution = "partial", note = "Boundary: Spin spending, reroll timing, deny-fate resolution and seal-fate eligible targets require explicit encounter adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "FatespinnerSpinPool", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "FatespinnerFickleFingerRerollUses", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "FatespinnerDenyFateActive", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "FatespinnerSealFateSavePenalty", values = { value = "if(CLASSLEVEL>=5,10,0)" } },
+]
+
+[[classes]]
+id = "Geometer"
+name = "Geometer"
+zh_name = "秘符几何师"
+description = "5-level sacred-geometry arcane prestige class advancing full 5/5 arcane spellcasting, condensing every spellbook entry to 1 page, crafting silent/still spellglyphs, and mastering glyphs and symbols."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Decipher Script", "Disable Device", "TYPE.Knowledge", "Open Lock", "TYPE.Profession", "Search", "Speak Language", "Spellcraft"]
+page = 39
+requirements = [
+  { skill_ranks = { specs = [{ name = "Decipher Script", is_type = false, min_ranks = 9 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 9 }, { name = "Search", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 9 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Scribe Scroll" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 3, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "GeometerSpellglyphSinglePage", expression = "if(ClassLevel_geometer>=1,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:geometer:geometerspellglyphsinglepage", reason = "Complete Arcane p. 39" } },
+  { phase = "class", action = { action = "define_variable", name = "GeometerBookOfGeometrySinglePagePerSpell", expression = "if(ClassLevel_geometer>=2,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:geometer:geometerbookofgeometrysinglepageperspell", reason = "Complete Arcane p. 39" } },
+  { phase = "class", action = { action = "define_variable", name = "GeometerSightSigilRangeFeet", expression = "if(ClassLevel_geometer>=3,30,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:geometer:geometersightsigilrangefeet", reason = "Complete Arcane p. 39" } },
+  { phase = "class", action = { action = "define_variable", name = "GeometerPassSigilActive", expression = "if(ClassLevel_geometer>=4,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:geometer:geometerpasssigilactive", reason = "Complete Arcane p. 39" } },
+  { phase = "class", action = { action = "define_variable", name = "GeometerPowerfulSigilGreaterGlyph", expression = "if(ClassLevel_geometer>=5,1,0)" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:class:geometer:geometerpowerfulsigilgreaterglyph", reason = "Complete Arcane p. 39" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Geometer 1: Geometer Spellglyph Single Page, Geometer Book Of Geometry Single Page Per Spell, Geometer Sight Sigil Range Feet, Geometer Pass Sigil Active, Geometer Powerful Sigil Greater Glyph / +1 arcane", summary = "Complete Arcane p. 39, level 1: GeometerSpellglyphSinglePage = if(1>=1,1,0); GeometerBookOfGeometrySinglePagePerSpell = if(1>=2,1,0); GeometerSightSigilRangeFeet = if(1>=3,30,0); GeometerPassSigilActive = if(1>=4,1,0); GeometerPowerfulSigilGreaterGlyph = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Glyph creation costs, spellbook inscriptions, sight and pass sigil targets, and greater glyph spell choices require recorded writing and encounter context." },
+  { level = 2, name = "Geometer 2: Geometer Spellglyph Single Page, Geometer Book Of Geometry Single Page Per Spell, Geometer Sight Sigil Range Feet, Geometer Pass Sigil Active, Geometer Powerful Sigil Greater Glyph / +1 arcane", summary = "Complete Arcane p. 39, level 2: GeometerSpellglyphSinglePage = if(2>=1,1,0); GeometerBookOfGeometrySinglePagePerSpell = if(2>=2,1,0); GeometerSightSigilRangeFeet = if(2>=3,30,0); GeometerPassSigilActive = if(2>=4,1,0); GeometerPowerfulSigilGreaterGlyph = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Glyph creation costs, spellbook inscriptions, sight and pass sigil targets, and greater glyph spell choices require recorded writing and encounter context." },
+  { level = 3, name = "Geometer 3: Geometer Spellglyph Single Page, Geometer Book Of Geometry Single Page Per Spell, Geometer Sight Sigil Range Feet, Geometer Pass Sigil Active, Geometer Powerful Sigil Greater Glyph / +1 arcane", summary = "Complete Arcane p. 39, level 3: GeometerSpellglyphSinglePage = if(3>=1,1,0); GeometerBookOfGeometrySinglePagePerSpell = if(3>=2,1,0); GeometerSightSigilRangeFeet = if(3>=3,30,0); GeometerPassSigilActive = if(3>=4,1,0); GeometerPowerfulSigilGreaterGlyph = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Glyph creation costs, spellbook inscriptions, sight and pass sigil targets, and greater glyph spell choices require recorded writing and encounter context." },
+  { level = 4, name = "Geometer 4: Geometer Spellglyph Single Page, Geometer Book Of Geometry Single Page Per Spell, Geometer Sight Sigil Range Feet, Geometer Pass Sigil Active, Geometer Powerful Sigil Greater Glyph / +1 arcane", summary = "Complete Arcane p. 39, level 4: GeometerSpellglyphSinglePage = if(4>=1,1,0); GeometerBookOfGeometrySinglePagePerSpell = if(4>=2,1,0); GeometerSightSigilRangeFeet = if(4>=3,30,0); GeometerPassSigilActive = if(4>=4,1,0); GeometerPowerfulSigilGreaterGlyph = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Glyph creation costs, spellbook inscriptions, sight and pass sigil targets, and greater glyph spell choices require recorded writing and encounter context." },
+  { level = 5, name = "Geometer 5: Geometer Spellglyph Single Page, Geometer Book Of Geometry Single Page Per Spell, Geometer Sight Sigil Range Feet, Geometer Pass Sigil Active, Geometer Powerful Sigil Greater Glyph / +1 arcane", summary = "Complete Arcane p. 39, level 5: GeometerSpellglyphSinglePage = if(5>=1,1,0); GeometerBookOfGeometrySinglePagePerSpell = if(5>=2,1,0); GeometerSightSigilRangeFeet = if(5>=3,30,0); GeometerPassSigilActive = if(5>=4,1,0); GeometerPowerfulSigilGreaterGlyph = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Glyph creation costs, spellbook inscriptions, sight and pass sigil targets, and greater glyph spell choices require recorded writing and encounter context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "GeometerSpellglyphSinglePage", values = { value = "if(CLASSLEVEL>=1,1,0)" } },
+  { at_level = 1, name = "GeometerBookOfGeometrySinglePagePerSpell", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "GeometerSightSigilRangeFeet", values = { value = "if(CLASSLEVEL>=3,30,0)" } },
+  { at_level = 1, name = "GeometerPassSigilActive", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "GeometerPowerfulSigilGreaterGlyph", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Green Star Adept"
+name = "Green Star Adept"
+zh_name = "绿星修士"
+description = "10-level starmetal-transmuted martial/arcane prestige class adding full class level to arcane caster level, advancing 5/10 spell slots, and transforming into an adamantine-hard living Construct."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Concentration", "TYPE.Craft", "Decipher Script", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Geography)", "Knowledge (History)", "TYPE.Profession", "Spellcraft", "Climb", "Jump", "Knowledge (The Planes)"]
+page = 41
+requirements = [
+  { skill_ranks = { specs = [{ name = "Decipher Script", is_type = false, min_ranks = 2 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 2 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "GreenStarAdeptSavvyCasterLevelBonus", expression = "floor((ClassLevel_green_20star_20adept+1)/2)" }, source = { source = "car_w12", rule_id = "35e:car_w12:class:green_star_adept:greenstaradeptsavvycasterlevelbonus", reason = "Complete Arcane p. 41" } },
+  { phase = "class", action = { action = "define_variable", name = "GreenStarAdeptDamageReductionAdamantine", expression = "ClassLevel_green_20star_20adept" }, source = { source = "car_w12", rule_id = "35e:car_w12:class:green_star_adept:greenstaradeptdamagereductionadamantine", reason = "Complete Arcane p. 41" } },
+  { phase = "class", action = { action = "define_variable", name = "GreenStarAdeptNaturalArmorBonus", expression = "floor((ClassLevel_green_20star_20adept+2)/3)*2" }, source = { source = "car_w12", rule_id = "35e:car_w12:class:green_star_adept:greenstaradeptnaturalarmorbonus", reason = "Complete Arcane p. 41" } },
+  { phase = "class", action = { action = "define_variable", name = "GreenStarAdeptStrBonus", expression = "floor((ClassLevel_green_20star_20adept+2)/3)*2" }, source = { source = "car_w12", rule_id = "35e:car_w12:class:green_star_adept:greenstaradeptstrbonus", reason = "Complete Arcane p. 41" } },
+  { phase = "class", action = { action = "define_variable", name = "GreenStarAdeptEmeraldPerfectionConstruct", expression = "if(ClassLevel_green_20star_20adept>=10,1,0)" }, source = { source = "car_w12", rule_id = "35e:car_w12:class:green_star_adept:greenstaradeptemeraldperfectionconstruct", reason = "Complete Arcane p. 41" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Green Star Adept 1: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct", summary = "Complete Arcane p. 41, level 1: GreenStarAdeptSavvyCasterLevelBonus = floor((1+1)/2); GreenStarAdeptDamageReductionAdamantine = 1; GreenStarAdeptNaturalArmorBonus = floor((1+2)/3)*2; GreenStarAdeptStrBonus = floor((1+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 2, name = "Green Star Adept 2: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct / +1 arcane", summary = "Complete Arcane p. 41, level 2: GreenStarAdeptSavvyCasterLevelBonus = floor((2+1)/2); GreenStarAdeptDamageReductionAdamantine = 2; GreenStarAdeptNaturalArmorBonus = floor((2+2)/3)*2; GreenStarAdeptStrBonus = floor((2+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 3, name = "Green Star Adept 3: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct", summary = "Complete Arcane p. 41, level 3: GreenStarAdeptSavvyCasterLevelBonus = floor((3+1)/2); GreenStarAdeptDamageReductionAdamantine = 3; GreenStarAdeptNaturalArmorBonus = floor((3+2)/3)*2; GreenStarAdeptStrBonus = floor((3+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 4, name = "Green Star Adept 4: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct / +1 arcane", summary = "Complete Arcane p. 41, level 4: GreenStarAdeptSavvyCasterLevelBonus = floor((4+1)/2); GreenStarAdeptDamageReductionAdamantine = 4; GreenStarAdeptNaturalArmorBonus = floor((4+2)/3)*2; GreenStarAdeptStrBonus = floor((4+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 5, name = "Green Star Adept 5: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct", summary = "Complete Arcane p. 41, level 5: GreenStarAdeptSavvyCasterLevelBonus = floor((5+1)/2); GreenStarAdeptDamageReductionAdamantine = 5; GreenStarAdeptNaturalArmorBonus = floor((5+2)/3)*2; GreenStarAdeptStrBonus = floor((5+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 6, name = "Green Star Adept 6: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct / +1 arcane", summary = "Complete Arcane p. 41, level 6: GreenStarAdeptSavvyCasterLevelBonus = floor((6+1)/2); GreenStarAdeptDamageReductionAdamantine = 6; GreenStarAdeptNaturalArmorBonus = floor((6+2)/3)*2; GreenStarAdeptStrBonus = floor((6+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 7, name = "Green Star Adept 7: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct", summary = "Complete Arcane p. 41, level 7: GreenStarAdeptSavvyCasterLevelBonus = floor((7+1)/2); GreenStarAdeptDamageReductionAdamantine = 7; GreenStarAdeptNaturalArmorBonus = floor((7+2)/3)*2; GreenStarAdeptStrBonus = floor((7+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 8, name = "Green Star Adept 8: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct / +1 arcane", summary = "Complete Arcane p. 41, level 8: GreenStarAdeptSavvyCasterLevelBonus = floor((8+1)/2); GreenStarAdeptDamageReductionAdamantine = 8; GreenStarAdeptNaturalArmorBonus = floor((8+2)/3)*2; GreenStarAdeptStrBonus = floor((8+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 9, name = "Green Star Adept 9: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct", summary = "Complete Arcane p. 41, level 9: GreenStarAdeptSavvyCasterLevelBonus = floor((9+1)/2); GreenStarAdeptDamageReductionAdamantine = 9; GreenStarAdeptNaturalArmorBonus = floor((9+2)/3)*2; GreenStarAdeptStrBonus = floor((9+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+  { level = 10, name = "Green Star Adept 10: Green Star Adept Savvy Caster Level Bonus, Green Star Adept Damage Reduction Adamantine, Green Star Adept Natural Armor Bonus, Green Star Adept Str Bonus, Green Star Adept Emerald Perfection Construct / +1 arcane", summary = "Complete Arcane p. 41, level 10: GreenStarAdeptSavvyCasterLevelBonus = floor((10+1)/2); GreenStarAdeptDamageReductionAdamantine = 10; GreenStarAdeptNaturalArmorBonus = floor((10+2)/3)*2; GreenStarAdeptStrBonus = floor((10+2)/3)*2; GreenStarAdeptEmeraldPerfectionConstruct = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Starmetal consumption and construct transformation, natural armor and strength changes, adamantine DR and conditional savvy casting require explicit campaign, equipment and encounter evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "GreenStarAdeptSavvyCasterLevelBonus", values = { value = "floor((CLASSLEVEL+1)/2)" } },
+  { at_level = 1, name = "GreenStarAdeptDamageReductionAdamantine", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "GreenStarAdeptNaturalArmorBonus", values = { value = "floor((CLASSLEVEL+2)/3)*2" } },
+  { at_level = 1, name = "GreenStarAdeptStrBonus", values = { value = "floor((CLASSLEVEL+2)/3)*2" } },
+  { at_level = 1, name = "GreenStarAdeptEmeraldPerfectionConstruct", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+
+[[classes]]
+id = "Initiate of the Sevenfold Veil"
+name = "Initiate of the Sevenfold Veil"
+zh_name = "七重纱幕秘徒"
+description = "7-level pinnacle abjuration prestige class advancing full 7/7 arcane spellcasting while unlocking the seven prismatic Veils as immediate, double, and kaleidoscopic supernatural wardings."
+kind = "prestige"
+hit_die = 4
+max_level = 7
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Concentration", "TYPE.Craft", "Decipher Script", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft"]
+page = 44
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 12 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Greater Spell Focus (Abjuration)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus (Spellcraft)" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Abjuration)" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SevenfoldVeilWardingsPerDay", expression = "floor((ClassLevel_initiate_20of_20the_20sevenfold_20veil+1)/2)" }, source = { source = "car_prestige", rule_id = "35e:car_prestige:initiate_of_the_sevenfold_veil:sevenfoldveilwardingsperday", reason = "Sevenfold Veil Warding daily uses" } },
+  { phase = "class", action = { action = "define_variable", name = "UnimpeachableAbjurationBonus", expression = "ClassLevel_initiate_20of_20the_20sevenfold_20veil" }, source = { source = "car_prestige", rule_id = "35e:car_prestige:initiate_of_the_sevenfold_veil:unimpeachableabjurationbonus", reason = "Abjuration dispel DC bonus" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Unimpeachable Abjuration, Warding 1/day, Red Veil, +1 Arcane Spellcaster Level", summary = "Warding (Su) 1/day (personal, area, or wall); Red Veil blocks nonmagical ranged weapons and deals 20 fire damage; +CL to abjuration dispel DCs.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Unanswerable Strike, Orange Veil, +1 Arcane Spellcaster Level", summary = "+4 insight on dispel checks vs abjurations; Orange Veil blocks magical ranged weapons and deals 40 acid damage.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Warding 2/day, Yellow Veil, +1 Arcane Spellcaster Level", summary = "Warding 2/day; Yellow Veil blocks gases/petrification and deals 80 electricity damage.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Reactive Warding, Green Veil, +1 Arcane Spellcaster Level", summary = "Activate Warding as an immediate action; Green Veil blocks breath weapons and forces save vs poison.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Warding 3/day, Blue Veil, +1 Arcane Spellcaster Level", summary = "Warding 3/day; Blue Veil blocks divination/mental control and forces save vs flesh to stone.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Double Warding, Indigo Veil, +1 Arcane Spellcaster Level", summary = "Raise two veils simultaneously; Indigo Veil blocks all spells and forces save vs insanity.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Kaleidoscopic Doom, Warding 4/day, Violet Veil, +1 Arcane Spellcaster Level", summary = "Warding 4/day; Violet Veil destroys all matter/effects and sends creatures to another plane; Kaleidoscopic Doom 1/day turns every active spell on a target into a veil.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Warding", values = { veils_unlocked = "CLASSLEVEL" }, daily_uses = "floor((CLASSLEVEL+1)/2)" },
+  { at_level = 1, name = "Unimpeachable Abjuration", values = { dispel_dc_bonus = "CLASSLEVEL", spellcraft_bonus = "floor(CLASSLEVEL/2)" } },
+]
+
+[[classes]]
+id = "Mage of the Arcane Order"
+name = "Mage of the Arcane Order"
+zh_name = "秘法会法师"
+description = "10-level guild wizard prestige class advancing full 10/10 arcane spellcasting while calling any 1st- to 9th-level Sorcerer/Wizard spell on demand from the Arcane Order's shared Spellpool."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "Decipher Script", "TYPE.Knowledge", "TYPE.Profession", "Speak Language", "Spellcraft"]
+page = 48
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Cooperative Spell" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SpellpoolMaxSpellLevel", expression = "if(ClassLevel_mage_20of_20the_20arcane_20order>=7,9,if(ClassLevel_mage_20of_20the_20arcane_20order>=4,6,3))" }, source = { source = "car_prestige", rule_id = "35e:car_prestige:mage_of_the_arcane_order:spellpoolmaxspelllevel", reason = "Spellpool maximum call spell level" } },
+]
+feat_pools = [
+  { id = "motao_bonus_metamagic", name = "Mage of the Arcane Order Bonus Metamagic Feat", levels = [2, 9], allowed_types = ["Metamagic"], allowed_feats = [] },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Guild Member, Spellpool I, +1 Arcane Spellcaster Level", summary = "Can call 1st- to 3rd-level Sorcerer/Wizard spells from the Spellpool into open spell slots.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Bonus Metamagic Feat, +1 Arcane Spellcaster Level", summary = "Gains a bonus metamagic feat.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "+1 Arcane Spellcaster Level", summary = "Continues arcane spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Spellpool II, New Language, +1 Arcane Spellcaster Level", summary = "Can call up to 6th-level spells from the Spellpool; learns one bonus language.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "+1 Arcane Spellcaster Level", summary = "Continues arcane spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Specialist Defense, +1 Arcane Spellcaster Level", summary = "+2 competence bonus on saves against a chosen school of magic.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Spellpool III, +1 Arcane Spellcaster Level", summary = "Can call up to 9th-level spells from the Spellpool.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "New Language, +1 Arcane Spellcaster Level", summary = "Learns a second bonus language.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Bonus Metamagic Feat, +1 Arcane Spellcaster Level", summary = "Gains a second bonus metamagic feat.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Regent, +1 Arcane Spellcaster Level", summary = "Attains Regent rank in the Arcane Order (+2 circumstance Diplomacy with guild members).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Spellpool", values = { max_spell_level = "if(CLASSLEVEL>=7,9,if(CLASSLEVEL>=4,6,3))" } },
+]
+
+[[classes]]
+id = "Master Transmogrifist"
+name = "Master Transmogrifist"
+zh_name = "变形宗师"
+description = "10-level shapechanging transmutation prestige class mastering favored polymorph forms, free Extended durations, cross-form sensory and extraordinary trait borrowing, immediate reflexive shifts, and hybrid chimera forms."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Disguise", "Knowledge (Arcana)", "TYPE.Profession", "Spellcraft"]
+page = 51
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 2 }, { name = "Disguise", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { known_spell = { names = ["Alter Self", "Polymorph"] } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Extended Change & Favored Shape", summary = "Shapechanging transmutations last twice as long (+0 slot); select 2 Favored Shapes (+1 at even levels, max 7 at 10th) and gain +2 CL when assuming them (give up 1 non-Transmutation school)." },
+  { level = 2, name = "Manifest Senses", summary = "Borrow a vision/scent/blindsense mode from another Favored Shape while polymorphed; +1 existing arcane spellcasting class." },
+  { level = 3, name = "Battle Mastery +1", summary = "+1 competence bonus on natural weapon attack rolls while in a Favored Shape (+2 at 6th, +3 at 9th); +1 existing arcane class." },
+  { level = 4, name = "Effortless Change", summary = "Cast alter self/polymorph/shapechange into a Favored Shape as a Stilled spell (+0 slot), or 1/day as a Quickened spell on a Concentration check (DC 15 + 2 x spell level)." },
+  { level = 5, name = "Shapechanger Subtype", summary = "Gain the (Shapechanger) subtype and revert from any transmutation form as a standard action; +1 existing arcane spellcasting class." },
+  { level = 6, name = "Battle Mastery +2", summary = "Favored Shape natural attack bonus rises to +2; +1 existing arcane spellcasting class." },
+  { level = 7, name = "Reflexive Change", summary = "1/day cast alter self, polymorph, or shapechange into a Favored Shape as an immediate action." },
+  { level = 8, name = "Manifest Qualities", summary = "Adopt one extraordinary special quality (such as fast healing, DR, or resistance) from another Favored Shape for 1 min/level; +1 existing arcane class." },
+  { level = 9, name = "Battle Mastery +3", summary = "Favored Shape natural attack bonus rises to +3; +1 existing arcane spellcasting class." },
+  { level = 10, name = "Infinite Variety", summary = "Combine physical attacks, movement modes, or qualities of a second creature onto a Favored Shape when polymorphing." },
+]
+
+[[classes]]
+id = "Mindbender"
+name = "Mindbender"
+zh_name = "控心师"
+description = "10-level telepathic enchantment prestige class granting 100-ft. telepathy at 1st level, social competence bonuses, eternal charms, mindreading, and permanent thrall domination."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "Diplomacy", "Intimidate", "TYPE.Knowledge", "TYPE.Profession", "Sense Motive", "Spellcraft"]
+page = 54
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { any = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } }, { all = [{ class_requirement = { specs = [{ kind = "class", value = { class_id = "Warlock", min_level = 5 } }], min_count = 1 } }, { active_state = { states = ["Charm Invocation Known"] } }] }] },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "TelepathyRangeFeet", expression = "if(ClassLevel_mindbender>=1,100,0)" }, source = { source = "car_minmax", rule_id = "35e:car_minmax:mindbender:telepathyrangefeet", reason = "Mindbender Telepathy range in feet" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Telepathy (100 ft.), +1 Arcane Spellcaster Level", summary = "Communicate telepathically with any creature within 100 ft that has a language; qualifies for Mindsight.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped. Boundary: Warlock entry requires explicitly recorded Charm invocation evidence; invocation advancement grants no ordinary spell slots." },
+  { level = 2, name = "Push the Weak Mind 1/day, +0 Spellcaster", summary = "Suggestion (Sp) 1/day via telepathy.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Skill Boost +2, +1 Arcane Spellcaster Level", summary = "+2 competence bonus on Bluff, Diplomacy, Intimidate, and Sense Motive.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "Eternal Charm (1 max)", summary = "Charm Monster (Sp) with permanent duration (up to 1 charmed creature at a time).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Push the Weak Mind 2/day, Skill Boost +4, +1 Arcane Spellcaster Level", summary = "Push the Weak Mind 2/day; Skill Boost +4.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Eternal Charm (2 max)", summary = "Eternal Charm limit increases to 2 creatures.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Skill Boost +6, +1 Arcane Spellcaster Level", summary = "Skill Boost increases to +6.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "Push the Weak Mind 3/day, Eternal Charm (3 max)", summary = "Push the Weak Mind 3/day; Eternal Charm limit 3.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Dominate, Skill Boost +8, +1 Arcane Spellcaster Level", summary = "Dominate Monster (Sp) 1/day (24 hours); Skill Boost +8.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Thrall, Eternal Charm (4 max)", summary = "Dominate Monster duration becomes permanent (1 thrall at a time); Eternal Charm limit 4.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Telepathy", values = { range_feet = "100" } },
+  { at_level = 2, name = "Push the Weak Mind", values = {  }, daily_uses = "if(CLASSLEVEL>=8,3,if(CLASSLEVEL>=5,2,1))" },
+  { at_level = 3, name = "Skill Boost", values = { competence_bonus = "2*floor((CLASSLEVEL-1)/2)" } },
+  { at_level = 4, name = "Eternal Charm", values = { max_charmed = "1+floor((CLASSLEVEL-4)/2)" } },
+]
+
+[[classes]]
+id = "Seeker of the Song"
+name = "Seeker of the Song"
+zh_name = "寻歌者"
+description = "10-level primal bardic prestige class channeling elemental, dispelling, healing, planar, and antimagic Seeker Music refrains while combining two songs simultaneously and subvocalizing."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Climb", "Concentration", "TYPE.Craft", "Diplomacy", "Jump", "Knowledge (Arcana)", "Listen", "TYPE.Perform", "TYPE.Profession", "Ride", "Sense Motive", "Spot", "Swim"]
+page = 56
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform (Act)", is_type = false, min_ranks = 13 }, { name = "Perform (Comedy)", is_type = false, min_ranks = 13 }, { name = "Perform (Dance)", is_type = false, min_ranks = 13 }, { name = "Perform (Keyboard Instruments)", is_type = false, min_ranks = 13 }, { name = "Perform (Oratory)", is_type = false, min_ranks = 13 }, { name = "Perform (Percussion Instruments)", is_type = false, min_ranks = 13 }, { name = "Perform (Sing)", is_type = false, min_ranks = 13 }, { name = "Perform (String Instruments)", is_type = false, min_ranks = 13 }, { name = "Perform (Wind Instruments)", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Skill Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SeekerOfTheSongMusicUses", expression = "ClassLevel_seeker_20of_20the_20song" }, source = { source = "ca_song_w7", rule_id = "35e:ca_song_w7:class:seeker_of_the_song:seekerofthesongmusicuses", reason = "Complete Arcane p. 56" } },
+  { phase = "class", action = { action = "define_variable", name = "SeekerOfTheSongCombineSongs", expression = "if(ClassLevel_seeker_20of_20the_20song>=2,1,0)" }, source = { source = "ca_song_w7", rule_id = "35e:ca_song_w7:class:seeker_of_the_song:seekerofthesongcombinesongs", reason = "Complete Arcane p. 56" } },
+  { phase = "class", action = { action = "define_variable", name = "SeekerOfTheSongSubvocalize", expression = "if(ClassLevel_seeker_20of_20the_20song>=5,1,0)" }, source = { source = "ca_song_w7", rule_id = "35e:ca_song_w7:class:seeker_of_the_song:seekerofthesongsubvocalize", reason = "Complete Arcane p. 56" } },
+]
+features = [
+  { level = 1, name = "Seeker of the Song 1", summary = "Complete Arcane p. 56, level 1: SeekerOfTheSongMusicUses = 1; SeekerOfTheSongCombineSongs = if(1>=2,1,0); SeekerOfTheSongSubvocalize = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 2, name = "Seeker of the Song 2", summary = "Complete Arcane p. 56, level 2: SeekerOfTheSongMusicUses = 2; SeekerOfTheSongCombineSongs = if(2>=2,1,0); SeekerOfTheSongSubvocalize = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 3, name = "Seeker of the Song 3", summary = "Complete Arcane p. 56, level 3: SeekerOfTheSongMusicUses = 3; SeekerOfTheSongCombineSongs = if(3>=2,1,0); SeekerOfTheSongSubvocalize = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 4, name = "Seeker of the Song 4", summary = "Complete Arcane p. 56, level 4: SeekerOfTheSongMusicUses = 4; SeekerOfTheSongCombineSongs = if(4>=2,1,0); SeekerOfTheSongSubvocalize = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 5, name = "Seeker of the Song 5", summary = "Complete Arcane p. 56, level 5: SeekerOfTheSongMusicUses = 5; SeekerOfTheSongCombineSongs = if(5>=2,1,0); SeekerOfTheSongSubvocalize = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 6, name = "Seeker of the Song 6", summary = "Complete Arcane p. 56, level 6: SeekerOfTheSongMusicUses = 6; SeekerOfTheSongCombineSongs = if(6>=2,1,0); SeekerOfTheSongSubvocalize = if(6>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 7, name = "Seeker of the Song 7", summary = "Complete Arcane p. 56, level 7: SeekerOfTheSongMusicUses = 7; SeekerOfTheSongCombineSongs = if(7>=2,1,0); SeekerOfTheSongSubvocalize = if(7>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 8, name = "Seeker of the Song 8", summary = "Complete Arcane p. 56, level 8: SeekerOfTheSongMusicUses = 8; SeekerOfTheSongCombineSongs = if(8>=2,1,0); SeekerOfTheSongSubvocalize = if(8>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 9, name = "Seeker of the Song 9", summary = "Complete Arcane p. 56, level 9: SeekerOfTheSongMusicUses = 9; SeekerOfTheSongCombineSongs = if(9>=2,1,0); SeekerOfTheSongSubvocalize = if(9>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+  { level = 10, name = "Seeker of the Song 10", summary = "Complete Arcane p. 56, level 10: SeekerOfTheSongMusicUses = 10; SeekerOfTheSongCombineSongs = if(10>=2,1,0); SeekerOfTheSongSubvocalize = if(10>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Exposure to primal music, bardic-music and skill-choice entry, energy songs and simultaneous performances require explicitly recorded table context." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "SeekerOfTheSongMusicUses", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "SeekerOfTheSongCombineSongs", values = { value = "if(CLASSLEVEL>=2,1,0)" } },
+  { at_level = 1, name = "SeekerOfTheSongSubvocalize", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Sublime Chord"
+name = "Sublime Chord"
+zh_name = "天籁弦师"
+description = "10-level bardic high-arcana prestige class granting native 4th- to 9th-level spontaneous Charisma spellcasting drawn from both the Sorcerer/Wizard and Bard lists, armored light casting, and cosmic songs."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Decipher Script", "Diplomacy", "TYPE.Knowledge", "Listen", "TYPE.Perform", "TYPE.Profession", "Search", "Speak Language", "Spellcraft", "Spot"]
+page = 60
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Listen", is_type = false, min_ranks = 13 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Profession (Astrologer)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+features = [
+  { level = 1, name = "Bardic Music, Bardic Lore, Spells (4th-5th)", summary = "Spontaneous CHA-based arcane spellcasting of 4th- to 9th-level spells drawn from the Sorcerer/Wizard and Bard lists; stacks with Bard for Bardic Music and Bardic Lore.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 2, name = "Song of Arcane Power", summary = "Spend a Bardic Music use (Perform check) to grant +1 to +4 bonus to next arcane spell's caster level.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 3, name = "Spells (6th)", summary = "Gains 6th-level spell slots and spells known.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 4, name = "No new feature", summary = "Continues Sublime Chord spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 5, name = "Spells (7th)", summary = "Gains 7th-level spell slots and spells known.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Song of Timelessness", summary = "Spend a Bardic Music use to envelop a target within 60 ft in a timeless stasis field (Will negates).", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Spells (8th)", summary = "Gains 8th-level spell slots and spells known.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 8, name = "No new feature", summary = "Continues Sublime Chord spellcasting progression.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 9, name = "Spells (9th)", summary = "Gains 9th-level spell slots and spells known.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Song of Cosmic Fire", summary = "Spend a Bardic Music use to unleash a 20-ft-radius spread of cosmic fire dealing damage equal to the Perform check result.", qualification = "implemented", execution = "implemented", note = "Standard prestige class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0, 0, 0, 2, 1] },
+  { level = 2, slots = [0, 0, 0, 0, 2, 2] },
+  { level = 3, slots = [0, 0, 0, 0, 3, 2, 1] },
+  { level = 4, slots = [0, 0, 0, 0, 3, 3, 2] },
+  { level = 5, slots = [0, 0, 0, 0, 3, 3, 2, 1] },
+  { level = 6, slots = [0, 0, 0, 0, 4, 3, 3, 2] },
+  { level = 7, slots = [0, 0, 0, 0, 4, 4, 3, 2, 1] },
+  { level = 8, slots = [0, 0, 0, 0, 4, 4, 3, 3, 2] },
+  { level = 9, slots = [0, 0, 0, 0, 4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [0, 0, 0, 0, 5, 4, 4, 3, 3, 2] },
+]
+known = [
+  { level = 1, slots = [0, 0, 0, 0, 3, 1] },
+  { level = 2, slots = [0, 0, 0, 0, 4, 2] },
+  { level = 3, slots = [0, 0, 0, 0, 4, 2, 1] },
+  { level = 4, slots = [0, 0, 0, 0, 4, 3, 2] },
+  { level = 5, slots = [0, 0, 0, 0, 4, 3, 2, 1] },
+  { level = 6, slots = [0, 0, 0, 0, 4, 4, 3, 2] },
+  { level = 7, slots = [0, 0, 0, 0, 4, 4, 3, 2, 1] },
+  { level = 8, slots = [0, 0, 0, 0, 4, 4, 4, 3, 2] },
+  { level = 9, slots = [0, 0, 0, 0, 4, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [0, 0, 0, 0, 4, 4, 4, 4, 3, 2] },
+]
+[classes.magic]
+first_spell_level = 4
+armored_casting = { light_from_level = 1, medium_from_level = 100, light_shield = false }
+list_access = [
+  { at_level = 1, target_class = "Sublime Chord", list = "Wizard", max_spell_level = 9, divine_unless_on = [] },
+  { at_level = 1, target_class = "Sublime Chord", list = "Bard", max_spell_level = 6, divine_unless_on = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Bardic Lore", values = { bonus = "CLASSLEVEL+INT" } },
+  { at_level = 2, name = "Song of Arcane Power", values = { max_cl_bonus = "4" } },
+]
+
+[[classes]]
+id = "Suel Arcanamach"
+name = "Suel Arcanamach"
+zh_name = "苏尔奥武师"
+description = "10-level martial/arcane warrior prestige class gaining rapid 1st- to 5th-level spontaneous Charisma spells (Abjuration, Divination, Illusion, Transmutation), Tenacious Spells (+6 dispel DC), Extended self-buffs, and Dispelling Strikes."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Concentration", "TYPE.Craft", "Disguise", "Escape Artist", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (The Planes)", "Listen", "Move Silently", "TYPE.Profession", "Search", "Spellcraft", "Spot", "Swim", "Tumble", "Use Rope"]
+page = 63
+requirements = [
+  { total_bab = { min = 6 } },
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }, { name = "Jump", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 4 }, { name = "Tumble", is_type = false, min_ranks = 4 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Casting" }, { kind = "name", value = "Iron Will" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SuelArcanamachIgnoreSpellFailurePercent", expression = "5*floor((ClassLevel_suel_20arcanamach+2)/3)" }, source = { source = "ca_minmax", rule_id = "35e:ca_minmax:class:suel_arcanamach:suelarcanamachignorespellfailurepercent", reason = "Complete Arcane p. 63: SuelArcanamachIgnoreSpellFailurePercent" } },
+  { phase = "class", action = { action = "define_variable", name = "SuelArcanamachTenaciousSpellsBonus", expression = "if(ClassLevel_suel_20arcanamach>=1,6,0)" }, source = { source = "ca_minmax", rule_id = "35e:ca_minmax:class:suel_arcanamach:suelarcanamachtenaciousspellsbonus", reason = "Complete Arcane p. 63: SuelArcanamachTenaciousSpellsBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "SuelArcanamachExtendedSpellstrength", expression = "if(ClassLevel_suel_20arcanamach>=3,1,0)" }, source = { source = "ca_minmax", rule_id = "35e:ca_minmax:class:suel_arcanamach:suelarcanamachextendedspellstrength", reason = "Complete Arcane p. 63: SuelArcanamachExtendedSpellstrength" } },
+  { phase = "class", action = { action = "define_variable", name = "SuelArcanamachDispellingStrikeUses", expression = "if(ClassLevel_suel_20arcanamach>=10,3,if(ClassLevel_suel_20arcanamach>=6,2,if(ClassLevel_suel_20arcanamach>=2,1,0)))" }, source = { source = "ca_minmax", rule_id = "35e:ca_minmax:class:suel_arcanamach:suelarcanamachdispellingstrikeuses", reason = "Complete Arcane p. 63: SuelArcanamachDispellingStrikeUses" } },
+]
+features = [
+  { level = 1, name = "Ignore spell failure 5%; tenacious spells", summary = "Complete Arcane p. 63, level 1: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((1+2)/3); SuelArcanamachTenaciousSpellsBonus = if(1>=1,6,0); SuelArcanamachExtendedSpellstrength = if(1>=3,1,0); SuelArcanamachDispellingStrikeUses = if(1>=10,3,if(1>=6,2,if(1>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 2, name = "Dispelling strike", summary = "Complete Arcane p. 63, level 2: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((2+2)/3); SuelArcanamachTenaciousSpellsBonus = if(2>=1,6,0); SuelArcanamachExtendedSpellstrength = if(2>=3,1,0); SuelArcanamachDispellingStrikeUses = if(2>=10,3,if(2>=6,2,if(2>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 3, name = "Extended spellstrength", summary = "Complete Arcane p. 63, level 3: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((3+2)/3); SuelArcanamachTenaciousSpellsBonus = if(3>=1,6,0); SuelArcanamachExtendedSpellstrength = if(3>=3,1,0); SuelArcanamachDispellingStrikeUses = if(3>=10,3,if(3>=6,2,if(3>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 4, name = "Ignore spell failure 10%", summary = "Complete Arcane p. 63, level 4: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((4+2)/3); SuelArcanamachTenaciousSpellsBonus = if(4>=1,6,0); SuelArcanamachExtendedSpellstrength = if(4>=3,1,0); SuelArcanamachDispellingStrikeUses = if(4>=10,3,if(4>=6,2,if(4>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 5, name = "Suel Arcanamach feature progression", summary = "Complete Arcane p. 63, level 5: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((5+2)/3); SuelArcanamachTenaciousSpellsBonus = if(5>=1,6,0); SuelArcanamachExtendedSpellstrength = if(5>=3,1,0); SuelArcanamachDispellingStrikeUses = if(5>=10,3,if(5>=6,2,if(5>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 6, name = "Dispelling strike 2/day", summary = "Complete Arcane p. 63, level 6: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((6+2)/3); SuelArcanamachTenaciousSpellsBonus = if(6>=1,6,0); SuelArcanamachExtendedSpellstrength = if(6>=3,1,0); SuelArcanamachDispellingStrikeUses = if(6>=10,3,if(6>=6,2,if(6>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 7, name = "Ignore spell failure 15%", summary = "Complete Arcane p. 63, level 7: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((7+2)/3); SuelArcanamachTenaciousSpellsBonus = if(7>=1,6,0); SuelArcanamachExtendedSpellstrength = if(7>=3,1,0); SuelArcanamachDispellingStrikeUses = if(7>=10,3,if(7>=6,2,if(7>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 8, name = "Suel Arcanamach feature progression", summary = "Complete Arcane p. 63, level 8: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((8+2)/3); SuelArcanamachTenaciousSpellsBonus = if(8>=1,6,0); SuelArcanamachExtendedSpellstrength = if(8>=3,1,0); SuelArcanamachDispellingStrikeUses = if(8>=10,3,if(8>=6,2,if(8>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 9, name = "Suel Arcanamach feature progression", summary = "Complete Arcane p. 63, level 9: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((9+2)/3); SuelArcanamachTenaciousSpellsBonus = if(9>=1,6,0); SuelArcanamachExtendedSpellstrength = if(9>=3,1,0); SuelArcanamachDispellingStrikeUses = if(9>=10,3,if(9>=6,2,if(9>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+  { level = 10, name = "Ignore spell failure 20%; dispelling strike 3/day", summary = "Complete Arcane p. 63, level 10: SuelArcanamachIgnoreSpellFailurePercent = 5*floor((10+2)/3); SuelArcanamachTenaciousSpellsBonus = if(10>=1,6,0); SuelArcanamachExtendedSpellstrength = if(10>=3,1,0); SuelArcanamachDispellingStrikeUses = if(10>=10,3,if(10>=6,2,if(10>=2,1,0))).", qualification = "partial", execution = "partial", note = "Boundary: Ancient Suloise, grimoire training, eligible spell schools and dispelling-strike targets require recorded choices and encounter context." },
+]
+[classes.casting]
+ability = "CHA"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 1, 0] },
+  { level = 3, slots = [0, 2, 1] },
+  { level = 4, slots = [0, 2, 2, 0] },
+  { level = 5, slots = [0, 3, 2, 1] },
+  { level = 6, slots = [0, 3, 3, 2, 0] },
+  { level = 7, slots = [0, 3, 3, 2, 1] },
+  { level = 8, slots = [0, 4, 3, 3, 2, 0] },
+  { level = 9, slots = [0, 4, 4, 3, 2, 1] },
+  { level = 10, slots = [0, 4, 4, 3, 3, 2] },
+]
+known = [
+  { level = 1, slots = [0, 1] },
+  { level = 2, slots = [0, 2, 1] },
+  { level = 3, slots = [0, 2, 2] },
+  { level = 4, slots = [0, 2, 2, 1] },
+  { level = 5, slots = [0, 3, 2, 2] },
+  { level = 6, slots = [0, 3, 3, 2, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 2] },
+  { level = 8, slots = [0, 4, 3, 3, 2, 1] },
+  { level = 9, slots = [0, 4, 4, 3, 2, 2] },
+  { level = 10, slots = [0, 4, 4, 3, 3, 2] },
+]
+[classes.magic]
+first_spell_level = 1
+list_access = [
+  { at_level = 1, target_class = "Suel Arcanamach", list = "Wizard", schools = ["Abjuration", "Divination", "Illusion", "Transmutation"], max_spell_level = 5, divine_unless_on = [] },
+]
+feature_values = [
+  { at_level = 1, name = "SuelArcanamachIgnoreSpellFailurePercent", values = { value = "5*floor((CLASSLEVEL+2)/3)" } },
+  { at_level = 1, name = "SuelArcanamachTenaciousSpellsBonus", values = { value = "if(CLASSLEVEL>=1,6,0)" } },
+  { at_level = 1, name = "SuelArcanamachExtendedSpellstrength", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "SuelArcanamachDispellingStrikeUses", values = { value = "if(CLASSLEVEL>=10,3,if(CLASSLEVEL>=6,2,if(CLASSLEVEL>=2,1,0)))" } },
+]
+
+[[classes]]
+id = "Wayfarer Guide"
+name = "Wayfarer Guide"
+zh_name = "远行向导"
+description = "3-level guild-teleportation prestige class expanding teleportation range, passenger/cargo capacity, bonus teleportation slots, and mishap-avoidance accuracy."
+kind = "prestige"
+hit_die = 6
+max_level = 3
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "TYPE.Craft", "TYPE.Knowledge", "TYPE.Profession", "Speak Language", "Spellcraft"]
+page = 65
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 }, { name = "Knowledge (Geography)", is_type = false, min_ranks = 10 }], min_count = 2 } },
+  { known_spell = { names = ["Teleport"] } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Enhanced Capacity & Improved Range", summary = "Carry +50% weight and +1 additional Medium passenger on teleport spells, and increase teleport range to 150 miles/caster level; +1 existing spellcasting class." },
+  { level = 2, name = "Extra Teleportation", summary = "Gain one bonus 5th-level spell slot per day usable solely to prepare or cast teleport." },
+  { level = 3, name = "Enhanced Accuracy", summary = "Roll d% twice on teleport familiarity/mishap tables and choose the more favorable result; +1 existing spellcasting class." },
+]
+
+[[classes]]
+id = "Wild Mage"
+name = "Wild Mage"
+zh_name = "狂野法师"
+description = "10-level chaotic arcane prestige class advancing full 10/10 arcane spellcasting while rolling variable caster levels (-3 + 1d6), deflecting incoming spells randomly, and unleashing reckless dweomer surges."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Bluff", "Concentration", "TYPE.Craft", "Intimidate", "TYPE.Knowledge", "TYPE.Profession", "Spellcraft", "Use Magic Device"]
+page = 68
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }, { name = "Spellcraft", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+  { spellcasting_level = { level = 1, scope = "arcane" } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "WildMageMagicPenalty", expression = "-3" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:wild_mage:wildmagemagicpenalty", reason = "Complete Arcane p. 68" } },
+  { phase = "class", action = { action = "define_variable", name = "WildMageMagicDice", expression = "1" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:wild_mage:wildmagemagicdice", reason = "Complete Arcane p. 68" } },
+  { phase = "class", action = { action = "define_variable", name = "WildMageRandomDeflectorUses", expression = "if(ClassLevel_wild_20mage>=8,3,if(ClassLevel_wild_20mage>=5,2,if(ClassLevel_wild_20mage>=2,1,0)))" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:wild_mage:wildmagerandomdeflectoruses", reason = "Complete Arcane p. 68" } },
+  { phase = "class", action = { action = "define_variable", name = "WildMageRecklessDweomerActive", expression = "if(ClassLevel_wild_20mage>=9,1,0)" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:wild_mage:wildmagerecklessdweomeractive", reason = "Complete Arcane p. 68" } },
+  { phase = "class", action = { action = "define_variable", name = "WildMageWildStrikeActive", expression = "if(ClassLevel_wild_20mage>=10,1,0)" }, source = { source = "ca_w8", rule_id = "35e:ca_w8:class:wild_mage:wildmagewildstrikeactive", reason = "Complete Arcane p. 68" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Wild Mage 1: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 1: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(1>=8,3,if(1>=5,2,if(1>=2,1,0))); WildMageRecklessDweomerActive = if(1>=9,1,0); WildMageWildStrikeActive = if(1>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 2, name = "Wild Mage 2: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 2: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(2>=8,3,if(2>=5,2,if(2>=2,1,0))); WildMageRecklessDweomerActive = if(2>=9,1,0); WildMageWildStrikeActive = if(2>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 3, name = "Wild Mage 3: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 3: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(3>=8,3,if(3>=5,2,if(3>=2,1,0))); WildMageRecklessDweomerActive = if(3>=9,1,0); WildMageWildStrikeActive = if(3>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 4, name = "Wild Mage 4: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 4: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(4>=8,3,if(4>=5,2,if(4>=2,1,0))); WildMageRecklessDweomerActive = if(4>=9,1,0); WildMageWildStrikeActive = if(4>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 5, name = "Wild Mage 5: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 5: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(5>=8,3,if(5>=5,2,if(5>=2,1,0))); WildMageRecklessDweomerActive = if(5>=9,1,0); WildMageWildStrikeActive = if(5>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 6, name = "Wild Mage 6: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 6: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(6>=8,3,if(6>=5,2,if(6>=2,1,0))); WildMageRecklessDweomerActive = if(6>=9,1,0); WildMageWildStrikeActive = if(6>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 7, name = "Wild Mage 7: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 7: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(7>=8,3,if(7>=5,2,if(7>=2,1,0))); WildMageRecklessDweomerActive = if(7>=9,1,0); WildMageWildStrikeActive = if(7>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 8, name = "Wild Mage 8: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 8: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(8>=8,3,if(8>=5,2,if(8>=2,1,0))); WildMageRecklessDweomerActive = if(8>=9,1,0); WildMageWildStrikeActive = if(8>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 9, name = "Wild Mage 9: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 9: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(9>=8,3,if(9>=5,2,if(9>=2,1,0))); WildMageRecklessDweomerActive = if(9>=9,1,0); WildMageWildStrikeActive = if(9>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+  { level = 10, name = "Wild Mage 10: Wild Mage Magic Penalty, Wild Mage Magic Dice, Wild Mage Random Deflector Uses, Wild Mage Reckless Dweomer Active, Wild Mage Wild Strike Active / +1 arcane", summary = "Complete Arcane p. 68, level 10: WildMageMagicPenalty = -3; WildMageMagicDice = 1; WildMageRandomDeflectorUses = if(10>=8,3,if(10>=5,2,if(10>=2,1,0))); WildMageRecklessDweomerActive = if(10>=9,1,0); WildMageWildStrikeActive = if(10>=10,1,0).", qualification = "partial", execution = "partial", note = "Boundary: The minus-three caster adjustment and one-die surge are exposed separately; random outcomes, deflection targets and reckless dweomer require explicit rolls and adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "WildMageMagicPenalty", values = { value = "-3" } },
+  { at_level = 1, name = "WildMageMagicDice", values = { value = "1" } },
+  { at_level = 1, name = "WildMageRandomDeflectorUses", values = { value = "if(CLASSLEVEL>=8,3,if(CLASSLEVEL>=5,2,if(CLASSLEVEL>=2,1,0)))" } },
+  { at_level = 1, name = "WildMageRecklessDweomerActive", values = { value = "if(CLASSLEVEL>=9,1,0)" } },
+  { at_level = 1, name = "WildMageWildStrikeActive", values = { value = "if(CLASSLEVEL>=10,1,0)" } },
+]
+

@@ -1,0 +1,198 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e WotC Fey Feature Web Series (2002–2004) — Playable Fey Races, Cohort
+# Fey & Non-Playable Fey/Swarm/Construct Monsters
+#
+# Coverage & Playability Governance (8 Stat Blocks from `ff_races.lst`):
+#   - Playable Fey Races (3):
+#     * `Bile Wrapped in Beauty` (Medium Fey, 8d6 RHD, LA +3; Energy Fey Pt. 5)
+#     * `Caliento` (Small Fey [Fire], 6d6 RHD, LA +3; Energy Fey Pt. 4)
+#     * `Forestfolk` (Small Fey, 4d6 RHD, LA +1; Energy Fey Pt. 1)
+#   - Cohort-Only Fey (1):
+#     * `Storm Rider` (Medium Fey, 8d6 RHD, LA +3 [cohort]; Energy Fey Pt. 3)
+#   - Non-Playable Monsters (`LA: —` -> `playability = "non_playable"`,
+#     `level_adjustment` omitted) (4):
+#     * `Hoarfroster` (Medium Fey [Cold, Incorporeal], 16d6 RHD; Energy Fey Pt. 2)
+#     * `Sleeping Blossom Sprites` (Diminutive Fey [Swarm], 10d6 RHD)
+#     * `Shimmer Swarm` (Diminutive Vermin [Swarm], 6d8 RHD; Fey Kelir Magics)
+#     * `Throne Guardian` (Huge Construct, 30d10 RHD; Seelie & Unseelie Courts)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Fey Races (3 Races)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Bile Wrapped in Beauty"
+name = "Bile Wrapped in Beauty"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+ability_adjustments = { STR = 4, DEX = 8, CHA = 6 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 3
+racial_hd = 8
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fey Feature: Energy Fey Pt. 5", reason = "Bile Wrapped in Beauty natural armor" } } }, source = { source = "Fey Feature: Energy Fey Pt. 5", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Flesh (Ex: contact deals 2d6 acid; metal weapons striking take 4d6 acid, no save)" }, source = { source = "Fey Feature: Energy Fey Pt. 5", reason = "Acid Flesh" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Spray 1/day (Ex: 20-ft. cone, 4d6 acid) & Slam 1d4 + 2d6 Acid + Improved Grab" }, source = { source = "Fey Feature: Energy Fey Pt. 5", reason = "Acid Spray & Slam" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "At-Will Mending & Reflective Disguise (Sp), Immunity to Acid & Vulnerability to Fire" }, source = { source = "Fey Feature: Energy Fey Pt. 5", reason = "Energy Fey traits" } },
+]
+summary = "CR 5 · Medium Fey (acid energy fey; always NE) · 8d6 RHD + LA +3 (ECL 11) · Speed 30 ft. · +4 Str, +8 Dex, +6 Cha · +4 natural armor · Slam 1d4+Str plus 2d6 acid + Improved Grab · SA: Acid Flesh (2d6 acid on contact; 4d6 acid to striking metal weapons), Acid Spray 1/day (20-ft. cone, 4d6 acid) · SQ: DR 5/cold iron, immune to acid, vulnerable to fire, at-will mending and reflective disguise (Sp), low-light vision."
+
+[[races]]
+id = "Caliento"
+name = "Caliento"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Fire"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -6, CHA = 2 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 3
+racial_hd = 6
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fey Feature: Energy Fey Pt. 4", reason = "Caliento natural armor" } } }, source = { source = "Fey Feature: Energy Fey Pt. 4", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft. (uses Dex on Climb; +4 racial Hide in deserts) & 2 Claws 1d3 + 2d6 Fire" }, source = { source = "Fey Feature: Energy Fey Pt. 4", reason = "Caliento movement & claws" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Heat (Ex: 2d6 fire on contact) & Cooperative Fire Volley (Su: 20-ft. radius, 2d8 fire/caliento up to 12d8, Ref DC 10 + contributors half)" }, source = { source = "Fey Feature: Energy Fey Pt. 4", reason = "Caliento fire attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hive Mind 30 ft. (Ex), Immunity to Fire & Vulnerability to Cold" }, source = { source = "Fey Feature: Energy Fey Pt. 4", reason = "Caliento qualities" } },
+]
+summary = "CR 5 · Small Fey (Fire) · 6d6 RHD + LA +3 (ECL 9) · Speed 20 ft., climb 20 ft. · +6 Dex, +2 Con, -6 Int, +2 Cha · +4 natural armor · 2 Claws 1d3 plus 2d6 fire · SA: Heat (2d6 fire on contact), Fire Volley (2+ calientos within 30 ft. deal 2d8 fire/caliento, max 12d8, Ref half) · SQ: DR 5/cold iron, 30-ft. Hive Mind (shared awareness, anti-flank/flat-footed), immune to fire, vulnerable to cold, Dex to Climb, +4 Hide in deserts."
+
+[[races]]
+id = "Forestfolk"
+name = "Forestfolk"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+ability_adjustments = { STR = -4, DEX = 6, CON = 2, INT = -2, WIS = -2, CHA = -2 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+racial_hd = 4
+racial_hit_die = 6
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Fey Feature: Energy Fey Pt. 1", reason = "Forestfolk climb speed 20 ft." } } }, source = { source = "Fey Feature: Energy Fey Pt. 1", reason = "Forestfolk Climb" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "weapon finesse" }, ignore_prerequisites = true }, source = { source = "Fey Feature: Energy Fey Pt. 1", reason = "Forestfolk bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft. (always take 10), Glide/Fly 10 ft. (average; must descend 10 ft. per move) & Bite 1d4" }, source = { source = "Fey Feature: Energy Fey Pt. 1", reason = "Forestfolk movement" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hunting Cry (Su: 30-ft. cone every 2d4 rds, 2d4 sonic + paralysis 1d4+1 rds, Fort DC 10 + 1/2 HD + Con mod halves/negates) & Sonic Resistance 5" }, source = { source = "Fey Feature: Energy Fey Pt. 1", reason = "Forestfolk sonic traits" } },
+]
+summary = "CR 3 · Small Fey (sonic energy fey) · 4d6 RHD + LA +1 (ECL 5) · Speed 20 ft., climb 20 ft., glide 10 ft. (average; descends 10 ft./move) · -4 Str, +6 Dex, +2 Con, -2 Int, -2 Wis, -2 Cha · Bite 1d4 · Weapon Finesse bonus feat · SA: Hunting Cry (30-ft. cone every 2d4 rounds, 2d4 sonic + paralysis 1d4+1 rounds, Con-based Fort halves damage/negates paralysis) · SQ: Sonic Resistance 5, +8 racial Climb (can always take 10), +8 Hide in forests/overgrowth, low-light vision."
+
+# ------------------------------------------------------------------------------
+# Section 2: Cohort-Only Fey (1 Cohort Race)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Storm Rider"
+name = "Storm Rider"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Fey"
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = 2, CHA = 4 }
+vision = ["Low-Light"]
+playability = "cohort_only"
+level_adjustment = 3
+racial_hd = 8
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (perfect) & Wild Empathy (+6 racial bonus)" }, source = { source = "Fey Feature: Energy Fey Pt. 3", reason = "Storm Rider flight & empathy" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Storm SLAs (CL 8th: at-will gust of wind, shocking grasp; 3/day call lightning, lightning bolt; CL 13th 1/week: control weather, hallucinatory terrain)" }, source = { source = "Fey Feature: Energy Fey Pt. 3", reason = "Storm Rider SLAs" } },
+]
+summary = "CR 8 · Medium Fey (electricity energy fey) · 8d6 RHD + LA +3 (cohort) · Speed 40 ft., fly 40 ft. (perfect) · +4 Str, +4 Dex, +4 Con, +2 Int, +4 Cha · SLAs: at-will gust of wind, shocking grasp; 3/day call lightning, lightning bolt (CL 8th); 1/week control weather, hallucinatory terrain (CL 13th) · SQ: DR 5/cold iron, Wild Empathy (+6 racial bonus), low-light vision; speaks Common, Giant, Sylvan."
+
+# ------------------------------------------------------------------------------
+# Section 3: Non-Playable Fey, Swarms & Constructs (4 Monsters)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Hoarfroster"
+name = "Hoarfroster"
+branch_axis = "base"
+size = "M"
+speed_feet = 0
+creature_type = "Fey"
+subtypes = ["Cold", "Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 4, INT = -6, CHA = 6 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 6
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "Fey Feature: Energy Fey Pt. 2", reason = "Hoarfroster incorporeal deflection" } } }, source = { source = "Fey Feature: Energy Fey Pt. 2", reason = "Hoarfroster deflection AC" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (perfect), Incorporeal Touch (2d6 cold + Fatiguing Touch [Fort DC 21] + Consuming Cold [Fort DC 20, 1d4 Con/1d4 Str]) & Chilling Breath (30-ft. cone, 6d6 cold, Ref DC 20)" }, source = { source = "Fey Feature: Energy Fey Pt. 2", reason = "Hoarfroster attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Incorporeal Traits, Immunity to Cold & Vulnerability to Fire" }, source = { source = "Fey Feature: Energy Fey Pt. 2", reason = "Hoarfroster qualities" } },
+]
+summary = "CR 8 · 16d6+32 HD (88 hp) · Medium Fey (Cold, Incorporeal; always NE) · Fly 40 ft. (perfect) · AC 16 (+3 Dex, +3 deflection) · Incorporeal touch +11 (2d6 cold + Fatiguing Touch [Fort DC 21] + Consuming Cold supernatural disease [Fort DC 20, 1d4 Con & 1d4 Str until cured or Con 0; slain fey rise as hoarfrosters after 1 year + 1 day]) · SA: Chilling Breath (30-ft. cone every 2d6 rds, 6d6 cold, Ref DC 20) · SQ: Immune to cold, vulnerable to fire, incorporeal traits, low-light vision."
+
+[[races]]
+id = "Sleeping Blossom Sprites"
+name = "Sleeping Blossom Sprites"
+branch_axis = "base"
+size = "D"
+speed_feet = 10
+creature_type = "Fey"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -6, DEX = 6, INT = -2, WIS = -2, CHA = 10 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 6
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (perfect), Swarm 2d6 + Deep Slumber (Su: Will DC 22) & Distraction (Ex: Fort DC 15)" }, source = { source = "Fey Feature: Sleeping Blossom Sprites", reason = "Swarm attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Weapon Damage & Diminutive Swarm Traits" }, source = { source = "Fey Feature: Sleeping Blossom Sprites", reason = "Swarm qualities" } },
+]
+summary = "CR 5 · 10d6 HD (35 hp) · Diminutive Fey (Swarm; always N) · Speed 10 ft., fly 40 ft. (perfect) · AC 17 (+4 size, +3 Dex) · Swarm 2d6 plus Deep Slumber · SA: Deep Slumber (Su: living creatures starting turn in space pass Will DC 22 or fall asleep as deep slumber), Distraction (Fort DC 15 or nauseated 1 rd) · SQ: Immune to weapon damage, swarm traits, low-light vision."
+
+[[races]]
+id = "Shimmer Swarm"
+name = "Shimmer Swarm"
+branch_axis = "base"
+size = "D"
+speed_feet = 10
+creature_type = "Vermin"
+subtypes = ["Swarm", "Mindless"]
+ability_adjustments = { STR = -9, DEX = 8, CHA = -8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (average), Swarm 2d6, Distraction (Ex: Fort DC 13) & Dominate Monster on Intended Target (Su: Will DC 19 + harpist Cha mod, CL 20th)" }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Shimmer Swarm attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Seek Target (Su: unerringly senses target on same plane), Immunity to Weapon Damage, Swarm Traits & Vermin Traits" }, source = { source = "Fey Feature: Fey Kelir Magics", reason = "Shimmer Swarm qualities" } },
+]
+summary = "CR — (conjured by Harp of Shimmering Beauty) · 6d8 HD (27 hp) · Diminutive Vermin (Swarm; always N) · Speed 10 ft., fly 40 ft. (average) · AC 18 (+4 size, +4 Dex) · Swarm 2d6 · SA: Distraction (Fort DC 13), Dominate Monster on designated quarry (Will DC 19 + harpist's Cha mod, CL 20th; dissipates 5 rounds after touching target or after 1 year + 1 day) · SQ: Seek Target (same plane), darkvision 60 ft., immune to weapon damage, swarm & vermin traits."
+
+[[races]]
+id = "Throne Guardian"
+name = "Throne Guardian"
+branch_axis = "base"
+size = "H"
+speed_feet = 60
+creature_type = "Construct"
+ability_adjustments = { STR = 14, DEX = 10, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 30
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fey Feature: Seelie and Unseelie Courts", reason = "Throne Guardian natural armor" } } }, source = { source = "Fey Feature: Seelie and Unseelie Courts", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 90 ft. (perfect), 2 Slams 2d8+7, Fast Healing 10 (Ex) & Guard (Ex: -2 penalty on attacks vs. seated master)" }, source = { source = "Fey Feature: Seelie and Unseelie Courts", reason = "Throne Guardian combat & defense" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Continuous Detect Thoughts (DC 25) & True Seeing (Su), Etherealness & Plane Shift (Su, CL 20th), Shield Other 100 ft. (Sp), Spell Storing <=9th (Sp), Telepathy & Construct Traits" }, source = { source = "Fey Feature: Seelie and Unseelie Courts", reason = "Throne Guardian royal wards" } },
+]
+summary = "CR 15 · 30d10+40 HD (205 hp, 3.5e Huge Construct) · Huge Construct (always N) · Speed 60 ft., fly 90 ft. (perfect) · AC 23 (-2 size, +5 Dex, +10 natural) · 2 Slams +26 (2d8+7) · SQ: Fast Healing 10, Guard (-2 attack penalty vs. seated controller), Shield Other (100 ft., continuous while seated), Spell Storing (1 spell up to 9th level), continuous detect thoughts (CL 20th, DC 25) and true seeing (CL 12th), etherealness and plane shift (CL 20th), telepathy with master, construct traits."

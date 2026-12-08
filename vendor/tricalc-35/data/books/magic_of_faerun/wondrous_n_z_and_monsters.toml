@@ -1,0 +1,371 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Magic of Faerun — Chapter 6 Wondrous Items (N–Z) and
+# Chapter 7 Templates & Creatures
+#
+# Cross-Book Canonical Deduplication & Schema Integrity Notes:
+#   - Wondrous items reprinted/updated in `magic_item_compendium`,
+#     `complete_arcane`, `frcs`, and `races_of_faerun` (Necklace of Copper
+#     Dragon Scales, Phoenix Helm, Salve of Minor Spell Resistance, Sending
+#     Stones, Skull Plaque, Smokepowder, Strand of Acid Pearls, Strand of
+#     Lightning, Tongs of the Armorer, Troll Gut Rope, Unicorn Pendant, War
+#     Wizard Cloak, White Cloak of the Spider, Wilding Clasp) are omitted here.
+#   - `Spectator` (`Beholderkin, Spectator`, MoF p. 182) is canonically updated
+#     in `lords_of_madness` and omitted here; `Spellgaunt` is canonically
+#     authored in `monster_manual_2`.
+#   - All hidden `.lst` helper/tracker templates (`Timeless Body ~ Mystic
+#     Wanderer`, `Incorporeal`, `Undead`, `Inside Magic Spark`, `No TWF`,
+#     `Yes TWF`) are stripped.
+#   - All monsters and non-playable templates strictly set
+#     `playability = "non_playable"` without `level_adjustment`, and `TomlRace`
+#     omits `spell_resistance` per schema rules.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Wondrous Items (N–Z) (23, pp. 164–168)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Necklace of Nature's Teeth"
+name = "Necklace of Nature's Teeth"
+cost_gp = 2900.0
+weight_lb = 0.2
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Faint conjuration/transmutation, CL 5th. Predator-fang druidic cord whose detachable teeth transform into animal allies or empower natural bite/claw attacks with magic fang."
+page = 164
+
+[[equipment]]
+id = "Nithalor's Harp"
+name = "Nithalor's Harp"
+cost_gp = 22300.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Moderate abjuration/enchantment, CL 9th. Masterwork elven harp casting dispel magic, hold monster, and protection from energy when played by a skilled harpist."
+page = 164
+
+[[equipment]]
+id = "Orb of Holiness"
+name = "Orb of Holiness"
+cost_gp = 178700.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong abjuration/evocation [Good], CL 15th. Sacred crystal sphere radiating magic circle against evil, hallow, daylight, and searing light in the hands of a good divine caster."
+page = 164
+
+[[equipment]]
+id = "Orbakh's Glass Skull"
+name = "Orbakh's Glass Skull"
+cost_gp = 15700.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate necromancy, CL 7th. Hollow dark-glass skull vessel casting disrupt undead 3/day and enervation and shroud of undeath 1/day each."
+page = 164
+
+[[equipment]]
+id = "Phylactery of the Priesthood (Lesser)"
+name = "Phylactery of the Priesthood, Lesser"
+cost_gp = 27200.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Moderate universal, CL 11th. Sacred brow/arm phylactery allowing a divine spellcaster 3/day to apply Maximize Spell to any divine spell of 3rd level or lower without increasing slot level."
+page = 165
+
+[[equipment]]
+id = "Phylactery of the Priesthood (Greater)"
+name = "Phylactery of the Priesthood, Greater"
+cost_gp = 108000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+summary = "Strong universal, CL 17th. Greater sacred phylactery allowing a divine spellcaster 3/day to apply Maximize Spell to any divine spell of 6th level or lower without increasing slot level."
+page = 165
+
+[[equipment]]
+id = "Rhingalade's Harp"
+name = "Rhingalade's Harp"
+cost_gp = 5400.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Faint illusion/enchantment, CL 5th. Masterwork Harper harp weaving disguise self, ghost sound, and sleep melodies 1/day each."
+page = 165
+
+[[equipment]]
+id = "Scarab of Scintillating Auras"
+name = "Scarab of Scintillating Auras"
+cost_gp = 45000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Strong illusion, CL 15th. Iridescent beetle brooch projecting hypnotic/scintillating pattern flashes and scrambling aura-reading divinations."
+page = 165
+
+[[equipment]]
+id = "Shaundakul's Boots"
+name = "Shaundakul's Boots"
+cost_gp = 6300.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "feet"
+summary = "Faint transmutation, CL 5th. Rider-god's boots increasing base land speed by +10 ft. (enhancement) and leaving effortless trailblazing footing across snow, sand, and scree."
+page = 165
+
+[[equipment]]
+id = "Silent Portal Disk"
+name = "Silent Portal Disk"
+cost_gp = 360.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint illusion, CL 1st. Palm-sized dark metal disk that adheres to a door, chest, or window to cast silent portal 1/day."
+page = 165
+
+[[equipment]]
+id = "Spice Jar"
+name = "Spice Jar"
+cost_gp = 5600.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint conjuration/transmutation, CL 5th. Ceramic merchant's jar that preserves perishables indefinitely and produces fresh culinary spices or sneezing-powder clouds on command."
+page = 165
+
+[[equipment]]
+id = "Sunite Sash"
+name = "Sunite Sash"
+cost_gp = 19600.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "AC.Deflection", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Deflection", source = { source = "MoF p.166", reason = "Sunite Sash" } } }, source = { source = "MoF p.166", reason = "Sunite Sash AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "MoF p.166", reason = "Sunite Sash" } } }, source = { source = "MoF p.166", reason = "Sunite Sash Cha" } },
+]
+summary = "Moderate abjuration/transmutation, CL 6th. Crimson silk sash of Sune granting +2 enhancement to Charisma, +2 deflection bonus to AC, and 1/day handfire (CL 6th)."
+page = 166
+
+[[equipment]]
+id = "Travel Cloak"
+name = "Travel Cloak"
+cost_gp = 1200.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint abjuration/conjuration, CL 3rd. Weatherproof green-gray wool cloak providing continuous endure elements against cold/rain, daily trail rations + warm tea/water from its pockets, and folding into a one-person tent."
+page = 166
+
+[[equipment]]
+id = "Valarde's Harp"
+name = "Valarde's Harp"
+cost_gp = 8500.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Instrument"]
+slot = "none"
+summary = "Moderate transmutation, CL 6th. Masterwork Harper harp summoning phantom steeds or hastening mounts and granting Woodland/trail endurance while played."
+page = 166
+
+[[equipment]]
+id = "Vestment of Power (Lesser)"
+name = "Vestment of Power, Lesser"
+cost_gp = 88000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "AC.Deflection", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "MoF p.166", reason = "Vestment of Power, Lesser" } } }, source = { source = "MoF p.166", reason = "Vestment of Power, Lesser AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.166", reason = "Vestment of Power, Lesser" } } }, source = { source = "MoF p.166", reason = "Vestment of Power, Lesser saves" } },
+]
+summary = "Moderate abjuration, CL 12th. Archmage's silk tabard granting +3 deflection AC, +4 resistance on all saves, Fire Resistance 15, continuous protection from arrows, and automatic feather fall."
+page = 166
+
+[[equipment]]
+id = "Vestment of Power (Greater)"
+name = "Vestment of Power, Greater"
+cost_gp = 200000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "AC.Deflection", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Deflection", source = { source = "MoF p.166", reason = "Vestment of Power, Greater" } } }, source = { source = "MoF p.166", reason = "Vestment of Power, Greater AC" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Resistance", source = { source = "MoF p.166", reason = "Vestment of Power, Greater" } } }, source = { source = "MoF p.166", reason = "Vestment of Power, Greater saves" } },
+]
+summary = "Strong abjuration/divination, CL 15th. Greater archmage's tabard granting +3 deflection AC, +4 resistance on all saves, Fire Resistance 15, protection from arrows, automatic feather fall, and at-will dimension door and true seeing."
+page = 166
+
+[[equipment]]
+id = "Ward of Chaos's Power"
+name = "Ward of Chaos's Power"
+cost_gp = 12000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate abjuration/evocation [Chaotic], CL 9th. Chaotic talisman shielding non-lawful bearers from lawful spells and releasing word of chaos / protection from law."
+page = 167
+
+[[equipment]]
+id = "White Skull Mask"
+name = "White Skull Mask"
+cost_gp = 50000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Strong abjuration/necromancy, CL 13th. Bone-white skull visor granting complete immunity to energy drain and +4 morale bonus on saving throws against disease, fear, and paralysis."
+page = 167
+
+[[equipment]]
+id = "Wild Shape Amulet"
+name = "Wild Shape Amulet"
+cost_gp = 40000.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Moderate transmutation, CL 11th. Leaf-and-paw talisman treating its wearer's effective Druid level as +4 higher for Wild Shape uses per day, HD cap, and available sizes (max effective Druid 20th)."
+page = 167
+
+[[equipment]]
+id = "Winged Clasp"
+name = "Winged Clasp"
+cost_gp = 13000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Faint transmutation, CL 5th. Silver-winged cloak brooch allowing the wearer to cast fly (CL 5th) on command."
+page = 168
+
+[[equipment]]
+id = "Wings of Pain"
+name = "Wings of Pain"
+cost_gp = 17500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Moderate transmutation, CL 9th. Hooked Loviataran shoulder-pinions unfolding into razor metal wings granting flight and slashing buffet attacks."
+page = 168
+
+[[equipment]]
+id = "Xvim's Green-Eyed Gauntlet"
+name = "Xvim's Green-Eyed Gauntlet"
+cost_gp = 11800.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Weapon", "Simple", "Melee", "Bludgeoning"]
+damage = "1d3"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "hands"
+summary = "Moderate evocation/transmutation [Evil], CL 7th. Black iron gauntlet set with glowing green gems granting Darkvision 60 ft. and searing acid/fear strikes."
+page = 168
+
+[[equipment]]
+id = "Yornar's Crescent"
+name = "Yornar's Crescent"
+cost_gp = 27700.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+summary = "Moderate abjuration/divination, CL 9th. Sacred Mielikkian crescent-and-unicorn-horn badge warding forest rangers against tracking/ambush and healing woodland allies."
+page = 168
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 7 Acquired Templates (3, pp. 184–189)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Crypt Spawn"
+name = "Crypt Spawn"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "MoF p.184", reason = "Crypt Spawn" } } }, source = { source = "MoF p.184", reason = "Crypt Spawn Intimidate" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +2 & Scaling Natural Armor" }, source = { source = "MoF p.184", reason = "Crypt Spawn traits" } },
+]
+summary = "Acquired intelligent Undead guardian created via undeath after death (CR +1, LA —). Retains all base class levels, spells, skills, and feats; all HD become d12 (Con —), +2 Turn Resistance, +4 racial Intimidate, and HD-scaled natural armor (+1 at 1 HD up to +5 at 17+ HD)."
+page = 184
+
+[[templates]]
+id = "Magister"
+name = "Magister"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 4
+type_tags = ["Template", "Acquired", "Chosen"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana),Spellcraft", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Circumstance", source = { source = "MoF p.185", reason = "Magister" } } }, source = { source = "MoF p.185", reason = "Magister lore" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Mystra's Shield, Magesight, Spellsurge, Rapid Preparation & Arcane Generosity" }, source = { source = "MoF p.185", reason = "Magister office" } },
+]
+summary = "Unique acquired template bestowed by Mystra and Azuth upon the single mortal Magister of Faerun (CR +4, LA —). Grants +3 spell save DCs across all schools, +10 Knowledge (Arcana)/Spellcraft, SR 20, continuous mind blank, immunity to enchantment and psionics, +2 sacred saves vs. spells, at-will feather fall/levitate/read magic/true seeing, 6/day dimension door/water walk, Magesight, Rapid Preparation, and Spellsurge."
+page = 185
+
+[[templates]]
+id = "Spectral Mage"
+name = "Spectral Mage"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Intimidate,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "MoF p.189", reason = "Spectral Mage" } } }, source = { source = "MoF p.189", reason = "Spectral Mage skills" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Incorporeal Touch (Paralysis & Madness), Corporeal Manipulation, Item Link & Turn Resistance +2" }, source = { source = "MoF p.189", reason = "Spectral Mage traits" } },
+]
+summary = "Acquired Incorporeal Undead template for obsessed evil arcane spellcasters (CR +2, LA —). Fly 30 ft. (good), Deflection AC = max(1, Cha mod), +2 Turn Resistance, retains full arcane spellcasting, Corporeal Manipulation (telekinesis), Item Link to spellbooks/wands, paralyzing touch + Wis-draining Madness, and bonus Alertness/Blind-Fight/Combat Reflexes/Improved Initiative."
+page = 189
+
+# ------------------------------------------------------------------------------
+# Section 3: Chapter 7 Creatures (2, pp. 183, 188)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Crossroads Guardian"
+name = "Crossroads Guardian"
+size = "H"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 2, CON = 4, INT = 4, WIS = 8, CHA = 4 }
+vision = ["Low-Light Vision", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 6
+requirements = [
+  { alignment = { allowed = ["TN"] } },
+]
+summary = "Huge TN Incorporeal Fey bound within 50 ft. of a fey crossroads (16d6 RHD, CR 7, LA —). Walk 20 ft., Fly 40 ft. (perfect), Swim 20 ft., +2 deflection AC, Telepathy 100 ft., incorporeal touch (1d12 damage), immune to mind-affecting/poison/sleep/paralysis/stunning/criticals, and 1/day summon 1d3 satyrs."
+page = 183
+
+[[races]]
+id = "Scalamagdrion"
+name = "Scalamagdrion"
+size = "L"
+speed_feet = 15
+creature_type = "Dragon"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+requirements = [
+  { alignment = { allowed = ["TN"] } },
+]
+summary = "Large TN library-guarding Dragon ('Guardian of the Tome') emerging from spellbook illustrations (10d12 RHD, CR 7, LA —). Walk 15 ft., Fly 40 ft. (poor), +8 natural armor, bite (2d6) + 2 claws (1d8 with 2d8+6 Rend) + 2 wings (1d6), continuous 15-ft. silence aura, continuous spell turning, and immunity to cold, fire, sleep, and paralysis."
+page = 188

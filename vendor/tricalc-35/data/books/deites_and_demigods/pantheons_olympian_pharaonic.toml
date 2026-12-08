@@ -1,0 +1,411 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Deities and Demigods — D&Dg Cleric Domains (5),
+# Olympian Pantheon (21), and Pharaonic Pantheon (17) (pp. 54–56, 99–160)
+#
+# Cross-Book Canonical Deduplication & RAW Corrections:
+#   - Core Greyhawk Deities (19) + Bahamut, Kurtulmak, Lolth, and Tiamat (Ch. 3)
+#     are already canonically authored in `phb/domains_and_deities.toml` and
+#     `complete_divine/domains_and_deities.toml` and omitted here.
+#   - Identical Cleric Domains (`Artifice` in `eberron_campaign_setting`;
+#     `Charm`, `Darkness`, `Glory`, `Madness`, `Nobility`, `Rune`, `Scalykind`
+#     in `spell_compendium` / `complete_divine`) are omitted; the 5 mechanically
+#     distinct D&Dg / Divine SRD domains (`Community`, `Creation`, `Liberation`,
+#     `Repose`, `Weather`) are authored with `(Deities and Demigods)` IDs.
+#   - Fixed `.lst` copy-paste bug on `Athena` (had Artemis's domains, Short Sword,
+#     and `DESC:Artemis (F)`) -> restored RAW LG `Artifice, Community, Good,
+#     Knowledge, Law, War` and `Shortspear` (p. 107).
+#   - Fixed `.lst` typo `Hator` -> `Hathor (Pharaonic)` (`name = "Hathor"`), and
+#     disambiguated 6 Pharaonic deities (`Hathor`, `Isis`, `Nephthys`, `Osiris`,
+#     `Set`, `Thoth`) from Faerun's Mulhorandi Pantheon in `frcs`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: D&Dg / Divine SRD Distinct Cleric Domains (5, pp. 54–56)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Community (Deities and Demigods)"
+name = "Community"
+granted_power = "Sp/Ex: Use Calm Emotions 1/day as a spell-like ability (CL = Cleric level) and gain a +2 competence bonus on Diplomacy checks."
+spells = { "1" = "Bless", "2" = "Status", "3" = "Prayer", "4" = "Greater Status", "5" = "Rary's Telepathic Bond", "6" = "Heroes' Feast", "7" = "Refuge", "8" = "Sympathy", "9" = "Mass Heal" }
+page = 54
+
+[[domains]]
+id = "Creation (Deities and Demigods)"
+name = "Creation"
+granted_power = "Cast Conjuration (Creation) spells at +1 caster level."
+spells = { "1" = "Create Water", "2" = "Minor Image", "3" = "Create Food and Water", "4" = "Minor Creation", "5" = "Minor Servitor", "6" = "Heroes' Feast", "7" = "Permanent Image", "8" = "True Creation", "9" = "Genesis" }
+page = 54
+
+[[domains]]
+id = "Liberation (Deities and Demigods)"
+name = "Liberation"
+granted_power = "Ex: Gain a +2 morale bonus on all saving throws against enchantment spells and effects."
+spells = { "1" = "Remove Fear", "2" = "Remove Paralysis", "3" = "Remove Curse", "4" = "Freedom of Movement", "5" = "Break Enchantment", "6" = "Greater Dispel Magic", "7" = "Refuge", "8" = "Mind Blank", "9" = "Freedom" }
+page = 55
+
+[[domains]]
+id = "Repose (Deities and Demigods)"
+name = "Repose"
+granted_power = "Su: Death Touch 1/day (identical to the Death domain granted power for non-evil clerics: melee touch rolls 1d6/Cleric level, slaying the living target if >= current HP)."
+spells = { "1" = "Deathwatch", "2" = "Gentle Repose", "3" = "Speak with Dead", "4" = "Death Ward", "5" = "Slay Living", "6" = "Undeath to Death", "7" = "Destruction", "8" = "Surelife", "9" = "Waves of Exhaustion" }
+page = 56
+
+[[domains]]
+id = "Weather (Deities and Demigods)"
+name = "Weather"
+granted_power = "Add Survival to your list of Cleric class skills."
+spells = { "1" = "Obscuring Mist", "2" = "Fog Cloud", "3" = "Call Lightning", "4" = "Sleet Storm", "5" = "Ice Storm", "6" = "Control Winds", "7" = "Control Weather", "8" = "Whirlwind", "9" = "Storm of Vengeance" }
+page = 56
+
+# ------------------------------------------------------------------------------
+# Section 2: The Olympian Pantheon (21 Entries, Ch. 4, pp. 99–130)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Olympian Pantheon"
+name = "Olympian Pantheon"
+alignment = "TN"
+domains = ["Air", "Animal", "Artifice", "Chaos", "Charm", "Community (Deities and Demigods)", "Creation (Deities and Demigods)", "Death", "Destruction", "Earth", "Evil", "Fire", "Good", "Healing", "Knowledge", "Law", "Luck", "Madness", "Magic", "Nobility", "Plant", "Protection", "Strength", "Sun", "Travel", "Trickery", "War", "Water", "Weather (Deities and Demigods)"]
+favored_weapon = "Shortspear"
+pantheon = "Olympian"
+page = 99
+
+[[deities]]
+id = "The Academy"
+name = "The Academy"
+alignment = "NG"
+domains = ["Good", "Knowledge"]
+favored_weapon = "Quarterstaff"
+pantheon = "Olympian"
+page = 100
+
+[[deities]]
+id = "Zeus"
+name = "Zeus"
+alignment = "CG"
+domains = ["Air", "Chaos", "Good", "Nobility", "Strength", "Weather (Deities and Demigods)"]
+favored_weapon = "Shortspear"
+pantheon = "Olympian"
+page = 131
+
+[[deities]]
+id = "Aphrodite"
+name = "Aphrodite"
+alignment = "CG"
+domains = ["Chaos", "Charm", "Good"]
+favored_weapon = "Dagger"
+pantheon = "Olympian"
+page = 101
+
+[[deities]]
+id = "Apollo"
+name = "Apollo"
+alignment = "CG"
+domains = ["Good", "Healing", "Knowledge", "Magic", "Sun"]
+favored_weapon = "Longbow"
+pantheon = "Olympian"
+page = 102
+
+[[deities]]
+id = "Ares"
+name = "Ares"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "War"]
+favored_weapon = "Shortspear"
+pantheon = "Olympian"
+page = 104
+
+[[deities]]
+id = "Artemis"
+name = "Artemis"
+alignment = "NG"
+domains = ["Animal", "Good", "Plant", "Sun"]
+favored_weapon = "Short Sword"
+pantheon = "Olympian"
+page = 105
+
+[[deities]]
+id = "Athena"
+name = "Athena"
+alignment = "LG"
+domains = ["Artifice", "Community (Deities and Demigods)", "Good", "Knowledge", "Law", "War"]
+favored_weapon = "Shortspear"
+pantheon = "Olympian"
+page = 107
+
+[[deities]]
+id = "Demeter"
+name = "Demeter"
+alignment = "TN"
+domains = ["Animal", "Earth", "Plant", "Protection"]
+favored_weapon = "Shortspear"
+pantheon = "Olympian"
+page = 109
+
+[[deities]]
+id = "Dionysus"
+name = "Dionysus"
+alignment = "CN"
+domains = ["Chaos", "Destruction", "Madness"]
+favored_weapon = "Quarterstaff"
+pantheon = "Olympian"
+page = 110
+
+[[deities]]
+id = "Hades"
+name = "Hades"
+alignment = "NE"
+domains = ["Death", "Earth", "Evil"]
+favored_weapon = "Longsword"
+pantheon = "Olympian"
+page = 112
+
+[[deities]]
+id = "Hecate"
+name = "Hecate"
+alignment = "NE"
+domains = ["Creation (Deities and Demigods)", "Evil", "Knowledge", "Magic", "Trickery"]
+favored_weapon = "Dagger"
+pantheon = "Olympian"
+page = 114
+
+[[deities]]
+id = "Hephaestus"
+name = "Hephaestus"
+alignment = "NG"
+domains = ["Artifice", "Community (Deities and Demigods)", "Earth", "Fire", "Good"]
+favored_weapon = "Warhammer"
+pantheon = "Olympian"
+page = 116
+
+[[deities]]
+id = "Hera"
+name = "Hera"
+alignment = "TN"
+domains = ["Community (Deities and Demigods)", "Nobility", "Protection", "Trickery"]
+favored_weapon = "Light Mace"
+pantheon = "Olympian"
+page = 118
+
+[[deities]]
+id = "Hercules"
+name = "Hercules"
+alignment = "CG"
+domains = ["Chaos", "Good", "Luck", "Strength"]
+favored_weapon = "Greatclub"
+pantheon = "Olympian"
+page = 120
+
+[[deities]]
+id = "Hermes"
+name = "Hermes"
+alignment = "CG"
+domains = ["Chaos", "Good", "Luck", "Travel", "Trickery"]
+favored_weapon = "Quarterstaff"
+pantheon = "Olympian"
+page = 122
+
+[[deities]]
+id = "Hestia"
+name = "Hestia"
+alignment = "NG"
+domains = ["Community (Deities and Demigods)", "Good", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Olympian"
+page = 124
+
+[[deities]]
+id = "Nike"
+name = "Nike"
+alignment = "LN"
+domains = ["Law", "Nobility", "War"]
+favored_weapon = "Light Mace"
+pantheon = "Olympian"
+page = 125
+
+[[deities]]
+id = "Pan"
+name = "Pan"
+alignment = "CN"
+domains = ["Animal", "Chaos", "Plant"]
+favored_weapon = "Unarmed Strike"
+pantheon = "Olympian"
+page = 126
+
+[[deities]]
+id = "Poseidon"
+name = "Poseidon"
+alignment = "CN"
+domains = ["Chaos", "Earth", "Water"]
+favored_weapon = "Trident"
+pantheon = "Olympian"
+page = 128
+
+[[deities]]
+id = "Tyche"
+name = "Tyche"
+alignment = "NG"
+domains = ["Luck", "Protection", "Travel"]
+favored_weapon = "Quarterstaff"
+pantheon = "Olympian"
+page = 129
+
+# ------------------------------------------------------------------------------
+# Section 3: The Pharaonic Pantheon (17 Entries, Ch. 5, pp. 133–160)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Pharaonic Pantheon"
+name = "Pharaonic Pantheon"
+alignment = "TN"
+domains = ["Air", "Artifice", "Chaos", "Community (Deities and Demigods)", "Creation (Deities and Demigods)", "Destruction", "Earth", "Glory", "Good", "Healing", "Knowledge", "Law", "Luck", "Magic", "Nobility", "Plant", "Protection", "Repose (Deities and Demigods)", "Rune", "Strength", "Sun", "Travel", "Trickery", "War", "Water"]
+favored_weapon = "Khopesh"
+pantheon = "Pharaonic"
+page = 133
+
+[[deities]]
+id = "Osirian Triad"
+name = "Osirian Triad"
+alignment = "NG"
+domains = ["Air", "Earth", "Glory", "Good", "Law", "Magic", "Nobility", "Plant", "Protection", "Repose (Deities and Demigods)", "Sun", "War", "Water"]
+favored_weapon = "Flail"
+pantheon = "Pharaonic"
+page = 135
+
+[[deities]]
+id = "Three Aberrant Deities"
+name = "Three Aberrant Deities"
+alignment = "NE"
+domains = ["Air", "Animal", "Chaos", "Darkness", "Destruction", "Evil", "Fire", "Scalykind", "Strength", "Water"]
+favored_weapon = "Shortspear"
+pantheon = "Pharaonic"
+page = 135
+
+[[deities]]
+id = "Re-Horakhty"
+name = "Re-Horakhty"
+alignment = "LG"
+domains = ["Glory", "Good", "Law", "Nobility", "Sun", "War"]
+favored_weapon = "Khopesh"
+pantheon = "Pharaonic"
+page = 158
+
+[[deities]]
+id = "Anubis"
+name = "Anubis"
+alignment = "LN"
+domains = ["Law", "Magic", "Repose (Deities and Demigods)"]
+favored_weapon = "Heavy Mace"
+pantheon = "Pharaonic"
+page = 138
+
+[[deities]]
+id = "Apep"
+name = "Apep"
+alignment = "NE"
+domains = ["Evil", "Fire", "Scalykind"]
+favored_weapon = "Heavy Pick"
+pantheon = "Pharaonic"
+page = 140
+
+[[deities]]
+id = "Bast"
+name = "Bast"
+alignment = "CG"
+domains = ["Chaos", "Destruction", "Protection", "Strength", "War"]
+favored_weapon = "Tiger Claws"
+pantheon = "Pharaonic"
+page = 142
+
+[[deities]]
+id = "Bes"
+name = "Bes"
+alignment = "CN"
+domains = ["Luck", "Protection", "Trickery"]
+favored_weapon = "Short Sword"
+pantheon = "Pharaonic"
+page = 144
+
+[[deities]]
+id = "Hathor (Pharaonic)"
+name = "Hathor"
+alignment = "NG"
+domains = ["Community (Deities and Demigods)", "Good", "Luck"]
+favored_weapon = "Longsword"
+pantheon = "Pharaonic"
+page = 146
+
+[[deities]]
+id = "Imhotep"
+name = "Imhotep"
+alignment = "NG"
+domains = ["Artifice", "Healing", "Knowledge"]
+favored_weapon = "Quarterstaff"
+pantheon = "Pharaonic"
+page = 148
+
+[[deities]]
+id = "Isis (Pharaonic)"
+name = "Isis"
+alignment = "NG"
+domains = ["Good", "Magic", "Protection", "Water"]
+favored_weapon = "Quarterstaff"
+pantheon = "Pharaonic"
+page = 150
+
+[[deities]]
+id = "Nephthys (Pharaonic)"
+name = "Nephthys"
+alignment = "CG"
+domains = ["Chaos", "Good", "Protection", "Repose (Deities and Demigods)"]
+favored_weapon = "Heavy Mace"
+pantheon = "Pharaonic"
+page = 152
+
+[[deities]]
+id = "Osiris (Pharaonic)"
+name = "Osiris"
+alignment = "LG"
+domains = ["Air", "Earth", "Good", "Law", "Plant", "Repose (Deities and Demigods)"]
+favored_weapon = "Flail"
+pantheon = "Pharaonic"
+page = 154
+
+[[deities]]
+id = "Ptah"
+name = "Ptah"
+alignment = "LN"
+domains = ["Creation (Deities and Demigods)", "Knowledge", "Law", "Travel"]
+favored_weapon = "Heavy Mace"
+pantheon = "Pharaonic"
+page = 156
+
+[[deities]]
+id = "Set (Pharaonic)"
+name = "Set"
+alignment = "CE"
+domains = ["Air", "Chaos", "Darkness", "Destruction", "Evil", "Strength"]
+favored_weapon = "Spear"
+pantheon = "Pharaonic"
+page = 160
+
+[[deities]]
+id = "Sobek"
+name = "Sobek"
+alignment = "LE"
+domains = ["Animal", "Evil", "Water"]
+favored_weapon = "Shortspear"
+pantheon = "Pharaonic"
+page = 161
+
+[[deities]]
+id = "Thoth (Pharaonic)"
+name = "Thoth"
+alignment = "TN"
+domains = ["Knowledge", "Magic", "Rune"]
+favored_weapon = "Quarterstaff"
+pantheon = "Pharaonic"
+page = 162

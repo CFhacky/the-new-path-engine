@@ -1,0 +1,16 @@
+format = "gladius.book"
+id = "rich_burlew_homebrew"
+title = "Rich Burlew Homebrew"
+zh_title = "Rich Burlew 设计师扩展"
+publisher = "Rich Burlew"
+edition = "3.5e"
+tier = "homebrew"
+stage = "rewritten"
+bahamut_pcc = "data/35e/homebrew/rich_burlew/_rich_burlew_homebrew.pcc"
+includes = [
+  "classes_and_variants.toml",
+  "feats_champion_and_fey.toml",
+  "feats_martial_and_magic.toml",
+  "spells_and_lists.toml",
+  "races_templates_and_equipment.toml",
+]

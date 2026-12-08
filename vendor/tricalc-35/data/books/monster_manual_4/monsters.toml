@@ -1,0 +1,1412 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Monster Manual IV — Complete Monster, Playable Race, and Template
+# Roster (pp. 7–198)
+#
+# Cross-Book Canonical Deduplication & Classed-NPC Filtering Note:
+#   - Six Spawn of Tiamat entries (Blackspawn Raider, Bluespawn Burrower,
+#     Greenspawn Leaper, Greenspawn Sneak, Redspawn Arcaniss, and Whitespawn
+#     Hunter) are omitted because they are canonically authored in
+#     races_of_the_dragon/spells_equipment_monsters.toml.
+#   - Classed NPC statblocks built on MM1 base races (Drow, Githyanki, Gnoll,
+#     Dark Talon Lizardfolk / Yarshag, Ogre Scout / Ogre Tempest, Orc, Yuan-ti
+#     Pureblood/Halfblood/Abomination NPCs, Blackspawn Exterminator, Justice
+#     Archon Champion, Varag Pack Leader, and Corruptor of Fate Assassin) are
+#     excluded per RAW monster-table policy; all distinct MM4 base creatures
+#     and variants (including Ogre [Guard Thrall], Yuan-Ti [Ignan], Yugoloth
+#     [Dreadful Lasher], Zern Arcanovore, and Zern Blade Thrall) are authored.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Creature Templates (2, pp. 92–94, 165–166)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Lolth-Touched"
+name = "Lolth-Touched"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 6, CON = 6 }
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual IV p.92", reason = "Lolth-Touched stealth blessing" } } }, source = { source = "Monster Manual IV p.92", reason = "Lolth-Touched stealth blessing" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fearless (Ex: Immune to All Fear Effects) & Chaotic Evil Alignment Shift" }, source = { source = "Monster Manual IV p.93", reason = "Lolth-Touched traits" } },
+]
+summary = "Acquired template bestowed by Lolth upon corporeal non-good, non-lawful living creatures: shifts alignment to Chaotic Evil and grants +6 Str, +6 Con, +4 racial bonus on Hide and Move Silently checks, and Fearless (complete immunity to fear effects). CR +1; LA +1."
+page = 92
+
+[[templates]]
+id = "Web Mummy"
+name = "Web Mummy"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 12, DEX = 2, WIS = 2, CHA = -2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+damage_reduction = ["5/fire or slashing"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.165", reason = "Web Mummy hardened silk wrappings" } } }, source = { source = "Monster Manual IV p.165", reason = "Web Mummy hardened silk wrappings" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Sticky Webbing (Ex: Adhesive Slam & Grapple) & +3 Racial Undead HD (Con —, Int —)" }, source = { source = "Monster Manual IV p.165", reason = "Web Mummy animation" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Broodswarm Host (Ex: Releases Tomb Spider Broodswarm at 0 HP) & Creator Death Rage" }, source = { source = "Monster Manual IV p.166", reason = "Web Mummy brood traits" } },
+]
+summary = "Acquired Undead template applied to a corporeal giant, humanoid, or monstrous humanoid cocooned by a Tomb Spider: adds +3 Undead HD and converts all HD to d12 (Con —, mindless Int —), +8 natural armor, +12 Str, +2 Dex, DR 5/fire or slashing, Sticky Webbing adhesive slam, and Broodswarm Host (bursts into a Tomb Spider Broodswarm upon destruction). CR +2 (min 3); LA —."
+page = 165
+
+# ------------------------------------------------------------------------------
+# Section 2: Monsters & Playable Races A–L (35 entries, pp. 7–99)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Archon (Justice)"
+name = "Archon, Justice"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.80", reason = "Justice Archon natural armor" } } }, source = { source = "Monster Manual IV p.80", reason = "Justice Archon natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual IV p.80", reason = "Justice Archon keen senses" } } }, source = { source = "Monster Manual IV p.80", reason = "Justice Archon keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Justice Strike (Su: Melee Hit Deals Opponent's Base Primary Melee Damage)" }, source = { source = "Monster Manual IV p.80", reason = "Justice Archon special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Menace (Su, Will DC 17), Teleport & Aid/Continual Flame/Detect Evil At Will, SR 16" }, source = { source = "Monster Manual IV p.80", reason = "Justice Archon traits" } },
+]
+summary = "Medium LG Archon Outsider (CR 6; 6d8 RHD; fly 60 ft. good). Celestial enforcer with Justice Strike (melee hit inflicts struck foe's own primary melee damage including automatic riders), Aura of Menace (DC 17), Greater Teleport & Aid/Continual Flame/Detect Evil at will, Magic Circle against Evil, Immunity to Electricity and Petrification, DR 10/evil, and SR 16."
+page = 80
+
+[[races]]
+id = "Balhannoth"
+name = "Balhannoth"
+size = "L"
+speed_feet = 50
+creature_type = "Aberration"
+ability_adjustments = { STR = 18, DEX = 6, CON = 12, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Blindsight (120 ft. Dweomersight)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.15", reason = "Balhannoth natural armor" } } }, source = { source = "Monster Manual IV p.15", reason = "Balhannoth natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Antimagic Grapple (Su), Dimensional Lock Aura (20 ft.), Dazing Blow & Camouflage" }, source = { source = "Monster Manual IV p.16", reason = "Balhannoth ambush abilities" } },
+]
+summary = "Large Aberration (CR 10; 14d8 RHD; climb 50 ft.; Space/Reach 10 ft./10 ft.). Eyeless subterranean ambush predator guided by 120-ft. Dweomersight (pinpoints magic items and spellcasters), 20-ft. Dimensional Lock aura, Camouflage, 2 tentacles (Improved Grab, Constrict, Dazing Blow, and Antimagic Grapple suppressing held target's magic items) + bite, Immunity to Blindness/Gaze/Visual Effects, DR 15/magic."
+page = 15
+
+[[races]]
+id = "Black Rock Triskelion"
+name = "Black Rock Triskelion"
+size = "L"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Earth", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 20, DEX = -2, CON = 14, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.8", reason = "Black Rock Triskelion natural armor" } } }, source = { source = "Monster Manual IV p.8", reason = "Black Rock Triskelion natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Glide, Earth Mastery, Trample (2d8+15) & Three-Pillar Revolving Slams" }, source = { source = "Monster Manual IV p.8", reason = "Black Rock Triskelion traits" } },
+]
+summary = "Large NE Earth Avatar of Elemental Evil (CR 12; 15d8 RHD; burrow 30 ft., earth glide; Space/Reach 10 ft./10 ft.). Tri-monolith obsidian elemental delivering 3 crushing slams (2d8+10), Trample, Earth Mastery, Stone Shatter shockwave, Elemental immunities, and DR 10/—."
+page = 8
+
+[[races]]
+id = "Bloodfire Ooze"
+name = "Bloodfire Ooze"
+size = "H"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 12, DEX = -2, CON = 10, CHA = -10 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Blightfire Aura (Su: 10-ft. Fire + Dazzle/Blind), Acid/Fire Slam, Constrict & Split" }, source = { source = "Monster Manual IV p.18", reason = "Bloodfire Ooze traits" } },
+]
+summary = "Huge Ooze (Fire) (CR 7; 12d10 RHD; Space/Reach 15 ft./10 ft.). Battlefield-spawned incandescent crimson ooze with Blightfire Aura (fire damage + Fort save vs. blindness), slam (+2d6 fire and +2d6 acid, Improved Grab, Constrict), Split on slashing/piercing/electricity hits, Immunity to Acid and Fire, Vulnerability to Cold."
+page = 18
+
+[[races]]
+id = "Bloodhulk Crusher"
+name = "Bloodhulk Crusher"
+size = "H"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 20, DEX = -6, CHA = -10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.21", reason = "Bloodhulk Crusher natural armor" } } }, source = { source = "Monster Manual IV p.21", reason = "Bloodhulk Crusher natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Bloated (Ex: Max 12 + 2 Bonus HP per HD = 280 HP) & Fragile (+2d6 Slashing/Piercing)" }, source = { source = "Monster Manual IV p.21", reason = "Bloodhulk Crusher physiology" } },
+]
+summary = "Huge Mindless Undead (CR 8; 20d12 RHD; Space/Reach 15 ft./15 ft.). Blood-distended Huge undead brute with Blood Bloated (maximum HP per HD plus +2 bonus HP/HD = 280 HP), devastating 3d8+15 slam, and Fragile (suffers +2d6 extra blood-burst damage whenever struck by a slashing or piercing weapon)."
+page = 21
+
+[[races]]
+id = "Bloodhulk Fighter"
+name = "Bloodhulk Fighter"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 12, DEX = -4, CHA = -10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.20", reason = "Bloodhulk Fighter natural armor" } } }, source = { source = "Monster Manual IV p.20", reason = "Bloodhulk Fighter natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Bloated (Ex: Max 12 + 2 Bonus HP per HD = 140 HP) & Fragile (+1d6 Slashing/Piercing)" }, source = { source = "Monster Manual IV p.20", reason = "Bloodhulk Fighter physiology" } },
+]
+summary = "Medium Mindless Undead (CR 4; 10d12 RHD). Necromantically engorged humanoid corpse with Blood Bloated (14 HP per HD = 140 HP), 1d8+9 slam, and Fragile (takes +1d6 bonus damage from slashing or piercing weapon attacks)."
+page = 20
+
+[[races]]
+id = "Bloodhulk Giant"
+name = "Bloodhulk Giant"
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 16, DEX = -6, CHA = -10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.20", reason = "Bloodhulk Giant natural armor" } } }, source = { source = "Monster Manual IV p.20", reason = "Bloodhulk Giant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blood Bloated (Ex: Max 12 + 2 Bonus HP per HD = 196 HP) & Fragile (+1d6 Slashing/Piercing)" }, source = { source = "Monster Manual IV p.20", reason = "Bloodhulk Giant physiology" } },
+]
+summary = "Large Mindless Undead (CR 6; 14d12 RHD; Space/Reach 10 ft./10 ft.). Necromantically engorged giant corpse with Blood Bloated (14 HP per HD = 196 HP), 2d6+12 slam, and Fragile (takes +1d6 bonus damage from slashing or piercing weapon attacks)."
+page = 20
+
+[[races]]
+id = "Bloodsilk Spider"
+name = "Bloodsilk Spider"
+size = "S"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.22", reason = "Bloodsilk Spider natural armor" } } }, source = { source = "Monster Manual IV p.22", reason = "Bloodsilk Spider natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bloodsilk Web (Ex: Drains 1d2 Con/rd From Entangled Prey), Blood Drain & Poison Bite" }, source = { source = "Monster Manual IV p.22", reason = "Bloodsilk Spider web predation" } },
+]
+summary = "Small Magical Beast (CR 2; 3d10 RHD; climb 20 ft.). Crimson cave-spider spinning vampiric Bloodsilk Webs (ranged web or sheet siphons blood from entangled victims to grant temporary HP), Poison bite (1d4 Str/1d4 Str), and +8 Climb/Hide/Spot."
+page = 22
+
+[[races]]
+id = "Briarvex"
+name = "Briarvex"
+size = "L"
+speed_feet = 40
+creature_type = "Plant"
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, WIS = 4, CHA = 2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.24", reason = "Briarvex natural armor" } } }, source = { source = "Monster Manual IV p.24", reason = "Briarvex natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Thorny Body (1d6+2 Piercing), Improved Grab + Constrict, Entangle At Will & Woodland Stride" }, source = { source = "Monster Manual IV p.24", reason = "Briarvex bramble traits" } },
+]
+summary = "Large Plant (CR 6; 8d8 RHD; Space/Reach 10 ft./10 ft., 15 ft. with vine slams). Intelligent briar-hulk with 2 reach thorn-vine slams (Improved Grab + Constrict), Thorny Body (damages unarmed/natural attackers and grapplers), Entangle at will, Woodland Stride, and DR 10/slashing."
+page = 24
+
+[[races]]
+id = "Clockroach"
+name = "Clockroach"
+size = "S"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { DEX = 6, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.28", reason = "Clockroach natural armor" } } }, source = { source = "Monster Manual IV p.28", reason = "Clockroach natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Breath (15-ft. Cone 2d4 Acid) or Heat Ray (30-ft. Ranged Touch 2d6 Fire) & Fast Healing 2" }, source = { source = "Monster Manual IV p.28", reason = "Clockroach arcane weaponry" } },
+]
+summary = "Small Mindless Construct (CR 1; 3d10 RHD; climb 30 ft.). Scuttling brass-and-crystal guardian bug armed with bite, Acid Breath (15-ft. cone) or Heat Ray (30-ft. scorching beam), Fast Healing 2, and DR 5/adamantine."
+page = 28
+
+[[races]]
+id = "Clockwork Mender"
+name = "Clockwork Mender"
+size = "T"
+speed_feet = 10
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = -8, DEX = 8, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.30", reason = "Clockwork Mender natural armor" } } }, source = { source = "Monster Manual IV p.30", reason = "Clockwork Mender natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Repair Construct (Su: Cannibalize Own HP to Heal Construct 1-for-1) & Shrapnel Death Burst" }, source = { source = "Monster Manual IV p.30", reason = "Clockwork Mender repair function" } },
+]
+summary = "Tiny LN Construct (Extraplanar, Lawful) (CR 1/2; 2d10 RHD; fly 40 ft. average). Winged clockwork maintenance drone able to sacrifice its own HP 1-for-1 (or use Craft) to repair damaged constructs and detonating in a 5-ft. gear-shrapnel burst when destroyed."
+page = 30
+
+[[races]]
+id = "Clockwork Mender Swarm"
+name = "Clockwork Mender Swarm"
+size = "T"
+speed_feet = 10
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Lawful", "Swarm"]
+ability_adjustments = { STR = -8, DEX = 8, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.31", reason = "Clockwork Mender Swarm natural armor" } } }, source = { source = "Monster Manual IV p.31", reason = "Clockwork Mender Swarm natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mass Repair Construct (Su), Swarm Attack (1d6) + Distraction & Shrapnel Death Burst" }, source = { source = "Monster Manual IV p.31", reason = "Clockwork Mender Swarm traits" } },
+]
+summary = "Tiny LN Construct Swarm (Extraplanar, Lawful, Swarm) (CR 3; 4d10 RHD; fly 40 ft. average). Cloud of hundreds of clockwork menders dealing 1d6 swarm damage + Distraction, rapidly repairing allied constructs in its space, taking half slashing/piercing damage, and exploding in shrapnel at 0 HP."
+page = 31
+
+[[races]]
+id = "Clockwork Pony"
+name = "Clockwork Pony"
+size = "M"
+speed_feet = 40
+creature_type = "Construct"
+ability_adjustments = { STR = 8, DEX = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.32", reason = "Clockwork Pony natural armor" } } }, source = { source = "Monster Manual IV p.32", reason = "Clockwork Pony natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Modular Clockwork Upgrades (Jousting Plate, Self-Repair, Sprinter, Trample)" }, source = { source = "Monster Manual IV p.33", reason = "Clockwork Steed customization" } },
+]
+summary = "Medium Mindless Construct (CR 2; 4d10+20 RHD). Tireless geared mount for Small riders with 2 hooves, DR 5/adamantine, and modular Clockwork Steed Upgrade slots (Jousting Plate, Self-Repair, Sprinter, Trample)."
+page = 32
+
+[[races]]
+id = "Clockwork Stallion"
+name = "Clockwork Stallion"
+size = "L"
+speed_feet = 60
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = 2, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.32", reason = "Clockwork Stallion natural armor" } } }, source = { source = "Monster Manual IV p.32", reason = "Clockwork Stallion natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Modular Clockwork Upgrades (Jousting Plate, Self-Repair, Sprinter, Trample)" }, source = { source = "Monster Manual IV p.33", reason = "Clockwork Steed customization" } },
+]
+summary = "Large Mindless Construct (CR 3; 5d10+30 RHD; Space/Reach 10 ft./5 ft.). Tireless mechanical warhorse with 2 hooves + bite, 60-ft. speed, DR 5/adamantine, and modular Clockwork Steed Upgrade slots."
+page = 32
+
+[[races]]
+id = "Concordant Killer"
+name = "Concordant Killer"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 18, DEX = 12, CON = 16, INT = 8, WIS = 10, CHA = 14 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 19
+racial_hit_die = 8
+damage_reduction = ["15/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.34", reason = "Concordant Killer natural armor" } } }, source = { source = "Monster Manual IV p.34", reason = "Concordant Killer natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Concordant Greatsword (+4 Force-Edged Blade: +2d6/+4d6 vs. Non-Neutral), Know Alignment & SR 30" }, source = { source = "Monster Manual IV p.34", reason = "Concordant Killer balance enforcement" } },
+]
+summary = "Large True Neutral Outsider (Extraplanar) (CR 19; 19d8 RHD; fly 60 ft. good; Space/Reach 10 ft./10 ft.). Outlands arbiter of cosmic balance manifesting a +4 Concordant Greatsword (+2d6 damage per non-neutral alignment axis), continuous Know Alignment, Banishment/Disintegrate/Otiluke's Resilient Sphere/Plane Shift/Wings of Flurry SLAs, Immunity to Mind-Affecting, Energy Resistance 10, DR 15/—, and SR 30."
+page = 34
+
+[[races]]
+id = "Corrupture"
+name = "Corrupture"
+size = "L"
+speed_feet = 20
+creature_type = "Ooze"
+ability_adjustments = { STR = 12, DEX = -10, CON = 14, CHA = -10 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Acid Spit (60 ft.), Corrupting Slam, Aura of Corruption, Split & Acid Immunity" }, source = { source = "Monster Manual IV p.36", reason = "Corrupture traits" } },
+]
+summary = "Large Ooze (CR 9; 6d10 RHD; climb 20 ft.; Space/Reach 10 ft./5 ft.). Tainted green-black mutagenic ooze with 60-ft. Acid Spit, Corrupting Slam + Improved Grab + Constrict, Aura of Corruption, Split, Immunity to Acid, and DR 10/magic."
+page = 36
+
+[[races]]
+id = "Cyclonic Ravager"
+name = "Cyclonic Ravager"
+size = "L"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Air", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 16, CON = 6, INT = 2, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.10", reason = "Cyclonic Ravager natural armor" } } }, source = { source = "Monster Manual IV p.10", reason = "Cyclonic Ravager natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Buffeting Winds Aura (Deflects Ranged Attacks), Air Mastery & Whirlwind Buffet Slams" }, source = { source = "Monster Manual IV p.10", reason = "Cyclonic Ravager storm powers" } },
+]
+summary = "Large NE Air Avatar of Elemental Evil (CR 12; 15d8 RHD; fly 100 ft. perfect; Space/Reach 10 ft./10 ft.). Sentient storm-vortex elemental with Buffeting Winds aura (checks ranged attacks and knocks prone), Air Mastery, high-velocity wind slams, Elemental immunities, and DR 10/—."
+page = 10
+
+[[races]]
+id = "Defacer"
+name = "Defacer"
+size = "M"
+speed_feet = 40
+creature_type = "Undead"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 4, DEX = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.38", reason = "Defacer natural armor" } } }, source = { source = "Monster Manual IV p.38", reason = "Defacer natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Steal Face (Su: Grapple Rips Victim's Face Away, Inflicting Cha Drain & Blind/Mute), Earth Glide & Frightful Moan" }, source = { source = "Monster Manual IV p.38", reason = "Defacer signature horror" } },
+]
+summary = "Medium Undead (Earth) (CR 6; 4d12 RHD; burrow 30 ft., earth glide). Blank-visaged subterranean undead with Earth Glide, Frightful Moan, and Steal Face (steals grappled victim's eyes, nose, and mouth onto its own visage, blinding/muting the victim while wearing their likeness), DR 5/bludgeoning and magic, Turn Resistance +2."
+page = 38
+
+[[races]]
+id = "Demon (Deathdrinker)"
+name = "Demon, Deathdrinker"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 30, CON = 12, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 8
+damage_reduction = ["15/cold iron and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.40", reason = "Deathdrinker natural armor" } } }, source = { source = "Monster Manual IV p.40", reason = "Deathdrinker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drink Death (Su: Siphons Dying Souls in 30 ft. for Temp HP & +Attack/Save Surge), Necrotic Roar & SR 26" }, source = { source = "Monster Manual IV p.40", reason = "Deathdrinker Abyssal juggernaut traits" } },
+]
+summary = "Huge CE Demon Outsider (CR 18; 27d8 RHD; Space/Reach 15 ft./15 ft.). Towering horned Abyssal slaughter-fiend with Drink Death (absorbs souls of creatures slain within 30 ft. for temporary HP and profane combat bonuses), Necrotic Roar, Greater Teleport, Immunity to Electricity and Poison, Acid/Cold/Fire Resistance 10, DR 15/cold iron and good, and SR 26."
+page = 40
+
+[[races]]
+id = "Demon (Kastighur)"
+name = "Demon, Kastighur"
+size = "H"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 20, DEX = -2, CON = 10, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.42", reason = "Kastighur natural armor" } } }, source = { source = "Monster Manual IV p.42", reason = "Kastighur natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Belly Cage (Ex/Su: Improved Grab Locks Prey Inside Dimensional-Locked Rib Prison), Fear Aura & Trample" }, source = { source = "Monster Manual IV p.42", reason = "Kastighur jailer abilities" } },
+]
+summary = "Huge CE Demon Outsider (CR 11; 15d8 RHD; Space/Reach 15 ft./15 ft.). Abyssal jailer-behemoth with a barred abdominal Belly Cage (shoves grappled Medium or smaller captives into an extradimensionally locked rib-prison), Trample, Fear Aura, Immunity to Electricity and Poison, DR 10/good, and SR 19."
+page = 42
+
+[[races]]
+id = "Demon (Nashrou)"
+name = "Demon, Nashrou"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 6, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.44", reason = "Nashrou natural armor" } } }, source = { source = "Monster Manual IV p.44", reason = "Nashrou natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pack Swarming / Flanking Frenzy (Ex), Pounce, 2 Claws + Bite & Electricity/Poison Immunity" }, source = { source = "Monster Manual IV p.44", reason = "Nashrou pack traits" } },
+]
+summary = "Medium CE Demon Outsider (CR 2; 4d8 RHD). Hunched, pale Abyssal shock-predator hunting in ravenous packs with 2 claws + wide-jawed bite, Pack Tactics bonuses alongside allied nashrous, Immunity to Electricity and Poison, Acid/Cold/Fire Resistance 10, and DR 5/cold iron or good."
+page = 44
+
+[[races]]
+id = "Demon (Whisper Demon)"
+name = "Demon, Whisper Demon"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar", "Incorporeal"]
+ability_adjustments = { DEX = 10, CON = 6, INT = 2, WIS = 4, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Maddening Whispers (Su: 30-ft. Aura Deals Wis Damage & Suicidal Compulsion), Incorporeal Touch & SR 19" }, source = { source = "Monster Manual IV p.46", reason = "Whisper Demon traits" } },
+]
+summary = "Medium CE Incorporeal Demon Outsider (CR 9; 12d8 RHD; fly 60 ft. perfect). Shrouded wraith-demon with +5 Cha deflection AC, Maddening Whispers (30-ft. aura dealing 1d4 Wis damage and driving victims to self-harm on failed Will save), Incorporeal Touch, Immunity to Electricity and Poison, and SR 19."
+page = 46
+
+[[races]]
+id = "Demonet Swarm"
+name = "Demonet Swarm"
+size = "D"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Swarm"]
+ability_adjustments = { STR = -8, DEX = 6, CON = 4, INT = -10, WIS = -2, CHA = -10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Swarm Attack (1d6 + Poison 1d3 Dex/1d3 Dex), Distraction & Electricity/Weapon Damage Immunity" }, source = { source = "Monster Manual IV p.48", reason = "Demonet Swarm traits" } },
+]
+summary = "Diminutive CE Outsider Swarm (CR 2; 2d8 RHD; climb 20 ft., fly 40 ft. good). Ravenous Abyssal insectoid swarm spawned by a Demonhive Queen, dealing 1d6 swarm damage plus Dex-damaging Poison and Distraction, with Weapon Damage Immunity and Electricity/Poison Immunity."
+page = 48
+
+[[races]]
+id = "Demonhive Attendant"
+name = "Demonhive Attendant"
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.48", reason = "Demonhive Attendant natural armor" } } }, source = { source = "Monster Manual IV p.48", reason = "Demonhive Attendant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hive Mind Link, Poison Sting, 2 Claws & Self-Sacrificing Queen Guard" }, source = { source = "Monster Manual IV p.48", reason = "Demonhive Attendant traits" } },
+]
+summary = "Small CE Outsider (Extraplanar) (CR 2; 3d8 RHD; climb 30 ft., fly 40 ft. average). Chitinous Abyssal worker-soldier linked telepathically to its Demonhive Queen, fighting with 2 claws + venomous sting and intercepting blows aimed at the Queen."
+page = 48
+
+[[races]]
+id = "Demonhive Queen"
+name = "Demonhive Queen"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = -2, CON = 6, INT = -8, WIS = 6, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["5/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.49", reason = "Demonhive Queen natural armor" } } }, source = { source = "Monster Manual IV p.49", reason = "Demonhive Queen natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spawn Demonet Swarm (Ex), Pheromone Frenzy Aura & Caustic Spray" }, source = { source = "Monster Manual IV p.49", reason = "Demonhive Queen brood powers" } },
+]
+summary = "Large CE Outsider (Extraplanar) (CR 6; 5d8 RHD; climb 20 ft.; Space/Reach 10 ft./5 ft.). Bloated Abyssal brood-matriarch that continuously births Demonet Swarms, drives Demonhive Attendants into Pheromone Frenzy, sprays caustic ichor, and has DR 5/cold iron or good."
+page = 49
+
+[[races]]
+id = "Dwarf Ancestor"
+name = "Dwarf Ancestor"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Earth", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 12, CON = 10, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.52", reason = "Dwarf Ancestor granite statue armor" } } }, source = { source = "Monster Manual IV p.52", reason = "Dwarf Ancestor granite statue armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blink Out (Su: Ethereal Shift), Stone Form Stability (+8 vs. Bull Rush/Trip), Large Greataxe & SR 17" }, source = { source = "Monster Manual IV p.52", reason = "Dwarf Ancestor traits" } },
+]
+summary = "Large LG Outsider (Earth, Extraplanar, Good, Lawful) (CR 6; 5d8+25 RHD; Space/Reach 10 ft./10 ft.). Honored dwarven hero-spirit animating a sacred stone monument; wields a Large greataxe with Blink Out tactical phasing, +8 Stability, DR 10/adamantine, and SR 17."
+page = 52
+
+[[races]]
+id = "Giant (Craa'ghoran)"
+name = "Giant, Craa'ghoran"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 18, DEX = -2, CON = 14, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.60", reason = "Craa'ghoran Giant natural armor" } } }, source = { source = "Monster Manual IV p.60", reason = "Craa'ghoran Giant natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Mastery, Crushing Stone Fists, Spike Stones/Wall of Stone/Stoneskin SLAs & Rock Throwing/Catching" }, source = { source = "Monster Manual IV p.60", reason = "Craa'ghoran Giant earth magic" } },
+]
+summary = "Large Giant (Earth) (CR 10; 15d8 RHD; burrow 20 ft.; Space/Reach 10 ft./10 ft.). Elemental-earth-infused stone giant kin with Tremorsense 60 ft., Earth Mastery, object-shattering stone slams, Rock Throwing/Catching, Spike Stones/Stoneskin/Wall of Stone SLAs, and DR 5/adamantine."
+page = 60
+
+[[races]]
+id = "Golem (Fang)"
+name = "Golem, Fang"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = 6, CHA = -10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.72", reason = "Fang Golem natural armor" } } }, source = { source = "Monster Manual IV p.72", reason = "Fang Golem natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spike Volley (Ex), Bleed/Rend Claws, Voice of the Beast Roar & Immunity to Magic" }, source = { source = "Monster Manual IV p.72", reason = "Fang Golem traits" } },
+]
+summary = "Large Mindless Construct (CR 6; 8d10+30 RHD; Space/Reach 10 ft./10 ft.). Druid-crafted sentinel of interlocked teeth and claws featuring 2 slashing claws, ranged Spike Volley of fangs, Voice of the Beast roar, Immunity to Magic, and DR 10/adamantine and bludgeoning."
+page = 72
+
+[[races]]
+id = "Holocaust Disciple"
+name = "Holocaust Disciple"
+size = "M"
+speed_feet = 50
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar", "Fire"]
+ability_adjustments = { STR = 2, DEX = 10, CON = 6, INT = 2, WIS = 2, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.12", reason = "Holocaust Disciple natural armor" } } }, source = { source = "Monster Manual IV p.12", reason = "Holocaust Disciple natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Blast Rays, Immolation Aura, Burn, Fireball/Wall of Fire At Will & Fire Immunity" }, source = { source = "Monster Manual IV p.12", reason = "Holocaust Disciple pyromancy" } },
+]
+summary = "Medium NE Fire Avatar of Elemental Evil (CR 12; 15d8 RHD; fly 50 ft. good). Robed living-inferno elemental hurling ranged touch Fire Blasts, radiating an Immolation Aura, casting Fireball and Wall of Fire, with Elemental immunities, Fire Immunity, Cold Vulnerability, and DR 10/—."
+page = 12
+
+[[races]]
+id = "Howler Wasp"
+name = "Howler Wasp"
+size = "M"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { DEX = 4, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.74", reason = "Howler Wasp natural armor" } } }, source = { source = "Monster Manual IV p.74", reason = "Howler Wasp natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Keening Howl (Ex: Sonic Shaken/Daze) & Poison Sting (1d4 Dex/1d4 Dex)" }, source = { source = "Monster Manual IV p.74", reason = "Howler Wasp traits" } },
+]
+summary = "Medium Aberration (CR 1; 2d8 RHD; fly 60 ft. good). Multi-jawed shrieking subterranean wasp with nerve-rattling Keening Howl, bite, and Dex-damaging Poison Sting."
+page = 74
+
+[[races]]
+id = "Howler Wasp Queen"
+name = "Howler Wasp Queen"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 4, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.75", reason = "Howler Wasp Queen natural armor" } } }, source = { source = "Monster Manual IV p.75", reason = "Howler Wasp Queen natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Piercing Howl (30-ft. Cone Sonic Damage + Stun), Poison Sting & Swarm Pheromones" }, source = { source = "Monster Manual IV p.75", reason = "Howler Wasp Queen brood traits" } },
+]
+summary = "Large Aberration (CR 3; 4d8 RHD; fly 60 ft. average; Space/Reach 10 ft./5 ft.). Hive matriarch unleashing a 30-ft. sonic Piercing Howl, virulent Poison Sting, and rage-inducing Pheromones that bolster nearby Howler Wasps."
+page = 75
+
+[[races]]
+id = "Inferno Spider"
+name = "Inferno Spider"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = -4, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.76", reason = "Inferno Spider natural armor" } } }, source = { source = "Monster Manual IV p.76", reason = "Inferno Spider natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Web (Ex: Entangles + 2d6 Fire/rd), Flaming Bite (+1d6 Fire), Fire Immunity & Cold Vulnerability" }, source = { source = "Monster Manual IV p.76", reason = "Inferno Spider fire traits" } },
+]
+summary = "Large Outsider (Extraplanar, Fire) (CR 5; 6d8 RHD; climb 30 ft.; Space/Reach 10 ft./5 ft.). Plane of Fire arachnid spinning white-hot Fire Webs (entangles and burns for 2d6 fire/round), dealing Flaming Bite damage, with Fire Immunity and Cold Vulnerability."
+page = 76
+
+[[races]]
+id = "Joystealer"
+name = "Joystealer"
+size = "M"
+speed_feet = 0
+creature_type = "Fey"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 6, CON = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Drink Emotion (Su: Incorporeal Touch Drains 1d4 Cha for Temp HP & Attack Bonus) & Natural Invisibility" }, source = { source = "Monster Manual IV p.78", reason = "Joystealer emotion theft" } },
+]
+summary = "Medium NE Incorporeal Fey (CR 6; 6d6 RHD; fly 30 ft. perfect). Emotion-devouring fey parasite with +3 Cha deflection AC, Drink Emotion touch (drains 1d4 Cha, leaving victims joyless/fatigued while empowering the joystealer), Invisibility, and DR 5/cold iron."
+page = 78
+
+[[races]]
+id = "Lodestone Marauder"
+name = "Lodestone Marauder"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, CON = 6, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.90", reason = "Lodestone Marauder iron-plated hide" } } }, source = { source = "Monster Manual IV p.90", reason = "Lodestone Marauder iron-plated hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magnetic Pulse/Aura (Su: Pulls Metal-Armored Foes & Disarms Metal Weapons) & Electricity Resistance 10" }, source = { source = "Monster Manual IV p.90", reason = "Lodestone Marauder magnetism" } },
+]
+summary = "Large Aberration (CR 5; 5d8 RHD; Space/Reach 10 ft./5 ft.). Magnetized iron-eating subterranean beast emitting a controllable Magnetic Field (drags metal-armored targets closer, imposes -4 on metal weapon attacks, and wrenches loose metal weapons) plus armor-crushing bite/claws."
+page = 90
+
+[[races]]
+id = "Lunar Ravager"
+name = "Lunar Ravager"
+size = "L"
+speed_feet = 40
+creature_type = "Fey"
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 6
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.96", reason = "Lunar Ravager natural armor" } } }, source = { source = "Monster Manual IV p.96", reason = "Lunar Ravager natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cloudwalk/Moonbeam Flight (Su), Greataxe & Longbow Mastery, Fog Cloud SLAs & SR 18" }, source = { source = "Monster Manual IV p.96", reason = "Lunar Ravager traits" } },
+]
+summary = "Large CE Fey (CR 7; 14d6 RHD; Space/Reach 10 ft./10 ft.). Hulking moon-mad fey raider able to stride across mist and moonlight as Air Walk, fighting with Large greataxe and composite longbow, Fog Cloud/Obscuring Mist SLAs, DR 10/cold iron, and SR 18."
+page = 96
+
+# ------------------------------------------------------------------------------
+# Section 3: Monsters & Playable Races M–Z (35 entries, pp. 98–198)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Mageripper Swarm"
+name = "Mageripper Swarm"
+size = "T"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 4, CON = 2, INT = -8, WIS = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Ravenous Dispel (Su: Strips Active Spells/Slots From Swarmed Targets to Heal Swarm), Arcane Sight & Distraction" }, source = { source = "Monster Manual IV p.98", reason = "Mageripper Swarm magic consumption" } },
+]
+summary = "Tiny Aberration (Swarm) (CR 6; 6d8 RHD; climb 20 ft., fly 30 ft. clumsy). Swarm of magic-hungry hooked arthropods with continuous Detect Magic, Ravenous Dispel (subjects creatures in its space to targeted Dispel Magic or drains prepared/unexpended spell slots to heal itself), 2d6 swarm damage + Distraction, and half slashing/piercing damage."
+page = 98
+
+[[races]]
+id = "Minotaur (Greathorn)"
+name = "Minotaur, Greathorn"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 14, DEX = -2, CON = 8, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.100", reason = "Greathorn Minotaur natural armor" } } }, source = { source = "Monster Manual IV p.100", reason = "Greathorn Minotaur natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Earth Glide, Powerful Charge (4d6+10), Natural Cunning & Shatter/Soften Earth and Stone/Wall of Stone SLAs" }, source = { source = "Monster Manual IV p.100", reason = "Greathorn Minotaur traits" } },
+]
+summary = "Large CE Monstrous Humanoid (Earth) (CR 7; 11d8 RHD; earth glide; Space/Reach 10 ft./10 ft.). Subterranean stone-horned minotaur with Earth Glide, Tremorsense 30 ft., Natural Cunning, Powerful Charge gore, and Shatter/Soften Earth and Stone/Wall of Stone spell-like abilities."
+page = 100
+
+[[races]]
+id = "Nagatha"
+name = "Nagatha"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = -2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Rogue"
+playable = true
+playability = "playable"
+racial_hd = 8
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.102", reason = "Nagatha scaly hide" } } }, source = { source = "Monster Manual IV p.102", reason = "Nagatha scaly hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff,Disguise", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual IV p.102", reason = "Nagatha infiltration" } } }, source = { source = "Monster Manual IV p.102", reason = "Nagatha infiltration" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Bite (1d4 Con/1d4 Con), Change Shape / Disguise Self & Charm Person SLAs" }, source = { source = "Monster Manual IV p.102", reason = "Nagatha traits" } },
+]
+summary = "Medium Evil Monstrous Humanoid (CR 4; 8d8 RHD + LA +2). Naga-created serpentine humanoid infiltrator with +4 Str, +6 Dex, +4 Con, -2 Int, +4 Wis, +4 Cha, +4 natural armor, Poison Bite (1d4 Con/1d4 Con), Disguise Self/Charm Person SLAs, and +4 racial Bluff/Disguise. Favored Class: Rogue."
+page = 102
+
+[[races]]
+id = "Necrosis Carnex"
+name = "Necrosis Carnex"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 6, DEX = 2, INT = -8, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.104", reason = "Necrosis Carnex natural armor" } } }, source = { source = "Monster Manual IV p.104", reason = "Necrosis Carnex natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Necrotic Touch (Su: At-Will Negative Energy Touch Deals 1d6 + Debilitates Living or Heals Undead) & Malign Aura (-2 Saves)" }, source = { source = "Monster Manual IV p.104", reason = "Necrosis Carnex negative energy battery" } },
+]
+summary = "Medium CE Undead (CR 3; 4d12 RHD). Stitched battlefield-cadaver construct channeling at-will Necrotic Touch (inflicts negative energy damage + attack/save penalties on living foes or heals allied undead without limit), 30-ft. Malign Aura (-2 saves), and DR 5/slashing."
+page = 104
+
+[[races]]
+id = "Oaken Defender"
+name = "Oaken Defender"
+size = "H"
+speed_feet = 30
+creature_type = "Plant"
+ability_adjustments = { STR = 18, DEX = -2, CON = 14, INT = -2, WIS = 4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["10/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.108", reason = "Oaken Defender ironwood bark" } } }, source = { source = "Monster Manual IV p.108", reason = "Oaken Defender ironwood bark" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Root Snare / Entangle Aura, 2 Crushing Branch Slams, Woodland Stride & Fire Vulnerability" }, source = { source = "Monster Manual IV p.108", reason = "Oaken Defender grove guardianship" } },
+]
+summary = "Huge N Plant (CR 12; 18d8+126 RHD; Space/Reach 15 ft./15 ft.). Ancient awakened grove-guardian with +14 natural armor, 2 massive branch slams, Root Snare entangling terrain control, Plant immunities, Fire Vulnerability, and DR 10/slashing."
+page = 108
+
+[[races]]
+id = "Ogre (Guard Thrall)"
+name = "Ogre, Guard Thrall"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 8, CON = 6, INT = -4, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.114", reason = "Ogre Guard Thrall natural armor" } } }, source = { source = "Monster Manual IV p.114", reason = "Ogre Guard Thrall natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Illithid Conditioning (Immunity to Non-Master Charm/Compulsion) & Dedicated Bodyguard Intercept" }, source = { source = "Monster Manual IV p.114", reason = "Ogre Guard Thrall conditioning" } },
+]
+summary = "Large LE Giant (CR 4; 4d8 RHD; Space/Reach 10 ft./10 ft.). Mind-flayer-conditioned ogre bodyguard immune to external charms and compulsions, trained to intercept attacks directed at its illithid master."
+page = 114
+
+[[races]]
+id = "Plague Walker"
+name = "Plague Walker"
+size = "M"
+speed_feet = 20
+creature_type = "Undead"
+ability_adjustments = { STR = 4, DEX = 4, CHA = -10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.120", reason = "Plague Walker natural armor" } } }, source = { source = "Monster Manual IV p.120", reason = "Plague Walker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Repulsive Stench (10 ft. Sickened), Contagious Slam & Pus-Burst Death Throes (10-ft. Splash + Disease)" }, source = { source = "Monster Manual IV p.120", reason = "Plague Walker pestilence" } },
+]
+summary = "Medium Mindless Undead (CR 3; 6d12 RHD). Blight-bloated pestilence zombie radiating a 10-ft. Sickening Stench, spreading virulent disease on slam hits, and rupturing in a 10-ft. infectious bile burst at 0 HP."
+page = 120
+
+[[races]]
+id = "Quanlos"
+name = "Quanlos"
+size = "M"
+speed_feet = 20
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = -8, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.122", reason = "Quanlos chitin" } } }, source = { source = "Monster Manual IV p.122", reason = "Quanlos chitin" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual IV p.122", reason = "Quanlos six-eyed vision" } } }, source = { source = "Monster Manual IV p.122", reason = "Quanlos six-eyed vision" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "All-Around Vision (Cannot Be Flanked), Puppet Venom Sting (Mind-Controlling Poison) & Larval Implantation" }, source = { source = "Monster Manual IV p.122", reason = "Quanlos parasitism" } },
+]
+summary = "Medium Magical Beast (CR 2; 3d10 RHD; fly 50 ft. good). Six-eyed wasp predator with All-Around Vision (+4 Spot, immune to flanking) and a dual-function stinger delivering either mind-puppeteering neurotoxin or parasitic eggs into helpless hosts."
+page = 122
+
+[[races]]
+id = "Sailsnake"
+name = "Sailsnake"
+size = "M"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = 4, DEX = 6, CON = 2, INT = -10, WIS = 2, CHA = -8 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.124", reason = "Sailsnake scales" } } }, source = { source = "Monster Manual IV p.124", reason = "Sailsnake scales" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gliding Wing-Folds (Fly 40 ft. Poor), Blinding Venom Spit (30 ft.) & Poison Bite (1d6 Con/1d6 Con)" }, source = { source = "Monster Manual IV p.124", reason = "Sailsnake traits" } },
+]
+summary = "Medium Animal (CR 2; 4d8 RHD; climb 20 ft., fly 40 ft. poor glide). Jungle-canopy gliding serpent with Scent, 30-ft. blinding Venom Spit, and Con-damaging Poison Bite."
+page = 124
+
+[[races]]
+id = "Skiurid"
+name = "Skiurid"
+size = "T"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = -4, DEX = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.126", reason = "Skiurid natural armor" } } }, source = { source = "Monster Manual IV p.126", reason = "Skiurid natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chill Darkness (Su: Shadow Sphere Deals Negative Energy + 1 Str Damage & Forms Skiurid Nugget) & Darkness 3/day" }, source = { source = "Monster Manual IV p.126", reason = "Skiurid shadow siphon" } },
+]
+summary = "Tiny NE Magical Beast (Extraplanar) (CR 1/2; 2d10 RHD; climb 20 ft.). Plane of Shadow rodent casting Darkness 3/day and Chill Darkness (life-draining shadow globe inflicting negative energy + Str damage and crystallizing into necromantic Skiurid Nuggets)."
+page = 126
+
+# --- Spawn of Tiamat (8 MM4-exclusive species, pp. 132–160) ---
+
+[[races]]
+id = "Blackspawn Stalker"
+name = "Blackspawn Stalker"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -2, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.132", reason = "Blackspawn Stalker natural armor" } } }, source = { source = "Monster Manual IV p.132", reason = "Blackspawn Stalker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Caustic Web (Ex: Entangles + 2d6 Acid/rd), Acidic Bite + 2 Barbs & Immunity to Acid/Paralysis/Sleep" }, source = { source = "Monster Manual IV p.132", reason = "Blackspawn Stalker traits" } },
+]
+summary = "Large CE Spawn of Tiamat Magical Beast (Dragonblood) (CR 9; 10d10 RHD; climb 30 ft.; Space/Reach 10 ft./10 ft.). Arachnid-draconic swamp horror shooting Caustic Webs (entangles and dissolves victims for 2d6 acid/round), attacking with acidic bite + 2 foreleg barbs, and immune to acid, paralysis, and magic sleep."
+page = 132
+
+[[races]]
+id = "Bluespawn Ambusher"
+name = "Bluespawn Ambusher"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 8, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.134", reason = "Bluespawn Ambusher natural armor" } } }, source = { source = "Monster Manual IV p.134", reason = "Bluespawn Ambusher natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Subterranean Charge, Electrified Gore (+1d6 Electricity) & Immunity to Electricity/Paralysis/Sleep" }, source = { source = "Monster Manual IV p.134", reason = "Bluespawn Ambusher traits" } },
+]
+summary = "Large LE Spawn of Tiamat Magical Beast (Dragonblood) (CR 4; 5d10 RHD; burrow 30 ft.; Space/Reach 10 ft./5 ft.). Dune-burrowing horned hunter with Tremorsense 60 ft., Electrified Horn Gore + 2 claws, sand-ambush charge, and immunity to electricity, paralysis, and sleep."
+page = 134
+
+[[races]]
+id = "Bluespawn Godslayer"
+name = "Bluespawn Godslayer"
+size = "H"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 8, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/chaotic or magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.138", reason = "Bluespawn Godslayer natural armor" } } }, source = { source = "Monster Manual IV p.138", reason = "Bluespawn Godslayer natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Godslayer Strike (+2d6 vs. Divine Casters & Outsiders), Shocking Weapon (+2d6 Electricity) & Immunity to Electricity/Paralysis/Sleep" }, source = { source = "Monster Manual IV p.138", reason = "Bluespawn Godslayer traits" } },
+]
+summary = "Huge LE Spawn of Tiamat Monstrous Humanoid (Dragonblood) (CR 10; 12d8 RHD; Space/Reach 15 ft./15 ft.). Towering armored dragon-titan channeling +2d6 electricity through melee weapons, dealing +2d6 bonus damage against Outsiders and divine spellcasters, immune to electricity, paralysis, and sleep, with DR 10/chaotic or magic."
+page = 138
+
+[[races]]
+id = "Bluespawn Stormlizard"
+name = "Bluespawn Stormlizard"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Dragonblood"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 10, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.140", reason = "Bluespawn Stormlizard natural armor" } } }, source = { source = "Monster Manual IV p.140", reason = "Bluespawn Stormlizard natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lightning Link (Su: 100-ft. 6d6 Electricity Line Between Allied Stormlizards), Powerful Charge & Electricity Immunity" }, source = { source = "Monster Manual IV p.140", reason = "Bluespawn Stormlizard herd lightning" } },
+]
+summary = "Large LE Spawn of Tiamat Magical Beast (Dragonblood) (CR 6; 6d10 RHD; Space/Reach 10 ft./5 ft.). Horned thunder-drake projecting a 6d6 Lightning Link arc to another Bluespawn Stormlizard within 100 ft., plus Powerful Charge gore and immunity to electricity, paralysis, and sleep."
+page = 140
+
+[[races]]
+id = "Greenspawn Razorfiend"
+name = "Greenspawn Razorfiend"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Aquatic", "Dragonblood"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.144", reason = "Greenspawn Razorfiend natural armor" } } }, source = { source = "Monster Manual IV p.144", reason = "Greenspawn Razorfiend natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Razor Wingblades (18–20/x3), 20-ft. Acid Breath Cone (5d6 Acid), Amphibious & Acid/Paralysis/Sleep Immunity" }, source = { source = "Monster Manual IV p.144", reason = "Greenspawn Razorfiend traits" } },
+]
+summary = "Large LE Spawn of Tiamat Magical Beast (Aquatic, Dragonblood) (CR 7; 10d10 RHD; swim 50 ft.; Space/Reach 10 ft./10 ft.). Amphibious scythe-winged predator slashing with 18–20/x3 wingblades + bite, exhaling a 20-ft. cone of 5d6 acid every 1d4 rounds, and immune to acid, paralysis, and sleep."
+page = 144
+
+[[races]]
+id = "Redspawn Firebelcher"
+name = "Redspawn Firebelcher"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Dragonblood", "Fire"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 10, INT = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.152", reason = "Redspawn Firebelcher natural armor" } } }, source = { source = "Monster Manual IV p.152", reason = "Redspawn Firebelcher natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Firebelch Artillery (Su: 120-ft. Pyroclastic Globe, 10-ft. Burst 4d6 Fire + Clinging Burn), Trample & Fire Immunity" }, source = { source = "Monster Manual IV p.152", reason = "Redspawn Firebelcher bombardment" } },
+]
+summary = "Large CE Spawn of Tiamat Magical Beast (Dragonblood, Fire) (CR 6; 8d10 RHD; Space/Reach 10 ft./5 ft.). Six-legged living siege beast lobbing 120-ft. explosive Firebelch magma globes (4d6 fire in 10-ft. radius + lingering burn), Trample, Immunity to Fire, Paralysis, and Sleep, and Cold Vulnerability."
+page = 152
+
+[[races]]
+id = "Whitespawn Hordeling"
+name = "Whitespawn Hordeling"
+size = "S"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold", "Dragonblood"]
+ability_adjustments = { DEX = 4, CON = 2, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Fighter"
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.156", reason = "Whitespawn Hordeling natural armor" } } }, source = { source = "Monster Manual IV p.156", reason = "Whitespawn Hordeling natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold Breath (Su: 15-ft. Cone 1d6 Cold, 1d4 rds), Horde Frenzy (+Attack Near Hordelings) & Cold/Paralysis/Sleep Immunity" }, source = { source = "Monster Manual IV p.156", reason = "Whitespawn Hordeling traits" } },
+]
+summary = "Small CE Spawn of Tiamat Monstrous Humanoid (Cold, Dragonblood) (CR 1; 2d8 RHD + LA +1). Swarming frost-scaled shock-troop with +4 Dex, +2 Con, -2 Int, -2 Cha, +3 natural armor, 15-ft. cone of 1d6 cold breath every 1d4 rounds, Horde Frenzy pack attack bonus, Immunity to Cold, Paralysis, and Sleep, and Fire Vulnerability. Favored Class: Fighter."
+page = 156
+
+[[races]]
+id = "Whitespawn Iceskidder"
+name = "Whitespawn Iceskidder"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Cold", "Dragonblood"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.160", reason = "Whitespawn Iceskidder natural armor" } } }, source = { source = "Monster Manual IV p.160", reason = "Whitespawn Iceskidder natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Icewalk (+Speed on Ice/Snow), 30-ft. Cold Breath Cone, Freezing Bite & Cold/Paralysis/Sleep Immunity" }, source = { source = "Monster Manual IV p.160", reason = "Whitespawn Iceskidder glacier traits" } },
+]
+summary = "Large CE Spawn of Tiamat Magical Beast (Cold, Dragonblood) (CR 6; 9d10 RHD; climb 30 ft.; Space/Reach 10 ft./5 ft.). Six-legged glacier-skating predator with Icewalk, 30-ft. cone of cold breath, freezing bite + 2 claws, Immunity to Cold, Paralysis, and Sleep, and Fire Vulnerability."
+page = 160
+
+# --- Monsters & Playable Races T–Z (pp. 14, 164–198) ---
+
+[[races]]
+id = "Tomb Spider"
+name = "Tomb Spider"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.164", reason = "Tomb Spider natural armor" } } }, source = { source = "Monster Manual IV p.164", reason = "Tomb Spider natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tomb-Tainted Soul (Healed by Negative Energy), Necrotic Poison Bite, Web & Create Web Mummy" }, source = { source = "Monster Manual IV p.164", reason = "Tomb Spider crypt traits" } },
+]
+summary = "Large NE Magical Beast (CR 4; 4d10 RHD; climb 20 ft.; Space/Reach 10 ft./5 ft.). Negative-energy-attuned crypt spider healed by Inflict spells, delivering necrotic Str-damaging poison bites, spinning sticky webs, and implanting brood eggs to raise slain victims as Web Mummies."
+page = 164
+
+[[races]]
+id = "Tomb Spider Broodswarm"
+name = "Tomb Spider Broodswarm"
+size = "D"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -8, DEX = 6, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Tomb-Tainted Soul, Necrotic Swarm Bite (1d6 + Poison/Negative Energy) & Distraction" }, source = { source = "Monster Manual IV p.164", reason = "Tomb Spider Broodswarm traits" } },
+]
+summary = "Diminutive Magical Beast (Swarm) (CR 2; 3d10 RHD; climb 20 ft.). Boiling mass of hatchling tomb spiders erupting from a destroyed Web Mummy, healed by negative energy and inflicting 1d6 swarm damage plus necrotic poison and Distraction."
+page = 164
+
+[[races]]
+id = "Varag"
+name = "Varag"
+size = "M"
+speed_feet = 60
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Scout"
+playable = true
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.168", reason = "Varag tough hide" } } }, source = { source = "Monster Manual IV p.168", reason = "Varag tough hide" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual IV p.168", reason = "Varag silent loping stride" } } }, source = { source = "Monster Manual IV p.168", reason = "Varag silent loping stride" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent (Ex) & Racial Bonus Feats (Run, Spring Attack)" }, source = { source = "Monster Manual IV p.168", reason = "Varag blood-chaser traits" } },
+]
+summary = "Medium CE Humanoid (Goblinoid) (CR 2; 3d8 RHD + LA +2). Relentless 60-ft.-speed goblinoid pack-pursuer with +8 Str, +6 Dex, +4 Con, -4 Int, -2 Cha, +3 natural armor, Scent, +8 racial Move Silently, and Run plus Spring Attack as racial bonus feats. Favored Class: Scout."
+page = 168
+
+[[races]]
+id = "Verdant Prince"
+name = "Verdant Prince"
+size = "M"
+speed_feet = 40
+creature_type = "Fey"
+ability_adjustments = { STR = 4, DEX = 14, CON = 6, INT = 6, WIS = 6, CHA = 10 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 6
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.172", reason = "Verdant Prince natural armor" } } }, source = { source = "Monster Manual IV p.172", reason = "Verdant Prince natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Oath Bond (Su: Binding Fey Pact Enforced as Geas/Quest), Bramble Bow/Thornblade, Forest SLAs & SR 23" }, source = { source = "Monster Manual IV p.172", reason = "Verdant Prince fey sovereignty" } },
+]
+summary = "Medium NE Fey Noble (CR 11; 16d6 RHD). Aristocratic forest lord forging unbreakable Oath Bonds with mortals, armed with thornblade and bramble bow, Command Plants/Dominate Person/Liveoak/Transport via Plants SLAs, DR 10/cold iron, and SR 23."
+page = 172
+
+[[races]]
+id = "Vitreous Drinker"
+name = "Vitreous Drinker"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 10, DEX = 8, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.174", reason = "Vitreous Drinker natural armor" } } }, source = { source = "Monster Manual IV p.174", reason = "Vitreous Drinker natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drink Vitreous Humor (Tongue Blinds & Drains Wis), Spectral Ravens (Remote Sight & Swarm Blind), Horrid Wilting & SR 21" }, source = { source = "Monster Manual IV p.174", reason = "Vitreous Drinker ocular necromancy" } },
+]
+summary = "Medium NE Undead (CR 11; 14d12 RHD). Eyeless undead spy of Vecna attended by incorporeal Spectral Ravens (granting miles-wide remote scrying and blinding foes), wielding an eye-draining proboscis tongue, Eyebite/Horrid Wilting SLAs, Turn Resistance +4, and SR 21."
+page = 174
+
+[[races]]
+id = "Waterveiled Assassin"
+name = "Waterveiled Assassin"
+size = "M"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Evil", "Extraplanar", "Water"]
+ability_adjustments = { STR = 10, DEX = 20, CON = 4, INT = 2, WIS = 2, CHA = 6 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.14", reason = "Waterveiled Assassin natural armor" } } }, source = { source = "Monster Manual IV p.14", reason = "Waterveiled Assassin natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Water Veil (Concealment), Sneak Attack +4d6, Engulf/Drown, Water Mastery & Elemental Immunities" }, source = { source = "Monster Manual IV p.14", reason = "Waterveiled Assassin traits" } },
+]
+summary = "Medium NE Water Avatar of Elemental Evil (CR 12; 15d8 RHD; swim 90 ft.). Fluid elemental killer cloaked in a shimmering Water Veil, striking with +4d6 Sneak Attack, Engulfing Drown grapple, Water Mastery, Elemental immunities, and DR 10/—."
+page = 14
+
+[[races]]
+id = "Windrazor"
+name = "Windrazor"
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { DEX = 8, CON = 2, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.176", reason = "Windrazor natural armor" } } }, source = { source = "Monster Manual IV p.176", reason = "Windrazor natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Razor Slice (Ex: Flyby Twin-Blade Slash), Air Mastery & Wind Form" }, source = { source = "Monster Manual IV p.176", reason = "Windrazor aerial blade traits" } },
+]
+summary = "Small CN Outsider (Air, Extraplanar) (CR 2; 3d8 RHD; fly 60 ft. perfect). Scythe-armed elemental-air hunter executing high-speed Flyby Razor Slices with Air Mastery and ribbon-thin Wind Form."
+page = 176
+
+[[races]]
+id = "Windscythe"
+name = "Windscythe"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Air", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.178", reason = "Windscythe natural armor" } } }, source = { source = "Monster Manual IV p.178", reason = "Windscythe natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Whirlwind Slash (Ex: Sweeping Flyby Attack Against All Passed Foes), Air Mastery & Wind Wall" }, source = { source = "Monster Manual IV p.178", reason = "Windscythe tempest blades" } },
+]
+summary = "Large CN Outsider (Air, Extraplanar) (CR 4; 5d8 RHD; fly 80 ft. perfect; Space/Reach 10 ft./10 ft.). Greater windblade outsider carving through entire battle lines with Whirlwind Slash flyby sweeps, Air Mastery, and Wind Wall."
+page = 178
+
+[[races]]
+id = "Wizened Elder"
+name = "Wizened Elder"
+size = "M"
+speed_feet = 30
+creature_type = "Plant"
+ability_adjustments = { STR = 6, CON = 6, WIS = 6, CHA = 2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["5/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.180", reason = "Wizened Elder bark" } } }, source = { source = "Monster Manual IV p.180", reason = "Wizened Elder bark" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tree Stride / Portal Sense (Su), Divination/Augury Lore, Entangle & Woodland Stride" }, source = { source = "Monster Manual IV p.180", reason = "Wizened Elder forest sage traits" } },
+]
+summary = "Medium N Plant (CR 4; 6d8 RHD). Gnarled arboreal sage-guardian watching over planar crossroads and ancient groves with Tree Stride, Entangle/Divination SLAs, Plant immunities, and DR 5/slashing."
+page = 180
+
+[[races]]
+id = "Wrackspawn"
+name = "Wrackspawn"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 4, CON = 6, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.182", reason = "Wrackspawn scarred hide" } } }, source = { source = "Monster Manual IV p.182", reason = "Wrackspawn scarred hide" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Agonizing Strike (Su: Inflicts Sickened/Nauseated Wracking Pain) & Torture-Born Resilience" }, source = { source = "Monster Manual IV p.182", reason = "Wrackspawn pain channeling" } },
+]
+summary = "Medium CE Outsider (Extraplanar) (CR 3; 4d8 RHD). Mortal soul broken and reforged on Abyssal torture racks, transmitting crippling Agonizing Strikes (Fort save or sickened/nauseated by pain) with DR 5/good."
+page = 182
+
+[[races]]
+id = "Yuan-Ti (Ignan)"
+name = "Yuan-Ti, Ignan"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.188", reason = "Yuan-Ti Ignan fiery scales" } } }, source = { source = "Monster Manual IV p.188", reason = "Yuan-Ti Ignan fiery scales" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Searing Heat (+1d6 Fire on Melee/Constrict), Produce Flame/Pyrotechnics/Wall of Fire SLAs, Fire Immunity & SR 16" }, source = { source = "Monster Manual IV p.188", reason = "Yuan-Ti Ignan salamander bloodline" } },
+]
+summary = "Large CE Monstrous Humanoid (Fire) (CR 5; 5d8 RHD; climb 20 ft.; Space/Reach 10 ft./5 ft.). Salamander-crossbred yuan-ti radiating searing +1d6 fire on weapon, bite, and constrict attacks, with Produce Flame/Pyrotechnics/Wall of Fire SLAs, Fire Immunity, Cold Vulnerability, and SR 16."
+page = 188
+
+[[races]]
+id = "Yugoloth (Corruptor of Fate)"
+name = "Yugoloth, Corruptor of Fate"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Yugoloth"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.190", reason = "Corruptor of Fate natural armor" } } }, source = { source = "Monster Manual IV p.190", reason = "Corruptor of Fate natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Hex of Unluck / Corrupt Fate (Su: Imposes Roll-Twice-Take-Worse & -2 Luck Penalties), Bestow Curse, Telepathy 100 ft. & SR 17" }, source = { source = "Monster Manual IV p.190", reason = "Corruptor of Fate misfortune powers" } },
+]
+summary = "Medium NE Yugoloth Outsider (CR 5; 7d8 RHD). Doom-weaving yugoloth assassin inflicting Hex of Unluck / Corrupt Fate (curses victims with severe luck penalties and forced worst-of-two d20 rolls), Bestow Curse SLA, Immunity to Acid and Poison, Cold/Electricity/Fire Resistance 10, Telepathy 100 ft., DR 5/good, and SR 17."
+page = 190
+
+[[races]]
+id = "Yugoloth (Dreadful Lasher)"
+name = "Yugoloth, Dreadful Lasher"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Yugoloth"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.193", reason = "Dreadful Lasher natural armor" } } }, source = { source = "Monster Manual IV p.193", reason = "Dreadful Lasher natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4 Barbed Reach Tentacles (20-ft. Reach, Improved Grab + Constrict, Opportunistic Lash) & Acid/Poison Immunity" }, source = { source = "Monster Manual IV p.193", reason = "Dreadful Lasher sentinel tentacles" } },
+]
+summary = "Huge NE Yugoloth Outsider (CR 7; 9d8 RHD; climb 30 ft.; Space/Reach 15 ft./10 ft., 20 ft. with tentacles). Evolved Huge Voor sentinel bristling with 4 barbed 20-ft.-reach tentacles (Combat Reflexes, Improved Grab, Constrict), 2 claws + bite, Blindsight 60 ft., Immunity to Acid and Poison, and DR 10/good."
+page = 193
+
+[[races]]
+id = "Yugoloth (Voor)"
+name = "Yugoloth, Voor"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Yugoloth"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["5/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.192", reason = "Voor natural armor" } } }, source = { source = "Monster Manual IV p.192", reason = "Voor natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4 Whip-Tentacles (15-ft. Reach + Combat Reflexes), Improved Grab + Rend & Acid/Poison Immunity" }, source = { source = "Monster Manual IV p.192", reason = "Voor guardian traits" } },
+]
+summary = "Large NE Yugoloth Outsider (CR 4; 5d8 RHD; climb 30 ft.; Space/Reach 10 ft./10 ft., 15 ft. with tentacles). Eyeless, hulking yugoloth watch-beast with Blindsight 60 ft., 4 flailing 15-ft. whip-tentacles, 2 claws + bite, Immunity to Acid and Poison, Cold/Electricity/Fire Resistance 10, and DR 5/good."
+page = 192
+
+[[races]]
+id = "Zern"
+name = "Zern"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 6, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.195", reason = "Zern malleable flesh" } } }, source = { source = "Monster Manual IV p.195", reason = "Zern malleable flesh" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mutable Body (Ex: Swift-Action Morphs — Adrenal Surge, Boneless, Impervious Hide, Size Shift; Immune to Crits/Polymorph), Warping Energy Ray & SR 17" }, source = { source = "Monster Manual IV p.195", reason = "Zern fleshwarping mastery" } },
+]
+summary = "Medium NE Monstrous Humanoid (CR 6; 8d8 RHD). Arrogant flesh-shaping progenitors with Mutable Body (immune to critical hits, stunning, polymorph, and petrification; swift-action morphs into Speed, Boneless, Carapace, or Blade forms), Flesh-Warping Energy Ray, Convert Thrall, and SR 17."
+page = 195
+
+[[races]]
+id = "Zern Arcanovore"
+name = "Zern Arcanovore"
+size = "S"
+speed_feet = 5
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -2, DEX = 6, CON = 4, INT = 6, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.197", reason = "Zern Arcanovore natural armor" } } }, source = { source = "Monster Manual IV p.197", reason = "Zern Arcanovore natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Siphon / Counterspell Absorption (Su: Absorbs Targeted Spells & Converts Magic Into Healing for Zern Allies) & Arcane Sight" }, source = { source = "Monster Manual IV p.197", reason = "Zern Arcanovore anti-magic symbiosis" } },
+]
+summary = "Small NE Magical Beast (CR 5; 7d10 RHD; fly 40 ft. good). Floating jellyfish-like Zern bio-construct with continuous Arcane Sight that intercepts/absorbs spells and channels stolen arcane energy to heal nearby Zern creatures."
+page = 197
+
+[[races]]
+id = "Zern Blade Thrall"
+name = "Zern Blade Thrall"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 10, DEX = 2, CON = 8, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monster Manual IV p.198", reason = "Zern Blade Thrall natural armor" } } }, source = { source = "Monster Manual IV p.198", reason = "Zern Blade Thrall natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fused Bone Armblades (18–20/x2, Cannot Be Disarmed), Bounding Pounce & Light Fortification (25%)" }, source = { source = "Monster Manual IV p.198", reason = "Zern Blade Thrall bio-modifications" } },
+]
+summary = "Large NE Monstrous Humanoid (CR 4; 5d8 RHD; Space/Reach 10 ft./10 ft.). Surgically reshaped Zern shock-warrior sporting twin bone-fused armblades (18–20/x2), Bounding Assault/Pounce, and 25% fortification against critical hits and sneak attacks."
+page = 198

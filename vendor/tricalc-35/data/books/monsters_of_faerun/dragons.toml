@@ -1,0 +1,514 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Compendium: Monsters of Faerun (WotC 2001 + Official v.3.5 Player's
+# Guide to Faerun Web Enhancement "Monster Update") — True Dragons (24 Entries)
+#
+#   - Section 1: Brown Dragon (12 Age Categories, pp. 38–39)
+#   - Section 2: Song Dragon (12 Age Categories, p. 44)
+#   (Deep Dragon -> `drow_of_the_underdark`; Fang & Shadow Dragons -> `draconomicon`.)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: True Dragon — Brown Dragon (12 Age Categories, pp. 38–39)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Dragon (Brown Wyrmling)"
+name = "Brown Dragon, Wyrmling"
+size = "M"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 2, DEX = 2, CON = 4, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 12
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.38", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 60 ft. (Wingless), Line of Acid Breath (60 ft., 2d6), Sand Tremorsense 500 ft. & Immunity to Acid, Sleep, and Paralysis" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 3 · 6d12+12 HD + LA +2 (ECL 8) · Medium Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. (wingless) · NA +3 · Breath: 60-ft. line of acid (2d6, Ref DC 15 half) · SQ: Sand tremorsense 500 ft., immunity to acid, sleep, paralysis."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Very Young)"
+name = "Brown Dragon, Very Young"
+size = "L"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 9
+racial_hit_die = 12
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.38", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 60 ft., Line of Acid Breath (80 ft., 4d6) & Immunity to Acid, Sleep, and Paralysis" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 4 · 9d12+18 HD + LA +3 (ECL 12) · Large Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +6 · Breath: 80-ft. line of acid (4d6) · SQ: Sand tremorsense 500 ft., acid/sleep/paralysis immunity."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Young)"
+name = "Brown Dragon, Young"
+size = "L"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 12
+racial_hit_die = 12
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.38", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 60 ft., Line of Acid Breath (80 ft., 6d6) & Immunity to Acid, Sleep, and Paralysis" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 5 · 12d12+36 HD + LA +4 (ECL 16) · Large Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +9 · Breath: 80-ft. line of acid (6d6) · SQ: Sand tremorsense 500 ft., acid/sleep/paralysis immunity."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Juvenile)"
+name = "Brown Dragon, Juvenile"
+size = "L"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 15
+racial_hit_die = 12
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.38", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 60 ft., Line of Acid Breath (80 ft., 8d6), Create Water SLA & Sorcerer CL 1st" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 6 · 15d12+45 HD + LA +5 (ECL 20) · Large Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +12 · Breath: 80-ft. line of acid (8d6) · Casts as 1st-level Sorcerer; SLA create water."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Young Adult)"
+name = "Brown Dragon, Young Adult"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 16, CON = 8, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (100 ft., 10d6), Frightful Presence, SR 20 & Sorcerer CL 3rd" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 8 · 18d12+72 HD, LA — · Huge Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +15 · DR 5/magic, SR 20 · Breath: 100-ft. line of acid (10d6) · Frightful Presence; Sorcerer CL 3rd."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Adult)"
+name = "Brown Dragon, Adult"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 18, CON = 10, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (100 ft., 12d6), Sandstorm 1/day (60-ft. Radius Vortex), SR 23 & Sorcerer CL 5th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 10 · 21d12+105 HD, LA — · Huge Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +18 · DR 5/magic, SR 23 · Breath: 100-ft. line of acid (12d6) · Sandstorm 1/day; Sorcerer CL 5th."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Mature Adult)"
+name = "Brown Dragon, Mature Adult"
+size = "H"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 20, CON = 12, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 21, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (100 ft., 14d6), Sandstorm 1/day, SR 25 & Sorcerer CL 7th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 12 · 24d12+144 HD, LA — · Huge Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +21 · DR 10/magic, SR 25 · Breath: 100-ft. line of acid (14d6) · Sorcerer CL 7th."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Old)"
+name = "Brown Dragon, Old"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 22, CON = 14, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 24, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (120 ft., 16d6), Crush, Summon Huge Air Elementals 1/day, SR 27 & Sorcerer CL 9th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 15 · 27d12+189 HD, LA — · Gargantuan Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +24 · DR 10/magic, SR 27 · Breath: 120-ft. line of acid (16d6) · Summon Huge Air Elementals 1/day; Sorcerer CL 9th."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Very Old)"
+name = "Brown Dragon, Very Old"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 24, CON = 16, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 30
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 27, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (120 ft., 18d6), SR 28 & Sorcerer CL 11th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 17 · 30d12+240 HD, LA — · Gargantuan Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +27 · DR 15/magic, SR 28 · Breath: 120-ft. line of acid (18d6) · Sorcerer CL 11th."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Ancient)"
+name = "Brown Dragon, Ancient"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 26, CON = 18, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 33
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (120 ft., 20d6), Summon Greater Air Elementals 1/day, SR 30 & Sorcerer CL 13th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 18 · 33d12+297 HD, LA — · Gargantuan Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +30 · DR 15/magic, SR 30 · Breath: 120-ft. line of acid (20d6) · Summon Greater Air Elementals 1/day; Sorcerer CL 13th."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Wyrm)"
+name = "Brown Dragon, Wyrm"
+size = "G"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 28, CON = 20, INT = 12, WIS = 12, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 33, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (120 ft., 22d6), SR 32 & Sorcerer CL 15th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 19 · 36d12+360 HD, LA — · Gargantuan Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +33 · DR 20/magic, SR 32 · Breath: 120-ft. line of acid (22d6) · Sorcerer CL 15th."
+page = 38
+
+[[races]]
+id = "Dragon (Brown Great Wyrm)"
+name = "Brown Dragon, Great Wyrm"
+size = "C"
+speed_feet = 60
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 30, CON = 22, INT = 14, WIS = 14, CHA = 14 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "Tremorsense (500 ft.)"]
+playability = "non_playable"
+racial_hd = 39
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 36, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.38", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Line of Acid Breath (140 ft., 24d6), Tail Sweep, Disintegrate 1/day, SR 34 & Sorcerer CL 17th" }, source = { source = "Monsters of Faerun, p.38", reason = "Brown Dragon traits" } },
+]
+summary = "CR 22 · 39d12+429 HD, LA — · Colossal Dragon (Earth; CN/NE) · Walk 60 ft., burrow 60 ft. · NA +36 · DR 20/magic, SR 34 · Breath: 140-ft. line of acid (24d6, Ref DC 40 half) · SLA disintegrate 1/day; Sorcerer CL 17th."
+page = 38
+
+# ------------------------------------------------------------------------------
+# Section 2: True Dragon — Song Dragon (12 Age Categories, p. 44)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Dragon (Song Wyrmling)"
+name = "Song Dragon, Wyrmling"
+size = "T"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = -2, CON = 2, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playable = true
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 12
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "Monsters of Faerun, p.44", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 100 ft. (Average), Electrically Charged Gas Cone (15 ft., 2d6), Alternate Form (Human Woman), True Seeing, Tongues, Light/Darkness 1/hr & Immunity to Electricity, Poison, Sleep, Paralysis" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 3 · 5d12+5 HD + LA +5 (ECL 10) · Tiny Dragon (Air; CG/CN) · Walk 40 ft., fly 100 ft. (average) · NA +4 · Breath: 15-ft. cone of electrically charged gas (2d6, Ref half) · SQ: Alternate Form (human female), continuous true seeing and tongues, light/darkness 1/hr, immunity to electricity, poison, sleep, paralysis."
+page = 44
+
+[[races]]
+id = "Dragon (Song Very Young)"
+name = "Song Dragon, Very Young"
+size = "S"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { CON = 2, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playable = true
+playability = "playable"
+racial_hd = 8
+racial_hit_die = 12
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "Monsters of Faerun, p.44", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 150 ft. (Poor), Electrically Charged Gas Cone (20 ft., 4d6), Alternate Form, True Seeing & Tongues" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 5 · 8d12+8 HD + LA +5 (ECL 13) · Small Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +7 · Breath: 20-ft. cone of electrically charged gas (4d6) · SQ: Alternate Form, true seeing, tongues, electricity/poison immunity."
+page = 44
+
+[[races]]
+id = "Dragon (Song Young)"
+name = "Song Dragon, Young"
+size = "S"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 2, CON = 4, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playable = true
+playability = "playable"
+racial_hd = 11
+racial_hit_die = 12
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "Monsters of Faerun, p.44", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 150 ft. (Poor), Electrically Charged Gas Cone (20 ft., 6d6), Feather Fall 2/day, Alternate Form, True Seeing & Tongues" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 7 · 11d12+22 HD + LA +5 (ECL 16) · Small Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +10 · Breath: 20-ft. cone of electrically charged gas (6d6) · SLA feather fall 2/day."
+page = 44
+
+[[races]]
+id = "Dragon (Song Juvenile)"
+name = "Song Dragon, Juvenile"
+size = "M"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 4, CON = 4, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playable = true
+playability = "playable"
+racial_hd = 14
+racial_hit_die = 12
+level_adjustment = 6
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic" }, source = { source = "Monsters of Faerun, p.44", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 150 ft. (Poor), Electrically Charged Gas Cone (30 ft., 8d6), Blink 2/day & Sorcerer CL 1st" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 9 · 14d12+28 HD + LA +6 (ECL 20) · Medium Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +13 · Breath: 30-ft. cone of electrically charged gas (8d6) · SLA blink 2/day; Sorcerer CL 1st."
+page = 44
+
+[[races]]
+id = "Dragon (Song Young Adult)"
+name = "Song Dragon, Young Adult"
+size = "M"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 6, CON = 6, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (30 ft., 10d6), Frightful Presence, SR 20 & Sorcerer CL 3rd" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 11 · 17d12+51 HD, LA — · Medium Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +16 · DR 5/magic, SR 20 · Breath: 30-ft. cone of electrically charged gas (10d6) · Frightful Presence; Sorcerer CL 3rd."
+page = 44
+
+[[races]]
+id = "Dragon (Song Adult)"
+name = "Song Dragon, Adult"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 10, CON = 6, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 19, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (40 ft., 12d6), Teleport 1/day, SR 23 & Sorcerer CL 5th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 14 · 20d12+60 HD, LA — · Large Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +19 · DR 5/magic, SR 23 · Breath: 40-ft. cone of electrically charged gas (12d6) · SLA teleport 1/day; Sorcerer CL 5th."
+page = 44
+
+[[races]]
+id = "Dragon (Song Mature Adult)"
+name = "Song Dragon, Mature Adult"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 12, CON = 8, INT = 10, WIS = 10, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (40 ft., 14d6), SR 25 & Sorcerer CL 7th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 16 · 23d12+92 HD, LA — · Large Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +22 · DR 10/magic, SR 25 · Breath: 40-ft. cone of electrically charged gas (14d6) · Sorcerer CL 7th."
+page = 44
+
+[[races]]
+id = "Dragon (Song Old)"
+name = "Song Dragon, Old"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 16, CON = 10, INT = 10, WIS = 10, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 26
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 25, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (50 ft., 16d6), Heal 1/day, SR 28 & Sorcerer CL 9th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 19 · 26d12+130 HD, LA — · Huge Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +25 · DR 10/magic, SR 28 · Breath: 50-ft. cone of electrically charged gas (16d6) · SLA heal 1/day; Sorcerer CL 9th."
+page = 44
+
+[[races]]
+id = "Dragon (Song Very Old)"
+name = "Song Dragon, Very Old"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 18, CON = 10, INT = 12, WIS = 12, CHA = 14 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 29
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 28, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (50 ft., 18d6), SR 29 & Sorcerer CL 11th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 20 · 29d12+145 HD, LA — · Huge Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +28 · DR 15/magic, SR 29 · Breath: 50-ft. cone of electrically charged gas (18d6) · Sorcerer CL 11th."
+page = 44
+
+[[races]]
+id = "Dragon (Song Ancient)"
+name = "Song Dragon, Ancient"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 20, CON = 12, INT = 12, WIS = 12, CHA = 14 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 31, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (50 ft., 20d6), Polymorph Any Object 2/day, SR 31 & Sorcerer CL 13th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 22 · 32d12+192 HD, LA — · Huge Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +31 · DR 15/magic, SR 31 · Breath: 50-ft. cone of electrically charged gas (20d6) · SLA polymorph any object 2/day; Sorcerer CL 13th."
+page = 44
+
+[[races]]
+id = "Dragon (Song Wyrm)"
+name = "Song Dragon, Wyrm"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 22, CON = 12, INT = 14, WIS = 14, CHA = 16 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 34, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (50 ft., 22d6), SR 32 & Sorcerer CL 15th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 23 · 35d12+210 HD, LA — · Huge Dragon (Air; CG/CN) · Walk 40 ft., fly 150 ft. (poor) · NA +34 · DR 20/magic, SR 32 · Breath: 50-ft. cone of electrically charged gas (22d6) · Sorcerer CL 15th."
+page = 44
+
+[[races]]
+id = "Dragon (Song Great Wyrm)"
+name = "Song Dragon, Great Wyrm"
+size = "G"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Air"]
+ability_adjustments = { STR = 26, CON = 14, INT = 16, WIS = 16, CHA = 18 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 38
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 37, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } } }, source = { source = "Monsters of Faerun, p.44", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Electrically Charged Gas Cone (60 ft., 24d6), Crush, Plane Shift 1/day, SR 34 & Sorcerer CL 17th" }, source = { source = "Monsters of Faerun, p.44", reason = "Song Dragon traits" } },
+]
+summary = "CR 25 · 38d12+266 HD, LA — · Gargantuan Dragon (Air; CG/CN) · Walk 40 ft., fly 200 ft. (clumsy) · NA +37 · DR 20/magic, SR 34 · Breath: 60-ft. cone of electrically charged gas (24d6) · SLA plane shift 1/day; Sorcerer CL 17th."
+page = 44

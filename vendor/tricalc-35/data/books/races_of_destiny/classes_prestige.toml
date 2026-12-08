@@ -1,0 +1,470 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of Destiny — Chapter 5: Prestige Classes (7, pp. 111–145)
+#   1. Chameleon (pp. 111–116)
+#   2. Loredelver (pp. 117–121)
+#   3. Menacing Brute (pp. 122–125)
+#   4. Outcast Champion (pp. 126–129)
+#   5. Scar Enforcer (pp. 130–135)
+#   6. Shadow Sentinel (pp. 136–140)
+#   7. Urban Soul (pp. 141–145)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Chameleon (pp. 111–116)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Chameleon"
+name = "Chameleon"
+zh_name = "变色龙"
+description = "10-level ultimate-adaptability Human/Doppelganger prestige class adopting 1-hour daily Aptitude Focuses (Arcane, Combat, Divine, Stealth, Wild; CL = 2x class level up to 6th-level spells), a daily floating Bonus Feat, Mimic Class Feature, Ability Boon (+2 to +6), Double Aptitude, and Rapid Refocus."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Jump", "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot", "Survival", "Swim", "Tumble", "Use Magic Device", "Use Rope", "Concentration", "TYPE.Craft", "TYPE.Profession"]
+page = 111
+requirements = [
+  { skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Disguise", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Sense Motive", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Able Learner" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "ChameleonAptitudeBonus", expression = "if(ClassLevel_chameleon>=10,6,if(ClassLevel_chameleon>=5,4,2))" }, source = { source = "rod_minmax", rule_id = "35e:rod_minmax:chameleon:chameleonaptitudebonus", reason = "Chameleon Aptitude Focus competence bonus (+2/+4/+6)" } },
+  { phase = "class", action = { action = "define_variable", name = "ChameleonFloatingBonusFeat", expression = "if(ClassLevel_chameleon>=2,1,0)" }, source = { source = "rod_minmax", rule_id = "35e:rod_minmax:chameleon:chameleonfloatingbonusfeat", reason = "Chameleon daily changeable bonus feat" } },
+  { phase = "class", action = { action = "define_variable", name = "ChameleonAbilityBoon", expression = "if(ClassLevel_chameleon>=10,6,if(ClassLevel_chameleon>=7,4,if(ClassLevel_chameleon>=4,2,0)))" }, source = { source = "rod_minmax", rule_id = "35e:rod_minmax:chameleon:chameleonabilityboon", reason = "Chameleon Ability Boon competence bonus (+2/+4/+6)" } },
+  { phase = "class", action = { action = "define_variable", name = "ChameleonDualFocus", expression = "if(ClassLevel_chameleon>=7,1,0)" }, source = { source = "rod_minmax", rule_id = "35e:rod_minmax:chameleon:chameleondualfocus", reason = "Chameleon Dual Focus simultaneous aptitude foci" } },
+  { phase = "class", action = { action = "define_variable", name = "ChameleonMaxSpellLevel", expression = "min(6,2+floor((ClassLevel_chameleon-1)/2))" }, source = { source = "rod_minmax", rule_id = "35e:rod_minmax:chameleon:chameleonmaxspelllevel", reason = "Maximum spell level castable via Arcane/Divine Focus (1st..6th at CL = 2*Chameleon level)" } },
+]
+features = [
+  { level = 1, name = "Aptitude Focus 1/day (+2)", summary = "Adopt Arcane Focus (prepare/cast arcane spells up to 6th level at CL 2*level), Divine Focus (any divine spell up to 6th level), Combat Focus (+2 hit/dmg), Stealth Focus, or Wild Focus.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "aptitude_focus" },
+  { level = 2, name = "Bonus Feat (Floating)", summary = "Gain a bonus feat that can be re-selected at the start of each day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "floating_bonus_feat" },
+  { level = 3, name = "Mimic Class Feature 1/day", summary = "Gain Evasion, Rage, Smite, Sneak Attack, or Turn/Rebuke Undead 1/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "mimic_class_feature" },
+  { level = 4, name = "Ability Boon (+2)", summary = "Gain a +2 competence bonus to any one ability score chosen when adopting an Aptitude Focus.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "ability_boon" },
+  { level = 5, name = "Aptitude Focus 2/day (+4)", summary = "Aptitude Focus bonuses increase to +4; change focus 2/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 6, name = "Mimic Class Feature 2/day", summary = "Use Mimic Class Feature 2/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 7, name = "Ability Boon (+4), Dual Focus", summary = "Ability Boon increases to +4; maintain two Aptitude Foci simultaneously (e.g., Arcane Focus + Divine Focus).", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "double_aptitude" },
+  { level = 8, name = "Rapid Refocus", summary = "Change Aptitude Focus in 10 minutes instead of 1 hour.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped.", anchor = "rapid_refocus" },
+  { level = 9, name = "Mimic Class Feature 3/day", summary = "Use Mimic Class Feature 3/day.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+  { level = 10, name = "Ability Boon (+6), Aptitude Focus 3/day (+6)", summary = "Ability Boon increases to +6; Aptitude Focus bonuses increase to +6.", qualification = "implemented", execution = "implemented", note = "Standard class progression and numerical mechanics recorded; open-world and table-adjudicated interactions remain boundary-scoped." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [4, 2, 0] },
+  { level = 2, slots = [4, 3, 1] },
+  { level = 3, slots = [4, 3, 2, 0] },
+  { level = 4, slots = [4, 4, 3, 1] },
+  { level = 5, slots = [4, 4, 3, 2, 0] },
+  { level = 6, slots = [4, 4, 4, 3, 1] },
+  { level = 7, slots = [4, 4, 4, 3, 2, 0] },
+  { level = 8, slots = [4, 4, 4, 4, 3, 1] },
+  { level = 9, slots = [4, 4, 4, 4, 3, 2, 0] },
+  { level = 10, slots = [4, 4, 4, 4, 4, 3, 1] },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+feature_values = [
+  { at_level = 1, name = "Aptitude Focus", values = { competence_bonus = "2*floor((CLASSLEVEL+2)/3)", caster_level = "2*CLASSLEVEL", max_spell_level = "min(6,floor((CLASSLEVEL+1)/2))" }, daily_uses = "1+if(CLASSLEVEL>=5,1,0)+if(CLASSLEVEL>=10,1,0)", classification = { kind = "extraordinary", source = "Races of Destiny p.112" } },
+  { at_level = 3, name = "Mimic Class Feature", values = { sneak_attack_dice = "1+floor((CLASSLEVEL-3)/3)" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "extraordinary", source = "Races of Destiny p.114" } },
+  { at_level = 4, name = "Ability Boon", values = { competence_bonus = "2*floor((CLASSLEVEL-1)/3)", bonus = "if(CLASSLEVEL>=10,6,if(CLASSLEVEL>=7,4,2))" }, classification = { kind = "extraordinary", source = "Races of Destiny p.114" } },
+]
+
+[[classes]]
+id = "Loredelver"
+name = "Loredelver"
+zh_name = "探秘学者"
+description = "10-level d6 Illumian ruin-explorer and 9/10 arcane spellcasting prestige class combining Bardic Knowledge, Evasion, Improved Evasion, Trap Sense, Fear Immunity, at-will Detect Magic and Greater Arcane Sight, and spontaneous Knock / Arcane Eye / Greater Dispel Magic."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Concentration",
+  "Decipher Script",
+  "Disable Device",
+  "Gather Information",
+  "Hide",
+  "TYPE.Knowledge",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Use Magic Device",
+]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Decipher Script", is_type = false, min_ranks = 10 },
+    { name = "Disable Device", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 10 },
+    { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 5 },
+  ], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+  { special_ability = { prefixes = ["Trapfinding"], min_count = 1 } },
+]
+page = 117
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies. Entry requires ability to cast at least one 3rd-level arcane divination spell." },
+  { level = 1, anchor = "bardic_knowledge", name = "Bardic Knowledge", summary = "Ex: Make Bardic Knowledge checks (1d20 + Loredelver level + Int mod; stacks with Bard/Lore levels)." },
+  { level = 1, anchor = "magical_insight", name = "Magical Insight (+5)", summary = "Ex: Gain a +5 insight bonus on Spellcraft checks made to determine the school of magic of magical auras." },
+  { level = 2, name = "Spellcasting", summary = "Advances spells per day and spells known in an existing arcane spellcasting class at levels 2 through 10 (9/10)." },
+  { level = 2, anchor = "detect_magic", name = "Detect Magic (At Will)", summary = "Sp: Use detect magic at will (CL = highest arcane caster level)." },
+  { level = 3, anchor = "evasion", name = "Evasion", summary = "Ex: Take no damage instead of half damage on a successful Reflex save (in light or no armor)." },
+  { level = 4, anchor = "spontaneous_knock", name = "Spontaneous Casting (Knock)", summary = "Su: Sacrifice any prepared arcane spell or arcane spell slot of 2nd level or higher to spontaneously cast knock." },
+  { level = 5, anchor = "fear_immunity", name = "Fear Immunity", summary = "Ex: Gain complete immunity to all magical and mundane fear effects." },
+  { level = 6, anchor = "spontaneous_arcane_eye", name = "Spontaneous Casting (Arcane Eye)", summary = "Su: Sacrifice any prepared arcane spell or arcane spell slot of 4th level or higher to spontaneously cast arcane eye." },
+  { level = 7, anchor = "trap_sense", name = "Trap Sense +2", summary = "Ex: Gain +2 bonus on Reflex saves to avoid traps and +2 dodge bonus to AC against trap attacks (stacks with other Trap Sense)." },
+  { level = 8, anchor = "improved_evasion", name = "Improved Evasion", summary = "Ex: Take no damage on a successful Reflex save and only half damage on a failed Reflex save." },
+  { level = 9, anchor = "greater_arcane_sight", name = "Greater Arcane Sight (At Will)", summary = "Sp: Use greater arcane sight at will (CL = highest arcane caster level)." },
+  { level = 10, anchor = "spontaneous_greater_dispel", name = "Spontaneous Casting (Greater Dispel Magic)", summary = "Su: Sacrifice any prepared arcane spell or arcane spell slot of 6th level or higher to spontaneously cast greater dispel magic." },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+  { level = 10, scope = "arcane" },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Magical Insight", values = { spellcraft_aura_bonus = "5" }, classification = { kind = "extraordinary", source = "Races of Destiny p.118" } },
+  { at_level = 7, name = "Trap Sense", values = { bonus = "2" }, classification = { kind = "extraordinary", source = "Races of Destiny p.119" } },
+]
+
+# ------------------------------------------------------------------------------
+# 3. Menacing Brute (pp. 122–125)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Menacing Brute"
+name = "Menacing Brute"
+zh_name = "威吓暴徒"
+description = "5-level full-BAB d10 nongood Half-Orc enforcer prestige class turning streetwise dread into Demoralizing Stare, Resourceful Search scavenging, Sneak Attack +1d6, Ruthless Cut damage against shaken foes, and AoE Making an Example panic on kills."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Craft",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Profession",
+  "Search",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 5 } },
+  { race_matches = { specs = [{ kind = "name", value = "Half-Orc" }, { kind = "subtype", value = "Orc" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 2 },
+    { name = "Search", is_type = false, min_ranks = 2 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+page = 122
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "demoralizing_stare", name = "Demoralizing Stare", summary = "Ex: Demoralize an opponent via Intimidate as a move action (instead of a standard action) within 30 ft., and shaken duration lasts 1 + Cha mod rounds (min 1)." },
+  { level = 2, anchor = "resourceful_search", name = "Resourceful Search", summary = "Ex: Spend 1 hour scavenging urban alleys, ruins, or refuse (Search check) to locate mundane items worth up to (Search check - 10) gp (usable 1/week per community)." },
+  { level = 3, anchor = "sneak_attack", name = "Sneak Attack +1d6", summary = "Ex: Deal +1d6 sneak attack damage when flanking or when foe is denied Dex bonus to AC (stacks with other Sneak Attack sources)." },
+  { level = 4, anchor = "ruthless_cut", name = "Ruthless Cut", summary = "Ex: Deal +2d6 bonus melee damage against any opponent currently shaken, frightened, or panicked." },
+  { level = 5, anchor = "making_an_example", name = "Making an Example", summary = "Ex: Whenever your melee attack drops an enemy to 0 or fewer HP, attempt a free-action Intimidate check to demoralize all enemies within 30 ft. who can see you." },
+]
+
+# ------------------------------------------------------------------------------
+# 4. Outcast Champion (pp. 126–129)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Outcast Champion"
+name = "Outcast Champion"
+zh_name = "流放勇士"
+description = "5-level full-BAB d10 defender of marginalized peoples (Half-Elf, Half-Orc, or Half-Ogre) projecting Aura of Confidence, retaliating via Avenging Strike, fighting on at low HP with Desperate Fury, sharing Teamwork bonuses, and extending Share Desperate Fury to allies."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Listen",
+  "Profession",
+  "Ride",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Half-Elf" },
+    { kind = "name", value = "Half-Orc" },
+    { kind = "name", value = "Half-Ogre" },
+  ], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 8 },
+    { name = "Intimidate", is_type = false, min_ranks = 8 },
+  ], min_count = 2 } },
+]
+page = 126
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, and shields (except tower shields)." },
+  { level = 1, anchor = "aura_of_confidence", name = "Aura of Confidence", summary = "Su: Allies within 30 ft. (excluding yourself) gain a +2 morale bonus on Will saving throws (+4 against fear effects) while you are conscious." },
+  { level = 2, anchor = "avenging_strike", name = "Avenging Strike", summary = "Ex: Cha mod/day (min 1/day) free action before attacking a foe who damaged one of your allies since your last turn: add Cha bonus on the attack roll and +2 x Outcast Champion level on the damage roll." },
+  { level = 3, anchor = "desperate_fury", name = "Desperate Fury", summary = "Ex: 1/day when reduced below half max HP, enter a fury as a free action for 3 + Cha mod rounds, gaining +2 morale bonus on melee attack rolls, weapon damage rolls, and saves, plus +2 x class level temporary HP." },
+  { level = 4, anchor = "teamwork", name = "Teamwork", summary = "Ex: Whenever you use Aid Another to boost an ally's attack roll, AC, or skill check, grant a +4 bonus instead of +2; when flanking with an ally, both gain +3 on melee attacks instead of +2." },
+  { level = 5, anchor = "share_desperate_fury", name = "Share Desperate Fury", summary = "Su: Whenever you activate Desperate Fury (or when an ally within 30 ft. drops below half HP), extend the full benefits of Desperate Fury to all allies within 30 ft." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ------------------------------------------------------------------------------
+# 5. Scar Enforcer (pp. 130–135)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Scar Enforcer"
+name = "Scar Enforcer"
+zh_name = "疤痕执刑者"
+description = "10-level d8 nongood Half-Elf insurgent prestige class advancing 5/10 spellcasting while hunting humans and elves via Favored Enemy, Smite Enemy (1–3/day), Sneak Attack (+1d6 to +3d6), Disguise Self, Hide in Plain Sight, and Forgo Heritage."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Craft",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Tumble",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "TN", "CN", "LE", "NE", "CE"] } },
+  { total_bab = { min = 3 } },
+  { race_matches = { specs = [{ kind = "name", value = "Half-Elf" }], min_count = 1 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 8 },
+    { name = "Hide", is_type = false, min_ranks = 4 },
+    { name = "Move Silently", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+]
+page = 130
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "favored_enemy", name = "Favored Enemy (Humans and Elves)", summary = "Ex: Gain a +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and +2 bonus on weapon damage rolls against both Humanoids (human) and Humanoids (elf) (stacks with Ranger Favored Enemy)." },
+  { level = 2, name = "Spellcasting", summary = "Advances spells per day and spells known in an existing spellcasting class at even-numbered levels (2nd, 4th, 6th, 8th, 10th; 5/10)." },
+  { level = 2, anchor = "smite_enemy", name = "Smite Enemy 1/day", summary = "Su: 1/day (2/day at 5th, 3/day at 8th) melee attack against a human or elf adds Cha bonus to attack roll and +1 damage per Scar Enforcer level." },
+  { level = 3, anchor = "sneak_attack", name = "Sneak Attack +1d6", summary = "Ex: Deal +1d6 sneak attack damage (+2d6 at 6th, +3d6 at 9th; stacks with other Sneak Attack sources)." },
+  { level = 4, anchor = "disguise_self", name = "Disguise Self 3/day", summary = "Sp: Use disguise self up to 3/day (CL = class level) solely to assume the appearance of a human or an elf." },
+  { level = 5, name = "Smite Enemy 2/day", summary = "Use Smite Enemy up to 2/day." },
+  { level = 6, name = "Sneak Attack +2d6", summary = "Sneak Attack damage increases to +2d6." },
+  { level = 7, anchor = "hide_in_plain_sight", name = "Hide in Plain Sight", summary = "Ex: Use the Hide skill in any natural terrain or urban environment (choose or natural per Ranger) even while being observed." },
+  { level = 8, name = "Smite Enemy 3/day", summary = "Use Smite Enemy up to 3/day." },
+  { level = 9, name = "Sneak Attack +3d6", summary = "Sneak Attack damage reaches +3d6." },
+  { level = 10, anchor = "forgo_heritage", name = "Forgo Heritage", summary = "Ex: No longer count as an elf or human against harmful effects (such as human- or elf-bane weapons or race-targeted spells), while retaining eligibility for Scar Enforcer and previously taken feats." },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+
+# ------------------------------------------------------------------------------
+# 6. Shadow Sentinel (pp. 136–140)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Shadow Sentinel"
+name = "Shadow Sentinel"
+zh_name = "影卫"
+description = "10-level full-BAB d10 Illumian extraplanar vanguard wielding an enhancement-scaling Umbral Blade (+1 to +5) fueled by a daily Shadow Points pool (2 to 26) for Shadowstrike, Morphic Blade (type/material/alignment), Umbral Power, Shadow Drain, and Sentinel of the Citadel."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Craft",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Ride",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { race_matches = { specs = [{ kind = "name", value = "Illumian" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+page = 136
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies. Entry requires Weapon Focus with any slashing weapon and passing the Shadow Sentinels' combat examination." },
+  { level = 1, anchor = "shadow_points", name = "Shadow Points (2 pts)", summary = "Daily pool of Shadow Points (2, 3, 4, 6, 8, 11, 14, 18, 22, 26 at levels 1–10) spent to fuel Shadow Sentinel abilities." },
+  { level = 1, anchor = "umbral_blade", name = "Umbral Blade +1", summary = "Su: 24-hr ritual bonds a masterwork slashing weapon (with which you have Weapon Focus), granting it a +1 enhancement bonus while you wield it (+2 at 4th, +3 at 6th, +4 at 8th, +5 at 10th)." },
+  { level = 1, anchor = "morphic_blade_type", name = "Morphic Blade (Type)", summary = "Su: Spend 1 Shadow Point as a swift action to change your Umbral Blade's damage type to bludgeoning, piercing, or slashing for 1 minute." },
+  { level = 1, anchor = "shadowstrike", name = "Shadowstrike", summary = "Su: Spend 1 Shadow Point before an Umbral Blade melee attack to resolve that strike as a melee touch attack (ignoring armor, natural armor, and shield bonuses)." },
+  { level = 2, anchor = "elirhondas_elite", name = "Elirhondas Elite & Shadow Points (3 pts)", summary = "Ex: Gain Darkvision 60 ft. (or +30 ft. to existing Darkvision) and +2 racial bonus on Spot and Hide checks in shadowy illumination. Shadow Points: 3." },
+  { level = 3, anchor = "umbral_power", name = "Umbral Power (+1) & Shadow Points (4 pts)", summary = "Su: Spend 1 Shadow Point per +1 bonus (up to +1 at 3rd, +2 at 5th, +3 at 7th, +4 at 9th) as a swift action to imbue your Umbral Blade with special weapon properties (flaming, frost, keen, ghost touch, shock, etc.) for 1 minute. Shadow Points: 4." },
+  { level = 4, name = "Umbral Blade +2 & Shadow Points (6 pts)", summary = "Umbral Blade enhancement bonus increases to +2; Shadow Points rise to 6." },
+  { level = 5, anchor = "morphic_blade_material", name = "Morphic Blade (Material), Umbral Power (+2) & Shadow Points (8 pts)", summary = "Su: Spend 2 Shadow Points as a swift action so your Umbral Blade counts as adamantine, alchemical silver, or cold iron for overcoming DR for 1 minute; Umbral Power cap +2; Shadow Points: 8." },
+  { level = 6, name = "Umbral Blade +3 & Shadow Points (11 pts)", summary = "Umbral Blade enhancement bonus increases to +3; Shadow Points rise to 11." },
+  { level = 7, anchor = "shadow_drain", name = "Shadow Drain, Umbral Power (+3) & Shadow Points (14 pts)", summary = "Su: Spend 3 Shadow Points on a hit with your Umbral Blade to deal 1d6 Strength damage (Fort DC 10 + class level + Cha mod half) and gain 5 temporary HP for 1 min; Umbral Power cap +3; Shadow Points: 14." },
+  { level = 8, name = "Umbral Blade +4 & Shadow Points (18 pts)", summary = "Umbral Blade enhancement bonus increases to +4; Shadow Points rise to 18." },
+  { level = 9, anchor = "morphic_blade_alignment", name = "Morphic Blade (Alignment), Umbral Power (+4) & Shadow Points (22 pts)", summary = "Su: Spend 3 Shadow Points as a swift action so your Umbral Blade counts as chaotic, evil, good, or lawful (matching any non-opposed alignment) for overcoming DR for 1 minute; Umbral Power cap +4; Shadow Points: 22." },
+  { level = 10, anchor = "sentinel_of_the_citadel", name = "Umbral Blade +5, Sentinel of the Citadel & Shadow Points (26 pts)", summary = "Umbral Blade reaches +5; Shadow Points reach 26. Su Sentinel of the Citadel: use shadow walk 1/day (CL = character level) and gain immunity to energy drain and death effects while on the Plane of Shadow." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Shadow Points", values = { pool = "if(CLASSLEVEL==1,2,if(CLASSLEVEL==2,3,if(CLASSLEVEL==3,4,if(CLASSLEVEL==4,6,if(CLASSLEVEL==5,8,if(CLASSLEVEL==6,11,if(CLASSLEVEL==7,14,if(CLASSLEVEL==8,18,if(CLASSLEVEL==9,22,26)))))))))" }, classification = { kind = "supernatural", source = "Races of Destiny p.137" } },
+  { at_level = 1, name = "Umbral Blade", values = { enhancement_bonus = "1+floor(CLASSLEVEL/2)-(if(CLASSLEVEL==2,1,if(CLASSLEVEL==3,1,0)))" }, classification = { kind = "supernatural", source = "Races of Destiny p.138" } },
+]
+
+# ------------------------------------------------------------------------------
+# 7. Urban Soul (pp. 141–145)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Urban Soul"
+name = "Urban Soul"
+zh_name = "都市之魂"
+description = "10-level d8 civic avatar prestige class bonding to a metropolis via City Ramparts DR/AC, Urban Sustenance, Citybred Senses (+2 to +6), Meld into City, See the City, Urban Skill Mastery, Hear the City, Mob Violence, and inter-city Citywalk teleportation."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Craft",
+  "Diplomacy",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Perform",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spot",
+  "Tumble",
+  "Use Rope",
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Gather Information", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Architecture and Engineering)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Local)", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Urban Tracking" }], excluded = [], min_count = 1 } },
+]
+page = 141
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies. Entry requires 1 year of continuous residence in a chosen small city or larger settlement and an attunement ritual." },
+  { level = 1, anchor = "city_ramparts", name = "City Ramparts 1/day", summary = "Su: 1/day (2/day at 5th, 3/day at 9th) swift action while in any city grants DR (equal to half class level, min 2)/— and +2 sacred/profane/insight armor-like bonus to AC for 1 round/level." },
+  { level = 1, anchor = "urban_sustenance", name = "Urban Sustenance", summary = "Su: While within a small city or larger community, require no food or water and need only 2 hours of sleep per night." },
+  { level = 2, anchor = "citybred_senses", name = "Citybred Senses (+2)", summary = "Ex: While within a city, gain a +2 insight bonus (+4 at 6th, +6 at 10th) on Initiative, Listen, Search, Sense Motive, and Spot checks." },
+  { level = 3, anchor = "meld_into_city", name = "Meld into City", summary = "Sp: At will while in a city, merge into any worked stone, brick, wood, or plaster urban wall or street as meld into stone (CL = class level)." },
+  { level = 4, anchor = "see_the_city", name = "See the City", summary = "Su: Spend 1 full-round action inside your attuned city to project your visual senses to any public outdoor spot within that city (as clairaudience/clairvoyance [sight], CL = class level, 1 min/level)." },
+  { level = 5, name = "City Ramparts 2/day", summary = "Use City Ramparts up to 2/day." },
+  { level = 6, anchor = "urban_skill_mastery", name = "Citybred Senses (+4) & Urban Skill Mastery", summary = "Citybred Senses rises to +4. Ex Urban Skill Mastery: take 10 even under stress on Balance, Climb, Diplomacy, Gather Information, Hide, Jump, Knowledge (local), Move Silently, and Tumble checks while in a city." },
+  { level = 7, anchor = "hear_the_city", name = "Hear the City", summary = "Sp: 1/day while in a city, converse with streets, walls, and buildings as stone tell (CL = class level)." },
+  { level = 8, anchor = "mob_violence", name = "Mob Violence", summary = "Su: 1/day standard action in a city incites nearby bystanders into a fighting mob/crowd hazard attacking designated enemies for 1 round/level (Will DC 10 + class level + Cha mod resists)." },
+  { level = 9, name = "City Ramparts 3/day", summary = "Use City Ramparts up to 3/day." },
+  { level = 10, anchor = "citywalk", name = "Citybred Senses (+6) & Citywalk", summary = "Citybred Senses reaches +6. Sp Citywalk: 1/day step into an architectural archway/wall in one city and emerge instantly in any other city you have visited on the same plane (as transport via plants, CL = character level, bringing up to 1 willing Medium creature/3 levels)." },
+]

@@ -1,0 +1,188 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Playable PC Race (Chapter 6, pp. 139–141)
+# ==============================================================================
+
+[[races]]
+id = "Synad"
+name = "Synad"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic", "Synad"]
+favored_class = "Any"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Aberration (Psionic, Synad); speed 30 ft.; Darkvision 60 ft.; Naturally Psionic (+3 bonus PP at 1st level); Threefold Mind (Su: +2 bonus on Will saves); Oracle (Su: 1/day +2 insight bonus to one initiative check, attack roll, or saving throw; may declare after roll before outcome on attacks/saves); Collective (Su: free action, spend 1 PP for +2 bonus on one Knowledge or Psicraft check); Multitask (Su: 1/day spend 1 PP for 1 extra swift action usable for a purely mental action; may manifest a power only if normal round actions do not manifest a power); Favored Class: Any; Automatic Languages: Common, Synad; Bonus Languages: Any (except secret)."
+page = 139
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "complete_psionic", reason = "Synad Threefold Mind (+2 Will)" } } }, source = { source = "complete_psionic", reason = "Synad Threefold Mind" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Synad" }, source = { source = "complete_psionic", reason = "Synad automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+3 PP)" }, source = { source = "complete_psionic", reason = "Synad racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Threefold Mind (+2 Will)" }, source = { source = "complete_psionic", reason = "Synad racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Oracle (1/day +2 insight to initiative, attack, or save)" }, source = { source = "complete_psionic", reason = "Synad racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Collective (1 PP free action: +2 Knowledge or Psicraft)" }, source = { source = "complete_psionic", reason = "Synad racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Multitask (1/day 1 PP: extra mental swift action)" }, source = { source = "complete_psionic", reason = "Synad racial trait" } },
+]
+
+# ==============================================================================
+# Chapter 5 Non-Playable Creatures & Summoned Entities (pp. 129–136)
+# ==============================================================================
+
+[[races]]
+id = "Ectoplasmic Swarm"
+name = "Ectoplasmic Swarm"
+branch_axis = "base"
+size = "D"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Psionic", "Swarm"]
+ability_adjustments = { STR = -9, DEX = 8, INT = -10, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+summary = "Diminutive Construct (Psionic, Swarm); CR 4; 6d10 HD; speed 30 ft., climb 30 ft.; swarm attack 2d6 + distraction (Fort DC 13); construct & swarm traits, half damage from slashing/piercing; summoned via Ectoplasmic Swarm power or Crystalline Spider Bead."
+page = 129
+
+[[races]]
+id = "Arctine"
+name = "Arctine (Elemental Steward)"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Cold", "Extraplanar", "Psionic"]
+ability_adjustments = { STR = 0, DEX = 4, CON = 2, INT = -4, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+summary = "Small Elemental (Cold, Extraplanar, Psionic); CR 2; 3d8 HD; speed 30 ft.; slam + 1d4 cold; Cold subtype (immune to cold, +50% fire damage); psi-like abilities 3/day Energy Ray (cold) and Skate (ML 3rd); cold elemental steward summoned via Elemental Steward or acquired via Elemental Envoy."
+page = 131
+
+[[races]]
+id = "Emberling"
+name = "Emberling (Elemental Steward)"
+branch_axis = "base"
+size = "S"
+speed_feet = 40
+creature_type = "Elemental"
+subtypes = ["Extraplanar", "Fire", "Psionic"]
+ability_adjustments = { STR = 0, DEX = 6, CON = 0, INT = -4, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+summary = "Small Elemental (Extraplanar, Fire, Psionic); CR 2; 3d8 HD; speed 40 ft.; slam + 1d4 fire + burn (Reflex DC 11); Fire subtype (immune to fire, +50% cold damage); psi-like abilities 3/day Control Flames and Energy Ray (fire) (ML 3rd); fire elemental steward."
+page = 131
+
+[[races]]
+id = "Geodite"
+name = "Geodite (Elemental Steward)"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Earth", "Extraplanar", "Psionic"]
+ability_adjustments = { STR = 4, DEX = -2, CON = 4, INT = -4, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+summary = "Small Elemental (Earth, Extraplanar, Psionic); CR 2; 3d8 HD; speed 20 ft.; slam + 1d4 sonic; immunity to sonic; psi-like abilities 3/day Energy Ray (sonic) and Stomp (ML 3rd); sonic/earth elemental steward."
+page = 132
+
+[[races]]
+id = "Tempestan"
+name = "Tempestan (Elemental Steward)"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Elemental"
+subtypes = ["Air", "Extraplanar", "Psionic"]
+ability_adjustments = { STR = 0, DEX = 6, CON = 0, INT = -4, CHA = 0 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+summary = "Small Elemental (Air, Extraplanar, Psionic); CR 2; 3d8 HD; speed 20 ft., fly 40 ft. (perfect); slam + 1d4 electricity; immunity to electricity; psi-like abilities 3/day Control Air and Energy Ray (electricity) (ML 3rd); electricity/air elemental steward."
+page = 132
+
+[[races]]
+id = "Larval Flayer"
+name = "Larval Flayer"
+branch_axis = "base"
+size = "T"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = -4, DEX = 6, CON = 2, INT = -4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+summary = "Tiny Aberration (Psionic); CR 1; 2d8 HD; speed 20 ft., swim 20 ft.; 4 tentacles + attach + Brain Sap (1d2 Int drain/round while attached); Mind Blast (15-ft. cone, Will DC 12 or stunned 1d4 rounds); PR 12; summoned via Larval Flayers power."
+page = 133
+
+[[races]]
+id = "Shadow Eft"
+name = "Shadow Eft"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Psionic"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 6, INT = -2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["5/good or magic"]
+summary = "Large Outsider (Evil, Extraplanar, Psionic); CR 5; 6d8 HD; speed 40 ft.; 2 claws + bite + rend; Hide in Shadow (Su), Shadow Walk 1/day, Claws of Darkness 3/day; DR 5/good or magic; summoned via Shadow Eft power."
+page = 134
+
+[[races]]
+id = "Sibyllic Guardian"
+name = "Sibyllic Guardian"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful", "Psionic"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 8, INT = 6, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+summary = "Large Outsider (Archon, Extraplanar, Good, Lawful, Psionic); CR 10; 12d8 HD; speed 40 ft., fly 60 ft. (good); archon traits (Aura of Menace, Magic Circle against Evil, Teleport, Tongues), DR 10/evil, PR 22, innate Clairsentience/Psychokinesis psi-like abilities; called via Planar Champion."
+page = 135
+
+# ==============================================================================
+# Acquired Template (Chapter 5, pp. 136–138)
+# ==============================================================================
+
+[[templates]]
+id = "Spectral Savant"
+name = "Spectral Savant"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { DEX = 4, INT = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented", "Incorporeal", "Psionic"]
+vision = ["Darkvision (60 ft.)"]
+summary = "Acquired psionic undead template (requires living psionic manifester able to manifest 3rd-level powers + Psicraft 8 ranks; alignment becomes any evil); CR +2, LA +4; changes type to Undead (Incorporeal, Psionic) with d12 HD and +Cha deflection to AC; +4 Dex, +2 Int, +2 Wis, +4 Cha (no Con); incorporeal touch deals 1d6 cold + 1 negative level (+5 temp hp); Drain Power Points (drains PP from living psionic victims to fuel daily power manifestation, since spectral savant does not naturally regenerate PP by resting); +4 turn resistance; Rejuvenation (1d10 days)."
+page = 136
+requirements = [
+  { skill_ranks = { specs = [{ name = "Psicraft", is_type = false, min_ranks = 8 }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]

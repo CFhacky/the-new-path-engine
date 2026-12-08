@@ -1,0 +1,15 @@
+format = "gladius.book"
+id = "monster_manual_3"
+title = "Monster Manual III"
+zh_title = "怪物图鉴 III"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2005-03"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/monster_manual_3/_monster_manual_3.pcc"
+includes = [
+  "monsters_a_l.toml",
+  "monsters_m_z.toml",
+  "templates_and_extras.toml",
+]

@@ -1,0 +1,1131 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Magic of Incarnum — Chapter 4: Soulmelds (ALL 89 Soulmelds, pp. 54–94)
+# Pure [[soulmelds]] definitions (zero soulmelds in [[spells]]).
+# ==============================================================================
+
+[[soulmelds]]
+id = "Acrobat Boots"
+name = "Acrobat Boots"
+classes = ["Incarnate"]
+chakras = ["Feet"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 insight bonus on Balance, Escape Artist, Jump, and Tumble checks (does not grant untrained Tumble)."
+essentia_effect = "+2 insight bonus per invested essentia on Balance, Escape Artist, Jump, and Tumble checks."
+chakra_effects = { Feet = "Reduce falling damage by 1d6 per point of invested essentia." }
+page = 54
+
+[[soulmelds]]
+id = "Adamant Pauldrons"
+name = "Adamant Pauldrons"
+classes = ["Incarnate"]
+chakras = ["Shoulders"]
+saving_throw = "None"
+spell_resistance = false
+summary = "25% chance to negate extra damage from critical hits and sneak attacks."
+essentia_effect = "Gain DR E/(alignment opposed to your Incarnate cause: chaos, evil, good, or law)."
+chakra_effects = { Shoulders = "Fortification chance to negate critical hits and sneak attacks increases to 50%." }
+page = 54
+
+[[soulmelds]]
+id = "Airstep Sandals"
+name = "Airstep Sandals"
+classes = ["Incarnate"]
+chakras = ["Feet"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Once per round as a move action, fly up to 10 ft. (good maneuverability); must end solidly supported or fall."
+essentia_effect = "+10 ft. flight distance per point of invested essentia."
+chakra_effects = { Feet = "Flight maneuverability improves to perfect." }
+page = 55
+
+[[soulmelds]]
+id = "Ankheg Breastplate"
+name = "Ankheg Breastplate"
+classes = ["Totemist"]
+descriptors = ["Acid"]
+chakras = ["Throat", "Totem"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "+2 armor bonus to AC (counts as light armor with no max Dex limit, 0 ACP, and 0% ASF)."
+essentia_effect = "+1 armor bonus to AC per point of invested essentia."
+chakra_effects = { Throat = "1/minute 1 std spit a (5 + 5*E)-ft. line of acid dealing (2 + E)d6 acid damage (Reflex half).", Totem = "Gain 1d8 bite natural attack (primary or secondary) dealing +1d4*E bonus acid damage." }
+page = 56
+
+[[soulmelds]]
+id = "Apparition Ribbon"
+name = "Apparition Ribbon"
+classes = ["Incarnate"]
+chakras = ["Throat"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Reroll incorporeal miss chance once whenever a melee attack misses due to incorporeality."
+essentia_effect = "+2 insight bonus per invested essentia on damage rolls against incorporeal creatures."
+chakra_effects = { Throat = "1 std become incorporeal (including +max(1, Cha) deflection AC) for (1 + E) rounds, up to ML total rounds/day." }
+page = 57
+
+[[soulmelds]]
+id = "Arcane Focus"
+name = "Arcane Focus"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Throat"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Damaging arcane spells you cast deal +1 damage (applied once per affected target)."
+essentia_effect = "+1 additional spell damage per point of invested essentia."
+chakra_effects = { Throat = "Any single-target damaging arcane spell also forces a Fortitude save (soulmeld DC) or dazes the living target for 1 round." }
+page = 57
+
+[[soulmelds]]
+id = "Armguards of Disruption"
+name = "Armguards of Disruption"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Arms"]
+saving_throw = "None"
+spell_resistance = true
+summary = "1/round declared melee touch attack against an undead creature deals 1d6 positive-like disruption damage."
+essentia_effect = "+1d6 damage per invested essentia against undead."
+chakra_effects = { Arms = "+E insight bonus to AC and saving throws against attacks and abilities of undead." }
+page = 59
+
+[[soulmelds]]
+id = "Basilisk Mask"
+name = "Basilisk Mask"
+classes = ["Totemist"]
+chakras = ["Brow", "Totem"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Gain low-light vision."
+essentia_effect = "Gain darkvision 30 * E ft."
+chakra_effects = { Brow = "Gain the benefit of Blind-Fight.", Totem = "Full-round gaze (30 ft.) turns 1 creature that can see you to stone for 1 round (Fortitude negates)." }
+page = 59
+
+[[soulmelds]]
+id = "Beast Tamer Circlet"
+name = "Beast Tamer Circlet"
+classes = ["Totemist"]
+descriptors = ["Mind-Affecting"]
+chakras = ["Crown", "Totem"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "+2 insight bonus on Handle Animal and wild empathy checks."
+essentia_effect = "+2 additional insight bonus per invested essentia on Handle Animal and wild empathy checks."
+chakra_effects = { Crown = "Communicate as speak with animals (including Int 1–2 magical beasts) while E >= 1.", Totem = "1/minute use animal trance (Will negates, lasts Concentration)." }
+page = 60
+
+[[soulmelds]]
+id = "Behir Gorget"
+name = "Behir Gorget"
+classes = ["Totemist"]
+descriptors = ["Electricity"]
+chakras = ["Throat", "Totem"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "+4 bonus on checks to resist bull rush and trip attempts."
+essentia_effect = "Gain electricity resistance 5 * E."
+chakra_effects = { Throat = "1/minute 1 std breathe a (5 + 5*E)-ft. lightning line dealing (2 + E)d6 electricity damage (Reflex half).", Totem = "Gain 1d8 bite natural attack (primary or secondary) dealing +1d4*E electricity damage." }
+page = 60
+
+[[soulmelds]]
+id = "Blink Shirt"
+name = "Blink Shirt"
+classes = ["Totemist"]
+chakras = ["Heart", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "At will 1 std teleport self up to 10 ft. (as dimension door; ends your actions until next turn)."
+essentia_effect = "+10 ft. teleport distance per point of invested essentia."
+chakra_effects = { Heart = "At will 1 std activate or dismiss blink (CL = ML).", Totem = "Use Blink Shirt's dimension door teleport as a move action (still ends further actions that turn)." }
+page = 60
+
+[[soulmelds]]
+id = "Bloodtalons"
+name = "Bloodtalons"
+classes = ["Totemist"]
+chakras = ["Hands", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Fight without penalty while disabled (0 HP) or dying (-1 to -9 HP) without losing 1 HP/round or for strenuous actions (still die at -10 HP)."
+essentia_effect = "+2 bonus on Spot checks per point of invested essentia."
+chakra_effects = { Hands = "Gain Weapon Finesse with natural weapons.", Totem = "Gain 2 claw attacks (1d4 + Str, +E enhancement to hit) that inflict E bleed damage on living foes the following round." }
+page = 61
+
+[[soulmelds]]
+id = "Bloodwar Gauntlets"
+name = "Bloodwar Gauntlets"
+classes = ["Incarnate"]
+descriptors = ["Evil"]
+chakras = ["Arms", "Hands"]
+alignment_restrictions = ["NE"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "[Evil] +1 morale bonus on melee attack rolls."
+essentia_effect = "+1 morale bonus on melee damage rolls per point of invested essentia."
+chakra_effects = { Arms = "1 std unshape this soulmeld to unleash a 20-ft.-radius burst (excluding self) dealing 3d6 * E damage (Fortitude half).", Hands = "+4 bonus on melee critical confirmation rolls." }
+page = 61
+
+[[soulmelds]]
+id = "Bluesteel Bracers"
+name = "Bluesteel Bracers"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Arms"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 insight bonus on initiative checks."
+essentia_effect = "+E insight bonus on weapon damage rolls."
+chakra_effects = { Arms = "Allies within 30 ft. also gain the +2 insight bonus on initiative checks." }
+page = 62
+
+[[soulmelds]]
+id = "Brass Mane"
+name = "Brass Mane"
+classes = ["Totemist"]
+descriptors = ["Sonic"]
+chakras = ["Throat", "Totem"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "+4 competence bonus on Intimidate checks."
+essentia_effect = "+2 competence bonus per invested essentia on Intimidate checks."
+chakra_effects = { Throat = "1/minute 1 std roar: creatures (except dragonnes) within (10 + 10*E) ft. must pass a Will save or become fatigued.", Totem = "Gain 1d8 bite natural attack (primary or secondary) with +E enhancement bonus on attack and damage rolls." }
+page = 62
+
+[[soulmelds]]
+id = "Cerulean Sandals"
+name = "Cerulean Sandals"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Feet"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Continuous water walk."
+essentia_effect = "+5 * E ft. enhancement bonus to base land speed."
+chakra_effects = { Feet = "1 std teleport as dimension door up to 10 * ML total ft./shaping (in 10-ft. increments; unshapes when distance is exhausted)." }
+page = 63
+
+[[soulmelds]]
+id = "Crystal Helm"
+name = "Crystal Helm"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Force"]
+chakras = ["Crown"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 resistance bonus on Will saves against charm and compulsion effects."
+essentia_effect = "+E deflection bonus to AC."
+chakra_effects = { Crown = "Your melee attacks gain the [Force] descriptor, striking incorporeal creatures without miss chance." }
+page = 63
+
+[[soulmelds]]
+id = "Diadem of Purelight"
+name = "Diadem of Purelight"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Good", "Light"]
+chakras = ["Crown"]
+alignment_restrictions = ["LG", "NG", "CG"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Good, Light] Sheds bright light in a 20-ft. radius (shadowy to 40 ft.), granting +2 insight on Spot within the illuminated area; counts as spell level E vs darkness."
+essentia_effect = "+10 ft. bright illumination radius (+20 ft. shadowy) per invested essentia."
+chakra_effects = { Crown = "Negates all concealment less than total concealment within the radius of bright illumination." }
+page = 63
+
+[[soulmelds]]
+id = "Disenchanter Mask"
+name = "Disenchanter Mask"
+classes = ["Totemist"]
+chakras = ["Brow", "Totem"]
+saving_throw = "Will negates (object)"
+spell_resistance = false
+summary = "1 std (1/round) detect magic out to 10 ft."
+essentia_effect = "+10 ft. detect magic range per point of invested essentia."
+chakra_effects = { Brow = "Detect magic immediately reveals aura count, strength, and location as if concentrating for 3 rounds.", Totem = "1 std melee touch (1d20 + ML + E vs DC 11 + item CL/ML) suppresses 1 magic item or specified soulmeld for 10 minutes." }
+page = 63
+
+[[soulmelds]]
+id = "Displacer Mantle"
+name = "Displacer Mantle"
+classes = ["Totemist"]
+chakras = ["Shoulders", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 competence bonus on Hide checks."
+essentia_effect = "+2 competence bonus per invested essentia on Hide checks."
+chakra_effects = { Shoulders = "Continuous blur concealment (20% miss chance; pierced by true seeing, not see invisibility).", Totem = "Gain 2 tentacle attacks (1d4 + Str, +5 ft. own-turn reach, no AoOs, +E enhancement on damage rolls)." }
+page = 64
+
+[[soulmelds]]
+id = "Dissolving Spittle"
+name = "Dissolving Spittle"
+classes = ["Incarnate"]
+descriptors = ["Acid"]
+chakras = ["Throat"]
+saving_throw = "None"
+spell_resistance = false
+summary = "At will 1 std (provokes AoO) 30-ft. ranged touch attack dealing 1d6 acid damage."
+essentia_effect = "+1d6 acid damage per point of invested essentia."
+chakra_effects = { Throat = "Targets struck take the full acid damage again 1 round later." }
+page = 64
+
+[[soulmelds]]
+id = "Dread Carapace"
+name = "Dread Carapace"
+classes = ["Totemist"]
+descriptors = ["Fear", "Mind-Affecting"]
+chakras = ["Arms", "Feet", "Heart", "Totem"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "Take -1 penalty on natural weapon attack rolls to gain +2 damage on bite attacks and +1 damage on other natural attacks."
+essentia_effect = "Each invested essentia imposes an additional -1 natural attack penalty for +2 bite damage and +1 other natural weapon damage."
+chakra_effects = { Arms = "Doubles critical threat range of all your natural weapons (does not stack with keen/Improved Critical).", Feet = "1/minute free action gain +60 ft. enhancement bonus to land speed for 1 round.", Heart = "Gain spell resistance (5 + 4 * E).", Totem = "Charging forces visible enemies within 60 ft. to pass a Will save or be shaken for 1 round." }
+page = 65
+
+[[soulmelds]]
+id = "Enigma Helm"
+name = "Enigma Helm"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Crown"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Continuous nondetection (divination CL check DC 11 + ML)."
+essentia_effect = "+E enhancement bonus on Will saving throws."
+chakra_effects = { Crown = "Gain immunity to enchantment (charm) spells and effects." }
+page = 66
+
+[[soulmelds]]
+id = "Fearsome Mask"
+name = "Fearsome Mask"
+classes = ["Soulborn"]
+descriptors = ["Fear", "Mind-Affecting"]
+chakras = ["Brow"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "+2 insight bonus on Intimidate checks."
+essentia_effect = "+2 insight bonus per invested essentia on Intimidate checks."
+chakra_effects = { Brow = "30-ft. gaze attack renders enemies shaken for 1 minute (Will negates)." }
+page = 66
+
+[[soulmelds]]
+id = "Fellmist Robe"
+name = "Fellmist Robe"
+classes = ["Incarnate"]
+chakras = ["Soul"]
+saving_throw = "None"
+spell_resistance = false
+summary = "10% concealment miss chance against nonadjacent attackers (>5 ft. away; dispersed by 21+ mph wind)."
+essentia_effect = "+5% concealment miss chance per invested essentia (max 50%)."
+chakra_effects = { Soul = "Concealment also applies against adjacent attackers and resists winds up to 50 mph." }
+page = 66
+
+[[soulmelds]]
+id = "Flame Cincture"
+name = "Flame Cincture"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Fire"]
+chakras = ["Waist"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Gain fire resistance 10."
+essentia_effect = "+5 fire resistance per point of invested essentia."
+chakra_effects = { Waist = "Swift action on your next turn blasts 1 target within 60 ft. for fire damage equal to fire damage prevented last round (Reflex half)." }
+page = 67
+
+[[soulmelds]]
+id = "Frost Helm"
+name = "Frost Helm"
+classes = ["Totemist"]
+descriptors = ["Cold", "Mind-Affecting", "Sonic"]
+chakras = ["Crown", "Totem"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Endure -50 F to 90 F cold environments without Fortitude saves."
+essentia_effect = "Gain cold resistance 5 * E."
+chakra_effects = { Crown = "At will 1 std 30-ft. ranged touch cold ray dealing (1 + E)d6 cold damage.", Totem = "1 std sonic trill stuns up to (1 + E) foes within 20 ft. for 1d4 rounds (Will negates; 24-hr immunity after resisting/breaking)." }
+page = 67
+
+[[soulmelds]]
+id = "Girallon Arms"
+name = "Girallon Arms"
+classes = ["Totemist"]
+chakras = ["Arms", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 competence bonus on Climb checks and grapple checks."
+essentia_effect = "+2 competence bonus per invested essentia on Climb and grapple checks."
+chakra_effects = { Arms = "Hitting 1 foe with 2+ claw attacks rends for 2d4 + 1.5*Str (+2*E) bonus damage.", Totem = "Gain 4 claw attacks (1 primary 1d4 + Str, 3 secondary 1d4 + 0.5*Str at -5) with +E enhancement bonus on claw attack and damage rolls." }
+page = 68
+
+[[soulmelds]]
+id = "Gloves of the Poisoned Soul"
+name = "Gloves of the Poisoned Soul"
+classes = ["Soulborn"]
+descriptors = ["Evil"]
+chakras = ["Hands"]
+alignment_restrictions = ["LE", "CE"]
+saving_throw = "Fortitude negates"
+spell_resistance = false
+summary = "[Evil] 1 std melee touch poisons living target for 1 initial and 1 secondary Wisdom damage (Fortitude negates each; max 1/24 hrs per target)."
+essentia_effect = "+1 primary and +1 secondary Wisdom damage per invested essentia."
+chakra_effects = { Hands = "Poison also deals Strength damage equal to the Wisdom damage dealt (single save resists both)." }
+page = 68
+
+[[soulmelds]]
+id = "Gorgon Mask"
+name = "Gorgon Mask"
+classes = ["Totemist"]
+chakras = ["Throat", "Totem"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "+1 resistance bonus on Fortitude saves and +2 resistance bonus against bull rush, trip, overrun, and trample."
+essentia_effect = "+1 additional resistance bonus per invested essentia on Fortitude saves and stability checks."
+chakra_effects = { Throat = "1/day 1 std breathe petrifying gas on 1 adjacent foe (Fortitude negates, as flesh to stone).", Totem = "Full-round trample up to 2x speed dealing 1d8 + 1.5*Str bludgeoning (Medium; Reflex half if forgoing AoO)." }
+page = 68
+
+[[soulmelds]]
+id = "Great Raptor Mask"
+name = "Great Raptor Mask"
+classes = ["Totemist"]
+chakras = ["Brow", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 competence bonus on Spot checks."
+essentia_effect = "+2 competence bonus per invested essentia on Spot checks."
+chakra_effects = { Brow = "Gain superior low-light vision (see 4x human distance in shadowy illumination).", Totem = "Gain evasion." }
+page = 69
+
+[[soulmelds]]
+id = "Heart of Fire"
+name = "Heart of Fire"
+classes = ["Totemist"]
+descriptors = ["Fire"]
+chakras = ["Totem", "Waist"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+1 insight bonus on attack and damage rolls against creatures with the Cold subtype."
+essentia_effect = "+1 insight bonus per invested essentia on attack and damage rolls against [Cold] creatures."
+chakra_effects = { Totem = "Natural weapons and unarmed strikes deal +1d4 * E fire damage (and burn grappling foes each round).", Waist = "Creatures hitting you with unarmed/natural/melee attacks (or grappling you) take 1d6 * E fire damage." }
+page = 70
+
+[[soulmelds]]
+id = "Hunter's Circlet"
+name = "Hunter's Circlet"
+classes = ["Totemist"]
+chakras = ["Crown", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 insight bonus on Heal and Survival checks."
+essentia_effect = "+2 insight bonus per invested essentia on Heal and Survival checks."
+chakra_effects = { Crown = "Gain the Track feat.", Totem = "Gain scent (15-ft. base range) and +4 competence bonus on Survival checks to track by scent." }
+page = 70
+
+[[soulmelds]]
+id = "Illusion Veil"
+name = "Illusion Veil"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Brow"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+1 insight bonus to save DCs of your Illusion spells and spell-like abilities."
+essentia_effect = "Non-instantaneous Illusion spells and SLAs you cast last +E additional rounds."
+chakra_effects = { Brow = "Continuous see invisibility, plus +E insight bonus on Spot checks and saves against illusions." }
+page = 71
+
+[[soulmelds]]
+id = "Impulse Boots"
+name = "Impulse Boots"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Feet"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Gain uncanny dodge."
+essentia_effect = "+E enhancement bonus on Reflex saving throws."
+chakra_effects = { Feet = "Gain evasion." }
+page = 71
+
+[[soulmelds]]
+id = "Incarnate Avatar"
+name = "Incarnate Avatar"
+classes = ["Incarnate"]
+descriptors = ["Chaotic", "Evil", "Good", "Lawful"]
+chakras = ["Soul"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Aligned outer-planar avatar matching your Incarnate cause (provides benefits when essentia is invested)."
+essentia_effect = "Chaos: +E insight ranged attack; Evil: +2*E insight melee damage; Good: +E insight AC; Law: +E insight melee attack."
+chakra_effects = { Soul = "Chaos: +30 ft. enhancement land speed; Evil/Good: Fly 30 ft. (good); Law: immunity to daze, paralysis, petrification, stun, and slow." }
+page = 71
+
+[[soulmelds]]
+id = "Incarnate Weapon"
+name = "Incarnate Weapon"
+classes = ["Incarnate"]
+descriptors = ["Chaotic", "Evil", "Good", "Lawful"]
+chakras = ["Arms"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "Shapes an unsunderable auto-returning proficient aligned melee weapon: battleaxe (Chaotic), flail (Evil), warhammer (Good), or longsword (Lawful)."
+essentia_effect = "+E enhancement bonus on attack and damage rolls with your Incarnate Weapon."
+chakra_effects = { Arms = "1 move action charges the weapon; next hit against an opposed-alignment foe forces a Fortitude save or stuns for 1 round." }
+page = 72
+
+[[soulmelds]]
+id = "Keeneye Lenses"
+name = "Keeneye Lenses"
+classes = ["Incarnate"]
+chakras = ["Brow", "Soul"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 insight bonus on Spot checks."
+essentia_effect = "+2 insight bonus per invested essentia on Spot checks."
+chakra_effects = { Brow = "Continuous see invisibility.", Soul = "Continuous true seeing." }
+page = 73
+
+[[soulmelds]]
+id = "Kraken Mantle"
+name = "Kraken Mantle"
+classes = ["Totemist"]
+chakras = ["Arms", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+8 competence bonus on Swim checks, and swim at full speed (full-round) or half speed (move) on successful checks."
+essentia_effect = "+5 * E ft. effective base speed when swimming."
+chakra_effects = { Arms = "+E bonus on grapple checks and deal 1d8 + Str constrict bludgeoning damage on successful grapple checks.", Totem = "Continuous water breathing (breathe water and air equally)." }
+page = 73
+
+[[soulmelds]]
+id = "Krenshar Mask"
+name = "Krenshar Mask"
+classes = ["Totemist"]
+descriptors = ["Fear", "Mind-Affecting", "Sonic"]
+chakras = ["Brow", "Totem"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "+4 competence bonus on Jump and Move Silently checks."
+essentia_effect = "+2 competence bonus per invested essentia on Jump and Move Silently checks."
+chakra_effects = { Brow = "+(4 + 2*E) competence bonus on Intimidate checks.", Totem = "1 std 30-ft. shriek frightens 1 creature that can see you for 1 round (Will negates)." }
+page = 73
+
+[[soulmelds]]
+id = "Kruthik Claws"
+name = "Kruthik Claws"
+classes = ["Totemist"]
+descriptors = ["Acid"]
+chakras = ["Hands", "Shoulders", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 competence bonus on Hide and Move Silently checks."
+essentia_effect = "+2 competence bonus per invested essentia on Hide and Move Silently checks."
+chakra_effects = { Hands = "Gain Weapon Finesse with natural weapons.", Shoulders = "Gain acid resistance (10 + 5*E).", Totem = "Gain 2 claw natural attacks (1d6 + Str) dealing +1d4 * E bonus acid damage." }
+page = 74
+
+[[soulmelds]]
+id = "Lamia Belt"
+name = "Lamia Belt"
+classes = ["Totemist"]
+descriptors = ["Evil"]
+chakras = ["Totem", "Waist"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Evil] +4 competence bonus on Bluff and Hide checks."
+essentia_effect = "+2 competence bonus per invested essentia on Bluff and Hide checks."
+chakra_effects = { Totem = "Gain 2 secondary leonine claw attacks (1d4 + 0.5*Str at -5).", Waist = "+10 ft. enhancement bonus to land speed and gain Spring Attack." }
+page = 74
+
+[[soulmelds]]
+id = "Lammasu Mantle"
+name = "Lammasu Mantle"
+classes = ["Incarnate", "Totemist"]
+descriptors = ["Fire", "Good"]
+chakras = ["Arms", "Shoulders", "Totem"]
+alignment_restrictions = ["LG", "NG", "CG"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "[Good] +2 deflection bonus to AC against attacks and effects of evil creatures."
+essentia_effect = "+E resistance bonus on saving throws against spells and effects of evil creatures."
+chakra_effects = { Arms = "Extend the deflection AC and resistance save bonuses to all allies within 10 ft.", Shoulders = "Non-good summoned creatures cannot approach within 10 ft. (as magic circle against evil).", Totem = "1 std breathe a 15-ft. cone of fire dealing (1 + E)d4 fire damage (Reflex half)." }
+page = 75
+
+[[soulmelds]]
+id = "Landshark Boots"
+name = "Landshark Boots"
+classes = ["Totemist"]
+chakras = ["Feet", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 competence bonus on Jump checks."
+essentia_effect = "+2 competence bonus per invested essentia on Jump checks."
+chakra_effects = { Feet = "1 move action while grounded senses count and direction of grounded creatures within (10 + 5*E) ft.", Totem = "Gain 2 hand claws (1d6 + Str, +E hit/dmg, no shield); after a 5-ft. high jump, attack 1 foe with all 4 claws as a standard action." }
+page = 75
+
+[[soulmelds]]
+id = "Lifebond Vestments"
+name = "Lifebond Vestments"
+classes = ["Incarnate"]
+chakras = ["Arms", "Heart"]
+saving_throw = "Will half (harmless)"
+spell_resistance = true
+summary = "1 std touch heals a living creature up to ML HP (max 1/hour per recipient); you take ceil(healed / 2) damage."
+essentia_effect = "+5 maximum HP healed per use per point of invested essentia (cap = ML + 5*E)."
+chakra_effects = { Arms = "Bestow healing at up to 30-ft. range instead of touch.", Heart = "Removes the 1/hour per-recipient cooldown, allowing at-will healing." }
+page = 76
+
+[[soulmelds]]
+id = "Lightning Gauntlets"
+name = "Lightning Gauntlets"
+classes = ["Incarnate"]
+descriptors = ["Electricity"]
+chakras = ["Hands"]
+saving_throw = "None"
+spell_resistance = true
+summary = "At will 1 std melee touch attack dealing 1d6 electricity damage."
+essentia_effect = "+1d6 electricity damage per point of invested essentia."
+chakra_effects = { Hands = "1/round add the (1 + E)d6 electricity damage to 1 declared melee weapon, unarmed, or hand natural attack." }
+page = 76
+
+[[soulmelds]]
+id = "Lucky Dice"
+name = "Lucky Dice"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Chaotic"]
+chakras = ["Hands"]
+alignment_restrictions = ["CG", "CN", "CE"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Chaotic] Swift action grant +1 luck bonus for 1 round to 1 chosen category (attack & damage, saves, or skill & ability checks), or all 3 on a 7 when rolling 2d6."
+essentia_effect = "+1 round luck bonus duration per point of invested essentia."
+chakra_effects = { Hands = "Extend your Lucky Dice bonus to all allies within 30 ft." }
+page = 77
+
+[[soulmelds]]
+id = "Mage's Spectacles"
+name = "Mage's Spectacles"
+classes = ["Incarnate"]
+chakras = ["Brow"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 insight bonus on Decipher Script, Spellcraft, and Use Magic Device checks, and use all three skills untrained."
+essentia_effect = "+2 insight bonus per invested essentia on Decipher Script, Spellcraft, and Use Magic Device."
+chakra_effects = { Brow = "Continuous read magic." }
+page = 77
+
+[[soulmelds]]
+id = "Manticore Belt"
+name = "Manticore Belt"
+classes = ["Totemist"]
+chakras = ["Totem", "Waist"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 enhancement bonus on Jump and Spot checks."
+essentia_effect = "+2 enhancement bonus per invested essentia on Jump and Spot checks."
+chakra_effects = { Totem = "1 std volley of E tail spikes (30-ft. increment, max 150 ft., full BAB, targets within 30 ft.), each dealing 1d6 + 0.5*Str piercing damage.", Waist = "Fly 10 * E ft. (clumsy maneuverability) and gain Flyby Attack." }
+page = 77
+
+[[soulmelds]]
+id = "Mantle of Flame"
+name = "Mantle of Flame"
+classes = ["Incarnate"]
+descriptors = ["Fire"]
+chakras = ["Shoulders"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Creatures hitting you with unarmed, natural, or non-reach handheld melee attacks take 1d6 fire damage; sheds shadowy illumination in your space."
+essentia_effect = "+1d6 fire backlash damage per point of invested essentia."
+chakra_effects = { Shoulders = "1 std flare deals (1 + E)d6 fire damage to all adjacent creatures (Reflex half)." }
+page = 78
+
+[[soulmelds]]
+id = "Mauling Gauntlets"
+name = "Mauling Gauntlets"
+classes = ["Soulborn"]
+chakras = ["Arms", "Hands"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 morale bonus on Strength checks (such as bull rush, trip, and breaking objects, excluding Str skills)."
+essentia_effect = "+2 morale bonus per invested essentia on Strength checks."
+chakra_effects = { Arms = "Doubles critical threat range of wielded melee weapons (does not stack with keen/Improved Critical).", Hands = "+(2 + 2*E) morale bonus on unarmed strike damage rolls." }
+page = 78
+
+[[soulmelds]]
+id = "Necrocarnum Circlet"
+name = "Necrocarnum Circlet"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Evil", "Necrocarnum"]
+chakras = ["Crown"]
+alignment_restrictions = ["LE", "NE", "CE"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Evil, Necrocarnum] Unerringly detect presence and location of undead within 30 ft. (as undead-only blindsight)."
+essentia_effect = "Undead within 30 ft. gain +E turn resistance (+2*E if animated by you)."
+chakra_effects = { Crown = "Full-round action (provokes AoO) animates 1 corpse within 30 ft. (HD <= ML) as a controlled necrocarnum zombie (+E essentia; take unhealable damage = zombie HD while active)." }
+page = 78
+
+[[soulmelds]]
+id = "Necrocarnum Mantle"
+name = "Necrocarnum Mantle"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Evil", "Necrocarnum"]
+chakras = ["Throat"]
+alignment_restrictions = ["LE", "NE", "CE"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Evil, Necrocarnum] Gain immunity to disease."
+essentia_effect = "+E profane bonus on saving throws against mind-affecting effects."
+chakra_effects = { Throat = "Gain immunity to poison." }
+page = 79
+
+[[soulmelds]]
+id = "Necrocarnum Shroud"
+name = "Necrocarnum Shroud"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Evil", "Fear", "Mind-Affecting", "Necrocarnum"]
+chakras = ["Soul", "Waist"]
+alignment_restrictions = ["LE", "NE", "CE"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "[Evil, Necrocarnum] Gain +1 profane bonus on attack and damage rolls for 1 round when an adjacent living creature takes damage (or for HD rounds if it dies)."
+essentia_effect = "Expands the life-draining trigger field radius to (5 + 5*E) ft."
+chakra_effects = { Soul = "1 std melee touch bestows 1d4 negative levels on a living foe (Fortitude half), granting +1 temp essentia (1 rd) and +5 temp HP (1 hr) per negative level bestowed.", Waist = "Creatures in your (5 + 5*E)-ft. field at start of your turn must pass a Will save or be shaken for 1 round." }
+page = 79
+
+[[soulmelds]]
+id = "Necrocarnum Touch"
+name = "Necrocarnum Touch"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Evil", "Necrocarnum"]
+chakras = ["Arms"]
+alignment_restrictions = ["LE", "NE", "CE"]
+saving_throw = "Fortitude half"
+spell_resistance = true
+summary = "[Evil, Necrocarnum] +4 profane bonus on Sleight of Hand checks (usable untrained) and Bluff checks to feint in combat."
+essentia_effect = "1 std melee touch attack against a living creature deals 1d8 * E necrocarnum damage (Fortitude half)."
+chakra_effects = { Arms = "Deliver the 1d8 * E necrocarnum attack as a 30-ft. ranged touch ray (Fortitude half)." }
+page = 80
+
+[[soulmelds]]
+id = "Necrocarnum Vestments"
+name = "Necrocarnum Vestments"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Cold", "Evil", "Necrocarnum"]
+chakras = ["Heart", "Waist"]
+alignment_restrictions = ["LE", "NE", "CE"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "[Evil, Necrocarnum] Gain cold resistance 5."
+essentia_effect = "+3 bonus HP (non-temporary) per point of invested essentia."
+chakra_effects = { Heart = "Gain immunity to stunning and death effects.", Waist = "Living creatures adjacent to you at the end of your turn take 1d6 cold damage (Fortitude negates)." }
+page = 80
+
+[[soulmelds]]
+id = "Necrocarnum Weapon"
+name = "Necrocarnum Weapon"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Evil", "Necrocarnum"]
+chakras = ["Hands"]
+alignment_restrictions = ["LE", "NE", "CE"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Evil, Necrocarnum] Chosen melee weapon bypasses damage reduction as evil-aligned while you wield it."
+essentia_effect = "+E profane bonus on damage rolls and critical confirmation rolls against living creatures."
+chakra_effects = { Hands = "Scoring a critical hit (or coup de grace) against a living foe grants E temporary essentia for 10 rounds (non-stacking)." }
+page = 81
+
+[[soulmelds]]
+id = "Pauldrons of Health"
+name = "Pauldrons of Health"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Shoulders"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Gain immunity to disease, sickened, and nauseated."
+essentia_effect = "+E enhancement bonus on Fortitude saving throws."
+chakra_effects = { Shoulders = "Gain immunity to energy drain." }
+page = 81
+
+[[soulmelds]]
+id = "Pegasus Cloak"
+name = "Pegasus Cloak"
+classes = ["Totemist"]
+descriptors = ["Good"]
+chakras = ["Shoulders", "Totem"]
+alignment_restrictions = ["LG", "NG", "CG"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Good] Continuous feather fall and +2 enhancement bonus on Jump checks."
+essentia_effect = "+2 enhancement bonus per invested essentia on Jump checks."
+chakra_effects = { Shoulders = "Gain continuous fly speed of 10 * E ft. (average maneuverability).", Totem = "Fly up to 10 * E ft. (average) as a move action, starting and ending on a solid surface." }
+page = 81
+
+[[soulmelds]]
+id = "Phase Cloak"
+name = "Phase Cloak"
+classes = ["Totemist"]
+chakras = ["Shoulders", "Totem"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "+4 competence bonus on Climb checks, take 10 on Climb even when rushed/threatened, and retain Dex bonus to AC while climbing."
+essentia_effect = "+2 competence bonus per invested essentia on Climb checks."
+chakra_effects = { Shoulders = "Become ethereal during any move action of 5+ ft. (returning to Material Plane at the end of each move).", Totem = "Gain 1d4 bite natural attack (primary or secondary, +E enhancement to hit) with 1d3 Con initial poison (Fortitude negates)." }
+page = 82
+
+[[soulmelds]]
+id = "Phoenix Belt"
+name = "Phoenix Belt"
+classes = ["Totemist"]
+descriptors = ["Fire", "Good"]
+chakras = ["Totem", "Waist"]
+alignment_restrictions = ["LG", "NG", "CG"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "[Good] Endure hot environments up to 140 F without Fortitude saves."
+essentia_effect = "Gain fire resistance 5 * E."
+chakra_effects = { Totem = "1 std ring of fire deals 1d6 * E fire damage to all adjacent creatures (Reflex half).", Waist = "Whenever your fire resistance negates fire damage, gain fast healing 1 for 1 round per point of fire damage negated (non-stacking)." }
+page = 82
+
+[[soulmelds]]
+id = "Planar Chasuble"
+name = "Planar Chasuble"
+classes = ["Incarnate"]
+descriptors = ["Chaotic", "Evil", "Good", "Lawful"]
+chakras = ["Brow", "Soul"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Count as native on outer planes matching your alignment, and gain energy resistance 10: electricity (Chaotic), acid (Evil), cold (Good), or fire (Lawful)."
+essentia_effect = "+5 energy resistance to the alignment-keyed energy type per invested essentia."
+chakra_effects = { Brow = "Increases the bonus granted by your Incarnum Radiance by +1 step.", Soul = "1/week open a planar travel gate (as gate) to an outer plane matching your alignment." }
+page = 83
+
+[[soulmelds]]
+id = "Planar Ward"
+name = "Planar Ward"
+classes = ["Incarnate"]
+chakras = ["Throat"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Suppresses mental control (charm/compulsion) and blocks new possession attempts against you."
+essentia_effect = "+E morale bonus on saves against supernatural and spell-like abilities of extraplanar creatures."
+chakra_effects = { Throat = "Extraplanar creatures hitting you must make a Will save (DC + ML; attacker adds its HD to save) or be banished to their home plane (24-hr immunity on save)." }
+page = 83
+
+[[soulmelds]]
+id = "Rageclaws"
+name = "Rageclaws"
+classes = ["Totemist"]
+chakras = ["Hands", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Fight without penalty at 0 HP and -1 to -9 HP without losing 1 HP/round or for strenuous actions (die at -10 HP)."
+essentia_effect = "Lowers your death threshold by -3 HP per invested essentia (die at -(10 + 3*E) HP)."
+chakra_effects = { Hands = "While below 0 HP, gain +2 morale bonus on melee attack rolls, melee damage rolls, and Fortitude saves.", Totem = "Gain 2 claw natural attacks (1d6 + Str, +E enhancement hit/dmg) usable in a grapple with no -4 penalty." }
+page = 83
+
+[[soulmelds]]
+id = "Riding Bracers"
+name = "Riding Bracers"
+classes = ["Incarnate"]
+chakras = ["Arms"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 insight bonus on Handle Animal and Ride checks."
+essentia_effect = "+2 insight bonus per invested essentia on Handle Animal and Ride checks."
+chakra_effects = { Arms = "While mounted, gain +2 insight bonus on melee damage rolls and +2 dodge bonus to AC." }
+page = 84
+
+[[soulmelds]]
+id = "Sailor's Bracers"
+name = "Sailor's Bracers"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Arms"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 insight bonus on Swim, Profession (Sailor), and Use Rope checks, and make Profession (Sailor) checks untrained."
+essentia_effect = "+2 insight bonus per invested essentia on Swim, Profession (Sailor), and Use Rope."
+chakra_effects = { Arms = "Swim at full speed (full-round) or half speed (move) and ignore underwater attack penalties (as freedom of movement for underwater combat)." }
+page = 84
+
+[[soulmelds]]
+id = "Shadow Mantle"
+name = "Shadow Mantle"
+classes = ["Totemist"]
+descriptors = ["Darkness"]
+chakras = ["Shoulders", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 competence bonus on Listen checks."
+essentia_effect = "+2 competence bonus per invested essentia on Listen checks."
+chakra_effects = { Shoulders = "Swift action project a (5 * E)-ft.-radius globe of magical darkness and gain blindsight out to (5 * E) ft. (suppressed in magical silence).", Totem = "Gain +(4 + 2*E) competence bonus on Hide checks." }
+page = 85
+
+[[soulmelds]]
+id = "Shedu Crown"
+name = "Shedu Crown"
+classes = ["Totemist"]
+descriptors = ["Good", "Mind-Affecting"]
+chakras = ["Crown", "Heart", "Totem"]
+alignment_restrictions = ["LG", "NG", "CG"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "[Good] Immune to being pushed back by bull rush attempts (including telekinetic/spell bull rushes)."
+essentia_effect = "+E competence bonus on saving throws against mind-affecting spells and effects."
+chakra_effects = { Crown = "Gain telepathy out to 100 ft. with any creature that has a language.", Heart = "1 std shift to Ethereal Plane (free action return) for up to ML total rounds/day (as ethereal jaunt).", Totem = "Full-round trample up to 2x speed dealing 1d8 + 1.5*Str bludgeoning (Medium; Reflex half if forgoing AoO)." }
+page = 85
+
+[[soulmelds]]
+id = "Sighting Gloves"
+name = "Sighting Gloves"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Hands"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+1 insight bonus on ranged weapon damage rolls."
+essentia_effect = "+1 insight bonus per invested essentia on ranged weapon damage rolls."
+chakra_effects = { Hands = "Gain Precise Shot (fire or throw into melee without the -4 penalty)." }
+page = 86
+
+[[soulmelds]]
+id = "Silvertongue Mask"
+name = "Silvertongue Mask"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Language-Dependent", "Mind-Affecting"]
+chakras = ["Brow", "Throat"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "+2 insight bonus on Bluff and Diplomacy checks."
+essentia_effect = "+2 insight bonus per invested essentia on Bluff and Diplomacy checks."
+chakra_effects = { Brow = "Gain +(2 + 2*E) insight bonus on Sense Motive checks.", Throat = "1 std use suggestion (Will negates; each target may be targeted at most once per 24 hours)." }
+page = 86
+
+[[soulmelds]]
+id = "Soulspark Familiar"
+name = "Soulspark Familiar"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Brow", "Crown", "Throat"]
+saving_throw = "None"
+spell_resistance = false
+essentia_capacity_note = "All invested essentia applies to 1 chosen mode: Align Attack (aligned DR + [E-1] dmg vs opposed), Attack (+E hit/dmg), Deflection (+E AC), Healing (1x/2x/3x/4x E fast healing by tier), or Saves (+E saves)."
+summary = "Shapes a least soulspark companion within 10 ft. and grants you Alertness while active (unshapes if reduced to 0 HP)."
+essentia_effect = "Boosts your soulspark familiar's chosen mode (Align Attack, +E hit/dmg, +E deflection AC, tier*E fast healing, or +E resistance saves)."
+chakra_effects = { Brow = "Upgrades companion to a standard soulspark (6 HD).", Crown = "Upgrades companion to a lesser soulspark (4 HD).", Throat = "Upgrades companion to a greater soulspark (8 HD)." }
+page = 86
+
+[[soulmelds]]
+id = "Soulspeaker Circlet"
+name = "Soulspeaker Circlet"
+classes = ["Soulborn"]
+descriptors = ["Mind-Affecting"]
+chakras = ["Crown", "Throat"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Understand the spoken form of 1 language chosen when shaped."
+essentia_effect = "Understand +1 additional spoken language per point of invested essentia."
+chakra_effects = { Crown = "Speak (as well as understand) all languages granted by your Soulspeaker Circlet.", Throat = "Gain telepathy out to 20 * E ft. with any creature that has a language." }
+page = 87
+
+[[soulmelds]]
+id = "Spellward Shirt"
+name = "Spellward Shirt"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Heart"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Gain spell resistance 5."
+essentia_effect = "+4 spell resistance per point of invested essentia (SR = 5 + 4*E)."
+chakra_effects = { Heart = "Choose 4 spells of 6th level or lower when shaped; gain spell immunity against those 4 spells." }
+page = 88
+
+[[soulmelds]]
+id = "Sphinx Claws"
+name = "Sphinx Claws"
+classes = ["Totemist"]
+chakras = ["Hands", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+1 competence bonus on Strength checks and Strength-based skill checks."
+essentia_effect = "+1 competence bonus per invested essentia on Strength checks and Strength-based skill checks."
+chakra_effects = { Hands = "Pounce with natural weapons: make a full attack using only natural weapons at the end of a charge.", Totem = "Gain 2 claw natural attacks (1d8 + Str) with +E enhancement bonus on attack and damage rolls." }
+page = 88
+
+[[soulmelds]]
+id = "Strongheart Vest"
+name = "Strongheart Vest"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Heart", "Waist"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Reduce any ability damage you take by 1 point (to a minimum of 0)."
+essentia_effect = "Reduce ability damage taken by an additional 1 point per invested essentia (reduces by 1 + E)."
+chakra_effects = { Heart = "Gain immunity to energy drain and death effects.", Waist = "Also reduces ability drain by (1 + E) points." }
+page = 89
+
+[[soulmelds]]
+id = "Theft Gloves"
+name = "Theft Gloves"
+classes = ["Incarnate"]
+chakras = ["Hands"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 insight bonus on Disable Device, Open Lock, and Sleight of Hand checks, and use all three skills untrained."
+essentia_effect = "+2 insight bonus per invested essentia on Disable Device, Open Lock, and Sleight of Hand."
+chakra_effects = { Hands = "Gain Trapfinding (locate DC > 20 traps with Search and disarm magic traps with Disable Device)." }
+page = 89
+
+[[soulmelds]]
+id = "Therapeutic Mantle"
+name = "Therapeutic Mantle"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Shoulders"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Spells and effects that heal your HP cure +spell level additional HP on you."
+essentia_effect = "+2 additional HP healed on you per point of invested essentia."
+chakra_effects = { Shoulders = "+E insight bonus to your caster level when casting Conjuration (Healing) spells." }
+page = 89
+
+[[soulmelds]]
+id = "Threefold Mask of the Chimera"
+name = "Threefold Mask of the Chimera"
+classes = ["Totemist"]
+chakras = ["Crown", "Soul", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "You cannot be flanked."
+essentia_effect = "+E competence bonus on Search and Spot checks."
+chakra_effects = { Crown = "Take 1 extra move action at end of turn, incurring -(5 - E, min 0) hit/AC and restricting next turn to 1 move or standard action.", Soul = "Take 1 extra standard action at end of turn, incurring -(5 - E, min 0) hit/AC and forfeiting actions on your next turn.", Totem = "Gain 3 primary natural attacks on a full attack: dragon bite (1d8 + Str), lion bite (1d6 + Str), and goat gore (1d6 + Str) (or 1 secondary at -5)." }
+page = 89
+
+[[soulmelds]]
+id = "Thunderstep Boots"
+name = "Thunderstep Boots"
+classes = ["Soulborn"]
+descriptors = ["Sonic"]
+chakras = ["Feet"]
+saving_throw = "See text"
+spell_resistance = true
+summary = "Melee attacks made at the end of a charge deal +1d4 sonic damage."
+essentia_effect = "+1d4 sonic charge damage per point of invested essentia."
+chakra_effects = { Feet = "Creatures taking sonic damage from Thunderstep Boots must pass a Fortitude save or be stunned for 1 round." }
+page = 90
+
+[[soulmelds]]
+id = "Totem Avatar"
+name = "Totem Avatar"
+classes = ["Totemist"]
+chakras = ["Arms", "Feet", "Heart", "Shoulders", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Gain +ML non-temporary bonus hit points."
+essentia_effect = "+E enhancement bonus to your natural armor."
+chakra_effects = { Arms = "Gain Improved Grapple.", Feet = "+4 stability bonus vs bull rush/overrun/trip and count as +1 size category (+4) to resist bull rush, grapple, overrun, and trip.", Heart = "Gain DR (5 + E)/magic.", Shoulders = "Your natural weapons deal damage as if you were 1 size category larger.", Totem = "+E morale bonus on damage rolls with natural weapons." }
+page = 90
+
+[[soulmelds]]
+id = "Truthseeker Goggles"
+name = "Truthseeker Goggles"
+classes = ["Incarnate", "Soulborn"]
+chakras = ["Brow"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 insight bonus on Gather Information, Search, and Sense Motive checks."
+essentia_effect = "+2 insight bonus per invested essentia on Gather Information, Search, and Sense Motive."
+chakra_effects = { Brow = "Gain darkvision out to 60 ft." }
+page = 91
+
+[[soulmelds]]
+id = "Unicorn Horn"
+name = "Unicorn Horn"
+classes = ["Totemist"]
+descriptors = ["Good"]
+chakras = ["Brow", "Totem"]
+alignment_restrictions = ["LG", "NG", "CG"]
+saving_throw = "None"
+spell_resistance = false
+summary = "[Good] +2 competence bonus on wild empathy and Move Silently checks."
+essentia_effect = "+2 competence bonus per invested essentia on wild empathy and Move Silently checks."
+chakra_effects = { Brow = "1 std (1/round) detect evil.", Totem = "Gain 1d6 gore natural attack with +E enhancement hit/dmg (+1d6 extra damage vs undead)." }
+page = 91
+
+[[soulmelds]]
+id = "Urskan Greaves"
+name = "Urskan Greaves"
+classes = ["Totemist"]
+chakras = ["Feet", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "Move across ice and snow at full normal speed and gain +5 bonus on Balance checks on ice."
+essentia_effect = "Gain cold resistance 5 * E."
+chakra_effects = { Feet = "Melee attacks on a charge deal +1d4 * E bonus damage.", Totem = "Targets cannot choose to avoid your overrun attempts, and gain +(2 + E) bonus on Strength checks to knock down overrun foes." }
+page = 92
+
+[[soulmelds]]
+id = "Vitality Belt"
+name = "Vitality Belt"
+classes = ["Incarnate"]
+chakras = ["Waist"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 morale bonus on Constitution checks and Constitution-based skill checks (excluding Fortitude saves)."
+essentia_effect = "Gain +(E * ML) non-temporary bonus hit points."
+chakra_effects = { Waist = "Gain immunity to Constitution damage and Constitution drain." }
+page = 92
+
+[[soulmelds]]
+id = "Wind Cloak"
+name = "Wind Cloak"
+classes = ["Incarnate", "Soulborn"]
+descriptors = ["Air"]
+chakras = ["Shoulders"]
+saving_throw = "Fortitude negates"
+spell_resistance = false
+summary = "Gain DR 2/magic against ranged weapons; Tiny or smaller flying creatures must pass a Fortitude save to enter your space."
+essentia_effect = "+2 DR/magic against ranged weapons per invested essentia (DR (2 + 2*E)/magic vs ranged)."
+chakra_effects = { Shoulders = "Deflect up to (1 + E) ranged weapon attacks per round as Deflect Arrows (no free hand required, works while flat-footed)." }
+page = 92
+
+[[soulmelds]]
+id = "Winter Mask"
+name = "Winter Mask"
+classes = ["Totemist"]
+descriptors = ["Cold"]
+chakras = ["Throat", "Totem"]
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "1 std melee touch attack fatigues target (Fortitude negates; creatures resistant or immune to cold are immune)."
+essentia_effect = "Touch attack also deals 1d4 * E nonlethal cold damage."
+chakra_effects = { Throat = "Once per 1d4 rounds, breathe a 15-ft. cone of cold dealing (2 + 2*E)d6 cold damage (Reflex half).", Totem = "Gain 1d6 bite natural attack (primary or secondary) dealing +1d4 * E cold damage." }
+page = 93
+
+[[soulmelds]]
+id = "Worg Pelt"
+name = "Worg Pelt"
+classes = ["Totemist"]
+chakras = ["Feet", "Hands", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+2 competence bonus on Hide and Move Silently checks."
+essentia_effect = "+2 competence bonus per invested essentia on Hide and Move Silently checks."
+chakra_effects = { Feet = "+(5 + 5*E) ft. enhancement bonus to base land speed.", Hands = "Free trip attempt without provoking an AoO or counter-trip whenever you hit with a bite attack.", Totem = "Gain 1d6 bite natural attack (primary or secondary) with +E enhancement bonus on attack and damage rolls." }
+page = 93
+
+[[soulmelds]]
+id = "Wormtail Belt"
+name = "Wormtail Belt"
+classes = ["Totemist"]
+chakras = ["Totem", "Waist"]
+saving_throw = "See text"
+spell_resistance = false
+summary = "+2 enhancement bonus to natural armor."
+essentia_effect = "+1 enhancement bonus to natural armor per point of invested essentia."
+chakra_effects = { Totem = "Make a sole-attack-in-round tail stinger attack (full BAB + E enhancement, 1d6 + Str) delivering 1d4 Str initial poison (Fortitude negates).", Waist = "Gain Awesome Blow (treated as +1 size category up to Colossal; Reflex DC uses your soulmeld DC)." }
+page = 94
+
+[[soulmelds]]
+id = "Yrthak Mask"
+name = "Yrthak Mask"
+classes = ["Totemist"]
+descriptors = ["Sonic"]
+chakras = ["Brow", "Totem"]
+saving_throw = "None"
+spell_resistance = false
+summary = "+4 competence bonus on Listen checks."
+essentia_effect = "+2 competence bonus per invested essentia on Listen checks."
+chakra_effects = { Brow = "1 move action pinpoint creatures with line of effect within (10 + 10*E) ft.; +4 saves vs gaze/visual/illusion effects, -4 Spot.", Totem = "Once every 2 rounds, 1 std 60-ft. sonic ranged touch ray dealing 1d6 * E sonic damage." }
+page = 94

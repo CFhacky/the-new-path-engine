@@ -1,0 +1,16 @@
+format = "gladius.book"
+id = "players_handbook_2"
+title = "Player's Handbook II"
+zh_title = "玩家手册 II"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2006-06"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/players_handbook_2/_players_handbook_2.pcc"
+includes = [
+  "classes_base.toml",
+  "variants.toml",
+  "feats.toml",
+  "spells.toml",
+]

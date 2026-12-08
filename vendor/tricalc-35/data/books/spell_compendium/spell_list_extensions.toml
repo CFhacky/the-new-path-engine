@@ -1,0 +1,2095 @@
+# Spell Compendium: Spell List Extensions for Player's Handbook Spells
+# Grants Spell Compendium domain membership (SC pp. 271-284) to existing PHB spells.
+# Corrections applied from D&D 3.5e Spell Compendium RAW vs .lst evidence:
+#   - Celerity domain page: 271 (sc_domains.lst had 273)
+#   - Arborea 6th: Eagle's Splendor, Mass (sc_domains.lst omitted Mass)
+#   - Pride 5th: Reduce Person, Mass; Pride 9th: Charm Monster, Mass (sc_domains.lst omitted Mass)
+format = "gladius.module"
+
+[[spell_list_extensions]]
+spell = "Aid"
+source_book = "phb"
+domains = ["Arborea", "Courage"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+domains = ["Wealth"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Align Weapon"
+source_book = "phb"
+domains = ["Abyss"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Animal Growth"
+source_book = "phb"
+domains = ["Scalykind"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Animal Shapes"
+source_book = "phb"
+domains = ["Moon", "Scalykind"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Animal Trance"
+source_book = "phb"
+domains = ["Scalykind"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Animate Objects"
+source_book = "phb"
+domains = ["Limbo"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Animate Rope"
+source_book = "phb"
+domains = ["Craft"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Antimagic Field"
+source_book = "phb"
+domains = ["Spell"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Antipathy"
+source_book = "phb"
+domains = ["Elf", "Hatred", "Mentalism", "Wealth"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Astral Projection"
+source_book = "phb"
+domains = ["Mentalism", "Sloth"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Atonement"
+source_book = "phb"
+domains = ["Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Augury"
+source_book = "phb"
+domains = ["Dream", "Fate", "Oracle", "Planning"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Baleful Polymorph"
+source_book = "phb"
+domains = ["Gluttony", "Limbo"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+domains = ["Baator", "Suffering"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Banishment"
+source_book = "phb"
+domains = ["Balance", "Portal", "Retribution"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+domains = ["Celestia", "Dwarf", "Retribution", "Suffering"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+domains = ["Fate", "Hatred", "Suffering"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Bigby's Crushing Hand"
+source_book = "phb"
+domains = ["Force"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Bigby's Grasping Hand"
+source_book = "phb"
+domains = ["Tyranny"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Blade Barrier"
+source_book = "phb"
+domains = ["Celestia", "Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Blasphemy"
+source_book = "phb"
+domains = ["Hades", "Hatred", "Mysticism", "Orc"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+domains = ["Community", "Family"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Bless Weapon"
+source_book = "phb"
+domains = ["Glory"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+domains = ["Darkness"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+domains = ["Celerity"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+domains = ["Arborea", "Liberation", "Spell"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+domains = ["Abyss", "Wrath"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Call Lightning"
+source_book = "phb"
+domains = ["Storm", "Windstorm"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Calm Emotions"
+source_book = "phb"
+domains = ["Balance", "Charm", "Mechanus"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+domains = ["Celerity", "Elf", "Halfling"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+domains = ["Abyss", "Orc"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Chaos Hammer"
+source_book = "phb"
+domains = ["Limbo"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Charm Monster"
+source_book = "phb"
+domains = ["Charm", "Elysium"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+domains = ["Charm", "Elysium", "Lust", "Renewal"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Chill Metal"
+source_book = "phb"
+domains = ["Cold"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+domains = ["Cold"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Circle of Death"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+domains = ["Drow", "Lust", "Mentalism", "Planning"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Cloak of Chaos"
+source_book = "phb"
+domains = ["Limbo", "Orc"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Command"
+source_book = "phb"
+domains = ["Domination", "Mechanus", "Pact", "Tyranny"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Commune"
+source_book = "phb"
+domains = ["Oracle"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+domains = ["Elf"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+domains = ["Mind"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Cone of Cold"
+source_book = "phb"
+domains = ["Cold"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Confusion"
+source_book = "phb"
+domains = ["Madness"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+domains = ["Hades", "Pestilence"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Contingency"
+source_book = "phb"
+domains = ["Time"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Control Undead"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Control Weather"
+source_book = "phb"
+domains = ["Cold", "Elysium", "Storm", "Windstorm"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Create Food and Water"
+source_book = "phb"
+domains = ["Creation", "Gluttony"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Create Greater Undead"
+source_book = "phb"
+domains = ["Pestilence", "Undeath"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Create Undead"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+domains = ["Creation"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Creeping Doom"
+source_book = "phb"
+domains = ["Scalykind", "Spider"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Crushing Despair"
+source_book = "phb"
+domains = ["Envy", "Hades"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Darkness"
+source_book = "phb"
+domains = ["Baator", "Cavern"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Death Knell"
+source_book = "phb"
+domains = ["Abyss", "Gluttony"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Deathwatch"
+source_book = "phb"
+domains = ["Planning"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Deep Slumber"
+source_book = "phb"
+domains = ["Dream", "Sloth"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Deeper Darkness"
+source_book = "phb"
+domains = ["Baator"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Demand"
+source_book = "phb"
+domains = ["Baator", "Charm", "Nobility"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Desecrate"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Destruction"
+source_book = "phb"
+domains = ["Abyss", "Slime"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Detect Chaos"
+source_book = "phb"
+domains = ["Inquisition"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+domains = ["Planning", "Wealth"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Detect Secret Doors"
+source_book = "phb"
+domains = ["Cavern"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+domains = ["Baator", "Inquisition", "Mentalism", "Mind"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Detect Undead"
+source_book = "phb"
+domains = ["Undeath"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Dictum"
+source_book = "phb"
+domains = ["Dwarf", "Inquisition", "Mechanus"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+domains = ["Portal"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Dimensional Anchor"
+source_book = "phb"
+domains = ["Portal"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Discern Lies"
+source_book = "phb"
+domains = ["Drow", "Inquisition", "Mechanus", "Mind", "Nobility", "Tyranny"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Discern Location"
+source_book = "phb"
+domains = ["Oracle", "Planning", "Retribution", "Trade", "Wealth"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+domains = ["Baator", "Envy"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Dismissal"
+source_book = "phb"
+domains = ["Balance"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Dispel Chaos"
+source_book = "phb"
+domains = ["Mechanus"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Dispel Evil"
+source_book = "phb"
+domains = ["Elysium"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Dispel Good"
+source_book = "phb"
+domains = ["Hades"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Dispel Law"
+source_book = "phb"
+domains = ["Limbo"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Displacement"
+source_book = "phb"
+domains = ["Illusion"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+domains = ["Glory"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+domains = ["Oracle", "Pact"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+domains = ["Mysticism", "Nobility"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+domains = ["Celestia", "Competition", "Orc", "Pride"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Dominate Monster"
+source_book = "phb"
+domains = ["Charm", "Dragon", "Tyranny"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Dominate Person"
+source_book = "phb"
+domains = ["Baator", "Domination"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Doom"
+source_book = "phb"
+domains = ["Hades", "Hatred", "Pestilence"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Drawmij's Instant Summons"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+domains = ["Arborea", "Pride", "Trade"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Earthquake"
+source_book = "phb"
+domains = ["Cavern"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Elemental Swarm"
+source_book = "phb"
+domains = ["Dwarf", "Ocean"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+domains = ["Arborea", "Ocean"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+domains = ["Hades", "Hunger", "Undeath"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Enervation"
+source_book = "phb"
+domains = ["Hunger", "Suffering"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Enthrall"
+source_book = "phb"
+domains = ["Domination", "Elysium", "Nobility", "Tyranny"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Entropic Shield"
+source_book = "phb"
+domains = ["Limbo", "Storm"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Erase"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Etherealness"
+source_book = "phb"
+domains = ["Portal"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Evard's Black Tentacles"
+source_book = "phb"
+domains = ["Slime"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+domains = ["Celerity"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Explosive Runes"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Eyebite"
+source_book = "phb"
+domains = ["Orc", "Scalykind", "Suffering"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Fabricate"
+source_book = "phb"
+domains = ["Dwarf", "Greed", "Trade"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Faerie Fire"
+source_book = "phb"
+domains = ["Moon"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Fear"
+source_book = "phb"
+domains = ["Moon", "Tyranny"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Feeblemind"
+source_book = "phb"
+domains = ["Suffering"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Find the Path"
+source_book = "phb"
+domains = ["Cavern", "Elf", "Elysium"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+domains = ["Abyss"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Fire Shield"
+source_book = "phb"
+domains = ["Retribution"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Fire Trap"
+source_book = "phb"
+domains = ["Greed"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Forbiddance"
+source_book = "phb"
+domains = ["Hatred", "Pride", "Wealth"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Forcecage"
+source_book = "phb"
+domains = ["Craft", "Force"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Foresight"
+source_book = "phb"
+domains = ["Celestia", "Fate", "Halfling", "Oracle", "Time"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+domains = ["Baator"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Freedom"
+source_book = "phb"
+domains = ["Arborea", "Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+domains = ["Halfling", "Liberation", "Ocean", "Time"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+domains = ["Drow", "Glory", "Hades", "Pact", "Portal", "Summoner"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Geas/Quest"
+source_book = "phb"
+domains = ["Charm", "Domination", "Fate", "Inquisition", "Nobility", "Tyranny"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Gentle Repose"
+source_book = "phb"
+domains = ["Time"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Giant Vermin"
+source_book = "phb"
+domains = ["Spider"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Glyph of Warding"
+source_book = "phb"
+domains = ["Dwarf", "Rune", "Wealth"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Good Hope"
+source_book = "phb"
+domains = ["Charm"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Goodberry"
+source_book = "phb"
+domains = ["Gluttony"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Grease"
+source_book = "phb"
+domains = ["Slime"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Greater Command"
+source_book = "phb"
+domains = ["Domination", "Nobility", "Tyranny"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Greater Dispel Magic"
+source_book = "phb"
+domains = ["Liberation"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Greater Glyph of Warding"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Greater Heroism"
+source_book = "phb"
+domains = ["Arborea", "Courage", "Pride"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Greater Magic Fang"
+source_book = "phb"
+domains = ["Dragon", "Scalykind"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Greater Magic Weapon"
+source_book = "phb"
+domains = ["Celestia", "Dwarf"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Greater Planar Ally"
+source_book = "phb"
+domains = ["Drow", "Summoner"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Greater Restoration"
+source_book = "phb"
+domains = ["Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Greater Scrying"
+source_book = "phb"
+domains = ["Dream", "Oracle", "Planning"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Greater Shout"
+source_book = "phb"
+domains = ["Wrath"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Greater Spell Immunity"
+source_book = "phb"
+domains = ["Pride"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Guards and Wards"
+source_book = "phb"
+domains = ["Greed"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Gust of Wind"
+source_book = "phb"
+domains = ["Storm"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Hallucinatory Terrain"
+source_book = "phb"
+domains = ["Gnome"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Harm"
+source_book = "phb"
+domains = ["Abyss", "Suffering"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+domains = ["Celerity", "Time"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Heat Metal"
+source_book = "phb"
+domains = ["Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Helping Hand"
+source_book = "phb"
+domains = ["Family"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Heroes' Feast"
+source_book = "phb"
+domains = ["Arborea", "Community", "Courage", "Creation", "Family", "Gluttony", "Planning", "Renewal"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Heroism"
+source_book = "phb"
+domains = ["Arborea", "Courage", "Pride"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Hold Monster"
+source_book = "phb"
+domains = ["Mechanus"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Holy Aura"
+source_book = "phb"
+domains = ["Elysium", "Mysticism"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Holy Smite"
+source_book = "phb"
+domains = ["Elysium", "Glory"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+domains = ["Glory"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Holy Word"
+source_book = "phb"
+domains = ["Elysium", "Mysticism"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+domains = ["Suffering"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Hypnotism"
+source_book = "phb"
+domains = ["Pride"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Ice Storm"
+source_book = "phb"
+domains = ["Cold", "Storm", "Windstorm"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Identify"
+source_book = "phb"
+domains = ["Oracle"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Imbue with Spell Ability"
+source_book = "phb"
+domains = ["Family"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Implosion"
+source_book = "phb"
+domains = ["Abyss", "Slime"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Imprisonment"
+source_book = "phb"
+domains = ["Baator", "Cavern", "Inquisition"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Insanity"
+source_book = "phb"
+domains = ["Charm", "Limbo", "Madness", "Moon"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Insect Plague"
+source_book = "phb"
+domains = ["Spider"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+domains = ["Lust"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Iron Body"
+source_book = "phb"
+domains = ["Mechanus", "Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Keen Edge"
+source_book = "phb"
+domains = ["Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+domains = ["Greed"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Legend Lore"
+source_book = "phb"
+domains = ["Oracle", "Time"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Leomund's Secret Chest"
+source_book = "phb"
+domains = ["Wealth"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Leomund's Secure Shelter"
+source_book = "phb"
+domains = ["Cavern"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Lesser Confusion"
+source_book = "phb"
+domains = ["Limbo", "Madness", "Mentalism"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Ally"
+source_book = "phb"
+domains = ["Lust", "Summoner"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Lesser Planar Binding"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Lesser Restoration"
+source_book = "phb"
+domains = ["Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Limited Wish"
+source_book = "phb"
+domains = ["Envy", "Spell"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Liveoak"
+source_book = "phb"
+domains = ["Elf"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Longstrider"
+source_book = "phb"
+domains = ["Arborea"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Mage Armor"
+source_book = "phb"
+domains = ["Force", "Spell"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Chaos"
+source_book = "phb"
+domains = ["Mechanus"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+domains = ["Elysium"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Good"
+source_book = "phb"
+domains = ["Hades"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Law"
+source_book = "phb"
+domains = ["Limbo"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Magic Fang"
+source_book = "phb"
+domains = ["Dragon", "Scalykind"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Magic Jar"
+source_book = "phb"
+domains = ["Envy"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Magic Missile"
+source_book = "phb"
+domains = ["Force"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Magic Stone"
+source_book = "phb"
+domains = ["Halfling"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Magic Vestment"
+source_book = "phb"
+domains = ["Celestia", "Halfling", "Nobility"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+domains = ["Dwarf", "Metal"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+domains = ["Craft", "Creation"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Make Whole"
+source_book = "phb"
+domains = ["Balance"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Mark of Justice"
+source_book = "phb"
+domains = ["Fate", "Mechanus", "Retribution"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Mass Bear's Endurance"
+source_book = "phb"
+domains = ["Celestia"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Mass Bull's Strength"
+source_book = "phb"
+domains = ["Abyss"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Mass Cat's Grace"
+source_book = "phb"
+domains = ["Celerity"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Mass Charm Monster"
+source_book = "phb"
+domains = ["Pride", "Tyranny"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Mass Cure Light Wounds"
+source_book = "phb"
+domains = ["Elysium"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Mass Eagle's Splendor"
+source_book = "phb"
+domains = ["Arborea"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Mass Fox's Cunning"
+source_book = "phb"
+domains = ["Baator"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Mass Heal"
+source_book = "phb"
+domains = ["Community", "Elysium"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Mass Hold Person"
+source_book = "phb"
+domains = ["Mechanus"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Mass Reduce Person"
+source_book = "phb"
+domains = ["Pride"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Mass Suggestion"
+source_book = "phb"
+domains = ["Domination", "Dragon"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Maze"
+source_book = "phb"
+domains = ["Portal"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Meld into Stone"
+source_book = "phb"
+domains = ["Cavern"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Melf's Acid Arrow"
+source_book = "phb"
+domains = ["Slime"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+domains = ["Trade"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Mind Blank"
+source_book = "phb"
+domains = ["Arborea", "Fate", "Liberation", "Mentalism", "Mind", "Trade"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Mind Fog"
+source_book = "phb"
+domains = ["Elysium", "Hades", "Mentalism"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+domains = ["Craft", "Creation", "Gnome"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Minor Image"
+source_book = "phb"
+domains = ["Creation", "Gnome", "Illusion"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Mislead"
+source_book = "phb"
+domains = ["Illusion"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Modify Memory"
+source_book = "phb"
+domains = ["Mentalism"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Moment of Prescience"
+source_book = "phb"
+domains = ["Competition", "Elysium"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Mordenkainen's Disjunction"
+source_book = "phb"
+domains = ["Mechanus", "Spell"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Mordenkainen's Faithful Hound"
+source_book = "phb"
+domains = ["Halfling"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Mordenkainen's Magnificent Mansion"
+source_book = "phb"
+domains = ["Community", "Trade"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Move Earth"
+source_book = "phb"
+domains = ["Halfling"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+domains = ["Arborea"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Nightmare"
+source_book = "phb"
+domains = ["Darkness", "Dream"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Obscure Object"
+source_book = "phb"
+domains = ["Wealth"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Obscuring Mist"
+source_book = "phb"
+domains = ["Darkness", "Windstorm"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Order's Wrath"
+source_book = "phb"
+domains = ["Mechanus"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Otiluke's Freezing Sphere"
+source_book = "phb"
+domains = ["Ocean"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Otiluke's Resilient Sphere"
+source_book = "phb"
+domains = ["Force"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Otiluke's Telekinetic Sphere"
+source_book = "phb"
+domains = ["Force"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Otto's Irresistible Dance"
+source_book = "phb"
+domains = ["Gnome", "Limbo"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Passwall"
+source_book = "phb"
+domains = ["Cavern"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Permanency"
+source_book = "phb"
+domains = ["Time"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Permanent Image"
+source_book = "phb"
+domains = ["Creation", "Moon"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Persistent Image"
+source_book = "phb"
+domains = ["Illusion"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Phantasmal Killer"
+source_book = "phb"
+domains = ["Dream", "Illusion", "Madness"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Phantom Steed"
+source_book = "phb"
+domains = ["Spider"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Planar Ally"
+source_book = "phb"
+domains = ["Summoner"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Plane Shift"
+source_book = "phb"
+domains = ["Hades"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Poison"
+source_book = "phb"
+domains = ["Abyss", "Pestilence", "Scalykind", "Slime"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Polar Ray"
+source_book = "phb"
+domains = ["Cold"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Polymorph Any Object"
+source_book = "phb"
+domains = ["Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Power Word Blind"
+source_book = "phb"
+domains = ["Darkness", "Slime"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Power Word Kill"
+source_book = "phb"
+domains = ["Darkness", "Orc"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Power Word Stun"
+source_book = "phb"
+domains = ["Celestia", "Dream"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+domains = ["Community", "Competition", "Orc"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Prismatic Sphere"
+source_book = "phb"
+domains = ["Family"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Produce Flame"
+source_book = "phb"
+domains = ["Orc"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Project Image"
+source_book = "phb"
+domains = ["Illusion"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+domains = ["Mechanus"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+domains = ["Elysium"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Protection from Good"
+source_book = "phb"
+domains = ["Hades"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Protection from Law"
+source_book = "phb"
+domains = ["Limbo"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Protection from Spells"
+source_book = "phb"
+domains = ["Balance", "Dwarf", "Family"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Prying Eyes"
+source_book = "phb"
+domains = ["Darkness", "Orc"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Rage"
+source_book = "phb"
+domains = ["Hatred", "Liberation", "Madness", "Wrath"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Rary's Mnemonic Enhancer"
+source_book = "phb"
+domains = ["Spell"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Rary's Telepathic Bond"
+source_book = "phb"
+domains = ["Community", "Family", "Mentalism", "Mind"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Ray of Enfeeblement"
+source_book = "phb"
+domains = ["Envy"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Refuge"
+source_book = "phb"
+domains = ["Community", "Family", "Liberation", "Lust"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Regenerate"
+source_book = "phb"
+domains = ["Celestia", "Competition"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Reincarnate"
+source_book = "phb"
+domains = ["Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+domains = ["Renewal"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+domains = ["Competition", "Courage"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Repel Metal or Stone"
+source_book = "phb"
+domains = ["Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+domains = ["Baator", "Force", "Nobility"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+domains = ["Dragon"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Righteous Might"
+source_book = "phb"
+domains = ["Celestia", "Competition", "Hatred", "Mysticism", "Wrath"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Rusting Grasp"
+source_book = "phb"
+domains = ["Metal", "Slime"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Scare"
+source_book = "phb"
+domains = ["Hatred"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Screen"
+source_book = "phb"
+domains = ["Gnome", "Illusion"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+domains = ["Lust", "Oracle"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Searing Light"
+source_book = "phb"
+domains = ["Glory"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Secret Page"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+domains = ["Trade"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Sequester"
+source_book = "phb"
+domains = ["Wealth"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Shadow Walk"
+source_book = "phb"
+domains = ["Halfling", "Sloth"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Shapechange"
+source_book = "phb"
+domains = ["Limbo", "Scalykind"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+domains = ["Celestia", "Retribution"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Shield of Law"
+source_book = "phb"
+domains = ["Celestia", "Inquisition", "Mechanus"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Shield Other"
+source_book = "phb"
+domains = ["Celestia", "Family", "Pact"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Shout"
+source_book = "phb"
+domains = ["Wrath"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+domains = ["Spell"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+domains = ["Gnome", "Illusion"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Simulacrum"
+source_book = "phb"
+domains = ["Envy"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Slay Living"
+source_book = "phb"
+domains = ["Abyss"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Sleep"
+source_book = "phb"
+domains = ["Dream"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Sleet Storm"
+source_book = "phb"
+domains = ["Cold", "Storm"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Slow"
+source_book = "phb"
+domains = ["Sloth"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Snare"
+source_book = "phb"
+domains = ["Elf"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Song of Discord"
+source_book = "phb"
+domains = ["Limbo", "Wrath"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Sound Burst"
+source_book = "phb"
+domains = ["Ocean"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Speak with Dead"
+source_book = "phb"
+domains = ["Pact", "Retribution"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Spell Resistance"
+source_book = "phb"
+domains = ["Baator"]
+page = 283
+
+[[spell_list_extensions]]
+spell = "Spell Turning"
+source_book = "phb"
+domains = ["Arborea", "Baator", "Retribution"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+domains = ["Spider"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Spiritual Weapon"
+source_book = "phb"
+domains = ["Mysticism"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Status"
+source_book = "phb"
+domains = ["Community", "Fate", "Planning"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Stone Shape"
+source_book = "phb"
+domains = ["Craft"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Stone Tell"
+source_book = "phb"
+domains = ["Dwarf"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Stone to Flesh"
+source_book = "phb"
+domains = ["Gluttony"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+domains = ["Dragon"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Storm of Vengeance"
+source_book = "phb"
+domains = ["Nobility", "Retribution", "Storm", "Wrath"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+domains = ["Baator", "Charm", "Domination", "Drow"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Summon Monster I"
+source_book = "phb"
+domains = ["Portal", "Summoner"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Summon Monster II"
+source_book = "phb"
+domains = ["Summoner"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Summon Monster III"
+source_book = "phb"
+domains = ["Summoner"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Summon Monster V"
+source_book = "phb"
+domains = ["Summoner"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Summon Monster VI"
+source_book = "phb"
+domains = ["Storm"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Summon Monster VII"
+source_book = "phb"
+domains = ["Summoner"]
+page = 281
+
+[[spell_list_extensions]]
+spell = "Summon Nature's Ally IX"
+source_book = "phb"
+domains = ["Gnome"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Summon Swarm"
+source_book = "phb"
+domains = ["Pestilence", "Spider"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Sunbeam"
+source_book = "phb"
+domains = ["Glory"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Sunburst"
+source_book = "phb"
+domains = ["Elf", "Elysium", "Purification"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Symbol of Death"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Symbol of Pain"
+source_book = "phb"
+domains = ["Suffering"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Symbol of Persuasion"
+source_book = "phb"
+domains = ["Lust"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Symbol of Sleep"
+source_book = "phb"
+domains = ["Sloth"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Sympathy"
+source_book = "phb"
+domains = ["Greed", "Lust"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Teleport"
+source_book = "phb"
+domains = ["Portal"]
+page = 278
+
+[[spell_list_extensions]]
+spell = "Teleport Object"
+source_book = "phb"
+domains = ["Greed"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Teleportation Circle"
+source_book = "phb"
+domains = ["Rune"]
+page = 279
+
+[[spell_list_extensions]]
+spell = "Tenser's Transformation"
+source_book = "phb"
+domains = ["Wrath"]
+page = 282
+
+[[spell_list_extensions]]
+spell = "Time Stop"
+source_book = "phb"
+domains = ["Celerity", "Planning", "Time"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+domains = ["Community"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Touch of Fatigue"
+source_book = "phb"
+domains = ["Sloth"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Touch of Idiocy"
+source_book = "phb"
+domains = ["Envy"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Transmute Metal to Wood"
+source_book = "phb"
+domains = ["Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Transmute Rock to Mud"
+source_book = "phb"
+domains = ["Slime"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Trap the Soul"
+source_book = "phb"
+domains = ["Gluttony", "Lust"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Tree Stride"
+source_book = "phb"
+domains = ["Celerity", "Elf"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+domains = ["Dragon", "Inquisition", "Trade"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "True Strike"
+source_book = "phb"
+domains = ["Elf", "Fate", "Time"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+domains = ["Liberation"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Unholy Aura"
+source_book = "phb"
+domains = ["Hades", "Mysticism"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Unholy Blight"
+source_book = "phb"
+domains = ["Hades"]
+page = 284
+
+[[spell_list_extensions]]
+spell = "Unseen Servant"
+source_book = "phb"
+domains = ["Sloth"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Vampiric Touch"
+source_book = "phb"
+domains = ["Envy", "Gluttony"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Vision"
+source_book = "phb"
+domains = ["Fate"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+domains = ["Deathbound", "Hatred"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Wall of Force"
+source_book = "phb"
+domains = ["Force"]
+page = 274
+
+[[spell_list_extensions]]
+spell = "Wall of Ice"
+source_book = "phb"
+domains = ["Cold", "Ocean"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Wall of Iron"
+source_book = "phb"
+domains = ["Metal"]
+page = 276
+
+[[spell_list_extensions]]
+spell = "Wall of Stone"
+source_book = "phb"
+domains = ["Craft"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+domains = ["Ocean"]
+page = 277
+
+[[spell_list_extensions]]
+spell = "Waves of Exhaustion"
+source_book = "phb"
+domains = ["Hades", "Sloth"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Waves of Fatigue"
+source_book = "phb"
+domains = ["Hades", "Sloth"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Weird"
+source_book = "phb"
+domains = ["Dream", "Illusion", "Madness", "Mind"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Whirlwind"
+source_book = "phb"
+domains = ["Storm", "Windstorm"]
+page = 280
+
+[[spell_list_extensions]]
+spell = "Wind Walk"
+source_book = "phb"
+domains = ["Celerity"]
+page = 271
+
+[[spell_list_extensions]]
+spell = "Wish"
+source_book = "phb"
+domains = ["Envy"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Wood Shape"
+source_book = "phb"
+domains = ["Craft"]
+page = 272
+
+[[spell_list_extensions]]
+spell = "Word of Chaos"
+source_book = "phb"
+domains = ["Drow", "Limbo"]
+page = 273
+
+[[spell_list_extensions]]
+spell = "Word of Recall"
+source_book = "phb"
+domains = ["Halfling"]
+page = 275
+
+[[spell_list_extensions]]
+spell = "Zone of Truth"
+source_book = "phb"
+domains = ["Inquisition"]
+page = 275

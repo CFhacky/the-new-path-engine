@@ -1,0 +1,1391 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Stormwrack — Ch. 2, Ch. 5 & Ch. 6: Sea Deities, Cleric Domains,
+# Spells, Special Materials, Naval Gear & Magic Items (pp. 48, 102–134)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Domains omitted (canonically in spell_compendium): Ocean, Storm.
+#   - Deities omitted (canonically in complete_divine): Blibdoolpoolp,
+#     Deep Sashelas, Eadro, Geshtai, Osprem, Panzuriel, Procan, Sekolah.
+#   - Spells omitted from [[spells]] (canonically in spell_compendium,
+#     complete_divine, or complete_arcane): Air Breathing, Fins to Feet,
+#     Maelstrom, Red Tide, Sink, Swim, Waterspout.
+#   - Equipment modifiers & items omitted (canonically in magic_item_compendium):
+#     Armor ~ Buoyant, Armor ~ Deepdweller, Armor ~ Gilled, Weapon ~ Acid Burst,
+#     Weapon ~ Aquatic, Weapon ~ Corrosive, Electric Eel Hide, Finned Gauntlets,
+#     Ring of Four Winds.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Stormwrack-Exclusive Cleric Domains (2, p. 109)
+# ------------------------------------------------------------------------------
+
+[[domains]]
+id = "Blackwater"
+name = "Blackwater"
+granted_power = "Ex: Complete immunity to pressure damage from descending into deep ocean trenches."
+spells = { "1" = "Cause Fear", "2" = "Pressure Sphere", "3" = "Evard's Black Tentacles", "4" = "Transformation of the Deeps", "5" = "Blackwater Tentacle", "6" = "Blackwater Taint", "7" = "Dark Tide", "8" = "Maelstrom", "9" = "Wail of the Banshee" }
+page = 109
+
+[[domains]]
+id = "Seafolk"
+name = "Seafolk"
+granted_power = "Gain either Expert Swimmer or Rapid Swimming as a bonus feat (your choice, meeting normal prerequisites or race affinity)."
+spells = { "1" = "Quickswim", "2" = "Fins to Feet", "3" = "Scales of the Sealord", "4" = "Siren's Call", "5" = "Commune with Nature", "6" = "Airy Water", "7" = "Megalodon Empowerment", "8" = "Depthsurge", "9" = "Foresight" }
+page = 109
+
+# ------------------------------------------------------------------------------
+# Section 2: Deities of the Waters (9 Stormwrack-Exclusive Deities, p. 48)
+# ------------------------------------------------------------------------------
+
+[[deities]]
+id = "Aventernus"
+name = "Aventernus"
+alignment = "LG"
+domains = ["Good", "Law", "Ocean", "Seafolk", "Strength"]
+favored_weapon = "Spear"
+pantheon = "Aventi"
+page = 48
+
+[[deities]]
+id = "Ishtishia"
+name = "Ishtishia"
+alignment = "TN"
+domains = ["Destruction", "Ocean", "Storm", "Travel", "Water"]
+favored_weapon = "Warhammer"
+pantheon = "Elemental"
+page = 48
+
+[[deities]]
+id = "Surminare"
+name = "Surminare"
+alignment = "NG"
+domains = ["Animal", "Good", "Ocean", "Protection", "Water"]
+favored_weapon = "Dagger"
+pantheon = "Asathalfinare"
+page = 48
+
+[[deities]]
+id = "Trishina"
+name = "Trishina"
+alignment = "LG"
+domains = ["Animal", "Good", "Law", "Ocean", "Protection"]
+favored_weapon = "Dagger"
+pantheon = "Asathalfinare"
+page = 48
+
+[[deities]]
+id = "Umberlee"
+name = "Umberlee"
+alignment = "CE"
+domains = ["Chaos", "Destruction", "Evil", "Ocean", "Storm", "Water"]
+favored_weapon = "Dagger"
+pantheon = "Deities of the Waters"
+page = 48
+
+[[deities]]
+id = "Valkur"
+name = "Valkur"
+alignment = "CG"
+domains = ["Air", "Chaos", "Good", "Ocean", "Protection", "Storm"]
+favored_weapon = "Cutlass"
+pantheon = "Deities of the Waters"
+page = 48
+
+[[deities]]
+id = "Whale Mother"
+name = "The Whale Mother"
+alignment = "NG"
+domains = ["Animal", "Good", "Protection", "Seafolk", "Water"]
+favored_weapon = "Heavy Pick"
+pantheon = "Darfellan"
+page = 48
+
+[[deities]]
+id = "Xerbo"
+name = "Xerbo"
+alignment = "TN"
+domains = ["Animal", "Knowledge", "Ocean", "Water"]
+favored_weapon = "Trident"
+pantheon = "Suel"
+page = 48
+
+[[deities]]
+id = "Yeathan"
+name = "Yeathan"
+alignment = "NE"
+domains = ["Blackwater", "Destruction", "Evil", "Water"]
+favored_weapon = "Heavy Mace"
+pantheon = "Deities of the Waters"
+page = 48
+
+# ------------------------------------------------------------------------------
+# Section 3: Stormwrack-Exclusive Vancian Spells (38 Spells, pp. 111–125)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aboleth Curse"
+name = "Aboleth Curse"
+school = "Necromancy"
+class_levels = { Cleric = 6, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Touch; Permanent; Fortitude negates, SR Yes. Transforms target's skin into a clear, slimy membrane that must stay cool and wet or deal 1d12 damage every 10 minutes (reduces natural armor by 1; removable via Remove Disease before completion or Heal afterward)."
+page = 111
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "Permanent", instantaneous = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Airy Water"
+name = "Airy Water"
+school = "Transmutation"
+descriptors = ["Air", "Water"]
+class_levels = { Sorcerer = 5, Wizard = 5 }
+domains = ["Seafolk"]
+summary = "V, S; 1 std; 20-ft.-radius sphere centered on you; 10 min./level (D); None, SR No. Turns normal water or watery solutions within 20 ft. into frothy, breathable fluid that both air-breathers and water-breathers can breathe freely while swimming normally."
+page = 112
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "10 min./level (D)", instantaneous = false, widenable = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blackwater Taint"
+name = "Blackwater Taint"
+school = "Necromancy"
+descriptors = ["Evil", "Water"]
+class_levels = { Cleric = 6, Druid = 6, Sorcerer = 6, Wizard = 6 }
+domains = ["Blackwater"]
+summary = "V, S, M/DF; 1 std; Medium (20-ft.-radius spread in water); 1 round/level; Fortitude partial, SR Yes. Infuses water with abyssal cold and negative energy: living non-evil-channelers take 1d6 negative energy damage/2 CL (max 10d6) and gain 1 negative level (Fort halves damage and negates negative level)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Blackwater Tentacle"
+name = "Blackwater Tentacle"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil", "Water"]
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+domains = ["Blackwater"]
+summary = "V, S, M/DF; 1 std; Medium; 1 round/level (D); None, SR No. Conjures a Huge blackwater tentacle (+CL + 8 grapple) that attacks one designated target, dealing 2d6+8 cold/bludgeoning damage and bestowing 1 temporary negative level per round grappled (Fort DC = spell DC negates negative level)."
+page = 113
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 round/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Control Currents"
+name = "Control Currents"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Druid = 4 }
+summary = "V, S, DF; 1 std; Long (one 20-ft. cube/level); 10 min./level (D); None, SR No. Alters direction of existing water currents and increases or decreases current speed by up to 10 ft./round per 4 caster levels (max +/-30 ft./round)."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "long", duration = "10 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Dark Tide"
+name = "Dark Tide"
+school = "Necromancy"
+descriptors = ["Evil", "Water"]
+class_levels = { Cleric = 7, Druid = 7 }
+domains = ["Blackwater"]
+summary = "V, S, DF; 10 minutes; 1 mile; 1 hour/level (D); Fortitude negates, SR Yes. Corrupts a 400-ft./level radius of water with dark negative energy: swimming DCs rise by +5, undead gain +2 turn resistance, and living creatures take 1d6 Str damage and 1d6 lethal damage per hour."
+page = 114
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "fixed", fixed_range_feet = 5280, duration = "1 hour/level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Depthsurge"
+name = "Depthsurge"
+school = "Evocation"
+descriptors = ["Sonic", "Water"]
+class_levels = { Druid = 8, Sorcerer = 8, Wizard = 8 }
+domains = ["Seafolk"]
+summary = "V, S, M/DF; 1 std; Medium (20-ft.-radius underwater burst); Instantaneous; Fortitude half, SR Yes. Hydrostatic shockwave deals 1d6 sonic/bludgeoning damage per CL (max 20d6; double damage to ships/structures) and stuns creatures failing their Fortitude save for 1 round."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, energy = "sonic", hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Detect Ship"
+name = "Detect Ship"
+school = "Divination"
+class_levels = { Bard = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, F (spyglass); 1 std; 1 mile/level; 1 hour/level (D); None, SR No. Senses direction, distance, size category, propulsion, and general condition/colors of all waterborne vessels within 1 mile per caster level."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 5280, duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Disguise Ship"
+name = "Disguise Ship"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 4, Spellthief = 4, Wizard = 4 }
+summary = "V, S, M; 10 minutes; Touch (one ship); 1 hour/level (D); Will disbelief (if interacted with), SR No. Cloaks a waterborne vessel (including sails, rigging, flags, and crew uniforms at distance) to look like another ship of +/-50% size."
+page = 115
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Doom of the Seas"
+name = "Doom of the Seas"
+school = "Conjuration"
+subschool = "Summoning"
+descriptors = ["Evil"]
+class_levels = { Cleric = 9, Druid = 9 }
+summary = "V, S, DF, XP (500 XP); 1 full round; Long; 1 min./level (D); None, SR No. Summons a fiendish kraken (or advanced fiendish sea monster) from the abyssal depths to drag down and wreck targeted vessels or slaughter enemies."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, xp_cost = 500, casting_time = "full_round", range = "long", duration = "1 min./level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Favorable Wind"
+name = "Favorable Wind"
+school = "Evocation"
+descriptors = ["Air"]
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 std; Medium (60-ft.-wide, 120-ft.-long wind path); 10 min./level (D); Fortitude negates (creatures), SR No. Generates a steady strong wind (25 mph) in one chosen horizontal direction, propelling sailing ships at optimal speed regardless of natural calm."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "10 min./level (D)", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Flowsight"
+name = "Flowsight"
+school = "Divination"
+subschool = "Scrying"
+descriptors = ["Water"]
+class_levels = { Cleric = 4, Druid = 4 }
+summary = "V, S, F/DF; 1 minute; Touch (contiguous body of water); Concentration, up to 1 min./level; Will negates, SR Yes. Scry on any creature or location currently in contact with the same contiguous river, lake, or ocean within 1 mile/level."
+page = 116
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "Concentration, up to 1 min./level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Jaws of the Moray"
+name = "Jaws of the Moray"
+school = "Transmutation"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Touch; 1 min./level; Will negates (harmless), SR Yes (harmless). Subject gains a distensible moray bite attack (1d6 Medium) with attach/gnaw dealing automatic bite damage each round while attached."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Jig of the Waves"
+name = "Jig of the Waves"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2 }
+summary = "V, S; 1 std; Medium (15-ft.-radius burst); 1 round/level; Will negates, SR Yes. Forces affected creatures to caper uncontrollably: -2 AC and Reflex saves, -4 Concentration, and 50% chance each round to move 10 ft. in a random direction (risking going overboard)."
+page = 117
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, targets_creatures = true, widenable = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Kuo-toa Skin"
+name = "Kuo-toa Skin"
+school = "Transmutation"
+class_levels = { Cleric = 2, Druid = 2, Ranger = 1 }
+summary = "V, S, M/DF; 1 std; Touch; 10 min./level; Will negates (harmless), SR Yes (harmless). Coats subject in slippery kuo-toa secretions granting +8 bonus on Escape Artist checks and grapple checks made to escape a grapple, pin, web, or net."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Megalodon Empowerment"
+name = "Megalodon Empowerment"
+school = "Transmutation"
+class_levels = { Druid = 8 }
+domains = ["Seafolk"]
+summary = "V, S, DF; 1 std; Personal; 1 hour/level (D); None, SR No. Grants Form of the Hunter (+20 ft. swim speed, water breathing, Keen Scent 180 ft., +4 natural armor, 1d8 bite) with standard-action toggle into Form of the Killer (Gargantuan prehistoric shark, +12 Str, +8 Con, +10 natural armor, 4d6 bite + Swallow Whole) for 1 round/level."
+page = 118
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 hour/level (D)", instantaneous = false, targets_creatures = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mordenkainen's Capable Caravel"
+name = "Mordenkainen's Capable Caravel"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, F (500-gp miniature ship); 10 minutes; Close; 24 hours (D); None, SR No. Conjures a fully provisioned magical caravel crewed by unseen servants obeying your commands, furnished with comfortable cabins, charts, and wards against normal storms."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 0, casting_time = "longer", range = "close", duration = "24 hours (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mudslide"
+name = "Mudslide"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Earth", "Water"]
+class_levels = { Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, M/DF; 1 std; Medium (40-ft.-wide, 80-ft.-long trough); Instantaneous; Reflex partial, SR No. Churns earth/sand into a crashing torrent dealing 8d6 bludgeoning damage, burying failed-save victims (suffocation risk, Str DC 20 to free), and leaving deep bog."
+page = 119
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Planar Navigation"
+name = "Planar Navigation"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { Cleric = 7, Sorcerer = 9, Wizard = 9 }
+summary = "V, S, F (500-gp silver sextant); 1 full round; Touch (one ship and everyone aboard); Instantaneous; Will negates (object), SR Yes (object). Transports a waterborne vessel and up to 100 passengers/crew to a body of water on another plane of existence."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Pressure Sphere"
+name = "Pressure Sphere"
+school = "Evocation"
+descriptors = ["Water"]
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+domains = ["Blackwater"]
+summary = "V, S, M/DF; 1 std; Medium (15-ft.-radius underwater burst); Instantaneous; Fortitude half, SR Yes. Crushing hydrostatic implosion deals 4d6 pressure damage (+1d6 per 2 CL above 3rd, max 6d6) to submerged creatures."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, variable_numeric_effect = true, widenable = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Quickswim"
+name = "Quickswim"
+school = "Transmutation"
+class_levels = { Bard = 1, Druid = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+domains = ["Seafolk"]
+summary = "V, S; 1 std; Personal; 10 min./level (D); None, SR No. Increases your natural swim speed by +10 ft. (enhancement), or grants +5 competence bonus on Swim checks if you lack a swim speed."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, targets_creatures = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Rapture of the Deep"
+name = "Rapture of the Deep"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 6, Cleric = 6, Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; Close; Permanent; Will negates, SR Yes. Plunges one creature into an ecstatic deep-sea stupor (helpless and comatose, hearing only siren melodies; Break Enchantment, Heal, Limited Wish, Miracle, or Wish restores)."
+page = 120
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Permanent", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Roar of the Waves"
+name = "Roar of the Waves"
+school = "Illusion"
+subschool = "Pattern"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 3 }
+summary = "V, S; 1 std; Medium (20-ft.-radius spread); Instantaneous / 1d4 rounds; Will partial, SR Yes. Thunderous surf deafens creatures for 2d4 rounds and renders them shaken for 1d4 rounds (Will negates shaken and halves deafness)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1d4 rounds", instantaneous = false, targets_creatures = true, widenable = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Scales of the Sealord"
+name = "Scales of the Sealord"
+school = "Transmutation"
+class_levels = { Druid = 3, Ranger = 3 }
+domains = ["Seafolk"]
+summary = "V, S, DF; 1 std; Touch; 10 min./level; Will negates (harmless), SR Yes (harmless). Grants +3/+4/+5 enhancement bonus to natural armor (at CL 5/9/13) and +10 ft. to swim speed (or a 15-ft. swim speed if lacking one)."
+page = 121
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, targets_creatures = true, harmless_or_willing = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Siren's Call"
+name = "Siren's Call"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 3, Sorcerer = 4, Wizard = 4 }
+domains = ["Seafolk"]
+summary = "V; 1 std; Medium (1 creature/3 levels); 1 round/level; Will negates, SR Yes. Compels victims within sight/hearing of water to move directly into the water and submerge themselves (new Will save at +4 if drowning begins)."
+page = 121
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Steed of the Seas"
+name = "Steed of the Seas"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Druid = 3, Paladin = 2, Ranger = 2 }
+summary = "V, S, DF; 1 std; Touch (one mount); 1 hour/level (D); Will negates (harmless), SR Yes (harmless). Grants a touched mount the Aquatic subtype, water breathing, and a swim speed equal to its base land speed."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Stormrunner's Ward"
+name = "Stormrunner's Ward"
+school = "Abjuration"
+class_levels = { Cleric = 2, Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 10 minutes; Touch (one ship); 1 hour/level (D); None, SR No. Wards a vessel against storm damage, granting +4 competence bonus on Profession (Sailor) checks to handle storms and reducing wind/wave hull damage by half."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "1 hour/level (D)", instantaneous = false, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Stormwalk"
+name = "Stormwalk"
+school = "Conjuration"
+subschool = "Teleportation"
+descriptors = ["Air", "Electricity"]
+class_levels = { Cleric = 7, Druid = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 full round; Personal and touch (you + 1 willing creature/3 CL); Instantaneous; None / Will negates (object), SR No / Yes (object). Step into a natural or magical storm to teleport up to 100 miles/CL to another storm."
+page = 122
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "Instantaneous", instantaneous = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Tern's Persistence"
+name = "Tern's Persistence"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch; 24 hours; Will negates (harmless), SR Yes (harmless). Increases hustle/forced-march endurance by 50% before Constitution checks for nonlethal damage and fatigue are required."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "24 hours", instantaneous = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Thalassemia"
+name = "Thalassemia"
+school = "Necromancy"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF; 1 std; Close; Instantaneous; Fortitude negates, SR Yes. Thins the target's blood with seawater-like pallor, dealing 1d6 Constitution damage and fatiguing the victim."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, variable_numeric_effect = true, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Tojanida Sight"
+name = "Tojanida Sight"
+school = "Divination"
+class_levels = { Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 1 std; Personal; 10 min./level; None, SR No. Grants all-around vision: +4 enhancement bonus on Spot and Search checks, and you cannot be flanked."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level", instantaneous = false, targets_creatures = true, spellguard_defensive = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Transformation of the Deeps"
+name = "Transformation of the Deeps"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Cleric = 5, Druid = 5, Sorcerer = 5, Wizard = 5 }
+domains = ["Blackwater"]
+summary = "V, S, M/DF; 1 std; Touch (1 creature/3 levels); 1 hour/level; Will negates (harmless), SR Yes (harmless). Grants water breathing, Darkvision 60 ft., and complete immunity to cold water and extreme ocean depth pressure."
+page = 123
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level", instantaneous = false, targets_creatures = true, harmless_or_willing = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Turbidity"
+name = "Turbidity"
+school = "Abjuration"
+descriptors = ["Water"]
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; 20-ft. cloud centered on you (underwater); 1 min./level (D); None, SR No. Clouds water with thick silt (concealment at 5 ft., total concealment beyond 5 ft., as Underwater Obscuring Mist; disperses in strong currents)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 20, duration = "1 min./level (D)", instantaneous = false, widenable = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Urchin's Spines"
+name = "Urchin's Spines"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 1 std; Touch; 1 min./level (D); Will negates (harmless), SR Yes (harmless). Subject sprouts venomous sea-urchin spines: foes striking with unarmed/natural attacks or grappling take 1d3 piercing damage + 1d2 Dex poison (Fort DC = spell DC negates Dex damage)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level (D)", instantaneous = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, harmless_or_willing = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Wake Trailing"
+name = "Wake Trailing"
+school = "Divination"
+descriptors = ["Water"]
+class_levels = { Druid = 4, Ranger = 3 }
+summary = "V, S, M/DF; 1 std; Personal; 24 hours (D); None, SR No.Reveals glowing wakes of ships and Huge+ swimmers across open water, enabling Survival tracking (with Track) at base DC 15 (+1 per 6 hours elapsed)."
+page = 124
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "24 hours (D)", instantaneous = false, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Water to Acid"
+name = "Water to Acid"
+school = "Transmutation"
+descriptors = ["Acid", "Water"]
+class_levels = { Druid = 4, Sorcerer = 3, Spellthief = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close (one 5-ft. cube of water/level); Instantaneous / 1 round/level; None, SR No. Converts nonmagical water into caustic acid dealing 1d6 acid damage on contact (10d6 per round of total immersion) before diluting."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, energy = "acid", hit_point_damage = true, variable_numeric_effect = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Wave Blessing"
+name = "Wave Blessing"
+school = "Transmutation"
+descriptors = ["Water"]
+class_levels = { Cleric = 1, Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, DF; 1 std; Touch; 1 min./level; Will negates (harmless), SR Yes (harmless). Surrounds subject with buoyant current stability, preventing being swept away or knocked prone by waves/surf and granting +4 bonus on Swim checks."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, targets_creatures = true, harmless_or_willing = true, spellguard_defensive = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Webfoot"
+name = "Webfoot"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, S, DF; 1 std; Touch; 10 min./level; Will negates (harmless), SR Yes (harmless). Webs hands and feet to grant +4 enhancement bonus on Swim checks and normal movement across shallow bogs and slippery coastal rocks."
+page = 125
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level", instantaneous = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# ------------------------------------------------------------------------------
+# Section 4: Spell List & Domain Extensions (8, pp. 109–111)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+domains = ["Blackwater"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Commune with Nature"
+source_book = "phb"
+domains = ["Seafolk"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Evard's Black Tentacles"
+source_book = "phb"
+domains = ["Blackwater"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Fins to Feet"
+source_book = "spell_compendium"
+domains = ["Seafolk"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Foresight"
+source_book = "phb"
+domains = ["Seafolk"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Maelstrom"
+source_book = "spell_compendium"
+domains = ["Blackwater"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Sink"
+source_book = "spell_compendium"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+page = 111
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+domains = ["Blackwater"]
+page = 109
+
+[[spell_list_extensions]]
+spell = "Waterspout"
+source_book = "spell_compendium"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+page = 111
+
+# ------------------------------------------------------------------------------
+# Section 5: Special Materials & Equipment Modifiers (13, pp. 105, 128–129)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Pearlsteel (Weapon)"
+name = "Pearlsteel (Weapon)"
+cost_gp = 1500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "Pearlsteel", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "stormwrack", reason = "Pearlsteel (Weapon)" } } }, source = { source = "stormwrack", reason = "Pearlsteel (Weapon)" } },
+]
+summary = "Deep-vent silvery pearl-alloyed steel (weighs 25% less; includes masterwork, +1,500 gp): underwater slashing weapons take only -1 attack and -2 damage (instead of -2 attack and half damage), and underwater bludgeoning weapons take -2 attack and -2 damage."
+page = 128
+
+[[equipment_modifiers]]
+id = "Pearlsteel (Armor/Light)"
+name = "Pearlsteel (Armor/Light)"
+cost_gp = 500.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "Pearlsteel", "Masterwork", "Light"]
+summary = "Pearlsteel light metal armor: weighs 25% less than normal steel and includes masterwork quality (+500 gp)."
+page = 128
+
+[[equipment_modifiers]]
+id = "Pearlsteel (Armor/Medium)"
+name = "Pearlsteel (Armor/Medium)"
+cost_gp = 1000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "Pearlsteel", "Masterwork", "Medium"]
+summary = "Pearlsteel medium metal armor: weighs 25% less than normal steel and includes masterwork quality (+1,000 gp)."
+page = 128
+
+[[equipment_modifiers]]
+id = "Pearlsteel (Armor/Heavy)"
+name = "Pearlsteel (Armor/Heavy)"
+cost_gp = 1500.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "Pearlsteel", "Masterwork", "Heavy"]
+summary = "Pearlsteel heavy metal armor: weighs 25% less than normal steel and includes masterwork quality (+1,500 gp)."
+page = 128
+
+[[equipment_modifiers]]
+id = "Pearlsteel (Shield)"
+name = "Pearlsteel (Shield)"
+cost_gp = 500.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Metal", "Pearlsteel", "Masterwork"]
+summary = "Pearlsteel metal shield: weighs 25% less than normal steel and includes masterwork quality (+500 gp)."
+page = 128
+
+[[equipment_modifiers]]
+id = "Riverine (Armor/Light)"
+name = "Riverine (Armor/Light)"
+cost_gp = 9000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Riverine", "Masterwork", "Light"]
+summary = "Force-sheathed abyssal water light armor (+9,000 gp, weighs 25% less, immune to physical damage except Disintegrate/Rod of Cancellation/Disjunction): half of total armor bonus (rounded down) applies as a deflection bonus to AC."
+page = 128
+
+[[equipment_modifiers]]
+id = "Riverine (Armor/Medium)"
+name = "Riverine (Armor/Medium)"
+cost_gp = 16000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Riverine", "Masterwork", "Medium"]
+summary = "Force-sheathed abyssal water medium armor (+16,000 gp, weighs 25% less, immune to physical damage except Disintegrate/Rod of Cancellation/Disjunction): half of total armor bonus (rounded down) applies as a deflection bonus to AC."
+page = 128
+
+[[equipment_modifiers]]
+id = "Riverine (Armor/Heavy)"
+name = "Riverine (Armor/Heavy)"
+cost_gp = 25000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Riverine", "Masterwork", "Heavy"]
+summary = "Force-sheathed abyssal water heavy armor (+25,000 gp, weighs 25% less, immune to physical damage except Disintegrate/Rod of Cancellation/Disjunction): half of total armor bonus (rounded down) applies as a deflection bonus to AC."
+page = 128
+
+[[equipment_modifiers]]
+id = "Riverine (Shield)"
+name = "Riverine (Shield)"
+cost_gp = 4000.0
+armor_check_penalty_delta = 1
+type_tags = ["BaseMaterial", "MasterworkQuality", "Shield"]
+item_types = ["Riverine", "Masterwork"]
+summary = "Force-sheathed abyssal water shield (+4,000 gp, weighs 25% less, immune to physical damage): half of shield bonus (rounded down) applies as a deflection bonus to AC."
+page = 128
+
+[[equipment_modifiers]]
+id = "Armor ~ Keel"
+name = "Keel"
+cost_gp = 50.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Circumstance", source = { source = "stormwrack", reason = "Armor Keel" } } }, source = { source = "stormwrack", reason = "Armor Keel" } },
+]
+summary = "Hydrodynamic dorsal fin added to a suit of armor (+50 gp, +2 lb.): grants +2 circumstance bonus on Swim checks."
+page = 105
+
+[[equipment_modifiers]]
+id = "Living Coral (Stinging Polyps)"
+name = "Stinging Polyps"
+cost_gp = 500.0
+type_tags = ["Armor"]
+item_types = ["Armor"]
+summary = "Symbiotic anemone-polyp upgrade for Living Coral armor (+500 gp): creatures grappling the wearer must pass a DC 12 Fortitude save each round or be paralyzed for 1d4 rounds."
+page = 105
+
+[[equipment_modifiers]]
+id = "Armor ~ Nacreous"
+name = "Nacreous"
+plus = 1
+type_tags = ["Magic", "Armor"]
+item_types = ["Enhancement", "Armor"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Armor"] }], min_count = 1 } }]
+summary = "Pearlescent magical finish (+1 bonus): grants an extra +2 armor bonus to AC against piercing attacks."
+page = 129
+
+[[equipment_modifiers]]
+id = "Shield ~ Nacreous"
+name = "Nacreous"
+plus = 1
+type_tags = ["Magic", "Shield"]
+item_types = ["Enhancement", "Shield"]
+requirements = [{ item = { specs = [{ kind = "types", value = ["Enhancement", "Shield"] }], min_count = 1 } }]
+summary = "Pearlescent magical finish (+1 bonus): grants an extra +2 shield bonus to AC against piercing attacks."
+page = 129
+
+# ------------------------------------------------------------------------------
+# Section 6: Aquatic Armor, Naval/Siege Weapons & Gear of the Waters (26, pp. 102–108)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Cord Armor"
+name = "Cord Armor"
+cost_gp = 15.0
+weight_lb = 15.0
+armor_bonus = 2
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Cord Armor"
+material = "Rope"
+summary = "Light nonmetal armor woven from knotted hemp/kelp cord; +2 AC, Max Dex +5, ACP -1, 15% ASF, speed 30 ft."
+page = 105
+
+[[equipment]]
+id = "Sharkskin Armor"
+name = "Sharkskin Armor"
+cost_gp = 85.0
+weight_lb = 15.0
+armor_bonus = 3
+max_dex_bonus = 6
+armor_check_penalty = -1
+arcane_failure_percent = 10
+type_tags = ["Armor", "Light", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Sharkskin Armor"
+material = "Leather"
+summary = "Light nonmetal denticle-covered sharkskin suit; +3 AC, Max Dex +6, ACP -1, 10% ASF, speed 30 ft.; grants +2 circumstance bonus on Escape Artist checks to slip bonds/grapples, or deals 1d2 piercing damage on grapple checks."
+page = 105
+
+[[equipment]]
+id = "Shell Armor"
+name = "Shell Armor"
+cost_gp = 25.0
+weight_lb = 20.0
+armor_bonus = 3
+max_dex_bonus = 3
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Shell Armor"
+material = "Bone"
+summary = "Medium nonmetal armor of overlapping mollusk and turtle shells; +3 AC, Max Dex +3, ACP -2, 20% ASF, speed 20 ft."
+page = 105
+
+[[equipment]]
+id = "Chitin Armor"
+name = "Chitin Armor"
+cost_gp = 75.0
+weight_lb = 20.0
+armor_bonus = 4
+max_dex_bonus = 4
+armor_check_penalty = -3
+arcane_failure_percent = 30
+type_tags = ["Armor", "Medium", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Chitin Armor"
+material = "Bone"
+summary = "Medium nonmetal armor crafted from treated giant crab/vermin plates; +4 AC, Max Dex +4, ACP -3, 30% ASF, speed 20 ft."
+page = 105
+
+[[equipment]]
+id = "Living Coral Armor"
+name = "Living Coral Armor"
+cost_gp = 16000.0
+weight_lb = 30.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -4
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Nonmetal"]
+slot = "body"
+proficiency = "ARMOR|Living Coral Armor"
+material = "Stone"
+summary = "Medium nonmetal symbiotic reef armor (+6 AC, Max Dex +3, ACP -4, 20% ASF, counts as masterwork): self-repairs 1 hp/hr in sunlight and seawater; requires daily immersion or withers."
+page = 105
+
+[[equipment]]
+id = "Cutlass"
+name = "Cutlass"
+cost_gp = 15.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Cutlass"
+material = "Steel"
+summary = "Martial light curved basket-hilted boarding blade (1d6 slashing, 18–20/x2); grants +2 circumstance bonus against disarm attempts."
+page = 107
+
+[[equipment]]
+id = "Gaff"
+name = "Gaff"
+cost_gp = 2.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Simple", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Gaff"
+material = "Steel"
+summary = "Simple light hooked fisherman's spike (1d4 piercing, x2); attachable as a prosthetic hook hand (-2 attack unless proficient)."
+page = 107
+
+[[equipment]]
+id = "Harpoon"
+name = "Harpoon"
+cost_gp = 15.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Thrown", "Piercing"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Harpoon"
+material = "Steel"
+summary = "Exotic thrown barbed spear (1d10 piercing, 30-ft. range increment): lodges on Reflex failure (DC 10 + damage dealt), halving speed, preventing charging/running, and allowing opposed Str control via trailing rope (removing deals another 1d10 unless Heal DC 15)."
+page = 107
+
+[[equipment]]
+id = "Pincer Staff"
+name = "Pincer Staff"
+cost_gp = 20.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Bludgeoning"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Pincer Staff"
+material = "Steel"
+summary = "Exotic 10-ft.-reach kuo-toan claw polearm (1d10 bludgeoning): hitting a Medium or Small foe lets you start a grapple as a free action without provoking an AoO, dealing automatic weapon damage on successful grapple checks."
+page = 107
+
+[[equipment]]
+id = "Skipping Blade"
+name = "Skipping Blade"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Thrown", "Slashing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Skipping Blade"
+material = "Steel"
+summary = "Exotic thrown curved disc blade (1d4 slashing, 19–20/x2, 20-ft. range increment) skipping across calm or choppy water to double its range increment to 40 ft."
+page = 107
+
+[[equipment]]
+id = "Stingray Whip"
+name = "Stingray Whip"
+cost_gp = 10.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Slashing", "Piercing"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Stingray Whip"
+material = "Leather"
+summary = "Exotic 15-ft.-reach barbed tail whip (1d4 lethal slashing/piercing regardless of target armor, Weapon Finesse compatible, +2 disarm, can trip)."
+page = 108
+
+[[equipment]]
+id = "Aquatic Crossbow"
+name = "Aquatic Crossbow"
+cost_gp = 250.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Projectile", "Crossbow", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Aquatic Crossbow"
+material = "Wood"
+summary = "Exotic reinforced crossbow (1d8 piercing, 19–20/x2, move action reload): 80-ft. range increment in air and 20-ft. range increment underwater without the -2/5 ft. underwater drag penalty."
+page = 107
+
+[[equipment]]
+id = "Aquatic Longbow"
+name = "Aquatic Longbow"
+cost_gp = 400.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Piercing"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Aquatic Longbow"
+material = "Wood"
+summary = "Martial kelp-composite longbow (1d8 piercing, x3): 60-ft. range increment in air and 10-ft. range increment underwater (30 ft. with Aquatic Shot) without the -2/5 ft. underwater drag penalty."
+page = 107
+
+[[equipment]]
+id = "Bombard (Light)"
+name = "Bombard, Light"
+cost_gp = 2000.0
+weight_lb = 800.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Siege", "Bludgeoning"]
+damage = "3d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Bombard"
+material = "Steel"
+summary = "Light-mount shipboard black-powder cannon (3d10 bludgeoning, x3, 150-ft. range increment, crew 4, consumes smokepowder/shot)."
+page = 102
+
+[[equipment]]
+id = "Bombard (Great)"
+name = "Bombard, Great"
+cost_gp = 8000.0
+weight_lb = 2500.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Siege", "Bludgeoning"]
+damage = "6d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Bombard"
+material = "Steel"
+summary = "Heavy-mount shipboard black-powder siege cannon (6d10 bludgeoning, x3, 200-ft. range increment, crew 8, consumes smokepowder/shot)."
+page = 102
+
+[[equipment]]
+id = "Firebomb"
+name = "Firebomb"
+cost_gp = 75.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Splash", "Consumable", "Alchemical", "Fire"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+summary = "Naval ceramic incendiary grenade (10-ft. range increment): deals 2d6 fire direct hit (1d6 burn next round) plus 1d6 fire splash within 5 ft., igniting sails and rigging."
+page = 107
+
+[[equipment]]
+id = "Stinkpot"
+name = "Stinkpot"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Splash", "Consumable", "Alchemical"]
+wield = "Light"
+slot = "weapon"
+summary = "Thrown smoldering sulfur-and-pitch pot (10-ft. range increment): creates a 10-ft.-radius cloud of noxious smoke for 5 rounds that obscures vision and forces Fort DC 13 or sickened 1d4 rounds."
+page = 108
+
+[[equipment]]
+id = "Bicorne"
+name = "Bicorne"
+cost_gp = 5.0
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Broad two-cornered naval officer's hat shedding rain and spray from the eyes."
+page = 106
+
+[[equipment]]
+id = "Tricorne"
+name = "Tricorne"
+cost_gp = 2.0
+weight_lb = 0.5
+type_tags = ["Goods", "Clothing"]
+slot = "head"
+summary = "Three-cornered felt mariner's hat channeling rain away from the face."
+page = 106
+
+[[equipment]]
+id = "Float Bladder"
+name = "Float Bladder"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Inflatable sealed animal bladder supporting up to 200 lb. on the surface (+4 circumstance bonus on Swim checks to stay afloat)."
+page = 106
+
+[[equipment]]
+id = "Oilskin Suit"
+name = "Oilskin Suit"
+cost_gp = 8.0
+weight_lb = 6.0
+type_tags = ["Goods", "Clothing"]
+slot = "body"
+summary = "Linseed-oiled waterproof coat, trousers, and hood granting +2 circumstance bonus on Fortitude saves against cold, rain, and sea spray."
+page = 106
+
+[[equipment]]
+id = "Sea-Steed's Bridle"
+name = "Sea-Steed's Bridle"
+cost_gp = 15.0
+weight_lb = 2.0
+type_tags = ["Goods", "MountGear"]
+slot = "none"
+summary = "Specialized harness and fin-stirrups for riding dolphins, hippocampi, or sharks underwater without the -5 bareback Ride penalty."
+page = 106
+
+[[equipment]]
+id = "Secure Lines"
+name = "Secure Lines"
+cost_gp = 10.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Quick-clip safety harness and 25-ft. lifeline preventing a sailor from being washed overboard during storms."
+page = 106
+
+[[equipment]]
+id = "Sextant"
+name = "Sextant"
+cost_gp = 250.0
+weight_lb = 2.0
+type_tags = ["Goods", "Tool"]
+slot = "none"
+summary = "Precision brass celestial navigation instrument granting +4 circumstance bonus on Knowledge (Geography) and Profession (Sailor) checks to determine position and hold course at sea."
+page = 107
+
+[[equipment]]
+id = "Speaking Tube"
+name = "Speaking Tube"
+cost_gp = 15.0
+weight_lb = 5.0
+type_tags = ["Goods", "Gear"]
+slot = "none"
+summary = "Brass shipboard acoustic pipe allowing clear voice communication between helm, gundeck, and belowdecks up to 100 ft."
+page = 107
+
+[[equipment]]
+id = "Swimming Goggles"
+name = "Swimming Goggles"
+cost_gp = 15.0
+weight_lb = 0.5
+type_tags = ["Goods", "Gear"]
+slot = "head"
+summary = "Watertight leather-and-glass goggles doubling underwater clear-water visibility range to 6d8 x 10 ft."
+page = 106
+
+# ------------------------------------------------------------------------------
+# Section 7: Stormwrack-Exclusive Magic Items (27, pp. 129–134)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Windrunner's Shirt"
+name = "Windrunner's Shirt"
+cost_gp = 10100.0
+weight_lb = 10.0
+armor_bonus = 5
+max_dex_bonus = 6
+armor_check_penalty = 0
+arcane_failure_percent = 10
+type_tags = ["Magic", "Armor", "Light", "Specific"]
+slot = "body"
+proficiency = "ARMOR|Chain Shirt"
+material = "Mithral"
+summary = "+1 mithral chain shirt (CL 7th): up to 1 hour/day on command, extrudes wing-sail membranes letting you skate across water surfaces at 40 ft. (or 60 ft. with strong wind)."
+page = 129
+
+[[equipment]]
+id = "Krakentooth"
+name = "Krakentooth"
+cost_gp = 50315.0
+weight_lb = 10.0
+type_tags = ["Magic", "Weapon", "Ranged", "Exotic", "Thrown", "Piercing", "Specific"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Harpoon"
+material = "Bone"
+summary = "+2 aquatic returning keen harpoon carved from a kraken beak (CL 12th): deals +2d6 bonus damage against Huge or larger aquatic creatures and automatically trails a spectral force-line (Str +12)."
+page = 130
+
+[[equipment]]
+id = "Pearl Trident"
+name = "Pearl Trident"
+cost_gp = 36815.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Martial", "Thrown", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Trident"
+material = "Pearlsteel"
+summary = "+3 returning pearlsteel trident (CL 9th): grants the wielder the benefit of the Aquatic Shot feat when throwing the trident."
+page = 130
+
+[[equipment]]
+id = "Reaver's Cutlass"
+name = "Reaver's Cutlass"
+cost_gp = 26310.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "Light"
+slot = "weapon"
+proficiency = "WEAPON|Cutlass"
+material = "Steel"
+summary = "+2 wounding cutlass (CL 10th) granting +4 competence bonus on Balance and Climb checks aboard a ship and 1/day Water Walk (10 min)."
+page = 130
+
+[[equipment]]
+id = "Sharkdoom Spear"
+name = "Sharkdoom Spear"
+cost_gp = 18302.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Melee", "Ranged", "Simple", "Thrown", "Piercing", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "WEAPON|Spear"
+material = "Wood"
+summary = "+1 aquatic animal-bane spear (CL 8th): functions at +3 enhancement and deals +2d6 damage against aquatic animals (especially sharks)."
+page = 130
+
+[[equipment]]
+id = "Sword of the Glorious Pearl"
+name = "Sword of the Glorious Pearl"
+cost_gp = 27815.0
+weight_lb = 3.0
+type_tags = ["Magic", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Longsword"
+material = "Pearlsteel"
+summary = "+2 holy pearlsteel longsword (CL 9th): sheds bright pearlescent Daylight on command underwater without slashing drag penalties."
+page = 130
+
+[[equipment]]
+id = "Ring of Landwalking"
+name = "Ring of Landwalking"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Continuous (CL 5th): grants an aquatic wearer continuous Air Breathing and Fins to Feet (30-ft. land speed for Medium, 20-ft. Small)."
+page = 130
+
+[[equipment]]
+id = "Ring of Vortex"
+name = "Ring of Vortex"
+cost_gp = 44000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Command word up to 10 rounds/day (CL 11th): transforms wearer into a Huge Water Elemental in vortex form (swim 120 ft., 2d6 vortex trap Ref DC 17)."
+page = 130
+
+[[equipment]]
+id = "Rod of the Legendary Mariner"
+name = "Rod of the Legendary Mariner"
+cost_gp = 16000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Profession (Sailor)", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "stormwrack", reason = "Rod of the Legendary Mariner" } } }, source = { source = "stormwrack", reason = "Rod of the Legendary Mariner" } },
+]
+summary = "Brass-and-driftwood rod (CL 5th): grants +5 competence on Profession (Sailor) checks, plus 3/day Create Water, 3/day Purify Food and Drink, and 1/day Detect Ship."
+page = 131
+
+[[equipment]]
+id = "Staff of the Waves"
+name = "Staff of the Waves"
+cost_gp = 66500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Coral-topped driftwood staff (50 charges, CL 13th): Water Breathing (1 chg), Control Currents (1 chg), Control Water (2 chg), Transformation of the Deeps (2 chg), Waterspout (3 chg)."
+page = 131
+
+[[equipment]]
+id = "Admiral's Bicorne"
+name = "Admiral's Bicorne"
+cost_gp = 51000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Enhancement", source = { source = "stormwrack", reason = "Admiral's Bicorne" } } }, source = { source = "stormwrack", reason = "Admiral's Bicorne" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Profession (Sailor),Diplomacy,Intimidate", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "stormwrack", reason = "Admiral's Bicorne" } } }, source = { source = "stormwrack", reason = "Admiral's Bicorne" } },
+]
+summary = "Gold-braided bicorne (CL 9th): grants +2 enhancement to Charisma, +5 competence on Profession (Sailor), Diplomacy, and Intimidate, amplifies voice across 100 ft. of storm/battle, and adds +2 morale on attacks/saves to crew aboard your ship."
+page = 131
+
+[[equipment]]
+id = "Bag of Teeth"
+name = "Bag of Teeth"
+cost_gp = 2000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use fishskin pouch (CL 5th): pouring the teeth into water spawns an uncontrolled Piranha Swarm for 10 minutes that attacks the nearest living creature."
+page = 131
+
+[[equipment]]
+id = "Captain's Lantern"
+name = "Captain's Lantern"
+cost_gp = 12000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Brass-and-emerald ship lantern (CL 7th): projects a continuous Alarm ward over an entire ship; creatures carrying tokens attuned to the lantern bypass the alarm until remotely revoked."
+page = 131
+
+[[equipment]]
+id = "Everfull Sails"
+name = "Everfull Sails"
+cost_gp = 12000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Silver-flecked sky-blue sails (CL 7th, 1 set per mast): fill with a continuous strong wind on command regardless of natural calm or headwind."
+page = 132
+
+[[equipment]]
+id = "Figurine of Wondrous Power (Pearlsteel Turtle)"
+name = "Figurine of Wondrous Power, Pearlsteel Turtle"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Carved pearlsteel figurine (CL 11th): 3/week for up to 6 hours transforms into a Huge Giant Sea Turtle mount or tow-beast."
+page = 131
+
+[[equipment]]
+id = "Living Figurehead (Dragon Head)"
+name = "Living Figurehead, Dragon Head"
+cost_gp = 64000.0
+weight_lb = 250.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Animated dragon-head bow figurehead (CL 11th; chromatic or metallic type): grants the ship immunity to its dragon energy type and 3/day unleashes a 60-ft. cone/120-ft. line breath weapon (10d6, Ref DC 17 half)."
+page = 132
+
+[[equipment]]
+id = "Living Figurehead (Ebony Porpoise)"
+name = "Living Figurehead, Ebony Porpoise"
+cost_gp = 40000.0
+weight_lb = 150.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Animated ebony porpoise figurehead (CL 9th): grants +10 ft. ship tactical speed, +4 bonus on Profession (Sailor) checks to avoid reefs/shoals, and 120-ft. underwater blindsense to the helmsman."
+page = 132
+
+[[equipment]]
+id = "Living Figurehead (Golden Shedu)"
+name = "Living Figurehead, Golden Shedu"
+cost_gp = 75000.0
+weight_lb = 250.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Animated gilded shedu figurehead (CL 13th): projects Magic Circle against Evil across the vessel and 1/day transports the ship Ethereally for up to 1 hour."
+page = 133
+
+[[equipment]]
+id = "Living Figurehead (Purpleheart Kraken)"
+name = "Living Figurehead, Purpleheart Kraken"
+cost_gp = 100000.0
+weight_lb = 300.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Animated purpleheart kraken figurehead (CL 15th): extrudes 30-ft. wooden tentacles to grapple adjacent vessels (+24 grapple) and 1/day casts Control Weather."
+page = 133
+
+[[equipment]]
+id = "Magnificent Captain's Coat"
+name = "Magnificent Captain's Coat"
+cost_gp = 11000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Torso slot crimson naval coat (CL 7th): grants Endure Elements, +2 resistance bonus on saving throws, and automatically inflates/supports wearer via Water Walk for 10 min if knocked into water."
+page = 133
+
+[[equipment]]
+id = "Oars of Speed"
+name = "Oars of Speed"
+cost_gp = 2500.0
+weight_lb = 20.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Enchanted ash oars for a rowed craft (CL 5th): increase rowed tactical speed by +10 ft. and overland rowing speed by 50% without fatiguing rowers."
+page = 133
+
+[[equipment]]
+id = "Planar Helm"
+name = "Planar Helm"
+cost_gp = 65520.0
+weight_lb = 25.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Silver-and-ebony ship's wheel (CL 13th): 2/day on command casts Planar Navigation on the vessel and everyone aboard."
+page = 133
+
+[[equipment]]
+id = "Sails of Displacement (Minor)"
+name = "Sails of Displacement, Minor"
+cost_gp = 24000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "Misty gray-blue canvas sails (CL 7th): grant the vessel a continuous 20% concealment miss chance against ranged and siege attacks."
+page = 133
+
+[[equipment]]
+id = "Sovereign Sealant"
+name = "Sovereign Sealant"
+cost_gp = 3000.0
+weight_lb = 15.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Magical waterproofing compound (1 drum coats 1 hull section, CL 9th): permanently grants +2 hardness to treated wooden hull sections, makes them watertight, and allows 1 extra hull section breach before sinking."
+page = 134
+
+[[equipment]]
+id = "Stormrider Cloak"
+name = "Stormrider Cloak"
+cost_gp = 14000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "special"
+summary = "Shoulders slot sea-gray cloak (CL 7th): grants electricity resistance 10, immunity to wind movement/ranged penalties up to windstorm force, and 1/day Feather Fall."
+page = 134
+
+[[equipment]]
+id = "Water Wheels"
+name = "Water Wheels"
+cost_gp = 10000.0
+weight_lb = 100.0
+type_tags = ["Magic", "Wondrous", "VehicleGear"]
+slot = "none"
+summary = "Set of 4 enchanted wagon wheels (CL 5th): allows a land wagon or carriage and its draft team to roll smoothly across the surface of water as if on firm road."
+page = 134
+
+[[equipment]]
+id = "Wind Pipe"
+name = "Wind Pipe"
+cost_gp = 7500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "ShipGear"]
+slot = "none"
+summary = "2-ft. threaded brass ventilation pipe (CL 5th): continuously draws fresh breathable air into a sealed cabin, hold, or submersible vessel."
+page = 134

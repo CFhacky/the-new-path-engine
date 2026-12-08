@@ -1,0 +1,397 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Champion — Chapter 3: Feats (42 feats, pp. 54–64)
+# Verified against D&D 3.5e RAW and Official 2007-09 Complete Champion Errata.
+# ==============================================================================
+
+[[feats]]
+id = "Air Devotion"
+name = "Air Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): gain +(1 + floor(character level / 4), max +6) sacred/profane AC bonus and 50% miss chance vs thrown and projectile weapons. Repeatable (+1/day); or expend 3 turn/rebuke undead attempts per extra daily use."
+page = 54
+
+[[feats]]
+id = "Animal Devotion"
+name = "Animal Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.), choose 1: Ape's Fury (+2 + 2 per 6 levels [max +8] sacred/profane Str), Cheetah's Sprint (+5 + 5 ft. per 4 levels [max +30 ft.] sacred/profane land speed), Hawk's Flight (overland flight + 5 ft. per 5 levels [max +20 ft.] sacred/profane fly speed), or Serpent's Strike (bite 1d3 Con poison damage, Fort DC 10 + 1/2 char level + Cha mod negates). Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 54
+
+[[feats]]
+id = "Awesome Smite"
+name = "Awesome Smite"
+feat_types = ["Tactical"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Smite"], min_count = 1 } },
+]
+summary = "Tactical maneuvers when combining a Smite attack with Power Attack (min -1 penalty): Demolishing Smite (ignore up to 2 x Cha bonus points of DR except DR/— or DR/epic), Overwhelming Smite (1/round free trip check on damaging hit without counter-trip), or Seeking Smite (ignore target's miss chance)."
+page = 55
+
+[[feats]]
+id = "Battle Blessing"
+name = "Battle Blessing"
+feat_types = ["General"]
+summary = "Cast standard-action Paladin spells as a swift action and full-round Paladin spells as a standard action."
+page = 55
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "BattleBlessingSwiftPaladinSpells", expression = "1" }, source = { source = "cc_minmax", rule_id = "35e:cc_minmax:feat:battle_blessing:battleblessingswiftpaladinspells", reason = "Complete Champion p. 55" } },
+]
+
+[[feats]]
+id = "Bestial Charge"
+name = "Bestial Charge"
+feat_types = ["Tactical"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Tactical maneuvers when charging on the round immediately after Wild Shaping into an animal (or same round with Swift Wild Shape): Pouncing Charge (full attack on charge, or +3 charge attack bonus if form already has pounce), Striking Charge (+5 ft. reach on charge in serpentine form), or Twisting Charge (1 turn during charge with >=10 ft. straight before and after in 4+ legged form)."
+page = 56
+
+[[feats]]
+id = "Chaos Devotion"
+name = "Chaos Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): roll 1d6 (1d8 at 10th, 1d10 at 15th) at start of each turn; odd result adds sacred/profane bonus to attack rolls, even result adds sacred/profane bonus to AC until next turn. Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 56
+
+[[feats]]
+id = "Charnel Miasma"
+name = "Charnel Miasma"
+feat_types = ["Reserve"]
+requirements = [
+  { domain = { names = ["Death"] } },
+]
+summary = "While a 2nd+ level Death domain spell is uncast, standard action forces 1 foe within 30 ft. to make a Will save (DC 10 + Death spell level + casting stat mod) or become shaken 1 min. (panicked 1 min. if already shaken; 24h immunity on save). Secondary: +1 competence CL on death spells."
+page = 57
+
+[[feats]]
+id = "Death Devotion"
+name = "Death Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): 1 melee weapon inflicts 1 negative level per hit unless target makes Fortitude save (DC 10 + 1/2 char level + Cha mod), max floor(char level / 4) negative levels per target (min 1, max 5 at 20th). Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 57
+
+[[feats]]
+id = "Destruction Devotion"
+name = "Destruction Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (1 min.): each damaging non-touch melee hit reduces struck foe's armor or natural armor bonus by 1 (by 2 at 10th+ level, stacking down to +0) for the duration. Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 57
+
+[[feats]]
+id = "Earth Devotion"
+name = "Earth Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (1 min.): ignore difficult terrain and gain +5 sacred/profane Balance, Climb, and Jump; OR turn 1 contiguous 5-ft. earth/stone square within 30 ft. per 3 levels (min 1, max 6) into difficult terrain (with caltrop-like stone spikes attacking at your BAB at 10th+ level). Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 58
+
+[[feats]]
+id = "Elemental Essence"
+name = "Elemental Essence"
+feat_types = ["Wild"]
+repeatable = true
+requirements = [
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Wild" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose acid, cold, electricity, or fire: spend 1 Wild Shape use to deal +1d6 chosen energy damage on melee attacks and gain resistance 5 to that energy for 1 min. Repeatable for different energy types (cannot stack simultaneously)."
+page = 58
+
+[[feats]]
+id = "Evil Devotion"
+name = "Evil Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (1 min.): grant self and allies within 30 ft. DR (1 + floor(char level / 5))/good (max 5/good) and evil-aligned weapons/natural attacks for overcoming DR. Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 58
+
+[[feats]]
+id = "Fire Devotion"
+name = "Fire Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): torch-bright aura adds +(1 + floor(char level / 3), max +7) fire damage to melee hits; injured foes take 1d4 fire/round unless Reflex (DC 10 + 1/2 char level + Cha mod) negates (move action douses). Repeatable (+1/day); or expend 2 turn/rebuke uses per extra use."
+page = 58
+
+[[feats]]
+id = "Fragile Construct"
+name = "Fragile Construct"
+feat_types = ["Reserve"]
+requirements = [
+  { domain = { names = ["Destruction"] } },
+]
+summary = "While a 3rd+ level Destruction domain spell is uncast, melee touch reduces an object's hardness or construct's DR by highest uncast Destruction spell level (min 0) for CL rounds. Secondary: +1 insight bonus on sunder checks."
+page = 58
+
+[[feats]]
+id = "Good Devotion"
+name = "Good Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (1 min.): grant self and allies within 30 ft. DR (1 + floor(char level / 5))/evil (max 5/evil) and good-aligned weapons/natural attacks for overcoming DR. Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 58
+
+[[feats]]
+id = "Great and Small"
+name = "Great and Small"
+feat_types = ["Wild"]
+requirements = [
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Prerequisite: Wild Shape (Large). While in normal form, spend 1 Wild Shape use to grow or shrink 1 size category as enlarge person or reduce person (Su, CL = character level; nonstacking)."
+page = 59
+
+[[feats]]
+id = "Healing Devotion"
+name = "Healing Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (or auto-triggers at <=0 HP if alive) for 1 min.: gain fast healing (1 + floor(char level / 5), max 5); or spend a full-round touch action to grant it to a willing creature. Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 59
+
+[[feats]]
+id = "Holy Potency"
+name = "Holy Potency"
+feat_types = ["Tactical"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { special_ability = { prefixes = ["Turn", "Rebuke"], min_count = 1 } },
+]
+summary = "Positive-energy casters gain Balance of Life (cast cure, next round +spell level on 1 melee attack or Str check) & Conduit of Life (turn undead, next round cure vs undead gains +1/2 turn check damage, +Cha DC, x2 on nat 20 + failed save); negative-energy casters gain Conduit of Death (rebuke, next round inflict vs living gains +1/2 check damage, +Cha DC, +1 crit range) & Touch of Death (cast inflict, next round melee hit deals +2 x spell level)."
+page = 59
+
+[[feats]]
+id = "Holy Warrior"
+name = "Holy Warrior"
+feat_types = ["Reserve"]
+requirements = [
+  { domain = { names = ["War"] } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 4 }, { spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+summary = "While a 4th+ level War domain spell is uncast, gain a bonus on weapon damage rolls equal to the highest-level War domain spell available to cast. Secondary: +1 competence CL on force spells."
+page = 60
+
+[[feats]]
+id = "Imbued Healing"
+name = "Imbued Healing"
+feat_types = ["General"]
+requirements = [
+  { spell_school_sub = { specs = [{ school = "Conjuration", subschool = "Healing", min_level = 1 }], count = 1 } },
+]
+summary = "Errata: General feat (+0 slot). Casting a 1st+ level conjuration (healing) spell to heal HP also grants a 1 min./spell level carrier from 1 accessed domain (e.g., Healing: 1 temp HP/HD for 1h; Good/Evil: DR 3/evil or good; Law: +4 vs mind-affecting; Death: +4 sacred/profane vs death; Knowledge: +2 insight skill/ability; Plant: 25% fortification; Strength/Destruction: +2 melee dmg; Travel: +5 ft. speed; War: +1 weapon hit)."
+page = 60
+
+[[feats]]
+id = "Knowledge Devotion"
+name = "Knowledge Devotion"
+feat_types = ["Domain", "General"]
+summary = "Permanently add 1 chosen Knowledge skill as a class skill for all classes. Once per creature type per combat (requires 1+ rank in matching Knowledge), roll Knowledge to gain an insight bonus on attack and damage rolls vs that creature type for the encounter: <=15 (+1), 16–25 (+2), 26–30 (+3), 31–35 (+4), 36+ (+5) (Ex)."
+page = 60
+choice = { category = "SKILL", types = ["Knowledge"] }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Law Devotion"
+name = "Law Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): gain +3 sacred/profane bonus (+5 at 10th, +7 at 15th) allocated to either attack rolls or AC, reallocating at the start of each turn. Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 61
+
+[[feats]]
+id = "Luck Devotion"
+name = "Luck Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): whenever any physical or magical damage roll you make rolls below average, raise the die result to half maximum (rounded up). Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 61
+
+[[feats]]
+id = "Magic Devotion"
+name = "Magic Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day standard action: ranged touch energy bolt (range 30 ft. + 5 ft. per 2 char levels) dealing 1d6 damage per 2 character levels. Repeatable (+1/day); or expend 2 turn/rebuke uses per extra use."
+page = 61
+
+[[feats]]
+id = "Mitigate Suffering"
+name = "Mitigate Suffering"
+feat_types = ["Reserve"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+summary = "While a restoration or ability-damage-curing conjuration (healing) spell is uncast, standard action grants (2 + highest such spell level) temporary ability points to 1 damaged ability score (up to undamaged score) for 10 min. Secondary: +1 competence CL on conjuration (healing) spells."
+page = 61
+
+[[feats]]
+id = "Plant Devotion"
+name = "Plant Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (1 min.): gain +2 natural armor and 25% fortification against crits/sneak attacks (50% at 10th, 75% at 15th, 100% heavy fortification at 20th). Repeatable (+1/day); or expend 2 turn/rebuke uses per extra use."
+page = 61
+
+[[feats]]
+id = "Protection Devotion"
+name = "Protection Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day immediate action (1 min.): 30-ft. aura grants self and allies +(2 + floor(char level / 4), max +7) sacred/profane bonus to AC. Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 61
+
+[[feats]]
+id = "Protective Ward"
+name = "Protective Ward"
+feat_types = ["Reserve"]
+requirements = [
+  { domain = { names = ["Protection"] } },
+]
+summary = "While a 1st+ level abjuration spell is uncast, standard action grants self or 1 ally within 30 ft. a sacred/profane AC bonus equal to the highest uncast abjuration spell level until the start of your next turn. Secondary: +1 competence CL on abjuration spells."
+page = 61
+
+[[feats]]
+id = "Retrieve Spell"
+name = "Retrieve Spell"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn", "Rebuke"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Divine" }], excluded = [], min_count = 2 } },
+]
+summary = "Standard action: expend (1 + spell level) turn/rebuke undead attempts to recover 1 previously cast spell from the class granting turn/rebuke undead."
+page = 62
+
+[[feats]]
+id = "Spiritual Counter"
+name = "Spiritual Counter"
+feat_types = ["Divine"]
+requirements = [
+  { special_ability = { prefixes = ["Turn", "Rebuke"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Divine" }], excluded = [], min_count = 1 } },
+]
+summary = "Readied standard action: expend (2 + spell level) turn/rebuke undead attempts to counter a spell you could cast as if it were on your spell list."
+page = 62
+
+[[feats]]
+id = "Spontaneous Domains"
+name = "Spontaneous Domains"
+feat_types = ["General"]
+requirements = [
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+summary = "Prerequisite: Access to 2+ Cleric domains, 3rd-level spells. Leave daily domain spell slots open during preparation and spontaneously cast any accessible domain spell of that level (still 1 domain slot/level/day)."
+page = 62
+
+[[feats]]
+id = "Strength Devotion"
+name = "Strength Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): melee attacks bypass object hardness and count as adamantine for DR; gain a natural slam attack (Medium: 1d6 L1–5, 1d8 L6–10, 1d10 L11–15, 2d6 L16–20; +2 circumstance damage if already holding a natural weapon). Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 62
+
+[[feats]]
+id = "Sun Devotion"
+name = "Sun Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day swift action (1 min.): 1 melee weapon sheds torch-radius illumination (true sunlight within 10 ft.) and deals +character level sacred/profane damage per hit against undead. Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 62
+
+[[feats]]
+id = "Swift Call"
+name = "Swift Call"
+feat_types = ["General"]
+requirements = [
+  { special_ability = { prefixes = ["Special Mount"], min_count = 1 } },
+]
+summary = "Call your Special Mount as a swift action instead of a full-round action."
+page = 62
+
+[[feats]]
+id = "Swift Wild Shape"
+name = "Swift Wild Shape"
+feat_types = ["Wild"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fast Wild Shape" }], excluded = [], min_count = 1 } },
+]
+summary = "Activate Wild Shape as a swift action instead of a standard/move action."
+page = 62
+
+[[feats]]
+id = "Touch of Healing"
+name = "Touch of Healing"
+feat_types = ["Reserve"]
+requirements = [
+  { spell_school_sub = { specs = [{ school = "Conjuration", subschool = "Healing", min_level = 2 }], count = 1 } },
+]
+summary = "While a 2nd+ level conjuration (healing) spell is uncast, standard-action touch heals 3 HP per level of that spell on a living creature at <=50% max HP (cannot heal above half max HP). Secondary: +1 competence CL on conjuration (healing) spells."
+page = 62
+
+[[feats]]
+id = "Travel Devotion"
+name = "Travel Devotion"
+feat_types = ["Domain", "General"]
+repeatable = true
+summary = "1/day swift action (1 min.): each round, move up to your speed as a swift action (cannot also take a 5-ft. step in the same round). Repeatable (+1/day); or expend 2 turn/rebuke uses per extra use."
+page = 62
+
+[[feats]]
+id = "Trickery Devotion"
+name = "Trickery Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day standard action (1 min./level): project a silent image + unseen servant duplicate within 30 ft. (6 + char level HP). At 5th: major image + swift Bluff (+4) within 5 ft.; at 10th: swift sensory link & Str<=2 skill checks; at 15th: 1/2 Str combat & project image spell origin. Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 63
+
+[[feats]]
+id = "Umbral Shroud"
+name = "Umbral Shroud"
+feat_types = ["Reserve"]
+requirements = [
+  { spell_descriptor = { specs = [{ descriptor = "Darkness", min_level = 3 }], count = 1 } },
+]
+summary = "While a 3rd+ level darkness spell is uncast, standard action forces 1 sight-reliant foe within 30 ft. to make a Will save or suffer (5% x highest uncast darkness spell level) attack miss chance until your next turn. Secondary: darkvision 10 ft. (or +10 ft. existing darkvision)."
+page = 63
+
+[[feats]]
+id = "Venom's Gift"
+name = "Venom's Gift"
+feat_types = ["Wild"]
+requirements = [
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Wild" }], excluded = [], min_count = 2 } },
+]
+summary = "Prerequisite: 2 Wild feats, Wild Shape (Plant). Standard action, spend 1 Wild Shape use: natural attacks carry injury poison (Fort DC 10 + 1/2 HD + Con mod, 1d2 Str / 1d2 Str) for up to 1 round/CL."
+page = 63
+
+[[feats]]
+id = "War Devotion"
+name = "War Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day when fighting defensively: take -3 attack / +3 dodge AC (-2 / +4 at 7th; -1 / +5 at 15th), stacking with Combat Expertise (Ex). Repeatable (+1/day); or expend 3 turn/rebuke uses per extra use."
+page = 63
+
+[[feats]]
+id = "Water Devotion"
+name = "Water Devotion"
+feat_types = ["Domain"]
+repeatable = true
+summary = "1/day standard action (requires pouring a full waterskin): summon a water elemental for 1 min. (Small L1–5, Medium L6–10, Large L11–15, Huge L16–20). Repeatable (+1/day); or expend 1 turn/rebuke use per extra use."
+page = 64

@@ -1,0 +1,956 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Playable Psionic Races (Chapter 1, pp. 7–17 & Chapter 8 + 2006-02 Errata)
+# ==============================================================================
+
+[[races]]
+id = "Blue"
+name = "Blue"
+species_family = "Goblin"
+branch_axis = "subrace"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid", "Psionic"]
+ability_adjustments = { STR = -2, INT = 2, CHA = -2 }
+favored_class = "Psion"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+summary = "Small Humanoid (Goblinoid, Psionic); speed 30 ft.; -2 Str, +2 Int, -2 Cha; Darkvision 60 ft.; Naturally Psionic (+1 bonus PP at 1st level); +4 racial bonus on Move Silently and Ride checks; Automatic Languages: Common, Goblin; Bonus Languages: Draconic, Elven, Giant, Gnoll, Orc; Favored Class: Psion; LA +1."
+page = 13
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Blue racial Move Silently bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Blue racial Move Silently bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Blue racial Ride bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Blue racial Ride bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Goblin" }, source = { source = "expanded_psionics_handbook", reason = "Blue automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+1 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Blue racial trait" } },
+]
+
+[[races]]
+id = "Dromite"
+name = "Dromite"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = -2, WIS = -2, CHA = 2 }
+favored_class = "Wilder"
+vision = ["Darkvision (60 ft.)", "Scent"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+summary = "Small Monstrous Humanoid (Psionic); speed 20 ft.; -2 Str, -2 Wis, +2 Cha; Darkvision 60 ft., Scent, Compound Eyes (+2 racial Spot), Blind-Fight bonus feat; Chitin (+3 natural armor and resistance 5 to chosen caste energy: cold [Ice], electricity [Glimmer], fire [Fire], or sonic [Voice]); Naturally Psionic (+1 bonus PP at 1st level); Psi-Like Ability: 1/day Energy Ray matching chitin energy (ML = 1/2 HD, min 1st, Cha-based); Automatic Language: Common; Bonus Languages: Dwarven, Gnome, Goblin, Terran; Favored Class: Wilder; LA +1."
+page = 7
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Dromite Chitin natural armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Dromite Chitin natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Dromite Compound Eyes" } } }, source = { source = "expanded_psionics_handbook", reason = "Dromite Compound Eyes" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind_fight" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Dromite bonus feat" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "expanded_psionics_handbook", reason = "Dromite automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+1 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Dromite racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chitin (Resistance 5 to Cold, Electricity, Fire, or Sonic)" }, source = { source = "expanded_psionics_handbook", reason = "Dromite racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Ability: Energy Ray 1/day (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Dromite racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Scent (Ex)" }, source = { source = "expanded_psionics_handbook", reason = "Dromite racial trait" } },
+]
+
+[[races]]
+id = "Duergar (Psionic)"
+name = "Duergar (Psionic)"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf", "Duergar"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf", "Psionic"]
+ability_adjustments = { CON = 2, CHA = -4 }
+favored_class = "Fighter"
+vision = ["Darkvision (120 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+summary = "Psionic Gray Dwarf. Medium Humanoid (Dwarf, Psionic); speed 20 ft. (never reduced by armor or load); +2 Con, -4 Cha; Darkvision 120 ft.; Immune to paralysis, phantasms, and poison; +2 racial bonus on saves vs. spells and spell-like effects; Stability (+4 vs. bull rush/trip), Stonecunning (+2 Search stonework), +1 attack vs. orcs/goblinoids, +4 dodge AC vs. giants; +4 racial Move Silently, +1 Listen and Spot, +2 Appraise/Craft (stone/metal); Light Sensitivity; Naturally Psionic (+3 bonus PP at 1st level); Psi-Like Abilities: 1/day Expansion and Invisibility (self only, ML = HD, min 3rd); Automatic Languages: Common, Dwarven, Undercommon; Bonus Languages: Draconic, Giant, Goblin, Orc, Terran; Favored Class: Fighter; LA +1."
+page = 9
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven|Undercommon" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+3 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Paralysis, Phantasms, and Poison" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial immunities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Abilities: Expansion and Invisibility 1/day (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar PLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Duergar racial trait" } },
+]
+
+[[races]]
+id = "Elan"
+name = "Elan"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { CHA = -2 }
+favored_class = "Psion"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Aberration (Psionic); speed 30 ft.; -2 Cha (unaffected by spells/powers targeting Humanoids only); Naturally Psionic (+2 bonus PP at 1st level); Resistance (Su: immediate action, spend 1 PP for +4 racial bonus on saving throws until start of next action); Resilience (Su: immediate action, reduce hp damage taken by 2 per 1 PP spent); Repletion (Su: spend 1 PP to require no food or water for 24 hours); Automatic Language: Common; Bonus Languages: Any (except secret); Favored Class: Psion; LA +0."
+page = 9
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "expanded_psionics_handbook", reason = "Elan automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+2 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Elan racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistance (Su: 1 PP immediate action for +4 saves)" }, source = { source = "expanded_psionics_handbook", reason = "Elan racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resilience (Su: immediate action soak 2 dmg/PP)" }, source = { source = "expanded_psionics_handbook", reason = "Elan racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Repletion (Su: 1 PP for 24 hr no food/water)" }, source = { source = "expanded_psionics_handbook", reason = "Elan racial trait" } },
+]
+
+[[races]]
+id = "Half-Giant"
+name = "Half-Giant"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = -2, CON = 2 }
+favored_class = "Psychic Warrior"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+summary = "Medium Giant (Psionic); speed 30 ft.; +2 Str, -2 Dex, +2 Con; Low-Light Vision; Fire Acclimated (+2 racial bonus on saves vs. fire spells and effects); Powerful Build (Ex: treated as Large whenever advantageous on opposed checks and special size modifiers; wields Large weapons without penalty; 5-ft. space/reach); Naturally Psionic (+2 bonus PP at 1st level); Psi-Like Ability: 1/day Stomp (ML = 1/2 HD, min 1st, Cha-based DC); Automatic Language: Common; Bonus Languages: Draconic, Giant, Gnoll, Ignan; Favored Class: Psychic Warrior; LA +1."
+page = 12
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "expanded_psionics_handbook", reason = "Half-Giant automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+2 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Half-Giant racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Build (Ex)" }, source = { source = "expanded_psionics_handbook", reason = "Half-Giant racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Acclimated (+2 saves vs. fire)" }, source = { source = "expanded_psionics_handbook", reason = "Half-Giant racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Ability: Stomp 1/day (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Half-Giant racial trait" } },
+]
+
+[[races]]
+id = "Maenad"
+name = "Maenad"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Maenad", "Psionic"]
+favored_class = "Wilder"
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Maenad, Psionic); speed 30 ft.; Naturally Psionic (+2 bonus PP at 1st level); Psi-Like Ability: 1/day Energy Ray (sonic only; ML = 1/2 HD, min 1st); Outburst (Ex: 1/day free action up to 4 rounds, take -2 Int and -2 Wis to gain +2 Str); Automatic Languages: Common, Maenad; Bonus Languages: Aquan, Draconic, Dwarven, Elven, Goblin; Favored Class: Wilder; LA +0."
+page = 13
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Maenad" }, source = { source = "expanded_psionics_handbook", reason = "Maenad automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+2 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Maenad racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Ability: Energy Ray (Sonic) 1/day (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Maenad racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Outburst (Ex: 1/day +2 Str, -2 Int, -2 Wis for 4 rounds)" }, source = { source = "expanded_psionics_handbook", reason = "Maenad racial trait" } },
+]
+
+[[races]]
+id = "Thri-Kreen"
+name = "Thri-Kreen"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 4, INT = -2, WIS = 2, CHA = -4 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 2
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (Psionic); 2d8 RHD; speed 40 ft.; +2 Str, +4 Dex, -2 Int, +2 Wis, -4 Cha; +3 natural armor; Darkvision 60 ft.; 4 arms (4 claws 1d4 + bite 1d4 with 1/day poison [Fort DC 11 + Con mod, 1d6 Dex / paralysis 2d6 min]; qualifies for Multiweapon Fighting); Deflect Arrows bonus feat; Leap (+30 racial Jump); +4 Hide in sandy/arid settings; Immune to magic sleep; Weapon Familiarity (gythka, chatkcha); Naturally Psionic (+1 bonus PP); Psi-Like Abilities (ML = 1/2 HD, min 1st): 3/day Chameleon, Know Direction and Location; 1/day Greater Concealing Amorpha, Metaphysical Claw; Automatic Languages: Common, Thri-Kreen; Bonus Languages: Elven, Giant, Gnoll, Goblin, Halfling; Favored Class: Ranger; LA +2."
+page = 14
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen exoskeleton" } } }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen exoskeleton" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 30, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen Leap" } } }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen Leap" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "deflect_arrows" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen bonus feat" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Thri-Kreen" }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+1 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Multiple Limbs (4 Arms) & Natural Attacks (4 Claws + Poison Bite)" }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Abilities: Chameleon & Know Direction 3/day; Greater Concealing Amorpha & Metaphysical Claw 1/day (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen PLAs" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Magic Sleep Effects" }, source = { source = "expanded_psionics_handbook", reason = "Thri-Kreen racial immunity" } },
+]
+
+[[races]]
+id = "Xeph"
+name = "Xeph"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Psionic", "Xeph"]
+ability_adjustments = { STR = -2, DEX = 2 }
+favored_class = "Soulknife"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Psionic, Xeph); speed 30 ft.; -2 Str, +2 Dex; Darkvision 60 ft.; Naturally Psionic (+1 bonus PP at 1st level); +1 racial bonus on saving throws against powers, spells, and spell-like effects; Burst (Su: 3/day free action, gain +10 ft. competence speed for 3 rounds, rising to +20 ft. at 5th–8th level and +30 ft. at 9th+ level); Automatic Languages: Common, Xeph; Bonus Languages: Draconic, Elven, Gnoll, Goblin, Halfling, Sylvan; Favored Class: Soulknife; LA +0."
+page = 15
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Xeph" }, source = { source = "expanded_psionics_handbook", reason = "Xeph automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+1 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Xeph racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "+1 Racial Bonus on Saves vs. Powers, Spells, and SLAs" }, source = { source = "expanded_psionics_handbook", reason = "Xeph racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burst (Su: 3/day +10/+20/+30 ft. speed for 3 rounds)" }, source = { source = "expanded_psionics_handbook", reason = "Xeph racial trait" } },
+]
+
+# ==============================================================================
+# Chapter 8 Psionic Monsters & Playable Psionic Variants (pp. 185–217)
+# ==============================================================================
+
+[[races]]
+id = "Aboleth (Psionic)"
+name = "Aboleth (Psionic)"
+species_family = "Aboleth"
+branch_axis = "subrace"
+counts_as = ["Aboleth"]
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Aquatic", "Psionic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+summary = "Huge Aberration (Aquatic, Psionic); CR 7, LA —; 8d8 HD; speed 10 ft., swim 60 ft.; +7 natural armor; 4 tentacles (1d6 + slime, Fort DC 19); Mucus Cloud (Fort DC 19); Psi-Like Abilities (ML 13th): at will Disable, False Sensory Input, Mental Disruption, Mindlink; 3/day Ego Whip, Id Insinuation, Psionic Dominate, Thought Shield; 1/day Psionic Modify Memory, Remote Viewing, Wall of Ectoplasm."
+page = 185
+
+[[tiered_species]]
+species_id = "astral_construct"
+species_family = "Astral Construct"
+chassis = "summon_tier"
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+counts_as = ["Astral Construct"]
+speed_feet = 40
+racial_hit_die = 10
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+page = 186
+tiers = [
+  { id = "Astral Construct (1st Level)", name = "1st-Level Astral Construct", tier_label = "1st Level", size = "S", racial_hd = 1, speed_feet = 30, ability_adjustments = { STR = 4, DEX = 4 }, summary = "Small Construct (Extraplanar); CR 1/2, LA —; 1d10+10 hp (15 hp); speed 30 ft.; +5 natural armor (AC 18); slam 1d4+3; 1 Menu A special ability; summoned via Astral Construct." },
+  { id = "Astral Construct (2nd Level)", name = "2nd-Level Astral Construct", tier_label = "2nd Level", size = "M", racial_hd = 2, ability_adjustments = { STR = 6, DEX = 4 }, summary = "Medium Construct (Extraplanar); CR 1, LA —; 2d10+20 hp (31 hp); speed 40 ft.; +6 natural armor (AC 18); slam 1d6+4; 1 Menu A special ability." },
+  { id = "Astral Construct (3rd Level)", name = "3rd-Level Astral Construct", tier_label = "3rd Level", size = "M", racial_hd = 3, ability_adjustments = { STR = 10, DEX = 4 }, summary = "Medium Construct (Extraplanar); CR 2, LA —; 3d10+20 hp (36 hp); speed 40 ft.; +8 natural armor (AC 20); slam 1d6+7; 1 Menu A special ability." },
+  { id = "Astral Construct (4th Level)", name = "4th-Level Astral Construct", tier_label = "4th Level", size = "M", racial_hd = 5, ability_adjustments = { STR = 14, DEX = 4 }, summary = "Medium Construct (Extraplanar); CR 3, LA —; 5d10+20 hp (47 hp); speed 40 ft.; +10 natural armor (AC 22); slam 1d6+10; 1 Menu B ability (or 2 Menu A)." },
+  { id = "Astral Construct (5th Level)", name = "5th-Level Astral Construct", tier_label = "5th Level", size = "L", racial_hd = 7, damage_reduction = ["5/magic"], ability_adjustments = { STR = 18, DEX = 2 }, summary = "Large Construct (Extraplanar); CR 5, LA —; 7d10+30 hp (68 hp); speed 40 ft., 10-ft. reach; +13 natural armor (AC 23); 2 slams 1d8+9; DR 5/magic; 1 Menu B ability." },
+  { id = "Astral Construct (6th Level)", name = "6th-Level Astral Construct", tier_label = "6th Level", size = "L", racial_hd = 10, page = 187, damage_reduction = ["10/magic"], ability_adjustments = { STR = 22, DEX = 2 }, summary = "Large Construct (Extraplanar); CR 7, LA —; 10d10+30 hp (85 hp); speed 40 ft., 10-ft. reach; +15 natural armor (AC 25); 2 slams 1d8+11; DR 10/magic; 1 Menu B ability." },
+  { id = "Astral Construct (7th Level)", name = "7th-Level Astral Construct", tier_label = "7th Level", size = "L", racial_hd = 13, page = 187, damage_reduction = ["10/magic"], ability_adjustments = { STR = 24, DEX = 2 }, summary = "Large Construct (Extraplanar); CR 8, LA —; 13d10+30 hp (101 hp); speed 40 ft., 10-ft. reach; +17 natural armor (AC 27); 2 slams 1d8+12; DR 10/magic; 1 Menu C ability (or 2 Menu B)." },
+  { id = "Astral Construct (8th Level)", name = "8th-Level Astral Construct", tier_label = "8th Level", size = "L", racial_hd = 16, page = 187, damage_reduction = ["15/magic"], ability_adjustments = { STR = 28, DEX = 2 }, summary = "Large Construct (Extraplanar); CR 9, LA —; 16d10+30 hp (118 hp); speed 40 ft., 10-ft. reach; +19 natural armor (AC 29); 2 slams 1d8+14; DR 15/magic; 1 Menu C ability." },
+  { id = "Astral Construct (9th Level)", name = "9th-Level Astral Construct", tier_label = "9th Level", size = "H", racial_hd = 19, speed_feet = 50, page = 187, damage_reduction = ["15/magic"], ability_adjustments = { STR = 32 }, summary = "Huge Construct (Extraplanar); CR 10, LA —; 19d10+40 hp (144 hp); speed 50 ft., 15-ft. reach; +25 natural armor (AC 33); 2 slams 2d6+16; DR 15/magic; 2 Menu C abilities." },
+]
+
+[[races]]
+id = "Brain Mole"
+name = "Brain Mole"
+branch_axis = "base"
+size = "T"
+speed_feet = 15
+creature_type = "Magical Beast"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = -8, DEX = 4, CON = -4, INT = -8, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+summary = "Tiny Magical Beast (Psionic); CR 1/2, LA —; 1d10 HD; speed 15 ft., burrow 15 ft.; bite 1d3-4 + Cascade Flu disease (Fort DC 10, 1d3 Int + cascade manifest); Hide Mind (Ex), Power Conversion (Su); PLAs: at will Detect Psionics, Power Leech (ML 5th); 3/day Aversion, Mind Thrust (ML 1st)."
+page = 190
+
+[[races]]
+id = "Caller in Darkness"
+name = "Caller in Darkness"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Incorporeal", "Psionic"]
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 12
+summary = "Large Undead (Incorporeal, Psionic); CR 9, LA —; 11d12 HD; speed 30 ft., fly 60 ft. (good); 4 incorporeal touches 2d6; Steal Essence (absorbs minds of psionic/helpless victims), Unnatural Aura (30 ft.), Vulnerability to Sunlight (+2 turn resistance); PLAs (ML 7th): at will Clairvoyant Sense, Concussion Blast, Detect Psionics, Ego Whip, Mind Thrust; 3/day Death Urge, Psychic Crush, Psionic Suggestion; 1/day Co-Opt Concentration."
+page = 190
+
+[[races]]
+id = "Cerebrilith"
+name = "Cerebrilith"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Psionic", "Tanar'ri"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 14, INT = 4, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 9
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+summary = "Large Outsider (Chaotic, Evil, Extraplanar, Psionic, Tanar'ri); CR 10, LA +9 (cohort); 9d8 HD; speed 30 ft.; +15 natural armor, DR 10/good, PR 20; immune to electricity and poison, resist acid/cold/fire 10, Telepathy 100 ft.; bite 1d8 + 2 claws 1d6; Summon Tanar'ri; PLAs (ML 9th): at will Brain Lock, Detect Psionics, Ego Whip, Id Insinuation, Mind Trap, Psionic Greater Teleport; 3/day Ectoplasmic Form, Mind Probe, Psionic Dominate; 1/day Mind Thrust (9d10)."
+page = 192
+
+[[races]]
+id = "Couatl (Psionic)"
+name = "Couatl (Psionic)"
+species_family = "Couatl"
+branch_axis = "subrace"
+counts_as = ["Couatl"]
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Native", "Psionic"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = 6, WIS = 8, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 7
+racial_hd = 9
+racial_hit_die = 8
+summary = "Large Outsider (Native, Psionic); CR 10, LA +7; 9d8 HD; speed 20 ft., fly 60 ft. (good); +9 natural armor; bite 1d3 + poison (Fort DC 16, 2d4/4d4 Str), Improved Grab, Constrict 2d8+6; Ethereal Jaunt (Su), Telepathy 90 ft., manifests powers as a 9th-level Psion (Seer or Telepath) plus PLAs (at will Aura Sight, Cloud Mind, Detect Psionics, Read Thoughts; 3/day Mental Barrier, Metamorphosis, Psionic Plane Shift, Thought Shield)."
+page = 193
+
+[[races]]
+id = "Crysmal"
+name = "Crysmal"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Elemental"
+subtypes = ["Earth", "Psionic"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["5/bludgeoning"]
+summary = "Small Elemental (Earth, Psionic); CR 3, LA —; 6d8 HD; speed 30 ft., burrow 20 ft.; +8 natural armor, DR 5/bludgeoning; immune to cold and fire, resist electricity 15; sting 1d3+3; +8 racial Appraise and Spot; PLAs (ML 2nd): at will Control Object, Control Sound, Detect Psionics, Empty Mind, Mind Thrust; 3/day Psionic Dimension Door."
+page = 194
+
+[[races]]
+id = "Folugub"
+name = "Folugub"
+branch_axis = "base"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { DEX = 6, CON = 6, INT = -8, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+summary = "Medium Aberration (Psionic); CR 2, LA —; 4d8 HD; speed 40 ft.; +5 natural armor; tongue touch + Liquefy Crystal (Su: dissolves mundane or psionic crystal items on failed Fort save, DC 15) + bite 2d4."
+page = 195
+
+[[races]]
+id = "Githyanki (Psionic)"
+name = "Githyanki (Psionic)"
+species_family = "Githyanki"
+branch_axis = "subrace"
+counts_as = ["Githyanki"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Extraplanar", "Psionic"]
+ability_adjustments = { DEX = 2, CON = 2, WIS = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+summary = "Psionic Githyanki. Medium Humanoid (Extraplanar, Psionic); speed 30 ft.; +2 Dex, +2 Con, -2 Wis; Darkvision 60 ft.; Naturally Psionic (+3 bonus PP at 1st level); Power Resistance = HD + 5; Psi-Like Abilities (ML = 1/2 HD, min 1st): 3/day Far Hand, Psionic Daze; at 3rd level 3/day Concealing Amorpha; at 6th level 3/day Psionic Dimension Door; at 9th level 3/day Telekinetic Thrust and 1/day Psionic Plane Shift; +4 Diplomacy with red dragons; Automatic Language: Githyanki; Bonus Languages: Abyssal, Celestial, Common, Draconic, Infernal, Undercommon; Favored Class: Fighter; LA +2."
+page = 196
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Githyanki" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githyanki automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+3 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githyanki racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Power Resistance (HD + 5)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githyanki PR" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Abilities (Far Hand, Psionic Daze, Concealing Amorpha, Psionic Dimension Door, Telekinetic Thrust, Psionic Plane Shift)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githyanki PLAs" } },
+]
+
+[[races]]
+id = "Githzerai (Psionic)"
+name = "Githzerai (Psionic)"
+species_family = "Githzerai"
+branch_axis = "subrace"
+counts_as = ["Githzerai"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Extraplanar", "Psionic"]
+ability_adjustments = { DEX = 6, INT = -2, WIS = 2 }
+favored_class = "Monk"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+summary = "Psionic Githzerai. Medium Humanoid (Extraplanar, Psionic); speed 30 ft.; +6 Dex, -2 Int, +2 Wis; Darkvision 60 ft.; Naturally Psionic (+2 bonus PP at 1st level); Inertial Armor (+4 armor bonus to AC while conscious); Power Resistance = HD + 5; Psi-Like Abilities (ML = 1/2 HD, min 1st): 3/day Catfall, Concussion Blast, Inertial Armor, Psionic Daze; at 11th level 1/day Psionic Plane Shift; Automatic Language: Githzerai; Bonus Languages: Abyssal, Celestial, Common, Draconic, Infernal, Slaad, Undercommon; Favored Class: Monk; LA +2."
+page = 197
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Armor", source = { source = "expanded_psionics_handbook", reason = "Psionic Githzerai Inertial Armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githzerai Inertial Armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Githzerai" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githzerai automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Naturally Psionic (+2 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githzerai racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Power Resistance (HD + 5)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githzerai PR" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Psi-Like Abilities (Catfall, Concussion Blast, Inertial Armor, Psionic Daze, Psionic Plane Shift)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Githzerai PLAs" } },
+]
+
+[[races]]
+id = "Gray Glutton"
+name = "Gray Glutton"
+branch_axis = "base"
+size = "H"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 16, DEX = -2, CON = 8, INT = -8, WIS = 4, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+summary = "Huge Magical Beast (Psionic); CR 7, LA —; 9d10 HD; speed 40 ft.; +13 natural armor, PR 20; bite 2d8 + 2 claws 2d6; Null Psionic Exhalation (Su: swift action 30-ft. cone suppresses psionics for 1d6 rounds as Null Psionics Field); Track bonus feat."
+page = 199
+
+[[races]]
+id = "Intellect Devourer"
+name = "Intellect Devourer"
+branch_axis = "base"
+size = "S"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Evil", "Psionic"]
+ability_adjustments = { STR = 2, DEX = 10, CON = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "cohort_only"
+level_adjustment = 6
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/adamantine"]
+summary = "Small Aberration (Evil, Psionic); CR 7, LA +6 (cohort); 6d8 HD; speed 40 ft.; +5 natural armor, DR 10/adamantine, PR 23; immune to fire, resist electricity 15; 4 claws 1d3; Body Thief (Su: devours helpless victim's brain and animates corpse up to 7 days); Vulnerability to Protection from Evil; PLAs (ML 7th): at will Cloud Mind, Compression, Detect Psionics, Ego Whip, Empty Mind, Id Insinuation; 3/day Body Adjustment, Intellect Fortress, Painful Strike."
+page = 200
+
+[[races]]
+id = "Mind Flayer (Psionic)"
+name = "Mind Flayer (Psionic)"
+species_family = "Mind Flayer"
+branch_axis = "subrace"
+counts_as = ["Mind Flayer"]
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 8, WIS = 6, CHA = 6 }
+favored_class = "Psion"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 7
+racial_hd = 8
+racial_hit_die = 8
+summary = "Psionic Illithid. Medium Aberration (Psionic); CR 8, LA +7; 8d8 HD; speed 30 ft.; +3 natural armor, PR 25 (17 + class levels); Darkvision 60 ft., Telepathy 100 ft.; 4 tentacles 1d4 + Improved Grab + Extract Brain; Mind Blast (Ps: 60-ft. cone, Will DC 17 + Cha mod or stunned 3d4 rounds; equivalent to 4th-level power); manifests powers as a 9th-level Psion (Telepath); Favored Class: Psion (Telepath)."
+page = 201
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Psionic Mind Flayer natural armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Mind Flayer natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Mind Blast (Ps: 60-ft. cone stun 3d4 rounds)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Mind Flayer special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab & Extract Brain (Ex)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Mind Flayer special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Manifests as 9th-Level Telepath & Telepathy 100 ft." }, source = { source = "expanded_psionics_handbook", reason = "Psionic Mind Flayer manifesting" } },
+]
+
+[[races]]
+id = "Neothelid"
+name = "Neothelid"
+branch_axis = "base"
+size = "G"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 20, DEX = -4, CON = 16, INT = 6, WIS = 4, CHA = 10 }
+vision = ["Blindsight (100 ft.)"]
+playability = "non_playable"
+racial_hd = 25
+racial_hit_die = 8
+damage_reduction = ["5/-"]
+summary = "Gargantuan Aberration (Psionic); CR 15, LA —; 25d8 HD; speed 20 ft., 30-ft. space/reach; +24 natural armor, DR 5/—, PR 25; 4 tentacle rakes 2d6 + Improved Grab + Swallow Whole (2d8+10 bludgeoning + 2d6 acid); Breath Weapon (50-ft. cone of flesh-dissolving acid, 14d10 acid, Reflex DC 30 half); PLAs (ML 15th) including Mind Thrust (15d10), Psionic Charm, Psionic Teleport, Telekinetic Force/Maneuver/Thrust."
+page = 204
+
+[[races]]
+id = "Psicrystal"
+name = "Psicrystal"
+branch_axis = "base"
+size = "D"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = -9, DEX = 5, INT = -4 }
+vision = ["Sighted (40 ft.)"]
+playability = "non_playable"
+summary = "Diminutive Construct (Psionic); LA —; crystalline fragment of a manifester's personality (AC +4 size, hardness 8, hp = 1/2 master's total, HD = master's HD for effect checks); Sighted 40 ft. (ignores darkness/silence); Self-Propulsion (walk 30 ft., climb 20 ft. for 1 day per activation); scales via Psicrystal companion progression."
+page = 206
+
+[[races]]
+id = "Phthisic"
+name = "Phthisic"
+branch_axis = "base"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 10, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Scent"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+summary = "Large Monstrous Humanoid (Psionic); CR 6, LA —; 6d8 HD; speed 30 ft.; +8 natural armor, DR 10/magic, Regeneration 5 (fire/acid), resist cold 20; 2 claws 1d6 + bite 1d6 + Mind Feed (Su: bite deals 1d4 Int damage); PLAs (ML 6th): 3/day Brain Lock, Dimension Slide, Ego Whip, Mental Barrier, Mind Thrust, Skate; 1/day Body Adjustment, Catapsi."
+page = 206
+
+[[races]]
+id = "Psion-Killer"
+name = "Psion-Killer (Crystal Golem)"
+branch_axis = "base"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 20, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+summary = "Large Construct; CR 12, LA —; 15d10+30 hp; speed 20 ft.; +19 natural armor, DR 10/adamantine; 2 slams 2d10+10; Immunity to Psionics (and magic under transparency, except Shatter heals/slows and Crystallize restores full hp); Dispel Psionics (Su: free action 1/round 30-ft.-radius area dispel at ML 10th)."
+page = 207
+
+[[races]]
+id = "Puppeteer"
+name = "Puppeteer"
+branch_axis = "base"
+size = "F"
+speed_feet = 5
+creature_type = "Magical Beast"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = -9, DEX = 4, INT = 4, WIS = 6, CHA = 4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+summary = "Fine Magical Beast (Psionic); CR 1, LA —; 1/2 d10 HD (2 hp); speed 5 ft.; bite 1d2-5 + Enthrall/Dominate Host (latches onto charmed victim's neck to maintain continuous Psionic Dominate); Host Protection (splits incoming attacks 50/50 with host), Hide Mind, Telepathy 20 ft.; PLAs (ML 1st): 3/day Detect Psionics, Mental Barrier, Psionic Charm."
+page = 208
+
+[[races]]
+id = "Flesh Harrower"
+name = "Puppeteer (Flesh Harrower)"
+branch_axis = "base"
+size = "S"
+speed_feet = 20
+creature_type = "Magical Beast"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 10, WIS = 2, CHA = 2 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+summary = "Small Magical Beast (Psionic); CR 2, LA —; 3d10 HD; speed 20 ft., climb 20 ft.; +3 natural armor; bite 1d6 + 2 tail blades 1d4; Telepathy 20 ft.; PLAs (ML 3rd): 3/day Concealing Amorpha, Hustle, Mental Barrier; 1/day Vigor."
+page = 209
+
+[[races]]
+id = "Temporal Filcher"
+name = "Temporal Filcher"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+summary = "Large Aberration (Psionic); CR 3, LA —; 8d8 HD; speed 40 ft.; +3 natural armor; 4 claws 1d6 + bite 1d8 + horn 1d4 + Improved Grab; Time Filch (Su: snatch grappled victim 7 minutes forward in time alongside the filcher, then snap back instantly to origin, stranding the victim for 70 rounds; Will DC 16 negates); PLAs (ML 8th): at will Chameleon, Distract, Psionic Dimension Door, Psionic Levitate, Wall Walker; 3/day Mental Barrier."
+page = 210
+
+[[races]]
+id = "Thought Eater"
+name = "Thought Eater"
+branch_axis = "base"
+size = "S"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 2, DEX = 8, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+summary = "Small Aberration (Psionic); CR 2, LA —; 3d8 HD; speed 40 ft. (primarily Ethereal); +2 natural armor; Eat Thoughts (Su: melee touch drains 6 PP from target's reserve, or deals 1 Int damage [Will DC 12 negates PP drain]); Ethereal Jaunt (Su: shift between Ethereal and Material Planes, max 5 consecutive Material rounds); PLAs (ML 3rd): at will Detect Psionics, Distract, Precognition, Psionic Daze; 3/day Thought Shield."
+page = 211
+
+[[races]]
+id = "Thought Slayer"
+name = "Thought Slayer"
+branch_axis = "base"
+size = "H"
+speed_feet = 50
+creature_type = "Aberration"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = -4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+summary = "Huge Aberration (Psionic); CR 13, LA —; 14d8 HD; speed 50 ft.; +14 natural armor, PR 21; bite 3d6+12; Mind-Consuming Gaze (Su: 30 ft., 1d4 Int damage instantly killing at 0 Int, Fort DC 19 negates); Ethereal Jaunt (up to 10 consecutive Material rounds); PLAs (ML 14th): at will Brain Lock, Chameleon, Detect Psionics, Distract; 3/day Body Adjustment, Mental Barrier, Mind Trap, Precognition, Wall Walker; 1/day Escape Detection."
+page = 212
+
+[[races]]
+id = "Udoroot"
+name = "Udoroot"
+branch_axis = "base"
+size = "H"
+speed_feet = 0
+creature_type = "Plant"
+subtypes = ["Psionic"]
+ability_adjustments = { CON = 6, INT = -6, WIS = 2, CHA = 4 }
+vision = ["Blindsight (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+summary = "Huge Plant (Psionic); CR 5, LA —; 6d8 HD; immobile subterranean root with 6 surface crowns; +8 natural armor; immune to electricity, resist cold/fire 20; Double Manifest (Ex: manifests up to 2 PLAs per round via separate crowns); PLAs (ML 6th): at will Energy Stun, False Sensory Input, Id Insinuation, Mind Thrust, Telekinetic Force, Thought Shield; 3/day Astral Construct, Body Adjustment, Mental Barrier."
+page = 214
+
+[[races]]
+id = "Unbodied"
+name = "Unbodied"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Incorporeal", "Psionic"]
+ability_adjustments = { DEX = 2, CON = 2, INT = 4, WIS = 4, CHA = 4 }
+favored_class = "Psion"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+racial_hd = 4
+racial_hit_die = 8
+summary = "Medium Monstrous Humanoid (Incorporeal, Psionic); CR 5, LA +4; 4d8 HD; fly 30 ft. (good), Str —; Cha deflection bonus to AC (min +1); incorporeal touch 1d6; Assume Likeness (Su: +10 Disguise), Hide Mind (Su), Telekinetic Force (Ps: at will, DC 14 + Cha mod), Telepathy 100 ft.; +4 racial Bluff and Disguise; manifests powers as a 4th-level Psion (Telepath); Favored Class: Psion (Telepath)."
+page = 215
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Unbodied racial Bluff bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Unbodied racial Bluff bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Unbodied racial Disguise bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Unbodied racial Disguise bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Assume Likeness (Su) & Hide Mind (Su)" }, source = { source = "expanded_psionics_handbook", reason = "Unbodied racial traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Telekinetic Force at Will (Ps) & Manifests as 4th-Level Telepath" }, source = { source = "expanded_psionics_handbook", reason = "Unbodied manifesting" } },
+]
+
+[[races]]
+id = "Yuan-Ti Pureblood (Psionic)"
+name = "Yuan-Ti Pureblood (Psionic)"
+species_family = "Yuan-Ti"
+branch_axis = "subrace"
+counts_as = ["Yuan-Ti"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { DEX = 2, INT = 2, CHA = 2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 4
+racial_hit_die = 8
+summary = "Psionic Yuan-Ti Pureblood. Medium Monstrous Humanoid (Psionic); CR 3, LA +2; 4d8 HD; speed 30 ft.; +2 Dex, +2 Int, +2 Cha; +1 natural armor, PR 14; Alertness and Blind-Fight bonus feats; +5 Disguise impersonating humans; Psi-Like Abilities (ML 4th): at will Detect Hostile Intent; 3/day Concealing Amorpha, Matter Agitation, Mind Thrust; 1/day Aversion, Psionic Charm; Favored Class: Ranger."
+page = 216
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Pureblood natural armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Pureblood natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind_fight" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Power Resistance 14 & Psi-Like Abilities (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Pureblood traits" } },
+]
+
+[[races]]
+id = "Yuan-Ti Halfblood (Psionic)"
+name = "Yuan-Ti Halfblood (Psionic)"
+species_family = "Yuan-Ti"
+branch_axis = "subrace"
+counts_as = ["Yuan-Ti"]
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, INT = 8, WIS = 8, CHA = 6 }
+favored_class = "Psion"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 5
+racial_hd = 7
+racial_hit_die = 8
+summary = "Psionic Yuan-Ti Halfblood. Medium Monstrous Humanoid (Psionic); CR 5, LA +5; 7d8 HD; speed 30 ft.; +4 Str, +2 Dex, +2 Con, +8 Int, +8 Wis, +6 Cha; +3 natural armor, PR 16; Alertness and Blind-Fight bonus feats; bite 1d6 + poison (Fort DC 14, 1d6 Con); Alternate Form (viper); PLAs (ML 8th): at will Chameleon, Detect Hostile Intent; 3/day Dissolving Touch, Aversion, Psionic Charm, Concealing Amorpha, Demoralize; 1/day Psionic Suggestion, Mindlink; Favored Class: Psion."
+page = 216
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Halfblood natural armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Halfblood natural armor" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind_fight" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Power Resistance 16, Poison Bite, Alternate Form & Psi-Like Abilities (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Halfblood traits" } },
+]
+
+[[races]]
+id = "Yuan-Ti Abomination (Psionic)"
+name = "Yuan-Ti Abomination (Psionic)"
+species_family = "Yuan-Ti"
+branch_axis = "subrace"
+counts_as = ["Yuan-Ti"]
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Psionic"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 10, WIS = 10, CHA = 8 }
+favored_class = "Psion"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 7
+racial_hd = 9
+racial_hit_die = 8
+summary = "Psionic Yuan-Ti Abomination. Large Monstrous Humanoid (Psionic); CR 7, LA +7; 9d8 HD; speed 30 ft., climb 20 ft., swim 20 ft., 10-ft. reach; +8 Str, +2 Dex, +6 Con, +10 Int, +10 Wis, +8 Cha; +10 natural armor, PR 18; Alertness and Blind-Fight bonus feats; bite 2d6 + poison + Improved Grab + Constrict 1d6+6; PLAs (ML 10th): at will Aversion, Chameleon, Detect Hostile Intent; 3/day Concealing Amorpha, Dissolving Touch, Psionic Charm, Psionic Suggestion; 1/day Brain Lock, Ego Whip, Psionic Dominate; Favored Class: Psion."
+page = 217
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Abomination natural armor" } } }, source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Abomination natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Climb speed racial bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Climb speed racial bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "expanded_psionics_handbook", reason = "Swim speed racial bonus" } } }, source = { source = "expanded_psionics_handbook", reason = "Swim speed racial bonus" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind_fight" }, ignore_prerequisites = true }, source = { source = "expanded_psionics_handbook", reason = "Bonus feat" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Power Resistance 18, Improved Grab, Constrict, Poison & Psi-Like Abilities (Ps)" }, source = { source = "expanded_psionics_handbook", reason = "Psionic Yuan-Ti Abomination traits" } },
+]
+
+# ==============================================================================
+# Inherited Psionic Template (Chapter 8, p. 205)
+# ==============================================================================
+
+[[templates]]
+id = "Phrenic"
+name = "Phrenic Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+ability_adjustments = { INT = 2, WIS = 2, CHA = 4 }
+subtypes = ["Psionic"]
+spell_resistance = "HD+10"
+type_tags = ["Template", "Inherited", "Psionic"]
+summary = "Inherited psionic template for any non-mindless creature lacking the Psionic subtype (animals become magical beasts); +2 Int (if Int >= 3), +2 Wis, +4 Cha; Naturally Psionic (+1 bonus PP); Power Resistance = HD + 10; HD-scaled Psi-Like Abilities (ML = HD): 1+ HD 3/day Defensive Precognition, 1/day Force Screen; 3+ HD 3/day Empty Mind, Mind Thrust; 5+ HD 1/day Body Adjustment, Brain Lock; 7+ HD 1/day Aversion, Psionic Blast; 9+ HD 3/day Intellect Fortress, 1/day Psychic Crush; 11+ HD 1/day Psionic Dominate; 13+ HD 1/day Energy Current, Tower of Iron Will; 15+ HD 3/day Psionic Teleport; 17+ HD 1/day Fission; 19+ HD 1/day Ultrablast. CR +1 (1–5 HD), +2 (6–10 HD), +3 (11+ HD); LA +2."
+page = 205
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Naturally Psionic (+1 PP)" }, source = { source = "expanded_psionics_handbook", reason = "Phrenic Creature trait" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Psi-Like Abilities (Phrenic Creature, ML = HD)" }, source = { source = "expanded_psionics_handbook", reason = "Phrenic Creature HD-scaled PLAs" } },
+]
+
+# ==============================================================================
+# Psicrystal Companion Progression & 15 Personalities (Chapter 2, pp. 21–23)
+# ==============================================================================
+
+[[companion_mods]]
+id = "Psicrystal_1"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+abilities = ["Alertness", "Improved Evasion", "Personality", "Self-Propulsion", "Share Powers", "Sighted (40 ft.)", "Telepathic Link"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "(MasterLevel-1)/2", bonus_type = "NaturalArmor" },
+  { target = "STAT.INT", formula = "(MasterLevel-1)/2" },
+]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_3"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 3
+abilities = ["Deliver Touch Powers"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_5"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 5
+abilities = ["Telepathic Speech"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_9"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 9
+abilities = ["Flight (50 ft., poor)"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_11"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 11
+spell_resistance = "MasterLevel+5"
+abilities = ["Power Resistance"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_13"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 13
+abilities = ["Sight Link"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_15"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 15
+abilities = ["Channel Power"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Artiste"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Craft"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Bully"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Intimidate"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Coward"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Hide"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Friendly"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Diplomacy"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Hero"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +2 Fortitude"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Liar"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Bluff"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Meticulous"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Search"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Nimble"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +2 Initiative"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Observant"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Spot"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Poised"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Balance"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Resolved"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +2 Will"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Sage"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 to One Chosen Knowledge Skill"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Single_Minded"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Concentration"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Sneaky"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Move Silently"]
+page = 22
+
+[[companion_mods]]
+id = "Psicrystal_Sympathetic"
+companion_type = "Psicrystal"
+master_variable = "PsiCrystalLVL"
+master_level = 1
+races = ["Psicrystal"]
+abilities = ["Master: +3 Sense Motive"]
+page = 22

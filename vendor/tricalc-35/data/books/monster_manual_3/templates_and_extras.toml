@@ -1,0 +1,260 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Monster Manual III — Templates, Exotic Weapons & Animal Companions
+# Verified against Monster Manual III RAW & Official WotC Errata.
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Appendix Monster Feats (pp. 206–207) are omitted here because every feat
+#     is already canonically defined in earlier books: Ability Focus, Empower
+#     Spell-Like Ability, Multiattack, and Quicken Spell-Like Ability (mm);
+#     Maximize Spell-Like Ability (complete_arcane); Improved Toughness
+#     (complete_warrior); Powerful Charge (miniatures).
+#   - Warforged PC feats (Adamantine Body, Improved Fortification, Mithral Body,
+#     Mithral Fluidity) belong to eberron_campaign_setting alongside Warforged.
+#   - Harpoon exotic weapon is omitted because it is canonically defined in
+#     stormwrack.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Monster Templates (5 entries)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Living Spell"
+name = "Living Spell"
+kind = "acquired"
+playability = "non_playable"
+hit_die_override = "d10"
+type_override = "Ooze"
+vision = ["Blindsight (60 ft.)"]
+damage_reduction = [
+  { value = "10/magic", condition = { hit_dice = { min = 1 } } },
+]
+spell_resistance = "10+HD"
+type_tags = ["Template", "Acquired", "Ooze"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell Effect (Su): Slam & Engulf Trigger Bound Spell(s)" }, source = { source = "Monster Manual III p.91", reason = "Living Spell offensive signature" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Engulf (Ex)" }, source = { source = "Monster Manual III p.91", reason = "Living Spell engulf attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Deflection Bonus to AC Equal to Highest Bound Spell Level" }, source = { source = "Monster Manual III p.91", reason = "Living Spell deflection AC" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance Bonus on All Saves Equal to Highest Bound Spell Level" }, source = { source = "Monster Manual III p.91", reason = "Living Spell save resistance" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ooze Traits & Vulnerability to Turn/Rebuke Living Spell" }, source = { source = "Monster Manual III p.91", reason = "Living Spell ooze traits" } },
+]
+summary = "Autonomous mindless Ooze manifestation of one or more area/effect spells (not targeted/ray-only spells). Size scales by caster level (Small CL 1–6, Medium CL 7–12, Large CL 13+); HD = CL d10; speed 20 ft./40 ft./60 ft. by original spell range (Close/Medium/Long); Str & Con = 10 + highest spell level, Dex & Wis = 7 + highest spell level, Int —, Cha = 10 + highest spell level; deflection AC and resistance bonus on saves equal highest spell level; DR 10/magic; SR 10 + CL; slam + Spell Effect (subjects struck or engulfed to all bound spells at save DC 10 + SL + Cha mod) and Engulf."
+page = 91
+
+[[templates]]
+id = "Spellwarped Creature"
+name = "Spellwarped Creature"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 4 }
+type_override = "Aberration"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+spell_resistance = "11+HD"
+type_tags = ["Template", "Inherited", "Aberration"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Fey" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+    { kind = "creature_type", value = "Plant" },
+    { kind = "creature_type", value = "Vermin" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "SpellwarpedNA", source = { source = "Monster Manual III p.162", reason = "Spellwarped Creature natural armor" } } }, source = { source = "Monster Manual III p.162", reason = "Spellwarped Creature natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell Absorption (Su)" }, source = { source = "Monster Manual III p.162", reason = "Spellwarped Creature spell absorption" } },
+]
+summary = "Inherited template for any corporeal living non-outsider creature warped by raw arcane magic. Type becomes Aberration (Augmented); Str +4, Dex +2, Con +4, Int +4; +2 natural armor; Darkvision 60 ft.; SR 11 + HD; and Spell Absorption (Su: whenever a spell fails to penetrate SR, choose +4 enhancement Str/Dex/Con for 1 min, 5 x spell level temporary HP, +5 x spell level base speed for 1 min, or Resistance 10 to one energy type for 1 min). CR +1 (1–3 HD), +2 (4–10 HD), or +3 (11+ HD); Level Adjustment +3."
+page = 162
+
+[[templates]]
+id = "Topiary Guardian"
+name = "Topiary Guardian"
+kind = "acquired"
+playability = "non_playable"
+hit_die_override = "d8"
+type_override = "Plant"
+vision = ["Low-Light", "Tremorsense (30 ft.)"]
+type_tags = ["Template", "Acquired", "Plant"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Animal" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Merciful (Ex): Deal Nonlethal Damage Without -4 Attack Penalty" }, source = { source = "Monster Manual III p.173", reason = "Topiary Guardian Merciful" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Resistance to Cold 10 and Electricity 10" }, source = { source = "Monster Manual III p.173", reason = "Topiary Guardian resistances" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Vulnerability to Fire & Size-Scaled DR/Slashing (5/10/15)" }, source = { source = "Monster Manual III p.173", reason = "Topiary Guardian plant defenses" } },
+]
+summary = "Animated sculpted hedge template modeled on a Medium, Large, or Huge Animal. Type becomes mindless Plant (Int —); HD replaced by size (Medium 5d8, Large 10d8, Huge 20d8); retains land speed only (loses fly/swim/climb/burrow) and extraordinary physical attacks; natural armor set by size (+6/+8/+12, MM3 Errata); gains Merciful (no -4 penalty for nonlethal damage), Low-Light Vision, Tremorsense 30 ft., DR 5/slashing (Medium), 10/slashing (Large), or 15/slashing (Huge), Cold & Electricity Resistance 10, and Vulnerability to Fire."
+page = 173
+
+[[templates]]
+id = "Voidmind Creature"
+name = "Voidmind Creature"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 3
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = 2, CON = 4, INT = 2, CHA = -2 }
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 1 } } },
+]
+spell_resistance = "10+HD"
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Fey" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "VoidmindNA", source = { source = "Monster Manual III p.187", reason = "Voidmind Creature natural armor" } } }, source = { source = "Monster Manual III p.187", reason = "Voidmind Creature natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.188", reason = "Voidmind Creature skill bonus" } } }, source = { source = "Monster Manual III p.188", reason = "Voidmind Creature skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.188", reason = "Voidmind Creature skill bonus" } } }, source = { source = "Monster Manual III p.188", reason = "Voidmind Creature skill bonus" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monster Manual III p.188", reason = "Voidmind Creature skill bonus" } } }, source = { source = "Monster Manual III p.188", reason = "Voidmind Creature skill bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Monster Manual III p.188", reason = "Voidmind Creature bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "great_fortitude" }, ignore_prerequisites = true }, source = { source = "Monster Manual III p.188", reason = "Voidmind Creature bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Sentient Tentacle (Ex): +5 ft. Reach Slam, Improved Grab & Constrict" }, source = { source = "Monster Manual III p.188", reason = "Voidmind cranial slime tentacle" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Cone of Slime (Su) 1/day" }, source = { source = "Monster Manual III p.188", reason = "Voidmind 30-ft. acid/will-sapping cone" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid, Mind-Affecting, Ability Damage/Drain, and Energy Drain" }, source = { source = "Monster Manual III p.188", reason = "Voidmind immunities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Mind Flayer Host (Su)" }, source = { source = "Monster Manual III p.188", reason = "Bound to illithid cabal" } },
+]
+summary = "Acquired template for corporeal living non-plant/vermin/construct creatures whose brains were hollowed and refilled with sentient psionic slime by illithids. Str +4, Dex +2, Con +4, Int +2, Cha -2; +4 natural armor; DR 5/magic; SR 10 + HD; Sentient Tentacle (+5 ft. reach slam + Improved Grab + Constrict), Cone of Slime 1/day (30-ft. cone, HD d6 acid + -2 Will & stun, Con-based Ref/Fort), Immunity to Acid, Mind-Affecting, Ability Damage/Drain, and Energy Drain, +4 Bluff/Escape Artist/Intimidate, Alertness & Great Fortitude bonus feats, and Mind Flayer Host. CR +1 (or +2 at 10+ HD); LA +3."
+page = 187
+
+[[templates]]
+id = "Woodling"
+name = "Woodling"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 3
+vision = ["Low-Light"]
+damage_reduction = [
+  { value = "5/slashing", condition = { hit_dice = { min = 1 } } },
+]
+natural_attacks = [
+  { name = "Slam", count = 1, damage = "1d6", types = ["Weapon", "Natural", "Melee", "Bludgeoning"] },
+]
+type_tags = ["Template", "Inherited"]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "creature_type", value = "Aberration" },
+    { kind = "creature_type", value = "Animal" },
+    { kind = "creature_type", value = "Dragon" },
+    { kind = "creature_type", value = "Fey" },
+    { kind = "creature_type", value = "Giant" },
+    { kind = "creature_type", value = "Humanoid" },
+    { kind = "creature_type", value = "Magical Beast" },
+    { kind = "creature_type", value = "Monstrous Humanoid" },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "WoodlingNA", source = { source = "Monster Manual III p.197", reason = "Woodling bark natural armor" } } }, source = { source = "Monster Manual III p.197", reason = "Woodling bark natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Plant Traits (Ex) & Vulnerability to Fire" }, source = { source = "Monster Manual III p.198", reason = "Woodling plant immunities and fire vulnerability" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Woodling Spell-Like Abilities (Wis 8+, HD-Scaled)" }, source = { source = "Monster Manual III p.198", reason = "Speak with Plants, Entangle, Summon Nature's Ally II/IV, Command Plants, Wall of Thorns, Shambler" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "+4 Racial Hide & Move Silently in Aboveground Natural Environments" }, source = { source = "Monster Manual III p.198", reason = "Woodling camouflage" } },
+]
+summary = "Inherited sylvan template for corporeal living non-ooze/plant/vermin creatures infused with primeval forest essence (animals become Magical Beasts). Gains +7 natural armor, slam attack (1d6 Medium), Low-Light Vision, DR 5/slashing, full Plant Traits (immune to poison, sleep, paralysis, polymorph, stunning, mind-affecting, critical hits, and sneak attacks), Vulnerability to Fire, +4 Hide and Move Silently in aboveground natural terrain, and HD-scaled Druid SLAs (Speak with Plants, Entangle, Summon Nature's Ally II/IV, Command Plants, Wall of Thorns, Shambler). CR +1 (1–7 HD) or +2 (8+ HD); LA +3."
+page = 197
+
+# ------------------------------------------------------------------------------
+# Section 2: Exotic Monster Weapons (2 entries)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Flindbar"
+name = "Flindbar"
+cost_gp = 30.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Exotic", "OneHanded", "Bludgeoning", "Flail", "Metal"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Flindbar"
+page = 62
+summary = "Exotic one-handed melee weapon (chain-linked twin iron bars; Flinds treat as martial): deals 2d4 bludgeoning (19–20/x2), grants +2 bonus on opposed disarm rolls (including avoiding being disarmed), and whenever a proficient wielder threatens a critical hit, they may make an immediate free disarm attempt before confirming the critical hit without provoking an attack of opportunity."
+
+[[equipment]]
+id = "Sandblaster"
+name = "Sandblaster"
+cost_gp = 15.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Ranged", "Exotic", "TwoHanded", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slot = "weapon"
+proficiency = "Sandblaster"
+page = 59
+summary = "Exotic two-handed ranged tube horn favored by Sand Giants (30 gp / 10 lb. for Large version): blows a 10-ft. cone of scouring sand dealing 1d8 piercing damage (2d6 Large; Reflex DC 10 + 1/2 attacker BAB + Con mod half) and stunning targets for 1 round on a failed Fortitude save (same DC; creatures with eye protection or closed eyes gain +2). Reloading sand requires a full-round action."
+
+# ------------------------------------------------------------------------------
+# Section 3: Druid & Ranger Animal Companions (5 entries)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "SwindlespitterCompanion_1"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Link", "Share Spells"]
+races = ["Dinosaur (Swindlespitter)"]
+page = 41
+
+[[companion_mods]]
+id = "FleshrakerCompanion_4"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 4
+hit_dice_bonus = 0
+abilities = ["Link", "Share Spells", "Alternative Animal Companion (Effective Druid Level -3)"]
+races = ["Dinosaur (Fleshraker)"]
+page = 40
+
+[[companion_mods]]
+id = "BloodstrikerCompanion_10"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 10
+hit_dice_bonus = 0
+abilities = ["Link", "Share Spells", "Alternative Animal Companion (Effective Druid Level -9)"]
+races = ["Dinosaur (Bloodstriker)"]
+page = 39
+
+[[companion_mods]]
+id = "SeaTigerCompanion_10"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 10
+hit_dice_bonus = 0
+abilities = ["Link", "Share Spells", "Alternative Animal Companion (Effective Druid Level -9)"]
+races = ["Sea Tiger"]
+page = 147
+
+[[companion_mods]]
+id = "MastodonCompanion_16"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 16
+hit_dice_bonus = 0
+abilities = ["Link", "Share Spells", "Alternative Animal Companion (Effective Druid Level -15)"]
+races = ["Mastodon"]
+page = 101

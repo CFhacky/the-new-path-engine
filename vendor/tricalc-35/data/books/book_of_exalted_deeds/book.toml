@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "book_of_exalted_deeds"
+title = "Book of Exalted Deeds"
+zh_title = "善行之书"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2004-09"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/book_of_exalted_deeds/_book_of_exalted_deeds.pcc"
+includes = [
+  "classes_prestige.toml",
+  "feats.toml",
+  "spells_and_domains.toml",
+  "equipment.toml",
+  "races_and_monsters.toml",
+]

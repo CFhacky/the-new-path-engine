@@ -1,0 +1,604 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Specific Magic Armors, Shields, Weapons &
+# Campaign Firearms / Asian Weapons (pp. 162–164, 180–182, 186–190)
+# Note: `Katana (3.0e)` and `Wakizashi (3.0e)` reside in `phb_30e` (PHB pp.101–103).
+# ==============================================================================
+
+# --- 3.0e Specific Armors & Shields (DMG 3.0e pp. 180–182) ---
+
+[[equipment]]
+id = "Full Plate of Speed"
+name = "Full Plate of Speed"
+cost_gp = 16500.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 180
+summary = "3.0e Exclusive Item (replaced by Mithral Full Plate of Speed at 26,500 gp in 3.5e): +1 steel full plate (16,500 gp) allowing wearer to activate 3.0e haste (+4 haste AC and 1 extra partial action/round) for up to 10 consecutive rounds 1/day."
+
+[[equipment]]
+id = "Rhino Hide (3.0e)"
+name = "Rhino Hide (3.0e)"
+cost_gp = 5165.0
+weight_lb = 25.0
+armor_bonus = 5
+max_dex_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 20
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Hide"
+page = 180
+summary = "3.0e Printing: +2 hide armor (-1 ACP) dealing double normal damage (x2, or +1 multiplier on a lance charge; errata/3.5e adjusted to +2d6) on any successful charge attack made by the wearer, including a mounted charge."
+
+[[equipment]]
+id = "Adamantine Breastplate (3.0e)"
+name = "Adamantine Breastplate (3.0e)"
+cost_gp = 5200.0
+weight_lb = 30.0
+armor_bonus = 7
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Adamantine", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+material = "Adamantine"
+page = 180
+summary = "3.0e Printing (5,200 gp vs. 10,200 gp in 3.5e): Nonmagical adamantine breastplate granting a +2 natural enhancement bonus to AC (total +7 armor AC, persists in antimagic; no DR 2/— in 3.0e)."
+
+[[equipment]]
+id = "Dwarven Plate (3.0e)"
+name = "Dwarven Plate (3.0e)"
+cost_gp = 11500.0
+weight_lb = 50.0
+armor_bonus = 11
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Adamantine", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+material = "Adamantine"
+page = 180
+summary = "3.0e Printing (11,500 gp vs. 16,500 gp in 3.5e): Nonmagical adamantine full plate granting a +3 natural enhancement bonus to AC (total +11 armor AC, persists in antimagic; no DR 3/— in 3.0e)."
+
+[[equipment]]
+id = "Plate Armor of the Deep (3.0e)"
+name = "Plate Armor of the Deep (3.0e)"
+cost_gp = 16650.0
+weight_lb = 50.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 181
+summary = "3.0e Printing (16,650 gp vs. 24,650 gp in 3.5e): +1 full plate treated as unarmored for Swim checks, allowing underwater breathing and speech with any water-breathing creature with a language."
+
+[[equipment]]
+id = "Banded Mail of Luck (3.0e)"
+name = "Banded Mail of Luck (3.0e)"
+cost_gp = 18900.0
+weight_lb = 35.0
+armor_bonus = 9
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Banded Mail"
+page = 180
+summary = "3.0e Printing: +3 banded mail; 1/week allows wearer to require an attacker to reroll a successful attack roll."
+
+[[equipment]]
+id = "Breastplate of Command (3.0e)"
+name = "Breastplate of Command (3.0e)"
+cost_gp = 21250.0
+weight_lb = 30.0
+armor_bonus = 7
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Specific"]
+slot = "body"
+base_item = "Breastplate"
+page = 180
+summary = "3.0e Printing (21,250 gp vs. 25,400 gp in 3.5e): +2 breastplate granting +2 competence bonus on Charisma checks, turning checks, Charisma-based skill checks, and Leadership score; friendly troops within 360 ft. become braver."
+
+[[equipment]]
+id = "Celestial Armor (3.0e)"
+name = "Celestial Armor (3.0e)"
+cost_gp = 25300.0
+weight_lb = 20.0
+armor_bonus = 6
+max_dex_bonus = 8
+armor_check_penalty = -2
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Specific"]
+slot = "body"
+base_item = "Chainmail"
+page = 180
+summary = "3.0e Printing (25,300 gp, +1 chainmail vs. 22,400 gp +3 chainmail in 3.5e): Fine +1 chainmail worn under normal clothing as light armor (Max Dex +8, ACP -2, ASF 15%); casts 3.0e Fly 1/day (90-ft. speed)."
+
+[[equipment]]
+id = "Demon Armor (3.0e)"
+name = "Demon Armor (3.0e)"
+cost_gp = 41650.0
+weight_lb = 50.0
+armor_bonus = 12
+max_dex_bonus = 1
+armor_check_penalty = -5
+arcane_failure_percent = 35
+type_tags = ["Armor", "Heavy", "Magic", "Specific"]
+slot = "body"
+base_item = "Full Plate"
+page = 180
+summary = "3.0e Printing (41,650 gp vs. 52,260 gp in 3.5e): +4 full plate granting +1 claw attacks (1d10 plus Contagion Fort DC 14); bestows 1 negative level on nonevil wearers."
+
+[[equipment]]
+id = "Spined Shield (3.0e)"
+name = "Spined Shield (3.0e)"
+cost_gp = 2670.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Large Steel Shield"
+page = 182
+summary = "3.0e Printing (2,670 gp vs. 5,580 gp in 3.5e): +1 spiked large steel shield; fires up to 3 spines/day (+1, 120-ft. range increment, 1d10, 19–20/x2)."
+
+[[equipment]]
+id = "Winged Shield (3.0e)"
+name = "Winged Shield (3.0e)"
+cost_gp = 15157.0
+weight_lb = 10.0
+armor_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Nonmetal", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Large Wooden Shield"
+page = 182
+summary = "3.0e Printing (15,157 gp vs. 17,257 gp in 3.5e): +3 large wooden shield; 1/day carries wielder aloft as the 3.0e Fly spell."
+
+# --- 3.0e Specific Magic Weapons & Ammunition (DMG 3.0e pp. 186–190) ---
+
+[[equipment]]
+id = "Screaming Bolt (3.0e)"
+name = "Screaming Bolt (3.0e)"
+cost_gp = 257.0
+weight_lb = 0.1
+type_tags = ["Ammunition", "Bolt", "Magic", "Specific"]
+slot = "none"
+base_item = "Crossbow Bolt"
+page = 189
+summary = "3.0e Printing (257 gp): +2 bolt forcing enemies within 20 ft. of its path to pass Will DC 14 or suffer -2 morale on saves, skill checks, and attacks."
+
+[[equipment]]
+id = "Javelin of Lightning (3.0e)"
+name = "Javelin of Lightning (3.0e)"
+cost_gp = 750.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Javelin"
+base_item = "Javelin"
+page = 189
+summary = "3.0e Printing (750 gp vs. 1,500 gp in 3.5e): Transforms into a 5d6 Lightning Bolt when hurled (Ref DC 14 half; consumed in the attack)."
+
+[[equipment]]
+id = "Adamantine Dagger (3.0e)"
+name = "Adamantine Dagger (3.0e)"
+cost_gp = 3002.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Masterwork", "Adamantine", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+material = "Adamantine"
+page = 186
+summary = "3.0e Printing: Nonmagical adamantine dagger with a permanent +1 natural enhancement bonus on BOTH attack and damage rolls (persists in antimagic; 3.5e removed the +1 damage)."
+
+[[equipment]]
+id = "Adamantine Battleaxe (3.0e)"
+name = "Adamantine Battleaxe (3.0e)"
+cost_gp = 9010.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Masterwork", "Adamantine", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Battleaxe"
+base_item = "Battleaxe"
+material = "Adamantine"
+page = 186
+summary = "3.0e Printing (9,010 gp vs. 3,010 gp in 3.5e): Nonmagical adamantine battleaxe with a permanent +2 natural enhancement bonus on BOTH attack and damage rolls (persists in antimagic)."
+
+[[equipment]]
+id = "Dagger of Venom (3.0e)"
+name = "Dagger of Venom (3.0e)"
+cost_gp = 9302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 186
+summary = "3.0e Printing (9,302 gp vs. 8,302 gp in 3.5e): +1 black dagger; 1/day free action on hit injects poison (Fort DC 14, 1d10 Con initial/secondary)."
+
+[[equipment]]
+id = "Trident of Fish Command (3.0e)"
+name = "Trident of Fish Command (3.0e)"
+cost_gp = 13815.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Trident"
+base_item = "Trident"
+page = 190
+summary = "3.0e Printing (13,815 gp vs. 18,650 gp in 3.5e): +1 trident; 3/day charms up to 14 HD of aquatic animals within 30 ft. (Will DC 16 negates)."
+
+[[equipment]]
+id = "Sword of Subtlety (3.0e)"
+name = "Sword of Subtlety (3.0e)"
+cost_gp = 15310.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Short Sword"
+base_item = "Short Sword"
+page = 190
+summary = "3.0e Printing (15,310 gp vs. 22,310 gp in 3.5e): +1 short sword granting a +4 bonus on attack and damage rolls when making a sneak attack."
+
+[[equipment]]
+id = "Mace of Terror (3.0e)"
+name = "Mace of Terror (3.0e)"
+cost_gp = 17812.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 189
+summary = "3.0e Printing (17,812 gp vs. 38,552 gp in 3.5e): +2 heavy mace; 3/day radiates terror in a 30-ft. cone (Will DC 16 or flee; 20% chance per use wielder permanently loses 1 point of Charisma in 3.0e!)."
+
+[[equipment]]
+id = "Flame Tongue (3.0e)"
+name = "Flame Tongue (3.0e)"
+cost_gp = 18315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 189
+summary = "3.0e Printing (18,315 gp vs. 20,715 gp in 3.5e): +1 flaming burst longsword (no 4d6 fire ray in 3.0e)."
+
+[[equipment]]
+id = "Nine Lives Stealer (3.0e)"
+name = "Nine Lives Stealer (3.0e)"
+cost_gp = 25315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 189
+summary = "3.0e Printing (25,315 gp): +2 evil longsword with 9 charges; on ANY critical hit (expanding with Improved Critical/Keen Edge), target must pass Fort DC 20 or die instantly; bestows 2 negative levels on good wielders."
+
+[[equipment]]
+id = "Oathbow (3.0e)"
+name = "Oathbow (3.0e)"
+cost_gp = 27800.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Longbow"
+page = 189
+summary = "3.0e Printing (27,800 gp vs. 25,600 gp in 3.5e): +1/+2 white longbow; against a sworn enemy its bonus becomes +3 and arrows deal double normal damage (or x4 on critical hits), dropping to masterwork against others until the target dies or 7 days pass."
+
+[[equipment]]
+id = "Sword of Life Stealing (3.0e)"
+name = "Sword of Life Stealing (3.0e)"
+cost_gp = 30315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 190
+summary = "3.0e Printing (30,315 gp vs. 25,715 gp in 3.5e): +2 black iron longsword bestowing 1 negative level on ANY confirmed critical hit and granting 1d6 temporary HP."
+
+[[equipment]]
+id = "Frost Brand (3.0e)"
+name = "Frost Brand (3.0e)"
+cost_gp = 49350.0
+weight_lb = 15.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 189
+summary = "3.0e Printing (49,350 gp vs. 54,475 gp in 3.5e): +3 frost greatsword absorbing the first 10 points of fire damage per round and extinguishing normal fires in a 20-ft. radius (50% chance to dispel magical fire effects)."
+
+[[equipment]]
+id = "Rapier of Puncturing (3.0e)"
+name = "Rapier of Puncturing (3.0e)"
+cost_gp = 50320.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Martial", "Piercing", "Magic", "Specific", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 189
+summary = "3.0e Printing: +2 wounding rapier (inflicting cumulative 1 HP/round bleeding per hit under 3.0e wounding); 3/day touch attack deals 1d6 Constitution drain."
+
+[[equipment]]
+id = "Sword of the Planes (3.0e)"
+name = "Sword of the Planes (3.0e)"
+cost_gp = 52315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 190
+summary = "3.0e Printing (52,315 gp vs. 22,315 gp in 3.5e): +1 longsword on Material Plane (+2 on Elemental Planes/vs. elementals, +3 on Astral/Ethereal, +4 on Outer Planes/vs. outsiders)."
+
+[[equipment]]
+id = "Mace of Smiting (3.0e)"
+name = "Mace of Smiting (3.0e)"
+cost_gp = 75312.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 189
+summary = "3.0e Printing: +3 heavy mace (+5 vs. constructs) that utterly destroys a construct on ANY confirmed critical hit (no saving throw; restricted to natural 20 in 3.5e) and deals x4 critical damage to outsiders."
+
+[[equipment]]
+id = "Holy Avenger (3.0e)"
+name = "Holy Avenger (3.0e)"
+cost_gp = 120630.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 189
+summary = "3.0e Printing: +2 steel longsword (not cold iron in 3.0e) that becomes a +5 holy longsword in a Paladin's hands, granting SR 15 (fixed SR 15 in 3.0e vs. 5 + Paladin level in 3.5e) in a 5-ft. radius and Dispel Magic (area in 5-ft. radius at Paladin class level) as a standard action."
+
+# --- 3.0e DMG Asian, Renaissance, Modern & Futuristic Weapons (pp. 162–164) ---
+
+[[equipment]]
+id = "Blowgun (3.0e)"
+name = "Blowgun (3.0e)"
+cost_gp = 1.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Simple", "Projectile", "Piercing"]
+damage = "1"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Blowgun"
+page = 162
+summary = "3.0e Printing: Small Simple Ranged needle launcher (10-ft. range increment, 1 piercing damage; commonly delivers injury poison)."
+
+[[equipment]]
+id = "Kusari-gama (3.0e)"
+name = "Kusari-gama (3.0e)"
+cost_gp = 10.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Exotic", "Slashing", "Reach", "Trip", "Disarm", "Finesseable"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Kusari-gama"
+page = 162
+summary = "3.0e Printing: Small Exotic light melee weapon with 10-ft. reach that also strikes adjacent foes, usable for trip, +2 disarm, and Weapon Finesse."
+
+[[equipment]]
+id = "Pistol (3.0e)"
+name = "Pistol (3.0e)"
+cost_gp = 250.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Firearms"
+page = 163
+summary = "3.0e Printing: Small Renaissance single-shot firearm; standard action reload, 50-ft. range increment."
+
+[[equipment]]
+id = "Musket (3.0e)"
+name = "Musket (3.0e)"
+cost_gp = 500.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Projectile", "Piercing"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+page = 163
+summary = "3.0e Printing: Large Renaissance single-shot firearm; standard action reload, 150-ft. range increment."
+
+[[equipment]]
+id = "Bomb (3.0e)"
+name = "Bomb (3.0e)"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bomb", "Fire"]
+damage = "2d6"
+wield = "OneHanded"
+slot = "weapon"
+page = 163
+summary = "3.0e Printing: Grenadelike weapon (no proficiency required); 10-ft. range increment; 5-ft. radius burst deals 2d6 fire damage (Reflex DC 15 half)."
+
+[[equipment]]
+id = "Smoke Bomb (3.0e)"
+name = "Smoke Bomb (3.0e)"
+cost_gp = 70.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Bomb", "Smoke"]
+wield = "OneHanded"
+slot = "weapon"
+page = 163
+summary = "3.0e Printing: Grenadelike smoke device (10-ft. range increment) filling a 20-ft. radius as Fog Cloud 1 round after landing."
+
+[[equipment]]
+id = "Laser Pistol (3.0e)"
+name = "Laser Pistol (3.0e)"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic", "Fire"]
+damage = "3d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Futuristic"
+page = 164
+summary = "3.0e Printing: Small Futuristic energy pistol; 50 shots per energy cell, 40-ft. range increment."
+
+[[equipment]]
+id = "Laser Rifle (3.0e)"
+name = "Laser Rifle (3.0e)"
+cost_gp = 0.0
+weight_lb = 7.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic", "Fire"]
+damage = "3d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Futuristic"
+page = 164
+summary = "3.0e Printing: Large Futuristic energy rifle; 30 shots per energy cell, 100-ft. range increment."
+
+[[equipment]]
+id = "Antimatter Rifle (3.0e)"
+name = "Antimatter Rifle (3.0e)"
+cost_gp = 0.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic"]
+damage = "6d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Futuristic"
+page = 164
+summary = "3.0e Printing: Large Futuristic rifle; 1 shot/round, 2 shots per energy cell, 120-ft. range increment."
+
+[[equipment]]
+id = "Flamer (3.0e)"
+name = "Flamer (3.0e)"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Ranged", "Exotic", "Firearm", "Futuristic", "Fire"]
+damage = "3d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Futuristic"
+page = 164
+summary = "3.0e Printing: Large Futuristic flame projector; 1 shot/round, 10 shots per fuel pack, 5-ft.-wide stream out to 200 ft."

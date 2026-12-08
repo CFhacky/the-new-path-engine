@@ -1,0 +1,513 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Champion — Chapter 4: Prestige Classes (11 classes, pp. 80–111)
+# Verified against D&D 3.5e RAW and Official 2007-09 Complete Champion Errata.
+# ==============================================================================
+
+[[classes]]
+id = "Fist of the Forest"
+name = "Fist of the Forest"
+zh_name = "森林之拳"
+description = "3-level feral unarmed martial prestige class of the Guardians of the Green granting Constitution-to-AC, stacking Fast Movement, Feral Trance, Monk-step unarmed damage, Untamed Strike, and Scent."
+kind = "prestige"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Balance", "Climb", "Handle Animal", "Intimidate", "Jump", "Listen", "Move Silently", "Sense Motive", "Spot", "Survival", "Swim", "Hide"]
+page = 80
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "FistOfTheForestConToAC", expression = "1" }, source = { source = "cc_w4", rule_id = "35e:cc_w4:class:fist_of_the_forest:fistoftheforestcontoac", reason = "FistOfTheForestConToAC" } },
+  { phase = "class", action = { action = "define_variable", name = "FeralTranceDexBonus", expression = "4" }, source = { source = "cc_w4", rule_id = "35e:cc_w4:class:fist_of_the_forest:feraltrancedexbonus", reason = "FeralTranceDexBonus" } },
+  { phase = "class", action = { action = "define_variable", name = "FeralTranceUses", expression = "if(ClassLevel_fist_20of_20the_20forest>=3,2,1)" }, source = { source = "cc_w4", rule_id = "35e:cc_w4:class:fist_of_the_forest:feraltranceuses", reason = "FeralTranceUses" } },
+]
+features = [
+  { level = 1, name = "AC Bonus (CON), Fast Movement, Feral Trance 1/day, Primal Living, Unarmed Damage", summary = "Complete Champion, Fist of the Forest p. 80. Level 1: AC Bonus (CON), Fast Movement, Feral Trance 1/day, Primal Living, Unarmed Damage; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Handle Animal/Survival ranks, primal-living vows and membership require explicit table evidence." },
+  { level = 2, name = "Uncanny Dodge, Untamed Strike", summary = "Complete Champion, Fist of the Forest p. 80. Level 2: Uncanny Dodge, Untamed Strike; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Handle Animal/Survival ranks, primal-living vows and membership require explicit table evidence." },
+  { level = 3, name = "Feral Trance 2/day, Scent, Improved Unarmed Damage", summary = "Complete Champion, Fist of the Forest p. 80. Level 3: Feral Trance 2/day, Scent, Improved Unarmed Damage; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Handle Animal/Survival ranks, primal-living vows and membership require explicit table evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Fast Movement", values = { speed_bonus_feet = "10" }, classification = { kind = "extraordinary", source = "CC p.80" } },
+  { at_level = 1, name = "Feral Trance", values = { dex_bonus = "4", unarmed_damage_bonus = "2", bite_dice = "1d6" }, daily_uses = "1 + floor(CLASSLEVEL/3)", classification = { kind = "supernatural", source = "CC p.80" } },
+  { at_level = 2, name = "Untamed Strike", values = { incorporeal_full_damage_percent = "50" }, classification = { kind = "supernatural", source = "CC p.81" } },
+  { at_level = 3, name = "Scent", values = { range_feet = "30" }, classification = { kind = "supernatural", source = "CC p.81" } },
+  { at_level = 1, name = "FistOfTheForestConToAC", values = { value = "1" } },
+  { at_level = 1, name = "FeralTranceDexBonus", values = { value = "4" } },
+  { at_level = 1, name = "FeralTranceUses", values = { value = "if(CLASSLEVEL>=3,2,1)" } },
+]
+
+[[classes]]
+id = "Forest Reeve"
+name = "Forest Reeve"
+zh_name = "林地护卫"
+description = "5-level wilderness scout and martial defender of the Guardians of the Green with weapon imbuing, self-restoration, fast movement, camouflage, and forest communion."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Climb", "Craft", "Handle Animal", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (Geography)", "Knowledge (Nature)", "Listen", "Move Silently", "Search", "Spot", "Survival", "Swim", "Use Rope"]
+page = 82
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 2 }, { name = "Listen", is_type = false, min_ranks = 4 }, { name = "Spot", is_type = false, min_ranks = 4 }, { name = "Survival", is_type = false, min_ranks = 6 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Earth's Defender +1", summary = "1/day as a move action, imbue 1 wielded weapon with a +1 enhancement bonus for 1 min./character level (nonstacking) (Su)." },
+  { level = 1, name = "Fast Movement", summary = "+10 ft. to base land speed in no, light, or medium armor without heavy load; stacks with other Fast Movement sources (Ex)." },
+  { level = 1, name = "Nature's Rejuvenation 1/day", summary = "After 1 min. touching living vegetation or fertile soil, affect self with bear's endurance, cure moderate wounds, or lesser restoration (CL = character level) (Sp)." },
+  { level = 2, name = "Woodland Stride", summary = "Move through natural undergrowth at normal speed without damage; if already held, gain +10 ft. land speed instead (Ex)." },
+  { level = 3, name = "Earth's Defender +2", summary = "Weapon enhancement rises to +2 (Su)." },
+  { level = 3, name = "Nature's Rejuvenation 2/day", summary = "Nature's Rejuvenation usable 2/day (Sp)." },
+  { level = 3, name = "Swift Tracker", summary = "Track at normal speed without the -5 penalty; if already held, reduce high-speed tracking penalties further (Ex)." },
+  { level = 4, name = "Camouflage", summary = "Use Hide in any natural terrain even while observed (Ex)." },
+  { level = 5, name = "Earth's Defender +3", summary = "Weapon enhancement rises to +3 (Su)." },
+  { level = 5, name = "Nature's Rejuvenation 3/day", summary = "Nature's Rejuvenation usable 3/day (Sp)." },
+  { level = 5, name = "Whispers of the Forest 1/day", summary = "Ask natural surroundings 1 simple question/day about current wilderness events on the same landmass (1 min./mile response time) (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Earth's Defender", values = { enhancement = "floor((CLASSLEVEL+1)/2)" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.82" } },
+  { at_level = 1, name = "Nature's Rejuvenation", values = {}, daily_uses = "floor((CLASSLEVEL+1)/2)", classification = { kind = "spell_like", source = "CC p.82" } },
+  { at_level = 5, name = "Whispers of the Forest", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.82" } },
+]
+
+[[classes]]
+id = "Holt Warden"
+name = "Holt Warden"
+zh_name = "圣林守卫"
+description = "10-level full-progression divine nature priest of the Guardians of the Green granting Plant Affinity, Rebuke Plants, Earth's Communion mass healing, Whispers of the Forest, and Web of Life."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft", "Diplomacy", "Handle Animal", "Heal", "Hide", "Knowledge (Nature)", "Knowledge (Religion)", "Listen", "Move Silently", "Spellcraft", "Spot", "Survival"]
+page = 84
+requirements = [
+  { alignment = { allowed = ["NG", "LN", "TN", "CN", "NE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 4 }], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spellcasting (+1 Existing Divine Class)", summary = "Advances spells per day, spells known (if applicable), and caster level in an existing divine spellcasting class at every level (1–10)." },
+  { level = 1, name = "Nature Sense", summary = "+2 bonus on Knowledge (Nature) and Survival checks; doubles to +4 if Nature Sense is already held (Ex)." },
+  { level = 1, name = "Plant Affinity", summary = "Gain spontaneous Plant domain spell conversion (or permanently trade existing spontaneous casting for Plant domain conversion), plus 1 Plant domain bonus spell slot per spell level if lacking domain slots (Ex)." },
+  { level = 2, name = "Rebuke Plants", summary = "Rebuke or command plant creatures as a Cleric of Holt Warden level (3 + Cha mod/day) (Su)." },
+  { level = 2, name = "Woodland Stride", summary = "Move through natural undergrowth at normal speed; if already held, gain +10 ft. land speed (Ex)." },
+  { level = 3, name = "Earth's Communion 1/day", summary = "10 min. concentration produces a heal spell effect on self or divides healed HP and single-target condition removals among allies holding hands in a circle (+1/day at 5th, 7th, and 9th) (Sp)." },
+  { level = 3, name = "Trackless Step", summary = "Leave no trail in natural surroundings; if already held, gain +4 bonus on Hide and Move Silently in natural terrain (Ex)." },
+  { level = 5, name = "Earth's Communion 2/day", summary = "Earth's Communion usable 2/day (Sp)." },
+  { level = 5, name = "Venom Immunity", summary = "Immunity to all poisons (Ex)." },
+  { level = 6, name = "Whispers of the Forest", summary = "1/day per 3 Holt Warden levels, ask natural surroundings a simple question regarding wilderness events on the same landmass (1 min./mile delay) (Su)." },
+  { level = 7, name = "Earth's Communion 3/day", summary = "Earth's Communion usable 3/day (Sp)." },
+  { level = 7, name = "Web of Life 1/day", summary = "1 min. chant grants living listeners +2 Wis for 1d4 hours and restores 1d4 cast spell levels (up to 4th level) to each listening divine spellcaster (max 1/day per recipient) (Sp)." },
+  { level = 9, name = "Earth's Communion 4/day", summary = "Earth's Communion usable 4/day (Sp)." },
+  { level = 9, name = "Timeless Body", summary = "No longer take ability penalties for aging; if already held, gain 1 bonus feat instead (Ex)." },
+  { level = 10, name = "Whispers of the Forest (Creature Insight)", summary = "1/day query the forest about 1 creature to gain +8 insight on Bluff, Diplomacy, Intimidate, and Sense Motive checks involving it for the rest of the day (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 3, name = "Earth's Communion", values = {}, daily_uses = "floor((CLASSLEVEL-1)/2)", classification = { kind = "spell_like", source = "CC p.84" } },
+  { at_level = 6, name = "Whispers of the Forest", values = { creature_insight_bonus = "8" }, daily_uses = "floor(CLASSLEVEL/3)", classification = { kind = "supernatural", source = "CC p.84" } },
+  { at_level = 7, name = "Web of Life", values = { wisdom_bonus = "2", recovered_spell_levels = "1d4" }, daily_uses = "1", classification = { kind = "spell_like", source = "CC p.85" } },
+]
+
+[[classes]]
+id = "Mythic Exemplar"
+name = "Mythic Exemplar"
+zh_name = "传奇典范"
+description = "10-level Disciples of Legend prestige class channeling one of the Six from Shadow (Dardallion, Imdastri, Ktolemagne, Orsos, Reikhardt, or Sunyartra) for scaling save bonuses, Paragon's Gifts, archetype progression, and capstone embodiment."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Craft", "Knowledge (History)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Listen", "Profession", "Ride", "Spot"]
+page = 86
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 7 }, { name = "Intimidate", is_type = false, min_ranks = 7 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 7 }, { name = "Move Silently", is_type = false, min_ranks = 7 }], min_count = 1 } },
+  { any = [
+    { total_bab = { min = 5 } },
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+    { variable = { name = "SneakAttackDice", min = 2 } },
+    { special_ability = { prefixes = ["Sneak Attack +2d6", "Bardic Music", "Inspire Courage"], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies; adds 4 class skills from one prior class to the Mythic Exemplar skill list." },
+  { level = 1, name = "Paragon's Path", summary = "Irrevocably choose 1 paragon from the Six from Shadow: Dardallion (stealth), Imdastri (divine), Ktolemagne (arcane), Orsos (endurance/ranger), Reikhardt (leader), or Sunyartra (warrior)." },
+  { level = 1, name = "Save Bonus +1", summary = "+1 bonus (+2 at 3rd, +3 at 5th, +4 at 7th) to Reflex (Dardallion), Will (Imdastri, Ktolemagne, Reikhardt), or Fortitude (Orsos, Sunyartra) (Ex)." },
+  { level = 2, name = "Spellcasting (+1 Existing Class)", summary = "Advances spells per day, spells known, and caster level in an existing spellcasting class at 2nd, 4th, 6th, and 8th levels (plus 3rd/5th/7th/9th for Imdastri or Ktolemagne)." },
+  { level = 2, name = "Paragon's Gift (Least) 1/day", summary = "Swift action (unless noted) for class level rounds (CL = class level): Dardallion +5 insight Disable Device/Hide/Move Silently/Open Lock; Imdastri immediate reroll 1 d20; Ktolemagne +5 sacred Concentration/Decipher Script/Knowledge (Arcana)/Spellcraft; Orsos +20 ft. insight speed; Reikhardt Inspire Courage (stacks); Sunyartra +1 weapon threat range (stacks) (Su)." },
+  { level = 3, name = "Save Bonus +2", summary = "Paragon save bonus increases to +2 (Ex)." },
+  { level = 3, name = "Archetype Advancement I", summary = "At 3rd, 5th, 7th, and 9th: Dardallion +1d6 Sneak Attack; Imdastri +1 divine spellcasting level; Ktolemagne +1 arcane spellcasting level; Orsos +2 Favored Enemy (aberration or chaotic outsider, stacks); Reikhardt +1 ally-buff Ex class level; Sunyartra +1 opposed Str and Str-based skill checks (Ex)." },
+  { level = 4, name = "Paragon's Gift (Lesser) 1/day", summary = "Swift action for class level rounds (or spend for an extra Least gift): +4 insight to Dex (Dardallion), Wis (Imdastri), Int (Ktolemagne), Con (Orsos), Cha (Reikhardt), or Str (Sunyartra) (Su)." },
+  { level = 5, name = "Save Bonus +3", summary = "Paragon save bonus increases to +3 (Ex)." },
+  { level = 5, name = "Archetype Advancement II", summary = "Second tier of Paragon Archetype Advancement (Ex)." },
+  { level = 6, name = "Paragon's Gift (Greater) 1/day", summary = "Swift action for class level rounds (or spend for lower gift): Dardallion blink; Imdastri immediate mind-affecting immunity (vs CL <= char level + 3); Ktolemagne 1-min. componentless identify; Orsos +4 natural armor; Reikhardt Inspire Greatness (stacks); Sunyartra self haste (Su)." },
+  { level = 7, name = "Save Bonus +4", summary = "Paragon save bonus increases to +4 (Ex)." },
+  { level = 7, name = "Archetype Advancement III", summary = "Third tier of Paragon Archetype Advancement (Ex)." },
+  { level = 8, name = "Paragon's Gift (Supreme) 1/day", summary = "Swift action for class level rounds (or spend for lower gift): Dardallion self greater invisibility; Imdastri immediate necromancy/death immunity (vs CL <= char level + 3); Ktolemagne SR 10 + arcane CL; Orsos self air walk; Reikhardt dominate person; Sunyartra divine power (Su)." },
+  { level = 9, name = "Archetype Advancement IV", summary = "Fourth tier of Paragon Archetype Advancement (Ex)." },
+  { level = 10, name = "Ability Boost +2", summary = "Permanently increase Dex (Dardallion), Wis (Imdastri), Int (Ktolemagne), Con (Orsos), Cha (Reikhardt), or Str (Sunyartra) by +2 (Ex)." },
+  { level = 10, name = "Embody Paragon", summary = "Continuous/capstone power: Dardallion incorporeal 1 min./day (move action); Imdastri spontaneous lower-level Luck/Protection/Strength domain casting; Ktolemagne spontaneous lower-level spellbook divination casting; Orsos +4 vs fatigue/exhaustion & continuous freedom of movement; Reikhardt 60-ft. +Cha circumstance save aura (Fort or Will) & swift DR 2/— aura 10 rds/day; Sunyartra ignore 15 non-epic DR and 15 hardness (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Save Bonus", values = { bonus = "min(4, floor((CLASSLEVEL+1)/2))" }, classification = { kind = "extraordinary", source = "CC p.87" } },
+  { at_level = 2, name = "Paragon's Gift (Least)", values = { duration_rounds = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.87" } },
+  { at_level = 4, name = "Paragon's Gift (Lesser)", values = { insight_ability_bonus = "4", duration_rounds = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.88" } },
+  { at_level = 6, name = "Paragon's Gift (Greater)", values = { duration_rounds = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.88" } },
+  { at_level = 8, name = "Paragon's Gift (Supreme)", values = { duration_rounds = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.88" } },
+]
+
+[[classes]]
+id = "Ordained Champion"
+name = "Ordained Champion"
+zh_name = "受膏战神使"
+description = "5-level martial divine champion of Heironeous or Hextor advancing 3/5 divine spellcasting with bonus War domain, spontaneous swift War casting, turn-powered Smite, Channel Spell, spell-slot DR/damage, and Wisdom-to-melee."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Heal", "Intimidate", "Knowledge (Arcana)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Profession", "Ride", "Spellcraft", "TYPE.Craft", "TYPE.Profession"]
+page = 90
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 7 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "OrdainedChampionChannelSpellActive", expression = "if(ClassLevel_ordained_20champion>=3,1,0)" }, source = { source = "ordained_champion_w5", rule_id = "35e:ordained_champion_w5:ordained_champion:ordainedchampionchannelspellactive", reason = "Ordained Champion: OrdainedChampionChannelSpellActive (p. 90)" } },
+  { phase = "class", action = { action = "define_variable", name = "OrdainedChampionFistOfTheGodsActive", expression = "if(ClassLevel_ordained_20champion>=4,1,0)" }, source = { source = "ordained_champion_w5", rule_id = "35e:ordained_champion_w5:ordained_champion:ordainedchampionfistofthegodsactive", reason = "Ordained Champion: OrdainedChampionFistOfTheGodsActive (p. 90)" } },
+  { phase = "class", action = { action = "define_variable", name = "OrdainedChampionWarCasterSwift", expression = "if(ClassLevel_ordained_20champion>=5,1,0)" }, source = { source = "ordained_champion_w5", rule_id = "35e:ordained_champion_w5:ordained_champion:ordainedchampionwarcasterswift", reason = "Ordained Champion: OrdainedChampionWarCasterSwift (p. 90)" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 5, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Ordained champion", summary = "Complete Champion p. 90: OrdainedChampionChannelSpellActive = if(1>=3,1,0); OrdainedChampionFistOfTheGodsActive = if(1>=4,1,0); OrdainedChampionWarCasterSwift = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deity and War-domain access, channeled spell targets, swift spells and sacrificed slots require explicit encounter evidence." },
+  { level = 2, name = "Core feature progression / +1 divine level", summary = "Complete Champion p. 90: OrdainedChampionChannelSpellActive = if(2>=3,1,0); OrdainedChampionFistOfTheGodsActive = if(2>=4,1,0); OrdainedChampionWarCasterSwift = if(2>=5,1,0). Advances one selected divine class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Deity and War-domain access, channeled spell targets, swift spells and sacrificed slots require explicit encounter evidence." },
+  { level = 3, name = "Channel spell / +1 divine level", summary = "Complete Champion p. 90: OrdainedChampionChannelSpellActive = if(3>=3,1,0); OrdainedChampionFistOfTheGodsActive = if(3>=4,1,0); OrdainedChampionWarCasterSwift = if(3>=5,1,0). Advances one selected divine class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Deity and War-domain access, channeled spell targets, swift spells and sacrificed slots require explicit encounter evidence." },
+  { level = 4, name = "Fist of the gods", summary = "Complete Champion p. 90: OrdainedChampionChannelSpellActive = if(4>=3,1,0); OrdainedChampionFistOfTheGodsActive = if(4>=4,1,0); OrdainedChampionWarCasterSwift = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Deity and War-domain access, channeled spell targets, swift spells and sacrificed slots require explicit encounter evidence." },
+  { level = 5, name = "Swift war casting / +1 divine level", summary = "Complete Champion p. 90: OrdainedChampionChannelSpellActive = if(5>=3,1,0); OrdainedChampionFistOfTheGodsActive = if(5>=4,1,0); OrdainedChampionWarCasterSwift = if(5>=5,1,0). Advances one selected divine class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Deity and War-domain access, channeled spell targets, swift spells and sacrificed slots require explicit encounter evidence." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Diehard" },
+]
+feature_values = [
+  { at_level = 2, name = "Smite", values = {  }, classification = { kind = "supernatural", source = "CC p.90" } },
+  { at_level = 3, name = "Channel Spell", values = { max_hours = "8" }, classification = { kind = "supernatural", source = "CC p.91 (Errata 2007-09)" } },
+  { at_level = 3, name = "Divine Bulwark", values = { duration_rounds = "CLASSLEVEL" }, classification = { kind = "spell_like", source = "CC p.91" } },
+  { at_level = 4, name = "Fist of the Gods", values = { duration_rounds = "CLASSLEVEL" }, classification = { kind = "spell_like", source = "CC p.91" } },
+  { at_level = 5, name = "Holy Warrior", values = { duration_rounds = "5" }, classification = { kind = "spell_like", source = "CC p.91" } },
+  { at_level = 5, name = "War Caster", values = { war_domain_cl_bonus = "2" }, classification = { kind = "extraordinary", source = "CC p.91" } },
+  { at_level = 1, name = "OrdainedChampionChannelSpellActive", values = { value = "if(CLASSLEVEL>=3,1,0)" } },
+  { at_level = 1, name = "OrdainedChampionFistOfTheGodsActive", values = { value = "if(CLASSLEVEL>=4,1,0)" } },
+  { at_level = 1, name = "OrdainedChampionWarCasterSwift", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+
+[[classes]]
+id = "Paragnostic Apostle"
+name = "Paragnostic Apostle"
+zh_name = "博知使徒"
+description = "5-level full-casting Paragnostic Assembly scholar unlocking Knowledge Is Power spell/invocation enhancements, double-rate Lore, and stacking turning/domain progression."
+kind = "prestige"
+hit_die = 4
+max_level = 5
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Craft", "Decipher Script", "Knowledge", "Profession", "Search", "Speak Language", "Spellcraft", "Spot"]
+page = 94
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 5 }, { name = "Knowledge", is_type = true, min_ranks = 5 }, { name = "Knowledge", is_type = true, min_ranks = 5 }], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }, { spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spellcasting (+1 Existing Class)", summary = "Advances spells per day, spells known, and caster level in an existing spellcasting class at every level (1–5)." },
+  { level = 1, name = "Holy Texts", summary = "Paragnostic Apostle levels stack with existing classes for turning/rebuking undead and level-dependent domain powers (Ex)." },
+  { level = 1, name = "Lore", summary = "Bardic Knowledge-equivalent check rolling 1d20 + (2 x Paragnostic Apostle level) + Int mod; stacks with Bardic Knowledge or Lore from other classes (Ex)." },
+  { level = 1, name = "Knowledge Is Power I", summary = "Select 1 Knowledge-gated spell/invocation enhancement at each level (cannot pick same twice consecutively; +2 skill ranks per repeat): Accurate Retort (+1 ray attack vs natural armor), Backhanded Attack (+1rider save DC), Call of Worlds (summons gain fast healing 2 to 5), Discern Weakness (+1 DC vs type), Divine Understanding (+1 CL on 1 domain list), Energy Supremacy (+1 CL on 1 energy), Manifest Ethos (half energy damage becomes divine vs opposed alignment), Mind over Body (+1 CL healing/ability transmutations), Mind over Matter (+2 hardness/HP & +2 armor AC spells), Mortal Coil (+1 CL polymorph/form spells), Noble Presence (+1 DC charm/emotion), Penetrating Insight (+1 SR/dispel CL checks), See through the Veil (+1 necromancy DC vs undead & +2 turning level), or Spatial Awareness (+1 teleportation CL & +10 ft. speed buffs) (Ex)." },
+  { level = 2, name = "Knowledge Is Power II", summary = "Select a 2nd Knowledge Is Power ability (Ex)." },
+  { level = 3, name = "Knowledge Is Power III", summary = "Select a 3rd Knowledge Is Power ability (Ex)." },
+  { level = 4, name = "Knowledge Is Power IV", summary = "Select a 4th Knowledge Is Power ability (Ex)." },
+  { level = 5, name = "Knowledge Is Power V", summary = "Select a 5th Knowledge Is Power ability (Ex)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Lore", values = { bonus = "2 * CLASSLEVEL" }, classification = { kind = "extraordinary", source = "CC p.95" } },
+  { at_level = 1, name = "Knowledge Is Power", values = { selections = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "CC p.95" } },
+]
+
+[[classes]]
+id = "Paragnostic Initiate"
+name = "Paragnostic Initiate"
+zh_name = "博知学徒"
+description = "3-level martial scholar of the Paragnostic Assembly aiding allied spellcasters in combat (SR penetration, melee targeting, flanking cover) and applying Knowledge-driven Tactical Combat maneuvers."
+kind = "prestige"
+hit_die = 8
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = ["Balance", "Climb", "Craft", "Decipher Script", "Jump", "Knowledge", "Listen", "Profession", "Search", "Speak Language", "Spot", "Tumble"]
+page = 97
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 2 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 2 }, { name = "Knowledge", is_type = true, min_ranks = 2 }, { name = "Knowledge", is_type = true, min_ranks = 2 }], min_count = 3 } },
+  { any = [
+    { total_bab = { min = 4 } },
+    { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 7 }], min_count = 1 } },
+  ] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Assist Casting (Penetration)", summary = "With ranks >= spell level (min 1) in Knowledge (Arcana/Religion/Nature matching ally's magic), 1/round immediate action grants adjacent caster +1 on CL checks to overcome SR (Ex)." },
+  { level = 1, name = "Tactical Combat I", summary = "Select 1 Knowledge-gated ability per level (no consecutive duplicates; +2 ranks per repeat): Avoid Energy (+2 saves vs 1 energy's spells), Break Point (+2 melee damage vs objects/constructs), Deadly Strike (+2 crit confirm), Discern Weakness (+2 attack vs creature type), Mystical Augmentation (+1 CL on 1 domain's spells cast on you), Physical Augmentation (+2 buff / -2 penalty [min 1] on 1 physical stat's spells cast on you), Resist Ethos (+2 saves vs negative energy & opposed-alignment spells), or Spell Disruptor (flanked casters cannot cast defensively) (Ex)." },
+  { level = 2, name = "Assist Casting (Target)", summary = "Allied casters suffer no -4 firing-into-melee or soft-cover penalty from you against foes you engage in melee, and foes you threaten take -1 on Reflex saves vs allies' spells (Ex)." },
+  { level = 2, name = "Tactical Combat II", summary = "Select a 2nd Tactical Combat ability (Ex)." },
+  { level = 3, name = "Assist Casting (Distraction)", summary = "An allied spellcaster flanking an enemy with you casts spells without provoking AoOs from that flanked enemy (Ex)." },
+  { level = 3, name = "Tactical Combat III", summary = "Select a 3rd Tactical Combat ability (Ex)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Tactical Combat", values = { selections = "CLASSLEVEL" }, classification = { kind = "extraordinary", source = "CC p.98" } },
+]
+
+[[classes]]
+id = "Sanctified One"
+name = "Sanctified One"
+zh_name = "受圣者"
+description = "5-level consecrated champion matching a specific deity's ethos (Ehlonna, Kord, Olidammara, or Wee Jas), advancing 2/5 spellcasting and gaining three Sanctified Abilities plus a 5th-level Sanctified Blessing."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Diplomacy", "Intimidate", "Knowledge (Religion)", "Perform", "Sense Motive"]
+page = 99
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 6 }], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with chosen deity's favored weapon; no armor or shield proficiencies." },
+  { level = 1, name = "Additional Class Skills", summary = "Add deity's class skills: Ehlonna (Handle Animal, Knowledge [Nature], Ride, Survival); Kord (Climb, Jump, Swim, Tumble); Olidammara (Bluff, Disable Device, Hide, Move Silently, Sleight of Hand); Wee Jas (Decipher Script, Heal, Knowledge [Arcana], Spellcraft) (Ex)." },
+  { level = 1, name = "Sanctified Ability I", summary = "Choose 1 ability for your deity (at 1st, 3rd, 5th; repeatable ones grant +1/day): Ehlonna — Light of Life (mobile consecrate 10m), Nature's Bounty (heroes' feast), Nature's Holding (earth/plant rope trick 12h), Summon Nature's Mount (swift unicorn/griffon +2 HD/+2 AC per lvl); Kord — Chaos Warp (negate 1 crit/day), Holy Fire (fire spells deal good divine damage), Luck of Battle (roll 2d20 take higher 1/day), Sanctified Strength (+2x lvl sacred Str 1 rd); Olidammara — Chaos Luck (immediate 30-ft. evasion/imp. evasion 1 rd), Good Catch (reroll Disable Device), Not in the Face (+base Ref to AC 1m), Rogues' Blessing (+1d8 sneak attack per 2 lvls); Wee Jas — Armor of Law (+lvl to armor or shield bonus), Death's Cloak (swift 1m immunity to poison/sleep/paralysis/stun/disease/death), Sanctified Fall (immediate spell or attack at +lvl CL/hit on <= -1 HP or death), Sanctified Spell (+Int mod CL for 1 rd 1/day)." },
+  { level = 2, name = "Spellcasting (+1 Existing Class)", summary = "Advances spells per day, spells known, and caster level in an existing spellcasting class at 2nd and 4th levels." },
+  { level = 3, name = "Sanctified Ability II", summary = "Select a 2nd Sanctified Ability from your deity's list." },
+  { level = 5, name = "Sanctified Ability III", summary = "Select a 3rd Sanctified Ability from your deity's list." },
+  { level = 5, name = "Sanctified Blessing", summary = "Deity capstone: Ehlonna — Fast Healing 5 for 10 rds 1/day (immediate); Kord — Blessing of Kord 24h dawn choice (+2 Str, +2 luck saves, or +10 ft. speed); Olidammara — Fast Talk 1/encounter immediate Diplomacy vs Sense Motive (+1 per 3 foe BAB) to halt attack within 10 ft.; Wee Jas — Ruby Spell 1/day SLA of a highest-level known spell (<100 gp material)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Sanctified Ability", values = { selections = "floor((CLASSLEVEL+1)/2)" }, classification = { kind = "supernatural", source = "CC p.100" } },
+]
+
+[[classes]]
+id = "Shadowspy"
+name = "Shadowspy"
+zh_name = "光影密探"
+description = "10-level covert inquisitor-agent of Pelor advancing 5/10 divine spellcasting with light-bending stealth, blindness immunity, at-will alignment/lie detection, sunlit Hide in Plain Sight, and true seeing."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = ["Balance", "Bluff", "Climb", "Concentration", "Decipher Script", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Hide", "Jump", "Knowledge (Local)", "Knowledge (Religion)", "Listen", "Move Silently", "Open Lock", "Search", "Sense Motive", "Speak Language", "Spot", "Tumble"]
+page = 105
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 6 }, { name = "Hide", is_type = false, min_ranks = 6 }, { name = "Move Silently", is_type = false, min_ranks = 6 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Good Devotion" }, { kind = "name", value = "Healing Devotion" }, { kind = "name", value = "Strength Devotion" }, { kind = "name", value = "Sun Devotion" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 1 } }, { kind = "class", value = { class_id = "Paladin", min_level = 1 } }], min_count = 1 } },
+]
+feat_pools = [
+  { id = "shadowspy_bonus", name = "Shadowspy Bonus Feat", levels = [2, 5, 8], allowed_types = ["General", "Domain"], allowed_feats = ["Acrobatic", "Alertness", "Athletic", "Combat Casting", "Deceitful", "Extra Turning", "Good Devotion", "Improved Turning", "Investigator", "Persuasive", "Stealthy"] },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Aura of Anonymity", summary = "+Shadowspy level divine bonus on Disguise and Hide checks while moving in a crowd of 10+ creatures (Su)." },
+  { level = 1, name = "Radiance of Pelor", summary = "Swift action, Wis mod/day (min 1): double illumination radius of light sources within 60 ft. for Shadowspy level hours (Su)." },
+  { level = 2, name = "Spellcasting (+1 Existing Divine Class)", summary = "Advances spells per day, spells known, and caster level in an existing divine spellcasting class at every even level (2, 4, 6, 8, 10)." },
+  { level = 2, name = "Bonus Feat", summary = "Select a bonus feat at 2nd, 5th, and 8th levels from Acrobatic, Alertness, Athletic, Combat Casting, Deceitful, Extra Turning, Good Devotion, Improved Turning, Investigator, Persuasive, or Stealthy." },
+  { level = 2, name = "Immunity to Blindness", summary = "Immune to blindness from spells, magical effects, and bright light (physical eye loss or blindfolds still obstruct vision) (Su)." },
+  { level = 3, name = "Veil of Pelor", summary = "Use undetectable alignment at will as an immediate action (CL = character level) (Sp)." },
+  { level = 4, name = "Personal Eclipse", summary = "At will in lit areas, bend ambient light for a +floor(Shadowspy level / 2) circumstance bonus on Hide checks (Su)." },
+  { level = 5, name = "Bonus Feat", summary = "Second Shadowspy bonus feat." },
+  { level = 6, name = "Truth of the Light", summary = "Use zone of truth up to Shadowspy level/day (CL = character level) (Sp)." },
+  { level = 7, name = "Blinding Light 2/day", summary = "15-ft. cone flash 2/day; creatures failing Reflex (DC 10 + Shadowspy level + Wis mod) are blinded for 1d6 rounds (Su)." },
+  { level = 8, name = "Bonus Feat", summary = "Third Shadowspy bonus feat." },
+  { level = 8, name = "Sun's Revelation", summary = "Use discern lies at will (CL = character level) (Su)." },
+  { level = 9, name = "Hide in Plain Sight", summary = "Use Hide even while observed when in a sunlit location (Su)." },
+  { level = 10, name = "Vision of Pelor 3/day", summary = "Use true seeing 3/day (CL = character level) (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Aura of Anonymity", values = { disguise_hide_bonus = "CLASSLEVEL" }, classification = { kind = "supernatural", source = "CC p.106" } },
+  { at_level = 4, name = "Personal Eclipse", values = { hide_bonus = "floor(CLASSLEVEL/2)" }, classification = { kind = "supernatural", source = "CC p.106" } },
+  { at_level = 6, name = "Truth of the Light", values = {}, daily_uses = "CLASSLEVEL", classification = { kind = "spell_like", source = "CC p.106" } },
+  { at_level = 7, name = "Blinding Light", values = { cone_feet = "15", blind_rounds = "1d6" }, daily_uses = "2", classification = { kind = "supernatural", source = "CC p.106" } },
+  { at_level = 10, name = "Vision of Pelor", values = {}, daily_uses = "3", classification = { kind = "supernatural", source = "CC p.106" } },
+]
+
+[[classes]]
+id = "Shadowstriker"
+name = "Shadowstriker"
+zh_name = "逐影圣卫"
+description = "3-level joint templar prestige class of Heironeous and Pelor wielding sun-infused luminous weapons, stacking Smite Evil, daylight-flaring strikes, and positive-energy bursts."
+kind = "prestige"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Diplomacy", "Handle Animal", "Heal", "Intimidate", "Jump", "Knowledge (Religion)", "Ride", "Search", "Sense Motive", "Spot"]
+page = 108
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Good Devotion" }, { kind = "name", value = "Healing Devotion" }, { kind = "name", value = "Law Devotion" }, { kind = "name", value = "Strength Devotion" }, { kind = "name", value = "Sun Devotion" }, { kind = "name", value = "War Devotion" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Badge of Office", summary = "Gold-and-platinum combined Heironeous/Pelor holy symbol granting authority to enter restricted zones and detain/question suspects in allied church jurisdictions (Ex)." },
+  { level = 1, name = "Luminous Weapon", summary = "Wis mod/day (min 1) for 10 rounds: melee weapon sheds light as the spell and deals +(2 x Shadowstriker level) bonus damage against evil and/or undead creatures (Su)." },
+  { level = 2, name = "Smite Evil 1/day", summary = "Smite evil 1/day (+Cha mod to attack, +Shadowstriker level damage); stacks with Smite Evil from other classes (Su)." },
+  { level = 2, name = "Sun's Blessing 1/day", summary = "For Shadowstriker level rounds, luminous weapon deals +1d6 fire damage and emanates daylight; sacrifice turn attempts, smite evil uses, or spontaneous spell slots for +1 use/day each (Su)." },
+  { level = 3, name = "Surge of Piety", summary = "Undead touching or hitting you in melee are shaken 1 round (ignoring immunity); 1/day full-round action creates a 30-ft. consecrate burst dealing 1d8 positive energy damage to undead (no save), +1d8 per sacrificed turn/smite/spontaneous slot (max +5d8) (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Luminous Weapon", values = { bonus_damage = "2 * CLASSLEVEL", duration_rounds = "10" }, classification = { kind = "supernatural", source = "CC p.108" } },
+  { at_level = 2, name = "Smite Evil", values = {}, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.108" } },
+  { at_level = 2, name = "Sun's Blessing", values = { fire_dice = "1d6", duration_rounds = "CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.108" } },
+  { at_level = 3, name = "Surge of Piety", values = { base_damage = "1d8", radius_feet = "30", max_extra_dice = "5" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.108" } },
+]
+
+[[classes]]
+id = "Squire of Legend"
+name = "Squire of Legend"
+zh_name = "传奇侍从"
+description = "3-level Disciples of Legend support prestige class advancing 2/3 spellcasting and invoking Squire's Burden powers modeled on the Six from Shadow to protect, reroll, and empower allies."
+kind = "prestige"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "poor"
+skill_points = 6
+class_skills = ["Appraise", "Bluff", "Climb", "Concentration", "Craft", "Diplomacy", "Escape Artist", "Gather Information", "Handle Animal", "Heal", "Jump", "Knowledge (Arcana)", "Knowledge (History)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Listen", "Perform", "Ride", "Search", "Sense Motive", "Spot", "Swim"]
+page = 110
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Diplomacy", is_type = false, min_ranks = 7 }, { name = "Intimidate", is_type = false, min_ranks = 7 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 7 }, { name = "Knowledge (Religion)", is_type = false, min_ranks = 7 }, { name = "Move Silently", is_type = false, min_ranks = 7 }], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Paragon's Path", summary = "Irrevocably choose 1 paragon from the Six from Shadow (Dardallion, Imdastri, Ktolemagne, Orsos, Reikhardt, or Sunyartra)." },
+  { level = 1, name = "Save Bonus +1", summary = "+1 bonus (+2 at 3rd level) on Reflex (Dardallion), Will (Imdastri, Ktolemagne, Reikhardt), or Fortitude (Orsos, Sunyartra) (Ex)." },
+  { level = 1, name = "Squire's Burden (Least) 1/day", summary = "Swift action (unless noted), 2 x class level rounds, CL = 3 x class level: Dardallion grant self + 1 ally flanking vs mutually threatened foe; Imdastri sanctuary; Ktolemagne comprehend languages; Orsos speak with animals; Reikhardt spend swift/move/standard action to grant ally within 30 ft. an immediate 5-ft. step/move/standard action; Sunyartra immediate negate 1 critical hit on ally within 30 ft. (normal damage applies) (Su)." },
+  { level = 2, name = "Spellcasting (+1 Existing Class)", summary = "Advances spells per day, spells known, and caster level in an existing spellcasting class at 2nd and 3rd levels." },
+  { level = 2, name = "Squire's Burden (Lesser) 1/day", summary = "1/day (or trade for extra Least use): Dardallion immediate ally reroll save/skill/ability within 30 ft.; Imdastri shield other (3 x lvl rds); Ktolemagne see invisibility (3 x lvl rds); Orsos lesser restoration; Reikhardt grant ally within 30 ft. a 2nd use of a 1/day Ex/Su ability; Sunyartra true strike on 1 ally within 30 ft. (Su)." },
+  { level = 3, name = "Save Bonus +2", summary = "Paragon save bonus increases to +2 (Ex)." },
+  { level = 3, name = "Faithful Companion", summary = "When you and an ally within 5 ft. roll Reflex saves vs the same area effect, take up to -base Reflex penalty on your save to grant an equal bonus to your ally's save (Ex)." },
+  { level = 3, name = "Squire's Burden (Greater) 1/day", summary = "1/day (or trade for lower burden): Dardallion ally within 30 ft. moves without AoOs for 2 rds; Imdastri ally within 30 ft. immune to disease, fatigue/exhaustion, mind-affecting, negative levels, or poison (3 x lvl rds); Ktolemagne swift action assume concentration on ally's spell/SLA; Orsos ally within 30 ft. gains energy resistance 10 (3 x lvl rds); Reikhardt immediate +50% range and duration on ally's aura/group Ex/Sp/Su ability; Sunyartra immediate ally reroll attack or crit confirm within 30 ft. (Su)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "Save Bonus", values = { bonus = "1 + floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "CC p.110" } },
+  { at_level = 1, name = "Squire's Burden (Least)", values = { duration_rounds = "2 * CLASSLEVEL", caster_level = "3 * CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.110" } },
+  { at_level = 2, name = "Squire's Burden (Lesser)", values = { duration_rounds = "2 * CLASSLEVEL", caster_level = "3 * CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.110" } },
+  { at_level = 3, name = "Squire's Burden (Greater)", values = { duration_rounds = "2 * CLASSLEVEL", caster_level = "3 * CLASSLEVEL" }, daily_uses = "1", classification = { kind = "supernatural", source = "CC p.111" } },
+]

@@ -1,0 +1,390 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Unearthed Arcana — Chapter 1: Racial Paragon Classes (pp. 32–47)
+# All 11 3-level Racial Paragon classes verified against D&D 3.5e RAW.
+# (Note: UA Chapter 1 prints 11 Racial Paragon classes; Kobold Paragon was a
+# later Races of the Dragon web enhancement, not part of Unearthed Arcana.)
+# ==============================================================================
+
+[[classes]]
+id = "Drow Paragon"
+name = "Drow Paragon"
+zh_name = "卓尔典范"
+description = "3-level Drow racial paragon class advancing Cleric (female) or Wizard (male) spellcasting at 1st and 3rd, upgrading innate SLAs and darkvision, mitigating light blindness, and granting +2 Dex."
+kind = "racial_paragon"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Hide", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Profession", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 32
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "Drow%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Drow Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.33", reason = "Drow Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.33", reason = "Drow Paragon Ability Boost" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, rapier, longsword, hand crossbow, and light armor; not proficient with shields." },
+  { level = 1, name = "Improved Spell-Like Abilities & Spells per Day", summary = "Gain +1 daily use of innate drow spell-like abilities (dancing lights, darkness, faerie fire) (Ex); +1 level of existing Cleric (female) or Wizard (male) spellcasting." },
+  { level = 2, name = "Improved Darkvision (+30 ft.) & Light Sensitivity", summary = "Darkvision range increases by +30 ft. (to 150 ft.) (Ex); racial light blindness softens to light sensitivity (dazzled in bright sunlight/daylight instead of blinded for 1 round) (Ex)." },
+  { level = 3, name = "Ability Boost (Dex +2) & Spells per Day", summary = "Dexterity permanently increases by +2 (Ex); +1 level of existing Cleric (female) or Wizard (male) spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Rapier", "Longsword", "Hand Crossbow"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Dwarf Paragon"
+name = "Dwarf Paragon"
+zh_name = "矮人典范"
+description = "3-level Dwarf racial paragon class with d10 HD, full BAB, stone/metal Craft mastery, expanded Stonecunning, +30 ft. darkvision, improved poison/spell saves, and +2 Con."
+kind = "racial_paragon"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Appraise", "Climb", "Craft", "Intimidate", "Jump", "Knowledge (Dungeoneering)", "Profession", "Sense Motive", "Survival"]
+page = 33
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Dwarf" }, { kind = "pattern", value = "Dwarf%" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dwarf Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.35", reason = "Dwarf Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.35", reason = "Dwarf Paragon Ability Boost" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light/medium/heavy armor, and shields (except tower shields)." },
+  { level = 1, name = "Craft Expertise & Improved Stonecunning", summary = "Add Dwarf Paragon level to racial bonus on stone/metal Craft checks (Ex); Stonecunning Search bonus rises to +4 (or +6 for Earth Dwarf) and automatic check range doubles to 20 ft. (Ex)." },
+  { level = 2, name = "Improved Darkvision (+30 ft.) & Save Bonus (+1)", summary = "Darkvision range increases by +30 ft. (if possessed) (Ex); racial saving throw bonus against poison and spells/spell-like effects increases by +1 (Ex)." },
+  { level = 3, name = "Ability Boost (Con +2)", summary = "Constitution permanently increases by +2 (Ex)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Elf Paragon"
+name = "Elf Paragon"
+zh_name = "精灵典范"
+description = "3-level non-drow Elf racial paragon class with Elfsight, heightened enchantment resistance, bonus Weapon Focus, 2/3 Wizard spellcasting advancement, and +2 Int."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Diplomacy", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Profession", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 35
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Elf" }, { kind = "pattern", value = "%Elf" }, { kind = "subtype", value = "Elf" }], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Half-Elf Paragon", min_level = 1 } }], min_count = 1 } },
+  ] },
+  { not = { race_matches = { specs = [{ kind = "name", value = "Drow" }, { kind = "pattern", value = "Drow%" }], min_count = 1 } } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Elf Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.INT", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.36", reason = "Elf Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.36", reason = "Elf Paragon Ability Boost" } },
+]
+feat_pools = [
+  { id = "elf_paragon_weapon_focus", name = "Elf Paragon Weapon Focus", levels = [2], allowed_types = ["General", "Fighter"], allowed_feats = ["Weapon Focus"] },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons, rapier, longsword, shortbow, longbow, and light armor; not proficient with shields." },
+  { level = 1, name = "Elfsight & Resist Enchantments", summary = "Racial Search and Spot bonuses rise to +4 and low-light vision improves to 3x human range (4x if already superior) (Ex); racial save bonus vs. enchantment spells/effects increases by +2 (Ex)." },
+  { level = 2, name = "Weapon Focus & Spells per Day (+1 Wizard)", summary = "Gain Weapon Focus in rapier, longsword, short sword, shortbow, longbow, composite shortbow, or composite longbow (Ex); +1 level of existing Wizard spellcasting." },
+  { level = 3, name = "Ability Boost (Int +2) & Spells per Day (+1 Wizard)", summary = "Intelligence permanently increases by +2 (Ex); +1 level of existing Wizard spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Rapier", "Longsword", "Shortbow", "Longbow", "Composite Shortbow", "Composite Longbow"], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Gnome Paragon"
+name = "Gnome Paragon"
+zh_name = "侏儒典范"
+description = "3-level Gnome racial paragon class boosting illusion caster level, Listen and Craft (Alchemy), granting mirror image 1/day, 2/3 Bard spellcasting, and +2 Cha."
+kind = "racial_paragon"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft", "Diplomacy", "Hide", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Perform", "Profession", "Spellcraft", "Swim"]
+page = 36
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Gnome" }, { kind = "pattern", value = "%Gnome%" }, { kind = "subtype", value = "Gnome" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Gnome Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.37", reason = "Gnome Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.37", reason = "Gnome Paragon Ability Boost" } },
+]
+advancement = [
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; not proficient with shields." },
+  { level = 1, name = "Illusion Aptitude & Keen Senses", summary = "Add Gnome Paragon level to caster level for all illusion spells and innate gnome SLAs (Ex); racial Listen and Craft (Alchemy) bonuses rise to +4 (+2 if subrace lacked them) (Ex)." },
+  { level = 2, name = "Mirror Image 1/day & Spells per Day (+1 Bard)", summary = "Cast mirror image 1/day (Sp, CL = Gnome Paragon level); +1 level of existing Bard spellcasting." },
+  { level = 3, name = "Ability Boost (Cha +2) & Spells per Day (+1 Bard)", summary = "Charisma permanently increases by +2 (Ex); +1 level of existing Bard spellcasting." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Half-Dragon Paragon"
+name = "Half-Dragon Paragon"
+zh_name = "半龙典范"
+description = "3-level Half-Dragon racial paragon class with d12 HD, full BAB, stacked Sorcerer caster level, +1 natural armor, and 3/day breath weapon."
+kind = "racial_paragon"
+hit_die = 12
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Bluff", "Concentration", "Diplomacy", "Disguise", "Gather Information", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Perform", "Search", "Sense Motive", "Spellcraft", "Spot", "Survival", "Swim"]
+page = 37
+requirements = [
+  { template_count = { names = ["Half-Dragon", "Half-Dragon (Black)", "Half-Dragon (Blue)", "Half-Dragon (Brass)", "Half-Dragon (Bronze)", "Half-Dragon (Copper)", "Half-Dragon (Gold)", "Half-Dragon (Green)", "Half-Dragon (Red)", "Half-Dragon (Silver)", "Half-Dragon (White)"], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Half-Dragon Paragon", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Unearthed Arcana, p.39", reason = "Half-Dragon Paragon Natural Armor Increase" } } }, source = { source = "Unearthed Arcana, p.39", reason = "Half-Dragon Paragon Natural Armor Increase" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Dragon Variety Skills", summary = "Gains no new weapon/armor proficiencies; adds 3 dragon-variety class skills (e.g., Black/White: Hide/Move Silently/Swim; Gold: Disguise/Heal/Swim; Red: Appraise/Bluff/Jump; Silver: Bluff/Jump/Perform)." },
+  { level = 1, name = "Sorcerous Blood", summary = "Half-Dragon Paragon levels stack with Sorcerer levels to determine arcane caster level (not spells/day or spells known) (Ex)." },
+  { level = 2, name = "Natural Armor Increase (+1)", summary = "Natural armor bonus improves by +1 (to +5 total with Half-Dragon template) (Ex)." },
+  { level = 3, name = "Breath Weapon (3/day)", summary = "Innate half-dragon breath weapon becomes usable 3/day, waiting at least 1d4 rounds between uses (Su)." },
+]
+[classes.magic]
+
+[[classes]]
+id = "Half-Elf Paragon"
+name = "Half-Elf Paragon"
+zh_name = "半精灵典范"
+description = "3-level Half-Elf racial paragon class granting a 1st-level bonus feat, Divided Ancestry (qualifying for Elf or Human Paragon), Elven Vision, Persuasion, +1 spellcasting at 2nd, and +2 to any ability."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft", "Diplomacy", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Swim"]
+page = 39
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Elf" }, { kind = "pattern", value = "%Half-Elf%" }], min_count = 1 } },
+]
+feat_pools = [
+  { id = "half_elf_paragon_bonus", name = "Half-Elf Paragon Bonus Feat", levels = [1], allowed_types = ["General", "Fighter", "Metamagic", "ItemCreation"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; not proficient with shields." },
+  { level = 1, name = "Bonus Feat, Divided Ancestry & Elven Vision", summary = "Gain any qualifying bonus feat; may later enter Elf Paragon or Human Paragon (not both) (Ex); racial Search and Spot bonuses rise to +2 and gain automatic 5-ft. secret door check (Ex)." },
+  { level = 2, name = "Persuasion & Spells per Day (+1 Existing Class)", summary = "Racial Diplomacy and Gather Information bonuses rise to +3, plus +2 racial bonus on all other Cha-based skills (Ex); +1 level of any existing spellcasting class." },
+  { level = 3, name = "Ability Boost (+2 Any Ability)", summary = "Permanently increase any one ability score of choice by +2 (Ex)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Half-Orc Paragon"
+name = "Half-Orc Paragon"
+zh_name = "半兽人典范"
+description = "3-level Half-Orc racial paragon class with full BAB, Divided Ancestry (qualifying for Human or Orc Paragon), +4 Intimidate, Rage 1/day, and +2 Str."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "Craft", "Handle Animal", "Intimidate", "Jump", "Profession", "Ride", "Survival", "Swim"]
+page = 40
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Orc" }, { kind = "pattern", value = "%Half-Orc%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Half-Orc Paragon", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Unearthed Arcana, p.42", reason = "Half-Orc Paragon Monstrous Mien" } } }, source = { source = "Unearthed Arcana, p.42", reason = "Half-Orc Paragon Monstrous Mien" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Half-Orc Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.42", reason = "Half-Orc Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.42", reason = "Half-Orc Paragon Ability Boost" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and medium armor; not proficient with shields." },
+  { level = 1, name = "Divided Ancestry & Monstrous Mien", summary = "May later enter Human Paragon or Orc Paragon (not both) regardless of alignment (Ex); +4 racial bonus on Intimidate checks (Ex)." },
+  { level = 2, name = "Rage 1/day", summary = "Rage 1/day as a Barbarian (or +1/day extra use if already possessing Rage/Frenzy) (Ex)." },
+  { level = 3, name = "Ability Boost (Str +2)", summary = "Strength permanently increases by +2 (Ex)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Halfling Paragon"
+name = "Halfling Paragon"
+zh_name = "半身人典范"
+description = "3-level Halfling racial paragon class enhancing Climb/Jump/Move Silently, boosting racial saving throws to +2, adding +2 thrown/sling damage, and granting +2 Dex."
+kind = "racial_paragon"
+hit_die = 6
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Bluff", "Climb", "Craft", "Diplomacy", "Hide", "Jump", "Listen", "Move Silently", "Perform", "Profession", "Survival", "Swim"]
+page = 42
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Halfling" }, { kind = "pattern", value = "%Halfling%" }, { kind = "subtype", value = "Halfling" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Halfling Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.43", reason = "Halfling Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.43", reason = "Halfling Paragon Ability Boost" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; not proficient with shields." },
+  { level = 1, name = "Athletic Prowess & Save Bonus (+1)", summary = "Racial bonus on Climb, Jump, and Move Silently rises to +3 (+1 if subrace lacked it) (Ex); racial bonus on all saving throws increases by +1 (to +2) (Ex)." },
+  { level = 2, name = "Thrown Weapon Mastery (+2 Damage)", summary = "+2 bonus on damage rolls with thrown weapons and slings (Ex)." },
+  { level = 3, name = "Ability Boost (Dex +2)", summary = "Dexterity permanently increases by +2 (Ex)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Human Paragon"
+name = "Human Paragon"
+zh_name = "人类典范"
+description = "3-level Human racial paragon class choosing any 10 class skills, permanently making 1 skill a universal class skill (Adaptive Learning), granting a bonus feat, 2/3 spellcasting advancement, and +2 to any ability."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Appraise", "Balance", "Bluff", "Climb", "Concentration", "Craft", "Decipher Script", "Diplomacy", "Disable Device", "Disguise", "Escape Artist", "Forgery", "Gather Information", "Handle Animal", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (Arcana)", "Knowledge (Architecture and Engineering)", "Knowledge (Dungeoneering)", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Local)", "Knowledge (Nature)", "Knowledge (Nobility and Royalty)", "Knowledge (Religion)", "Knowledge (The Planes)", "Listen", "Move Silently", "Open Lock", "Perform", "Profession", "Ride", "Search", "Sense Motive", "Sleight of Hand", "Speak Language", "Spellcraft", "Spot", "Survival", "Swim", "Tumble", "Use Magic Device", "Use Rope"]
+page = 43
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Human" }, { kind = "pattern", value = "%Human%" }, { kind = "subtype", value = "Human" }], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Half-Elf Paragon", min_level = 1 } }, { kind = "class", value = { class_id = "Half-Orc Paragon", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+feat_pools = [
+  { id = "human_paragon_bonus", name = "Human Paragon Bonus Feat", levels = [2], allowed_types = ["General", "Fighter", "Metamagic", "ItemCreation"] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Ten Chosen Class Skills", summary = "Proficient with all simple weapons, any one martial weapon of choice, and light armor (no shields); select any 10 skills as Human Paragon class skills." },
+  { level = 1, name = "Adaptive Learning", summary = "Designate 1 of the 10 Human Paragon class skills as an adaptive skill, treating it permanently as a class skill for all classes (Ex)." },
+  { level = 2, name = "Bonus Feat & Spells per Day (+1 Existing Class)", summary = "Gain any qualifying bonus feat (Ex); +1 level of any existing arcane or divine spellcasting class." },
+  { level = 3, name = "Ability Boost (+2 Any Ability) & Spells per Day (+1 Existing Class)", summary = "Permanently increase any one ability score of choice by +2 (Ex); +1 level of any existing arcane or divine spellcasting class." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Orc Paragon"
+name = "Orc Paragon"
+zh_name = "兽人典范"
+description = "3-level Orc racial paragon class with d10 HD, full BAB, +30 ft. darkvision, removal of light sensitivity, +2 weapon damage vs. elves, and +2 Str."
+kind = "racial_paragon"
+hit_die = 10
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Intimidate", "Jump", "Listen", "Spot", "Survival", "Swim"]
+page = 44
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Orc" }, { kind = "pattern", value = "%Orc" }, { kind = "subtype", value = "Orc" }], min_count = 1 } },
+    { class_requirement = { specs = [{ kind = "class", value = { class_id = "Half-Orc Paragon", min_level = 1 } }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Orc Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.45", reason = "Orc Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.45", reason = "Orc Paragon Ability Boost" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light armor, and medium armor; not proficient with shields." },
+  { level = 1, name = "Improved Darkvision (+30 ft.) & No Light Sensitivity", summary = "Darkvision range increases by +30 ft. (if possessed) (Ex); permanently loses racial light sensitivity (Ex)." },
+  { level = 2, name = "Elf Slayer (+2 Damage)", summary = "+2 bonus on weapon damage rolls against elves and half-elves (Ex)." },
+  { level = 3, name = "Ability Boost (Str +2)", summary = "Strength permanently increases by +2 (Ex)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = [] },
+]
+
+[[classes]]
+id = "Tiefling Paragon"
+name = "Tiefling Paragon"
+zh_name = "魔裔典范"
+description = "3-level Tiefling racial paragon class with three good saves, upgraded planar energy resistance, darkness 3/day, +4 Bluff/Hide, and +2 Dex."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = ["Bluff", "Craft", "Disguise", "Hide", "Knowledge (The Planes)", "Listen", "Move Silently", "Profession", "Sleight of Hand", "Spot"]
+page = 45
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Tiefling" }, { kind = "pattern", value = "Tiefling%" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tiefling Paragon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "Unearthed Arcana, p.46", reason = "Tiefling Paragon Ability Boost" } } }, source = { source = "Unearthed Arcana, p.46", reason = "Tiefling Paragon Ability Boost" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple weapons and light armor; not proficient with shields." },
+  { level = 1, name = "Improved Resistance (10)", summary = "Choose cold, electricity, or fire; innate resistance to that energy type permanently improves from 5 to 10 (Ex)." },
+  { level = 2, name = "Darkness (3/day) & Skill Bonus (+4)", summary = "Innate darkness SLA usable 3/day (Sp); racial bonus on Bluff and Hide checks increases to +4 (Ex)." },
+  { level = 3, name = "Ability Boost (Dex +2)", summary = "Dexterity permanently increases by +2 (Ex)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]

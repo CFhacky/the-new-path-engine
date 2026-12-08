@@ -1,0 +1,282 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Two: General, Spellsong, Eldritch, Lace & Item Creation Feats (25)
+# ==============================================================================
+
+[[feats]]
+id = "Accompaniment"
+name = "Accompaniment"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard (Eldritch Might)", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Use a musical instrument as a focus when casting spellsongs: your spellsongs overpower magical silence, neither failing to cast nor having ongoing effects suppressed inside a silence spell."
+page = 19
+
+[[feats]]
+id = "Amplify Song"
+name = "Amplify Song (Forte)"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard (Eldritch Might)", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Make a Perform (Sing) check (DC 15 for spellnotes, DC 20 for spellchords, DC 25 for spellmelodies) to double the range of a non-personal, non-touch spellsong."
+page = 19
+
+[[feats]]
+id = "Battle Touch"
+name = "Battle Touch"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+]
+summary = "Touch attack spells you cast remain active for 1 full round after initial discharge, allowing you to deliver the touch effect on multiple melee touch attacks if you have iterative or off-hand attacks."
+page = 19
+
+[[feats]]
+id = "Conjure Mastery"
+name = "Conjure Mastery"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "CHA", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 7 } }], min_count = 1 } },
+]
+summary = "Every creature you conjure with a Conjuration (Summoning) spell gains a +2 bonus to Strength, Dexterity, and Constitution."
+page = 19
+
+[[feats]]
+id = "Consume Spell"
+name = "Consume Spell"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "CON", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "As a standard action, sacrifice a prepared spell or unused spell slot of 1st level or higher to heal yourself of 1d8 hit points per spell level expended."
+page = 19
+
+[[feats]]
+id = "Create Soul Magic Spell"
+name = "Create Soul Magic Spell"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }, { kind = "name", value = "Subliminal Spellcasting" }], excluded = [], min_count = 2 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 9 } }], min_count = 1 } },
+]
+summary = "Encode sentient Imperative, Declamatory, or Extemporaneous Soul Magic runes onto objects or surfaces (spending gold and XP per soul magic level)."
+page = 20
+
+[[feats]]
+id = "Etch Object Rune"
+name = "Etch Object Rune"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Carve a single-use spell rune onto an inanimate object (base price = spell level x caster level x 50 gp; costs half in raw materials and 1/25 in XP), functioning as a surface-bound scroll."
+page = 20
+
+[[feats]]
+id = "Implant Gambit"
+name = "Implant Gambit"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "ItemCreation" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 12 } }], min_count = 1 } },
+]
+summary = "Build a hidden contingent spell trick ('gambit') into any magic item worth at least 1,000 gp that you personally craft."
+page = 20
+
+[[feats]]
+id = "Intensify Song"
+name = "Intensify Song (Crescendo)"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard (Eldritch Might)", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Make a Perform (Sing) check (DC 15 for spellnotes, DC 20 for spellchords, DC 25 for spellmelodies) when casting a damaging spellsong to increase its variable numeric damage by +50%."
+page = 20
+
+[[feats]]
+id = "Item Image"
+name = "Item Image"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 7 } }], min_count = 1 } },
+]
+summary = "Bond one magic item into a magical tattoo on your own or a willing creature's skin (1-hour ritual); summon the item into hand or return it to tattoo form as a free action."
+page = 20
+
+[[feats]]
+id = "Lace Spell: Elemental Energies"
+name = "Lace Spell: Elemental Energies"
+feat_types = ["Eldritch", "Wizard"]
+repeatable = true
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Choose one energy type (acid, cold, electricity, fire, or sonic); without raising spell slot level, weave +1d6 damage of that energy type into single-target offensive spells."
+page = 21
+
+[[feats]]
+id = "Lace Spell: Enemy Bane"
+name = "Lace Spell: Enemy Bane"
+feat_types = ["Eldritch", "Wizard"]
+repeatable = true
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Choose a favored creature type (and subtype for humanoids/outsiders); damaging spells laced with this feat deal +20% damage and +1 save DC against creatures of that type without raising slot level."
+page = 21
+
+[[feats]]
+id = "Lace Spell: Holy/Unholy"
+name = "Lace Spell: Holy/Unholy"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Good or evil casters imbue damaging spells with holy or unholy power (+1d6 sacred/profane damage and +1 save DC against creatures of the opposing alignment) without raising slot level."
+page = 21
+
+[[feats]]
+id = "Lace Spell: Lawful/Chaotic"
+name = "Lace Spell: Lawful/Chaotic"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Lawful or chaotic casters imbue damaging spells with axiomatic or anarchic power (+1d6 aligned damage and +1 save DC against creatures of the opposing alignment) without raising slot level."
+page = 21
+
+[[feats]]
+id = "Lace Spell: Resistant"
+name = "Lace Spell: Resistant"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 7 } }], min_count = 1 } },
+]
+summary = "Spells you lace with this feat gain a +2 bonus to the DC required for opposing casters to dispel them via dispel magic or greater dispel magic."
+page = 22
+
+[[feats]]
+id = "Lace Spell: Spellripper"
+name = "Lace Spell: Spellripper"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { stat = { stat = "CHA", min = 21 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Talent" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 17 } }], min_count = 1 } },
+]
+summary = "1/day when casting a targeted offensive spell on an opponent, simultaneously subject the highest-level active spell on that target to a targeted dispel magic check."
+page = 22
+
+[[feats]]
+id = "Lace Spell: Unravel"
+name = "Lace Spell: Unravel"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Talent" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 10 } }], min_count = 1 } },
+]
+summary = "When casting an offensive spell on a warded target, make an opposed caster level check to bypass specific protective spells (such as shield, protection from energy, or minor globe of invulnerability) for that casting."
+page = 22
+
+[[feats]]
+id = "Life to the Inanimate"
+name = "Life to the Inanimate"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 9 } }], min_count = 1 } },
+]
+summary = "Construct stone and metal Magical Constructs and Eye Golems using arcane rituals, raw materials, and XP investment."
+page = 22
+
+[[feats]]
+id = "Magical Talent"
+name = "Magical Talent"
+feat_types = ["General"]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "CBoEM p.22", reason = "Magical Talent" } } }, source = { source = "CBoEM p.22", reason = "Magical Talent" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "CBoEM p.22", reason = "Magical Talent" } } }, source = { source = "CBoEM p.22", reason = "Magical Talent" } },
+]
+summary = "You gain a +2 bonus on all Knowledge (Arcana) and Spellcraft checks."
+page = 22
+
+[[feats]]
+id = "Manufacture Magic Poison"
+name = "Manufacture Magic Poison"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Craft (Alchemy)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "Brew single-dose magical poisons (such as Freezing Claw and Wraithsong) combining toxic ability damage with supernatural spell effects."
+page = 23
+
+[[feats]]
+id = "Mirror Sight"
+name = "Mirror Sight"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "CHA", min = 19 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 1 } }], min_count = 1 } },
+]
+summary = "1/day gaze into a mirror for 1d4 + Cha mod rounds to view the reflection in another familiar mirror, a well-known person near a mirror, or a known room containing a mirror (Sp)."
+page = 23
+
+[[feats]]
+id = "Precise Touch"
+name = "Precise Touch"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { stat = { stat = "INT", min = 17 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 5 } }], min_count = 1 } },
+]
+summary = "Convert an area Evocation spell as you cast it into a single-target melee touch attack delivering full damage to the touched target alone without affecting surrounding creatures."
+page = 23
+
+[[feats]]
+id = "Subliminal Spellcasting"
+name = "Subliminal Spellcasting"
+feat_types = ["Eldritch", "Wizard"]
+requirements = [
+  { stat = { stat = "INT", min = 17 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Magical Talent" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 10 } }], min_count = 1 } },
+]
+summary = "Multiply a spell's casting time by 10 to weave verbal and somatic components seamlessly into ordinary speech and gestures, concealing that a spell is being cast."
+page = 24
+
+[[feats]]
+id = "Sustain Song"
+name = "Sustain Song (Sostenuto)"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard (Eldritch Might)", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Make a Perform (Sing) check (DC 15 for spellnotes, DC 20 for spellchords, DC 25 for spellmelodies) to double the duration of a non-instantaneous spellsong."
+page = 24
+
+[[feats]]
+id = "Vivify Song"
+name = "Vivify Song (Maestoso)"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard (Eldritch Might)", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Make a Perform (Sing) check (DC 15 for spellnotes, DC 20 for spellchords, DC 25 for spellmelodies) to increase a spellsong's saving throw DC by +1 (+2 if check exceeds DC by 10+)."
+page = 24

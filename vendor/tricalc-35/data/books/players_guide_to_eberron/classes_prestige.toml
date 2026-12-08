@@ -1,0 +1,41 @@
+format = "gladius.module"
+
+[[classes]]
+id = "Revenant Blade"
+name = "Revenant Blade"
+zh_name = "复灵剑圣"
+description = "5-level Valenar elf double-scimitar prestige class channeling ancestral heroes for bonus feats, Giant Slayer, and two-handed Legendary Force on both blade ends."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = ["Climb", "TYPE.Craft", "Handle Animal", "Heal", "Hide", "Intimidate", "Jump", "Knowledge (Geography)", "Knowledge (History)", "Knowledge (Nature)", "Listen", "Move Silently", "TYPE.Profession", "Ride", "Search", "Spot", "Survival", "Swim", "Use Rope"]
+page = 142
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Hide", is_type = false, min_ranks = 5 }, { name = "Listen", is_type = false, min_ranks = 5 }, { name = "Move Silently", is_type = false, min_ranks = 5 }, { name = "Spot", is_type = false, min_ranks = 5 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blade Meditation" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "RevenantBladeAncestralGuidanceFeats", expression = "if(ClassLevel_revenant_20blade>=5,3,if(ClassLevel_revenant_20blade>=3,2,1))" }, source = { source = "pgte_w8", rule_id = "35e:pgte_w8:class:revenant_blade:revenantbladeancestralguidancefeats", reason = "Player's Guide to Eberron p. 142" } },
+  { phase = "class", action = { action = "define_variable", name = "RevenantBladeGiantSlayerBonus", expression = "if(ClassLevel_revenant_20blade>=4,4,if(ClassLevel_revenant_20blade>=2,2,0))" }, source = { source = "pgte_w8", rule_id = "35e:pgte_w8:class:revenant_blade:revenantbladegiantslayerbonus", reason = "Player's Guide to Eberron p. 142" } },
+  { phase = "class", action = { action = "define_variable", name = "RevenantBladeLegendaryForceTwoHandedBothEnds", expression = "if(ClassLevel_revenant_20blade>=5,1,0)" }, source = { source = "pgte_w8", rule_id = "35e:pgte_w8:class:revenant_blade:revenantbladelegendaryforcetwohandedbothends", reason = "Player's Guide to Eberron p. 142" } },
+]
+features = [
+  { level = 1, name = "Revenant Blade 1: Revenant Blade Ancestral Guidance Feats, Revenant Blade Giant Slayer Bonus, Revenant Blade Legendary Force Two Handed Both Ends", summary = "Player's Guide to Eberron p. 142, level 1: RevenantBladeAncestralGuidanceFeats = if(1>=5,3,if(1>=3,2,1)); RevenantBladeGiantSlayerBonus = if(1>=4,4,if(1>=2,2,0)); RevenantBladeLegendaryForceTwoHandedBothEnds = if(1>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ancestral feat choices, Valenar identity, selected double weapon and two-handed damage on each end require explicit weapon and campaign evidence." },
+  { level = 2, name = "Revenant Blade 2: Revenant Blade Ancestral Guidance Feats, Revenant Blade Giant Slayer Bonus, Revenant Blade Legendary Force Two Handed Both Ends", summary = "Player's Guide to Eberron p. 142, level 2: RevenantBladeAncestralGuidanceFeats = if(2>=5,3,if(2>=3,2,1)); RevenantBladeGiantSlayerBonus = if(2>=4,4,if(2>=2,2,0)); RevenantBladeLegendaryForceTwoHandedBothEnds = if(2>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ancestral feat choices, Valenar identity, selected double weapon and two-handed damage on each end require explicit weapon and campaign evidence." },
+  { level = 3, name = "Revenant Blade 3: Revenant Blade Ancestral Guidance Feats, Revenant Blade Giant Slayer Bonus, Revenant Blade Legendary Force Two Handed Both Ends", summary = "Player's Guide to Eberron p. 142, level 3: RevenantBladeAncestralGuidanceFeats = if(3>=5,3,if(3>=3,2,1)); RevenantBladeGiantSlayerBonus = if(3>=4,4,if(3>=2,2,0)); RevenantBladeLegendaryForceTwoHandedBothEnds = if(3>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ancestral feat choices, Valenar identity, selected double weapon and two-handed damage on each end require explicit weapon and campaign evidence." },
+  { level = 4, name = "Revenant Blade 4: Revenant Blade Ancestral Guidance Feats, Revenant Blade Giant Slayer Bonus, Revenant Blade Legendary Force Two Handed Both Ends", summary = "Player's Guide to Eberron p. 142, level 4: RevenantBladeAncestralGuidanceFeats = if(4>=5,3,if(4>=3,2,1)); RevenantBladeGiantSlayerBonus = if(4>=4,4,if(4>=2,2,0)); RevenantBladeLegendaryForceTwoHandedBothEnds = if(4>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ancestral feat choices, Valenar identity, selected double weapon and two-handed damage on each end require explicit weapon and campaign evidence." },
+  { level = 5, name = "Revenant Blade 5: Revenant Blade Ancestral Guidance Feats, Revenant Blade Giant Slayer Bonus, Revenant Blade Legendary Force Two Handed Both Ends", summary = "Player's Guide to Eberron p. 142, level 5: RevenantBladeAncestralGuidanceFeats = if(5>=5,3,if(5>=3,2,1)); RevenantBladeGiantSlayerBonus = if(5>=4,4,if(5>=2,2,0)); RevenantBladeLegendaryForceTwoHandedBothEnds = if(5>=5,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Ancestral feat choices, Valenar identity, selected double weapon and two-handed damage on each end require explicit weapon and campaign evidence." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "RevenantBladeAncestralGuidanceFeats", values = { value = "if(CLASSLEVEL>=5,3,if(CLASSLEVEL>=3,2,1))" } },
+  { at_level = 1, name = "RevenantBladeGiantSlayerBonus", values = { value = "if(CLASSLEVEL>=4,4,if(CLASSLEVEL>=2,2,0))" } },
+  { at_level = 1, name = "RevenantBladeLegendaryForceTwoHandedBothEnds", values = { value = "if(CLASSLEVEL>=5,1,0)" } },
+]
+

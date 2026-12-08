@@ -1,0 +1,1127 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Dragon Magic — Chapter 3: Draconic & Warlock Invocations (38, pp. 78–83)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Least Invocations (11: 6 new DFA/shared + 1 new Warlock + 4 DFA CAr reprints)
+# ------------------------------------------------------------------------------
+
+[[invocations]]
+id = "Aquatic Adaptation"
+name = "Aquatic Adaptation"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Breathe both water and air freely, use your breath weapon underwater (fire becomes superheated steam), and gain a swim speed equal to your land speed (+8 racial Swim)."
+page = 79
+
+[[invocations]]
+id = "Deafening Roar"
+name = "Deafening Roar"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 2
+duration = "Instantaneous"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "1 std (S), 30-ft. cone [Sonic]: Creatures in the cone must succeed on a Fortitude save or be deafened for 1 hour."
+page = 79
+
+[[invocations]]
+id = "Draconic Knowledge"
+name = "Draconic Knowledge"
+classes = ["Dragonfire Adept", "Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Gain a +6 bonus on all Knowledge and Spellcraft checks, and make Knowledge checks untrained."
+page = 79
+
+[[invocations]]
+id = "Eldritch Glaive"
+name = "Eldritch Glaive"
+classes = ["Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "1 round"
+spell_resistance = true
+summary = "Blast Shape: 1 full-round action forms your eldritch blast into a 10-ft. reach glaive; make melee touch attacks (including iterative attacks at BAB +6/+11/+16) and threaten 10-ft. reach for AoOs until the start of your next turn."
+page = 82
+
+[[invocations]]
+id = "Endure Exposure"
+name = "Endure Exposure"
+classes = ["Dragonfire Adept", "Warlock"]
+grade = "least"
+equivalent_level = 3
+duration = "24 hours"
+saving_throw = "Will negates (harmless)"
+spell_resistance = true
+summary = "1 std (S), Touch: Touched creature gains endure elements and complete immunity to your breath weapon (damage and breath effects) for 24 hours."
+page = 81
+
+[[invocations]]
+id = "Magic Insight"
+name = "Magic Insight"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours (D)"
+spell_resistance = false
+summary = "1 std (S), Personal: Continuously detect magical auras within 60 ft. (as detect magic); touch an item as a full-round action to discern all magical properties (as identify), ending the invocation."
+page = 81
+
+[[invocations]]
+id = "Scalding Gust"
+name = "Scalding Gust"
+classes = ["Dragonfire Adept", "Warlock"]
+grade = "least"
+equivalent_level = 2
+duration = "Instantaneous"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "1 std (S), 60-ft. line [Air, Fire]: Produces gust of wind (Fort negates wind effect) and automatically deals 1 point of fire damage per caster level to every creature in the line (no save vs. fire damage)."
+page = 82
+
+[[invocations]]
+id = "Beguiling Influence (Draconic)"
+name = "Beguiling Influence"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Gain a +6 bonus on Bluff, Diplomacy, and Intimidate checks for 24 hours."
+page = 79
+
+[[invocations]]
+id = "Breath of the Night (Draconic)"
+name = "Breath of the Night"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 1
+duration = "1 minute"
+spell_resistance = false
+summary = "1 std (S), 20-ft.-radius spread centered on you: Exhale stationary fog cloud (20% concealment at 5 ft., 50% total concealment beyond 5 ft.)."
+page = 79
+
+[[invocations]]
+id = "Darkness (Draconic)"
+name = "Darkness"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 2
+duration = "10 minutes/level (D)"
+spell_resistance = false
+summary = "1 std (S), Touch (object): Functions as the darkness spell (20-ft.-radius shadowy illumination, 20% concealment)."
+page = 79
+
+[[invocations]]
+id = "See the Unseen (Draconic)"
+name = "See the Unseen"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 2
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Gain darkvision out to 60 ft. and see invisibility (as the spell) for 24 hours."
+page = 82
+
+# ------------------------------------------------------------------------------
+# Lesser Invocations (12: 5 new DFA + 3 new Warlock + 4 DFA CAr reprints)
+# ------------------------------------------------------------------------------
+
+[[invocations]]
+id = "Draconic Flight"
+name = "Draconic Flight"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 3
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Sprout draconic wings granting a fly speed equal to your land speed (good maneuverability; unusable under heavy load) and +4 on Constitution checks for overland flight."
+page = 79
+
+[[invocations]]
+id = "Dread Seizure"
+name = "Dread Seizure"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "3 rounds"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "1 std (V, S), Medium (1 creature): Wracking spasms halve all of the target's movement speeds and impose a -5 penalty on its attack rolls against creatures more than 5 ft. away."
+page = 80
+
+[[invocations]]
+id = "Energy Resistance"
+name = "Energy Resistance"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 3
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Choose acid, cold, electricity, fire, or sonic; gain resistance 10 to that energy type for 24 hours (recasting replaces the active energy choice)."
+page = 81
+
+[[invocations]]
+id = "Enthralling Voice"
+name = "Enthralling Voice"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Concentration, up to 1 hour"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std (V, S), 60 ft. [Language-Dependent, Mind-Affecting, Sonic]: Enthralls creatures within 60 ft. whose combined HD do not exceed 2 x caster level (as enthrall)."
+page = 81
+
+[[invocations]]
+id = "Frightful Presence"
+name = "Frightful Presence"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 3
+duration = "10 minutes"
+saving_throw = "Will negates"
+spell_resistance = false
+summary = "1 std (S), Personal [Fear, Mind-Affecting]: For 10 minutes, whenever you attack, use your breath weapon, or invoke offensively, foes within 30 ft. become shaken for 10 minutes (Will negates; 24-hr immunity on save; dragons immune)."
+page = 81
+
+[[invocations]]
+id = "Humanoid Shape"
+name = "Humanoid Shape"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 3
+duration = "24 hours (D)"
+spell_resistance = false
+summary = "1 std (S), Personal: Assume the form of any Small or Medium humanoid (as change shape; +10 circumstance bonus on Disguise checks)."
+page = 81
+
+[[invocations]]
+id = "Ignore the Pyre"
+name = "Ignore the Pyre"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Choose acid, cold, electricity, fire, or sonic; gain energy resistance equal to your invocation caster level against that energy type for 24 hours (recasting replaces prior choice)."
+page = 81
+
+[[invocations]]
+id = "Weighty Utterance"
+name = "Weighty Utterance"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Instantaneous"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std (V), 60 ft. (1 flying creature): Word of Dark Speech forces target downward 5 ft. per caster level (dealing normal falling damage if striking ground and preventing upward flight for 1 round)."
+page = 83
+
+[[invocations]]
+id = "Charm (Draconic)"
+name = "Charm"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 4
+duration = "1 day/level"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std (V, S), 60 ft. [Language-Dependent, Mind-Affecting]: Functions as charm monster on 1 living creature within 60 ft. (max 1 charmed target active at a time)."
+page = 79
+
+[[invocations]]
+id = "Voidsense (Draconic)"
+name = "Voidsense"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 4
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Gain blindsense out to 30 ft. for 24 hours."
+page = 82
+
+[[invocations]]
+id = "Voracious Dispelling (Draconic)"
+name = "Voracious Dispelling"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 4
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "1 std (S), Medium: Functions as dispel magic, dealing 1 point of untyped damage per spell level of dispelled effects to creatures whose active spells are dispelled."
+page = 82
+
+[[invocations]]
+id = "Walk Unseen (Draconic)"
+name = "Walk Unseen"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 2
+duration = "24 hours (D)"
+spell_resistance = false
+summary = "1 std (S), Personal: Functions as invisibility (self only) lasting up to 24 hours or until broken by an attack."
+page = 83
+
+# ------------------------------------------------------------------------------
+# Greater Invocations (10: 6 new DFA/shared + 3 new Warlock + 1 DFA CAr reprint)
+# ------------------------------------------------------------------------------
+
+[[invocations]]
+id = "Aura of Flame"
+name = "Aura of Flame"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 6
+duration = "1 round/level (D)"
+spell_resistance = true
+summary = "1 std (S), Personal [Fire]: Sheds 20-ft. bright light and deals fire damage equal to your caster level to any creature striking you with a natural or nonreach melee weapon."
+page = 79
+
+[[invocations]]
+id = "Baleful Geas"
+name = "Baleful Geas"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 6
+duration = "1 day/level or until discharged (D)"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "1 std (V, S), 60 ft. [Language-Dependent, Mind-Affecting]: Places geas/quest on 1 living creature with HD <= caster level (Will negates; disobeying inflicts cumulative -2 to all ability scores per day and sickness)."
+page = 79
+
+[[invocations]]
+id = "Chilling Fog"
+name = "Chilling Fog"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 6
+duration = "1 minute (D)"
+spell_resistance = false
+summary = "1 std (S), Close (20-ft. radius, 20 ft. high) [Cold]: Conjures solid fog that also deals 2d6 cold damage at the start of each of your turns to all creatures inside (max 1 active cloud)."
+page = 79
+
+[[invocations]]
+id = "Draconic Toughness"
+name = "Draconic Toughness"
+classes = ["Dragonfire Adept", "Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Gain temporary hit points equal to your invocation caster level for 24 hours."
+page = 80
+
+[[invocations]]
+id = "Dragonward"
+name = "Dragonward"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (V, S), Personal: Gain immunity to frightful presence of dragons, DR 5/— against natural weapons of dragons and dragonblood creatures, and resistance 20 against breath weapons."
+page = 80
+
+[[invocations]]
+id = "Eldritch Line"
+name = "Eldritch Line"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 5
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = true
+summary = "Blast Shape: Transform your eldritch blast into a 60-ft. line dealing normal eldritch blast damage to all targets in the line (Reflex save halves; no touch attack roll required)."
+page = 82
+
+[[invocations]]
+id = "Penetrating Blast"
+name = "Penetrating Blast"
+classes = ["Warlock"]
+grade = "greater"
+equivalent_level = 6
+duration = "1 minute"
+saving_throw = "Will negates"
+spell_resistance = true
+summary = "Eldritch Essence: Gain +4 bonus on caster level checks to overcome spell resistance with your eldritch blast; struck creature must succeed on a Will save or have its SR reduced by 5 for 1 minute (non-stacking)."
+page = 82
+
+[[invocations]]
+id = "Terrifying Roar"
+name = "Terrifying Roar"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 5
+duration = "1 round/level or 1 round"
+saving_throw = "Will partial"
+spell_resistance = true
+summary = "1 std (V, S), 30-ft. cone [Fear, Mind-Affecting, Sonic]: Creatures with HD <= caster level become panicked (as fear), or shaken for 1 round on a successful Will save; creatures shaken by it cannot attack you that round."
+page = 82
+
+[[invocations]]
+id = "Wingstorm"
+name = "Wingstorm"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 5
+duration = "1 round"
+saving_throw = "Fortitude negates"
+spell_resistance = false
+summary = "1 std (S), 20-ft.-radius cylinder 40 ft. high centered on you [Air]: Requires wings from draconic flight; hurricane-force gusts knock down or blow away creatures (dealing 1d4 nonlethal/CL on solid collision)."
+page = 83
+
+[[invocations]]
+id = "Devour Magic (Draconic)"
+name = "Devour Magic"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 6
+duration = "Instantaneous"
+saving_throw = "None"
+spell_resistance = false
+summary = "1 std (S), Touch: Targeted greater dispel magic on touched creature or object, granting you 5 temporary HP (1 minute, non-stacking) per spell level of the highest-level spell dispelled."
+page = 79
+
+# ------------------------------------------------------------------------------
+# Dark Invocations (5: 4 new DFA + 1 new Warlock)
+# ------------------------------------------------------------------------------
+
+[[invocations]]
+id = "Draconic Flight, Greater"
+name = "Draconic Flight, Greater"
+classes = ["Dragonfire Adept"]
+grade = "dark"
+equivalent_level = 7
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Sprout mighty draconic wings granting a fly speed equal to your land speed + 30 ft. with perfect maneuverability, plus overland hustling without nonlethal damage."
+page = 80
+
+[[invocations]]
+id = "Energy Immunity"
+name = "Energy Immunity"
+classes = ["Dragonfire Adept"]
+grade = "dark"
+equivalent_level = 8
+duration = "24 hours"
+spell_resistance = false
+summary = "1 std (S), Personal: Choose acid, cold, electricity, fire, or sonic; gain complete immunity to that energy type for 24 hours (recasting replaces the active energy choice)."
+page = 81
+
+[[invocations]]
+id = "Impenetrable Barrier"
+name = "Impenetrable Barrier"
+classes = ["Warlock"]
+grade = "dark"
+equivalent_level = 7
+duration = "1 round/level (D)"
+spell_resistance = false
+summary = "1 std (V, S), Close: Conjures an opaque black wall of force (one 10-ft. square/level) blocking both line of effect and line of sight (if destroyed by disintegrate or rod of cancellation, you take 1d10 damage)."
+page = 81
+
+[[invocations]]
+id = "Instill Vulnerability"
+name = "Instill Vulnerability"
+classes = ["Dragonfire Adept"]
+grade = "dark"
+equivalent_level = 7
+duration = "24 hours"
+saving_throw = "Fortitude negates"
+spell_resistance = true
+summary = "1 std (S), Close (1 non-immune creature): Imbues target with vulnerability (+50% damage taken) to one chosen energy type (acid, cold, electricity, fire, or sonic) for 24 hours."
+page = 81
+
+[[invocations]]
+id = "Perilous Veil"
+name = "Perilous Veil"
+classes = ["Dragonfire Adept"]
+grade = "dark"
+equivalent_level = 7
+duration = "Concentration + 1 hour/level (D)"
+saving_throw = "Will partial; see text"
+spell_resistance = true
+summary = "1 std (S), Long: Alters the appearance of targets as veil; any creature interacting with the illusion that succeeds on its Will save to disbelieve takes 5d6 points of mental backlash damage."
+page = 82
+
+# ------------------------------------------------------------------------------
+# Dragonfire Adept Breath Effects (15 Supernatural Breath Effects, pp. 77–78)
+# Marked with breath_effect = true to distinguish from standard Sp invocations.
+# ------------------------------------------------------------------------------
+
+[[invocations]]
+id = "Frost Breath"
+name = "Frost Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 1
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L2, Cone): Cone-shaped breath weapon deals cold damage instead of fire damage."
+page = 77
+
+[[invocations]]
+id = "Lightning Breath"
+name = "Lightning Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 1
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L2, Line): Line-shaped breath weapon deals electricity damage instead of fire damage."
+page = 78
+
+[[invocations]]
+id = "Sickening Breath"
+name = "Sickening Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 1
+breath_effect = true
+duration = "2 rounds or 1 round"
+saving_throw = "Fortitude partial"
+spell_resistance = false
+summary = "Breath Effect (Min L2, Cone): Deals no damage; living creatures in the cone are sickened for 2 rounds (or 1 round on a successful Fortitude save)."
+page = 78
+
+[[invocations]]
+id = "Acid Breath"
+name = "Acid Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 3
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L5, Cone or Line): Breath weapon deals acid damage instead of fire damage."
+page = 77
+
+[[invocations]]
+id = "Shaped Breath"
+name = "Shaped Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 3
+breath_effect = true
+duration = "Instantaneous"
+spell_resistance = false
+summary = "Breath Effect (Min L5, Cone or Line): Designate up to 4 creatures in the area to exclude from your breath weapon; may be combined with 1 other breath effect in the same round."
+page = 78
+
+[[invocations]]
+id = "Slow Breath"
+name = "Slow Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 3
+breath_effect = true
+duration = "2 rounds or 1 round"
+saving_throw = "Fortitude partial"
+spell_resistance = false
+summary = "Breath Effect (Min L5, Cone): Deals no damage; creatures in the cone are slowed for 2 rounds (or 1 round on a successful Fortitude save)."
+page = 78
+
+[[invocations]]
+id = "Weakening Breath"
+name = "Weakening Breath"
+classes = ["Dragonfire Adept"]
+grade = "least"
+equivalent_level = 3
+breath_effect = true
+duration = "4 rounds or 2 rounds"
+saving_throw = "Fortitude partial"
+spell_resistance = false
+summary = "Breath Effect (Min L5, Cone): Deals no damage; creatures in the cone take a -6 Strength penalty for 4 rounds (or -3 Strength penalty for 2 rounds on a successful Fortitude save; non-stacking)."
+page = 78
+
+[[invocations]]
+id = "Cloud Breath"
+name = "Cloud Breath"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 5
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L10, 20-ft.-radius spread centered on you): Reshapes breath weapon into a 20-ft.-radius cloud around you; may be combined with 1 cone-compatible breath effect."
+page = 77
+
+[[invocations]]
+id = "Enduring Breath"
+name = "Enduring Breath"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 5
+breath_effect = true
+duration = "1 round"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L10, Cone or Line): Deals normal fire damage immediately, and damaged creatures take half that damage again on your next turn with no additional save."
+page = 77
+
+[[invocations]]
+id = "Sleep Breath"
+name = "Sleep Breath"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 5
+breath_effect = true
+duration = "1 round"
+saving_throw = "Will partial"
+spell_resistance = false
+summary = "Breath Effect (Min L10, Cone): Deals no damage; living creatures with HD <= class level fall asleep for 1 round and wake exhausted for 1 round (or fatigued 1 round on a successful Will save)."
+page = 78
+
+[[invocations]]
+id = "Thunder Breath"
+name = "Thunder Breath"
+classes = ["Dragonfire Adept"]
+grade = "lesser"
+equivalent_level = 5
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Fortitude half"
+spell_resistance = false
+summary = "Breath Effect (Min L10, Cone): Cone-shaped breath weapon deals sonic damage instead of fire damage (Fortitude save halves instead of Reflex)."
+page = 78
+
+[[invocations]]
+id = "Discorporating Breath of Bahamut"
+name = "Discorporating Breath of Bahamut"
+classes = ["Dragonfire Adept"]
+grade = "dark"
+equivalent_level = 8
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Fortitude half"
+spell_resistance = false
+summary = "Breath Effect (Min L15, Non-Evil only, Line): Take HP damage equal to 2x class level to deal double normal breath weapon dice of untyped damage (Fortitude half), disintegrating creatures reduced to <=0 HP."
+page = 77
+
+[[invocations]]
+id = "Fivefold Breath of Tiamat"
+name = "Fivefold Breath of Tiamat"
+classes = ["Dragonfire Adept"]
+grade = "dark"
+equivalent_level = 8
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L15, Non-Good only): Take HP damage equal to 2x class level to unleash 5 chromatic breaths at once (acid/electricity lines, cold/fire/acid cones; max 2 breaths can strike any 1 target)."
+page = 77
+
+[[invocations]]
+id = "Force Breath"
+name = "Force Breath"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 7
+breath_effect = true
+duration = "Instantaneous"
+saving_throw = "Reflex half"
+spell_resistance = false
+summary = "Breath Effect (Min L15, Line): Line-shaped breath weapon deals force damage instead of fire damage (affecting incorporeal and ethereal creatures at full strength)."
+page = 77
+
+[[invocations]]
+id = "Paralyzing Breath"
+name = "Paralyzing Breath"
+classes = ["Dragonfire Adept"]
+grade = "greater"
+equivalent_level = 7
+breath_effect = true
+duration = "1 round"
+saving_throw = "Fortitude negates"
+spell_resistance = false
+summary = "Breath Effect (Min L15, Cone): Deals no damage; creatures in the cone must succeed on a Fortitude save or be paralyzed for 1 round."
+page = 78
+
+# ==============================================================================
+# Dragon Magic — Chapter 1: Feats (35 Net-New Feats, pp. 15–22)
+# Note: Draconic Heritage (p. 17) and Extra Invocation are canonically defined
+# in complete_arcane/feats.toml and omitted here to maintain zero duplicate IDs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Ceremony Feats (4)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Armor of Scales"
+name = "Armor of Scales"
+feat_types = ["Ceremony"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "30-min ceremony grants up to 4 participants a 24-hr non-stacking natural armor bonus consuming wooden shield ashes: Wyrmling Scales (+1 NA, 4 ranks, wooden shield), Adult Scales (+2 NA, 12 ranks, mw wooden shield), Wyrm Scales (+3 NA, 18 ranks, +1 wooden shield)."
+page = 15
+
+[[feats]]
+id = "Heart of Dragons"
+name = "Heart of Dragons"
+feat_types = ["Ceremony"]
+requirements = [
+  { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Draconic" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "10-min ceremony imbues up to 4 participants for 24 hrs: Blood of Dragons (3 ranks, 50 gp diamond dust: +1 effective Draconic feat count for scaling) and Soul of Dragons (8 ranks, 500 gp diamond dust: benefit of 1 qualified Draconic feat)."
+page = 19
+
+[[feats]]
+id = "Slayer of Dragons"
+name = "Slayer of Dragons"
+feat_types = ["Ceremony"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { not = { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["TYPE.Draconic"], min_count = 0 } },
+]
+summary = "1-min anti-dragon ceremony for up to 5 allies (24 hrs): Stand Together (4 ranks, 20 gp: +1 effective HD vs. frightful presence per participant within 60 ft.), Stand Apart (8 ranks, 100 gp: +2 saves vs. breath weapons if another unhit participant is within 60 ft.), Stand Alone (13 ranks, 500 gp: +2/+5 morale hit/dmg/saves vs. dragons when an ally drops below 0 HP)."
+page = 22
+
+[[feats]]
+id = "Words of Draconic Power"
+name = "Words of Draconic Power"
+feat_types = ["Ceremony"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { language = { names = ["Draconic"] } },
+]
+summary = "5-min ceremony for up to 6 participants (24 hrs): Ancient Tongue (4 ranks, tindertwig/bread: speak & understand Draconic), Potent Words (8 ranks, alchemist's fire: +1 CL and +1 saves for language-dependent spells), Arcane Syllables (14 ranks, 1,000 gp pearl: 1/24-hr immediate action doubles current HP vs. a power word spell or casts a known/prepared power word spell)."
+page = 22
+
+# ------------------------------------------------------------------------------
+# General & Draconic Aura Feats (3)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Double Draconic Aura"
+name = "Double Draconic Aura"
+feat_types = ["General"]
+summary = "Requires ability to project 2+ draconic auras: maintain up to two different Draconic Auras simultaneously (activated and dismissed separately)."
+page = 16
+requirements = [
+  { character_level = { min = 12 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Aura" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Draconic Aura"
+name = "Draconic Aura"
+feat_types = ["General"]
+repeatable = true
+summary = "Learn 1 Draconic Aura (DM p. 86: Energy [acid/cold/elec/fire save DC], Insight [Decipher Script/Knowledge/Spellcraft], Power [SR/PR checks], Resolve [Concentration & fear/paralysis/sleep saves], Stamina [Con checks & Fort saves], Swiftness [Climb/Jump/Swim & +5 ft.×bonus climb/fly/swim], or PHB2 auras); swift action 30-ft. aura grants +1 bonus (scales to +2/+3/+4 at class level 7/14/20 if Dragonblood)."
+page = 16
+requirements = [
+  { character_level = { min = 3 } },
+]
+
+[[feats]]
+id = "Dragontouched"
+name = "Dragontouched"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "HP.BONUS", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "dragon_magic", reason = "Dragontouched +1 HP" } } }, source = { source = "dragon_magic", reason = "Dragontouched" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "dragon_magic", reason = "Dragontouched +1 senses" } } }, source = { source = "dragon_magic", reason = "Dragontouched" } },
+  { phase = "feat", action = { action = "grant_special_ability", name = "Dragonblood Subtype & +1 Saves vs. Paralysis/Sleep" }, source = { source = "dragon_magic", reason = "Dragontouched" } },
+]
+summary = "Gain the dragonblood subtype, +1 hit point, +1 bonus on Listen, Search, and Spot checks, +1 bonus on saves against paralysis and sleep effects, and qualify for Draconic feats as a Sorcerer of your character level."
+page = 18
+
+# ------------------------------------------------------------------------------
+# Draconic Lineage Feats (10)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Black Dragon Lineage"
+name = "Black Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Black), Sorcerer 3rd (or Dragontouched 3rd). 1 std expend arcane spell slot to deliver a swift-action melee touch poison this turn dealing 1d8 damage/slot level + fatigue initially and again 10 rounds later (Fort DC 10 + slot level + Cha mod halves damage and negates fatigue each time)."
+page = 15
+
+[[feats]]
+id = "Blue Dragon Lineage"
+name = "Blue Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Blue), Sorcerer 3rd. 1 std expend arcane spell slot to hurl 1 lightning orb per slot level (30-ft. ranged touch each), dealing 1d6 + Cha mod electricity damage per orb hit."
+page = 15
+
+[[feats]]
+id = "Brass Dragon Lineage"
+name = "Brass Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Brass), Sorcerer 3rd. 1 full-round action expend arcane spell slot to put 1 living creature within 30 ft. (HD < 3 x slot level) to sleep for 1 round (Will DC 10 + slot level + Cha mod negates)."
+page = 16
+
+[[feats]]
+id = "Bronze Dragon Lineage"
+name = "Bronze Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Bronze), Sorcerer 3rd. 1 swift expend arcane spell slot [Mind-Affecting, Compulsion]: each foe within 30 ft. must begin its next turn moving >=5 ft. farther from you (Will DC 10 + slot level + Cha mod negates)."
+page = 16
+
+[[feats]]
+id = "Copper Dragon Lineage"
+name = "Copper Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Copper), Sorcerer 3rd. 1 std expend arcane spell slot to slow all enemies within a 20-ft.-radius burst centered on you for slot-level rounds (Fort DC 10 + slot level + Cha mod negates)."
+page = 16
+
+[[feats]]
+id = "Gold Dragon Lineage"
+name = "Gold Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Gold), Sorcerer 3rd. 1 swift expend arcane spell slot: you and allies within 30 ft. gain a one-time luck bonus equal to slot level usable as an immediate action on 1 saving throw within Cha bonus rounds (min 1)."
+page = 19
+
+[[feats]]
+id = "Green Dragon Lineage"
+name = "Green Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Green), Sorcerer 3rd. 1 std expend arcane spell slot [Mind-Affecting, Compulsion] to impose a penalty equal to slot level on 1 living target's next non-harmless Will save within 30 ft. before end of your next turn."
+page = 19
+
+[[feats]]
+id = "Red Dragon Lineage"
+name = "Red Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Red), Sorcerer 3rd. 1 std expend arcane spell slot for a 15-ft. fire cone dealing 1d8 fire/slot level (Ref DC 10 + slot level + Cha mod half); targets failing their save burn for another 1d8 fire/slot level next round."
+page = 21
+
+[[feats]]
+id = "Silver Dragon Lineage"
+name = "Silver Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (Silver), Sorcerer 3rd. 1 std expend arcane spell slot to paralyze all adjacent enemies for 1 round (Fort DC 10 + slot level + Cha mod negates)."
+page = 22
+
+[[feats]]
+id = "White Dragon Lineage"
+name = "White Dragon Lineage"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  { character_level = { min = 3 } },
+]
+summary = "Req: Draconic Heritage (White), Sorcerer 3rd. 1 swift expend arcane spell slot to gain 5 x slot level temporary HP and cold resistance 5 x slot level for 1 + Cha bonus rounds (no spellcasting restrictions; cannot re-trigger while active)."
+page = 22
+
+# ------------------------------------------------------------------------------
+# Draconic Feats (8)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Draconic Armor"
+name = "Draconic Armor"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you cast an arcane spell (>=1st), gain DR X/magic for 1 round, where X equals the level of the arcane spell just cast."
+page = 16
+
+[[feats]]
+id = "Draconic Knowledge"
+name = "Draconic Knowledge"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "All Knowledge skills are class skills for all of your classes, and you gain a bonus on Knowledge checks equal to your total number of Draconic feats."
+page = 17
+
+[[feats]]
+id = "Draconic Senses"
+name = "Draconic Senses"
+feat_types = ["Draconic"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }, { kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Gain low-light vision and a bonus equal to your Draconic feat count on Listen, Search, and Spot checks; with 3+ Draconic feats gain darkvision 60 ft.; with 4+ Draconic feats gain blindsense 20 ft."
+page = 17
+
+[[feats]]
+id = "Draconic Vigor"
+name = "Draconic Vigor"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you cast an arcane spell (>=1st), heal hit point damage equal to the spell's level."
+page = 17
+
+[[feats]]
+id = "Dragonfire Assault"
+name = "Dragonfire Assault"
+feat_types = ["Draconic"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { stat = { stat = "CHA", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }, { kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Su: When using Power Attack, choose after each hit (before damage) for the extra Power Attack damage to deal fire damage (or your Draconic Heritage / half-dragon energy type: acid, cold, electricity, fire, or sonic)."
+page = 17
+
+[[feats]]
+id = "Dragonfire Channeling"
+name = "Dragonfire Channeling"
+feat_types = ["Divine", "Draconic"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }, { kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  ] },
+  { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead", "Turn or Rebuke Undead", "Rebuke Dragons"], min_count = 1 } },
+]
+summary = "Su: 1 std spend 1 turn/rebuke undead or elementals attempt to exhale a 15-ft. cone dealing 1d6 damage per 2 effective Cleric levels (min 1d6; half fire [or Draconic Heritage energy] and half sacred damage; Ref DC 10 + 1/2 effective Cleric level + Cha mod half)."
+page = 17
+
+[[feats]]
+id = "Dragonfire Inspiration"
+name = "Dragonfire Inspiration"
+feat_types = ["Draconic", "General"]
+summary = "Su: When activating Inspire Courage, optionally replace the standard morale bonus to weapon attack/damage with +1d6 fire damage (or your Draconic Heritage / half-dragon energy type) per +1 morale attack bonus Inspire Courage would grant."
+page = 17
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+]
+
+[[feats]]
+id = "Dragonfire Strike"
+name = "Dragonfire Strike"
+feat_types = ["Draconic"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }, { kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+  ] },
+  { special_ability = { prefixes = ["Sneak Attack", "Sudden Strike", "Skirmish"], min_count = 1 } },
+]
+summary = "Su: After hitting with Sneak Attack, Sudden Strike, or Skirmish, optionally convert all extra precision damage to fire (or your Draconic Heritage / half-dragon energy type) and add +1d6 extra energy damage."
+page = 18
+
+# ------------------------------------------------------------------------------
+# Initiate Feats (10)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Initiate of Aasterinian"
+name = "Initiate of Aasterinian"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Aasterinian"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Add Bluff, Disguise, Sleight of Hand, and Speak Language as Cleric class skills (+2 competence on Bluff/Disguise/Sleight of Hand if Spellscale); add Cleric spells: 1st expeditious retreat, 2nd soul of anarchy, 4th greater invisibility, 6th shadow walk."
+page = 20
+
+[[feats]]
+id = "Initiate of Astilabor"
+name = "Initiate of Astilabor"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Astilabor"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Add Disable Device, Open Lock, and Search as Cleric class skills; add Cleric spells: 1st hoard gullet, 2nd knock, 3rd nondetection, 7th sequester."
+page = 20
+
+[[feats]]
+id = "Initiate of Bahamut"
+name = "Initiate of Bahamut"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Bahamut"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Smite Evil 1/day (2/day if Dragonborn) using Cleric level (stacks with Paladin for smite damage); add Cleric spells: 1st feather fall, 3rd wingblast, 5th lord of the sky, 7th aspect of the platinum dragon."
+page = 20
+
+[[feats]]
+id = "Initiate of Falazure"
+name = "Initiate of Falazure"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Falazure"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Inflict spells cast on undead heal +spell level extra HP; add Cleric spells: 1st rot of ages, 3rd vampiric touch, 5th waves of fatigue, 7th waves of exhaustion."
+page = 20
+
+[[feats]]
+id = "Initiate of Garyx"
+name = "Initiate of Garyx"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 5 } }], min_count = 1 } },
+  { deity = { names = ["Garyx"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "1/day Empower any [Fire] spell of level <= floor(CL / 3) with +0 slot/time adjustment; add Cleric spells: 2nd flaming sphere, 4th ferocity of sanguine rage, 6th lesser dragonshape, 7th haze of smoldering stone."
+page = 20
+
+[[feats]]
+id = "Initiate of Hlal"
+name = "Initiate of Hlal"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 5 } }], min_count = 1 } },
+  { deity = { names = ["Hlal"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "3/day add CL to an Escape Artist or grapple-escape check (+1 Bardic Music/day if possessed); add Cleric spells: 2nd Tasha's hideous laughter, 3rd least dragonshape, 6th greater heroism, 8th mind of the labyrinth."
+page = 21
+
+[[feats]]
+id = "Initiate of Io"
+name = "Initiate of Io"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Io"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Gain +2 competence (+4 if Draconic/Half-Dragon) on saves vs. dragon/dragonblood effects, and count Cleric levels as Sorcerer levels for Draconic feats; add Cleric spells: 1st detect dragonblood, 2nd dragoneye rune, 2nd magic of the dragonheart, 7th kiss of draconic defiance."
+page = 21
+
+[[feats]]
+id = "Initiate of Lendys"
+name = "Initiate of Lendys"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Lendys"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information,Sense Motive", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Competence", source = { source = "dragon_magic", reason = "Initiate of Lendys" } } }, source = { source = "dragon_magic", reason = "Initiate of Lendys" } },
+]
+summary = "Add Gather Information and Sense Motive as Cleric class skills with a +1 competence bonus; add Cleric spells: 2nd detect thoughts, 2nd soul of order, 4th lesser geas, 5th hold monster, 7th justice of the wyrm king."
+page = 21
+
+[[feats]]
+id = "Initiate of Tamara"
+name = "Initiate of Tamara"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 3 } }], min_count = 1 } },
+  { deity = { names = ["Tamara"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Cure spells cast on good-aligned creatures heal +spell level extra HP; add Cleric spells: 0 disrupt undead, 1st chill touch, 5th undying vigor of the dragonlords, 6th call of the twilight defender, 7th sunbeam."
+page = 21
+
+[[feats]]
+id = "Initiate of Tiamat"
+name = "Initiate of Tiamat"
+feat_types = ["Initiate"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Cleric", min_level = 5 } }], min_count = 1 } },
+  { deity = { names = ["Tiamat"], min_count = 1 } },
+  { any = [
+    { race_matches = { specs = [{ kind = "subtype", value = "Dragonblood" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragontouched" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Add Intimidate as a Cleric class skill and deal +1d6 melee damage against shaken, frightened, or panicked targets; add Cleric spells: 1st charm person, 4th curse of the elemental lords, 5th dominate person, 7th glorious master of the elements, 8th aspect of the chromatic dragon."
+page = 21

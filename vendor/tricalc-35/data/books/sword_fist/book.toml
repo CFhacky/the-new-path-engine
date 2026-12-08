@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "sword_fist"
+title = "Sword & Fist (3e)"
+zh_title = "剑与拳 (3.0e)"
+publisher = "Wizards of the Coast"
+edition = "3.0e"
+tier = "wotc_legacy"
+stage = "rewritten"
+errata = "2001-05"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/sword_and_fist/_sword_&_fist.pcc"
+includes = [
+  "skills_and_feats.toml",
+  "classes_a_l.toml",
+  "classes_m_z.toml",
+  "equipment_weapons.toml",
+  "equipment_magic.toml",
+]

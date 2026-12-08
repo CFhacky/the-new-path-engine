@@ -1,0 +1,1115 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Ghostwalk — Skills, Ghost Base Classes, Prestige Classes & Feats
+#   - Skills (2, Ch. 1, p. 27)
+#   - Ghost Base Classes (2, Ch. 1, pp. 16–19: Eidolon, Eidoloncer; updated per
+#     official WotC Ghostwalk v.3.5 Update removing Intuit Direction & Scry)
+#   - Prestige Classes (4, Ch. 1, pp. 19–26: Arboreal Guardian, Bone Collector,
+#     Deathwarden Chanter, Ghost Slayer)
+#   - Ghost Path Feats & General/Regional/Metamagic Feats (61, Ch. 1, pp. 28–39;
+#     Improved Turn Resistance omitted as canonically updated in libris_mortis;
+#     Frightful Presence (Ghostwalk) disambiguated from draconomicon)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Skills (2, p. 27)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Shellcraft)"
+name = "Craft (Shellcraft)"
+key_stat = "INT"
+type_tags = ["Craft"]
+page = 27
+
+[[skills]]
+id = "Knowledge (Ghost Lore)"
+name = "Knowledge (Ghost Lore)"
+key_stat = "INT"
+trained_only = true
+type_tags = ["Knowledge"]
+page = 27
+
+# ------------------------------------------------------------------------------
+# Section 2: Ghost Base Classes (2, pp. 16–19)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Eidolon"
+name = "Eidolon"
+zh_name = "幽灵武士"
+description = "20-level martial and supernatural ghost base class open exclusively to Manifest ghosts, granting full BAB, d8 HD, good Will saves, penalty-free multiclassing, and 11 bonus [Ghost] path feats across levels 1–20."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "full"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Concentration",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Ghost Lore)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+feat_pools = [
+  { id = "EidolonGhostFeat", name = "Eidolon Bonus Ghost Feat", levels = [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20], allowed_types = ["Ghost"] },
+]
+page = 16
+features = [
+  { level = 1, anchor = "eidolon_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "eidolon_free_multiclassing", name = "Free Multiclassing", summary = "Eidolon class levels never incur multiclassing XP penalties (and if resurrected, all Eidolon levels convert into levels of a standard base class)." },
+  { level = 1, anchor = "eidolon_ghost_feats_1", name = "Bonus Ghost Feat (1st)", summary = "Select a bonus [Ghost] feat for which you meet all prerequisites (additional bonus [Ghost] feats gained at 2nd level and every even level thereafter)." },
+  { level = 2, name = "Bonus Ghost Feat (2nd)", summary = "Select a bonus [Ghost] feat." },
+  { level = 4, name = "Bonus Ghost Feat (4th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 6, name = "Bonus Ghost Feat (6th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 8, name = "Bonus Ghost Feat (8th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 10, name = "Bonus Ghost Feat (10th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 12, name = "Bonus Ghost Feat (12th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 14, name = "Bonus Ghost Feat (14th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 16, name = "Bonus Ghost Feat (16th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 18, name = "Bonus Ghost Feat (18th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 20, name = "Bonus Ghost Feat (20th)", summary = "Select a bonus [Ghost] feat." },
+]
+
+[[classes]]
+id = "Eidoloncer"
+name = "Eidoloncer"
+zh_name = "幽灵术士"
+description = "20-level spellcasting ghost base class open exclusively to Manifest ghosts, advancing an existing spellcasting class at every level while granting d6 HD, good Will saves, penalty-free multiclassing, and 5 bonus [Ghost] feats."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Knowledge (Arcana)",
+  "Knowledge (Ghost Lore)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Spellcraft",
+]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+feat_pools = [
+  { id = "EidoloncerGhostFeat", name = "Eidoloncer Bonus Ghost Feat", levels = [1, 5, 10, 15, 20], allowed_types = ["Ghost"] },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+  { level = 11, scope = "any" },
+  { level = 12, scope = "any" },
+  { level = 13, scope = "any" },
+  { level = 14, scope = "any" },
+  { level = 15, scope = "any" },
+  { level = 16, scope = "any" },
+  { level = 17, scope = "any" },
+  { level = 18, scope = "any" },
+  { level = 19, scope = "any" },
+  { level = 20, scope = "any" },
+]
+page = 17
+features = [
+  { level = 1, anchor = "eidoloncer_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, anchor = "eidoloncer_free_multiclassing", name = "Free Multiclassing", summary = "Eidoloncer class levels never incur multiclassing XP penalties (and if resurrected, all Eidoloncer levels convert into levels of the advanced spellcasting class)." },
+  { level = 1, anchor = "eidoloncer_spellcasting", name = "Spellcasting (+1 Existing Class/Level)", summary = "Advances spells per day, spells known, and caster level of an existing spellcasting class at every Eidoloncer level (or initiates 1st-level spellcasting in a chosen base spellcasting class if none is held)." },
+  { level = 1, anchor = "eidoloncer_ghost_feats_1", name = "Bonus Ghost Feat (1st)", summary = "Select a bonus [Ghost] feat for which you meet all prerequisites (additional bonus [Ghost] feats gained at 5th, 10th, 15th, and 20th level)." },
+  { level = 5, name = "Bonus Ghost Feat (5th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 10, name = "Bonus Ghost Feat (10th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 15, name = "Bonus Ghost Feat (15th)", summary = "Select a bonus [Ghost] feat." },
+  { level = 20, name = "Bonus Ghost Feat (20th)", summary = "Select a bonus [Ghost] feat." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Prestige Classes (4, pp. 19–26)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Arboreal Guardian"
+name = "Arboreal Guardian"
+zh_name = "林木卫士"
+description = "10-level elven and half-elven Spirit Wood protector bonded to a sentient Spirit Tree, advancing 5/10 divine spellcasting while gaining +1 to +5 natural armor, Forestwalk, Wood Speech, Hunter's Mercy, Blindsight 30 ft., Quench, and Tree Stride."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Handle Animal",
+  "Heal",
+  "Hide",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+requirements = [
+  { race_matches = { specs = [
+    { kind = "name", value = "Elf" },
+    { kind = "name", value = "Half-Elf" },
+    { kind = "subtype", value = "Elf" },
+  ], min_count = 1 } },
+  { not = { deity = { names = ["Nessek", "Orcus"], min_count = 1 } } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 8 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Green Bond" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "COMBAT.AC", expression = "floor(ClassLevel_arboreal_20guardian/2)", bonus_type = "NaturalArmor", source = { source = "ghostwalk", reason = "Arboreal Guardian Natural Armor" } }, source = { source = "ghostwalk", reason = "Arboreal Guardian Natural Armor" } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 19
+features = [
+  { level = 1, anchor = "ag_proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with the shortbow (Druid Arboreal Guardians may wield a shortbow without violating druidic oaths); no armor or shield proficiencies. Entry requires ability to cast Entangle." },
+  { level = 1, anchor = "ag_bonds_call", name = "Bond's Call & Forestwalk", summary = "Su: 1/round Survival check (DC 15) senses direction to bonded Spirit Tree; +10 ft. land speed while within the Spirit Wood (stacks with other speed bonuses)." },
+  { level = 2, anchor = "ag_natures_water", name = "Natural Armor +1, Nature's Water & Spells per Day", summary = "Ex: Gain +1 natural armor (+1 per 2 class levels, up to +5 at 10th), acquire potions from bonded Spirit Tree at creation cost, and +1 divine spellcasting level at even class levels." },
+  { level = 3, anchor = "ag_wood_speech", name = "Unhindered Charge & Wood Speech", summary = "Ex/Su: Pass unhindered through undergrowth and living trees (including bonded Spirit Tree) when charging or running; initiate 1-mile telepathy with bonded Spirit Tree and fellow Guardians." },
+  { level = 4, name = "Natural Armor +2", summary = "Ex: Natural armor bonus increases to +2." },
+  { level = 5, anchor = "ag_hunters_mercy", name = "Blindsight 30 ft. & Hunter's Mercy 1/day", summary = "Su: Free action 1/day grants Blindsight 30 ft. for 1 round/class level; standard action 1/day (no AoO) causes first bow hit next round to threaten/score an automatic critical hit." },
+  { level = 6, name = "Natural Armor +3", summary = "Ex: Natural armor bonus increases to +3 (skin takes on coloration of bonded Spirit Tree)." },
+  { level = 7, anchor = "ag_natures_defender", name = "Nature's Defender & Quench 1/day", summary = "Ex/Sp: +1 morale bonus on attack rolls, weapon damage, checks, and saves within 500 ft. of bonded Spirit Tree; use Quench 1/day." },
+  { level = 8, name = "Natural Armor +4", summary = "Ex: Natural armor bonus increases to +4." },
+  { level = 9, anchor = "ag_tree_stride", name = "Tree Stride 1/day", summary = "Sp: Use Tree Stride 1/day." },
+  { level = 10, name = "Natural Armor +5", summary = "Ex: Natural armor bonus increases to +5." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = [], weapons = ["Shortbow"], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Bone Collector"
+name = "Bone Collector"
+zh_name = "聚骨者"
+description = "6-level undead-hunting and bone-forging prestige class with Wis-based 1st–3rd level prepared divine spells, undead disguise penetration, death-motif magic weapon/armor crafting, Negative Energy Shroud, and Undead Channel."
+kind = "prestige"
+hit_die = 8
+max_level = 6
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Sense Motive",
+]
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 3 },
+    { name = "Craft (Alchemy)", is_type = false, min_ranks = 2 },
+    { name = "Heal", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 },
+  ], min_count = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Craft (Armorsmithing)", is_type = false, min_ranks = 1 },
+    { name = "Craft (Bowmaking)", is_type = false, min_ranks = 1 },
+    { name = "Craft (Weaponsmithing)", is_type = false, min_ranks = 1 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Endurance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Great Fortitude" }], excluded = [], min_count = 1 } },
+]
+page = 21
+features = [
+  { level = 1, anchor = "bc_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (entry requires having suffered unconsciousness, death, ability damage/drain, or a negative level from an undead or necromancy spell)." },
+  { level = 1, anchor = "bc_spells", name = "Spells", summary = "Wis-based prepared divine spellcasting from the Bone Collector list (1st–3rd level; 0 base 1st-level slots at 1st level grants bonus spells from high Wisdom)." },
+  { level = 1, anchor = "bc_recognize_armor", name = "Recognize Undead & Lesser Bone Armor", summary = "Ex: +4 Spot and Will saves to pierce undead disguises/illusions (Spot DC 10 + undead Cha mod vs. natural lifelike undead); craft +1 armor/shields or add death ward, energy drain, shadow, or silent moves as Craft Magic Arms and Armor (stacks CL with other casting classes)." },
+  { level = 2, anchor = "bc_lesser_weapon", name = "Lesser Bone Weapon", summary = "Craft +1 weapons or imbue flaming, ghost touch, or truesilver as Craft Magic Arms and Armor (meeting all prerequisites automatically)." },
+  { level = 3, anchor = "bc_shroud", name = "Negative Energy Shroud 1/day", summary = "Su: 1/day (10 min/class level) register as undead to undead senses and divinations, gaining +2 on saves vs. negative energy while taking half healing from cure spells (ends if attacking an undead)." },
+  { level = 4, anchor = "bc_greater_armor", name = "Greater Bone Armor", summary = "Craft up to +3 armor/shields or imbue absorbing, cold resistance, etherealness, or ghost touch." },
+  { level = 5, anchor = "bc_greater_weapon", name = "Greater Bone Weapon", summary = "Craft up to +3 weapons or imbue disruption, flaming burst, ghost bane, undead bane, or vampiric." },
+  { level = 6, anchor = "bc_undead_channel", name = "Undead Channel 1/day", summary = "Su: 1/day as an immediate reaction, harmlessly absorb one magical special attack from an undead (ability damage/drain, negative level, corrupting/paralyzing touch) and store it up to 24 hours to discharge via melee touch." },
+]
+[classes.casting]
+ability = "WIS"
+mode = "prepared"
+power = "divine"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 2, 1] },
+  { level = 5, slots = [0, 2, 2, 0] },
+  { level = 6, slots = [0, 2, 2, 1] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+
+[[classes]]
+id = "Deathwarden Chanter"
+name = "Deathwarden Chanter"
+zh_name = "守死咏者"
+description = "10-level lawful dwarven funerary rune-priest advancing 10/10 divine spellcasting and Turn Undead while gaining Smite Undead, Iron Soul, three inscribed Great Runes, Deep Chant, and Shepherd Soul."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Ghost Lore)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+]
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { race_matches = { specs = [{ kind = "name", value = "Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+  { not = { deity = { names = ["Orcus"], min_count = 1 } } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Ghost Lore)", is_type = false, min_ranks = 3 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 3 },
+    { name = "Perform (Sing)", is_type = false, min_ranks = 1 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Evocation)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+page = 23
+features = [
+  { level = 1, anchor = "dwc_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (entry requires Deathwarden Hallowing participation and destroying a 3+ HD undead via positive energy)." },
+  { level = 1, anchor = "dwc_smite_turn", name = "Smite Undead 1/day, Undead's Foe & Spellcasting", summary = "Su: Add +Cha mod to melee attack and +1 positive energy damage/class level vs. undead (bypasses DR; 2/day at 4th, 3/day at 8th); levels stack with Cleric/Paladin for Turn Undead; +1 divine spellcasting level at every level." },
+  { level = 2, anchor = "dwc_iron_soul", name = "Iron Soul", summary = "Ex: +4 bonus on saving throws against death effects and Fortitude saves to remove negative levels." },
+  { level = 3, anchor = "dwc_great_rune_1", name = "Great Rune (1st)", summary = "Sp: Learn 1 rune from the Deathwarden Chanter Runes table up to rank <= (class level + Wis mod): 1 Spell, 2 Ward, 3 Turning, 4 Armor, 5 Thunder, 6 Law, 7 Clan, 8 Veil, 9 Song, 10 Ancestor (10-min inscription; DC 10 + 1/2 class level + Wis mod)." },
+  { level = 4, name = "Smite Undead 2/day", summary = "Su: Smite Undead usable 2/day." },
+  { level = 5, anchor = "dwc_deep_chant", name = "Deep Chant 1/day", summary = "Su: Full-round action 1/day (2/day at 10th) either broadcasts a 10-word telepathic message to all Deathwarden dwarves within 1 mile OR performs a free Turn Undead attempt boosted as Divine Energy Focus." },
+  { level = 6, name = "Great Rune (2nd)", summary = "Sp: Learn a 2nd Great Rune." },
+  { level = 7, anchor = "dwc_shepherd_soul", name = "Shepherd Soul 1/day", summary = "Su: 1/day compel a ghost within 50 ft. into the True Afterlife as Dismissal (using full divine CL for save DC; functions even inside the Manifest Ward)." },
+  { level = 8, name = "Smite Undead 3/day", summary = "Su: Smite Undead usable 3/day." },
+  { level = 9, name = "Great Rune (3rd)", summary = "Sp: Learn a 3rd Great Rune." },
+  { level = 10, name = "Deep Chant 2/day", summary = "Su: Deep Chant usable 2/day." },
+]
+
+[[classes]]
+id = "Ghost Slayer"
+name = "Ghost Slayer"
+zh_name = "猎魂者"
+description = "5-level living martial ghost-hunter prestige class with full BAB, d8 HD, good Fortitude and Will saves, complete immunity to possession, silver-Stunning melee strikes, at-will Detect Ghost and Ghost Touch Aura, and Ghost Bane Fires."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Knowledge (Ghost Lore)",
+  "Listen",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+]
+requirements = [
+  { not = { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Ghost Lore)", is_type = false, min_ranks = 5 },
+    { name = "Spot", is_type = false, min_ranks = 5 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Incorporeal Spell Targeting" }, { kind = "name", value = "Incorporeal Target Fighting" }], excluded = [], min_count = 1 } },
+]
+page = 25
+features = [
+  { level = 1, anchor = "gs_proficiencies", name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (entry requires having failed a save against or been knocked unconscious by a ghost's attack; ghosts cannot enter or advance this class)." },
+  { level = 1, anchor = "gs_untainted_spirit", name = "Untainted Spirit", summary = "Ex: Complete immunity to all forms of possession." },
+  { level = 2, anchor = "gs_silver_aura", name = "Silver Aura", summary = "Su: All melee weapons and unarmed strikes wielded count as silver for stunning ghosts on critical hits or sneak attacks." },
+  { level = 3, anchor = "gs_protected_vessel", name = "Protected Vessel", summary = "Ex: +3 bonus on all saving throws against ghost powers, and reduce ability damage or ability drain from each ghost attack by 1 (minimum 0)." },
+  { level = 4, anchor = "gs_ghost_touch_aura", name = "Detect Ghost & Ghost Touch Aura", summary = "Sp/Su: Use Detect Ghost at will; move action at will wreathes held weapon or one unarmed limb in a violet aura granting the ghost touch property for 1 round." },
+  { level = 5, anchor = "gs_ghost_bane_fires", name = "Ghost Bane Fires", summary = "Su: Free action (5 + Cha mod)/day wreathes weapon (or all unarmed limbs) in blue flames granting the ghost bane property (+2 enhancement and +2d6 damage vs. ghosts) for 1 round." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 4: Ghost Path Feats (41, pp. 28–39)
+#   Paths: Corrupter (8), Dominator (6), Haunt (9), Poltergeist (5),
+#          Shaper (7), Traveler (6)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Agony Touch"
+name = "Agony Touch"
+feat_types = ["Ghost", "Corrupter"]
+repeatable = true
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupting Touch" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose Strength, Dexterity, or Constitution (repeatable for different scores): melee/incorporeal touch 1/day per character level deals 1d4 temporary ability damage to the chosen score (only one Corrupter touch effect applies per hit)."
+page = 28
+
+[[feats]]
+id = "Control Visage"
+name = "Control Visage"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Control Visage" } } }, source = { source = "ghostwalk", reason = "Control Visage" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Diplomacy", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Control Visage" } } }, source = { source = "ghostwalk", reason = "Control Visage" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Gather Information", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Control Visage" } } }, source = { source = "ghostwalk", reason = "Control Visage" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Control Visage" } } }, source = { source = "ghostwalk", reason = "Control Visage" } },
+]
+summary = "Appear unharmed in peak living health, cosmetically alter ghostly clothing/gear at will as a standard action (Su), ignore gruesome-death social modifiers, and gain +1 on Bluff, Diplomacy, Gather Information, Intimidate, and Perform checks."
+page = 29
+
+[[feats]]
+id = "Corpse Malevolence"
+name = "Corpse Malevolence"
+feat_types = ["Ghost", "Dominator"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Ride" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Possess and animate an unattended, zombie-intact dead corpse (not undead; no save unless held) for up to 10 min/HD using corpse physical stats (Str -2, Dex -4, Con —, average 1-HD creature HP, natural attacks only)."
+page = 29
+
+[[feats]]
+id = "Corrupting Touch"
+name = "Corrupting Touch"
+feat_types = ["Ghost", "Corrupter"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Melee/incorporeal touch attack (Str to hit when fully manifested or vs. incorporeal; Dex when incorporeal) usable 1/day per character level deals 1d4 damage (only one Corrupter touch effect applies per hit)."
+page = 29
+
+[[feats]]
+id = "Ectoplasm"
+name = "Ectoplasm"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Standard action produces 1 lb. of raw ghost-touch ectoplasm (sticky or slippery; coats one 5-ft. square) that evaporates after 10 minutes unless stabilized."
+page = 30
+
+[[feats]]
+id = "Enervating Touch"
+name = "Enervating Touch"
+feat_types = ["Ghost", "Corrupter"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupting Touch" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Melee/incorporeal touch 1/day per character level bestows 1 negative level (2 on critical hit; Fort DC 10 + 1/2 HD + Cha mod after 24 hrs; grants no temporary HP to user)."
+page = 31
+
+[[feats]]
+id = "Ethereal Sidestep"
+name = "Ethereal Sidestep"
+feat_types = ["Ghost", "Traveler"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "WIS", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Incorporeal Form" }], excluded = [], min_count = 1 } },
+]
+summary = "Sp: Standard action teleports you up to 30 ft. as Dimension Door."
+page = 31
+
+[[feats]]
+id = "Expanded Possession"
+name = "Expanded Possession"
+feat_types = ["Ghost", "Dominator"]
+repeatable = true
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Ride" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose one additional creature type susceptible to mind-affecting effects (e.g., Giant, Magical Beast, Monstrous Humanoid; repeatable): Path of the Dominator feats can target that creature type."
+page = 31
+
+[[feats]]
+id = "Fade"
+name = "Fade"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Standard action turns your ghost form nearly transparent for 1 minute, doubling your ghost racial Hide bonus from +4 to +8."
+page = 32
+
+[[feats]]
+id = "Freezing Touch"
+name = "Freezing Touch"
+feat_types = ["Ghost", "Corrupter"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupting Touch" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Melee/incorporeal touch 1/day per character level deals 1d6 cold damage (only one Corrupter touch effect applies per hit)."
+page = 33
+
+[[feats]]
+id = "Frightful Moan"
+name = "Frightful Moan"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Haunting Appearance" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action (deals 2 Cha damage to yourself) unleashes a 30-ft.-radius sonic mind-affecting fear moan: creatures fail Will (DC 10 + 1/2 HD + Cha mod) or panic for 2d4 rounds (24-hr immunity on save)."
+page = 33
+
+[[feats]]
+id = "Frightful Presence (Ghostwalk)"
+name = "Frightful Presence (Ghostwalk)"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Haunting Appearance" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Frightful Moan" }], excluded = [], min_count = 1 } },
+]
+summary = "Ex: Free action when attacking, charging, or flying overhead (deals 2 Cha damage to yourself): foes with fewer HD within 30 ft. must pass Will (DC 10 + 1/2 HD + Cha mod) or be panicked (<1/2 your HD) or shaken (>=1/2 your HD) for 2d4 rounds."
+page = 33
+
+[[feats]]
+id = "Full Manifestation"
+name = "Full Manifestation"
+feat_types = ["Ghost", "Traveler"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: While incorporeal outside the Manifest Ward, spend a standard action and pass a DC 15 Will save to manifest fully for 1 round."
+page = 33
+
+[[feats]]
+id = "Ghost Flight"
+name = "Ghost Flight"
+feat_types = ["Ghost", "Traveler"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Glide" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Fly at your base land speed (good maneuverability) whether incorporeal or fully manifested (cannot take the run action while flying without Improved Ghost Flight)."
+page = 33
+
+[[feats]]
+id = "Ghost Glide"
+name = "Ghost Glide"
+feat_types = ["Ghost", "Traveler"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Gain a fly speed of 5 ft. (good maneuverability) even when fully manifested (cannot use the run action while flying)."
+page = 33
+
+[[feats]]
+id = "Ghost Hand"
+name = "Ghost Hand"
+feat_types = ["Ghost", "Poltergeist"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Manipulate and carry one unattended object up to 5 lb. at touch range as Mage Hand without requiring concentration."
+page = 33
+
+[[feats]]
+id = "Ghost Healing"
+name = "Ghost Healing"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action sacrifices any number of your own HP (up to current HP + 10) to heal a touched ghost by an equal amount."
+page = 33
+
+[[feats]]
+id = "Ghost Ride"
+name = "Ghost Ride"
+feat_types = ["Ghost", "Dominator"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Standard action max(Cha mod, 1)/day enters space of same-type living creature (provokes AoO; Will DC 10 + 1/2 HD + Cha mod negates, 24-hr Dominator immunity, re-saves every 10 min) to ride passively inside host up to 10 min/HD, sharing its senses."
+page = 33
+
+[[feats]]
+id = "Grand Malevolence"
+name = "Grand Malevolence"
+feat_types = ["Ghost", "Dominator"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Ride" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Minor Malevolence" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Malevolence" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: As Malevolence, except you may simultaneously possess up to Cha bonus hosts (each attempt is a standard action dealing 2 Cha self-damage) and split your round's actions freely across all possessed hosts at any distance."
+page = 34
+
+[[feats]]
+id = "Greater Witchlight"
+name = "Greater Witchlight"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Witchlight" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Each Witchlight you invoke gains one enhancement: Extended (lasts concentration + 10 min), Hot (deals 1d6 fire damage/round to touched target; extinguishable like alchemist's fire), or Bright (sheds light as a torch)."
+page = 34
+
+[[feats]]
+id = "Haunting Appearance"
+name = "Haunting Appearance"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Control Visage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Control Visage" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action (deals 2 Cha damage to yourself) warps your visage to affect one viewing creature within 30 ft. as Cause Fear (Will DC 10 + 1/2 HD + Cha mod negates; 24-hr immunity on save)."
+page = 35
+
+[[feats]]
+id = "Haunting Voice"
+name = "Haunting Voice"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Concentrate to project your speech and vocalizations from any visible point within 100 ft. (cannot deliver sonic spells or bardic music)."
+page = 35
+
+[[feats]]
+id = "Horrific Appearance"
+name = "Horrific Appearance"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 17 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Control Visage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Control Visage" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Haunting Appearance" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action for 1 round (deals 2 Cha damage to yourself): all viewing creatures within 60 ft. must pass Fortitude (DC 10 + 1/2 HD + Cha mod) or take 1d4 Str, 1d4 Dex, and 1d4 Con damage (24-hr immunity on save)."
+page = 35
+
+[[feats]]
+id = "Improved Control Visage"
+name = "Improved Control Visage"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Control Visage" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action cosmetically alters your semitransparent ghost body, size/build, race appearance, and attire as Alter Self (cosmetic only; grants no movement modes or natural attacks)."
+page = 35
+
+[[feats]]
+id = "Improved Deflection"
+name = "Improved Deflection"
+feat_types = ["Ghost", "Poltergeist"]
+repeatable = true
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Hand" }], excluded = [], min_count = 1 } },
+]
+summary = "Increase your incorporeal ghost deflection bonus to AC by +1 (repeatable; stacks with itself on your innate ghost deflection bonus)."
+page = 35
+
+[[feats]]
+id = "Improved Ghost Flight"
+name = "Improved Ghost Flight"
+feat_types = ["Ghost", "Traveler"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Glide" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Flight" }], excluded = [], min_count = 1 } },
+]
+summary = "Increase your ghost fly speed by +10 ft. and gain the ability to take the run action while flying."
+page = 35
+
+[[feats]]
+id = "Improved Poltergeist Hand"
+name = "Improved Poltergeist Hand"
+feat_types = ["Ghost", "Poltergeist"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Hand" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Poltergeist Hand" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Move a single object or creature using the sustained force function of Telekinesis (CL = HD; Will DC 10 + 1/2 HD + Cha mod resists)."
+page = 36
+
+[[feats]]
+id = "Incorporeal Form"
+name = "Incorporeal Form"
+feat_types = ["Ghost", "Traveler"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: While forced to manifest fully (such as inside the Manifest Ward), spend a standard action and pass a DC 15 Will save to become incorporeal for 1 round (shunted out for 1d6/5 ft. if solid inside an object)."
+page = 36
+
+[[feats]]
+id = "Malevolence"
+name = "Malevolence"
+feat_types = ["Ghost", "Dominator"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Ride" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Minor Malevolence" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: As Minor Malevolence, except full host control lasts up to 1 hour/HD (Will DC 10 + 1/2 HD + Cha mod negates, 24-hr Dominator immunity; deals 2 Cha damage to yourself per use)."
+page = 36
+
+[[feats]]
+id = "Minor Malevolence"
+name = "Minor Malevolence"
+feat_types = ["Ghost", "Dominator"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Ride" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: As Ghost Ride (up to 10 min/HD, re-save every 10 min), except you fully control the possessed host's body as Magic Jar (deals 2 Cha damage to yourself per use; 24-hr Dominator immunity on save)."
+page = 37
+
+[[feats]]
+id = "Nauseating Touch"
+name = "Nauseating Touch"
+feat_types = ["Ghost", "Corrupter"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupting Touch" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Melee/incorporeal touch 1/day per character level nauseates a living target for 1d4 + Cha mod rounds unless it passes Fortitude (DC 10 + 1/2 HD + Cha mod)."
+page = 37
+
+[[feats]]
+id = "Poltergeist Hand"
+name = "Poltergeist Hand"
+feat_types = ["Ghost", "Poltergeist"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Hand" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Simultaneously manipulate up to max(1 + Cha bonus, 1) unattended objects up to 5 lb. each at Close range as Mage Hand without concentration."
+page = 37
+
+[[feats]]
+id = "Poltergeist Rage"
+name = "Poltergeist Rage"
+feat_types = ["Ghost", "Poltergeist"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ghost Hand" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Poltergeist Hand" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Hurl objects or creatures using the violent thrust function of Telekinesis (CL = HD; Will DC 10 + 1/2 HD + Cha mod resists; deals 2 Cha damage to yourself per use)."
+page = 37
+
+[[feats]]
+id = "Rend Ghost"
+name = "Rend Ghost"
+feat_types = ["Ghost", "Corrupter"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupting Touch" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+]
+summary = "When using Corrupting Touch against a ghost, deal 1d10 damage instead of 1d4."
+page = 37
+
+[[feats]]
+id = "Sculpt Ghost Body"
+name = "Sculpt Ghost Body"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "WIS", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shape Ectoplasm" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Full-round action reshapes your ectoplasmic body for 10 minutes to grant +2 to one physical score (Str, Dex, or Con) in exchange for -2 to another physical score you possess (stackable via multiple uses)."
+page = 38
+
+[[feats]]
+id = "Shape Ectoplasm"
+name = "Shape Ectoplasm"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "WIS", min = 11 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Sculpt raw ectoplasm (1 full round/lb.) into functional ghost-touch cloth, rope, leather, or wood items (such as leather armor or clubs) lasting 10 + (10 x Wis bonus) minutes."
+page = 38
+
+[[feats]]
+id = "Shriveling Touch"
+name = "Shriveling Touch"
+feat_types = ["Ghost", "Corrupter"]
+repeatable = true
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { stat = { stat = "CHA", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Corrupting Touch" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Agony Touch" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose a physical ability score for which you have Agony Touch (repeatable): melee/incorporeal touch 1/day per character level deals 1d4 permanent ability drain to a living creature or ghost."
+page = 38
+
+[[feats]]
+id = "Solid Visage"
+name = "Solid Visage"
+feat_types = ["Ghost", "Haunt"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+]
+summary = "Su: Standard action toggles your ghost body (whether incorporeal or fully manifested) to look completely solid and alive, suppressing your +4 ghost racial Hide bonus while active."
+page = 39
+
+[[feats]]
+id = "Temper Ectoplasm"
+name = "Temper Ectoplasm"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shape Ectoplasm" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Sculpt raw ectoplasm (1 full round/lb., Craft check for complex weapons/armor) into durable ghost-touch stone, crystal, or iron equipment lasting (1 + Wis bonus) hours."
+page = 39
+
+[[feats]]
+id = "Touch Attack Specialization"
+name = "Touch Attack Specialization"
+feat_types = ["Ghost", "Corrupter"]
+repeatable = true
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { total_bab = { min = 2 } },
+]
+summary = "Choose one ghost touch attack dealing HP damage, ability damage, or ability drain (such as Corrupting Touch; repeatable for different touch attacks): gain +2 on damage rolls with that touch attack."
+page = 39
+
+[[feats]]
+id = "Witchlight"
+name = "Witchlight"
+feat_types = ["Ghost", "Shaper"]
+requirements = [
+  { template_count = { names = ["Ghost (Ghostwalk)"], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ectoplasm" }], excluded = [], min_count = 1 } },
+]
+summary = "Su: Standard action causes your body, a touched Medium or smaller object, or a melee-touched foe (provoking AoO) to glow with candle-bright colored witchlight within 100 ft. while concentrating, outlining invisible/blurred foes as Faerie Fire."
+page = 39
+
+# ------------------------------------------------------------------------------
+# Section 5: General, Fighter, Regional & Metamagic Feats (20, pp. 29–39)
+#   Note: Improved Turn Resistance is canonically defined in libris_mortis.
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Circle Magic"
+name = "Circle Magic"
+feat_types = ["General"]
+requirements = [
+  { deity = { names = ["Galaedros"], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ghostwalk", reason = "Circle Magic" } } }, source = { source = "ghostwalk", reason = "Circle Magic" } },
+]
+summary = "Gain +2 bonus on Survival checks and participate in Galaedros circle magic rituals to pool divine spell levels with a circle leader."
+page = 29
+
+[[feats]]
+id = "Corrupt Arcane Studies"
+name = "Corrupt Arcane Studies"
+feat_types = ["General"]
+requirements = [
+  { class_requirement = { specs = [
+    { kind = "class", value = { class_id = "Sorcerer", min_level = 3 } },
+    { kind = "class", value = { class_id = "Wizard", min_level = 3 } },
+  ], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = -2, denominator = 1 }, source = { source = "ghostwalk", reason = "Corrupt Arcane Studies Wisdom penalty" } } }, source = { source = "ghostwalk", reason = "Corrupt Arcane Studies Wisdom penalty" } },
+]
+summary = "Take a permanent -2 penalty to Wisdom in exchange for +1 on save DCs and +1 on caster level checks to overcome spell resistance with all Sorcerer and Wizard spells."
+page = 29
+
+[[feats]]
+id = "Dancing Blade"
+name = "Dancing Blade"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform (Dance)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { weapon_prof = { names = ["Rapier"] } },
+]
+summary = "Gain +1 bonus on all attack rolls with a rapier when taking the full-attack action."
+page = 30
+
+[[feats]]
+id = "Divine Energy Focus"
+name = "Divine Energy Focus"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { special_ability = { prefixes = ["Turn Undead", "Rebuke Undead"], min_count = 1 } },
+]
+summary = "Gain +2 on turning checks, +2 on turning damage rolls, and +2 effective Cleric level for determining whether undead are destroyed or commanded."
+page = 30
+
+[[feats]]
+id = "Education"
+name = "Education"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "Regional (Tereppek, 1st level only): All Knowledge skills are forever class skills for all your classes, and you gain +1 on checks with two chosen Knowledge skills."
+page = 31
+
+[[feats]]
+id = "Foe Hunter"
+name = "Foe Hunter"
+feat_types = ["General", "Fighter"]
+summary = "Against yuan-ti (including broodguards and tainted ones), gain +1 competence bonus on melee and <=30-ft. ranged weapon damage rolls and double weapon threat range as Improved Critical (does not stack with Improved Critical)."
+page = 32
+
+[[feats]]
+id = "Forceful Staff Style"
+name = "Forceful Staff Style"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Quarterstaff)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Deliver Stunning Fist attacks through a quarterstaff; if the target is stunned and you move no more than 5 ft. this round, immediately make a free bull rush without consuming an iterative attack."
+page = 32
+
+[[feats]]
+id = "Ghost Smiting"
+name = "Ghost Smiting"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { special_ability = { prefixes = ["Smite"], min_count = 1 } },
+]
+summary = "Your Smite ability (such as Smite Evil or Smite Undead) can also target any ghost regardless of alignment or creature type."
+page = 34
+
+[[feats]]
+id = "Ghost-Touch Spell"
+name = "Ghost-Touch Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+summary = "Tune a damaging spell so its damage harms only ghosts (both incorporeal and fully manifested, ignoring incorporeal miss chance) while dealing no damage to non-ghosts (+0 spell slot level)."
+page = 34
+
+[[feats]]
+id = "Gift of Tongues"
+name = "Gift of Tongues"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Bluff", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Gift of Tongues" } } }, source = { source = "ghostwalk", reason = "Gift of Tongues" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Gift of Tongues" } } }, source = { source = "ghostwalk", reason = "Gift of Tongues" } },
+]
+summary = "Regional (Tereppek, 1st level only): Speak Language is a permanent class skill, treat Int as +4 higher for starting bonus languages (+2 bonus languages), and gain +1 on Bluff and Sense Motive checks."
+page = 34
+
+[[feats]]
+id = "Green Bond"
+name = "Green Bond"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 11 } },
+]
+summary = "Requires permission of a Spirit Tree: gain +2 on Knowledge (Nature) and Survival checks within the Spirit Wood, and your bonded Spirit Tree can initiate 1-mile two-way telepathy with you."
+page = 35
+
+[[feats]]
+id = "Incorporeal Spell Targeting"
+name = "Incorporeal Spell Targeting"
+feat_types = ["General"]
+summary = "Whenever a spell, spell-like ability, or supernatural ability you use fails against an incorporeal target due to incorporeal miss chance, reroll that percentile miss chance once per target."
+page = 36
+
+[[feats]]
+id = "Incorporeal Target Fighting"
+name = "Incorporeal Target Fighting"
+feat_types = ["General", "Fighter"]
+summary = "Whenever your melee attack misses an incorporeal creature due to its incorporeal miss chance, reroll the percentile miss chance once."
+page = 36
+
+[[feats]]
+id = "Kihu-Sherem Guardian"
+name = "Kihu-Sherem Guardian"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Heritage (male Bazareene noble altered by Sherem Transformation): Treat Wisdom as 2 points higher when calculating the effects and save DCs of Monk class features (such as AC bonus, Stunning Fist, and Quivering Palm)."
+page = 36
+
+[[feats]]
+id = "Militia"
+name = "Militia"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+summary = "Regional (Bazareene, 1st level only): Gain martial/simple weapon proficiency with the light crossbow and either the short sword or the handaxe."
+page = 37
+
+[[feats]]
+id = "Resist Ghost"
+name = "Resist Ghost"
+feat_types = ["General"]
+summary = "Gain a +4 bonus on all saving throws against ghost powers and [Ghost] feat abilities."
+page = 37
+
+[[feats]]
+id = "Sherem-Lar Sorcery"
+name = "Sherem-Lar Sorcery"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+]
+summary = "Heritage (1st level only, female Bazareene noble altered by Sherem Transformation): Treat Charisma as 2 points higher when determining Sorcerer bonus spells per day and Sorcerer spell save DCs."
+page = 38
+
+[[feats]]
+id = "Sherezem-Lar Sorcery"
+name = "Sherezem-Lar Sorcery"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Human" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Sherem-Lar Sorcery" }], excluded = [], min_count = 1 } },
+]
+summary = "Heritage (1st level only, 10th-generation female Bazareene noble): Treat Charisma as an additional 2 points higher (+4 total with Sherem-Lar Sorcery) for Sorcerer bonus spells per day and Sorcerer spell save DCs."
+page = 38
+
+[[feats]]
+id = "Survivor"
+name = "Survivor"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "ghostwalk", reason = "Survivor" } } }, source = { source = "ghostwalk", reason = "Survivor" } },
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Survival", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "ghostwalk", reason = "Survivor" } } }, source = { source = "ghostwalk", reason = "Survivor" } },
+]
+summary = "Regional (Thurkasia, 1st level only): Gain +1 bonus on Fortitude saving throws and +2 bonus on Survival checks."
+page = 39
+
+[[feats]]
+id = "Wise to Your Ways"
+name = "Wise to Your Ways"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { special_ability = { prefixes = ["Favored Enemy"], min_count = 1 } },
+]
+summary = "Choose one Favored Enemy type you possess (repeatable for other favored enemies): add your Favored Enemy bonus on saving throws against that creature type's racial Ex, Sp, and Su abilities (including secondary negative-level saves)."
+page = 39

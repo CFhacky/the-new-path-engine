@@ -1,0 +1,22 @@
+format = "gladius.book"
+id = "pf1_crb"
+title = "Pathfinder Roleplaying Game: Core Rulebook & Unchained"
+zh_title = "开拓者RPG 核心规则书与进阶精解"
+publisher = "Paizo Publishing"
+edition = "PF1"
+dialect = "pf1"
+ruleset = "pf1"
+tier = "third_party"
+stage = "rewritten"
+includes = [
+  "skills.toml",
+  "races.toml",
+  "classes_core.toml",
+  "classes_unchained.toml",
+  "classes_prestige.toml",
+  "archetypes.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment.toml",
+  "companions.toml",
+]

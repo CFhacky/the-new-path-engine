@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "eberron_campaign_setting"
+title = "Eberron Campaign Setting"
+zh_title = "艾伯伦战役设定集"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Eberron"
+stage = "rewritten"
+errata = "2006-02"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/eberron/campaign/_eberron_campaign_setting.pcc"
+includes = [
+  "races_and_classes.toml",
+  "feats.toml",
+  "spells_domains_deities.toml",
+  "equipment_and_monsters.toml",
+]

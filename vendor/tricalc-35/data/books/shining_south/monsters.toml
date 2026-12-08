@@ -1,0 +1,406 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Shining South (October 2004) — Chapter 5: Monsters of the South
+#
+# Coverage & Cross-Book Deduplication Notes:
+#   - Loxo (Faerun), Thri-Kreen (Nonpsionic), and Tasloi (Faerun) are authored
+#     in classes_and_feats.toml.
+#   - Tall Mouther (Shining South) (p. 70, 7d8 Large Aberration) is
+#     disambiguated from frcs/equipment_and_monsters.toml's 3.0e Tall Mouther.
+#   - 8 Standalone Monsters/Cohort/Playable Giant + 12 Rattelyr Dragon Age
+#     Categories (Wyrmling through Great Wyrm, pp. 63–64) are authored below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Monsters, Cohort & Playable Giant of the South (8 Entries, pp. 60–70)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Beguiler"
+name = "Beguiler"
+size = "S"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -4, DEX = 6, INT = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 0
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Shining South p.60", reason = "Beguiler climb & chameleon fur" } } }, source = { source = "Shining South p.60", reason = "Beguiler skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 10 ft., Continuous True Seeing (Su) & Color-Shifting Camouflage Fur (+8 Hide when dry)" }, source = { source = "Shining South p.60", reason = "Beguiler traits" } },
+]
+summary = "CR 1/2 · 1d10 HD (5 hp) · Small Magical Beast · Speed 30 ft., climb 10 ft. · AC 14 (+1 size, +3 Dex) · 2 Claws 1d2-2 and Bite 1d3-2 · SQ: Continuous True Seeing (Su), color-changing fur (+8 Hide when dry), darkvision 60 ft., low-light vision; LA +0 (cohort / 7th-level Improved Familiar)."
+page = 60
+
+[[races]]
+id = "Halruaan Behir"
+name = "Halruaan Behir"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 10, INT = -4, WIS = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.61", reason = "Halruaan Behir scales" } } }, source = { source = "Shining South p.61", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 15 ft., Lightning Breath (15-ft. line, 4d6 electricity, Ref DC 17), Improved Grab, Constrict 1d6+4, Rake (6 claws) & Immunity to Electricity" }, source = { source = "Shining South p.61", reason = "Halruaan Behir traits" } },
+]
+summary = "CR 5 · 5d10+25 HD (52 hp) · Medium Magical Beast · Speed 40 ft., climb 15 ft. · AC 18 (+1 Dex, +7 natural) · Bite 1d8+6 · SA: Breath Weapon (15-ft. line, 4d6 electricity, Ref DC 17), Improved Grab, Constrict, 6-Claw Rake · SQ: Immunity to electricity, can't be tripped, scent; domesticated Halruaan guard beast."
+page = 61
+
+[[races]]
+id = "Dark Tree"
+name = "Dark Tree"
+size = "H"
+speed_feet = 10
+creature_type = "Plant"
+ability_adjustments = { STR = 18, DEX = -2, CON = 10, INT = -4, CHA = -6 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.62", reason = "Dark Tree bark" } } }, source = { source = "Shining South p.62", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Confusion SLA (at will, 30 ft., Will DC 12), Improved Grab, Blood Drain (1d4 Con/round), Fire Resistance 15, Vulnerability to Cold & Plant Traits" }, source = { source = "Shining South p.62", reason = "Dark Tree traits" } },
+]
+summary = "CR 7 · 10d8+50 HD (95 hp) · Huge Plant (NE) · Speed 10 ft. · AC 20 (-2 size, -1 Dex, +13 natural) · 2 Branches 2d4+9 and Bite 1d6+4 · SA: Confusion at will, Improved Grab, Blood-Drinking Bite · SQ: Fire Resistance 15, Vulnerability to Cold, +12 Disguise as normal cypress tree, plant traits."
+page = 62
+
+[[races]]
+id = "Cyclops"
+name = "Cyclops"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+ability_adjustments = { STR = 16, DEX = -2, CON = 8, INT = -4, WIS = -2, CHA = -4 }
+favored_class = "Barbarian"
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+level_adjustment = 4
+racial_hd = 13
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.64", reason = "Cyclops hide" } } }, source = { source = "Shining South p.64", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (2d6+12, 120-ft. range increment), Rock Catching & Poor Depth Perception (-2 ranged Penalty beyond 30 ft.)" }, source = { source = "Shining South p.64", reason = "Cyclops traits" } },
+]
+summary = "CR 8 · 13d8+52 HD (110 hp) · Large Giant · +16 Str, -2 Dex, +8 Con, -4 Int, -2 Wis, -4 Cha · Speed 40 ft. · +10 natural armor · Greatclub 2d8+12 or Slam 1d6+8 · SA: Rock Throwing · SQ: Rock Catching, -2 penalty on Spot/Search and >30-ft. ranged attacks from single eye; Favored Class: Barbarian; LA +4."
+page = 64
+
+[[races]]
+id = "Laraken"
+name = "Laraken"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 10, INT = -8, WIS = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.65", reason = "Laraken hide" } } }, source = { source = "Shining South p.65", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 40 ft., Absorb Magic (Tentacles Drain Spell Slots/Item Charges/Enhancements & Reflect Stored Spells), Sense Magic 120 ft., Dimension Door at Will & SR 35" }, source = { source = "Shining South p.65", reason = "Laraken traits" } },
+]
+summary = "CR 14 · 15d8+75 HD (142 hp) · Large Outsider (Extraplanar) · Speed 20 ft., swim 40 ft. · AC 14 (-1 size, +1 Dex, +4 natural) · 6 Tentacles 1d6+5 + Absorb Magic · SA: Drains highest prepared spells/slots, wand charges, or permanent magic enhancements and fires them back · SQ: SR 35, Dimension Door at will, Sense Magic."
+page = 65
+
+[[races]]
+id = "Mantimera"
+name = "Mantimera"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.68", reason = "Mantimera hide" } } }, source = { source = "Shining South p.68", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (poor), Three Heads (Lion Bite 2d6, Goat Gore 1d8, Dragon Bite 2d6 + Breath Weapon 3d8) & Manticore Tail-Spike Volley (6 Spikes 1d6)" }, source = { source = "Shining South p.68", reason = "Mantimera traits" } },
+]
+summary = "CR 8 · 9d10+27 HD (76 hp) · Large Magical Beast (manticore-chimera hybrid) · Speed 30 ft., fly 50 ft. (poor) · AC 19 (-1 size, +1 Dex, +9 natural) · 2 Bites, Gore, 2 Claws + 6 Tail Spikes (180 ft.) and Chromatic Dragon Breath (3d8 every 1d4 rounds) · SQ: Scent, darkvision 60 ft., low-light vision."
+page = 68
+
+[[races]]
+id = "Starsnake"
+name = "Starsnake"
+size = "M"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -2, DEX = 10, INT = 6, WIS = 6, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.69", reason = "Starsnake scales" } } }, source = { source = "Shining South p.69", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 60 ft. (average), Poison Bite (Fort DC 12, 1d6 Dex/1d6 Dex), Dream Shield (Spell Turning + 3d8 Static Shock while Sleeping), Enchantment SLAs & SR 15" }, source = { source = "Shining South p.69", reason = "Starsnake traits" } },
+]
+summary = "CR 5 · 5d10 HD (27 hp) · Medium Magical Beast · Speed 10 ft., fly 60 ft. (average) · AC 19 (+5 Dex, +4 natural) · Bite 1d4-1 + poison (Fort DC 12, 1d6/1d6 Dex) · SLAs: charm person, charm monster, hold person, hold monster, suggestion, eyebite · SQ: Dream Shield, Static Discharge, SR 15 (12th-level Improved Familiar)."
+page = 69
+
+[[races]]
+id = "Tall Mouther (Shining South)"
+name = "Tall Mouther (Shining South)"
+size = "L"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 8, CON = 2, INT = -2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.70", reason = "Tall Mouther hide" } } }, source = { source = "Shining South p.70", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Six Limbs (Bite 2d6 + 4 Limb Slams 1d4), Arrow Evasion / Deflect Arrows & Spring Attack Skirmisher" }, source = { source = "Shining South p.70", reason = "Tall Mouther traits" } },
+]
+summary = "CR 5 · 7d8+7 HD (38 hp) · Large Aberration (3.5e Luiren six-limbed predator) · Speed 40 ft. · AC 18 (-1 size, +4 Dex, +5 natural) · Bite 2d6+5 (10-ft. reach) and 4 Limbs 1d4+2 · SQ: Arrow Evasion, speaks Common and Halfling, darkvision 60 ft."
+page = 70
+
+# ------------------------------------------------------------------------------
+# Section 2: True Dragon — Rattelyr Dragon (12 Age Categories, pp. 63–64)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Dragon (Rattelyr Wyrmling)"
+name = "Rattelyr Dragon, Wyrmling"
+size = "T"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { CON = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 30 ft., Cone of Fire (15 ft., 1d6), Tail Rattle, Immunity to Fire/Sleep/Paralysis & Electricity Resistance 20" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 2 · 2d12+2 HD (15 hp) · Tiny Dragon (Fire; LE) · Walk 30 ft., burrow 30 ft. (wingless) · NA +5 · Breath: 15-ft. cone of fire (1d6) · SA: Tail Rattle (240 ft. panic/shaken) · SQ: Immune fire/sleep/paralysis, electricity resist 20, vulnerability to cold."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Very Young)"
+name = "Rattelyr Dragon, Very Young"
+size = "S"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 2, CON = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 30 ft., Cone of Fire (20 ft., 2d6) & Tail Rattle" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 3 · 5d12+5 HD (37 hp) · Small Dragon (Fire; LE) · Walk 30 ft., burrow 30 ft. · NA +8 · Breath: 20-ft. cone of fire (2d6) · SA: Tail Rattle · SQ: Immune fire/sleep/paralysis, electricity resist 20."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Young)"
+name = "Rattelyr Dragon, Young"
+size = "S"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 4, CON = 4, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (20 ft., 3d6), Blur SLA & Tail Rattle" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 4 · 8d12+16 HD · Small Dragon (Fire; LE) · Walk 30 ft., burrow 30 ft. · NA +11 · Breath: 20-ft. cone of fire (3d6) · SLA blur 3/day."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Juvenile)"
+name = "Rattelyr Dragon, Juvenile"
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 6, CON = 4, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (30 ft., 4d6), Hood Extension (Spell Turning) & SR 16" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 6 · 11d12+22 HD · Medium Dragon (Fire; LE) · Walk 30 ft., burrow 30 ft. · NA +14 · SR 16 · Breath: 30-ft. cone of fire (4d6) · Hood Extension (continuous spell turning flare)."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Young Adult)"
+name = "Rattelyr Dragon, Young Adult"
+size = "M"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 8, CON = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (30 ft., 5d6), Frightful Presence, SR 18 & Sorcerer CL 1st" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 8 · 14d12+42 HD · Medium Dragon (Fire; LE) · NA +17 · DR 5/magic, SR 18 · Breath: 30-ft. cone of fire (5d6) · Frightful Presence; Sorcerer CL 1st."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Adult)"
+name = "Rattelyr Dragon, Adult"
+size = "L"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 10, CON = 6, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (40 ft., 6d6), Mirror Image SLA, SR 19 & Sorcerer CL 3rd" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 10 · 17d12+51 HD · Large Dragon (Fire; LE) · NA +20 · DR 5/magic, SR 19 · Breath: 40-ft. cone of fire (6d6) · SLA mirror image; Sorcerer CL 3rd."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Mature Adult)"
+name = "Rattelyr Dragon, Mature Adult"
+size = "L"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 12, CON = 8, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 23, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (40 ft., 7d6), SR 21 & Sorcerer CL 5th" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 12 · 20d12+80 HD · Large Dragon (Fire; LE) · NA +23 · DR 10/magic, SR 21 · Breath: 40-ft. cone of fire (7d6) · Sorcerer CL 5th."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Old)"
+name = "Rattelyr Dragon, Old"
+size = "L"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 14, CON = 8, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 23
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 26, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (40 ft., 8d6), Blink SLA, SR 22 & Sorcerer CL 7th" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 14 · 23d12+92 HD · Large Dragon (Fire; LE) · NA +26 · DR 10/magic, SR 22 · Breath: 40-ft. cone of fire (8d6) · SLA blink; Sorcerer CL 7th."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Very Old)"
+name = "Rattelyr Dragon, Very Old"
+size = "H"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 16, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 26
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 29, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (50 ft., 9d6), SR 24 & Sorcerer CL 9th" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 16 · 26d12+130 HD · Huge Dragon (Fire; LE) · NA +29 · DR 15/magic, SR 24 · Breath: 50-ft. cone of fire (9d6) · Sorcerer CL 9th."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Ancient)"
+name = "Rattelyr Dragon, Ancient"
+size = "H"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 18, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 29
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 32, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (50 ft., 10d6), Move Earth SLA, SR 25 & Sorcerer CL 11th" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 18 · 29d12+145 HD · Huge Dragon (Fire; LE) · NA +32 · DR 15/magic, SR 25 · Breath: 50-ft. cone of fire (10d6) · SLA move earth; Sorcerer CL 11th."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Wyrm)"
+name = "Rattelyr Dragon, Wyrm"
+size = "H"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 20, CON = 12, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 35, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (50 ft., 11d6), SR 27 & Sorcerer CL 13th" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 19 · 32d12+192 HD · Huge Dragon (Fire; LE) · NA +35 · DR 20/magic, SR 27 · Breath: 50-ft. cone of fire (11d6) · Sorcerer CL 13th."
+page = 63
+
+[[races]]
+id = "Dragon (Rattelyr Great Wyrm)"
+name = "Rattelyr Dragon, Great Wyrm"
+size = "G"
+speed_feet = 30
+creature_type = "Dragon"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 22, CON = 14, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 35
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 38, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Shining South p.63", reason = "Natural armor" } } }, source = { source = "Shining South p.63", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cone of Fire (60 ft., 12d6), Hood Extension (Spell Turning), Fire Storm SLA, SR 28 & Sorcerer CL 15th" }, source = { source = "Shining South p.63", reason = "Rattelyr traits" } },
+]
+summary = "CR 20 · 35d12+245 HD (472 hp) · Gargantuan Dragon (Fire; LE) · Walk 30 ft., burrow 30 ft. · NA +38 · DR 20/magic, SR 28 · Breath: 60-ft. cone of fire (12d6) · Hood Extension (spell turning), Tail Rattle; Sorcerer CL 15th."
+page = 63

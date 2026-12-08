@@ -1,0 +1,18 @@
+format = "gladius.book"
+id = "complete_book_of_eldritch_might"
+title = "The Complete Book of Eldritch Might"
+zh_title = "奥秘威能全书"
+publisher = "Malhavoc Press"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/malhavoc_press/complete_book_of_eldritch_might/_complete_book_of_eldritch_might.pcc"
+includes = [
+  "classes_and_skills.toml",
+  "feats.toml",
+  "spellsongs.toml",
+  "spells_ag.toml",
+  "spells_hz.toml",
+  "equipment.toml",
+  "monsters.toml",
+]

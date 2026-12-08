@@ -1,0 +1,543 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e Dungeon Master's Guide — Wondrous Items & Artifacts (pp. 206–242)
+# Preserves authentic 3.0e RAW wondrous items & artifacts:
+# - 3.0e-exclusive / renamed wondrous items: `Amulet of Undead Turning` (neck slot),
+#   `Bracers of Archery` (single unsplit tier), `Gloves of Storing` (2,200 gp pair).
+# - Repriced / mechanically overhauled 3.0e wondrous items: `Boots of Elvenkind (3.0e)`
+#   (+10 circumstance, 2,000 gp), `Boots of Speed (3.0e)` (8,000 gp, 3.0e haste),
+#   `Boots of Striding and Springing (3.0e)` (2,500 gp, doubles base speed!),
+#   `Cloak of Arachnida (3.0e)` (6,000 gp), `Cloak of Elvenkind (3.0e)` (+10, 2,000 gp),
+#   `Eyes of the Eagle (3.0e)` (1,000 gp), `Goggles of Night (3.0e)` (8,000 gp),
+#   `Helm of Teleportation (3.0e)` (48,600 gp), `Monk's Belt (3.0e)` (9,000 gp + haste),
+#   `Slippers of Spider Climbing (3.0e)` (2,000 gp continuous), `Stone of Good Luck
+#   (Luckstone) (3.0e)` (10,000 gp), `Wings of Flying (3.0e)` (5,500 gp!), etc.
+# - Complete 3.0e DMG Minor & Major Artifacts (pp. 239–242).
+# ==============================================================================
+
+# --- 3.0e-Exclusive & Renamed Wondrous Items (3) ---
+
+[[equipment]]
+id = "Amulet of Undead Turning"
+name = "Amulet of Undead Turning"
+cost_gp = 11000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+page = 206
+summary = "3.0e Renamed Item (moved to head slot as Phylactery of Undead Turning in 3.5e; 11,000 gp): Silver neck relic allowing any character able to turn or rebuke undead to do so as if 4 class levels higher."
+
+[[equipment]]
+id = "Bracers of Archery"
+name = "Bracers of Archery"
+cost_gp = 5100.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "wrist"
+page = 209
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPONPROF=Longbow.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "DMG 3.0e p.209", reason = "Bracers of Archery" }, bonus_type = "Competence" } }, source = { source = "DMG 3.0e p.209", reason = "Bracers of Archery" }, condition = { weapon_prof = { names = ["longbow"] } } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "WEAPONPROF=Shortbow.TOHIT", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "DMG 3.0e p.209", reason = "Bracers of Archery" }, bonus_type = "Competence" } }, source = { source = "DMG 3.0e p.209", reason = "Bracers of Archery" }, condition = { weapon_prof = { names = ["shortbow"] } } },
+]
+summary = "3.0e Unsplit Item (5,100 gp; split into Lesser 5,000 gp and Greater 25,000 gp in 3.5e): Grants proficiency with all bows (except crossbows); if already proficient, grants +2 competence bonus on bow attack rolls and +1 competence bonus on bow damage rolls within 30 ft."
+
+[[equipment]]
+id = "Gloves of Storing"
+name = "Gloves of Storing"
+cost_gp = 2200.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+page = 217
+summary = "3.0e Plural Item (2,200 gp for a PAIR vs. 10,000 gp for a SINGLE Glove of Storing in 3.5e): Each leather glove shrinks and stores one handheld item up to 20 lb. in stasis and retrieves it with a snap of the fingers (free action per 3.0e errata)."
+
+# --- Materially Distinct 3.0e Wondrous Items (pp. 206–232) ---
+
+[[equipment]]
+id = "Boots of Elvenkind (3.0e)"
+name = "Boots of Elvenkind (3.0e)"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+page = 208
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Circumstance", source = { source = "DMG 3.0e p.208", reason = "Boots of Elvenkind (3.0e)" } } }, source = { source = "DMG 3.0e p.208", reason = "Boots of Elvenkind (3.0e)" } },
+]
+summary = "3.0e Printing (2,000 gp for +10 circumstance vs. 2,500 gp for +5 competence in 3.5e): Soft boots granting a +10 circumstance bonus on Move Silently checks."
+
+[[equipment]]
+id = "Boots of Speed (3.0e)"
+name = "Boots of Speed (3.0e)"
+cost_gp = 8000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+page = 209
+summary = "3.0e Printing (8,000 gp vs. 12,000 gp in 3.5e): Clicking heels (free action) activates 3.0e Haste (+4 haste bonus to AC, 1.5x jump distance, and 1 extra partial action per round!) for up to 10 consecutive rounds once per day."
+
+[[equipment]]
+id = "Boots of Striding and Springing (3.0e)"
+name = "Boots of Striding and Springing (3.0e)"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+page = 209
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.209", reason = "Boots of Striding and Springing (3.0e)" } } }, source = { source = "DMG 3.0e p.209", reason = "Boots of Striding and Springing (3.0e)" } },
+]
+summary = "3.0e Printing (2,500 gp; 6,000 gp in 3.0e errata; reworked to +10 ft. / +5 Jump for 5,500 gp in 3.5e): Doubles the wearer's normal base land speed, grants a +10 competence bonus on Jump checks, and removes height-based maximum jump distance limits!"
+
+[[equipment]]
+id = "Winged Boots (3.0e)"
+name = "Winged Boots (3.0e)"
+cost_gp = 12000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+page = 209
+summary = "3.0e Printing (12,000 gp vs. 16,000 gp in 3.5e): Allows wearer to fly on command as the 3.0e Fly spell (90-ft. speed) for up to 2 hours total per day (vs. 3/day for 5 minutes in 3.5e)."
+
+[[equipment]]
+id = "Broom of Flying (3.0e)"
+name = "Broom of Flying (3.0e)"
+cost_gp = 15100.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 210
+summary = "3.0e Printing (15,100 gp vs. 17,000 gp in 3.5e): Flies through the air up to 9 hours per day at 40 ft. (up to 182 lb.) or 30 ft. (up to 350 lb.)."
+
+[[equipment]]
+id = "Candle of Invocation (3.0e)"
+name = "Candle of Invocation (3.0e)"
+cost_gp = 8400.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 210
+summary = "3.0e Printing (8,400 gp): Burning grants same-alignment creatures within 30 ft. +2 morale on attacks, saves, and skill checks, lets same-alignment clerics prepare spells as +2 levels higher (4 hours total), or may be wholly consumed to cast Gate."
+
+[[equipment]]
+id = "Circlet of Persuasion (3.0e)"
+name = "Circlet of Persuasion (3.0e)"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+page = 211
+summary = "3.0e Printing (4,500 gp; +2 competence vs. +3 competence in 3.5e): Silver headband granting a +2 competence bonus on the wearer's Charisma-based checks."
+
+[[equipment]]
+id = "Cloak of Arachnida (3.0e)"
+name = "Cloak of Arachnida (3.0e)"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+page = 211
+summary = "3.0e Printing (6,000 gp vs. 14,000 gp in 3.5e): Black silk garment granting continuous Spider Climb, immunity to entrapment by web spells or webs, 1/day Web spell, and +2 luck bonus on Fortitude saves against spider poison."
+
+[[equipment]]
+id = "Cloak of Elvenkind (3.0e)"
+name = "Cloak of Elvenkind (3.0e)"
+cost_gp = 2000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+page = 212
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Circumstance", source = { source = "DMG 3.0e p.212", reason = "Cloak of Elvenkind (3.0e)" } } }, source = { source = "DMG 3.0e p.212", reason = "Cloak of Elvenkind (3.0e)" } },
+]
+summary = "3.0e Printing (2,000 gp for +10 circumstance vs. 2,500 gp for +5 competence in 3.5e): Neutral gray cloak granting a +10 circumstance bonus on Hide checks when the hood is drawn up."
+
+[[equipment]]
+id = "Crystal Ball (3.0e)"
+name = "Crystal Ball (3.0e)"
+cost_gp = 42000.0
+weight_lb = 7.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 212
+summary = "3.0e Printing (42,000 gp): Enables a character with the 3.0e Scry skill to view subjects over any distance via Scry checks as the 3.0e Scrying spell."
+
+[[equipment]]
+id = "Dust of Disappearance (3.0e)"
+name = "Dust of Disappearance (3.0e)"
+cost_gp = 3500.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 214
+summary = "3.0e Printing (3,500 gp): Renders creature or object invisible for 2d6 minutes (2d6 rounds in 3.5e!), unbroken by attacking/casting and undetectable by See Invisibility or Invisibility Purge."
+
+[[equipment]]
+id = "Eyes of the Eagle (3.0e)"
+name = "Eyes of the Eagle (3.0e)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "none"
+page = 215
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Circumstance", source = { source = "DMG 3.0e p.215", reason = "Eyes of the Eagle (3.0e)" } } }, source = { source = "DMG 3.0e p.215", reason = "Eyes of the Eagle (3.0e)" } },
+]
+summary = "3.0e Printing (1,000 gp circumstance bonus vs. 2,500 gp competence bonus in 3.5e): Crystal lenses granting a +5 circumstance bonus on Spot checks."
+
+[[equipment]]
+id = "Gloves of Swimming and Climbing (3.0e)"
+name = "Gloves of Swimming and Climbing (3.0e)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+page = 217
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.217", reason = "Gloves of Swimming and Climbing (3.0e)" } } }, source = { source = "DMG 3.0e p.217", reason = "Gloves of Swimming and Climbing (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.217", reason = "Gloves of Swimming and Climbing (3.0e)" } } }, source = { source = "DMG 3.0e p.217", reason = "Gloves of Swimming and Climbing (3.0e)" } },
+]
+summary = "3.0e Printing (2,000 gp for +10/+10 vs. 6,250 gp for +5/+5 in 3.5e): Lightweight gloves granting a +10 competence bonus on both Swim and Climb checks."
+
+[[equipment]]
+id = "Goggles of Minute Seeing (3.0e)"
+name = "Goggles of Minute Seeing (3.0e)"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "none"
+page = 217
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Circumstance", source = { source = "DMG 3.0e p.217", reason = "Goggles of Minute Seeing (3.0e)" } } }, source = { source = "DMG 3.0e p.217", reason = "Goggles of Minute Seeing (3.0e)" } },
+]
+summary = "3.0e Printing (1,000 gp circumstance bonus vs. 1,250 gp competence bonus in 3.5e): Grants a +5 circumstance bonus on Search checks to locate secret doors, traps, and concealed objects within 1 ft."
+
+[[equipment]]
+id = "Goggles of Night (3.0e)"
+name = "Goggles of Night (3.0e)"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Eyegear"]
+slot = "none"
+page = 217
+summary = "3.0e Printing (8,000 gp vs. 12,000 gp in 3.5e): Dark purple crystal lenses granting 60-ft. darkvision."
+
+[[equipment]]
+id = "Hat of Disguise (3.0e)"
+name = "Hat of Disguise (3.0e)"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+page = 218
+summary = "3.0e Printing (2,000 gp vs. 1,800 gp in 3.5e): Allows wearer to assume disguises on command as the 3.0e Change Self spell."
+
+[[equipment]]
+id = "Helm of Brilliance (3.0e)"
+name = "Helm of Brilliance (3.0e)"
+cost_gp = 157000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+page = 218
+summary = "3.0e Printing (157,000 gp vs. 125,000 gp in 3.5e): Set with 10 diamonds (Prismatic Spray), 20 rubies (Wall of Fire), 30 fire opals (Fireball 10d6), and 40 opals (Daylight); harms nearby undead, bestows flaming on weapons, and absorbs 30 fire damage/round."
+
+[[equipment]]
+id = "Helm of Teleportation (3.0e)"
+name = "Helm of Teleportation (3.0e)"
+cost_gp = 48600.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+page = 219
+summary = "3.0e Printing (48,600 gp vs. 73,500 gp in 3.5e): Wearer may teleport up to 3/day exactly as the 3.0e Teleport spell."
+
+[[equipment]]
+id = "Ioun Stone, Vibrant Purple Prism (3.0e)"
+name = "Ioun Stone, Vibrant Purple Prism (3.0e)"
+cost_gp = 12000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Ioun"]
+slot = "none"
+page = 220
+summary = "3.0e Printing (12,000 gp storing 1d6 spell levels vs. 36,000 gp storing 3 fixed spell levels in 3.5e): Orbiting crystal prism storing 1d6 levels of spells as a Ring of Spell Storing."
+
+[[equipment]]
+id = "Lens of Detection (3.0e)"
+name = "Lens of Detection (3.0e)"
+cost_gp = 3500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+page = 221
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Competence", source = { source = "DMG 3.0e p.221", reason = "Lens of Detection (3.0e)" } } }, source = { source = "DMG 3.0e p.221", reason = "Lens of Detection (3.0e)" } },
+]
+summary = "3.0e Printing (3,500 gp): Prism granting a +10 bonus on Search checks (+5 in 3.5e) and a +5 bonus on Wilderness Lore checks when following tracks."
+
+[[equipment]]
+id = "Monk's Belt (3.0e)"
+name = "Monk's Belt (3.0e)"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+page = 223
+summary = "3.0e Printing (9,000 gp vs. 13,000 gp in 3.5e): Grants the unarmed damage, AC bonus, and Stunning Attack of a 5th-level Monk (does NOT stack with Monk class levels in 3.0e!) PLUS allows the wearer to cast 3.0e Haste on self 1/day for up to 10 consecutive rounds!"
+
+[[equipment]]
+id = "Necklace of Prayer Beads (Standard) (3.0e)"
+name = "Necklace of Prayer Beads (Standard) (3.0e)"
+cost_gp = 25800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "neck"
+page = 224
+summary = "3.0e Printing (25,800 gp vs. 45,800 gp in 3.5e): Standard strand bearing a Bead of Blessing, Bead of Healing, and Bead of Karma (+4 divine caster level for 10 minutes 1/day)."
+
+[[equipment]]
+id = "Slippers of Spider Climbing (3.0e)"
+name = "Slippers of Spider Climbing (3.0e)"
+cost_gp = 2000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+page = 228
+summary = "3.0e Printing (2,000 gp continuous vs. 4,800 gp 10 min./day in 3.5e): Grants continuous movement on vertical walls and ceilings at half normal speed with hands completely free."
+
+[[equipment]]
+id = "Stone of Good Luck (Luckstone) (3.0e)"
+name = "Stone of Good Luck (Luckstone) (3.0e)"
+cost_gp = 10000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.228", reason = "Stone of Good Luck (Luckstone) (3.0e)" } } }, source = { source = "DMG 3.0e p.228", reason = "Stone of Good Luck (Luckstone) (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.228", reason = "Stone of Good Luck (Luckstone) (3.0e)" } } }, source = { source = "DMG 3.0e p.228", reason = "Stone of Good Luck (Luckstone) (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "DMG 3.0e p.228", reason = "Stone of Good Luck (Luckstone) (3.0e)" } } }, source = { source = "DMG 3.0e p.228", reason = "Stone of Good Luck (Luckstone) (3.0e)" } },
+]
+page = 228
+summary = "3.0e Printing (10,000 gp vs. 20,000 gp in 3.5e): Polished agate granting its possessor a +1 luck bonus on saving throws, ability checks, and skill checks."
+
+[[equipment]]
+id = "Druid's Vestment (3.0e)"
+name = "Druid's Vestment (3.0e)"
+cost_gp = 3750.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Vest"]
+slot = "none"
+page = 230
+summary = "3.0e Table 8–28 Price (3,750 gp vs. 10,000 gp in 3.5e): Garment worn over clothing or armor granting a character with Wild Shape one additional use per day."
+
+[[equipment]]
+id = "Wings of Flying (3.0e)"
+name = "Wings of Flying (3.0e)"
+cost_gp = 5500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+page = 231
+summary = "3.0e Printing (5,500 gp vs. 54,000 gp in 3.5e — nearly 10x cheaper!): Cloak transforming on command into bat or bird wings granting unlimited flight at 60 ft. (good maneuverability)."
+
+# --- 3.0e Minor Artifacts (DMG 3.0e pp. 239–241) ---
+
+[[equipment]]
+id = "Book of Infinite Spells (3.0e)"
+name = "Book of Infinite Spells (3.0e)"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 239
+summary = "3.0e Minor Artifact: Bestows spellcasting from 23–30 randomized arcane/divine pages on any owner (-1 negative level while kept by noncasters; turning a page is irreversible)."
+
+[[equipment]]
+id = "Deck of Many Things (3.0e)"
+name = "Deck of Many Things (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 239
+summary = "3.0e Minor Artifact: 13- or 22-card ivory/vellum plaque deck bestowing immediate fate-altering boons or disasters upon declared draws."
+
+[[equipment]]
+id = "Hammer of Thunderbolts (3.0e)"
+name = "Hammer of Thunderbolts (3.0e)"
+cost_gp = 0.0
+weight_lb = 15.0
+type_tags = ["Magic", "Artifact", "Minor", "Weapon", "Melee", "Ranged", "Thrown", "Martial", "Specific", "Bludgeoning"]
+damage = "2d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Warhammer"
+page = 240
+summary = "3.0e Minor Artifact: Large +3 returning warhammer (2d6 in 3.0e); when wielded with Belt of Giant Strength and Gauntlets of Ogre Power, becomes +5, stacks both Strength bonuses, slays any giant hit (Fort DC 20), and stuns foes in 90 ft. when hurled (Fort DC 15)."
+
+[[equipment]]
+id = "Philosopher's Stone (3.0e)"
+name = "Philosopher's Stone (3.0e)"
+cost_gp = 0.0
+weight_lb = 3.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 240
+summary = "3.0e Minor Artifact: Sooty rock containing unstable magical quicksilver (24-hour potency once cracked, break DC 20) transmuting up to 5,000 lb. iron to silver, 1,000 lb. lead to gold, or mixing with a cure potion into an Oil of Life (True Resurrection)."
+
+[[equipment]]
+id = "Sphere of Annihilation (3.0e)"
+name = "Sphere of Annihilation (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 240
+summary = "3.0e Minor Artifact: 2-ft. black globe of absolute void utterly annihilating any matter contacted; steered mentally via DC 30 control checks (1d20 + character level + Int mod)."
+
+[[equipment]]
+id = "Staff of the Magi (3.0e)"
+name = "Staff of the Magi (3.0e)"
+cost_gp = 0.0
+weight_lb = 5.0
+type_tags = ["Magic", "Artifact", "Minor", "Staff"]
+slot = "none"
+page = 240
+summary = "3.0e Minor Artifact: Grants SR 23, absorbs arcane spell levels into up to 50 charges, casts 0-charge cantrips/1st-lvl spells (including 3.0e Enlarge), 1-charge 10d6 Fireball/Lightning Bolt/Dispel Magic/Passwall/Wall of Fire, and 2-charge Summon Monster IX/Plane Shift/Telekinesis, plus retributive strike."
+
+[[equipment]]
+id = "Talisman of Pure Good (3.0e)"
+name = "Talisman of Pure Good (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 241
+summary = "3.0e Minor Artifact (6 charges): Good divine caster opens a flaming chasm swallowing an evil divine caster within 100 ft. on solid ground (Ref DC 19 if wielder is less than wholly pure; deals 6d6/8d6 to neutral/evil divine casters touching it)."
+
+[[equipment]]
+id = "Talisman of the Sphere (3.0e)"
+name = "Talisman of the Sphere (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 241
+summary = "3.0e Minor Artifact: Adamantine loop doubling an arcane caster's level and Int modifier on Sphere of Annihilation control checks (non-arcane casters take 5d6 damage upon touching it)."
+
+[[equipment]]
+id = "Talisman of Ultimate Evil (3.0e)"
+name = "Talisman of Ultimate Evil (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 241
+summary = "3.0e Minor Artifact (6 charges): Evil divine caster opens a flaming chasm swallowing a good divine caster within 100 ft. on solid ground (Ref DC 19 if less than utterly foul; deals 6d6/8d6 to neutral/good divine casters touching it)."
+
+[[equipment]]
+id = "Talisman of Zagy (3.0e)"
+name = "Talisman of Zagy (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Minor"]
+slot = "none"
+page = 241
+summary = "3.0e Minor Artifact: Requires DC 15 Charisma check on touch (fail = Stone of Weight; pass = 1 Wish within 5d6 hours; natural 20 = 1 Wish per 6 Cha + 20-ft. trap warning, leaving a 10,000 gp diamond upon vanishing)."
+
+# --- 3.0e Major Artifacts (DMG 3.0e pp. 241–242) ---
+
+[[equipment]]
+id = "The Hand and Eye of Vecna (3.0e)"
+name = "The Hand and Eye of Vecna (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "special"
+page = 241
+summary = "3.0e Major Artifact: Eye (-2 permanent Cha; True Seeing, Darkvision, 3/day 3.0e Eyebite & Dominate Person, 1/day Destruction & Unhallow); Hand (-2 permanent Dex; 1d10 cold touch, 3/day permanent 1-pt ability drain touch, 1/day Blasphemy & Unholy Aura); both raise save DCs from 20 to 25 and grant +2 Str/+2 Int/-2 Wis and 1/day Summon Monster IX."
+
+[[equipment]]
+id = "The Mace of Cuthbert (3.0e)"
+name = "The Mace of Cuthbert (3.0e)"
+cost_gp = 0.0
+weight_lb = 12.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Simple", "Specific", "Bludgeoning"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+page = 241
+summary = "3.0e Major Artifact: +5 disruption (Fort DC 14 in 3.0e) holy lawful heavy mace projecting Searing Light at will (CL 20th)."
+
+[[equipment]]
+id = "The Moaning Diamond (3.0e)"
+name = "The Moaning Diamond (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+page = 242
+summary = "3.0e Major Artifact: Fist-sized uncut diamond reshaping 5,000 cu. ft. of earth/stone 3/day as Stone Shape and summoning a max-HP elder earth elemental until slain."
+
+[[equipment]]
+id = "Orb of Dragonkind (3.0e)"
+name = "Orb of Dragonkind (3.0e)"
+cost_gp = 0.0
+weight_lb = 0.0
+type_tags = ["Magic", "Artifact", "Major"]
+slot = "none"
+page = 242
+summary = "3.0e Major Artifact (10 chromatic/metallic ancient dragon Orbs): Dominates dragons of its variety within 500 ft. (Will DC 25, no SR), bestows the ancient dragon's AC, saves, breath immunity, and 3/day breath weapon, plus 1/round individual spell power at CL 10th (e.g., Blue Orb invokes 3.0e Haste every round, White invokes 3.0e Protection from Elements [cold], Gold invokes any Orb power 1/day)."
+
+[[equipment]]
+id = "The Shadowstaff (3.0e)"
+name = "The Shadowstaff (3.0e)"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "Major", "Staff"]
+slot = "none"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "DMG 3.0e p.242", reason = "The Shadowstaff (3.0e)" }, bonus_type = "Untyped" } }, source = { source = "DMG 3.0e p.242", reason = "The Shadowstaff (3.0e)" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Reflex", operation = "add", value = { numerator = 4, denominator = 1 }, source = { source = "DMG 3.0e p.242", reason = "The Shadowstaff (3.0e)" }, bonus_type = "Untyped" } }, source = { source = "DMG 3.0e p.242", reason = "The Shadowstaff (3.0e)" } },
+]
+page = 242
+summary = "3.0e Major Artifact: Grants stacking +4 AC and +4 Reflex (-2 attacks/saves/checks in sunlight or total darkness); 3/day summons 2d4 shadows, 1/month nightcrawler, 3/day Shadow Form, and 3/day 10d6 cold Shadow Bolt (100 ft.)."
+
+[[equipment]]
+id = "The Shield of the Prator (3.0e)"
+name = "The Shield of the Prator (3.0e)"
+cost_gp = 0.0
+weight_lb = 15.0
+armor_bonus = 7
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Magic", "Artifact", "Major", "Shield", "Heavy", "Specific"]
+slot = "shield"
+proficiency = "SHIELD|Heavy"
+page = 242
+summary = "3.0e Major Artifact: +5 large shield granting cumulative spellcasting as a 20th-level Paladin (Wis 20), SR 15, and 10-point energy absorption against fire, cold, acid, electricity, and sonic; inflicts 4 negative levels on chaotic or evil bearers."
+
+[[equipment]]
+id = "The Sword of Kas (3.0e)"
+name = "The Sword of Kas (3.0e)"
+cost_gp = 0.0
+weight_lb = 4.0
+type_tags = ["Magic", "Artifact", "Major", "Weapon", "Melee", "Martial", "Slashing", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 10, denominator = 1 }, source = { source = "DMG 3.0e p.242", reason = "The Sword of Kas (3.0e)" }, bonus_type = "Enhancement" } }, source = { source = "DMG 3.0e p.242", reason = "The Sword of Kas (3.0e)" } },
+]
+page = 242
+summary = "3.0e Major Artifact: Intelligent Chaotic Evil (Int 15, Wis 13, Cha 16, Ego 34) +6 unholy keen vorpal longsword granting +10 enhancement Strength; under 3.0e Keen + Vorpal rules, decapitates foes on ANY confirmed critical hit across its expanded 17–20 (or 15–20 with Improved Critical) threat range!"

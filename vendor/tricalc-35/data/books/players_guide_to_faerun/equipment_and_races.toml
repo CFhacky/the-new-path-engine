@@ -1,0 +1,490 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Player's Guide to Faerun — Skills, Heavy Magic & Shadow Weave
+# Modifiers, Chapter 4 Relics/Magic Items/Artifacts, Chapter 7 Lesser Races &
+# Templates
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Craft (Calligraphy), Craft (Painting), and Craft (Rune) are authored in
+#     races_of_faerun; Craft (Metalworking) in complete_arcane; Craft
+#     (Gemcutting) in epic_level_handbook; Craft (Poisonmaking) in
+#     complete_adventurer.
+#   - Lesser Aasimar, Lesser Tiefling, and Lesser Air/Earth/Fire/Water Genasi
+#     (along with full FR subraces) are authored in races_of_faerun and omitted
+#     here; PGtF's remaining LA +0 Lesser Versions of Major Races (Lesser Drow,
+#     Lesser Gray Dwarf, Lesser Deep Gnome) and Lesser Planar Planetouched
+#     (Lesser Axani, Lesser Cansin, Lesser Chaond, Lesser Maeluth, Lesser
+#     Mechanatrix, Lesser Shyft, Lesser Wispling, Lesser Zenythri) are authored
+#     here.
+#   - Mundane FRCS gear, gems, and special materials (Arandur, Darksteel,
+#     Dlarun, Duskwood, Fever Iron, Hizagkuur) are authored in frcs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Faerun Craft & Profession Skills (5)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Sculpting)"
+name = "Craft (Sculpting)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 33
+
+[[skills]]
+id = "Craft (Stonecarving)"
+name = "Craft (Stonecarving)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 69
+
+[[skills]]
+id = "Craft (Weaving)"
+name = "Craft (Weaving)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 33
+
+[[skills]]
+id = "Craft (Woodcarving)"
+name = "Craft (Woodcarving)"
+key_stat = "INT"
+trained_only = false
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 69
+
+[[skills]]
+id = "Profession (Sailor)"
+name = "Profession (Sailor)"
+key_stat = "WIS"
+trained_only = true
+armor_check = false
+type_tags = ["Wisdom", "Profession"]
+page = 44
+
+# ------------------------------------------------------------------------------
+# Section 2: Heavy Magic / Alchemical Precious Metal & Shadow Weave Modifiers (5)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Heavy Weapon (Alchemical Gold)"
+name = "Heavy Weapon (Alchemical Gold)"
+cost_gp = 7000.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "HeavyWeapon", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PGtF", reason = "Alchemical Gold masterwork heavy weapon" } } }, source = { source = "PGtF", reason = "Heavy Weapon (Alchemical Gold)" } },
+]
+summary = "Alchemically dense gold forging (2x normal weight; +2,000 gp for <=1d6 weapons, +7,000 gp for >=1d8 weapons, masterwork included): increases weapon base damage die by one size step, disables Weapon Finesse, and requires Exotic Weapon Proficiency (Heavy [Weapon]) to avoid -4 nonproficiency penalty."
+page = 120
+
+[[equipment_modifiers]]
+id = "Heavy Weapon (Alchemical Platinum)"
+name = "Heavy Weapon (Alchemical Platinum)"
+cost_gp = 7500.0
+type_tags = ["BaseMaterial", "MasterworkQuality", "Weapon"]
+item_types = ["Metal", "HeavyWeapon", "Masterwork"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.TOHIT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Enhancement", source = { source = "PGtF", reason = "Alchemical Platinum masterwork heavy weapon" } } }, source = { source = "PGtF", reason = "Heavy Weapon (Alchemical Platinum)" } },
+]
+summary = "Alchemically dense platinum forging (2x normal weight, hardness 10, 30 hp/in; +2,500/+7,500 gp, masterwork included): increases weapon base damage die by one size step without gold's reduced hardness, disables Weapon Finesse, and requires Exotic Weapon Proficiency (Heavy [Weapon])."
+page = 120
+
+[[equipment_modifiers]]
+id = "Alchemical Gold (Armor)"
+name = "Alchemical Gold (Armor)"
+cost_gp = 6000.0
+max_dex_bonus_delta = -2
+armor_check_penalty_delta = -3
+arcane_failure_delta = 15
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "Masterwork"]
+summary = "Alchemically hardened heavy gold armor forging (1.5x weight; light/medium armor shifts one weight category heavier): grants +2 resistance bonus on saves vs. fire and acid, -2 max Dex, -3 extra ACP, +15% ASF."
+page = 120
+
+[[equipment_modifiers]]
+id = "Alchemical Platinum (Armor)"
+name = "Alchemical Platinum (Armor)"
+cost_gp = 10000.0
+max_dex_bonus_delta = -2
+armor_check_penalty_delta = -3
+arcane_failure_delta = 15
+type_tags = ["BaseMaterial", "MasterworkQuality", "Armor"]
+item_types = ["Metal", "Masterwork"]
+summary = "Alchemically hardened heavy platinum armor forging (1.5x weight; light/medium armor shifts one weight category heavier): grants +2 resistance bonus on saves vs. cold and sonic/electricity effects, -2 max Dex, -3 extra ACP, +15% ASF."
+page = 120
+
+[[equipment_modifiers]]
+id = "Shadow Weave Item"
+name = "Shadow Weave Item"
+cost_gp = 0.0
+type_tags = ["Magic", "ShadowWeave"]
+item_types = ["Magic"]
+summary = "Magic item crafted via the Shadow Weave: detect magic by a Weave caster requires CL check (DC 11 + item CL) if creator had Insidious Magic; activating a spell-trigger or spell-completion Shadow Weave item without the Shadow Weave Magic feat inflicts 1d4 temporary Wis damage (or 1 negative level on continuous items until removed)."
+page = 43
+
+# ------------------------------------------------------------------------------
+# Section 3: Regional Gear, Chapter 4 Magic Items & Artifacts (12, pp. 75, 120–126)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Adrath Token (Spellguard of Silverymoon)"
+name = "Adrath Token"
+cost_gp = 0.0
+weight_lb = 0.1
+type_tags = ["Magic", "Wondrous", "MythalToken"]
+slot = "none"
+summary = "Inscribed metal mythal pass-disk issued to inducted Spellguards of Silverymoon: while carried, allows its attuned bearer to cast Conjuration (Summoning), Evocation [Fire], and [Teleportation] spells and activate matching magic items inside Silverymoon's mythal wards."
+page = 75
+
+[[equipment]]
+id = "Captain Aerad's Shield"
+name = "Captain Aerad's Shield"
+cost_gp = 9170.0
+weight_lb = 15.0
+armor_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Magic", "Shield", "Heavy", "Specific"]
+slot = "shield"
+proficiency = "Shield (Heavy)"
+summary = "Moderate abjuration, CL 9th. Legendary Ammarindar dwarven relic functioning as a +3 heavy steel shield (+5 total shield AC)."
+page = 120
+
+[[equipment]]
+id = "Baneblade of Demron (Dragathil)"
+name = "Baneblade of Demron (Dragathil)"
+cost_gp = 155320.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Piercing", "Specific", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+summary = "Strong abjuration/enchantment, CL 15th. Fifth Baneblade of Myth Drannor: +3 holy outsider (evil) bane undead bane rapier shedding red torchlight on command and casting hold person 3/day (functions as masterwork unless attuned by a wielder with 5+ ranks in Diplomacy)."
+page = 121
+
+[[equipment]]
+id = "Baneblade of Demron (Evaelathil)"
+name = "Baneblade of Demron (Evaelathil)"
+cost_gp = 165315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Strong evocation, CL 15th. Elven Baneblade of Demron: +3 holy outsider (evil) bane undead bane spell storing longsword forged for elven spellblades of Cormanthyr."
+page = 121
+
+[[equipment]]
+id = "Baneblade of Demron (Faervian)"
+name = "Baneblade of Demron (Faervian)"
+cost_gp = 182315.0
+weight_lb = 4.0
+type_tags = ["Magic", "Weapon", "Martial", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Strong abjuration, CL 15th. First Baneblade of Demron: +3 defending holy outsider (evil) bane undead bane longsword granting sacred protection to paladins and champions of Myth Drannor."
+page = 121
+
+[[equipment]]
+id = "Baneblade of Demron (Keryvian)"
+name = "Baneblade of Demron (Keryvian)"
+cost_gp = 200335.0
+weight_lb = 6.0
+type_tags = ["Magic", "Weapon", "Exotic", "Melee", "Slashing", "Specific", "Sword"]
+damage = "1d10"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Sword (Bastard)"
+summary = "Strong evocation/transmutation, CL 17th. Bastard sword Baneblade of Demron: +3 holy keen outsider (evil) bane undead bane bastard sword granting freedom of movement/jump mastery."
+page = 121
+
+[[equipment]]
+id = "Baneblade of Demron (Mhaorathil)"
+name = "Baneblade of Demron (Mhaorathil)"
+cost_gp = 148310.0
+weight_lb = 2.0
+type_tags = ["Magic", "Weapon", "Martial", "Light", "Melee", "Piercing", "Specific", "Sword"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Sword (Short)"
+summary = "Strong conjuration/evocation, CL 15th. Short sword Baneblade of Demron: +3 holy outsider (evil) bane undead bane short sword crafted for stealthy scouts of Cormanthyr."
+page = 121
+
+[[equipment]]
+id = "Velsharoon's Binding"
+name = "Velsharoon's Binding"
+cost_gp = 33500.0
+weight_lb = 0.1
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate abjuration, CL 9th. Chain-linked Qysari double ring granting +3 resistance bonus on saving throws against Necromancy spells and continuous protection from evil specifically against undead creatures."
+page = 122
+
+[[equipment]]
+id = "Najjar's Cloak of Weaponry"
+name = "Najjar's Cloak of Weaponry"
+cost_gp = 2500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "body"
+summary = "Moderate conjuration, CL 9th. Displacer-fur-lined white Calishite cloak holding up to 25 lb. of nonliving weapons (up to 6 ft. long, excluding rigid reach weapons) in an extradimensional fold; draw 1 stored weapon/round seamlessly."
+page = 124
+
+[[equipment]]
+id = "Tasmia's Heart"
+name = "Tasmia's Heart"
+cost_gp = 127000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+summary = "Strong abjuration/transmutation, CL 12th. Sapphire-and-beljuril silk bustier continuously granting the benefits of both a helm of underwater action and a ring of freedom of movement while doubling the duration of each remaining age category of its wearer."
+page = 125
+
+[[equipment]]
+id = "Ynloeth's Bracer"
+name = "Ynloeth's Bracer"
+cost_gp = 70000.0
+weight_lb = 1.0
+armor_bonus = 8
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "wrist"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Armor", source = { source = "PGtF p.125", reason = "Ynloeth's Bracer (+8 armor)" } } }, source = { source = "PGtF p.125", reason = "Ynloeth's Bracer" } },
+]
+summary = "Strong conjuration/necromancy, CL 16th. Single left silver bracer functioning as bracers of armor +8 and granting complete immunity to the instant-death backlash of the Shattering Swords of Coronal Ynloeth."
+page = 125
+
+[[equipment]]
+id = "Shattering Swords of Coronal Ynloeth"
+name = "Shattering Swords of Coronal Ynloeth"
+cost_gp = 0.0
+weight_lb = 8.0
+type_tags = ["Magic", "Artifact", "MajorArtifact", "Weapon", "Martial", "Melee", "Slashing", "Sword"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+summary = "Overwhelming evocation/transmutation, CL 20th (Artifact pair). Twin Crown Wars longswords functioning as +2 longswords singly or +5 holy speed longswords when dual-wielded; 1/year shatter into a razor whirlwind devastating nearby foes while slaying an unwarded wielder (reforming randomly 24 hours later)."
+page = 126
+
+# ------------------------------------------------------------------------------
+# Section 4: Templates (1, p. 41)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Otherworldly (Native Outsider)"
+name = "Otherworldly"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)"]
+summary = "Regional mystic heritage template conferred by the Otherworldly feat (Deep Imaskari, Evermeet/Sildeyuir elf, or Ashane spirit folk): changes creature type from Humanoid to Outsider (Native) and grants Darkvision 60 ft."
+page = 41
+
+# ------------------------------------------------------------------------------
+# Section 5: Chapter 7 LA +0 Lesser Versions of Major Races & Planar Planetouched (11, pp. 190–191)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Lesser Gray Dwarf"
+name = "Lesser Gray Dwarf (Duergar)"
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -4 }
+vision = ["Darkvision (120 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.190", reason = "Lesser Gray Dwarf stealth" } } }, source = { source = "PGtF p.190", reason = "Lesser Gray Dwarf" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.190", reason = "Lesser Gray Dwarf senses" } } }, source = { source = "PGtF p.190", reason = "Lesser Gray Dwarf" } },
+]
+summary = "Medium Humanoid (Dwarf) (LA +0 PGtF Lesser Variant); +2 Con, -4 Cha; speed 20 ft. (unreduced by load/armor); Darkvision 120 ft. Standard dwarf traits plus +4 Move Silently, +1 Listen/Spot, +2 racial save vs. spells/SLAs, poison, paralysis, and phantasms (replaces duergar immunities and invisibility), enlarge person 1/day (self, CL = 2x lvl min 3rd), and Light Sensitivity (-1 attack in sunlight). Favored Class: Fighter."
+page = 190
+
+[[races]]
+id = "Lesser Drow"
+name = "Lesser Drow"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.191", reason = "Lesser Drow senses" } } }, source = { source = "PGtF p.191", reason = "Lesser Drow" } },
+]
+summary = "Medium Humanoid (Elf) (LA +0 PGtF Lesser Variant); +2 Dex, -2 Con; speed 30 ft.; Darkvision 60 ft. (no spell resistance). Standard elf traits, weapon proficiency (hand crossbow, rapier, short sword), +2 Will saves vs. spells/SLAs, dancing lights, daze, and faerie fire 1/day (if Cha >= 10; replaces darkness), and Light Blindness. Favored Class: Wizard (male) or Cleric (female)."
+page = 191
+
+[[races]]
+id = "Lesser Deep Gnome"
+name = "Lesser Deep Gnome (Svirfneblin)"
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, DEX = 2, WIS = 2, CHA = -4 }
+vision = ["Darkvision (120 ft.)", "Low-light"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.191", reason = "Lesser Deep Gnome stealth" } } }, source = { source = "PGtF p.191", reason = "Lesser Deep Gnome" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Alchemy),Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "PGtF p.191", reason = "Lesser Deep Gnome senses" } } }, source = { source = "PGtF p.191", reason = "Lesser Deep Gnome" } },
+]
+summary = "Small Humanoid (Gnome) (LA +0 PGtF Lesser Variant); -2 Str, +2 Dex, +2 Wis, -4 Cha; speed 20 ft.; Darkvision 120 ft., Low-light vision (no SR, no universal +4 dodge AC, no nondetection). Stonecunning, +2 Hide (+4 underground), +2 Listen and Craft (Alchemy), +1 attack vs. kobolds/goblinoids, +4 dodge AC vs. giants, +2 racial save vs. illusions, plus blindness/deafness, blur, and disguise self 1/day. Favored Class: Rogue."
+page = 191
+
+[[races]]
+id = "Lesser Axani"
+name = "Lesser Axani"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { INT = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Cleric"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Planetouched) (LA +0 PGtF Lesser Planetouched variant); +2 Int, +2 Wis; speed 30 ft.; Darkvision 60 ft. Law-touched mortal heritage: cold and sonic resistance 5, +2 Diplomacy and Spot, calm emotions 1/day (Sp); subject to humanoid-targeting effects. Favored Class: Cleric."
+page = 191
+
+[[races]]
+id = "Lesser Cansin"
+name = "Lesser Cansin"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { INT = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Sorcerer"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Planetouched) (LA +0 PGtF Lesser Planetouched variant); +2 Int, +2 Cha; speed 30 ft.; Darkvision 60 ft. Chaos-touched mortal heritage: acid and fire resistance 5, +2 Appraise and Bluff, entropic shield 1/day (Sp); subject to humanoid-targeting effects. Favored Class: Sorcerer."
+page = 191
+
+[[races]]
+id = "Lesser Chaond"
+name = "Lesser Chaond"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { DEX = 4, CON = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Planetouched) (LA +0 PGtF Lesser Planetouched variant); +4 Dex, +2 Con, -2 Cha; speed 30 ft.; Darkvision 60 ft. Slaad-blooded mortal heritage: acid, cold, and sonic resistance 5, +2 Escape Artist and Tumble, shatter 1/day (Sp); Humanoid (Planetouched) type instead of Outsider. Favored Class: Barbarian."
+page = 191
+
+[[races]]
+id = "Lesser Maeluth"
+name = "Lesser Maeluth"
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf", "Planetouched"]
+ability_adjustments = { CON = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Dwarf, Planetouched) (LA +0 PGtF Lesser Planetouched variant); +2 Con, -2 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 60 ft. Devil-blooded dwarf heritage: +2 Escape Artist and Intimidate, Unholy Toughness/devil-warding resilience, meld into stone 1/day (Sp); Humanoid (Planetouched) type. Favored Class: Fighter."
+page = 191
+
+[[races]]
+id = "Lesser Mechanatrix"
+name = "Lesser Mechanatrix"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { DEX = -2, CON = 2, INT = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Planetouched) (LA +0 PGtF Lesser Planetouched variant); -2 Dex, +2 Con, +2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft. Clockwork-plane Mechanus heritage: cold and fire resistance 5, electricity healing (heals 1 hp per 3 electricity damage), +2 Craft and Knowledge (Architecture and Engineering), shocking grasp 1/day (Sp). Favored Class: Wizard."
+page = 191
+
+[[races]]
+id = "Lesser Shyft"
+name = "Lesser Shyft"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { STR = -2, DEX = 2, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Planetouched) (LA +0 PGtF Lesser Planetouched variant); -2 Str, +2 Dex, +2 Wis, -4 Cha; speed 30 ft.; Darkvision 60 ft. Ethereal-descended planetouched: +2 Hide and Move Silently, etherealness/ethereal jaunt 1/day (1 round, Sp); Humanoid (Planetouched) type. Favored Class: Rogue."
+page = 191
+
+[[races]]
+id = "Lesser Wispling"
+name = "Lesser Wispling"
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Halfling", "Planetouched"]
+ability_adjustments = { STR = -2, DEX = 4, INT = 2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 0
+summary = "Small Humanoid (Halfling, Planetouched) (LA +0 PGtF Lesser Planetouched variant); -2 Str, +4 Dex, +2 Int; speed 20 ft.; Darkvision 60 ft. Demon-tainted halfling heritage: +2 Bluff, Climb, Hide, Jump, Listen, and Move Silently, +1 all saves, disguise self 1/day (Sp); Humanoid (Planetouched) type. Favored Class: Rogue."
+page = 191
+
+[[races]]
+id = "Lesser Zenythri"
+name = "Lesser Zenythri"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Planetouched"]
+ability_adjustments = { STR = 2, DEX = 2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Monk"
+playability = "playable"
+level_adjustment = 0
+summary = "Medium Humanoid (Planetouched) (LA +0 PGtF Lesser Planetouched variant); +2 Str, +2 Dex, +2 Wis, -2 Cha; speed 30 ft.; Darkvision 60 ft. Law-infused martial planetouched: electricity, fire, and sonic resistance 5, +2 Balance and Intimidate, true strike 1/day (Sp); Humanoid (Planetouched) type. Favored Class: Monk."
+page = 191

@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "unearthed_arcana"
+title = "Unearthed Arcana (Complete)"
+zh_title = "发掘奥秘"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/unearthed_arcana/_unearthed_arcana.pcc"
+includes = [
+  "classes_paragon.toml",
+  "classes_generic_prestige.toml",
+  "classes_variants.toml",
+  "races.toml",
+  "variants.toml",
+  "feats_traits_flaws.toml",
+]

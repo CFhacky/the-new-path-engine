@@ -1,0 +1,630 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Chapter Four: Core PHB Spell List Extensions (M–Z, 103 entries, pp. 93–98)
+# ==============================================================================
+
+[[spell_list_extensions]]
+spell = "Mage Armor"
+source_book = "phb"
+class_levels = { Imagist = 1, Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mage Hand"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Chaos"
+source_book = "phb"
+class_levels = { Kundala = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Magic Stone"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Magic Vestment"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Major Creation"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Make Whole"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mark of Justice"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Bear's Endurance"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Bull's Strength"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Cat's Grace"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Charm Monster"
+source_book = "phb"
+domains = ["Pleasure (BoEF)"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Cure Critical Wounds"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Cure Light Wounds"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Cure Serious Wounds"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Eagle's Splendor"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Fox's Cunning"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Heal"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mass Owl's Wisdom"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mind Blank"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+domains = ["Denial"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Minor Creation"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Miracle"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Moment of Prescience"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Mount"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Neutralize Poison"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Open/Close"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Overland Flight"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Pass without Trace"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Passwall"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Permanency"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+domains = ["Joining"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Phantom Steed"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Phase Door"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Planar Ally"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Plane Shift"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Polymorph"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+domains = ["Body"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Polymorph Any Object"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Prestidigitation"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Protection from Arrows"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Protection from Chaos"
+source_book = "phb"
+class_levels = { Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { Imagist = 3, Kundala = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Protection from Spells"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Prying Eyes"
+source_book = "phb"
+domains = ["Voyeur"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Purify Food and Drink"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Quench"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Rage"
+source_book = "phb"
+class_levels = { Kundala = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Refuge"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Regenerate"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Remove Disease"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Remove Paralysis"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Repulsion"
+source_book = "phb"
+domains = ["Denial"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Restoration"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Sanctuary"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+domains = ["Denial"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { Imagist = 2, Kundala = 2 }
+domains = ["Voyeur"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Sending"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Sequester"
+source_book = "phb"
+domains = ["Denial"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Shapechange"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+domains = ["Body"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Shield"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Shield Other"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Simulacrum"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Speak with Plants"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Spell Immunity"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Spell Turning"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Status"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Stone Shape"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Stone Tell"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { Imagist = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+domains = ["Pleasure (BoEF)"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Symbol of Fear"
+source_book = "phb"
+domains = ["Perversion"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Symbol of Insanity"
+source_book = "phb"
+domains = ["Perversion"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Symbol of Persuasion"
+source_book = "phb"
+domains = ["Pleasure (BoEF)"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Sympathy"
+source_book = "phb"
+class_levels = { Imagist = 8 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Teleport"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Teleport Object"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Teleportation Circle"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Transport via Plants"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Tree Stride"
+source_book = "phb"
+class_levels = { Imagist = 5 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "True Seeing"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Undeath to Death"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Unseen Servant"
+source_book = "phb"
+class_levels = { Imagist = 1 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Virtue"
+source_book = "phb"
+class_levels = { Imagist = 0 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Vision"
+source_book = "phb"
+class_levels = { Imagist = 7 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Water Breathing"
+source_book = "phb"
+class_levels = { Imagist = 3, Kundala = 4 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Water Walk"
+source_book = "phb"
+class_levels = { Imagist = 3 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Wind Walk"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Wish"
+source_book = "phb"
+class_levels = { Imagist = 9 }
+domains = ["Pleasure (BoEF)"]
+page = 95
+
+[[spell_list_extensions]]
+spell = "Word of Recall"
+source_book = "phb"
+class_levels = { Imagist = 6 }
+page = 95
+
+[[spell_list_extensions]]
+spell = "Zone of Truth"
+source_book = "phb"
+class_levels = { Imagist = 2 }
+page = 95

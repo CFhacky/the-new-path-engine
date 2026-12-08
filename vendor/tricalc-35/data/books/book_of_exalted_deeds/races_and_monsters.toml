@@ -1,0 +1,742 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Book of Exalted Deeds — Chapter 8: Playable Race, Celestial/Exalted
+# Monsters, Templates & Companion Modifiers (pp. 72, 156–190)
+#
+# Playability & Level Adjustment Invariants Strictly Enforced:
+#   - Playable 0-RHD race: Bariaur (LA +2)
+#   - Playable RHD celestials/humanoids: Archon (Sword, Throne, Warden), Asura,
+#     Eladrin (Coure, Firre, Shiradi, Tulani), Guardinal (Equinal, Musteval,
+#     Ursinal), Moon Dog, Rhek
+#   - Cohort-only RHD creatures (LA +X cohort): Archon (Owl), Hollyphant,
+#     Leskylor, Three-Headed Leskylor
+#   - Non-playable monsters (LA — -> playability = "non_playable", no LA set):
+#     Crypt Warden, Quesar, Apocalypse Frog Swarm, Bronze Locust Swarm,
+#     Deathraven Swarm, Sunfly Swarm
+#   - Templates: Saint (LA +2), Sanctified Creature (LA +2), Sacred Watcher
+#     (LA +5), Aleax (non_playable)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable 0-RHD Race (p. 166)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Bariaur"
+name = "Bariaur"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar", "Good"]
+ability_adjustments = { STR = 2, CHA = -2 }
+favored_class = "Ranger"
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Bariaur keen senses" } } }, source = { source = "book_of_exalted_deeds", reason = "Bariaur keen senses" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Bariaur keen senses" } } }, source = { source = "book_of_exalted_deeds", reason = "Bariaur keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Charge (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "2d6 + 1.5x Str bludgeoning gore on charge" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Quadruped (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "+4 vs. bull rush/trip, 1.5x carrying capacity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Resistant to Spells (+2 Racial Will vs. Spells/SLAs)" }, source = { source = "book_of_exalted_deeds", reason = "Bariaur trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + Class Level)" }, source = { source = "book_of_exalted_deeds", reason = "Bariaur SR" } },
+]
+summary = "Large Chaotic Good Outsider quadruped of Ysgard (0 RHD, 40 ft.). +2 Str, -2 Cha; Darkvision 60 ft.; SR 11 + class level; +2 racial Will vs. spells/SLAs; +2 racial Listen and Spot; Powerful Charge (2d6 bludgeoning gore); Quadruped (+4 vs. bull rush/trip, 1.5x load, wears barding); Favored class: Ranger; LA +2."
+page = 166
+
+# ------------------------------------------------------------------------------
+# Section 2: Archons, Eladrins, Guardinals & Celestial/Exalted Monsters (23)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Archon (Owl)"
+name = "Archon, Owl"
+species_family = "Archon"
+branch_axis = "subrace"
+counts_as = ["Archon"]
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 6, DEX = 10, CON = 8, INT = 6, WIS = 14, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 8
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Owl Archon Spot bonus (+8 in shadowy light)" } } }, source = { source = "book_of_exalted_deeds", reason = "Owl Archon Spot bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Menace (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Archon trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Eye Rays (Su)" }, source = { source = "book_of_exalted_deeds", reason = "6/day 120-ft. petrifying ray Fort DC 20" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swoop (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "Racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance 25" }, source = { source = "book_of_exalted_deeds", reason = "Racial trait" } },
+]
+summary = "Large LG Archon Outsider cohort (10d8 RHD, CR 11, LA +8 cohort). Walk 30 ft., Fly 90 ft. (good). Claws 2x 1d8 + bite 1d6 (good, lawful, silvered). DR 10/evil, SR 25, electricity/petrification immunity, +4 Fort vs. poison, Aura of Menace (DC 17), Swoop, Eye Rays 6/day (120 ft. petrification Fort DC 20), Stone to Flesh at will, SLAs (CL 12th)."
+page = 159
+
+[[races]]
+id = "Archon (Sword)"
+name = "Archon, Sword"
+species_family = "Archon"
+branch_axis = "subrace"
+counts_as = ["Archon"]
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 6, CON = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 8
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Gather Information,Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Sword Archon racial skill bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Sword Archon racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Armblades (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "2x +2 holy flaming longsword armblades" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Discorporating Dive (Su)" }, source = { source = "book_of_exalted_deeds", reason = "3/day Fort DC 17 slay + soul prison" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Menace (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Archon trait" } },
+]
+summary = "Large LG Archon Outsider (11d8 RHD, CR 11, LA +8). Walk 40 ft., Fly 90 ft. (good). Armblades (free action +2 holy flaming longswords), Discorporating Dive 3/day (Fort DC 17), DR 10/evil, SR 27, Aura of Menace (DC 20), +8 Gather Information and Sense Motive, SLAs (CL 11th)."
+page = 160
+
+[[races]]
+id = "Archon (Throne)"
+name = "Archon, Throne"
+species_family = "Archon"
+branch_axis = "subrace"
+counts_as = ["Archon"]
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 14, CON = 6, INT = 8, WIS = 6, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 10
+racial_hd = 14
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Sense Motive", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Throne Archon racial skill bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Throne Archon racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Penitentiary Gaze (Su)" }, source = { source = "book_of_exalted_deeds", reason = "30 ft. Will DC 23 remorse gaze" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Menace (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Archon trait" } },
+]
+summary = "Large LG Archon Outsider magistrate (14d8 RHD, CR 15, LA +10). Walk 40 ft., Fly 120 ft. (good). Penitentiary Gaze (30 ft., Will DC 23), Aura of Menace (DC 25), DR 10/evil, SR 30, Celestial Channeling, +8 Intimidate and Sense Motive, SLAs (CL 14th, including Resurrection 1/day)."
+page = 162
+
+[[races]]
+id = "Archon (Warden)"
+name = "Archon, Warden"
+species_family = "Archon"
+branch_axis = "subrace"
+counts_as = ["Archon"]
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Archon", "Extraplanar", "Good", "Lawful"]
+ability_adjustments = { STR = 16, CON = 6, INT = 6, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "playable"
+level_adjustment = 7
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Warden Archon keen senses" } } }, source = { source = "book_of_exalted_deeds", reason = "Warden Archon keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rend (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "2d8+12 rend on two claw hits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Unerring Assay (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Instant true alignment sense 60 ft." } },
+]
+summary = "Large LG ursine Archon Outsider guardian (8d8 RHD, CR 8, LA +7). Claws 2x 1d8 + bite 1d6, Rend (2d8+12), Improved Uncanny Dodge, Scent, Unerring Assay (60-ft. unfooled alignment sense), DR 10/evil, SR 24, +8 Listen and Spot, SLAs (CL 11th)."
+page = 163
+
+[[races]]
+id = "Asura"
+name = "Asura"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Extraplanar", "Good"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 6
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burning Wind (Su)" }, source = { source = "book_of_exalted_deeds", reason = "15-ft. radius 2d6 fire wave" } },
+]
+summary = "Medium CG flame-winged Outsider messenger (8d8 RHD, CR 8, LA +6). Walk 30 ft., Fly 60 ft. (good). Burning Wind (15-ft. 2d6 heat), immunity to fire, petrification, charms, and compulsions, DR 10/evil, SR 19, SLAs (CL 8th: True Seeing at will, Holy Smite 1/day)."
+page = 164
+
+[[races]]
+id = "Crypt Warden"
+name = "Crypt Warden"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Deathless"
+subtypes = []
+ability_adjustments = { STR = 4, DEX = 2, INT = 4, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+damage_reduction = ["10/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Animate Objects (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Animate tomb statues/objects CL 10th" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Holy Smite (Sp)" }, source = { source = "book_of_exalted_deeds", reason = "At will CL 10th" } },
+]
+summary = "Medium LG Deathless tomb guardian (9d12 RHD, Con —, CR 8, LA —). Claws 2x 1d6+2, Animate Objects (Su, 1 Large or smaller tomb object/round, CL 10th), Holy Smite at will (CL 10th, Will DC 17), DR 10/bludgeoning and magic, Deathless traits."
+page = 167
+
+[[races]]
+id = "Eladrin (Coure)"
+name = "Eladrin, Coure"
+species_family = "Eladrin"
+branch_axis = "subrace"
+counts_as = ["Eladrin"]
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Eladrin", "Extraplanar", "Good"]
+ability_adjustments = { STR = -4, DEX = 14, CON = 2, INT = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 5
+racial_hd = 2
+racial_hit_die = 8
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Coure racial bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Coure racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alternate Form (Incorporeal Ball of Light)" }, source = { source = "book_of_exalted_deeds", reason = "Eladrin trait" } },
+]
+summary = "Tiny CG Eladrin Outsider sprite (2d8 RHD, CR 2, LA +5; eligible Celestial Familiar at arcane CL 7+). Walk 20 ft., Fly 60 ft. (perfect). Alternate Form (incorporeal light globe), constant Magic Circle against Evil, DR 5/cold iron, electricity/petrification immunity, cold/fire resist 10, Tongues, +4 Hide and Move Silently, SLAs (CL 4th)."
+page = 168
+
+[[races]]
+id = "Eladrin (Firre)"
+name = "Eladrin, Firre"
+species_family = "Eladrin"
+branch_axis = "subrace"
+counts_as = ["Eladrin"]
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Eladrin", "Extraplanar", "Good"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 10
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/cold iron or evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fiery Gaze (Su)" }, source = { source = "book_of_exalted_deeds", reason = "60 ft. 2d6 fire + blindness Fort DC 18" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cleric Spellcasting (12th Level) & Unlimited Song" }, source = { source = "book_of_exalted_deeds", reason = "Firre spellcasting and bardic music" } },
+]
+summary = "Medium CG Eladrin Outsider of flame and song (8d8 RHD, CR 10, LA +10). Walk 40 ft., Fly 90 ft. (perfect in fire-pillar form). Fiery Gaze (2d6 fire + blindness Fort DC 18), unlimited Bardic Music, 12th-level Cleric spellcasting, DR 10/cold iron or evil, SR 22, fire/electricity/petrification immunity, SLAs (CL 10th)."
+page = 169
+
+[[races]]
+id = "Eladrin (Shiradi)"
+name = "Eladrin, Shiradi"
+species_family = "Eladrin"
+branch_axis = "subrace"
+counts_as = ["Eladrin"]
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Eladrin", "Extraplanar", "Good"]
+ability_adjustments = { STR = 14, DEX = 6, CON = 10, INT = 6, WIS = 6, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 12
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/cold iron or evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Shiradi racial bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Shiradi racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lightshard Strike (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Ghost touch slam + Greater Dispel Magic" } },
+]
+summary = "Large CG Eladrin Outsider liberator (12d8 RHD, CR 14, LA +12). Walk 40 ft., Fly 90 ft. (perfect). Alternate Form (cloud of light shards with 2d6 ghost touch slam + Greater Dispel Magic), Protective Aura, Enchantment Awareness, +10 Sense Motive, DR 10/cold iron or evil, SR 26, SLAs (CL 12th, +10 dispel vs. Enchantment)."
+page = 170
+
+[[races]]
+id = "Eladrin (Tulani)"
+name = "Eladrin, Tulani"
+species_family = "Eladrin"
+branch_axis = "subrace"
+counts_as = ["Eladrin"]
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Eladrin", "Extraplanar", "Good"]
+ability_adjustments = { STR = 10, DEX = 12, CON = 12, INT = 14, WIS = 14, CHA = 16 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 10
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["15/cold iron and evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sword of Light (Su)" }, source = { source = "book_of_exalted_deeds", reason = "+4 brilliant energy holy longsword" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dream Ray & Slaying Gaze (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Tulani special attacks" } },
+]
+summary = "Medium CG Eladrin Outsider faerie lord (18d8 RHD, CR 18, LA +10). Walk 40 ft., Fly 150 ft. (perfect in incorporeal globe form). Sword of Light (+4 brilliant energy holy longsword), Gaze (slay evil <=5 HD Will DC 27), Dream Ray (1d6 Cha), 18th-level Bardic Music, Protective Aura, DR 15/cold iron and evil, SR 29, SLAs (CL 18th)."
+page = 171
+
+[[races]]
+id = "Guardinal (Equinal)"
+name = "Guardinal, Equinal"
+species_family = "Guardinal"
+branch_axis = "subrace"
+counts_as = ["Guardinal"]
+size = "L"
+speed_feet = 60
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good", "Guardinal"]
+ability_adjustments = { STR = 12, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 7
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/evil or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Whinny (Su)" }, source = { source = "book_of_exalted_deeds", reason = "1/hr 20-ft. sonic stun/deafen Fort DC 16" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Lay on Hands (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Heal full normal HP/day" } },
+]
+summary = "Large NG equine Guardinal Outsider (6d8 RHD, CR 6, LA +7). Speed 60 ft. Hoof slams 2x 1d8 (good), Whinny 1/hr (20-ft. stun <=4 HD / deafen 5+ HD 1d6 rds, Fort DC 16), Lay on Hands (full HP/day), mental Speak with Animals, DR 10/evil or silver, SR 18, electricity/petrification immunity, cold/sonic resist 10, SLAs (CL 6th)."
+page = 173
+
+[[races]]
+id = "Guardinal (Musteval)"
+name = "Guardinal, Musteval"
+species_family = "Guardinal"
+branch_axis = "subrace"
+counts_as = ["Guardinal"]
+size = "T"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good", "Guardinal"]
+ability_adjustments = { STR = -4, DEX = 8, CON = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "playable"
+level_adjustment = 5
+racial_hd = 2
+racial_hit_die = 8
+damage_reduction = ["5/evil or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Listen", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Musteval racial bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Musteval racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Focused Movement (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "Split move around standard action" } },
+]
+summary = "Tiny NG ferretlike Guardinal Outsider (2d8 RHD, CR 2, LA +5; eligible Celestial Familiar at arcane CL 7+). Walk 30 ft., Burrow 10 ft. Bite 1d3, Focused Movement (move before and after standard action), Lay on Hands, Speak with Animals, DR 5/evil or silver, +4 Climb and Listen, SLAs (CL 3rd)."
+page = 174
+
+[[races]]
+id = "Guardinal (Ursinal)"
+name = "Guardinal, Ursinal"
+species_family = "Guardinal"
+branch_axis = "subrace"
+counts_as = ["Guardinal"]
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good", "Guardinal"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = 8, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "playable"
+level_adjustment = 8
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/evil or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Wizard Spellcasting (12th Level)" }, source = { source = "book_of_exalted_deeds", reason = "Ursinal arcane spellcasting" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Improved Grab & Lay on Hands" }, source = { source = "book_of_exalted_deeds", reason = "Ursinal traits" } },
+]
+summary = "Large NG scholar-bear Guardinal Outsider (10d8 RHD, CR 10, LA +8). Claws 2x 1d8 + bite 1d8, Improved Grab, casts arcane spells as a 12th-level Wizard, Lay on Hands (full HP/day), Speak with Animals, DR 10/evil or silver, SR 24, SLAs (CL 12th, including Heal 3/day and Holy Word 1/day)."
+page = 174
+
+[[races]]
+id = "Hollyphant"
+name = "Hollyphant"
+branch_axis = "base"
+size = "S"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good"]
+ability_adjustments = { DEX = 2, CON = 2, INT = 6, WIS = 8, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 9
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trumpet (Su)" }, source = { source = "book_of_exalted_deeds", reason = "3/day sonic stun cone or 8d8 sun sparkles" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Invulnerability (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Continuous personal Globe of Invulnerability in Small form" } },
+]
+summary = "Small NG golden-winged mastodon Outsider cohort (6d8 RHD, CR 8, LA +9 cohort). Walk 30 ft., Fly 120 ft. (good; Large winged mastodon Alternate Form). Trumpet 3/day (60-ft. 2d10 sonic + stun Fort DC 14, or 30-ft. 8d8 sun sparkles vs. evil outsiders/undead Fort DC 16), personal Globe of Invulnerability, Telepathy 60 ft., DR 10/evil, SR 20, SLAs (CL 15th)."
+page = 176
+
+[[races]]
+id = "Leskylor"
+name = "Leskylor"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar", "Good"]
+ability_adjustments = { STR = 12, CON = 6, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 6
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Frost Breath (Su)" }, source = { source = "book_of_exalted_deeds", reason = "3/day 30-ft. cone 3d6 cold Ref DC 16" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pounce, Improved Grab & Rake" }, source = { source = "book_of_exalted_deeds", reason = "Leskylor combat traits" } },
+]
+summary = "Large NG winged snow-tiger Magical Beast cohort (6d10 RHD, CR 7, LA +6 cohort). Walk 40 ft., Fly 80 ft. (average). Claws 2x 1d8 + bite 2d6 + 2 rakes 1d8, Pounce, Improved Grab, Frost Breath 3/day (30-ft. cone 3d6 cold, Ref DC 16), cold immunity, SLAs (CL 6th)."
+page = 177
+
+[[races]]
+id = "Three-Headed Leskylor"
+name = "Three-Headed Leskylor"
+branch_axis = "base"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar", "Good"]
+ability_adjustments = { STR = 12, CON = 10, INT = 4, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+level_adjustment = 9
+racial_hd = 10
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Triple Frost Breath & Multiple Heads" }, source = { source = "book_of_exalted_deeds", reason = "3x 3d6 cold cones Ref DC 17" } },
+]
+summary = "Large NG three-headed winged snow-tiger Magical Beast cohort (10d10 RHD, CR 10, LA +9 cohort). Walk 40 ft., Fly 80 ft. (average). 3 bites 2d6 + 2 claws 1d8 + 2 rakes 1d8, Multiattack, Pounce, Improved Grab, Triple Frost Breath 3/day (three 30-ft. 3d6 cold cones, Ref DC 17), cold immunity, SLAs (CL 6th)."
+page = 178
+
+[[races]]
+id = "Moon Dog"
+name = "Moon Dog"
+branch_axis = "base"
+size = "M"
+speed_feet = 50
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 2, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Scent"]
+playability = "playable"
+level_adjustment = 8
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Moon Dog racial bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Moon Dog racial bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bark, Bay, Howl & Whine (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Moon Dog vocal powers" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Pattern & Soothing Ministrations (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Moon Dog traits" } },
+]
+summary = "Medium NG Elysian lupine Outsider (9d8 RHD, CR 12, LA +8). Speed 50 ft. Bite 1d8, Bark (Dispel Evil), Bay (80-ft. Fear vs. evil Will DC 17), Howl (40-ft. 1d4+4 dmg + Dismissal vs. evil extraplanar), Whine (dispel illusions 50 ft.), Soothing Ministrations, Shadow Pattern, Improved Evasion, +2 luck saves, Telepathy 50 ft., DR 10/evil, SR 23."
+page = 179
+
+[[races]]
+id = "Quesar"
+name = "Quesar"
+branch_axis = "base"
+size = "M"
+speed_feet = 60
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+ability_adjustments = { DEX = 6, INT = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "Deflection", source = { source = "book_of_exalted_deeds", reason = "Quesar radiant deflection" } } }, source = { source = "book_of_exalted_deeds", reason = "Quesar radiant deflection" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Blinding Radiance, Searing Burst & Consuming Brilliance (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Quesar solar bursts" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fast Healing 5 in Daylight (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "Quesar trait" } },
+]
+summary = "Medium NG celestial radiant Construct (8d10+20 RHD, Con —, CR 7, LA —). Speed 60 ft. Slam 1d6 + 1d6 energy, Energy Halo (20-ft. bright light), Blinding Radiance (120 ft. Fort DC 14 blind 1d10 rds), Searing Burst 6/day (30 ft. 6d6 Ref DC 14), Consuming Brilliance 3/day (15 ft. 22d6 Disintegrate Fort DC 14), Fast Healing 5 in daylight."
+page = 180
+
+[[races]]
+id = "Rhek"
+name = "Rhek"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 8, CON = 8, WIS = 4, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "playable"
+level_adjustment = 3
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Charge (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "2d8+8 gore on charge" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Smite Chaos 3/day & Instant Stability (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Rhek traits" } },
+]
+summary = "Medium LG rhino-headed Monstrous Humanoid of Arcadia (5d8 RHD, CR 4, LA +3). Gore 1d8, Powerful Charge (2d8+8), Smite Chaos 3/day (+2 attack, +5 damage), Detect Chaos 3/day, Instant Stability (auto-stabilize at -1 to -9 hp)."
+page = 181
+
+[[races]]
+id = "Apocalypse Frog Swarm"
+name = "Apocalypse Frog Swarm"
+branch_axis = "base"
+size = "D"
+speed_feet = 20
+creature_type = "Magical Beast"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -9, DEX = 4, INT = -9, WIS = 4, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Eternal Torpor & Retributive Aura (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Divine wrath swarm traits" } },
+]
+summary = "Diminutive NG Divine Wrath Magical Beast Swarm (5d10 RHD, CR 4, LA —). Swarm 1d6 + Eternal Torpor affliction vs. evil (Fort DC 14, 1d6 Dex), Distraction (Fort DC 12), Retributive Aura (30-ft. spread reflects damage taken, Fort DC 14 half), immune to slashing/piercing."
+page = 188
+
+[[races]]
+id = "Bronze Locust Swarm"
+name = "Bronze Locust Swarm"
+branch_axis = "base"
+size = "F"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -9, DEX = 8, INT = -10, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "book_of_exalted_deeds", reason = "Natural armor" } } }, source = { source = "book_of_exalted_deeds", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Divine Fire (Su)" }, source = { source = "book_of_exalted_deeds", reason = "2d6 half-fire/half-divine every 1d4 rds" } },
+]
+summary = "Fine N Divine Wrath Construct Swarm (15d10 RHD, Con —, CR 17, LA —). Walk 20 ft., Fly 60 ft. (good). Swarm 3d6 (adamantine for DR), Divine Fire every 1d4 rounds (2d6 half fire / half divine), Distraction (Fort DC 17), Construct & Fine Swarm immunities."
+page = 188
+
+[[races]]
+id = "Deathraven Swarm"
+name = "Deathraven Swarm"
+branch_axis = "base"
+size = "T"
+speed_feet = 10
+creature_type = "Magical Beast"
+subtypes = ["Swarm"]
+ability_adjustments = { STR = -6, DEX = 8, CON = 4, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Touch of Death & Pluck Eyes" }, source = { source = "book_of_exalted_deeds", reason = "Deathraven swarm traits" } },
+]
+summary = "Tiny N Divine Wrath Magical Beast Swarm (18d10 RHD, CR 20, LA —). Walk 10 ft., Fly 120 ft. (perfect). Swarm 4d6 + Touch of Death (Fort DC 21 or die; Wish/Miracle only to restore) + Pluck Eyes (20% permanent blindness), Distraction (Fort DC 21), can grapple Medium or smaller foes."
+page = 189
+
+[[races]]
+id = "Sunfly Swarm"
+name = "Sunfly Swarm"
+branch_axis = "base"
+size = "D"
+speed_feet = 10
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Good", "Swarm"]
+ability_adjustments = { STR = -9, DEX = 8, INT = -4, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Sunburst 3/day & Sundance" }, source = { source = "book_of_exalted_deeds", reason = "Sunfly swarm traits" } },
+]
+summary = "Diminutive NG Outsider Swarm (9d8 RHD, CR 10, LA —). Walk 10 ft., Fly 60 ft. (perfect). Swarm 2d6 (good-aligned), Dazzling Distraction (dazzled + Fort DC 13 nauseated), Sunburst 3/day (CL 20th Sun domain, Ref DC 19), Sundance (Protection from Evil), immune to [Light] effects and weapon damage."
+page = 190
+
+# ------------------------------------------------------------------------------
+# Section 3: Exalted & Celestial Templates (4, pp. 158, 182–187)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Aleax"
+name = "Aleax"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+type_override = "Construct"
+subtypes = ["Extraplanar"]
+spell_resistance = "HD+10"
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Singular Enemy (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Immune to all harm/effects except from its singular target" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 10 & True Seeing" }, source = { source = "book_of_exalted_deeds", reason = "Aleax traits" } },
+]
+summary = "Acquired Construct (Extraplanar) template duplicating a singular target who earned divine wrath (CR +2, LA —). Immune to all attacks, spells, and effects from any creature other than its Singular Enemy; gains Fast Healing 10, SR (HD + 10), Smite 1/day, and continuous True Seeing."
+page = 158
+
+[[templates]]
+id = "Sacred Watcher"
+name = "Sacred Watcher"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 2
+ability_adjustments = { CHA = 4 }
+hit_die_override = "d12"
+type_override = "Deathless"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "book_of_exalted_deeds", reason = "Sacred Watcher deflection AC" } }, source = { source = "book_of_exalted_deeds", reason = "Sacred Watcher deflection AC" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Listen,Search,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "book_of_exalted_deeds", reason = "Sacred Watcher racial skill bonus" } } }, source = { source = "book_of_exalted_deeds", reason = "Sacred Watcher racial skill bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Manifestation, Positive Energy Touch 5/day, Ward & Rejuvenation (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Sacred Watcher traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4 (Ex)" }, source = { source = "book_of_exalted_deeds", reason = "Sacred Watcher trait" } },
+]
+summary = "Acquired Deathless (Incorporeal) template for good creatures sworn to protect a living ward (CR +2, LA +5). All HD become d12 (Con —), Fly 30 ft. (perfect), Cha +4, deflection AC = max(1, Cha mod), +8 racial Hide/Listen/Search/Spot, Turn Resistance +4, Manifestation, Positive Energy Touch 5/day (2d8+5), Ward (planar teleport/scry to ward), and Rejuvenation."
+page = 182
+
+[[templates]]
+id = "Saint"
+name = "Saint"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+ability_adjustments = { CON = 2, WIS = 2, CHA = 4 }
+type_override = "Outsider"
+subtypes = ["Native"]
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 4, max = 7 } } },
+  { value = "5/evil", condition = { hit_dice = { min = 8, max = 11 } } },
+  { value = "10/evil", condition = { hit_dice = { min = 12 } } },
+]
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(WIS,0)", bonus_type = "Insight", source = { source = "book_of_exalted_deeds", reason = "Saint Wis insight AC" } }, source = { source = "book_of_exalted_deeds", reason = "Saint Wis insight AC" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Holy Power (+2 Save DCs on All Spells/Special Attacks)" }, source = { source = "book_of_exalted_deeds", reason = "Saint special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Holy Touch (+1d6 Holy vs. Evil, +1d8 vs. Evil Outsiders/Undead)" }, source = { source = "book_of_exalted_deeds", reason = "Saint special attack" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing (HD/2, max 10), Protective Aura & Tongues" }, source = { source = "book_of_exalted_deeds", reason = "Saint qualities" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Acid, Cold, Electricity, and Petrification; Fire Resistance 10" }, source = { source = "book_of_exalted_deeds", reason = "Saint immunities" } },
+]
+summary = "Acquired Native Outsider template for living good non-outsider/non-elemental saints (Con +2, Wis +2, Cha +4; CR +2, LA +2). Gains Wis insight bonus to AC, Holy Power (+2 save DCs on all spells/SLAs/Su/Ex attacks), Holy Touch (+1d6/+1d8 holy melee & natural-attack backlash), Fast Healing floor(HD/2) (max 10), DR 5/magic (4-7 HD), 5/evil (8-11 HD), or 10/evil (12+ HD), immunity to acid/cold/electricity/petrification, fire resist 10, +4 Fort vs. poison, Protective Aura, Tongues, and at-will Bless, Guidance, Resistance, and Virtue."
+page = 184
+
+[[templates]]
+id = "Sanctified Creature"
+name = "Sanctified Creature"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+damage_reduction = [
+  { value = "5/evil", condition = { hit_dice = { min = 4, max = 11 } } },
+  { value = "10/evil", condition = { hit_dice = { min = 12 } } },
+]
+spell_resistance = "min(25,HD+5)"
+type_tags = ["Template", "Acquired"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Light Ray (Su)" }, source = { source = "book_of_exalted_deeds", reason = "60-ft. ray 1d6/2 HD (max 10d6) vs. evil" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Aura of Menace, Magic Circle against Evil & Tongues (Su)" }, source = { source = "book_of_exalted_deeds", reason = "Sanctified Creature qualities" } },
+]
+summary = "Acquired redemption template for formerly evil creatures other than Evil-subtyped outsiders (outsiders gain Good subtype and lose fiendish/demon/devil/yugoloth traits; loses prior Su/SLAs and Vile feats; CR +1, LA +2). Weapons count as good-aligned for DR; gains Light Ray (60-ft. ranged touch, 1d6/2 HD max 10d6 vs. evil), Aura of Menace (20 ft., Will DC 10 + 1/2 HD + Cha mod), constant Magic Circle against Evil and Tongues, acid/cold/electricity resist 5 (10 at 8+ HD), DR 5/evil (4-11 HD) or 10/evil (12+ HD), and SR min(25, HD + 5)."
+page = 186
+
+# ------------------------------------------------------------------------------
+# Section 4: Skylord Flying Mount Companion Progression (4, p. 72)
+# ------------------------------------------------------------------------------
+
+[[companion_mods]]
+id = "SkylordMount_1"
+companion_type = "Skylord Mount"
+master_variable = "SkylordLVL"
+master_level = 1
+hit_dice_bonus = 2
+abilities = ["Celestial Template", "Empathic Link", "Improved Natural Attacks", "Share Spells"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "4", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 72
+
+[[companion_mods]]
+id = "SkylordMount_4"
+companion_type = "Skylord Mount"
+master_variable = "SkylordLVL"
+master_level = 4
+hit_dice_bonus = 2
+abilities = ["Deadly Charge (+2d6)", "Improved Fly Speed (+10 ft.)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 72
+
+[[companion_mods]]
+id = "SkylordMount_7"
+companion_type = "Skylord Mount"
+master_variable = "SkylordLVL"
+master_level = 7
+hit_dice_bonus = 2
+abilities = ["Immunities (Hold, Paralysis, Sleep, Charm, Compulsion)", "Spell Resistance (Master Level + 5)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 72
+
+[[companion_mods]]
+id = "SkylordMount_10"
+companion_type = "Skylord Mount"
+master_variable = "SkylordLVL"
+master_level = 10
+hit_dice_bonus = 2
+abilities = ["Bonus Aerial Feat (Flyby Attack, Hover, Multiattack, or Wingover)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2", bonus_type = "NaturalArmor", stack_key = "stack" },
+  { target = "STAT.STR", formula = "1" },
+]
+page = 72

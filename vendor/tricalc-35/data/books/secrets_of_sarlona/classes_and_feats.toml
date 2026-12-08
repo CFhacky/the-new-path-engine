@@ -1,0 +1,470 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Secrets of Sarlona — Skills, Races, ACFs, Prestige Classes & Feats
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Races: Kalashtar, Inspired, and Empty Vessel (Chosen) are canonically
+#     owned by eberron_campaign_setting; Eneko (p. 108) is authored below, and
+#     Chosen/Empty Vessel regional Host-feat eligibility is wired on all Host
+#     and Dal Quor racial options.
+#   - Feats (3 reprints omitted): Altitude Adaptation and Cold Endurance are
+#     canonically owned by frostburn; Versatile Unarmed Strike is canonically
+#     owned by players_handbook_2; Monastic Training, Double Steel Strike,
+#     Flensing Strike, Knight Training, Serpent Strike, and Whirling Steel
+#     Strike are canonically owned by eberron_campaign_setting. All 26
+#     Secrets of Sarlona-exclusive feats (Table 2-2, pp. 115–119) are authored
+#     below.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Skills (1, p. 135)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Sentira)"
+name = "Craft (Sentira)"
+key_stat = "INT"
+trained_only = true
+armor_check = false
+type_tags = ["Intelligence", "Craft", "Psionic"]
+page = 135
+
+# ------------------------------------------------------------------------------
+# Section 2: Playable Sarlonan Race — Eneko (1, p. 108)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Eneko"
+name = "Eneko"
+size = "M"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 2, DEX = -2, CON = 2, CHA = -2 }
+favored_class = "Fighter"
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Powerful Build (Ex)" }, source = { source = "Secrets of Sarlona p.108", reason = "Eneko Powerful Build" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Resistance (+2 racial on saves vs. poison) (Ex)" }, source = { source = "Secrets of Sarlona p.108", reason = "Eneko Poison Resistance" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Bonus Feat: Martial Weapon Proficiency (Longbow)" }, source = { source = "Secrets of Sarlona p.108", reason = "Eneko archery heritage" } },
+]
+summary = "Medium Giant (LA +1; Syrkarn ogre/half-giant true-breeding kin). +2 Str, -2 Dex, +2 Con, -2 Cha; immune to humanoid-only effects (such as Charm Person); Powerful Build (treated as Large when advantageous for bull rush, grapple, overrun, trip, swallow whole/grab, and wielding Large weapons without penalty); Darkvision 60 ft. and Low-light vision; +2 racial bonus on saves against poison; Martial Weapon Proficiency (Longbow) as a bonus feat; Automatic Languages: Common, Giant. Favored Class: Fighter."
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 3: Alternative Class Features — Psionic Assassin (1, pp. 113–114)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "sos:variant:psionic_assassin"
+name = "Psionic Assassin"
+target_class = "Assassin"
+kind = "acf"
+replaces = ["Spells"]
+effects = [
+  { phase = "class", action = { action = "grant_special_ability", name = "Manifesting (Psionic Assassin)" }, source = { source = "Secrets of Sarlona p.113", reason = "Psionic Assassin ACF" } },
+]
+grants = [
+  { level = 1, name = "Psionic Manifesting (Int-Based)", summary = "Replaces Assassin arcane spellcasting with Intelligence-based psionic manifesting (ML = Assassin level; save DC 10 + power level + Int mod; PP/day and powers known follow Psion-equivalent progression across 1st–4th-level Psionic Assassin powers including Burst, Catfall, Chameleon, Control Light, Offensive Prescience, Animal Affinity, Clairvoyant Sense, Cloud Mind, Concealing Amorpha, Constrictor's Touch, Dream Lock, Psionic Knock, Psionic Levitate, Thought Shield, Danger Sense, Escape Detection, Evade Burst, Greater Concealing Amorpha, Psionic Darkvision, Touchsight, Aura Sight, Psionic Dimension Door, Psionic Freedom of Movement, Psionic Modify Memory, Steadfast Perception, and Trace Teleport)." },
+]
+summary = "Trades Assassin arcane spellcasting at 1st level for Intelligence-based psionic manifesting (ML = Assassin level) from the 1st–4th-level Psionic Assassin power list."
+page = 113
+
+# ------------------------------------------------------------------------------
+# Section 4: Prestige Classes (2, pp. 119–125)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Fist of Dal Quor"
+name = "Fist of Dal Quor"
+zh_name = "达·库尔之拳"
+description = "5-level Dal Quor martial-psionic prestige class for Chosen (Empty Vessels), Inspired, and Kalashtar channeling dreamspace strikes for Sudden Strike, weapon/unarmed Stunning Strike, Resilient Mind, and Resilient Soul."
+kind = "prestige"
+psionic = true
+hit_die = 10
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Heal",
+  "Jump",
+  "Knowledge (Psionics)",
+  "Knowledge (The Planes)",
+  "Ride",
+  "Survival",
+]
+page = 119
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "name", value = "Empty Vessel" }, { kind = "name", value = "Chosen" }, { kind = "name", value = "Inspired" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Psionic" }], excluded = [], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Sudden Strike +1d6", summary = "Deal +1d6 extra damage (+2d6 at 3rd, +3d6 at 5th) whenever target is denied its Dexterity bonus to AC (stacks with sneak attack and other sudden strike sources) (Ex)." },
+  { level = 1, name = "Stunning Strike 1/day", summary = "1/day per class level (declare before melee attack with an unarmed strike or any proficient melee weapon): struck foe must pass Fort DC 10 + class level + Cha mod or be stunned for 1 round (Su)." },
+  { level = 2, name = "Resilient Mind & Stunning Strike 2/day", summary = "Gain +2 bonus on saving throws against mind-affecting spells, powers, and abilities (Ex); Stunning Strike usable 2/day." },
+  { level = 3, name = "Sudden Strike +2d6 & Stunning Strike 3/day", summary = "Sudden Strike increases to +2d6; Stunning Strike usable 3/day." },
+  { level = 4, name = "Resilient Soul & Stunning Strike 4/day", summary = "Gain +2 bonus on saving throws against psionic powers and psi-like abilities (stacks with Resilient Mind for +4 vs. mind-affecting psionics) (Ex); Stunning Strike usable 4/day." },
+  { level = 5, name = "Sudden Strike +3d6 & Stunning Strike 5/day", summary = "Sudden Strike increases to +3d6; Stunning Strike usable 5/day." },
+]
+
+[[classes]]
+id = "Haztaratain"
+name = "Haztaratain"
+zh_name = "哈兹塔拉坦峰卫"
+description = "10-level Adaran Summit Sentinel ascetic monastic prestige class stacking with Monk for unarmed damage, AC, flurry of blows, and speed while mastering mountain endurance, Lightning Blow, Breatharian, Mountain Form (DR 2/—), Earth Glide, and Control Weather."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Autohypnosis",
+  "Balance",
+  "Climb",
+  "Concentration",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Move Silently",
+  "TYPE.Perform",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+page = 122
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 8 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 2 }, { name = "Survival", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Altitude Adaptation" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+  { special_ability = { prefixes = ["Flurry of Blows"], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Monk Abilities & Ki Strike (Magic)", summary = "Haztaratain levels stack with Monk levels for unarmed strike damage, AC bonus, Flurry of Blows, and unarmored speed bonus; unarmed strikes count as magic weapons for overcoming DR (or lawful if already possessing Ki Strike [Magic]) (Su)." },
+  { level = 2, name = "Energize & Endure Elements", summary = "Heal Wisdom bonus HP per hour of meditation/sleep under open sky or on natural earth/stone (up to 2x class level HP/day) (Su); continuous Endure Elements protection (Ex)." },
+  { level = 3, name = "Cliff Walker", summary = "Use Earth Walk (move across natural stone/earth walls and ceilings at full speed) for up to 1 minute per class level per day (nonconsecutive) (Su)." },
+  { level = 4, name = "Lightning Blow & Resistance to Electricity 5", summary = "Swift action: expend 1 daily Stunning Fist use to add +1d6 electricity damage to all unarmed strikes until end of turn (Su); gain Electricity Resistance 5 (Ex)." },
+  { level = 5, name = "Peak Leap", summary = "All Jump checks are treated as having a 20-ft. running start (Su)." },
+  { level = 6, name = "Breatharian", summary = "Sustain body through spiritual breathing alone, requiring neither food nor water (Ex)." },
+  { level = 7, name = "Mountain Form", summary = "Gain DR 2/— (stacks with similar class DR) and immunity to all poisons and diseases (Su)." },
+  { level = 8, name = "Resistance to Electricity 10", summary = "Electricity Resistance increases to 10 (Ex)." },
+  { level = 9, name = "Earth Glide", summary = "Pass through stone, dirt, or nonmetal earth as an earth elemental (leaving no tunnel or ripple) for up to 1 round per class level per day (Su)." },
+  { level = 10, name = "Control Weather 1/day", summary = "Use Control Weather (or Psionic Control Weather) 1/day at CL/ML equal to character level (Sp/Ps)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 5: Secrets of Sarlona Feats (26 SoS-Exclusive Feats, pp. 115–119)
+# ------------------------------------------------------------------------------
+
+# --- General & Monastic/Psionic Multiclas Feats (9) ---
+
+[[feats]]
+id = "Ascetic Psion"
+name = "Ascetic Psion"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Narrow Mind" }], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 1 }], count = 1 } },
+]
+summary = "Gain psionic focus as a standard action without provoking attacks of opportunity; Psion levels stack with Monk levels to determine unarmed strike damage and unarmored AC bonus."
+page = 115
+
+[[feats]]
+id = "Breath Control"
+name = "Breath Control"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Hold breath twice as long as normal (4 rounds per point of Constitution), and gain a +4 competence bonus on saves and checks involving breathing (suffocation, altitude sickness, smoke, and inhaled gas effects)."
+page = 115
+
+[[feats]]
+id = "Edgewalker Sentinel"
+name = "Edgewalker Sentinel"
+feat_types = ["General"]
+requirements = [
+  { any = [
+    { special_ability = { prefixes = ["Favored Enemy (Outsider"], min_count = 1 } },
+    { special_ability = { prefixes = ["Favored Enemy"], min_count = 1 } },
+  ] },
+]
+summary = "Requires Favored Enemy (any Outsider subtype): add Knowledge (The Planes) to your Ranger or Scout class skills, and gain +1 bonus on weapon damage rolls against one chosen preexisting Outsider favored enemy."
+page = 117
+
+[[feats]]
+id = "Hazing Strike"
+name = "Hazing Strike"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { stat = { stat = "WIS", min = 13 } },
+  { total_bab = { min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+summary = "Foes stunned by your Stunning Fist immediately lose all nonmagical altered mental states (combat focus, dreamtouched state, frenzy, psionic focus, rage) and cannot enter or regain them for 1 round after the stun ends."
+page = 117
+
+[[feats]]
+id = "Mountain Stance"
+name = "Mountain Stance"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Balance", is_type = false, min_ranks = 5 }, { name = "Concentration", is_type = false, min_ranks = 2 }], min_count = 2 } },
+]
+summary = "Gain +2 bonus on checks and rolls made to resist bull rush, disarm, grapple, overrun, and trip attempts against you."
+page = 118
+
+[[feats]]
+id = "Pole Master"
+name = "Pole Master"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Flurry of Blows"], min_count = 1 } },
+]
+summary = "Choose one hafted reach weapon (such as glaive, longspear, ranseur, or Talenta sharrash) in which you have proficiency and Weapon Focus: treat that weapon as a special monk weapon usable with Flurry of Blows."
+page = 118
+
+[[feats]]
+id = "Repel Outsiders"
+name = "Repel Outsiders"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Edgewalker Sentinel" }], excluded = [], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ranger", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Turn Outsiders within 60 ft. 3 + Cha mod times/day (as Turn Undead using Ranger level for turning check and 2d6 + Ranger level + Cha mod turning damage; cannot destroy outsiders)."
+page = 118
+
+[[feats]]
+id = "Stunning Master"
+name = "Stunning Master"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 15 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }], excluded = [], min_count = 2 } },
+]
+summary = "Deliver Stunning Fist attacks (and any feat/ability requiring Stunning Fist, such as Hazing Strike or Fiery Fist) through attacks made with special monk weapons as well as unarmed strikes."
+page = 119
+
+[[feats]]
+id = "Tashalatora"
+name = "Tashalatora"
+feat_types = ["General"]
+summary = "Levels in the psionic manifesting class selected for Monastic Training stack with your Monk levels (including 0 Monk levels if possessing Monastic Training) to determine your Monk AC bonus, Flurry of Blows attack progression, and Monk unarmed strike damage."
+page = 119
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 5 }, { name = "Autohypnosis", is_type = false, min_ranks = 5 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Monastic Training" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Tashalatora (Psionic Class Levels Stack with Monk AC, Flurry of Blows, and Unarmed Damage)" }, source = { source = "Secrets of Sarlona p.119", reason = "Tashalatora monastic psionic integration" } },
+  { phase = "feat", action = { action = "define_variable", name = "TashalatoraPsionicMonkStackingActive", expression = "1" }, source = { source = "sos_w9", rule_id = "35e:sos_w9:feat:tashalatora:tashalatorapsionicmonkstackingactive", reason = "Secrets of Sarlonna p. 119" } },
+]
+
+[[feats]]
+id = "Dream Scion"
+name = "Dream Scion"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 3 }, { name = "Knowledge (Psionics)", is_type = false, min_ranks = 3 }, { name = "Knowledge (The Planes)", is_type = false, min_ranks = 3 }], min_count = 3 } },
+]
+summary = "Full-round action 1/day (+1/day per 6 character levels): enter conscious dreamtouched state for 3 + new Wis mod rounds (swift-extendable with another daily use), gaining +2 insight to Int, Wis, and Cha (increasing spell/power save DCs without bonus slots/PP); also grants permanent immunity to hanbalani alta dreamshaping."
+page = 116
+
+[[feats]]
+id = "Dream of Contact"
+name = "Dream of Contact"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dream Scion" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Dreamtouched" }], excluded = [], min_count = 2 } },
+]
+summary = "1/day while sleeping or meditating (expending 1 daily dreamtouched use for the next day): touch a known creature's mind across any distance to communicate as the Dream spell."
+page = 115
+
+[[feats]]
+id = "Dream of Insight"
+name = "Dream of Insight"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dream Scion" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Dreamtouched" }], excluded = [], min_count = 2 } },
+]
+summary = "1/day while sleeping or meditating (expending 1 daily dreamtouched use for the next day): make any single Knowledge check (even untrained for DC > 10) with a +10 insight bonus."
+page = 116
+
+[[feats]]
+id = "Dream of Instinct"
+name = "Dream of Instinct"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dream Scion" }], excluded = [], min_count = 1 } },
+]
+summary = "Permanently extends dreamtouched state duration by +1 round; while dreamtouched, gain Low-light vision, Darkvision 60 ft., and Blindsense 10 ft., and may end the state early as a full-round action (provoking AoOs) to use Augury (CL/ML 1st)."
+page = 116
+
+[[feats]]
+id = "Dream of Perception"
+name = "Dream of Perception"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dream Scion" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Dreamtouched" }], excluded = [], min_count = 2 } },
+]
+summary = "Permanently extends dreamtouched state duration by +1 round; while dreamtouched, gain +1 insight on skill checks and Will saves, or end the state immediately for +5 insight on one skill check or Will save."
+page = 116
+
+[[feats]]
+id = "Dream of Strength"
+name = "Dream of Strength"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dream Scion" }], excluded = [], min_count = 1 } },
+]
+summary = "Permanently extends dreamtouched state duration by +1 round; while dreamtouched, gain +1 insight on weapon damage rolls and Fortitude saves, or end the state immediately for +5 insight on one damage roll or Fortitude save."
+page = 116
+
+[[feats]]
+id = "Dream of the Moment"
+name = "Dream of the Moment"
+feat_types = ["Dreamtouched"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dream Scion" }], excluded = [], min_count = 1 } },
+]
+summary = "Permanently extends dreamtouched state duration by +1 round; while dreamtouched, gain +1 insight on attack rolls and Reflex saves, or end the state immediately for +5 insight on one attack roll or Reflex save."
+page = 116
+
+# --- Host, Psionic, Racial & Tactical Feats (7) ---
+
+[[feats]]
+id = "Gestalt Might"
+name = "Gestalt Might"
+feat_types = ["Host", "Psionic"]
+requirements = [
+  { any = [
+    { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "name", value = "Empty Vessel" }, { kind = "name", value = "Chosen" }, { kind = "name", value = "Inspired" }], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Host" }], excluded = [], min_count = 1 } },
+  ] },
+]
+summary = "Swift action: expend your psionic focus to draw adrenaline from your indwelling quori/psionic entity, gaining +2 insight bonus to Strength and Dexterity for 1 round."
+page = 117
+
+[[feats]]
+id = "Insidious Terror"
+name = "Insidious Terror"
+feat_types = ["Host", "Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "name", value = "Empty Vessel" }, { kind = "name", value = "Chosen" }, { kind = "name", value = "Inspired" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quori Dread" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend psionic focus when manifesting a mind-affecting power against a target currently demoralized by your Quori Dread: increase the power's Will save DC by +1 (+3 if the power is a fear effect)."
+page = 117
+
+[[feats]]
+id = "Kalashtar Mindlink"
+name = "Kalashtar Mindlink"
+feat_types = ["Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }], min_count = 1 } },
+]
+summary = "Use your racial Mindlink psi-like ability 3/day (up from 1/day) at a manifester level equal to your full character level (instead of 1/2 HD)."
+page = 117
+
+[[feats]]
+id = "Mind Mask"
+name = "Mind Mask"
+feat_types = ["Psionic"]
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Mind Mask (+1 save vs. mind-affecting; masks personal alignment, magic & psionic auras)" }, source = { source = "Secrets of Sarlona p.118", reason = "Mind Mask" } },
+]
+summary = "Alignment-detection effects read you as Neutral, Detect Magic/Detect Psionics reveal your personal aura as nonmagical and nonpsionic, and you gain +1 bonus on saves against mind-affecting effects (all suppressible at will)."
+page = 118
+
+[[feats]]
+id = "Monk's Spade Mind Blade"
+name = "Monk's Spade Mind Blade"
+feat_types = ["Psionic"]
+requirements = [
+  { special_ability = { prefixes = ["Mind Blade"], min_count = 1 } },
+  { special_ability = { prefixes = ["Shape Mind Blade"], min_count = 1 } },
+]
+summary = "Add a sized Monk's Spade (treating you as proficient; usable as a double weapon splitting enhancement bonus -1 on each end, and as a special monk weapon if you have Monk levels) to your Shape Mind Blade forms."
+page = 118
+
+[[feats]]
+id = "Quori Dread"
+name = "Quori Dread"
+feat_types = ["Fighter", "Host", "Psionic", "Racial"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Kalashtar" }, { kind = "name", value = "Empty Vessel" }, { kind = "name", value = "Chosen" }, { kind = "name", value = "Inspired" }], min_count = 1 } },
+]
+summary = "Move action (no AoO): project nightmare whispers to demoralize one foe within 120 ft. via Intimidate, imposing -1 morale penalty on attack and damage rolls targeting you in addition to standard shaken penalties."
+page = 118
+
+[[feats]]
+id = "Psychic Warfare"
+name = "Psychic Warfare"
+feat_types = ["Host", "Tactical"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 6 }], min_count = 1 } },
+  { base_save = { save = "Will", min = 4 } },
+]
+summary = "Tactical feat (use 1 tactic/round): Active Defense (fight defensively/total defense for +2 bonus on Will saves vs. mind-affecting), Mental Onslaught (deal melee damage on consecutive rounds to penalize foe's Concentration/Will saves), and Press the Advantage (exploit a foe's failed Will save against a mind-affecting effect for +2 melee attack/damage next round)."
+page = 118
+
+# --- Sarlonan Weapon Style Feats (3) ---
+
+[[feats]]
+id = "Flying Tiger"
+name = "Flying Tiger"
+feat_types = ["Fighter", "Style"]
+requirements = [
+  { stat = { stat = "DEX", min = 15 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Hook Sword)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires EWP (Hook Sword), Weapon Focus (Hook Sword), and TWF (or Monk special weapon use): link or unlink two wielded hook swords as a free action during a full attack; while linked, attacks use the lower enhancement/damage of the pair as a 10-ft. reach weapon that still threatens and strikes adjacent foes."
+page = 117
+
+[[feats]]
+id = "Stone Breaker"
+name = "Stone Breaker"
+feat_types = ["Fighter", "Style"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Sunder" }, { kind = "name", value = "Power Attack" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } },
+]
+summary = "Requires Dex 15 (or Ranger TWF style), TWF, Improved Sunder, Power Attack, and Weapon Focus (any pick): when hitting the same foe with both dual-wielded picks in 1 round, rend as a swift action for 1 pick's base damage + 1.5x Str bonus."
+page = 119
+
+[[feats]]
+id = "Wind and Fire"
+name = "Wind and Fire"
+feat_types = ["Fighter", "Style"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus (Cutting Wheel)" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Requires EWP (Cutting Wheel), Weapon Focus (Cutting Wheel), and TWF (or Monk special weapon use): hitting the same living foe with both cutting wheels in 1 round inflicts a cumulative 1 HP/round bleeding wound (stopped by DC 15 Heal or >=1 HP magical/psionic healing)."
+page = 119

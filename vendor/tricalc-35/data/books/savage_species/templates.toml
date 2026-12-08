@@ -1,0 +1,368 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Savage Species (WotC, Feb 2003) — Chapter 8 & Appendix: Creature Templates
+# 18 Monster & Character Templates (pp. 115–142 & pp. 214–217).
+# Cross-Book Deduplication Notes:
+#   - Pure 3.5e reprints already in Libris Mortis (Ghost Brute, Mummified
+#     Creature), Fiend Folio (Symbiotic Creature), and Monster Manual II
+#     (Tauric Creature, Titanic Creature) are omitted here.
+#   - Savage Species's playable LA +2 Umbral Creature is included as
+#     `Umbral Creature (Savage Species)` (distinct from Libris Mortis's LA —
+#     non-playable revision).
+#   - Wight (Template), Wraith (Template), and Yuan-Ti caste templates are
+#     disambiguated from standalone Monster Manual creature races.
+# ==============================================================================
+
+[[templates]]
+id = "Anthropomorphic Animal"
+name = "Anthropomorphic Animal"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+ability_adjustments = { WIS = 2 }
+hit_die_override = "d8"
+type_override = "Monstrous Humanoid"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+type_tags = ["Template", "Inherited", "Anthropomorphic"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Bipedal Humanoid Anatomy (Monstrous Humanoid RHD per size [Small 1d8, Medium 2d8, Large 3d8], Int becomes 11, Wis +2, Cha +4 to base animal score, retains base natural armor, natural weapons, special attacks, and sensory qualities; speaks Common)" }, source = { source = "Savage Species p.214", reason = "Anthropomorphic Animal traits" } },
+]
+summary = "Inherited template transforming any non-dire Animal into a bipedal Monstrous Humanoid (Fine–Small become Small [1 RHD], Medium–Large become Medium [2 RHD], Huge–Colossal become Large [3 RHD]; Int 11, Wis +2, Cha +4 to base score, Darkvision 60 ft.). LA +0 to +5 by species (Table A-58)."
+page = 214
+
+[[templates]]
+id = "Feral Creature"
+name = "Feral Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { STR = 4, DEX = -2, CON = 2, INT = -4, WIS = 2 }
+hit_die_override = "d10"
+type_override = "Monstrous Humanoid"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Inherited", "Feral"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.115", reason = "Feral Creature hide" } } }, source = { source = "Savage Species p.115", reason = "Feral Creature natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "MOVEADD.Walk", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "Untyped", source = { source = "Savage Species p.115", reason = "Feral Creature stride" } } }, source = { source = "Savage Species p.115", reason = "Feral Creature speed" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "2 Claws (1d8 Medium / 2d6 Large) & HD-Scaled Feral Savagery (1–3 HD: Improved Grab, Fast Healing 2, Darkvision 60 ft.; 4–7 HD: Pounce, Fast Healing 3; 8–11 HD: Rake, Fast Healing 4, Darkvision 90 ft.; 12+ HD: Rend, Fast Healing 5, Darkvision 120 ft.)" }, source = { source = "Savage Species p.115", reason = "Feral Creature progression" } },
+]
+summary = "Inherited wild-reversion template for corporeal Humanoids or Monstrous Humanoids: becomes Monstrous Humanoid (d10 RHD), +10 ft. land speed, +6 natural armor, +4 Str, -2 Dex, +2 Con, -4 Int (min 2), +2 Wis, 2 claws (1d8 Medium), Fast Healing 2–5, Darkvision 60–120 ft., and Improved Grab / Pounce / Rake / Rend by HD. CR +1 to +4; LA +1."
+page = 115
+
+[[templates]]
+id = "Gelatinous Creature"
+name = "Gelatinous Creature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = -4, CON = 8, WIS = -6, CHA = -6 }
+hit_die_override = "d10"
+type_override = "Aberration"
+vision = ["Blindsight (60 ft.)"]
+type_tags = ["Template", "Acquired", "Ooze"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Mindless Protoplasm (Int —, loses spellcasting/SLAs; Blindsight 60 ft., Acid 1d6 on slam/engulf, Paralysis [Fort DC 10 + 1/2 HD + Con mod, 3d6 rounds], Engulf, Transparent, Immunity to electricity/polymorph/sleep/paralysis/stunning/critical hits)" }, source = { source = "Savage Species p.116", reason = "Gelatinous Creature traits" } },
+]
+summary = "Acquired ooze-hybrid template transforming corporeal creatures into mindless (Int —) Aberrations: -4 Dex, +8 Con, -6 Wis, -6 Cha, Blindsight 60 ft., +5 bonus HP/size, Acid, Paralysis, Engulf, Transparency, and ooze immunities. CR +1; LA —."
+page = 116
+
+[[templates]]
+id = "Incarnate Construct"
+name = "Incarnate Construct"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 0
+cr_adjustment = 0
+hit_die_override = "d8"
+type_override = "Humanoid"
+type_tags = ["Template", "Acquired", "IncarnateConstruct"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Living Flesh Awakening (Small/Medium Construct becomes Humanoid [d8 HD]; Large+ becomes Giant [d8 HD]; gains rolled/assigned Con and Int [4d6 drop lowest], loses Construct immunities/DR/SR/special attacks, retains size and physical build; reduces base creature Level Adjustment by 2, minimum +0)" }, source = { source = "Savage Species p.120", reason = "Incarnate Construct traits" } },
+]
+summary = "Acquired template bestowed by the incarnate construct spell upon humanoid-shaped Constructs: transforms Small/Medium constructs into living Humanoids and Large+ into Giants (d8 RHD, true Con and Int scores, natural armor capped at +3/+9 by size), stripping construct immunities/special attacks and reducing base LA by 2 (minimum +0)."
+page = 120
+
+[[templates]]
+id = "Insectile Creature"
+name = "Insectile Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { DEX = 4, WIS = 2 }
+type_override = "Aberration"
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+type_tags = ["Template", "Inherited", "Insectile"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.121", reason = "Insectile chitin" } } }, source = { source = "Savage Species p.121", reason = "Insectile natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.121", reason = "Compound eyes" } } }, source = { source = "Savage Species p.121", reason = "Insectile Spot bonus" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Six Arms (4 extra arms enabling Multiweapon Fighting; no extra natural attacks), Climb Speed = Land Speed (+8 Climb) & Wide Vision (compound eyes grant +4 Spot and prevent flanking)" }, source = { source = "Savage Species p.121", reason = "Insectile traits" } },
+]
+summary = "Inherited chitinous template for Giants, Humanoids, or Monstrous Humanoids: becomes Aberration, +4 Dex, +2 Wis, +2 natural armor, Climb speed equal to base land speed, Darkvision 60 ft., Tremorsense 60 ft., 4 extra arms (6 total), and Wide Vision (+4 Spot, cannot be flanked). CR +1; LA +2."
+page = 121
+
+[[templates]]
+id = "Monstrous Beast"
+name = "Monstrous Beast"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+hit_die_override = "d10"
+type_override = "Magical Beast"
+vision = ["Darkvision (60 ft.)", "Low-Light Vision"]
+type_tags = ["Template", "Inherited", "MagicalBeast"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Mythic Chimeric Mutation (Animal or Vermin becomes Magical Beast [d10 HD, full BAB]; gains 1 chosen Special Attack [Breath Weapon, Poison, Petrifying Gaze, Charm, or Energy Touch] and 1 chosen Special Quality [Blindsight, Cold/Fire Immunity, DR 5/magic, SR, or Telepathy])" }, source = { source = "Savage Species p.122", reason = "Monstrous Beast customization" } },
+]
+summary = "Inherited template elevating any Animal or Vermin into a Magical Beast (d10 RHD, Darkvision 60 ft., Low-Light Vision) customized with supernatural/extraordinary special attacks (breath weapon, gaze, poison) and special qualities (DR, energy immunity, SR, telepathy). CR +1 to +3; LA +2."
+page = 122
+
+[[templates]]
+id = "Multiheaded Creature"
+name = "Multiheaded Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+ability_adjustments = { CON = 2 }
+vision = ["Darkvision (90 ft.)"]
+type_tags = ["Template", "Inherited", "Multiheaded"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.124", reason = "Multiheaded neck mass" } } }, source = { source = "Savage Species p.124", reason = "Multiheaded natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.124", reason = "Extra head senses" } } }, source = { source = "Savage Species p.124", reason = "Multiheaded skill bonuses" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "combat reflexes" }, ignore_prerequisites = true }, source = { source = "Savage Species p.125", reason = "Multiheaded bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved initiative" }, ignore_prerequisites = true }, source = { source = "Savage Species p.125", reason = "Multiheaded bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Additional Heads (+2 RHD, +2 Con, +1 natural armor, +2 Listen/Search/Spot, and +1 bite/gore/breath attack per extra head; bonus Combat Reflexes, Improved Initiative & Superior Two-Weapon/Multiweapon Fighting; Lear/Pyro/Cryo variants add +1 LA)" }, source = { source = "Savage Species p.124", reason = "Multiheaded traits" } },
+]
+summary = "Inherited template adding 1 or more extra heads to any corporeal creature with a discernible head: per extra head gains +2 RHD, +2 Con, +1 natural armor, +2 Listen/Search/Spot, extra bite/gore attack, Darkvision 90 ft., and bonus Combat Reflexes, Improved Initiative & Superior Two-Weapon Fighting. CR +2 (1 extra head); LA +2 (+3 for 2–3 extra heads, +4 for 4–6; +1 LA for Lear/Cryo/Pyro)."
+page = 124
+
+[[templates]]
+id = "Reptilian Creature"
+name = "Reptilian Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { STR = 2, CON = 2, WIS = 2 }
+subtypes = ["Reptilian"]
+vision = ["Darkvision (60 ft.)", "Low-Light Vision", "Scent"]
+type_tags = ["Template", "Inherited", "Reptilian"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.128", reason = "Reptilian scales" } } }, source = { source = "Savage Species p.128", reason = "Reptilian natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Balance,Jump,Swim", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.128", reason = "Reptilian agility" } } }, source = { source = "Savage Species p.128", reason = "Reptilian skill bonuses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "2 Claws (1d4 Medium) & Bite (1d4 Medium) or Tail Slap (Large+), Reptilian Subtype & Cold-Blooded Torpor (-4 Dex in severe cold)" }, source = { source = "Savage Species p.128", reason = "Reptilian traits" } },
+]
+summary = "Inherited scaled template for Giants, Humanoids, or Monstrous Humanoids: adds Reptilian subtype, +2 Str, +2 Con, +2 Wis, +2 natural armor, Darkvision 60 ft., Low-Light Vision, Scent, 2 claws & bite, and +4 racial Balance, Jump, and Swim. CR +1; LA +2."
+page = 128
+
+[[templates]]
+id = "Spectral Creature"
+name = "Spectral Creature"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 7
+cr_adjustment = 3
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead", "Incorporeal"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Hide,Intimidate,Listen,Search,Spot", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.129", reason = "Spectral senses" } } }, source = { source = "Savage Species p.129", reason = "Spectral skill bonuses" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Incorporeal Flight (Fly 80 ft. good), Energy Drain Touch (Su: 2 negative levels per hit, Will DC 10 + 1/2 HD + Cha mod), Create Spawn (spectres), Turn Resistance +2, Unnatural Aura (30 ft.) & Sunlight Powerlessness" }, source = { source = "Savage Species p.129", reason = "Spectral Creature traits" } },
+]
+summary = "Acquired spectre-template transforming any Aberration, Animal, Dragon, Fey, Giant, Humanoid, Magical Beast, or Monstrous Humanoid into an Incorporeal Undead (d12 HD, Con —): +6 Dex, +4 Int, +4 Wis, +4 Cha, Fly 80 ft. (good), deflection AC = Cha mod, Energy Drain (2 negative levels), Create Spawn, Turn Resistance +2, +8 Hide/Intimidate/Listen/Search/Spot, and Sunlight Powerlessness. CR +3; LA +7."
+page = 129
+
+[[templates]]
+id = "Umbral Creature (Savage Species)"
+name = "Umbral Creature"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 2
+ability_adjustments = { DEX = 4, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead", "Incorporeal"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Incorporeal Shadow Form (Fly 40 ft. good), Strength Damage Touch (Su: 1d6 Str damage Medium; 0 Str slays and spawns umbral creature), Create Spawn & Turn Resistance +2" }, source = { source = "Savage Species p.134", reason = "Umbral Creature traits" } },
+]
+summary = "Savage Species playable shadow-undead template for corporeal creatures with Cha >= 8: becomes Incorporeal Undead (d12 HD, Con —), +4 Dex, +2 Cha, Fly 40 ft. (good), deflection AC = max(Cha, +1), Strength-damaging incorporeal touch, Create Spawn, and Turn Resistance +2. CR +2; LA +2."
+page = 134
+
+[[templates]]
+id = "Wight (Template)"
+name = "Wight"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { STR = 2, DEX = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.136", reason = "Wight desiccated flesh" } } }, source = { source = "Savage Species p.136", reason = "Wight natural armor" } },
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Savage Species p.136", reason = "Wight silent stalk" } } }, source = { source = "Savage Species p.136", reason = "Wight Move Silently bonus" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind-fight" }, ignore_prerequisites = true }, source = { source = "Savage Species p.136", reason = "Wight bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Slam Attack (1d4 Medium) with Energy Drain (Su: 1 negative level per hit) & Create Spawn (Su: slain humanoids rise as enslaved wights in 1d4 rounds)" }, source = { source = "Savage Species p.136", reason = "Wight traits" } },
+]
+summary = "Acquired corporeal Undead template for Humanoids, Fey, Giants, or Monstrous Humanoids: d12 HD (Con —), +2 Str, +2 Dex, +2 Wis, +4 Cha, +4 natural armor, +8 Move Silently, bonus Blind-Fight feat, slam with Energy Drain (1 negative level), and Create Spawn. CR +2; LA +4."
+page = 136
+
+[[templates]]
+id = "Winged Creature"
+name = "Winged Creature"
+kind = "inherited"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { DEX = 4, WIS = 2 }
+type_tags = ["Template", "Inherited", "Winged"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Natural Wings (Animal/Vermin becomes Magical Beast; Humanoid/Giant becomes Monstrous Humanoid; gains Fly speed = base land speed + 20 ft. with maneuverability scaled by total Dexterity [<=11 clumsy, 12–13 poor, 14–15 average, 16–17 good, 18+ perfect])" }, source = { source = "Savage Species p.137", reason = "Winged Creature flight" } },
+]
+summary = "Inherited template granting feathered, batlike, or membranous wings to any corporeal Giant, Humanoid, Monstrous Humanoid, Animal, or Vermin: +4 Dex, +2 Wis, Fly speed equal to base land speed + 20 ft. with Dexterity-scaled maneuverability (up to perfect at Dex 17+). CR +1; LA +2."
+page = 137
+
+[[templates]]
+id = "Wraith (Template)"
+name = "Wraith"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 7
+cr_adjustment = 3
+ability_adjustments = { DEX = 6, INT = 4, WIS = 4, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Incorporeal"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Undead", "Incorporeal"]
+effects = [
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "alertness" }, ignore_prerequisites = true }, source = { source = "Savage Species p.138", reason = "Wraith bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "blind-fight" }, ignore_prerequisites = true }, source = { source = "Savage Species p.138", reason = "Wraith bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "combat reflexes" }, ignore_prerequisites = true }, source = { source = "Savage Species p.138", reason = "Wraith bonus feat" } },
+  { phase = "template", action = { action = "grant", entity = { ruleset = "dnd35", source = "phb", entity_type = "feat", key = "improved initiative" }, ignore_prerequisites = true }, source = { source = "Savage Species p.138", reason = "Wraith bonus feat" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Incorporeal Flight (Fly 60 ft. good), Constitution Drain Touch (Su: 1d4 hp + 1d6 Con permanent drain, Fort DC 10 + 1/2 HD + Cha mod), Create Spawn, Turn Resistance +2, Unnatural Aura (30 ft.) & Daylight Powerlessness" }, source = { source = "Savage Species p.138", reason = "Wraith traits" } },
+]
+summary = "Acquired Incorporeal Undead template: d12 HD (Con —), +6 Dex, +4 Int, +4 Wis, +4 Cha, Fly 60 ft. (good), deflection AC = Cha mod, incorporeal touch dealing 1d4 + 1d6 Constitution drain, Create Spawn, Turn Resistance +2, 4 bonus feats, and Daylight Powerlessness. CR +3; LA +7."
+page = 138
+
+[[templates]]
+id = "Tainted One"
+name = "Tainted One"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { CON = 2 }
+subtypes = ["Reptilian"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "YuanTi"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Serpent Venom Blood (Immunity to yuan-ti/snake poison, +2 saves vs. other poisons, Poison Bite or Kiss 1d6 Con/1d6 Con, Psionics: detect poison at will, polymorph into viper 1/day, SR = 12 + HD)" }, source = { source = "Savage Species p.140", reason = "Tainted One traits" } },
+]
+summary = "Acquired yuan-ti ritual template corrupting any Humanoid into a loyal serpent-blooded infiltrator: adds Reptilian subtype, +2 Con, Poison Bite/Kiss (1d6 Con/1d6 Con), Immunity to snake/yuan-ti venom, SR = 12 + HD, and viper polymorph 1/day. CR +1; LA +1."
+page = 140
+
+[[templates]]
+id = "Broodguard"
+name = "Broodguard"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 1
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, CON = 2, INT = -4, WIS = 4, CHA = -4 }
+subtypes = ["Reptilian"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "YuanTi"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.141", reason = "Broodguard scales" } } }, source = { source = "Savage Species p.141", reason = "Broodguard natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Histachii Savagery (2 Claws 1d4 & Bite 1d4, Berserk Rage [+4 Str, -2 AC, immune to charm/hold], Scent & Immunity to yuan-ti venom)" }, source = { source = "Savage Species p.141", reason = "Broodguard traits" } },
+]
+summary = "Acquired histachii ritual template warping a Humanoid into a feral scaly guardian: Reptilian subtype, +2 Dex, +2 Con, -4 Int, +4 Wis, -4 Cha, +1 natural armor, 2 claws & bite, Scent, Immunity to yuan-ti poison, and Fearless Berserk Rage. CR +1; LA +1."
+page = 141
+
+[[templates]]
+id = "Yuan-Ti Pureblood (Template)"
+name = "Yuan-Ti Pureblood"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 2
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, INT = 2, CHA = 2 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Reptilian"]
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "YuanTi"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.140", reason = "Pureblood scales" } } }, source = { source = "Savage Species p.140", reason = "Pureblood natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Pureblood Psionics & Spell Resistance (SR = 10 + HD; SLAs: animal trance, cause fear, charm person, darkness, entangle, neutralize poison, suggestion; bonus Alertness & Blind-Fight feats)" }, source = { source = "Savage Species p.140", reason = "Yuan-Ti Pureblood traits" } },
+]
+summary = "Acquired Yuan-ti caste template transforming a Humanoid into a Monstrous Humanoid (Reptilian) Pureblood: +2 Dex, +2 Int, +2 Cha, +1 natural armor, Darkvision 60 ft., bonus Alertness & Blind-Fight, SR 10 + HD, and Yuan-ti Pureblood SLAs. CR +1; LA +2."
+page = 140
+
+[[templates]]
+id = "Yuan-Ti Halfblood (Template)"
+name = "Yuan-Ti Halfblood"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 5
+cr_adjustment = 3
+ability_adjustments = { STR = 4, DEX = 2, CON = 2, INT = 8, WIS = 6, CHA = 6 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Reptilian"]
+vision = ["Darkvision (60 ft.)", "Scent"]
+type_tags = ["Template", "Acquired", "YuanTi"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.140", reason = "Halfblood coils" } } }, source = { source = "Savage Species p.140", reason = "Halfblood natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Serpentine Hybrid Anatomy (Poison Bite 1d6 Con/1d6 Con or Snake-Tail Constrict 1d6, Chameleon Power +10 Hide, Produce Acid, SR = 12 + HD & Halfblood SLAs)" }, source = { source = "Savage Species p.140", reason = "Yuan-Ti Halfblood traits" } },
+]
+summary = "Acquired Yuan-ti caste template transforming a Humanoid into a Monstrous Humanoid (Reptilian) Halfblood: +4 Str, +2 Dex, +2 Con, +8 Int, +6 Wis, +6 Cha, +4 natural armor, Poison Bite / Constrict, Produce Acid, Chameleon, SR 12 + HD, and Halfblood SLAs. CR +3; LA +5."
+page = 140
+
+[[templates]]
+id = "Yuan-Ti Abomination (Template)"
+name = "Yuan-Ti Abomination"
+kind = "acquired"
+playable = true
+playability = "playable"
+level_adjustment = 7
+cr_adjustment = 5
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 10, WIS = 10, CHA = 8 }
+type_override = "Monstrous Humanoid"
+subtypes = ["Reptilian"]
+vision = ["Darkvision (60 ft.)", "Scent"]
+type_tags = ["Template", "Acquired", "YuanTi"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Savage Species p.140", reason = "Abomination scales" } } }, source = { source = "Savage Species p.140", reason = "Abomination natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Large Serpent-Lord Body (Size increases to Large, Climb 20 ft. / Swim 20 ft., Bite 2d6 + Poison 1d6 Con/1d6 Con, Improved Grab & Constrict 1d6+6, Produce Acid 3d6, Aversion, Baleful Polymorph, SR = 14 + HD)" }, source = { source = "Savage Species p.140", reason = "Yuan-Ti Abomination traits" } },
+]
+summary = "Acquired apex Yuan-ti caste template transforming a Humanoid into a Large Monstrous Humanoid (Reptilian) Abomination: +8 Str, +2 Dex, +6 Con, +10 Int, +10 Wis, +8 Cha, +10 natural armor, Poison Bite, Constrict, Produce Acid, Aversion, Baleful Polymorph, and SR 14 + HD. CR +5; LA +7."
+page = 140

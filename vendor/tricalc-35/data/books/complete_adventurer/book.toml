@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "complete_adventurer"
+title = "Complete Adventurer"
+zh_title = "完整冒险者"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2005-08"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/complete_adventurer/_complete_adventurer.pcc"
+includes = [
+  "classes_base.toml",
+  "classes_prestige.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment.toml",
+]

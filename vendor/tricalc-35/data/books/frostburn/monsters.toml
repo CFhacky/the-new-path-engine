@@ -1,0 +1,764 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Frostburn — Chapter 6: Monsters & Templates of the Frostfell (pp. 114–167)
+#
+# Cross-Book Canonical Deduplication Note:
+#   - Frost Folk is authored in frostburn/races_and_classes.toml (4 RHD, LA +1).
+#   - Frost Worm, Giant (Frost), Remorhaz, and Winter Wolf are omitted here
+#     because they are canonically defined in mm (Monster Manual 3.5e).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Frostfell Monsters (33, pp. 115–164)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Branta"
+name = "Branta"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "cohort_only"
+racial_hd = 4
+racial_hit_die = 10
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.115", reason = "Branta natural armor" } } }, source = { source = "Frostburn p.115", reason = "Branta natural armor" } },
+]
+summary = "Large Magical Beast (Cold) (CR 3; Space/Reach 10 ft./5 ft.; LA +2 cohort). Antlered tundra steed moving across snow and ice without penalty; gore (1d8+4 + 1d4 cold) and 2 hooves (1d6+2 + 1d4 cold), Cold subtype, Scent."
+page = 115
+
+[[races]]
+id = "Chilblain"
+name = "Chilblain"
+size = "H"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 18, DEX = 2, CON = 12, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.116", reason = "Chilblain natural armor" } } }, source = { source = "Frostburn p.116", reason = "Chilblain natural armor" } },
+]
+summary = "Huge Magical Beast (Cold) (CR 11; burrow 20 ft. ice/snow; Space/Reach 15 ft./10 ft.). Apex glacier predator with 30-ft. Heat Drain aura (2d6 cold/round + fatigue), Improved Grab, Swallow Whole, and Cold subtype."
+page = 116
+
+[[races]]
+id = "Domovoi"
+name = "Domovoi"
+size = "S"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = 2, WIS = 2, CHA = 6 }
+vision = ["Low-light"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 6
+level_adjustment = 2
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.118", reason = "Domovoi natural armor" } } }, source = { source = "Frostburn p.118", reason = "Domovoi natural armor" } },
+]
+summary = "Small Fey (Cold) (CR 2; 2d6 RHD + LA +2). Soot-covered Frostfell hearth-spirit with Immunity to Cold AND Fire (no fire vulnerability despite Cold subtype), DR 5/cold iron, and SLAs (at will: Invisibility, Open/Close, Prestidigitation, Produce Flame, Pyrotechnics). Favored Class: Rogue."
+page = 118
+
+[[races]]
+id = "Elemental Weird (Ice)"
+name = "Ice Weird"
+size = "L"
+speed_feet = 0
+creature_type = "Elemental"
+subtypes = ["Cold", "Extraplanar", "Water"]
+ability_adjustments = { STR = 4, DEX = 8, CON = 10, INT = 12, WIS = 14, CHA = 14 }
+vision = ["Blindsight (60 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["10/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.119", reason = "Ice Weird natural armor" } } }, source = { source = "Frostburn p.119", reason = "Ice Weird natural armor" } },
+]
+summary = "Large Elemental (Cold, Extraplanar, Water) (CR 12; swim 60 ft. in ice pool). Casts divination and cold spells as an 18th-level Sorcerer; Prescience (free-action divination + Cha insight bonus to AC/saves), Regeneration 10, Command Ice Elementals, DR 10/-, SR 24."
+page = 119
+
+[[races]]
+id = "Entombed"
+name = "Entombed"
+size = "L"
+speed_feet = 20
+creature_type = "Undead"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 16, DEX = -2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+damage_reduction = ["10/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.128", reason = "Entombed ice shell" } } }, source = { source = "Frostburn p.128", reason = "Entombed ice shell" } },
+]
+summary = "Large Undead (Cold) (CR 10; burrow 30 ft. through snow/ice). Glacier-encased corpse with 2 slams (2d6+8 + 2d6 cold), Improved Grab, Entomb (pulls grappled victim beneath ice to suffocate and freeze into a new Entombed), Ice Glide, Turn Resistance +4, DR 10/bludgeoning and magic."
+page = 128
+
+[[races]]
+id = "Frost Giant Spiritspeaker"
+name = "Frost Giant Spiritspeaker"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 14, DEX = 2, CON = 10, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Low-light"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 14
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.132", reason = "Frost Giant Spiritspeaker natural armor" } } }, source = { source = "Frostburn p.132", reason = "Frost Giant Spiritspeaker natural armor" } },
+]
+summary = "Large Giant (Cold) (CR 11; 14d8 RHD + LA +5). Mystic frost giant casting spells as a 6th-level Sorcerer (specializing in Cold, Divination, and Enchantment), with Rock Throwing/Catching, +9 natural armor, Cold subtype, and Spirit Sight. Favored Class: Sorcerer."
+page = 132
+
+[[races]]
+id = "Frost Giant Tundra Scout"
+name = "Frost Giant Tundra Scout"
+size = "L"
+speed_feet = 50
+creature_type = "Giant"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 8, WIS = 4 }
+vision = ["Low-light"]
+favored_class = "Ranger"
+playability = "playable"
+racial_hd = 14
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.133", reason = "Frost Giant Tundra Scout natural armor" } } }, source = { source = "Frostburn p.133", reason = "Frost Giant Tundra Scout natural armor" } },
+]
+summary = "Large Giant (Cold) (CR 9; speed 50 ft.; 14d8 RHD + LA +4). Lean, swift frost giant tracker with Track, Snowrunner movement, +8 racial Hide in snow, Rock Throwing/Catching, and Cold subtype. Favored Class: Ranger."
+page = 133
+
+[[races]]
+id = "Snow Goblin"
+name = "Snow Goblin"
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { DEX = 2, INT = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.134", reason = "Snow Goblin climb speed" } } }, source = { source = "Frostburn p.134", reason = "Snow Goblin climb speed" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.134", reason = "Snow Goblin two-throated bark" } } }, source = { source = "Frostburn p.134", reason = "Snow Goblin two-throated bark" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.134", reason = "Snow Goblin stealth" } } }, source = { source = "Frostburn p.134", reason = "Snow Goblin stealth" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Ride", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Frostburn p.134", reason = "Snow Goblin rider" } } }, source = { source = "Frostburn p.134", reason = "Snow Goblin rider" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Cold-Tolerant" }, source = { source = "Frostburn p.134", reason = "Snow Goblin Cold-Tolerant" } },
+]
+summary = "Small Humanoid (Goblinoid); +2 Dex, -2 Int, -2 Cha; speed 30 ft., climb 20 ft.; Darkvision 60 ft.; LA +1. White-furred alpine goblinoid with Cold-Tolerant, Light Sensitivity, two-throated bark (+4 Intimidate, +4 Move Silently, +4 Ride, +8 Climb). Favored Class: Barbarian."
+page = 134
+
+[[races]]
+id = "Ice Golem"
+name = "Ice Golem"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 12, DEX = -2, CHA = -9 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 10
+damage_reduction = ["5/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.135", reason = "Ice Golem natural armor" } } }, source = { source = "Frostburn p.135", reason = "Ice Golem natural armor" } },
+]
+summary = "Large Construct (Cold) (CR 9; Space/Reach 10 ft./10 ft.). 2 slams (2d6+6 + 1d6 cold), Ice Breath (20-ft. cone 3d6 cold every 1d4 rounds), Immunity to Magic (cold spells heal 1 HP per 3 damage; fire slows), Icy Destruction (shatters at 0 HP for 3d6 slashing + 2d6 cold in 20 ft.), DR 5/adamantine."
+page = 135
+
+[[races]]
+id = "Ice Toad"
+name = "Ice Toad"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = -4, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.138", reason = "Ice Toad natural armor" } } }, source = { source = "Frostburn p.138", reason = "Ice Toad natural armor" } },
+]
+summary = "Large Magical Beast (Cold) (CR 3; swim 30 ft.). Intelligent Aquan-speaking amphibious predator with Bite (2d6+7) and Cold Aura (Su: 10-ft. spread deals 1d6 cold damage each round, Fortitude DC 15 negates)."
+page = 138
+
+[[races]]
+id = "Icegaunt"
+name = "Icegaunt"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 8, DEX = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.139", reason = "Icegaunt natural armor" } } }, source = { source = "Frostburn p.139", reason = "Icegaunt natural armor" } },
+]
+summary = "Medium Undead (Cold) (CR 6). Skeletal glacier revenant whose Destructive Strike ignores hardness of wood, stone, ice, and metal when sundering or breaking barriers; 2 claws deal 1d6+4 + 1d6 cold + 1 Str damage, DR 5/bludgeoning."
+page = 139
+
+[[races]]
+id = "Malasynep"
+name = "Malasynep"
+size = "L"
+speed_feet = 20
+creature_type = "Aberration"
+subtypes = ["Aquatic", "Cold"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 8, INT = 8, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.140", reason = "Malasynep natural armor" } } }, source = { source = "Frostburn p.140", reason = "Malasynep natural armor" } },
+]
+summary = "Large Aberration (Aquatic, Cold) (CR 8; swim 40 ft., Amphibious). Crystalline-brained subglacial mastermind with Mind Shard Gaze (30 ft. deals 1d4 Int/Wis damage or confusion), Ice Mind (+4 vs. mind-affecting + backlash cold), Tentacles, SR 19, and Cold/Enchantment SLAs."
+page = 140
+
+[[races]]
+id = "Marzanna"
+name = "Marzanna"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.142", reason = "Marzanna natural armor" } } }, source = { source = "Frostburn p.142", reason = "Marzanna natural armor" } },
+]
+summary = "Medium Monstrous Humanoid (Cold) (CR 7; Winter Hag). Blizzard Sight (sees unobstructed through snow/whiteouts), Wintry Evil Eye (30 ft. inflicts Hypothermia/Frostburn), 2 claws + rend, SR 18, Cold/Illusion SLAs, and Hag Covey membership."
+page = 142
+
+[[races]]
+id = "Glyptodon"
+name = "Glyptodon"
+size = "L"
+speed_feet = 20
+creature_type = "Animal"
+ability_adjustments = { STR = 10, DEX = -2, CON = 8, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.143", reason = "Glyptodon carapace" } } }, source = { source = "Frostburn p.143", reason = "Glyptodon carapace" } },
+]
+summary = "Large Animal (CR 4; Megafauna). Prehistoric giant armadillo protected by a domed +9 natural armor shell (can withdraw into shell for +4 cover AC), wielding a spiked tail club (2d6+7) with Cold Endurance and Scent."
+page = 143
+
+[[races]]
+id = "Megaloceros"
+name = "Megaloceros"
+size = "L"
+speed_feet = 50
+creature_type = "Animal"
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.144", reason = "Megaloceros natural armor" } } }, source = { source = "Frostburn p.144", reason = "Megaloceros natural armor" } },
+]
+summary = "Large Animal (CR 3; Megafauna; speed 50 ft.). Prehistoric giant Irish elk and favored mount of Knights of the Iron Glacier; 12-ft.-span antlers deal 2d6+6 gore (double on a Powerful Charge) plus 2 hooves, Cold Endurance, and Scent."
+page = 144
+
+[[races]]
+id = "Smilodon"
+name = "Smilodon"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 12, DEX = 4, CON = 6, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.144", reason = "Smilodon natural armor" } } }, source = { source = "Frostburn p.144", reason = "Smilodon natural armor" } },
+]
+summary = "Large Animal (CR 5; Megafauna; Saber-Toothed Tiger). Ambush hunter with Pounce, Improved Grab, Rake (1d6+3), Augmented Critical saber-fang bite (2d6+6, 19–20/x3), Cold Endurance, and Scent."
+page = 144
+
+[[races]]
+id = "Woolly Mammoth"
+name = "Woolly Mammoth"
+size = "H"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 22, DEX = 0, CON = 12, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.145", reason = "Woolly Mammoth natural armor" } } }, source = { source = "Frostburn p.145", reason = "Woolly Mammoth natural armor" } },
+]
+summary = "Huge Animal (CR 9; Megafauna; Space/Reach 15 ft./10 ft.). Shaggy tundra behemoth with curved tusks (gore 2d8+16), trunk slam (2d6+11), 2 stamps (2d6+5), Trample (2d8+16, Reflex DC 28 half), Cold Endurance, and Scent."
+page = 145
+
+[[races]]
+id = "Zeuglodon"
+name = "Zeuglodon"
+size = "G"
+speed_feet = 0
+creature_type = "Animal"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 26, DEX = 2, CON = 14, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Blindsight (120 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.145", reason = "Zeuglodon natural armor" } } }, source = { source = "Frostburn p.145", reason = "Zeuglodon natural armor" } },
+]
+summary = "Gargantuan Animal (CR 11; Megafauna; swim 60 ft.; Space/Reach 20 ft./15 ft.). Serpentine prehistoric toothed whale with Bite (4d6+13), Tail Slap (2d8+6), Hold Breath, Cold Endurance, and Blindsight 120 ft."
+page = 145
+
+[[races]]
+id = "Midgard Dwarf"
+name = "Midgard Dwarf"
+size = "S"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Dwarf", "Extraplanar"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 8, INT = 8, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.146", reason = "Midgard Dwarf natural armor" } } }, source = { source = "Frostburn p.146", reason = "Midgard Dwarf natural armor" } },
+]
+summary = "Small Outsider (Dwarf, Extraplanar) (CR 5). Legendary Nidavellir master smith possessing Craft Magic Arms and Armor, Craft Wondrous Item, and Forge Ring as virtual capabilities able to emulate any prerequisite spell; Change Shape (badger, wolf, wolverine), Invisibility at will, Curse of Greed, SR 19, DR 10/magic."
+page = 146
+
+[[races]]
+id = "White Pudding"
+name = "White Pudding"
+size = "H"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 16, DEX = -6, CON = 12, WIS = -9, CHA = -9 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+summary = "Huge Ooze (Cold) (CR 7; climb 20 ft.; Space/Reach 15 ft./10 ft.). Snow-white glacial ooze practically invisible in snow (+16 Hide); Slam (2d6+4 + 2d6 cold + 2d6 acid dissolve against flesh/wood/leather/metal), Improved Grab, Constrict, Split on slashing/piercing/electricity."
+page = 147
+
+[[races]]
+id = "Qorrashi"
+name = "Qorrashi"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Air", "Cold", "Elemental", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 10, DEX = 8, CON = 6, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.148", reason = "Qorrashi natural armor" } } }, source = { source = "Frostburn p.148", reason = "Qorrashi natural armor" } },
+]
+summary = "Large Outsider (Air, Cold, Elemental, Extraplanar, Lawful) (CR 6; fly 60 ft. perfect; 7d8 RHD + LA +5). Noble ice genie wielding Freezing Gust (60-ft. cone 4d6 cold), Air Mastery, Telepathy 100 ft., and SLAs (at will: Control Winds, Gaseous Form, Invisibility, Sleet Storm; 1/day: Cone of Cold, Ice Storm, Plane Shift). Favored Class: Fighter."
+page = 148
+
+[[races]]
+id = "Rusalka"
+name = "Rusalka"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Aquatic", "Cold"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 4, INT = 2, WIS = 4, CHA = 10 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,0)", bonus_type = "Deflection", source = { source = "Frostburn p.149", reason = "Rusalka Unearthly Grace" } }, source = { source = "Frostburn p.149", reason = "Rusalka Unearthly Grace" } },
+]
+summary = "Medium Fey (Aquatic, Cold) (CR 3; swim 40 ft., Amphibious). Glacial river nymph with Unearthly Grace (adds Cha bonus to all saves and deflection AC), Beckon (60-ft. compulsion luring victims into freezing water), Prehensile Tresses (grapple), Water Breathing, DR 5/cold iron."
+page = 149
+
+[[races]]
+id = "Shivhad"
+name = "Shivhad"
+size = "G"
+speed_feet = 40
+creature_type = "Aberration"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 26, DEX = 4, CON = 20, INT = 8, WIS = 10, CHA = 12 }
+vision = ["Blindsight (60 ft.)", "Darkvision (120 ft.)"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 8
+damage_reduction = ["15/epic and fire"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.151", reason = "Shivhad natural armor" } } }, source = { source = "Frostburn p.151", reason = "Shivhad natural armor" } },
+]
+summary = "Gargantuan Aberration (Cold) (CR 21; burrow 30 ft., climb 20 ft.; Space/Reach 20 ft./15 ft.). Ancient six-armed glacier horror surrounded by a 100-ft. Blizzard Aura; 6 claws + bite + Swallow Whole, Fast Healing 15, DR 15/epic and fire, SR 32, and SLAs (Blizzard, Frostfell, Fimbulwinter, Polar Ray)."
+page = 151
+
+[[races]]
+id = "Snowcloak"
+name = "Snowcloak"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = -4, WIS = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.152", reason = "Snowcloak natural armor" } } }, source = { source = "Frostburn p.152", reason = "Snowcloak natural armor" } },
+]
+summary = "Large Aberration (Cold) (CR 4; fly 40 ft. average). Manta-winged white glider that blends seamlessly into snowdrifts (+12 Hide); swoops with Engulf, Freezing Bite, and numbing Tail Sting poison (1d4 Dex/1d4 Dex + sleep)."
+page = 152
+
+[[races]]
+id = "Snowspider (Small)"
+name = "Snowspider (Small)"
+size = "S"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { DEX = 6, CON = 2, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.153", reason = "Snowspider natural armor" } } }, source = { source = "Frostburn p.153", reason = "Snowspider natural armor" } },
+]
+summary = "Small Magical Beast (Cold) (CR 1; climb 20 ft.). White-furred jumping spider ambushing from snowbanks with +12 Jump, Spring Attack, Bite + Paralytic Ice Venom (1d3 Dex), and Cold subtype."
+page = 153
+
+[[races]]
+id = "Snowspider (Medium)"
+name = "Snowspider (Medium)"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (30 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.154", reason = "Snowspider natural armor" } } }, source = { source = "Frostburn p.154", reason = "Snowspider natural armor" } },
+]
+summary = "Medium Magical Beast (Cold) (CR 3; climb 20 ft.). Leaping arctic predator with Spring Attack, +12 Hide in snow, Bite (1d6+2 + 1d4 cold + 1d4 Dex venom), and Ice Webbing."
+page = 154
+
+[[races]]
+id = "Snowspider (Large)"
+name = "Snowspider (Large)"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.154", reason = "Snowspider natural armor" } } }, source = { source = "Frostburn p.154", reason = "Snowspider natural armor" } },
+]
+summary = "Large Magical Beast (Cold) (CR 5; climb 20 ft.; Space/Reach 10 ft./5 ft.). Massive snowbank ambusher with Spring Attack, Bite (1d8+7 + 1d6 cold + 1d6 Dex venom), and freezing Ice Web."
+page = 154
+
+[[races]]
+id = "Tlalusk"
+name = "Tlalusk"
+size = "H"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 20, DEX = -2, CON = 14, INT = -4, WIS = 4, CHA = 0 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.158", reason = "Tlalusk blue ice plates" } } }, source = { source = "Frostburn p.158", reason = "Tlalusk blue ice plates" } },
+]
+summary = "Huge Magical Beast (Cold) (CR 11; Space/Reach 15 ft./10 ft.). Living glacier mastodon armored in natural blue ice plates (+14 natural armor, DR 10/adamantine, SR 21), wielding razor-sharp Blue Ice Tusks (2d8+15 + 2d6 cold) and Trample."
+page = 158
+
+[[races]]
+id = "Urskan"
+name = "Urskan"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 10, DEX = 0, CON = 8, INT = 0, WIS = 2, CHA = 0 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 10
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.160", reason = "Urskan natural armor" } } }, source = { source = "Frostburn p.160", reason = "Urskan natural armor" } },
+]
+summary = "Large Magical Beast (Cold) (CR 4; swim 30 ft.; Space/Reach 10 ft./10 ft.; 5d10 RHD + LA +4). Intelligent armored polar-bear folk smithing heavy steel plate and fitted steel claw-sheaths; 2 claws + bite, Rend, Powerful Charge, Scent, Snowrunner footing, and Cold subtype. Favored Class: Fighter."
+page = 160
+
+[[races]]
+id = "Vodyanoi"
+name = "Vodyanoi"
+size = "M"
+speed_feet = 20
+creature_type = "Fey"
+subtypes = ["Aquatic", "Cold"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 6
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.161", reason = "Vodyanoi natural armor" } } }, source = { source = "Frostburn p.161", reason = "Vodyanoi natural armor" } },
+]
+summary = "Medium Fey (Aquatic, Cold) (CR 5; swim 50 ft., Amphibious). Ancient bearded river-spirit of icy lakes with Improved Grab, Drowning Grasp, Summon Aquatic/Ice Creature, Control Water & Ice Shape SLAs, and DR 10/cold iron."
+page = 161
+
+[[races]]
+id = "Yeti"
+name = "Yeti"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Cold"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 4, INT = -2, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.162", reason = "Yeti natural armor" } } }, source = { source = "Frostburn p.162", reason = "Yeti natural armor" } },
+]
+summary = "Large Monstrous Humanoid (Cold) (CR 3; climb 30 ft.; Space/Reach 10 ft./10 ft.; 4d8 RHD + LA +3). Shaggy mountain stalker with Frightful Gaze (30 ft. paralyzes for 1 round on failed Will DC 11 + Cha mod), 2 claws + Improved Grab + Cold Constrict (2d6+4 + 2d6 cold), +12 Hide in snow, and Cold subtype. Favored Class: Barbarian."
+page = 162
+
+[[races]]
+id = "Yuki-On-Na"
+name = "Yuki-On-Na"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Cold"]
+ability_adjustments = { DEX = 8, CON = 4, INT = 4, WIS = 6, CHA = 10 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 6
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "Frostburn p.164", reason = "Yuki-On-Na deflection" } }, source = { source = "Frostburn p.164", reason = "Yuki-On-Na deflection" } },
+]
+summary = "Medium Fey (Cold) (CR 6). Haunted snow-woman spirit with Snow Form (dissolves into flying swirling snow), Paralyzing Gaze (30 ft. Will negates), Freezing Touch (1d6 cold + 1d4 Con drain against helpless/paralyzed targets), DR 10/cold iron, and SR 17."
+page = 164
+
+# ------------------------------------------------------------------------------
+# Section 2: Frostfell Animals (5, pp. 165–167)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Arctic Fox"
+name = "Arctic Fox"
+size = "T"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = -6, DEX = 4, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+summary = "Tiny Animal (CR 1/4). White-coated tundra fox with Cold Endurance, Scent, Weapon Finesse, and +8 racial Hide bonus in snow (eligible as an arcane familiar)."
+page = 165
+
+[[races]]
+id = "Caribou"
+name = "Caribou"
+size = "M"
+speed_feet = 50
+creature_type = "Animal"
+ability_adjustments = { STR = 4, DEX = 4, CON = 4, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.165", reason = "Caribou natural armor" } } }, source = { source = "Frostburn p.165", reason = "Caribou natural armor" } },
+]
+summary = "Medium Animal (CR 1; Reindeer; speed 50 ft.). Domesticated or wild Frostfell herd animal with antler gore (1d6+3), Cold Endurance, Scent, and Endurance."
+page = 165
+
+[[races]]
+id = "Dire Polar Bear"
+name = "Dire Polar Bear"
+size = "H"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 28, DEX = 0, CON = 12, INT = -8, WIS = 2, CHA = 0 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.165", reason = "Dire Polar Bear natural armor" } } }, source = { source = "Frostburn p.165", reason = "Dire Polar Bear natural armor" } },
+]
+summary = "Huge Animal (CR 11; swim 30 ft.; Space/Reach 15 ft./10 ft.). Massive pack-ice predator with 2 claws (2d6+14) + Improved Grab, Bite (3d8+7), Cold Endurance, +12 Hide in snow/ice, and Scent."
+page = 165
+
+[[races]]
+id = "Penguin"
+name = "Penguin"
+size = "T"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = -6, DEX = 2, CON = 2, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+summary = "Tiny Animal (CR 1/6; swim 40 ft., toboggan slide 20 ft. on ice). Flightless polar seabird with Hold Breath, Cold Endurance, and +8 racial Swim bonus (eligible as an arcane familiar)."
+page = 166
+
+[[races]]
+id = "Walrus"
+name = "Walrus"
+size = "L"
+speed_feet = 10
+creature_type = "Animal"
+ability_adjustments = { STR = 10, DEX = -2, CON = 8, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Frostburn p.167", reason = "Walrus blubber hide" } } }, source = { source = "Frostburn p.167", reason = "Walrus blubber hide" } },
+]
+summary = "Large Animal (CR 3; swim 40 ft.; Space/Reach 10 ft./5 ft.). Tusks deal 2d6+7 gore, Hold Breath (6x Con), Cold Endurance, and +5 blubber natural armor."
+page = 167
+
+# ------------------------------------------------------------------------------
+# Section 3: Frostfell Creature Templates (3, pp. 136–162)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Ice Beast"
+name = "Ice Beast"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 0, WIS = 0 }
+hit_die_override = "d10"
+type_override = "Construct"
+subtypes = ["Cold"]
+vision = ["Darkvision (60 ft.)", "Low-light"]
+damage_reduction = [
+  { value = "5/magic", condition = { hit_dice = { min = 4, max = 7 } } },
+  { value = "10/magic", condition = { hit_dice = { min = 8 } } },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "IceBeastNA", source = { source = "Frostburn p.136", reason = "Ice Beast glacial shell" } } }, source = { source = "Frostburn p.136", reason = "Ice Beast glacial shell" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Construct Traits & Cold Subtype" }, source = { source = "Frostburn p.136", reason = "Ice Beast traits" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Ice Beast Special Attack (Cold Aura, Engulf, Frigid Touch, or Ice Breath)" }, source = { source = "Frostburn p.137", reason = "Ice Beast special attack" } },
+]
+summary = "Mindless ice-sculpted Construct (Cold) template created by Conjure Ice Beast spells from any corporeal non-cold/non-fire animal, magical beast, vermin, humanoid, monstrous humanoid, or giant. Gains d10 Construct HD + size bonus HP, Cold subtype, enhanced natural armor, scaling DR 5–10/magic, and one chosen special attack: Cold Aura (10-ft. 1d6 cold), Engulf, Frigid Touch (+1d6 cold on melee), or Ice Breath (30-ft. cone 1d6 cold/2 HD, max 5d6)."
+page = 136
+
+[[templates]]
+id = "Spirit Animal"
+name = "Spirit Animal"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { INT = 8, WIS = 4, CHA = 6 }
+stat_minimums = { INT = 10 }
+type_override = "Fey"
+subtypes = ["Cold", "Incorporeal"]
+vision = ["Low-light"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify_formula", target = "COMBAT.AC", expression = "max(CHA,1)", bonus_type = "Deflection", source = { source = "Frostburn p.156", reason = "Spirit Animal incorporeal deflection" } }, source = { source = "Frostburn p.156", reason = "Spirit Animal incorporeal deflection" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spirit Touch (Su)" }, source = { source = "Frostburn p.156", reason = "Spirit Animal touch" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Rejuvenation (Su)" }, source = { source = "Frostburn p.156", reason = "Spirit Animal rejuvenation" } },
+]
+summary = "Acquired Fey (Cold, Incorporeal) template for a revered Frostfell animal guardian. Gains perfect fly speed equal to base speed, Int +8 (min 10), Wis +4, Cha +6, Incorporeal deflection AC, Spirit Touch (incorporeal natural attacks deal base damage + Cha bonus), Cold subtype, telepathic/spoken speech, and Rejuvenation unless its sacred totem ground is desecrated."
+page = 155
+
+[[templates]]
+id = "Winterspawn"
+name = "Winterspawn"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 4, DEX = 2, WIS = 2, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Cold"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/bludgeoning and magic"]
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "WinterspawnNA", source = { source = "Frostburn p.161", reason = "Winterspawn frozen flesh" } } }, source = { source = "Frostburn p.161", reason = "Winterspawn frozen flesh" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Freezing Touch (+1d6 cold) (Su)" }, source = { source = "Frostburn p.162", reason = "Winterspawn freezing touch" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Heat Sense 60 ft. (Su)" }, source = { source = "Frostburn p.162", reason = "Winterspawn heat sense" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +2 (Ex)" }, source = { source = "Frostburn p.162", reason = "Winterspawn turn resistance" } },
+]
+summary = "Acquired Undead (Cold) template for a humanoid, monstrous humanoid, or giant that froze to death in the Frostfell. Gains d12 Undead HD (Con —), Str +4, Dex +2, Wis +2, Cha +4, +4 natural armor, DR 5/bludgeoning and magic, Turn Resistance +2, Heat Sense 60 ft., and Freezing Touch (+1d6 cold damage on melee and slam attacks)."
+page = 161

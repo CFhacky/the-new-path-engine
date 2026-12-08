@@ -1,0 +1,397 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.0e (3.5e-Adapted) Book of Vile Darkness — Chapter 6: Evil & Vile Vancian
+# Spells N–Z (pp. 100–111)
+# ==============================================================================
+
+[[spells]]
+id = "Nether Trail"
+name = "Nether Trail"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "S, M; 1 std; Touch (20 ft./CL trail); 10 min/level; Will negates, SR No. Invisible scent trail compels mindless undead or evil outsiders encountering it to follow it."
+page = 100
+
+[[spells]]
+id = "No Light"
+name = "No Light"
+school = "Transmutation"
+class_levels = { Bard = 1, Cleric = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close (20-ft.-radius spread); 1 min/level. Suppresses all nonmagical light sources in the area (darkvision functions normally)."
+page = 100
+
+[[spells]]
+id = "Pestilence (BoVD)"
+name = "Pestilence"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 8, Druid = 7 }
+summary = "V, S, Disease; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Infects target with a virulent disease (1d4 Con/1d4 Cha daily) that automatically spreads on touch or within 5 ft. to secondary victims."
+page = 100
+
+[[spells]]
+id = "Preserve Organ"
+name = "Preserve Organ"
+school = "Necromancy"
+class_levels = { Assassin = 1, Blackguard = 1, Cleric = 0, Druid = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S, DF; 10 min; Touch (1 detached organ/body part); 24 hours. Keeps one severed organ fresh and usable as a spell or graft component for 24 hours."
+page = 101
+
+[[spells]]
+id = "Psychic Poison"
+name = "Psychic Poison"
+school = "Abjuration"
+descriptors = ["Evil"]
+class_levels = { Cleric = 4, Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M/DF (psychic poison); 10 min; Close (creature, object, or 50-ft. spread); 1 hour/level. Any creature targeting the warded subject/area with a Divination or Mind-Affecting spell suffers mental ability poison (Fort negates)."
+page = 101
+
+[[spells]]
+id = "Reality Blind"
+name = "Reality Blind"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Close; Concentration; Will negates, SR Yes. Blinds subject to the real world (helpless and bombarded by phantasmagoria while maintained, plus nightmares preventing natural healing afterward)."
+page = 101
+
+[[spells]]
+id = "Resonating Resistance"
+name = "Resonating Resistance"
+school = "Transmutation"
+class_levels = { Cleric = 5, "Mortal Hunter" = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, Fiend; 1 std; Personal; 1 min/level. Hostile spellcasters must roll twice to overcome your innate Spell Resistance, taking the worse result."
+page = 102
+
+[[spells]]
+id = "Sacrificial Skill"
+name = "Sacrificial Skill"
+school = "Enchantment"
+descriptors = ["Evil"]
+class_levels = { Assassin = 2, Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Personal; 1 min/level. Grants a +5 profane bonus on Knowledge (Religion) checks made to perform a ritual sacrifice."
+page = 102
+
+[[spells]]
+id = "Sadism"
+name = "Sadism"
+school = "Enchantment"
+descriptors = ["Evil"]
+class_levels = { Assassin = 3, Blackguard = 3, Cleric = 3, Sorcerer = 2, Wizard = 2 }
+domains = ["Pain"]
+summary = "V, S, M; 1 std; Personal; 1 round/level. For every 10 points of damage you deal in a round, gain a +1 luck bonus on attack rolls, saving throws, and skill checks on the following round."
+page = 102
+
+[[spells]]
+id = "Sap Strength"
+name = "Sap Strength"
+school = "Enchantment"
+descriptors = ["Evil"]
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M; 1 std; Touch; Instantaneous; Fortitude negates, SR Yes. Drains physical vigor, rendering touched living creature exhausted."
+page = 102
+
+[[spells]]
+id = "Shriveling"
+name = "Shriveling"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, Disease (Soul Rot); 1 std; Close (1 living creature); Instantaneous; Reflex half, SR Yes. Black necromantic fire desiccates target for 1d4 damage per CL (max 10d4)."
+page = 103
+
+[[spells]]
+id = "Slash Tongue"
+name = "Slash Tongue"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 0, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close; 1 round; Fortitude negates, SR Yes.Slices target's tongue: 1 HP damage, -1 pain penalty on attacks/saves/checks, and 50% verbal spell failure for 1 round."
+page = 104
+
+[[spells]]
+id = "Slow Consumption"
+name = "Slow Consumption"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 1, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, Location (Desecrate/Unhallow); 10 min; Touch (1 helpless living creature); Permanent; Fortitude negates, SR Yes. Siphons 1 Con/day from prisoner so you need no food/water and heal 2x naturally."
+page = 104
+
+[[spells]]
+id = "Snare Astral Traveler"
+name = "Snare Astral Traveler"
+school = "Abjuration"
+class_levels = { Cleric = 6, Sorcerer = 6, Wizard = 6 }
+summary = "V, S; 1 std; Medium; 1 round/level; Will negates, SR Yes. Draws the astral body of a nearby astral-projecting traveler to your location and holds it immobilized."
+page = 104
+
+[[spells]]
+id = "Song of Festering Death"
+name = "Song of Festering Death"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Bard = 2 }
+summary = "V (Perform [Sing] DC 20); 1 std; Close; Concentration; Fortitude negates, SR Yes. Target's flesh bubbles and bursts with pustules for 2d6 vile/necrotic damage per round maintained."
+page = 104
+
+[[spells]]
+id = "Sorrow"
+name = "Sorrow"
+school = "Enchantment"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Bard = 1, Cleric = 1 }
+summary = "V, S, M; 1 std; Close; 1 round/level; Will negates, SR Yes. Overwhelming grief imposes a -3 morale penalty on all attack rolls, saving throws, ability checks, and skill checks."
+page = 104
+
+[[spells]]
+id = "Soul's Shackles"
+name = "Soul's Shackles"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, F (talisman), Location (Desecrate/Unhallow); 1 std; Close; Instantaneous; None, SR Yes. If target dies within 1 round, traps its soul in focus talisman for unlimited speak with dead questioning."
+page = 105
+
+[[spells]]
+id = "Soul's Treasure Lost"
+name = "Soul's Treasure Lost"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, M (500 gp ruby dust); 1 std; Close; Instantaneous; Fortitude negates (object), SR Yes. Disintegrates the single highest-gp-value non-artifact item carried by the target."
+page = 105
+
+[[spells]]
+id = "Spider Hand"
+name = "Spider Hand"
+school = "Transmutation"
+class_levels = { Cleric = 1, Druid = 1 }
+summary = "V, S; 1 std; Personal; Concentration (max 1 min/level). Detaches your hand as a Small monstrous spider you see through and command up to Medium range."
+page = 105
+
+[[spells]]
+id = "Spider Legs"
+name = "Spider Legs"
+school = "Transmutation"
+class_levels = { Cleric = 2 }
+summary = "V, S, F; 1 std; Personal; 1 min/level. Sprout four long chitinous spider legs from your torso granting 30-ft. speed, spider climb movement, and +4 stability vs. bull rush/trip."
+page = 105
+
+[[spells]]
+id = "Spores of the Vrock"
+name = "Spores of the Vrock"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 2, Demonologist = 1 }
+summary = "V, S, M/DF; 1 full round; Personal (5-ft.-radius burst); Instantaneous; Fortitude negates, SR Yes. Releases vrock spores dealing 1d8 damage to adjacent non-demons, then 1d2/round for 10 rounds as vines grow."
+page = 106
+
+[[spells]]
+id = "Spread of Savagery"
+name = "Spread of Savagery"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Cleric = 9 }
+domains = ["Bestial"]
+summary = "V, S, M/DF; 1 hour; Long (10-ft./CL radius spread); 1 hour/level; Will negates, SR Yes. Drives all living creatures in area into murderous feral frenzy attacking the nearest creature."
+page = 106
+
+[[spells]]
+id = "Steal Life"
+name = "Steal Life"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "V, S, Location (Desecrate/Unhallow under full moon); 1 std; Close (1 helpless humanoid); Concentration; Fortitude negates, SR Yes. Drains 1 physical stat point/round while rejuvenating your age by 1 week per point drained."
+page = 106
+
+[[spells]]
+id = "Stop Heart"
+name = "Stop Heart"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Assassin = 4, Cleric = 4, Sorcerer = 5, Wizard = 5 }
+summary = "S, Drug (Baccaran); 1 std; Touch (1 living humanoid or animal); Instantaneous; Fortitude negates, SR Yes. Heart attack immediately drops target to -8 HP and dying (-9 HP next round)."
+page = 107
+
+[[spells]]
+id = "Stunning Screech"
+name = "Stunning Screech"
+school = "Evocation"
+descriptors = ["Evil", "Sonic"]
+class_levels = { Bard = 3, Demonologist = 2 }
+summary = "V, S, M, Drug (Mushroom Powder); 1 std; 30-ft.-radius burst; 1 round; Fortitude negates, SR Yes. Vrock-like shriek stuns all non-demons within 30 ft. for 1 round."
+page = 107
+
+[[spells]]
+id = "Stupor"
+name = "Stupor"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Assassin = 1, Cleric = 1, Sorcerer = 1, Wizard = 1 }
+summary = "S, M; 1 min; Touch (1 helpless creature); 1 hour/level; Will negates, SR Yes. Places prisoner in a docile trance walking along if led by the hand while taking no other actions."
+page = 107
+
+[[spells]]
+id = "Suspend Disease"
+name = "Suspend Disease"
+school = "Abjuration"
+class_levels = { Cleric = 1, Druid = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Touch; 24 hours; Fortitude negates (harmless), SR Yes. Halts a disease's progression and damage for 24 hours without curing it."
+page = 107
+
+[[spells]]
+id = "Thousand Needles"
+name = "Thousand Needles"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 6 }
+domains = ["Pain"]
+summary = "V, S, M; 1 std; Medium; 1 min/level; Fortitude partial, SR Yes. Pierces living target from all angles for 2d6 damage and -4 pain penalty on attacks, saves, and checks (save halves damage and negates penalty)."
+page = 108
+
+[[spells]]
+id = "Tongue of Baalzebul"
+name = "Tongue of Baalzebul"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 1 }
+summary = "V, S, M, Drug (Mushroom Powder); 1 full round; Personal; 1 hour/level. Grants a +2 competence bonus on Bluff, Diplomacy, and Gather Information checks."
+page = 108
+
+[[spells]]
+id = "Tongue Serpents"
+name = "Tongue Serpents"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Personal; 1 hour/level or until discharged. Spit forth up to 1 Tiny fiendish viper per 4 CL that obeys your commands."
+page = 108
+
+[[spells]]
+id = "Tongue Tendrils"
+name = "Tongue Tendrils"
+school = "Transmutation"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 std; Personal; 1 hour/level or until discharged. Spit up to 1 sticky tendril per 3 CL (30-ft. ranged touch, Str 14 grapple/entangle, 5 HP)."
+page = 108
+
+[[spells]]
+id = "Unheavened"
+name = "Unheavened"
+school = "Abjuration"
+descriptors = ["Evil"]
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "V, S, Drug (Vodare); 1 std; Touch; 10 min/level; Will negates (harmless), SR Yes. Grants +4 profane bonus on saving throws against spells, SLAs, and supernatural abilities of good outsiders."
+page = 109
+
+[[spells]]
+id = "Unliving Weapon"
+name = "Unliving Weapon"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Cleric = 3 }
+summary = "V, S, M; 1 full round; Touch (1 undead); 1 hour/level; Will negates, SR Yes. Causes touched undead to detonate when struck or at a set trigger for 1d6 damage per 2 CL (max 10d6) in a 10-ft. burst."
+page = 109
+
+[[spells]]
+id = "Unnerving Gaze"
+name = "Unnerving Gaze"
+school = "Illusion"
+subschool = "Phantasm"
+class_levels = { Demonologist = 1, "Mortal Hunter" = 1, Sorcerer = 0, Wizard = 0 }
+summary = "V, S; 1 std; Close (1 humanoid); 1d3 rounds; Will negates, SR Yes. Caster's face briefly resembles a deceased loved one or hated enemy, imposing -1 morale penalty on attacks."
+page = 109
+
+[[spells]]
+id = "Vile Lance"
+name = "Vile Lance"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Blackguard = 4, Cleric = 3, "Mortal Hunter" = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M/DF; 1 std; Touch; 10 min/level. Creates a +2 shortspear of dark energy whose weapon damage is dealt entirely as vile damage."
+page = 109
+
+[[spells]]
+id = "Wall of Chains"
+name = "Wall of Chains"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S, M; 1 std; Medium (up to one 5-ft. square/CL); 1 min/level. Woven iron chain barrier (hardness 10, 20 HP per 4 CL, Break DC 25 + 2 per 4 CL)."
+page = 110
+
+[[spells]]
+id = "Wall of Deadly Chains"
+name = "Wall of Deadly Chains"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Sorcerer = 4, Wizard = 4 }
+summary = "V, S, M; 1 std; Medium (up to one 5-ft. square/CL); 1 min/level; Reflex half. Barbed thrashing chain wall (hardness 10, 20 HP per 4 CL) slashes anyone within 5 ft. for 3d6 damage."
+page = 110
+
+[[spells]]
+id = "Wall of Eyes"
+name = "Wall of Eyes"
+school = "Conjuration"
+subschool = "Creation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 6, Sorcerer = 7, Wizard = 7 }
+summary = "V, S, M; 1 std; Medium (up to one 5-ft. square/CL); 10 min/level; Will/Fortitude negates. Fleshy wall of eyeballs lets you see from every square and holds/absorbs creatures touching it."
+page = 110
+
+[[spells]]
+id = "Wall of Ooze"
+name = "Wall of Ooze"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Cleric = 5, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M/DF; 1 std; Medium (up to one 5-ft. square/CL); Concentration + 1 round/level. Gelatinous barrier (50 HP per 4 CL) deals 2d6 acid damage and paralyzes creatures touching it (Fort negates paralysis)."
+page = 110
+
+[[spells]]
+id = "Wave of Pain"
+name = "Wave of Pain"
+school = "Necromancy"
+descriptors = ["Evil"]
+class_levels = { Bard = 6, Cleric = 7 }
+domains = ["Pain"]
+summary = "S, M; 1 std; Close (cone-shaped burst); 1 round/2 levels; Fortitude negates, SR Yes. Stuns all living creatures with discernible anatomies in the cone for 1 round per 2 CL."
+page = 111
+
+[[spells]]
+id = "Were-Doom"
+name = "Were-Doom"
+school = "Evocation"
+descriptors = ["Chaotic", "Evil"]
+class_levels = { Cleric = 9, Druid = 9 }
+domains = ["Bestial"]
+summary = "V, S, M; 1 min; Long (50-ft./CL radius); 24 hours; Fortitude negates, SR Yes. Afflicts 2d6 closest low-HD humanoids in area with lycanthropy matching your chosen evil lycanthrope form, driving them rampaging."
+page = 111
+
+[[spells]]
+id = "Whirlwind of Teeth"
+name = "Whirlwind of Teeth"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7, Druid = 7, Sorcerer = 7, Wizard = 7 }
+domains = ["Bestial"]
+summary = "V, S, M/DF; 1 std; Medium (5-ft./CL radius, 10-ft./CL high moving cylinder); 1 round/level; Reflex half, SR Yes.Gnashing vortex moves up to 60 ft./round dealing 1d8 slashing/piercing damage per 2 CL (max 10d8)."
+page = 111
+
+[[spells]]
+id = "Wretched Blight"
+name = "Wretched Blight"
+school = "Evocation"
+descriptors = ["Evil"]
+class_levels = { Cleric = 7 }
+summary = "V, S; 1 std; Medium (20-ft.-radius spread); Instantaneous; Fortitude partial, SR Yes. Unholy burst blasts good creatures for 1d8/CL damage (max 15d8) and stuns 1d4 rounds (neutral half damage, no stun)."
+page = 111

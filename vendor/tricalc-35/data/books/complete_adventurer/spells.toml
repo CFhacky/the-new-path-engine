@@ -1,0 +1,1221 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Adventurer — Chapter 5: Spells (70 spells, pp. 142–158)
+# Plus Vigilante Spell List Extensions (90 entries, p. 88)
+# ==============================================================================
+
+[[spells]]
+id = "Absorb Weapon"
+name = "Absorb Weapon"
+school = "Transmutation"
+class_levels = { Assassin = 3 }
+summary = "V, S; 1 std; Touch (unattended light weapon); 1 hour/level (D); Will negates (object), SR Yes (object). Merge a light weapon harmlessly into your arm as a faint blotch (+20 Sleight of Hand vs. frisking); draw it as a free action and gain +4 Bluff to feint on the same-round attack (ends spell)."
+page = 142
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, affects_objects = true, targets_creatures = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Accelerated Movement"
+name = "Accelerated Movement"
+school = "Transmutation"
+class_levels = { Bard = 1, Ranger = 1, Sorcerer = 1, Vigilante = 1, Wizard = 1 }
+summary = "V, S, M; 1 swift; Personal; 1 round/level (D); None, SR No. Move at full normal speed while using Balance, Climb, or Move Silently without taking the normal -5 skill check penalty."
+page = 142
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Allegro"
+name = "Allegro"
+school = "Transmutation"
+class_levels = { Bard = 3, Vigilante = 3 }
+summary = "V, S, M; 1 std; 10-ft.-radius burst centered on caster; 1 minute/level (D); Fortitude negates (harmless), SR Yes (harmless). Grants caster and allies in burst a +30-ft. enhancement bonus to land speed (capped at 2x base land speed)."
+page = 142
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 minute/level (D)", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "fortitude", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Arrow Mind"
+name = "Arrow Mind"
+school = "Divination"
+class_levels = { Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 immediate; Personal; 1 minute/level (D); None, SR No. While wielding a bow, you do not provoke AoOs when firing in melee and threaten adjacent squares (5 ft.) to make ranged bow AoOs."
+page = 143
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "immediate", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Arrow Storm"
+name = "Arrow Storm"
+school = "Transmutation"
+class_levels = { Ranger = 4 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Spend a full-round action this turn to fire one ranged attack at highest attack bonus with your bow at each foe within 1 range increment (max targets = caster level)."
+page = 143
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Balancing Lorecall"
+name = "Balancing Lorecall"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, M/DF; 1 std; Personal; 1 minute/level (D); None, SR No. Gain +4 insight bonus on Balance checks; with >= 5 Balance ranks, balance on impossible surfaces (liquids,vertical walls); with >= 10 Balance ranks, ignore sloped/slippery DC modifiers."
+page = 143
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Blade Storm"
+name = "Blade Storm"
+school = "Transmutation"
+class_levels = { Ranger = 3 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. As a full-round action this turn, make one melee attack (or one primary + one off-hand attack if two-weapon fighting) at highest attack bonus against every foe you threaten."
+page = 144
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Bladeweave"
+name = "Bladeweave"
+school = "Illusion"
+subschool = "Pattern"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Sorcerer = 2, Vigilante = 2, Wizard = 2 }
+summary = "V; 1 swift; Personal; 1 round/level (D); Will negates (see text), SR Yes (see text). Once per round as a free action when attacking with a melee weapon, make a melee touch attack to daze one foe for 1 round (Will negates, SR applies)."
+page = 144
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Bloodhound"
+name = "Bloodhound"
+school = "Divination"
+class_levels = { Ranger = 1 }
+summary = "V, S; 1 std; Personal; 24 hours (D); None, SR No. Whenever you fail a Survival check to follow tracks, immediately reroll once without waiting 1 hour (30 min. outdoors), keeping the second result."
+page = 144
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "24 hours (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Branch to Branch"
+name = "Branch to Branch"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 1 }
+summary = "V, S; 1 std; Personal; 10 minutes/level (D); None, SR No. Gain +10 competence bonus on Climb checks in trees and move at base land speed through medium or dense forest canopy (>= 20 ft. up)."
+page = 144
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Cacophonic Shield"
+name = "Cacophonic Shield"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 6, Sorcerer = 7, Wizard = 7 }
+summary = "V, S; 1 std; 10-ft.-radius emanation centered on caster; 1 minute/level (D); Fortitude partial, SR Yes. Sonic barrier blocks external sound, gives 20% miss chance on ranged weapons crossing it, and deals 1d6 + CL (max +20) sonic damage plus deafness for 1 minute (Fort negates deafness) on crossing."
+page = 144
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "1 minute/level (D)", instantaneous = false, discharged = false, widenable = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "sonic", damage_kind = { kind = "energy", energy = "sonic" }, damage = { dice = "1", die_sides = 6, flat = "min(CASTERLEVEL,20)", packets = "1", area = true }, defense = { save = "fortitude", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Cloak of the Sea"
+name = "Cloak of the Sea"
+school = "Transmutation"
+class_levels = { Druid = 5, Sorcerer = 6, Wizard = 6 }
+summary = "V, S, DF; 1 std; Touch (creature); 1 hour/level (D); Will negates (harmless), SR Yes (harmless). While underwater, subject gains blur (20% miss chance), water breathing, and freedom of movement."
+page = 144
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Critical Strike"
+name = "Critical Strike"
+school = "Divination"
+class_levels = { Assassin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Against flanked or Dex-denied foes, your melee attacks deal +1d6 damage, double their threat range (does not stack with keen/Improved Critical), and gain +4 insight on critical confirmation rolls."
+page = 145
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, variable_numeric_effect = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Daggerspell Stance"
+name = "Daggerspell Stance"
+school = "Abjuration"
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, F (pair of daggers); 1 swift; Personal; 1 round/level (D); None, SR No. While wielding two daggers: +2 insight on attack and damage on full attacks, SR = 5 + CL when fighting defensively, and DR 5/magic plus SR = 5 + CL during total defense."
+page = 145
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dirge of Discord"
+name = "Dirge of Discord"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Evil", "Mind-Affecting"]
+class_levels = { Bard = 3 }
+summary = "V, S, M; 1 std; Close (20-ft.-radius spread); Concentration + 1 round/level; Will negates, SR Yes. Creatures in spread take -4 penalty on attack rolls and Dexterity, have speed halved (min 5 ft.), and must pass Concentration (DC = spell save DC + spell level) to cast spells."
+page = 145
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Concentration + 1 round/level", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dissonant Chord"
+name = "Dissonant Chord"
+school = "Evocation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 3 }
+summary = "V, S; 1 std; 10-ft.-radius burst centered on caster; Instantaneous; Fortitude half, SR Yes. Piercing sonic blast deals 1d8 sonic damage per 2 caster levels (max 5d8) to all other creatures in the burst."
+page = 145
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Instantaneous", instantaneous = true, discharged = false, widenable = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, affects_objects = true, energy = "sonic", damage_kind = { kind = "energy", energy = "sonic" }, damage = { dice = "min(floor((CASTERLEVEL+1)/2),5)", die_sides = 8, flat = "0", packets = "1", area = true }, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Distort Speech"
+name = "Distort Speech"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 1, Vigilante = 1 }
+summary = "V, S; 1 std; Close (one creature); 1 round/level; Fortitude negates, SR Yes. Garbles target's voice (-20 Listen to understand), inflicting a 50% miscast/activation failure chance on spells with verbal components and command-word items."
+page = 145
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Distract Assailant"
+name = "Distract Assailant"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Assassin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S, M; 1 swift; Close (one creature); 1 round; Will negates, SR Yes. Target is rendered flat-footed until the beginning of its next turn."
+page = 146
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "swift", range = "close", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Divine Insight"
+name = "Divine Insight"
+school = "Divination"
+class_levels = { Cleric = 2, Paladin = 2 }
+summary = "V, S, DF; 1 std; Personal; 1 hour/level or until discharged (D); None, SR No. Discharge as an immediate action before rolling a single skill check to gain an insight bonus equal to 5 + caster level (max +15; max 1 active divine insight)."
+page = 147
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 hour/level or until discharged (D)", instantaneous = false, discharged = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Easy Climb"
+name = "Easy Climb"
+school = "Transmutation"
+class_levels = { Ranger = 2 }
+summary = "V, S; 1 std; Medium (10-ft.-wide vertical path, 20 ft. tall/level); 10 minutes/level (D); None (object), SR Yes (object). Creates handholds and footholds setting the Climb DC of the surface to 10 (or leaving lower DCs unchanged)."
+page = 147
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, affects_objects = true, targets_creatures = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Easy Trail"
+name = "Easy Trail"
+school = "Abjuration"
+class_levels = { Druid = 2, Ranger = 1 }
+summary = "V, S; 1 std; 40-ft.-radius emanation centered on caster; 1 hour/level (D); None, SR Yes. Parts undergrowth for normal-speed movement (as woodland stride) and restores foliage behind you (+5 to Track Survival DC to follow trail)."
+page = 147
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 40, duration = "1 hour/level (D)", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Embrace the Wild"
+name = "Embrace the Wild"
+school = "Transmutation"
+class_levels = { Druid = 2, Ranger = 1 }
+summary = "V; 1 std; Personal; 10 minutes/level (D); None, SR No. Gain +2 natural bonus on Listen and Spot checks, plus choose an animal sensory suite granting low-light vision and either blindsense 30 ft. or scent."
+page = 147
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Entangling Staff"
+name = "Entangling Staff"
+school = "Transmutation"
+class_levels = { Druid = 3, Sorcerer = 4, Wizard = 4 }
+summary = "V, F (quarterstaff); 1 swift; Touch (quarterstaff); 1 round/level (D); Will negates (harmless, object), SR Yes (harmless, object). On a melee hit, make a free grapple check (+8 bonus, up to 1 size larger, no AoO) to grapple/constrict for 2d6 lethal bludgeoning damage or entangle target on release."
+page = 147
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "swift", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, affects_objects = true, targets_creatures = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Exacting Shot"
+name = "Exacting Shot"
+school = "Transmutation"
+class_levels = { Ranger = 1 }
+summary = "V, S; 1 std; Touch (ranged weapon); 1 minute/level; Will negates (harmless, object), SR Yes (harmless, object). Against your favored enemies, ranged attacks ignore non-total concealment miss chances and automatically confirm critical threats."
+page = 148
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, discharged = false, affects_objects = true, targets_creatures = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Expeditious Retreat (Swift)"
+name = "Expeditious Retreat, Swift"
+school = "Transmutation"
+class_levels = { Bard = 1, Sorcerer = 1, Vigilante = 1, Wizard = 1 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Grants +30-ft. enhancement bonus to land speed for 1 round (as expeditious retreat)."
+page = 149
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Fly (Swift)"
+name = "Fly, Swift"
+school = "Transmutation"
+class_levels = { Bard = 2, Druid = 3, Sorcerer = 2, Vigilante = 2, Wizard = 2 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Grants 60-ft. fly speed (40 ft. in medium/heavy armor or load, good maneuverability) for 1 round (no slow-fall float on expiration)."
+page = 149
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Focusing Chant"
+name = "Focusing Chant"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 1 }
+summary = "V; 1 std; Personal; 1 minute (D); None, SR No. Gain +1 circumstance bonus on attack rolls, skill checks, and ability checks while chanting (cannot speak, cast verbal spells, or use Bardic Music without ending spell)."
+page = 149
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "1 minute (D)", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Foebane"
+name = "Foebane"
+school = "Evocation"
+class_levels = { Ranger = 4 }
+summary = "V, S; 1 std; Touch (weapon); 1 round/level (D); Will negates (harmless, object), SR Yes (harmless, object). Against one chosen favored enemy type, weapon gains +5 enhancement bonus, +2d6 damage, and grants wielder +4 resistance on saves vs. that enemy type's spells/abilities."
+page = 149
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, affects_objects = true, targets_creatures = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Forestfold"
+name = "Forestfold"
+school = "Transmutation"
+class_levels = { Druid = 4, Ranger = 3 }
+summary = "V, S; 1 std; Personal; 10 minutes/level (D); None, SR No. Gain +20 competence bonus on Hide and Move Silently checks in one chosen natural terrain category."
+page = 149
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Golem Strike"
+name = "Golem Strike"
+school = "Divination"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Deliver Sneak Attacks against constructs for 1 round as if they were not immune (does not enable critical hits)."
+page = 149
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Grave Strike"
+name = "Grave Strike"
+school = "Divination"
+descriptors = ["Good"]
+class_levels = { Cleric = 1, Paladin = 1 }
+summary = "V, DF; 1 swift; Personal; 1 round; None, SR No. Deliver Sneak Attacks against undead for 1 round as if they were not immune (does not enable critical hits or nonlethal Sneak Attacks)."
+page = 150
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Guided Shot"
+name = "Guided Shot"
+school = "Divination"
+class_levels = { Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Ranged attacks this round take no distance range-increment penalties and ignore target AC bonuses/miss chances from less than total cover or concealment."
+page = 150
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Harmonic Chorus"
+name = "Harmonic Chorus"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 3 }
+summary = "V, S, F (tuning fork); 1 std; Close (one living creature); Concentration, up to 1 round/level (D); Will negates (harmless), SR Yes (harmless). Grants target spellcaster +2 morale bonus to caster level and +2 morale bonus to spell save DCs."
+page = 150
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "Concentration, up to 1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Haste (Swift)"
+name = "Haste, Swift"
+school = "Transmutation"
+class_levels = { Ranger = 2 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Functions like haste on yourself only for 1 round (+1 attack, +1 dodge AC/Reflex, +30 ft. speed, 1 extra full-attack strike)."
+page = 151
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Hawkeye"
+name = "Hawkeye"
+school = "Transmutation"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V; 1 std; Personal; 10 minutes/level (D); None, SR No. Gain +5 competence bonus on Spot checks and increase ranged weapon range increments by +50% (does not stack with Far Shot)."
+page = 151
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "personal", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Healing Lorecall"
+name = "Healing Lorecall"
+school = "Divination"
+class_levels = { Cleric = 2, Druid = 2, Ranger = 1 }
+summary = "V, S, M; 1 std; Personal; 1 minute/level; None, SR No. With >= 5 Heal ranks, Conjuration (Healing) spells also cure dazed, dazzled, or fatigued (plus exhausted, nauseated, or sickened at >= 10 Heal ranks), and substitute Heal ranks for CL on Cure spells."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 minute/level", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Healthful Rest"
+name = "Healthful Rest"
+school = "Conjuration"
+subschool = "Healing"
+class_levels = { Bard = 1, Druid = 1 }
+summary = "V, S; 10 min.; Close (1 creature/level <= 30 ft. apart); 24 hours; Will negates (harmless), SR Yes (harmless). Doubles natural healing rate for hit points (2 hp/level/night or 4 hp/level/full day) and ability damage (2 points/night or 4/full day)."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "longer", range = "close", duration = "24 hours", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Herald's Call"
+name = "Herald's Call"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 1 }
+summary = "V, S; 1 swift; 20-ft.-radius burst centered on caster; 1 round; Will negates, SR Yes. Creatures with <= 5 HD in the burst are slowed (as slow) for 1 round."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "fixed", fixed_range_feet = 20, duration = "1 round", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Hindsight"
+name = "Hindsight"
+school = "Divination"
+class_levels = { Bard = 6, Sorcerer = 9, Wizard = 9 }
+summary = "V, S, M (1,000 gp hourglass); 1 hour; 60-ft. radius centered on caster; Instantaneous; None, SR No. Observe and hear past events in the surrounding area at one chosen time increment (days, weeks, years, or centuries ago, up to 1 increment per caster level)."
+page = 151
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 1000, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, discharged = false, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Hymn of Praise"
+name = "Hymn of Praise"
+school = "Evocation"
+descriptors = ["Good", "Sonic"]
+class_levels = { Bard = 3 }
+summary = "V, S; 1 round; Medium (spherical emanation centered on caster); 1 round/level (D); Will negates, SR Yes. Good divine casters gain +2 caster level and +4 sacred bonus to Charisma for turning undead; evil divine casters take -2 caster level and -4 Charisma for rebuking."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Improvisation"
+name = "Improvisation"
+school = "Transmutation"
+class_levels = { Bard = 5 }
+summary = "V, S, M; 1 std; Personal; 1 round/level (D); None, SR No. Gain a floating pool of (2 x caster level) luck points; spend up to floor(caster level / 2) points before any attack roll, skill check, or ability check as a luck bonus."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Infernal Threnody"
+name = "Infernal Threnody"
+school = "Evocation"
+descriptors = ["Evil", "Sonic"]
+class_levels = { Bard = 3 }
+summary = "V, S; 1 round; Medium (spherical emanation centered on caster); 1 round/level (D); Will negates, SR Yes. Evil divine casters gain +2 caster level and +4 profane bonus to Charisma for rebuking undead; good divine casters take -2 caster level and -4 Charisma for turning."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "medium", duration = "1 round/level (D)", instantaneous = false, discharged = false, widenable = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Insidious Rhythm"
+name = "Insidious Rhythm"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2 }
+summary = "V, S; 1 std; Medium (one creature); 1 minute/level; Will negates, SR Yes. Catchy mental melody imposes -4 penalty on Int-based skill checks and requires Concentration (DC = spell save DC + spell level) to cast any spell."
+page = 152
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "medium", duration = "1 minute/level", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Insightful Feint"
+name = "Insightful Feint"
+school = "Divination"
+class_levels = { Assassin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 swift; Personal; 1 round; None, SR No. Gain +10 insight bonus on the next single Bluff check made to feint in combat this round (if possessing Improved Feint, you may feint as a free action)."
+page = 153
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Inspirational Boost"
+name = "Inspirational Boost"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 1 }
+summary = "V, S; 1 swift; Personal; 1 round or while Inspire Courage lasts; None, SR No. Increases the morale bonus granted by your Inspire Courage Bardic Music (started before end of next turn or already active) by +1."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round or special", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Instant Locksmith"
+name = "Instant Locksmith"
+school = "Divination"
+class_levels = { Assassin = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 swift; Personal; 1 round; None, SR No. Make one Disable Device check or one Open Lock check this round at +2 insight bonus as a free action."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Instant Search"
+name = "Instant Search"
+school = "Divination"
+class_levels = { Assassin = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 swift; Personal; 1 round; None, SR No. Make one Search check (covering one 5-ft. square or 10x10x10-ft. goods volume) this round at +2 insight bonus as a free action."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Invisibility (Swift)"
+name = "Invisibility, Swift"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Assassin = 2, Bard = 2, Vigilante = 2 }
+summary = "V; 1 swift; Personal; 1 round (D); None, SR No. Become invisible (as invisibility) until the start of your next turn or until you attack."
+page = 153
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round (D)", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Iron Silence"
+name = "Iron Silence"
+school = "Transmutation"
+class_levels = { Assassin = 2, Bard = 2, Cleric = 2, Vigilante = 2 }
+summary = "V, S, DF; 1 std; Touch (1 suit of armor per 3 levels); 1 hour/level (D); Will negates (harmless, object), SR Yes (harmless, object). Negates the touched armor's armor check penalty on Hide and Move Silently checks (other skills still incur ACP)."
+page = 153
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, affects_objects = true, targets_creatures = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Joyful Noise"
+name = "Joyful Noise"
+school = "Abjuration"
+class_levels = { Bard = 1, Vigilante = 1 }
+summary = "S; 1 std; 10-ft.-radius emanation centered on caster; Concentration; None, SR No. Suppresses any magical silence effect within the emanation radius so sound and sonic effects function normally inside it."
+page = 154
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 10, duration = "Concentration", instantaneous = false, discharged = false, widenable = true, targets_creatures = false, affects_objects = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Listening Coin"
+name = "Listening Coin"
+school = "Divination"
+subschool = "Scrying"
+class_levels = { Bard = 4, Vigilante = 4 }
+summary = "V, S, F (2 copper/gold coins); 1 std; Touch; 1 hour/level (D); None, SR No. Links two coins on the same plane so holding the receiver coin lets you eavesdrop (Listen checks) on everything audible around the sensor coin."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, discharged = false, affects_objects = true, targets_creatures = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Listening Lorecall"
+name = "Listening Lorecall"
+school = "Divination"
+class_levels = { Druid = 2, Ranger = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, DF; 1 std; Personal; 10 minutes/level; None, SR No. Gain +4 insight bonus on Listen checks, plus blindsense 30 ft. with >= 5 Listen ranks or blindsight 15 ft. with >= 12 Listen ranks (suppressed if deafened or in silence)."
+page = 154
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 minutes/level", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Master's Touch"
+name = "Master's Touch"
+school = "Divination"
+class_levels = { Bard = 1, Sorcerer = 1, Vigilante = 1, Wizard = 1 }
+summary = "V, F (held weapon or shield); 1 swift; Personal; 1 minute/level (D); None, SR No. Grants proficiency with the single weapon or shield held in hand when cast."
+page = 154
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "swift", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mindless Rage"
+name = "Mindless Rage"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S, F; 1 std; Close (one creature); 1 round/level; Will negates, SR Yes. Compels subject to close and attack you in melee using lethal physical blows only (cannot cast spells, activate magic items, or use ranged weapons)."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Nature's Favor"
+name = "Nature's Favor"
+school = "Evocation"
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S, DF; 1 std; Touch (animal); 1 minute; Will negates (harmless), SR Yes (harmless). Grants touched animal +1 luck bonus per 3 caster levels (min +1, max +5 at CL 15th) on attack and weapon damage rolls."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 minute", instantaneous = false, discharged = false, variable_numeric_effect = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Nightstalker's Transformation"
+name = "Nightstalker's Transformation"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M (300 gp potion of cat's grace); 1 std; Personal; 1 round/level (D); None, SR No. Gain +4 enhancement Dex, +3 luck AC, +5 luck Reflex, +5 competence Spot/Listen/Hide/Move Silently, Weapon Finesse, Evasion, +3d6 Sneak Attack, and proficiency with simple weapons plus hand crossbow, rapier, sap, shortbow, and short sword, but lose all spellcasting for duration."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 300, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Protege"
+name = "Protege"
+school = "Transmutation"
+class_levels = { Bard = 6 }
+summary = "V, S; 1 round; Touch (humanoid); 1 minute/level (D); Will negates (harmless), SR Yes (harmless). Subject temporarily functions as a Bard of half your Bard level for Bardic Music, Bardic Knowledge, and Perform ranks (using subject's own Cha/Int modifiers; no spellcasting granted)."
+page = 155
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Shadow Form"
+name = "Shadow Form"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Assassin = 4, Sorcerer = 5, Wizard = 5 }
+summary = "V, S, M; 1 std; Personal; 1 minute/level (D); None, SR No. Gain +4 competence bonus on Escape Artist, Hide, and Move Silently plus concealment (20% miss chance); pass through solid barriers <= 5 ft. thick (or 10 ft. at >= 15 Escape Artist ranks) with Escape Artist checks."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 minute/level (D)", instantaneous = false, discharged = false, spellguard_defensive = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sniper's Eye"
+name = "Sniper's Eye"
+school = "Transmutation"
+class_levels = { Assassin = 4 }
+summary = "V, S, F (magnifying glass); 1 std; Personal; 1 round/level (D); None, SR No. While remaining in your square: gain darkvision 60 ft., +10 competence Spot, ignore concealment miss chances other than magical total concealment, and extend ranged Sneak Attack and Death Attack range out to 60 ft."
+page = 156
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sniper's Shot"
+name = "Sniper's Shot"
+school = "Divination"
+class_levels = { Assassin = 1, Ranger = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 swift; Personal; 1 round; None, SR No. Removes the 30-ft. maximum distance limit on your ranged Sneak Attacks until the start of your next turn."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sonic Weapon"
+name = "Sonic Weapon"
+school = "Transmutation"
+descriptors = ["Sonic"]
+class_levels = { Bard = 2, Sorcerer = 2, Vigilante = 2, Wizard = 2 }
+summary = "V; 1 std; Touch (weapon); 1 minute/level (D); None, SR No. Sheathes touched melee or ranged weapon in sonic energy dealing +1d6 sonic damage on each hit (bows/crossbows/slings bestow this on ammunition)."
+page = 157
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level (D)", instantaneous = false, discharged = false, variable_numeric_effect = true, affects_objects = true, targets_creatures = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Spectral Weapon"
+name = "Spectral Weapon"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Assassin = 3, Bard = 4, Sorcerer = 3, Vigilante = 4, Wizard = 3 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); Will partial, SR Yes. Conjure a quasi-real proficient melee weapon that makes melee touch attacks; Will save reduces weapon damage by half and negates special weapon effects."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Speechlink"
+name = "Speechlink"
+school = "Divination"
+class_levels = { Bard = 3, Vigilante = 3 }
+summary = "V, S; 1 std; Touch (you and one willing creature); 10 minutes/level (D); None, SR No. You and touched creature can communicate vocally across any distance on the same plane regardless of ambient noise."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "10 minutes/level (D)", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Tactical Precision"
+name = "Tactical Precision"
+school = "Divination"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 2, Vigilante = 2 }
+summary = "V, S, M; 1 std; Close (1 ally/level <= 30 ft. apart); 1 round/level; Will negates (harmless), SR Yes (harmless). Allies flanking the same foe with another affected ally gain +2 insight on melee attacks (total +4 flanking) and +1d6 precision damage."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, discharged = false, variable_numeric_effect = true, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Train Animal"
+name = "Train Animal"
+school = "Enchantment"
+subschool = "Charm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Druid = 2, Ranger = 2 }
+summary = "V, S, DF; 10 min.; Touch (animal); 1 hour/level; Will negates (harmless), SR Yes (harmless). Temporarily imparts floor(caster level / 2) bonus tricks (max 5 tricks at CL 10th) to touched animal."
+page = 157
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "touch", duration = "1 hour/level", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Vine Strike"
+name = "Vine Strike"
+school = "Divination"
+class_levels = { Druid = 1, Ranger = 1 }
+summary = "V, DF; 1 swift; Personal; 1 round; None, SR No. Deliver Sneak Attacks against plant creatures for 1 round as if they were not immune (does not enable critical hits)."
+page = 158
+profile = { verbal = true, somatic = false, material_or_focus = true, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Wail of Doom"
+name = "Wail of Doom"
+school = "Necromancy"
+descriptors = ["Fear", "Mind-Affecting", "Sonic"]
+class_levels = { Bard = 5 }
+summary = "V; 1 std; 30-ft. cone-shaped burst; Instantaneous and 1 round/level (or 1 round); Will partial, SR Yes. Deals 1d4 sonic/fear damage per caster level (max 15d4) and panics targets for 1 round/level; successful Will save halves damage and reduces panic to shaken for 1 round."
+page = 158
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "fixed", fixed_range_feet = 30, duration = "Instantaneous", instantaneous = false, discharged = false, widenable = true, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, energy = "sonic", damage_kind = { kind = "energy", energy = "sonic" }, damage = { dice = "min(CASTERLEVEL,15)", die_sides = 4, flat = "0", packets = "1", area = true }, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "War Cry"
+name = "War Cry"
+school = "Enchantment"
+subschool = "Compulsion"
+descriptors = ["Mind-Affecting", "Sonic"]
+class_levels = { Bard = 4 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); Will negates (see text), SR Yes (see text). Gain +2 morale bonus on attack and damage rolls (+4 morale when charging); foe damaged by your charge melee attack must pass a Will save or become panicked for 1 round."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, discharged = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wracking Touch"
+name = "Wracking Touch"
+school = "Necromancy"
+class_levels = { Druid = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Touch (living creature); Instantaneous; Fortitude half, SR Yes. Melee touch deals 1d6 + min(CL, 10) damage and applies your Sneak Attack damage even if target is not flanked or denied Dexterity (creatures immune to critical hits take no Sneak Attack bonus)."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "touch", duration = "Instantaneous", instantaneous = true, discharged = false, hit_point_damage = true, variable_numeric_effect = true, targets_creatures = true, damage_kind = { kind = "untyped" }, damage = { dice = "1", die_sides = 6, flat = "min(CASTERLEVEL,10)", packets = "1", area = false }, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Wraithstrike"
+name = "Wraithstrike"
+school = "Transmutation"
+class_levels = { Assassin = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 swift; Personal; 1 round; None, SR No. Your melee weapon and natural attacks resolve as melee touch attacks until the start of your next turn."
+page = 158
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round", instantaneous = false, discharged = false, targets_creatures = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ==============================================================================
+# Vigilante Spell List Extensions (p. 88: 1st–4th Level, 90 entries)
+# Ensures full Vigilante access across PHB and Spell Compendium profiles.
+# ==============================================================================
+
+# --- 1st-Level Vigilante Spells (32) ---
+[[spell_list_extensions]]
+spell = "Accelerated Movement"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Alarm"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Animate Rope"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Comprehend Languages"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Secret Doors"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Distort Speech"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Erase"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Expeditious Retreat (Swift)"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Feather Fall"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Identify"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Joyful Noise"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Know Direction"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mage Hand"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Magic Mouth"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Master's Touch"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Message"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Nystul's Magic Aura"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Obscure Object"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Open/Close"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Prestidigitation"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Read Magic"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Resistance"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Undetectable Alignment"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Ventriloquism"
+source_book = "phb"
+class_levels = { Vigilante = 1 }
+page = 88
+
+# --- 2nd-Level Vigilante Spells (24) ---
+[[spell_list_extensions]]
+spell = "Alter Self"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Bladeweave"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Blindness/Deafness"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Blur"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Thoughts"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Fly (Swift)"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hypnotic Pattern"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Invisibility"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Invisibility (Swift)"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Iron Silence"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Locate Object"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Minor Image"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Mirror Image"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Misdirection"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Pyrotechnics"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Scare"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Silence"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Sonic Weapon"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Tactical Precision"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Tongues"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Whispering Wind"
+source_book = "phb"
+class_levels = { Vigilante = 2 }
+page = 88
+
+# --- 3rd-Level Vigilante Spells (20) ---
+[[spell_list_extensions]]
+spell = "Allegro"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Blink"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Clairaudience/Clairvoyance"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Displacement"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Fear"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Gaseous Form"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Glibness"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Haste"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Illusory Script"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Invisibility Sphere"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Major Image"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Remove Curse"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Scrying"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Sculpt Sound"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Secret Page"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "See Invisibility"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Slow"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Speak with Animals"
+source_book = "phb"
+class_levels = { Vigilante = 3 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Speechlink"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 3 }
+page = 88
+
+# --- 4th-Level Vigilante Spells (14; fixes cad_spells.lst Vigilante=3 typo) ---
+[[spell_list_extensions]]
+spell = "Break Enchantment"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Detect Scrying"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Hallucinatory Terrain"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Legend Lore"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Listening Coin"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Locate Creature"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Rainbow Pattern"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Repel Vermin"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Shadow Conjuration"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Speak with Plants"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Spectral Weapon"
+source_book = "spell_compendium"
+class_levels = { Vigilante = 4 }
+page = 88
+
+[[spell_list_extensions]]
+spell = "Zone of Silence"
+source_book = "phb"
+class_levels = { Vigilante = 4 }
+page = 88

@@ -1,0 +1,1535 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Fiend Folio — Monsters & Templates A–M (pp. 12–125)
+# Verified against Fiend Folio RAW & Official D&D v.3.5 Accessory Update Booklet.
+#
+# Cross-Book Canonical Deduplication Note (A–M):
+#   - Angel (Astral Deva), Inevitable (Kolyarut), and Krenshar are omitted
+#     because they are canonically defined in mm (Monster Manual 3.5e).
+#   - Cerebrilith is omitted because it is canonically defined in
+#     expanded_psionics_handbook/races_and_monsters.toml.
+#   - Chwidencha is omitted because it is canonically defined in
+#     drow_of_the_underdark/spells_equipment_monsters.toml.
+#   - Devil (Paeliryon), Devil (Spinagon), and Devil (Xerfilstyx) are omitted
+#     because they are canonically updated in fiendish_codex_ii.
+#   - Fey'ri is omitted because it is canonically updated in Forgotten Realms
+#     (races_of_faerun / players_guide_to_faerun).
+#   - Githyanki and Githzerai are omitted because they are canonically defined
+#     in mm and expanded_psionics_handbook.
+#   - Mongrelfolk is omitted because it is canonically defined in
+#     races_of_destiny/races_and_variants.toml.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Monsters A–M (78 entries, pp. 12–124)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Abrian"
+name = "Abrian"
+size = "M"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 2, INT = -4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Ranger"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 10
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.12", reason = "Abrian natural armor" } } }, source = { source = "Fiend Folio p.12", reason = "Abrian natural armor" } },
+]
+summary = "Medium Magical Beast (Extraplanar) (CR 1; 2d10 RHD + LA +1). Flightless Outlands avian predator with beak (1d6+2, 19–20/x3 augmented critical) and kick, Stench (10 ft., Fort DC 12 sickened), and +4 racial Jump/Listen/Spot. Favored Class: Ranger."
+page = 12
+
+[[races]]
+id = "Abyssal Ghoul"
+name = "Abyssal Ghoul"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 8, INT = 4, WIS = 6, CHA = 8 }
+vision = ["Blindsight (90 ft.)", "Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 16
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.13", reason = "Abyssal Ghoul natural armor" } } }, source = { source = "Fiend Folio p.13", reason = "Abyssal Ghoul natural armor" } },
+]
+summary = "Medium Undead (Extraplanar) (CR 10). Eyeless Abyssal corpse-stalker with Blindsight 90 ft., Paralysis bite/claws (Fort DC 22), Improved Grab + 1d6 permanent Wisdom Drain pincers, Sneak Attack +2d6, Turn Resistance +4, SR 21, and Death Throes."
+page = 13
+
+[[races]]
+id = "Ahuizotl"
+name = "Ahuizotl"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 8, INT = -4, WIS = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.14", reason = "Ahuizotl natural armor" } } }, source = { source = "Fiend Folio p.14", reason = "Ahuizotl natural armor" } },
+]
+summary = "Large Magical Beast (Aquatic) (CR 6; swim 50 ft.; Space/Reach 10 ft./5 ft., 15 ft. with tail). Amphibious hunter with Voice Mimicry (weeping human lure), 15-ft. prehensile Tail Hand (Improved Grab + Drowning drag), 2 claws + bite, Amphibious, DR 5/magic."
+page = 14
+
+[[races]]
+id = "Aoa (Droplet)"
+name = "Aoa, Droplet"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 4, INT = -2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 8
+summary = "Medium Outsider (Extraplanar) (CR 3; fly 30 ft. perfect). Quicksilver mirror-droplet with +2 deflection AC, Reflective Spell Resistance 19 (failed caster level checks rebound spells onto caster), Dispelling Touch (as Dispel Magic), and Resistance to Cold/Fire 20."
+page = 15
+
+[[races]]
+id = "Aoa (Sphere)"
+name = "Aoa, Sphere"
+size = "H"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 10, CON = 12, INT = 2, WIS = 6, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+summary = "Huge Outsider (Extraplanar) (CR 13; fly 50 ft. perfect; Space/Reach 15 ft./10 ft.). Greater liquid-mercury sphere with +5 deflection AC, Reflective Spell Resistance 29, Dispelling Touch & Reflective Pulse (30-ft. Greater Dispel Magic), Resistance to Cold/Fire 20."
+page = 15
+
+[[races]]
+id = "Aquatic Ooze (Bloodbloater)"
+name = "Bloodbloater"
+size = "S"
+speed_feet = 0
+creature_type = "Ooze"
+subtypes = ["Aquatic", "Swarm"]
+ability_adjustments = { DEX = 2, CON = 6, WIS = -8, CHA = -8 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 10
+summary = "Small Ooze (Aquatic, Swarm) (CR 4; swim 20 ft.). Colony of Tiny crimson jelly-oozes dealing 1d6 swarm + 2d4 acid damage, Distraction (Fort DC 15), and Blood Drain (1d4 Str damage per round)."
+page = 16
+
+[[races]]
+id = "Aquatic Ooze (Flotsam Ooze)"
+name = "Flotsam Ooze"
+size = "L"
+speed_feet = 10
+creature_type = "Ooze"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 10, DEX = -4, CON = 10, WIS = -8, CHA = -8 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+summary = "Large Ooze (Aquatic) (CR 4; swim 20 ft.; Space/Reach 10 ft./5 ft.). Debris-camouflaged surface ooze (Spot DC 20 transparent) with Adhesive Slime (weapons stick on Ref DC 18), Improved Grab, and Constrict (1d6+7)."
+page = 17
+
+[[races]]
+id = "Aquatic Ooze (Reekmurk)"
+name = "Reekmurk"
+size = "H"
+speed_feet = 10
+creature_type = "Ooze"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 16, DEX = -4, CON = 14, WIS = -8, CHA = -8 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+summary = "Huge Ooze (Aquatic) (CR 7; swim 30 ft.; Space/Reach 15 ft./10 ft.). Oily black deep-sea ooze with 2d6+12 + 2d6 acid slam, Improved Grab + Constrict, Nauseating Stench, Unnatural Mist (30% concealment), and Sunlight Vulnerability."
+page = 17
+
+[[races]]
+id = "Bacchae"
+name = "Bacchae"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+ability_adjustments = { DEX = 4, CON = 4, WIS = 2, CHA = 6 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 6
+damage_reduction = ["5/cold iron"]
+summary = "Medium Fey (CR 3). Ecstatic revelers with Debauchery Aura (30 ft., Will DC 15 draws creatures into endless revel until exhausted), Pack Frenzy claws/bite, Immunity to poison and intoxication, and DR 5/cold iron."
+page = 18
+
+[[races]]
+id = "Bhut"
+name = "Bhut"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 8, DEX = 6, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 12
+damage_reduction = ["10/cold iron and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.19", reason = "Bhut natural armor" } } }, source = { source = "Fiend Folio p.19", reason = "Bhut natural armor" } },
+]
+summary = "Medium Undead (CR 7). Backward-footed corpse-devouring spirit with Assume Humanoid Shape, Paralysis claws/bite (Fort DC 17; bite 18–20/x3 augmented critical), Cold Immunity, Sunlight Powerlessness, and DR 10/cold iron and magic."
+page = 19
+
+[[races]]
+id = "Blackstone Gigant"
+name = "Blackstone Gigant"
+size = "G"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 28, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 32
+racial_hit_die = 10
+damage_reduction = ["15/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 22, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.21", reason = "Blackstone Gigant natural armor" } } }, source = { source = "Fiend Folio p.21", reason = "Blackstone Gigant natural armor" } },
+]
+summary = "Gargantuan Construct (Extraplanar) (CR 18; fly 40 ft. clumsy; Space/Reach 20 ft./20 ft.). Four-armed monolith with 4 slams (2d8+14 + Petrification Fort DC 26), Animate Statue, Immunity to Magic, and DR 15/adamantine."
+page = 21
+
+[[races]]
+id = "Blood Hawk"
+name = "Blood Hawk"
+size = "S"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = -8, WIS = 4, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.22", reason = "Blood Hawk natural armor" } } }, source = { source = "Fiend Folio p.22", reason = "Blood Hawk natural armor" } },
+]
+summary = "Small Magical Beast (CR 1/2; fly 80 ft. average). Crimson raptor with 2 Wounding Claws (1 hp/round cumulative bleed) + beak, Weapon Finesse, Blood Frenzy, and +8 racial Spot."
+page = 22
+
+[[races]]
+id = "Bloodthorn"
+name = "Bloodthorn"
+size = "L"
+speed_feet = 0
+creature_type = "Plant"
+ability_adjustments = { STR = 8, DEX = 2, CON = 8, WIS = 2, CHA = -4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.23", reason = "Bloodthorn natural armor" } } }, source = { source = "Fiend Folio p.23", reason = "Bloodthorn natural armor" } },
+]
+summary = "Large Plant (CR 4; immobile; 15-ft. vine reach). Carnivorous desert shrub with 4 thorny tendrils (1d6+4), Improved Grab, and Blood Drain (impales grappled prey on hollow thorns for 1d4 Con damage/round)."
+page = 23
+
+[[races]]
+id = "Bonespear"
+name = "Bonespear"
+size = "L"
+speed_feet = 30
+creature_type = "Vermin"
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.24", reason = "Bonespear natural armor" } } }, source = { source = "Fiend Folio p.24", reason = "Bonespear natural armor" } },
+]
+summary = "Large Mindless Vermin (CR 7; Space/Reach 10 ft./5 ft.). Chitinous ambush hunter launching 4 tethered bone-spears up to 50 ft. (1d8+5 piercing + Improved Grab + reel-in to 2d6+7 bite)."
+page = 24
+
+[[races]]
+id = "Canomorph (Haraknin)"
+name = "Canomorph, Haraknin"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful", "Shapechanger"]
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Scent"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.28", reason = "Haraknin natural armor" } } }, source = { source = "Fiend Folio p.28", reason = "Haraknin natural armor" } },
+]
+summary = "Medium LE Outsider (Shapechanger) (CR 4; 5d8 RHD + LA +3; 60 ft. in hound form). Hell-hound/Cold-hound canomorph with Alternate Form, Cold Immunity, Fire Vulnerability, Bite (+1d6 cold + Trip), and Barbarian Rage 1/day."
+page = 28
+
+[[races]]
+id = "Canomorph (Shadurakul)"
+name = "Canomorph, Shadurakul"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful", "Shapechanger"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 8, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Scent"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 9
+racial_hit_die = 8
+level_adjustment = 4
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.29", reason = "Shadurakul natural armor" } } }, source = { source = "Fiend Folio p.29", reason = "Shadurakul natural armor" } },
+]
+summary = "Medium LE Outsider (Shapechanger) (CR 8; 9d8 RHD + LA +4; 50 ft. in hound form). Shadow-mastiff canomorph with Alternate Form, Bay (300-ft. panic Will DC 16), Shadow Blend (total concealment in non-daylight), Trip, and DR 5/good or silver."
+page = 29
+
+[[races]]
+id = "Canomorph (Vultivor)"
+name = "Canomorph, Vultivor"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Shapechanger"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, WIS = 4, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Scent"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.30", reason = "Vultivor natural armor" } } }, source = { source = "Fiend Folio p.30", reason = "Vultivor natural armor" } },
+]
+summary = "Medium CE Outsider (Shapechanger) (CR 6; 7d8 RHD + LA +3; 50 ft. in hound form). Vorr-kin canomorph with Alternate Form, Shadow Cloak, Sneak Attack +2d6, Trip, and silent movement."
+page = 30
+
+[[races]]
+id = "Caryatid Column"
+name = "Caryatid Column"
+size = "M"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 6, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+damage_reduction = ["5/-"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.31", reason = "Caryatid Column natural armor" } } }, source = { source = "Fiend Folio p.31", reason = "Caryatid Column natural armor" } },
+]
+summary = "Medium Construct (CR 3). Architectural maiden-pillar guardian with masterwork longsword, DR 5/-, Shatter Weapons (melee weapons striking it shatter on failed Fort DC 15 save), Immunity to Magic, and Column Form."
+page = 31
+
+[[races]]
+id = "Century Worm"
+name = "Century Worm"
+size = "G"
+speed_feet = 30
+creature_type = "Vermin"
+ability_adjustments = { STR = 32, CON = 22, WIS = 2, CHA = -8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 40
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 25, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.32", reason = "Century Worm natural armor" } } }, source = { source = "Fiend Folio p.32", reason = "Century Worm natural armor" } },
+]
+summary = "Gargantuan Mindless Vermin (CR 19; burrow 20 ft., swim 20 ft.; Space/Reach 20 ft./15 ft.). Apex subterranean worm with Improved Grab, Swallow Whole (4d8+16 + 2d6 acid + Wriggling Progeny larva Fort DC 34), and Keening Sonic Blast (60-ft. cone, 8d6 sonic)."
+page = 32
+
+[[races]]
+id = "Chronotyryn"
+name = "Chronotyryn"
+size = "L"
+speed_feet = 20
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.33", reason = "Chronotyryn natural armor" } } }, source = { source = "Fiend Folio p.33", reason = "Chronotyryn natural armor" } },
+]
+summary = "Large Magical Beast (Extraplanar) (CR 19; fly 60 ft. average; Space/Reach 10 ft./5 ft.). Dual-brained Acheronian time-bird with Dual Actions (two full rounds of actions every round), Adamantine Feathers, DR 15/magic, SR 28, and temporal SLAs (Time Stop, Haste, Slow, Feeblemind, Plane Shift)."
+page = 33
+
+[[races]]
+id = "Crawling Head"
+name = "Crawling Head"
+size = "H"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 18, DEX = -2, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+damage_reduction = ["10/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.35", reason = "Crawling Head natural armor" } } }, source = { source = "Fiend Folio p.35", reason = "Crawling Head natural armor" } },
+]
+summary = "Huge Undead (CR 11; Space/Reach 15 ft./10 ft.). Giant severed giant's head crawling on tentacular hair with Bite (2d8+13 + Improved Grab), Absorb Head (assimilates severed heads for temp HP/memories), Frightful Moan, and DR 10/bludgeoning and magic."
+page = 35
+
+[[races]]
+id = "Crypt Thing"
+name = "Crypt Thing"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 4, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.36", reason = "Crypt Thing natural armor" } } }, source = { source = "Fiend Folio p.36", reason = "Crypt Thing natural armor" } },
+]
+summary = "Medium Undead (CR 3). Robed skeletal tomb-warden with Scatter Defilers 1/day (50-ft. burst teleports all intruders 10d100 ft. in random directions, Will DC 16 negates), Turn Resistance +4, and DR 5/bludgeoning."
+page = 36
+
+[[races]]
+id = "Dark Creeper"
+name = "Dark Creeper"
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = -2, DEX = 4, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Move Silently,Sleight of Hand", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.38", reason = "Dark Creeper stealth" } } }, source = { source = "Fiend Folio p.38", reason = "Dark Creeper stealth" } },
+]
+summary = "Small Humanoid (Extraplanar) (CR 2; 0 RHD + LA +3). Shadow-plane skulker with See in Darkness, Darkness & Detect Magic at will, Sneak Attack +1d6, Poison Use, Light Blindness, and Spontaneous Combustion death flash. Favored Class: Rogue."
+page = 38
+
+[[races]]
+id = "Dark Stalker"
+name = "Dark Stalker"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 2, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Hide,Move Silently", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.38", reason = "Dark Stalker stealth" } } }, source = { source = "Fiend Folio p.38", reason = "Dark Stalker stealth" } },
+]
+summary = "Medium Humanoid (Extraplanar) (CR 4; 3d8 RHD + LA +3). Aristocratic leader of Dark Creepers with See in Darkness, Deeper Darkness & Fog Cloud at will, Sneak Attack +2d6, Poison Use, Light Sensitivity, and 3d6 fiery Death Throes."
+page = 38
+
+[[races]]
+id = "Darkweaver"
+name = "Darkweaver"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 8, CON = 6, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.39", reason = "Darkweaver natural armor" } } }, source = { source = "Fiend Folio p.39", reason = "Darkweaver natural armor" } },
+]
+summary = "Medium Aberration (Extraplanar) (CR 10; climb 30 ft.). Shadow-plane arachnid horror lashing 6x 30-ft. Shadow Strands (2d4 Str damage + Improved Grab + reel to bite), Shadow Stuff Web, Shadow Jump, Fast Healing 5 in darkness, SR 21."
+page = 39
+
+[[races]]
+id = "Demodand (Farastu)"
+name = "Demodand, Farastu"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demodand", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 6, CON = 8, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.42", reason = "Farastu natural armor" } } }, source = { source = "Fiend Folio p.42", reason = "Farastu natural armor" } },
+]
+summary = "Medium NE/CE Carceri Demodand Outsider (CR 11; fly 60 ft. average). Tarry-skinned jailer with Adhesive Slime (weapons stick Ref DC 19), Improved Grab, Rage, Freedom of Movement, Acid/Poison Immunity, DR 10/good, SR 23, Summon Demodand."
+page = 42
+
+[[races]]
+id = "Demodand (Kelubar)"
+name = "Demodand, Kelubar"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demodand", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 10, CON = 8, INT = 4, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["15/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.43", reason = "Kelubar natural armor" } } }, source = { source = "Fiend Folio p.43", reason = "Kelubar natural armor" } },
+]
+summary = "Medium NE/CE Carceri Demodand Outsider (CR 13; fly 60 ft. good). Slime-coated schemer with Acidic Slime (+1d8 acid on claws and corrodes striking weapons), Sneak Attack +4d6, Stench, Acid Arrow/Fog Cloud SLAs, DR 15/good, SR 25."
+page = 43
+
+[[races]]
+id = "Demodand (Shator)"
+name = "Demodand, Shator"
+size = "L"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demodand", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 14, DEX = 4, CON = 12, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["15/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.44", reason = "Shator natural armor" } } }, source = { source = "Fiend Folio p.44", reason = "Shator natural armor" } },
+]
+summary = "Large NE/CE Carceri Demodand Outsider (CR 15; fly 40 ft. poor; Space/Reach 10 ft./10 ft.). Supreme Carceri warden casting as an 8th-level Sorcerer with Paralyzing Slime (Fort DC 23), Stench, Cloudkill/Waves of Exhaustion SLAs, DR 15/good, SR 27."
+page = 44
+
+[[races]]
+id = "Demon (Alkilith)"
+name = "Demon, Alkilith"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 6, DEX = 10, CON = 10, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 8
+damage_reduction = ["15/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.46", reason = "Alkilith natural armor" } } }, source = { source = "Fiend Folio p.46", reason = "Alkilith natural armor" } },
+]
+summary = "Medium CE Tanar'ri Demon (CR 10). Amorphous green-slime demon (immune to crits/flanking, half bludgeoning) with 4 acidic pseudopods (+3d6 acid), Cloudkill Form, Command Ooze, Acid Rain/Cone of Cold/Stinking Cloud SLAs, DR 15/good, SR 21."
+page = 46
+
+[[races]]
+id = "Demon (Blood Fiend)"
+name = "Demon, Blood Fiend"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 14, DEX = 6, CON = 10, INT = 4, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["15/good and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.47", reason = "Blood Fiend natural armor" } } }, source = { source = "Fiend Folio p.47", reason = "Blood Fiend natural armor" } },
+]
+summary = "Large CE Vampiric Tanar'ri Demon (CR 14; fly 60 ft. good; Space/Reach 10 ft./10 ft.). Four-armed Abyssal vampire with Dominate Gaze (Will DC 20), 4 Energy Drain claws (1 negative level), Blood Drain bite (1d4 Con drain), Gaseous Form at will, DR 15/good and silver, SR 22."
+page = 47
+
+[[races]]
+id = "Demon (Klurichir)"
+name = "Demon, Klurichir"
+size = "H"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 18, DEX = 8, CON = 16, INT = 10, WIS = 10, CHA = 12 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 8
+damage_reduction = ["15/cold iron and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.48", reason = "Klurichir natural armor" } } }, source = { source = "Fiend Folio p.48", reason = "Klurichir natural armor" } },
+]
+summary = "Huge CE Tanar'ri Demon (CR 17; fly 60 ft. good; Space/Reach 15 ft./15 ft.). Four-armed Abyssal marshal casting as a 10th-level Sorcerer with Vorpal Abdominal Pincers (decapitates grappled foes on nat 20), Spine Volley, Blasphemy/Implosion/Fire Storm SLAs, DR 15/cold iron and good, SR 27."
+page = 48
+
+[[races]]
+id = "Demon (Maurezhi)"
+name = "Demon, Maurezhi"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Demon", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 4, DEX = 4, CON = 2, WIS = 2, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 8
+damage_reduction = ["10/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.50", reason = "Maurezhi natural armor" } } }, source = { source = "Fiend Folio p.50", reason = "Maurezhi natural armor" } },
+]
+summary = "Medium CE Ghoul-Tanar'ri Demon (CR 9; advances to 20 HD via Consume). Corpse-eating infiltrator gaining HD, memories, and Assume Shape of eaten humanoids; Paralysis claws/bite, Pounce, Animate Dead/Hold Person/Invisibility at will, DR 10/cold iron or good, SR 19."
+page = 50
+
+[[races]]
+id = "Demon (Myrmyxicus)"
+name = "Demon, Myrmyxicus"
+size = "H"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Aquatic", "Chaotic", "Demon", "Evil", "Extraplanar", "Tanar'ri"]
+ability_adjustments = { STR = 20, DEX = 6, CON = 16, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["15/cold iron and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.51", reason = "Myrmyxicus natural armor" } } }, source = { source = "Fiend Folio p.51", reason = "Myrmyxicus natural armor" } },
+]
+summary = "Huge CE Aquatic Tanar'ri Demon (CR 18; fly 50 ft. average, swim 60 ft.; Space/Reach 15 ft./15 ft.). Abyssal sea-lord wielding an Infused +3 Unholy Scythe, Breath Weapon (30-ft. cone of unholy black vapor: Unholy Blight + 1d6 Cha drain), Tail Constrict, DR 15/cold iron and good, SR 26."
+page = 51
+
+[[races]]
+id = "Demon (Skulvyn)"
+name = "Demon, Skulvyn"
+size = "L"
+speed_feet = 10
+creature_type = "Outsider"
+subtypes = ["Aquatic", "Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 6, INT = -6, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+damage_reduction = ["5/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.53", reason = "Skulvyn natural armor" } } }, source = { source = "Fiend Folio p.53", reason = "Skulvyn natural armor" } },
+]
+summary = "Large CE Aquatic Demon (CR 4; swim 50 ft.; Space/Reach 10 ft./5 ft., 10 ft. tails). River Styx predator projecting a 30-ft. Slow Aura (Will DC 13 slows non-demons) with 4 Wounding Razor Tail Lashes and DR 5/cold iron or good."
+page = 53
+
+[[races]]
+id = "Demon (Wastrilith)"
+name = "Demon, Wastrilith"
+size = "H"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Aquatic", "Chaotic", "Demon", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 6, CON = 12, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+damage_reduction = ["15/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.54", reason = "Wastrilith natural armor" } } }, source = { source = "Fiend Folio p.54", reason = "Wastrilith natural armor" } },
+]
+summary = "Huge CE Aquatic Demon (CR 11; swim 80 ft.; Space/Reach 15 ft./10 ft.). Abyssal sea-serpent demon with 60-ft. Scalding Water Breath (6d6 fire + 1d4 Str), Corrupt Water Aura, Control Water/Wall of Ice/Symbol of Pain SLAs, DR 15/good, SR 22."
+page = 54
+
+[[races]]
+id = "Angel (Monadic Deva)"
+name = "Angel, Monadic Deva"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Angel", "Extraplanar", "Good"]
+ability_adjustments = { STR = 12, DEX = 8, CON = 8, INT = 8, WIS = 8, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.56", reason = "Monadic Deva natural armor" } } }, source = { source = "Fiend Folio p.56", reason = "Monadic Deva natural armor" } },
+]
+summary = "Medium Good Angel Outsider (CR 12; fly 90 ft. good). Inner-plane celestial envoy wielding a +2 Smiting Rod (Solid Strike deals double damage on second hit in round), Protective Aura, Immunity to acid/cold/electricity/fire/death effects, DR 10/evil, SR 25, SLAs (CL 12th)."
+page = 56
+
+[[races]]
+id = "Angel (Movanic Deva)"
+name = "Angel, Movanic Deva"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Angel", "Extraplanar", "Good"]
+ability_adjustments = { STR = 8, DEX = 8, CON = 6, INT = 6, WIS = 6, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+damage_reduction = ["10/evil"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.57", reason = "Movanic Deva natural armor" } } }, source = { source = "Fiend Folio p.57", reason = "Movanic Deva natural armor" } },
+]
+summary = "Medium Good Angel Outsider (CR 9; fly 90 ft. good). Material/Positive/Negative Plane celestial soldier wielding a +1 Flaming Greatsword with Heavenly Deflection (deflects rays and ranged attacks), Protective Aura, Nature's Soothing Presence, DR 10/evil, SR 21."
+page = 57
+
+[[races]]
+id = "Dire Rhinoceros"
+name = "Dire Rhinoceros"
+size = "H"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 22, DEX = -2, CON = 14, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Low-light", "Scent"]
+playability = "non_playable"
+racial_hd = 17
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.60", reason = "Dire Rhinoceros natural armor" } } }, source = { source = "Fiend Folio p.60", reason = "Dire Rhinoceros natural armor" } },
+]
+summary = "Huge Animal (CR 9; Space/Reach 15 ft./10 ft.). Armored megafauna with Augmented Critical Gore (2d8+16, 19–20/x3), Powerful Charge (4d8+32), and Trample (2d12+16, Ref DC 29 half)."
+page = 60
+
+[[races]]
+id = "Ethergaunt (Black)"
+name = "Ethergaunt, Black"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = 20, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 16
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.66", reason = "Black Ethergaunt natural armor" } } }, source = { source = "Fiend Folio p.66", reason = "Black Ethergaunt natural armor" } },
+]
+summary = "Medium NE Aberration (Extraplanar) (CR 17; 16d8 RHD + LA +4). Supreme Ethereal mastermind casting spells as a 17th-level Wizard; Immunity to 1st–3rd level arcane spells, Enslave 3/day, Stupefying Gaze (40 ft., Will DC 28 reduces Int/Wis/Cha to 1d3), Material Jaunt, Total Vision 40 ft."
+page = 66
+
+[[races]]
+id = "Ethergaunt (Red)"
+name = "Ethergaunt, Red"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 10, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.67", reason = "Red Ethergaunt natural armor" } } }, source = { source = "Fiend Folio p.67", reason = "Red Ethergaunt natural armor" } },
+]
+summary = "Medium NE Aberration (Extraplanar) (CR 9; 5d8 RHD + LA +4). Ethereal caste-soldier casting spells as a 9th-level Wizard; armed with Etherblade, Enslave 1/day (Will DC 17), Stupefying Gaze (Will DC 17), Material Jaunt, Total Vision 40 ft."
+page = 67
+
+[[races]]
+id = "Ethergaunt (White)"
+name = "Ethergaunt, White"
+size = "M"
+speed_feet = 30
+creature_type = "Aberration"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = 16, WIS = 4, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 11
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.67", reason = "White Ethergaunt natural armor" } } }, source = { source = "Fiend Folio p.67", reason = "White Ethergaunt natural armor" } },
+]
+summary = "Medium NE Aberration (Extraplanar) (CR 13; 11d8 RHD + LA +4). Ethereal chirurgeon-savant casting spells as a 13th-level Wizard; Immunity to 1st–2nd level arcane spells, Enslave 2/day (Will DC 23), Stupefying Gaze, Material Jaunt, Total Vision 40 ft."
+page = 67
+
+[[races]]
+id = "Fensir"
+name = "Fensir"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 8, CON = 6, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Sorcerer"
+playability = "playable"
+racial_hd = 5
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.70", reason = "Fensir natural armor" } } }, source = { source = "Fiend Folio p.70", reason = "Fensir natural armor" } },
+]
+summary = "Large CN Ysgardian Troll-Giant (CR 4; 5d8 RHD + LA +2; Space/Reach 10 ft./10 ft.). Regeneration 3 (acid/fire), Transmute Mud to Rock & Rock to Mud SLAs, Dying Curse, and Sunlight Petrification (Fort DC 15 per hour in direct sunlight)."
+page = 70
+
+[[races]]
+id = "Fensir (Rakka)"
+name = "Fensir, Rakka"
+size = "H"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 16, DEX = -2, CON = 10, INT = -4, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.70", reason = "Rakka natural armor" } } }, source = { source = "Fiend Folio p.70", reason = "Rakka natural armor" } },
+]
+summary = "Huge CN Ysgardian Troll-Giant (CR 8; Space/Reach 15 ft./15 ft.). Brutish devourer-twin of the Fensir with 2 slams + bite, Regeneration 5 (acid/fire), Sense Twin, Dying Curse, and Sunlight Petrification."
+page = 70
+
+[[races]]
+id = "Feytouched"
+name = "Feytouched"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+ability_adjustments = { DEX = 2, CON = -2, CHA = 2 }
+vision = ["Low-light"]
+favored_class = "Rogue"
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.71", reason = "Feytouched woodland stealth" } } }, source = { source = "Fiend Folio p.71", reason = "Feytouched woodland stealth" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Mind-Affecting Effects (Ex)" }, source = { source = "Fiend Folio p.71", reason = "Feytouched trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Charm Person (Sp) 1/day" }, source = { source = "Fiend Folio p.71", reason = "Feytouched SLA" } },
+]
+summary = "Medium Fey (0 RHD + LA +1). Fey-blooded mortal with +2 Dex, -2 Con, +2 Cha; Low-Light Vision; complete Immunity to Mind-Affecting spells and effects; Charm Person 1/day (Sp, CL = character level); +2 racial Hide and Move Silently. Favored Class: Rogue."
+page = 71
+
+[[races]]
+id = "Fhorge"
+name = "Fhorge"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 16, CON = 10, INT = -8, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Scent"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.72", reason = "Fhorge natural armor" } } }, source = { source = "Fiend Folio p.72", reason = "Fhorge natural armor" } },
+]
+summary = "Large Magical Beast (CR 6; Space/Reach 10 ft./5 ft.). Massive tusked super-boar with Bite (2d6+12), Improved Grab, Worry (shakes grappled prey for automatic 2d6+12/round), and Ferocity/Rage."
+page = 72
+
+[[races]]
+id = "Flame Snake (Minor)"
+name = "Flame Snake, Minor"
+size = "S"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = -2, DEX = 6, CON = 2, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.74", reason = "Minor Flame Snake natural armor" } } }, source = { source = "Fiend Folio p.74", reason = "Minor Flame Snake natural armor" } },
+]
+summary = "Small NE Magical Beast (Extraplanar, Fire) (CR 1; climb 30 ft.). Elemental fire serpent with Bite (+1d4 fire + Fiery Con Poison) and Fire Subtype."
+page = 74
+
+[[races]]
+id = "Flame Snake (Lesser)"
+name = "Flame Snake, Lesser"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.75", reason = "Lesser Flame Snake natural armor" } } }, source = { source = "Fiend Folio p.75", reason = "Lesser Flame Snake natural armor" } },
+]
+summary = "Medium NE Magical Beast (Extraplanar, Fire) (CR 5; climb 40 ft.). Elemental fire serpent with Bite (+1d6 fire + Fiery Poison), Improved Grab + Constrict, Fire Trail, and Fireball/Produce Flame SLAs."
+page = 75
+
+[[races]]
+id = "Flame Snake (Greater)"
+name = "Flame Snake, Greater"
+size = "L"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar", "Fire"]
+ability_adjustments = { STR = 12, DEX = 6, CON = 8, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.75", reason = "Greater Flame Snake natural armor" } } }, source = { source = "Fiend Folio p.75", reason = "Greater Flame Snake natural armor" } },
+]
+summary = "Large NE Magical Beast (Extraplanar, Fire) (CR 10; climb 40 ft.; Space/Reach 10 ft./5 ft.). Elder fire-serpent with Fiery Aura, Constrict (+2d6 fire), Wall of Fire/Fire Seeds/Fire Storm SLAs, DR 10/magic, SR 21."
+page = 75
+
+[[races]]
+id = "Formian (Armadon)"
+name = "Formian, Armadon"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 12, DEX = 2, CON = 8, INT = -2, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.76", reason = "Armadon natural armor" } } }, source = { source = "Fiend Folio p.76", reason = "Armadon natural armor" } },
+]
+summary = "Large LN Formian Outsider (CR 8; Space/Reach 10 ft./5 ft.). Heavy artillery ant-centaur firing volleys of 4 barbed quills (60-ft. range increment) plus Serrated Bite (Improved Grab) and Hive Mind."
+page = 76
+
+[[races]]
+id = "Formian (Observer)"
+name = "Formian, Observer"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 2, DEX = 6, CON = 6, INT = 8, WIS = 8, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "True Seeing"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.77", reason = "Observer natural armor" } } }, source = { source = "Fiend Folio p.77", reason = "Observer natural armor" } },
+]
+summary = "Medium LN Formian Outsider (CR 7). Compound-eyed battlefield coordinator with All-Around Vision, Telepathic Hive Mind, Clairaudience/Clairvoyance, Dimensional Anchor, See Invisibility, True Seeing, and SR 21."
+page = 77
+
+[[races]]
+id = "Formian (Winged Warrior)"
+name = "Formian, Winged Warrior"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 6, DEX = 8, CON = 4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.77", reason = "Winged Warrior natural armor" } } }, source = { source = "Fiend Folio p.77", reason = "Winged Warrior natural armor" } },
+]
+summary = "Medium LN Formian Outsider (CR 5; fly 60 ft. good). Aerial hive-skirmisher with Sting Poison (1d4 Dex/1d4 Dex), thrown Windspike wing-barbs, Flyby Attack, Hive Mind, and SR 19."
+page = 77
+
+[[races]]
+id = "Fossergrim"
+name = "Fossergrim"
+size = "M"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Low-light"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 6
+level_adjustment = 3
+summary = "Medium Fey (Aquatic) (CR 4; 4d6 RHD + LA +3; swim 60 ft.). Waterfall knight-fey gaining Fast Healing 5 and +Cha deflection AC within 1,000 ft. of its waterfall, Amphibious, and Bluish Enchantment."
+page = 78
+
+[[races]]
+id = "Gathra"
+name = "Gathra"
+size = "L"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = 16, CON = 12, INT = -2, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.79", reason = "Gathra natural armor" } } }, source = { source = "Fiend Folio p.79", reason = "Gathra natural armor" } },
+]
+summary = "Large LE Avernian Bison-Fiend (CR 10; Space/Reach 10 ft./5 ft.). Bellowing Horn Inhale drags foes 30 ft. into its Gore (2d8+12), Flesh-Rotting Gas Breath, Powerful Charge, Trample, and DR 10/good."
+page = 79
+
+[[races]]
+id = "Giant (Bog)"
+name = "Giant, Bog"
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 14, CON = 10, INT = -2, WIS = 2 }
+vision = ["Low-light"]
+favored_class = "Barbarian"
+playability = "playable"
+racial_hd = 12
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.81", reason = "Bog Giant natural armor" } } }, source = { source = "Fiend Folio p.81", reason = "Bog Giant natural armor" } },
+]
+summary = "Large Giant (CR 8; 12d8 RHD + LA +4; swim 30 ft.; Space/Reach 10 ft./10 ft.). Mire-dwelling giant with Disease Touch (Bog Rot), Murk Cloud underwater, Swamp Camouflage, and Rock Throwing/Catching."
+page = 81
+
+[[races]]
+id = "Giant (Shadow)"
+name = "Giant, Shadow"
+size = "L"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 18, DEX = 8, CON = 10, INT = 2, WIS = 4, CHA = 4 }
+vision = ["Darkvision (90 ft.)", "Low-light"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 18
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.82", reason = "Shadow Giant natural armor" } } }, source = { source = "Fiend Folio p.82", reason = "Shadow Giant natural armor" } },
+]
+summary = "Large NE Shadow-Plane Giant (CR 14; 18d8 RHD + LA +4; Space/Reach 10 ft./10 ft.). Stealthy assassin-giant with Sneak Attack +4d6, Hide in Plain Sight, Shadow Cloak, Deeper Darkness/Shadow Walk SLAs, and SR 23."
+page = 82
+
+[[races]]
+id = "Golem (Blood Golem of Hextor)"
+name = "Golem, Blood Golem of Hextor"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 12, DEX = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 10
+damage_reduction = ["10/adamantine and bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.85", reason = "Blood Golem natural armor" } } }, source = { source = "Fiend Folio p.85", reason = "Blood Golem natural armor" } },
+]
+summary = "Large Construct (CR 8; Space/Reach 10 ft./10 ft.). Coagulated blood construct encased in iron rings; 2 slams + Improved Grab + Blood Drain (absorbs spilled blood to heal HP), Immunity to Magic, DR 10/adamantine and bludgeoning."
+page = 85
+
+[[races]]
+id = "Golem (Brain)"
+name = "Golem, Brain"
+size = "L"
+speed_feet = 20
+creature_type = "Construct"
+ability_adjustments = { STR = 14, DEX = -2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.86", reason = "Brain Golem natural armor" } } }, source = { source = "Fiend Folio p.86", reason = "Brain Golem natural armor" } },
+]
+summary = "Large Construct (CR 10; Space/Reach 10 ft./10 ft.). Elder-brain tissue construct with 2 slams (2d10+7), Stunning Mind Pulse (30-ft. burst Will DC 18 stun), Immunity to Magic (healed by Mind Blast), DR 10/adamantine."
+page = 86
+
+[[races]]
+id = "Golem (Demonflesh)"
+name = "Golem, Demonflesh"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 20, DEX = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+damage_reduction = ["15/adamantine and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.87", reason = "Demonflesh Golem natural armor" } } }, source = { source = "Fiend Folio p.87", reason = "Demonflesh Golem natural armor" } },
+]
+summary = "Large Construct (Extraplanar) (CR 13; fly 50 ft. clumsy; Space/Reach 10 ft./10 ft.). Stitched Abyssal flesh golem with 2 claws + Rend + Stinging Tail, Fear Gaze, Unholy Blight/Darkness/Teleport SLAs, Immunity to Magic, DR 15/adamantine and good."
+page = 87
+
+[[races]]
+id = "Golem (Hellfire)"
+name = "Golem, Hellfire"
+size = "L"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 20, DEX = 4, INT = -2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 20
+racial_hit_die = 10
+damage_reduction = ["15/adamantine and good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.88", reason = "Hellfire Golem natural armor" } } }, source = { source = "Fiend Folio p.88", reason = "Hellfire Golem natural armor" } },
+]
+summary = "Large Construct (Extraplanar) (CR 15; Space/Reach 10 ft./10 ft.). Baatorian magma-iron golem dealing +3d6 unholy Hellfire (bypasses fire resistance/immunity) on 2 slams and 10-ft. Hellfire Aura, Immunity to Magic, DR 15/adamantine and good."
+page = 88
+
+[[races]]
+id = "Imp (Bloodbag)"
+name = "Imp, Bloodbag"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Devil", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = -4, DEX = 6, CON = 4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.98", reason = "Bloodbag Imp natural armor" } } }, source = { source = "Fiend Folio p.98", reason = "Bloodbag Imp natural armor" } },
+]
+summary = "Tiny LE Devil Improved Familiar/Cohort (CR 3; LA +3 cohort; fly 40 ft. good). Infernal medic-imp with Transfusion (transfers own HP to heal allies), Wounding Curse, Fast Healing 2, Alternate Form, DR 5/good or silver."
+page = 98
+
+[[races]]
+id = "Imp (Euphoric)"
+name = "Imp, Euphoric"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Devil", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = -4, DEX = 8, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.99", reason = "Euphoric Imp natural armor" } } }, source = { source = "Fiend Folio p.99", reason = "Euphoric Imp natural armor" } },
+]
+summary = "Tiny LE Devil Improved Familiar/Cohort (CR 3; LA +3 cohort; fly 50 ft. perfect). Drug-dispensing imp with Hallucinogenic Sting (Fort DC 13 dazes/fascinates + 1d4 Wis), Hypnotic Slime, Fast Healing 2, DR 5/good or silver."
+page = 99
+
+[[races]]
+id = "Imp (Filth)"
+name = "Imp, Filth"
+size = "T"
+speed_feet = 20
+creature_type = "Outsider"
+subtypes = ["Devil", "Evil", "Extraplanar", "Lawful"]
+ability_adjustments = { STR = -4, DEX = 6, CON = 2, INT = 4, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playability = "cohort_only"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+damage_reduction = ["5/good or silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.99", reason = "Filth Imp natural armor" } } }, source = { source = "Fiend Folio p.99", reason = "Filth Imp natural armor" } },
+]
+summary = "Tiny LE Devil Improved Familiar/Cohort (CR 2; LA +2 cohort; fly 50 ft. good). Scribe-translator imp with +8 Forgery, Tongues, Filth Fever Bite, Diabolical Stench, Fast Healing 2, DR 5/good or silver."
+page = 99
+
+[[races]]
+id = "Inevitable (Quarut)"
+name = "Inevitable, Quarut"
+size = "L"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 14, DEX = 6, INT = 4, WIS = 8, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 10
+damage_reduction = ["15/chaotic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.102", reason = "Quarut natural armor" } } }, source = { source = "Fiend Folio p.102", reason = "Quarut natural armor" } },
+]
+summary = "Large LN Inevitable Construct (CR 17; fly 60 ft. good; Space/Reach 10 ft./10 ft.). Hourglass-filled enforcer of time and space with Temporal Stasis Touch, Time Stop/Limited Wish/Dimensional Anchor/Haste SLAs, Fast Healing 10, DR 15/chaotic, SR 28."
+page = 102
+
+[[races]]
+id = "Inevitable (Varakhut)"
+name = "Inevitable, Varakhut"
+size = "L"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Extraplanar", "Lawful"]
+ability_adjustments = { STR = 20, DEX = 6, INT = 6, WIS = 10, CHA = 10 }
+vision = ["Darkvision (60 ft.)", "Low-light", "True Seeing"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 10
+damage_reduction = ["15/chaotic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.103", reason = "Varakhut natural armor" } } }, source = { source = "Fiend Folio p.103", reason = "Varakhut natural armor" } },
+]
+summary = "Large LN Inevitable Construct (CR 19; fly 90 ft. good; Space/Reach 10 ft./10 ft.). Protector of the gods against mortal usurpers; Disintegrate Ray, Dispelling Blast, Mordenkainen's Disjunction/Forcecage SLAs, Fast Healing 15, DR 15/chaotic, SR 30."
+page = 103
+
+[[races]]
+id = "Ironmaw"
+name = "Ironmaw"
+size = "H"
+speed_feet = 10
+creature_type = "Plant"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 16, DEX = 4, CON = 10, INT = -2, WIS = 4, CHA = -2 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+damage_reduction = ["10/slashing"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.105", reason = "Ironmaw natural armor" } } }, source = { source = "Fiend Folio p.105", reason = "Ironmaw natural armor" } },
+]
+summary = "Huge Abyssal Plant (CR 12; Space/Reach 15 ft./15 ft., 60 ft. tendrils). Carnivorous iron-barked tree lashing 4x 60-ft. Wounding Tendrils (Improved Grab + reel into 3d6+12 Iron Maw + Engulfing Trunk), DR 10/slashing."
+page = 105
+
+[[races]]
+id = "Jackal Lord"
+name = "Jackal Lord"
+size = "M"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = 4, WIS = 8, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Cleric"
+playability = "playable"
+racial_hd = 9
+racial_hit_die = 8
+level_adjustment = 4
+damage_reduction = ["10/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.106", reason = "Jackal Lord natural armor" } } }, source = { source = "Fiend Folio p.106", reason = "Jackal Lord natural armor" } },
+]
+summary = "Medium CE Monstrous Humanoid (Shapechanger) (CR 8; 9d8 RHD + LA +4). High priest of jackalweres casting spells as an 8th-level Cleric; Curse of the Jackal 3/day (permanent jackal polymorph Will DC 17), Sleep Gaze, Summon Jackals, DR 10/silver."
+page = 106
+
+[[races]]
+id = "Jackalwere"
+name = "Jackalwere"
+size = "M"
+speed_feet = 40
+creature_type = "Magical Beast"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 2, DEX = 4, CON = 4, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 10
+level_adjustment = 3
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.107", reason = "Jackalwere natural armor" } } }, source = { source = "Fiend Folio p.107", reason = "Jackalwere natural armor" } },
+]
+summary = "Medium CE Magical Beast (Shapechanger) (CR 3; 4d10 RHD + LA +3). Jackal-to-human shapeshifter with Sleep Gaze (30 ft., Will DC 14), Alternate Form, Bluff/Disguise bonuses, and DR 5/cold iron. Favored Class: Rogue."
+page = 107
+
+[[races]]
+id = "Kaorti"
+name = "Kaorti"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Evil", "Extraplanar"]
+ability_adjustments = { STR = -4, DEX = 4, INT = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Wizard"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.108", reason = "Kaorti natural armor" } } }, source = { source = "Fiend Folio p.108", reason = "Kaorti natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Heal,Intimidate,Spellcraft,Survival,Use Magic Device", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Fiend Folio p.108", reason = "Kaorti racial skill bonus" } } }, source = { source = "Fiend Folio p.108", reason = "Kaorti racial skill bonus" } },
+]
+summary = "Medium NE Far Realm Outsider (CR 1; 2d8 RHD + LA +2). Excretes Kaorti Resin (Ribbon Dagger & Resin Suit); Vile Transformation bite, 1/day SLAs (Alter Self, Color Spray, Feather Fall, Ray of Enfeeblement, Spider Climb), Material Vulnerability without Resin Suit. Favored Class: Wizard."
+page = 108
+
+[[races]]
+id = "Keeper"
+name = "Keeper"
+size = "M"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = 4, WIS = 2 }
+vision = ["Blindsight (60 ft.)"]
+favored_class = "Rogue"
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.111", reason = "Keeper natural armor" } } }, source = { source = "Fiend Folio p.111", reason = "Keeper natural armor" } },
+]
+summary = "Medium N Outsider (Extraplanar) (CR 3; 4d8 RHD + LA +4). Goggle-wearing eyeless conspirator with Blindsight 60 ft. (gaze immunity), Body Switch (instant swap with another Keeper), Weapon Mimicry arms, Poison Spit, and toxic Dissolution on death."
+page = 111
+
+[[races]]
+id = "Kelp Angler"
+name = "Kelp Angler"
+size = "L"
+speed_feet = 0
+creature_type = "Plant"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 8, WIS = 4, CHA = 2 }
+vision = ["Blindsight (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.112", reason = "Kelp Angler natural armor" } } }, source = { source = "Fiend Folio p.112", reason = "Kelp Angler natural armor" } },
+]
+summary = "Large Plant (Aquatic) (CR 7; swim 20 ft.; Space/Reach 10 ft./10 ft.). Seaweed ambush plant dangling luminescent lures (Hypnotic Pattern Will DC 15), 4 tendrils + Improved Grab + Constrict, Electricity Immunity, Resist Bludgeoning."
+page = 112
+
+[[races]]
+id = "Kelpie"
+name = "Kelpie"
+size = "L"
+speed_feet = 30
+creature_type = "Fey"
+subtypes = ["Aquatic", "Shapechanger"]
+ability_adjustments = { STR = 6, DEX = 6, CON = 6, INT = -2, WIS = 2, CHA = 8 }
+vision = ["Low-light"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 6
+damage_reduction = ["10/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.113", reason = "Kelpie natural armor" } } }, source = { source = "Fiend Folio p.113", reason = "Kelpie natural armor" } },
+]
+summary = "Large NE Fey (Aquatic, Shapechanger) (CR 6; swim 50 ft.; Space/Reach 10 ft./5 ft.). Seaweed water-horse shifting into horse or maiden; Mass Charm lures victims onto its Adhesive Hide to drag them underwater to drown; DR 10/cold iron."
+page = 113
+
+[[races]]
+id = "Khaasta"
+name = "Khaasta"
+size = "L"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Extraplanar", "Reptilian"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 4 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Ranger"
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.114", reason = "Khaasta natural armor" } } }, source = { source = "Fiend Folio p.114", reason = "Khaasta natural armor" } },
+]
+summary = "Large CE Outlands Reptilian Mercenary (CR 3; 3d8 RHD + LA +3; Space/Reach 10 ft./10 ft.). +8 Str, +2 Dex, +4 Con, +6 natural armor; Crest Horn Gore (2d4) + Bite (1d6) alongside halberd/shield. Favored Class: Ranger."
+page = 114
+
+[[races]]
+id = "Kuldurath"
+name = "Kuldurath"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 12, DEX = 4, CON = 10, INT = -6, WIS = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.115", reason = "Kuldurath natural armor" } } }, source = { source = "Fiend Folio p.115", reason = "Kuldurath natural armor" } },
+]
+summary = "Large Magical Beast (Extraplanar) (CR 7; Space/Reach 10 ft./5 ft.). Yugoloth war-steed with Share Defenses (extends its SR 20, acid/poison immunity, and saving throw bonuses to its rider), Gore, Kick, and Trample."
+page = 115
+
+[[races]]
+id = "Living Holocaust"
+name = "Living Holocaust"
+size = "M"
+speed_feet = 0
+creature_type = "Outsider"
+subtypes = ["Air", "Evil", "Extraplanar", "Fire"]
+ability_adjustments = { DEX = 12, CON = 8, INT = 2, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+damage_reduction = ["15/magic"]
+summary = "Medium NE Elemental-Spirit Outsider (CR 13; fly 60 ft. perfect). Sentient fire-whirlwind with Whirlflame (engulfs and burns victims from the inside out for 6d6 fire + 1d6 Con drain), Holocaust Wind, DR 15/magic, SR 24."
+page = 118
+
+[[races]]
+id = "Lucent Worm"
+name = "Lucent Worm"
+size = "G"
+speed_feet = 30
+creature_type = "Magical Beast"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 24, DEX = -2, CON = 16, INT = -8, WIS = 2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "Low-light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 22
+racial_hit_die = 10
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 18, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.119", reason = "Lucent Worm natural armor" } } }, source = { source = "Fiend Folio p.119", reason = "Lucent Worm natural armor" } },
+]
+summary = "Gargantuan Magical Beast (Extraplanar) (CR 17; burrow 20 ft.; Space/Reach 20 ft./15 ft.). Translucent radiant worm with Brilliant Aura (30-ft. Fort DC 29 blindness), Improved Grab, Swallow Whole (prismatic radiant digestion), Ray Reflection, DR 15/magic."
+page = 119
+
+[[races]]
+id = "Maug"
+name = "Maug"
+size = "L"
+speed_feet = 40
+creature_type = "Construct"
+subtypes = ["Extraplanar"]
+ability_adjustments = { STR = 8, DEX = 2, INT = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-light"]
+favored_class = "Fighter"
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 10
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.121", reason = "Maug natural armor" } } }, source = { source = "Fiend Folio p.121", reason = "Maug natural armor" } },
+]
+summary = "Large LN Intelligent Construct (Extraplanar) (CR 3; 2d10 RHD + LA +3; Space/Reach 10 ft./10 ft.). Sentient Acheron stone mercenary (+30 Large Construct bonus HP), Alertness, Rapid Repair, Armor Spikes, and one free 2,000 gp Maug Graft. Favored Class: Fighter."
+page = 121
+
+[[races]]
+id = "Maulgoth"
+name = "Maulgoth"
+size = "H"
+speed_feet = 20
+creature_type = "Aberration"
+ability_adjustments = { STR = 18, DEX = 4, CON = 14, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 8
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 16, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.123", reason = "Maulgoth natural armor" } } }, source = { source = "Fiend Folio p.123", reason = "Maulgoth natural armor" } },
+]
+summary = "Huge Deep-Underdark Aberration (CR 17; burrow 20 ft. through solid stone; Space/Reach 15 ft./15 ft.). 6 stony tentacles + Improved Grab, Passwall/Stone Shape/Wall of Stone at will, Dominate Monster, DR 10/adamantine, SR 25."
+page = 123
+
+[[races]]
+id = "Megatherium"
+name = "Megatherium"
+size = "H"
+speed_feet = 30
+creature_type = "Animal"
+ability_adjustments = { STR = 18, CON = 10, INT = -8, WIS = 2, CHA = -4 }
+vision = ["Low-light", "Scent"]
+playability = "non_playable"
+racial_hd = 13
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.124", reason = "Megatherium natural armor" } } }, source = { source = "Fiend Folio p.124", reason = "Megatherium natural armor" } },
+]
+summary = "Huge Prehistoric Animal (CR 5; climb 10 ft.; Space/Reach 15 ft./15 ft.). Giant ground sloth with 2 claws (2d6+9), Improved Grab, and Rend (4d6+13)."
+page = 124
+
+# ------------------------------------------------------------------------------
+# Section 2: Templates A–M (3 entries, pp. 89–93)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Half-Fey"
+name = "Half-Fey"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 2
+ability_adjustments = { DEX = 2, CON = -2, WIS = 2, CHA = 4 }
+type_override = "Fey"
+vision = ["Low-light"]
+damage_reduction = [
+  { value = "5/cold iron", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Butterfly Wings (Fly 2x Base Land Speed, Good)" }, source = { source = "Fiend Folio p.89", reason = "Half-Fey flight" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Immunity to Enchantment Spells and Effects" }, source = { source = "Fiend Folio p.89", reason = "Half-Fey immunity" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Spell-Like Abilities (Half-Fey)" }, source = { source = "Fiend Folio p.89", reason = "HD-scaled SLAs (Charm Person at will, Hypnotism, Faerie Fire, Glitterdust, Enthrall, Tasha's Hideous Laughter, Confusion, Emotion, Eyebite, Mass Invisibility, Geas/Quest, Insanity, Otto's Irresistible Dance)" } },
+]
+summary = "Inherited Fey template for any corporeal living creature (+2 Dex, -2 Con, +2 Wis, +4 Cha). Type becomes Fey; gains butterfly wings (fly 2x base land speed, good), Low-Light Vision, DR 5/cold iron, complete immunity to enchantment spells/effects, and HD-scaled SLAs (including Charm Person at will if Wis/Cha 8+). CR +1; LA +2."
+page = 89
+
+[[templates]]
+id = "Half-Illithid"
+name = "Half-Illithid"
+kind = "acquired"
+playability = "playable"
+level_adjustment = 5
+ability_adjustments = { STR = 2, DEX = 4, CON = 2, INT = 4, WIS = 4, CHA = 4 }
+type_override = "Aberration"
+vision = ["Darkvision (60 ft.)"]
+spell_resistance = "10+HD"
+type_tags = ["Template", "Acquired"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.90", reason = "Half-Illithid natural armor" } } }, source = { source = "Fiend Folio p.90", reason = "Half-Illithid natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "4 Tentacles, Improved Grab & Extract (Ex)" }, source = { source = "Fiend Folio p.90", reason = "Half-Illithid brain extraction" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Mind Blast 1/day (Sp, 40-ft. Cone)" }, source = { source = "Fiend Folio p.90", reason = "Half-Illithid Mind Blast" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Telepathy 100 ft. (Su)" }, source = { source = "Fiend Folio p.90", reason = "Half-Illithid telepathy" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Psionics (Half-Illithid SLAs)" }, source = { source = "Fiend Folio p.90", reason = "HD-scaled SLAs (Detect Thoughts, Levitate, Suggestion, Charm Monster, Astral Projection, Plane Shift)" } },
+]
+summary = "Ceremorphosis template for corporeal non-humanoid creatures (+2 Str, +4 Dex, +2 Con, +4 Int, +4 Wis, +4 Cha, +3 natural armor). Type becomes Aberration; gains 4 mouth tentacles (1d4 + Improved Grab + Extract brain), Mind Blast 1/day (40-ft. cone stun 1d4 rds), Telepathy 100 ft., SR 10 + HD, and HD-scaled SLAs. CR +3; LA +5."
+page = 90
+
+[[templates]]
+id = "Half-Troll"
+name = "Half-Troll"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 4
+cr_adjustment = 2
+ability_adjustments = { STR = 6, DEX = 2, CON = 6, INT = -2, CHA = -2 }
+type_override = "Giant"
+vision = ["Darkvision (60 ft.)", "Low-light", "Scent"]
+type_tags = ["Template", "Inherited"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Fiend Folio p.92", reason = "Half-Troll natural armor" } } }, source = { source = "Fiend Folio p.92", reason = "Half-Troll natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Fast Healing 5 (Ex)" }, source = { source = "Fiend Folio p.92", reason = "Half-Troll fast healing" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "2 Claws, Bite & Rend (Ex)" }, source = { source = "Fiend Folio p.92", reason = "Half-Troll natural weapons" } },
+]
+summary = "Inherited Giant template for corporeal living creatures (+6 Str, +2 Dex, +6 Con, -2 Int, -2 Cha, +4 natural armor). Type becomes Giant; gains 2 claws + bite, Rend (2x claw + 1.5x Str when both claws hit), Fast Healing 5, Darkvision 60 ft., Low-Light Vision, and Scent. CR +2; LA +4."
+page = 92

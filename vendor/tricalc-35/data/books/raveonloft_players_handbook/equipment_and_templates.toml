@@ -1,0 +1,634 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Ravenloft Player's Handbook (Sword & Sorcery Studios, 2003)
+#   - Section 1: Melee Weapons, Renaissance Firearms, Ammunition & Gear (21, pp. 70–72)
+#   - Section 2: Monster Hunter Talisman Modifier (1, p. 55)
+#   - Section 3: Half-Vistani Tribal Heritage Templates (7 Playable, p. 41)
+#   - Section 4: Curse, Companion & Gothic Horror Monster Templates (12, Appendix)
+#
+# Cross-Book Disambiguation Notes:
+#   - Renaissance firearms/explosives also present in DMG (`Pistol`, `Musket`,
+#     `Bomb`, `Smoke Bomb`, `Gunpowder (Keg)`) are disambiguated with
+#     ` (Ravenloft)` to preserve clean Bahamut inclusive loading alongside DMG.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Weapons, Renaissance Firearms, Clocks, Automatons & Gear (21, pp. 70–72)
+# ------------------------------------------------------------------------------
+
+[[equipment]]
+id = "Bayonet"
+name = "Bayonet"
+cost_gp = 1.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Simple", "Melee", "Light", "Piercing", "Dagger"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Bayonet"
+summary = "Simple light piercing blade (1d4, 20/x2); may be wielded in hand like a dagger or affixed to a musket barrel to turn the musket into a two-handed simple piercing spear (1d8, 20/x2, imposing -2 penalty on ranged shots while affixed)."
+page = 70
+
+[[equipment]]
+id = "Straight Razor"
+name = "Straight Razor"
+cost_gp = 2.0
+weight_lb = 0.5
+type_tags = ["Weapon", "Simple", "Melee", "Light", "Slashing", "Dagger"]
+damage = "1d4"
+crit_mult = "x3"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Straight Razor"
+summary = "Simple light folding barber's razor (1d4 slashing, 20/x3); easily concealed on the body (+2 circumstance bonus on Sleight of Hand checks to hide)."
+page = 70
+
+[[equipment]]
+id = "Parthian Rapier"
+name = "Parthian Rapier"
+cost_gp = 300.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Exotic", "Melee", "Ranged", "OneHanded", "Piercing", "Sword", "Firearm"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Parthian Rapier"
+summary = "Exotic Renaissance combination weapon (Cultural Level 9) wedding a rapier blade (1d6 piercing, 18–20/x2, Weapon Finesse eligible) to a single-shot flintlock pistol barrel built along the hilt (1d10 piercing, 20/x3, 50-ft. range increment; requires Exotic Weapon Proficiency [Firearms] to fire without -4 penalty)."
+page = 70
+
+[[equipment]]
+id = "Pistol (Ravenloft)"
+name = "Pistol"
+cost_gp = 250.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Projectile", "Piercing"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Firearms"
+summary = "Cultural Level 9 Renaissance flintlock/wheellock handgun (1d10 piercing, 20/x3, 50-ft. range increment; standard action reload [move action with Rapid Reload]; wet powder fails to fire and natural 1 misfires)."
+page = 70
+
+[[equipment]]
+id = "Musket (Ravenloft)"
+name = "Musket"
+cost_gp = 500.0
+weight_lb = 10.0
+type_tags = ["Weapon", "Exotic", "Ranged", "Firearm", "Projectile", "Piercing"]
+damage = "1d12"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Firearms"
+summary = "Cultural Level 9 Renaissance two-handed longarm (1d12 piercing, 20/x3, 150-ft. range increment; standard action reload; accepts a mounted Bayonet)."
+page = 70
+
+[[equipment]]
+id = "Bullets (Pistol)"
+name = "Bullets, Pistol (10)"
+cost_gp = 3.0
+weight_lb = 2.0
+type_tags = ["Ammunition", "Firearm"]
+slot = "none"
+summary = "Pouch of 10 lead pistol balls with paper wadding (requires 1 ounce of gunpowder per shot; may be cast from alchemical silver)."
+page = 70
+
+[[equipment]]
+id = "Bullets (Musket)"
+name = "Bullets, Musket (10)"
+cost_gp = 3.0
+weight_lb = 2.0
+type_tags = ["Ammunition", "Firearm"]
+slot = "none"
+summary = "Pouch of 10 lead musket/rifle balls with wadding (requires 1 ounce of gunpowder per shot; may be cast from alchemical silver)."
+page = 70
+
+[[equipment]]
+id = "Bomb (Ravenloft)"
+name = "Bomb"
+cost_gp = 150.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Alchemical", "Fire"]
+damage = "2d6"
+wield = "OneHanded"
+slot = "weapon"
+summary = "Cultural Level 9 black-powder iron sphere with fuse (light fuse + throw as full-round action, 10-ft. range increment; 5-ft.-radius burst deals 2d6 fire damage, Ref DC 15 half)."
+page = 70
+
+[[equipment]]
+id = "Smoke Bomb (Ravenloft)"
+name = "Smoke Bomb"
+cost_gp = 70.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Ranged", "Thrown", "Alchemical", "Smoke"]
+wield = "OneHanded"
+slot = "weapon"
+summary = "Cultural Level 9 alchemical smoke grenade (10-ft. range increment; fills a 20-ft. radius with thick smoke as fog cloud 1 round after ignition)."
+page = 70
+
+[[equipment]]
+id = "Gunpowder (Horn)"
+name = "Gunpowder (Horn)"
+cost_gp = 35.0
+weight_lb = 2.0
+type_tags = ["Goods", "SpecialSubstances", "Gunpowder"]
+slot = "none"
+summary = "Water-resistant powder horn holding 2 lb (32 firearm charges) of black powder; explodes for 2d6 fire damage in a 5-ft. burst if exposed directly to open flame."
+page = 72
+
+[[equipment]]
+id = "Gunpowder (Keg) (Ravenloft)"
+name = "Gunpowder (Keg)"
+cost_gp = 250.0
+weight_lb = 20.0
+type_tags = ["Goods", "SpecialSubstances", "Gunpowder"]
+slot = "none"
+summary = "Wooden cask holding 15 lb of black powder (20 lb total weight); detonation deals 5d6 fire damage in a 20-ft.-radius burst (Ref DC 15 half)."
+page = 72
+
+[[equipment]]
+id = "Book, Blank"
+name = "Book, Blank"
+cost_gp = 3.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Leather-bound 100-page blank journal or research ledger suitable for field notes (not treated vellum for wizard spellbooks)."
+page = 71
+
+[[equipment]]
+id = "Book, Printed"
+name = "Book, Printed"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Cultural Level 8–9 movable-type 100-page printed treatise, gazetteer, or scholarly monograph (+2 circumstance bonus on relevant Knowledge checks when consulted for 10 minutes on its specialized topic)."
+page = 71
+
+[[equipment]]
+id = "Herbs"
+name = "Herbs"
+cost_gp = 0.2
+weight_lb = 1.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Bundle of dried medicinal or folkloric herbs (such as belladonna, garlic, or wolfsbane) used in Heal checks, Craft (Alchemy), and traditional folk wards."
+page = 71
+
+[[equipment]]
+id = "Automaton, Fine"
+name = "Automaton, Fine"
+cost_gp = 500.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "Clockwork"]
+slot = "none"
+summary = "Intricate Lamordian clockwork mechanism (Craft [Clockmaking] DC 25) capable of performing one programmed repetitive micro-task such as playing a music-box tune or tripping a latch."
+page = 71
+
+[[equipment]]
+id = "Automaton, Diminutive"
+name = "Automaton, Diminutive"
+cost_gp = 1000.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools", "Clockwork"]
+slot = "none"
+summary = "Diminutive spring-driven clockwork songbird or mechanical figure (Craft [Clockmaking] DC 25) able to execute a short pre-set sequence of motions once wound."
+page = 71
+
+[[equipment]]
+id = "Automaton, Tiny"
+name = "Automaton, Tiny"
+cost_gp = 2000.0
+weight_lb = 10.0
+type_tags = ["Goods", "Tools", "Clockwork"]
+slot = "none"
+summary = "Tiny clockwork marvel (Craft [Clockmaking] DC 28) such as a self-playing instrument or mechanical courier doll."
+page = 71
+
+[[equipment]]
+id = "Automaton, Small"
+name = "Automaton, Small"
+cost_gp = 4000.0
+weight_lb = 50.0
+type_tags = ["Goods", "Tools", "Clockwork"]
+slot = "none"
+summary = "Small complex Lamordian clockwork automaton (Craft [Clockmaking] DC 30), such as a chess-playing mannequin or scripted mechanical servant."
+page = 71
+
+[[equipment]]
+id = "Clock, Grandfather"
+name = "Clock, Grandfather"
+cost_gp = 400.0
+weight_lb = 80.0
+type_tags = ["Goods", "Tools", "Clock"]
+slot = "none"
+summary = "Pendulum-driven standing floor clock keeping accurate time to within 1 minute per week (Craft [Clockmaking] DC 20)."
+page = 71
+
+[[equipment]]
+id = "Clock, Mantle"
+name = "Clock, Mantle"
+cost_gp = 500.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools", "Clock"]
+slot = "none"
+summary = "Spring-wound tabletop or mantlepiece clock keeping accurate time across bumpy carriage travel (Craft [Clockmaking] DC 22)."
+page = 71
+
+[[equipment]]
+id = "Clock, Pocket"
+name = "Clock, Pocket"
+cost_gp = 1000.0
+weight_lb = 0.25
+type_tags = ["Goods", "Tools", "Clock"]
+slot = "none"
+summary = "Masterpiece miniature Lamordian/Dementlieuse pocket watch on a chain (Craft [Clockmaking] DC 25)."
+page = 71
+
+# ------------------------------------------------------------------------------
+# Section 2: Monster Hunter Talisman Modifier (1, p. 55)
+# ------------------------------------------------------------------------------
+
+[[equipment_modifiers]]
+id = "Talisman (Single Use)"
+name = "Talisman (Single Use)"
+cost_gp = 50.0
+type_tags = ["Magic", "Consumable", "Talisman"]
+item_types = ["Potion", "Consumable"]
+summary = "Monster Hunter Craft Talisman consumable ward (base price = 50 gp x spell level [1/2 for 0-level] x caster level + material/5x XP component): stores a single 0–3rd-level Monster Hunter spell in a carved fetish, prayer strip, or silver charm triggered on use or touch."
+page = 55
+
+# ------------------------------------------------------------------------------
+# Section 3: Half-Vistani Tribal Heritage Templates (7 Playable, p. 41)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Vistani Heritage (Boem)"
+name = "Vistani Heritage (Boem)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Perform", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Boem showman bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Boem)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Boem Bloodline (Ex: Perform Is Always a Class Skill and Gains +2 Racial Bonus)" }, source = { source = "RPH p.41", reason = "Boem Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the Boem tasque (entertainers, musicians, and passionate fortune-seekers): Perform is always a class skill and gains a +2 racial bonus. LA +0."
+page = 41
+
+[[templates]]
+id = "Vistani Heritage (Canjar)"
+name = "Vistani Heritage (Canjar)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Canjar arcanist bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Canjar)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Canjar Bloodline (Ex: Spellcraft and Knowledge [Arcana] Affinity; +2 Racial Bonus on Spellcraft)" }, source = { source = "RPH p.41", reason = "Canjar Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the arcane Canjar tribe (Manusa tasque): Spellcraft is always a class skill and gains a +2 racial bonus. LA +0."
+page = 41
+
+[[templates]]
+id = "Vistani Heritage (Corvara)"
+name = "Vistani Heritage (Corvara)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Sleight of Hand,Open Lock", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Corvara trickster bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Corvara)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Corvara Bloodline (Ex: Sleight of Hand and Open Lock Are Always Class Skills with +2 Racial Bonus)" }, source = { source = "RPH p.41", reason = "Corvara Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the sly Corvara tribe: Sleight of Hand and Open Lock are always class skills and gain a +2 racial bonus. LA +0."
+page = 41
+
+[[templates]]
+id = "Vistani Heritage (Equaar)"
+name = "Vistani Heritage (Equaar)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Ride", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Equaar horse-lord bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Equaar)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Equaar Bloodline (Ex: Handle Animal and Ride Are Always Class Skills with +2 Racial Bonus)" }, source = { source = "RPH p.41", reason = "Equaar Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the nomadic Equaar horse-masters (Kaldresh tasque): Handle Animal and Ride are always class skills and gain a +2 racial bonus. LA +0."
+page = 41
+
+[[templates]]
+id = "Vistani Heritage (Kamii)"
+name = "Vistani Heritage (Kamii)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Appraise,Craft (Weaponsmithing)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Kamii smith bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Kamii)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Kamii Bloodline (Ex: Appraise and Metal Craft Are Always Class Skills with +2 Racial Bonus)" }, source = { source = "RPH p.41", reason = "Kamii Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the master-smith Kamii tribe (Kaldresh tasque): Appraise and metalworking Craft skills are always class skills and gain a +2 racial bonus. LA +0."
+page = 41
+
+[[templates]]
+id = "Vistani Heritage (Naiat)"
+name = "Vistani Heritage (Naiat)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Bluff,Tumble", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Naiat reveler bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Naiat)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Naiat Bloodline (Ex: Bluff and Tumble/Perform Are Always Class Skills with +2 Racial Bonus)" }, source = { source = "RPH p.41", reason = "Naiat Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the flamboyant Naiat entertainers (Boem tasque): Bluff and Tumble (or Perform) are always class skills and gain a +2 racial bonus. LA +0."
+page = 41
+
+[[templates]]
+id = "Vistani Heritage (Vatraska)"
+name = "Vistani Heritage (Vatraska)"
+kind = "inherited"
+playability = "playable"
+level_adjustment = 0
+type_tags = ["Template", "Inherited", "Cultural", "Vistani"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Half-Vistani" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "SKILL.Heal,Craft (Alchemy)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "RPH p.41", reason = "Vatraska herbalist bloodline" } } }, source = { source = "RPH p.41", reason = "Vistani Heritage (Vatraska)" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Vatraska Bloodline (Ex: Heal and Craft [Alchemy] Are Always Class Skills with +2 Racial Bonus)" }, source = { source = "RPH p.41", reason = "Vatraska Bloodline" } },
+]
+summary = "Half-Vistani ancestral lineage of the Vatraska healers and poison-brewers (Kaldresh tasque): Heal and Craft (Alchemy) are always class skills and gain a +2 racial bonus. LA +0."
+page = 41
+
+# ------------------------------------------------------------------------------
+# Section 4: Curse, Companion & Gothic Horror Monster Templates (12, Appendix)
+# ------------------------------------------------------------------------------
+
+[[templates]]
+id = "Darkling"
+name = "Darkling"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)"]
+type_tags = ["Template", "Acquired", "Curse", "Vistani"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Vishnadd Exile Curse (Su: Stripped of Mist Navigation and Vistani Sight; Sunlight Sensitivity; Uncanny Foresight Prevents Surprise; Outcast Rating 5)" }, source = { source = "RPH p.238", reason = "Darkling curse" } },
+]
+summary = "Acquired curse template inflicted upon a Vistana cast out under the vishnadd ritual for shedding Vistani blood. Gains +2 Dex, -4 Cha, Darkvision 60 ft., Outcast Rating 5, and uncanny danger-sense, while losing Mist Navigation and Vistani Sight and withering into a nocturnal outcast. CR +1; LA —."
+page = 238
+
+[[templates]]
+id = "Dread Companion"
+name = "Dread Companion"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 0
+type_tags = ["Template", "Acquired", "Companion"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Flesh-and-Blood Id (Su: Alignment Becomes Evil; Empathically Acts Upon Master's Unspoken Dark Impulses While Remaining Loyal)" }, source = { source = "RPH p.52", reason = "Dread Companion trait" } },
+]
+summary = "Acquired Ravenloft template automatically applied to familiars and special mounts summoned within the Land of Mists: alignment shifts to Evil (matching master's law/chaos axis), acting covertly upon its master's repressed greed, spite, or wrath while remaining fiercely loyal and imparting Dark Powers risk if indulged. CR +0; LA —."
+page = 52
+
+[[templates]]
+id = "Dread Golem"
+name = "Dread Golem"
+kind = "inherited"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 4, CHA = 4 }
+type_tags = ["Template", "Inherited", "Construct"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Construct" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.220", reason = "Dread Golem resilience" } } }, source = { source = "RPH p.220", reason = "Dread Golem natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Telepathic Bond & Obsessive Sentience (Su: Linked to Creator Across Domain; Intelligent or Awakened Int 9 Variant)" }, source = { source = "RPH p.220", reason = "Dread Golem traits" } },
+]
+summary = "Ravenloft construct template ('Golem of Obsession') born from dark monomania rather than standard arcane formulas. Gains +4 natural armor, +4 Dex, +4 Cha, dark spark of Intelligence (or awakened Int 9), and an unbreakable Telepathic Bond with its creator that often twists into tragic obsession. CR +1; LA —."
+page = 220
+
+[[templates]]
+id = "Vampire, Mature"
+name = "Vampire, Mature"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { DEX = 2, WIS = 2 }
+damage_reduction = [
+  { value = "10/silver and magic", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Vampire"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Mature Vampire Age (100–199 Years: +10 ft. Land Speed, DR 10/silver and magic, +2 Dex, +2 Wis)" }, source = { source = "RPH p.225", reason = "Mature Vampire age" } },
+]
+summary = "Ravenloft Vampire age advancement template (100–199 years in undeath): +10 ft. land speed, +2 Dex, +2 Wis, and DR 10/silver and magic. CR +2; LA —."
+page = 225
+
+[[templates]]
+id = "Vampire, Old"
+name = "Vampire, Old"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, INT = 2, CHA = 2 }
+type_tags = ["Template", "Acquired", "Vampire"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.225", reason = "Old Vampire natural armor" } } }, source = { source = "RPH p.225", reason = "Old Vampire natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Old Vampire Age (200–299 Years, Cumulative Over Mature: +1 Natural Armor, +2 Str/Int/Cha, +1 Fast Healing, +1 Turn Resistance)" }, source = { source = "RPH p.225", reason = "Old Vampire age" } },
+]
+summary = "Ravenloft Vampire age advancement template (200–299 years, cumulative with Mature): adds +1 natural armor, +2 Str, +2 Int, +2 Cha, +1 Fast Healing, and +1 Turn Resistance. CR +1; LA —."
+page = 225
+
+[[templates]]
+id = "Vampire, Ancient"
+name = "Vampire, Ancient"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { DEX = 2, WIS = 2 }
+damage_reduction = [
+  { value = "15/silver and magic", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Vampire"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Ancient Vampire Age (300–499 Years, Cumulative Over Old: +10 ft. Land Speed, DR 15/silver and magic, +2 Dex/Wis, +1 Turn Resistance)" }, source = { source = "RPH p.225", reason = "Ancient Vampire age" } },
+]
+summary = "Ravenloft Vampire age advancement template (300–499 years, cumulative with Old): adds +10 ft. land speed, +2 Dex, +2 Wis, DR 15/silver and magic, and +1 Turn Resistance. CR +1; LA —."
+page = 225
+
+[[templates]]
+id = "Vampire, Eminent"
+name = "Vampire, Eminent"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, INT = 2, CHA = 2 }
+type_tags = ["Template", "Acquired", "Vampire"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.225", reason = "Eminent Vampire natural armor" } } }, source = { source = "RPH p.225", reason = "Eminent Vampire natural armor" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Eminent Vampire Age (500–999 Years, Cumulative Over Ancient: +1 Natural Armor, +2 Str/Int/Cha, +2 Fast Healing, +1 Turn Resistance)" }, source = { source = "RPH p.225", reason = "Eminent Vampire age" } },
+]
+summary = "Ravenloft Vampire age advancement template (500–999 years, cumulative with Ancient): adds +1 natural armor, +2 Str, +2 Int, +2 Cha, +2 Fast Healing, and +1 Turn Resistance. CR +1; LA —."
+page = 225
+
+[[templates]]
+id = "Vampire, Patriarch"
+name = "Vampire, Patriarch"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2, INT = 2, WIS = 2, CHA = 2 }
+damage_reduction = [
+  { value = "20/silver and magic", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Vampire"]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Patriarch Vampire Age (1,000+ Years, Cumulative Over Eminent: +10 ft. Land Speed, DR 20/silver and magic, +2 Str/Dex/Int/Wis/Cha, +2 Fast Healing, +1 Turn Resistance)" }, source = { source = "RPH p.225", reason = "Patriarch Vampire age" } },
+]
+summary = "Apex Ravenloft Vampire age advancement template (1,000+ years, cumulative with Eminent): adds +10 ft. land speed, +2 Str/Dex/Int/Wis/Cha, DR 20/silver and magic, +2 Fast Healing, and +1 Turn Resistance. CR +1; LA —."
+page = 225
+
+[[templates]]
+id = "Ancient Dead (First Rank)"
+name = "Ancient Dead (First Rank)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 6, DEX = -4, INT = -4, WIS = 2, CHA = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/silver", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Undead", "AncientDead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.228", reason = "Ancient Dead Rank 1" } } }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 1" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Mummy Rot/Disease, Despair/Fear, & Tomb Rejuvenation (-10 ft. Base Speed)" }, source = { source = "RPH p.228", reason = "Ancient Dead qualities" } },
+]
+summary = "Ravenloft mummified Undead template (First Rank): Undead (Augmented), d12 HD, -10 ft. land speed, +6 natural armor, DR 5/silver, +6 Str, -4 Dex, -4 Int, +2 Wis, +2 Cha, Disease, Fear, and Tomb Rejuvenation. CR +1; LA —."
+page = 228
+
+[[templates]]
+id = "Ancient Dead (Second Rank)"
+name = "Ancient Dead (Second Rank)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 2
+ability_adjustments = { STR = 8, DEX = -2, INT = -2, WIS = 4, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "5/silver", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Undead", "AncientDead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.228", reason = "Ancient Dead Rank 2" } } }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 2" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +2, Mummy Rot/Disease, Despair/Fear, & Tomb Rejuvenation (-10 ft. Base Speed)" }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 2 qualities" } },
+]
+summary = "Ravenloft mummified Undead template (Second Rank): Undead (Augmented), d12 HD, -10 ft. land speed, +8 natural armor, DR 5/silver, Turn Resistance +2, +8 Str, -2 Dex, -2 Int, +4 Wis, +4 Cha, Disease, Fear, and Rejuvenation. CR +2; LA —."
+page = 228
+
+[[templates]]
+id = "Ancient Dead (Third Rank)"
+name = "Ancient Dead (Third Rank)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 3
+ability_adjustments = { STR = 10, WIS = 6, CHA = 4 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "10/silver", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Undead", "AncientDead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.228", reason = "Ancient Dead Rank 3" } } }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 3" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +4, Mummy Rot/Disease, Despair/Fear, & Tomb Rejuvenation" }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 3 qualities" } },
+]
+summary = "Ravenloft mummified Undead template (Third Rank): Undead (Augmented), d12 HD, full land speed, +10 natural armor, DR 10/silver, Turn Resistance +4, +10 Str, +6 Wis, +4 Cha, Disease, Fear, and Rejuvenation. CR +3; LA —."
+page = 228
+
+[[templates]]
+id = "Ancient Dead (Fourth Rank)"
+name = "Ancient Dead (Fourth Rank)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 4
+ability_adjustments = { STR = 12, INT = 2, WIS = 8, CHA = 6 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "15/silver", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Undead", "AncientDead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 12, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.228", reason = "Ancient Dead Rank 4" } } }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 4" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +6, Mummy Rot/Disease, Despair/Fear, & Tomb Rejuvenation" }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 4 qualities" } },
+]
+summary = "Ravenloft mummified Undead template (Fourth Rank): Undead (Augmented), d12 HD, +12 natural armor, DR 15/silver, Turn Resistance +6, +12 Str, +2 Int, +8 Wis, +6 Cha, Disease, Fear, and Rejuvenation. CR +4; LA —."
+page = 228
+
+[[templates]]
+id = "Ancient Dead (Fifth Rank)"
+name = "Ancient Dead (Fifth Rank)"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 5
+ability_adjustments = { STR = 14, DEX = 2, INT = 4, WIS = 10, CHA = 8 }
+hit_die_override = "d12"
+type_override = "Undead"
+subtypes = ["Augmented"]
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = [
+  { value = "20/silver", condition = { hit_dice = { min = 1 } } },
+]
+type_tags = ["Template", "Acquired", "Undead", "AncientDead"]
+effects = [
+  { phase = "template", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", stack_key = "stack", source = { source = "RPH p.228", reason = "Ancient Dead Rank 5" } } }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 5" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Turn Resistance +8, +10 ft. Base Speed, Mummy Rot/Disease, Despair/Fear, & Tomb Rejuvenation" }, source = { source = "RPH p.228", reason = "Ancient Dead Rank 5 qualities" } },
+]
+summary = "Apex Ravenloft mummified Undead template (Fifth Rank, such as Anhktepot's ancient peers): Undead (Augmented), d12 HD, +10 ft. land speed, +14 natural armor, DR 20/silver, Turn Resistance +8, +14 Str, +2 Dex, +4 Int, +10 Wis, +8 Cha, Disease, Fear, and Rejuvenation. CR +5; LA —."
+page = 228

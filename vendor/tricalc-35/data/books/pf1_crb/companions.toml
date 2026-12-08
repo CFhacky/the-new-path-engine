@@ -1,0 +1,76 @@
+format = "gladius.module"
+
+# Pathfinder 1e Subordinate / Companion Modifiers
+
+[[companion_mods]]
+id = "PF1_Animal_Companion_1"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 1
+abilities = ["Link", "Share Spells"]
+bonuses = [{ target = "COMBAT.AC", formula = "0" }]
+page = 52
+
+[[companion_mods]]
+id = "PF1_Animal_Companion_3"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 3
+hit_dice_bonus = 1
+abilities = ["Evasion"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2" },
+  { target = "STAT.STR", formula = "1" },
+  { target = "STAT.DEX", formula = "1" },
+]
+page = 52
+
+[[companion_mods]]
+id = "PF1_Animal_Companion_6"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 6
+hit_dice_bonus = 3
+abilities = ["Devotion (+4 morale Will vs. enchantment)"]
+bonuses = [
+  { target = "COMBAT.AC", formula = "2" },
+  { target = "STAT.STR", formula = "2" },
+  { target = "STAT.DEX", formula = "2" },
+]
+page = 52
+
+[[companion_mods]]
+id = "PF1_Familiar_1"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 1
+abilities = ["Alertness (within arm's reach)", "Improved Evasion", "Share Spells", "Empathic Link"]
+bonuses = [{ target = "COMBAT.AC", formula = "1" }]
+page = 82
+
+[[companion_mods]]
+id = "PF1_Familiar_3"
+companion_type = "Familiar"
+master_variable = "FamiliarLVL"
+master_level = 3
+abilities = ["Deliver Touch Spells"]
+bonuses = [{ target = "COMBAT.AC", formula = "1" }]
+page = 82
+
+[[companion_mods]]
+id = "PF1_Eidolon_1"
+companion_type = "Eidolon"
+master_variable = "EidolonLVL"
+master_level = 1
+abilities = ["Darkvision (60 ft.)", "Link", "Share Spells", "Evasion"]
+bonuses = [{ target = "COMBAT.AC", formula = "0" }]
+page = 58
+
+[[companion_mods]]
+id = "PF1_Special_Mount_5"
+companion_type = "Special Mount"
+master_variable = "MountLVL"
+master_level = 5
+abilities = ["Empathic Link", "Improved Speed", "Share Spells", "Minimum Intelligence 6"]
+bonuses = [{ target = "COMBAT.AC", formula = "2" }]
+page = 63

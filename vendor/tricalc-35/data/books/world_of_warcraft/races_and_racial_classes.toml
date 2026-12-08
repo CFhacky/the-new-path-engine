@@ -1,0 +1,467 @@
+format = "gladius.module"
+
+# ==============================================================================
+# World of Warcraft: The Roleplaying Game (Revised / 2nd Edition, 2005)
+# Chapter 2: Races — Playable Races of Azeroth (10) & Optional 3-Level Racial
+# Classes (6, pp. 34–53)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - Warcraft's six ability scores (Strength, Agility, Stamina, Intellect,
+#     Spirit, Charisma) map 1-to-1 to d20 STR, DEX, CON, INT, WIS, CHA.
+#   - Homonym race IDs (`High Elf (Warcraft)`, `Gnome (Warcraft)`,
+#     `Goblin (Warcraft)`, `Human (Warcraft)`, `Orc (Warcraft)`,
+#     `Troll (Warcraft)`) are disambiguated with ` (Warcraft)` for zero-collision
+#     Bahamut inclusive compilation.
+#   - Corrected `.lst` bugs per RAW: Goblin base land speed is 20 ft. (p. 43,
+#     fixing `Walk,30` in `wow_races.lst`), and Forsaken Racial Class uses d12
+#     Undead Hit Dice, 3/4 BAB, good Will save, and Forsaken skills/prereqs
+#     (p. 53, fixing the Jungle Troll copy-paste in `wow_classes.lst`).
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races of Azeroth (10, pp. 34–53)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Ironforge Dwarf"
+name = "Ironforge Dwarf"
+species_family = "Dwarf"
+branch_axis = "subrace"
+counts_as = ["Dwarf"]
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Dwarf"]
+ability_adjustments = { CON = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Warrior (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Dwarven Mobility & Stability (Ex: speed 20 ft. never reduced by medium/heavy armor or medium/heavy load; +4 bonus vs. bull rush and trip while standing on the ground)" }, source = { source = "WoW p.34", reason = "Ironforge Dwarf mobility and stability" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Stonecunning (Ex: +2 racial Search for unusual stonework, stonework trap Search as a rogue, and intuitive underground depth sense)" }, source = { source = "WoW p.34", reason = "Ironforge Dwarf stonecunning" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (Ex: treat long rifles, flintlock pistols, dwarven waraxes, dwarven battle hammers, and dwarven tossing hammers as martial weapons)" }, source = { source = "WoW p.34", reason = "Ironforge Dwarf weapon familiarity" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Ironforge Craft & Resilience (+2 racial save vs. poison; +2 racial Appraise and Craft on stone or metal items and +2 Craft on gunsmithing/technological firearms)" }, source = { source = "WoW p.34", reason = "Ironforge Dwarf saves and craft" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "WoW p.35", reason = "Ironforge Dwarf automatic languages" } },
+]
+summary = "Medium Humanoid (Dwarf; Alliance); +2 Sta (Con), -2 Cha; speed 20 ft. (unreduced by armor/load); Darkvision 60 ft.; Stability (+4 vs. bull rush/trip), Stonecunning (+2 Search stonework, find stonework traps as rogue), Weapon Familiarity (long rifle, flintlock pistol, dwarven waraxe, dwarven battle hammer, dwarven tossing hammer treated as martial), +2 racial save vs. poison, +2 Appraise/Craft (stone/metal) and +2 Craft (gunsmithing); Automatic Languages: Common, Dwarven (Bonus: Gnome, Goblin, Orcish, Thalassian); Favored Class: Warrior; LA +0."
+page = 34
+
+[[races]]
+id = "High Elf (Warcraft)"
+name = "High Elf (Warcraft)"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { CON = -2, INT = 2 }
+vision = ["Low-light"]
+favored_class = "Arcanist (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Concentration,Knowledge (Arcana),Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.37", reason = "High Elf arcane heritage" } } }, source = { source = "WoW p.37", reason = "High Elf arcane heritage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Magic Addiction (Ex: must meditate 1 hr each morning or take -1 arcane caster level and -2 on saves vs. spells for the day unless within 50 ft. of a moonwell; drinking from a moonwell abates addiction for Spirit mod days [min 1])" }, source = { source = "WoW p.37", reason = "High Elf Magic Addiction" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Arcane Affinity & Racial Animosity (+2 racial save vs. mind-affecting effects; Concentration, Knowledge [Arcana], and Spellcraft are always class skills; -2 circumstance penalty on Cha-based checks with night elves and tauren)" }, source = { source = "WoW p.37", reason = "High Elf arcane traits" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Proficiency (longbow, composite longbow, shortbow, composite shortbow, longsword, rapier, and short sword)" }, source = { source = "WoW p.37", reason = "High Elf weapon proficiency" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Thalassian" }, source = { source = "WoW p.37", reason = "High Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf; Alliance Quel'dorei); +2 Int, -2 Sta (Con); speed 30 ft.; Low-light vision; Magic Addiction (1-hr daily meditation or -1 arcane CL and -2 saves vs. spells unless near a moonwell); Racial Animosity (-2 Cha-based checks with night elves and tauren); proficient with longbow, composite longbow, shortbow, composite shortbow, longsword, rapier, and short sword; +2 racial save vs. mind-affecting; +2 racial Concentration, Knowledge (Arcana), and Spellcraft (always class skills); Automatic Languages: Common, Thalassian (Bonus: Darnassian, Dwarven, Goblin, Kalimdoran, Orcish); Favored Class: Arcanist (Mage); LA +0."
+page = 36
+
+[[races]]
+id = "Night Elf"
+name = "Night Elf"
+species_family = "Elf"
+branch_axis = "subrace"
+counts_as = ["Elf"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { WIS = 2, CHA = -2 }
+vision = ["Low-light"]
+favored_class = "Scout (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature),Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.39", reason = "Night Elf wilderness bond" } } }, source = { source = "WoW p.39", reason = "Night Elf wilderness bond" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Kaldorei Kinship & Weapon Familiarity (Knowledge [Nature] and Survival are always class skills; treat moonglaives, moon swords, and warglaives as martial weapons)" }, source = { source = "WoW p.39", reason = "Night Elf racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Darnassian" }, source = { source = "WoW p.39", reason = "Night Elf automatic languages" } },
+]
+summary = "Medium Humanoid (Elf; Alliance Kaldorei); +2 Spt (Wis), -2 Cha; speed 30 ft.; Low-light vision; +2 racial Knowledge (Nature) and Survival (always class skills); Weapon Familiarity (moonglaive, moon sword, and warglaive treated as martial weapons); Automatic Languages: Common, Darnassian (Bonus: Goblin, Low Common, Orcish, Thalassian); Favored Class: Scout; LA +0."
+page = 38
+
+[[races]]
+id = "Gnome (Warcraft)"
+name = "Gnome (Warcraft)"
+species_family = "Gnome"
+branch_axis = "subrace"
+counts_as = ["Gnome"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Gnome"]
+ability_adjustments = { STR = -2, INT = 2, CHA = 2 }
+vision = ["Low-light"]
+favored_class = "Tinker (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.41", reason = "Gnome racial save bonus" } } }, source = { source = "WoW p.41", reason = "Gnome racial save bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.41", reason = "Gnome keen ears" } } }, source = { source = "WoW p.41", reason = "Gnome keen ears" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gnomish Ingenuity & Bonus Technological Feat (+2 racial bonus on all Craft checks; Craft and Listen are always class skills; gain 1 bonus Tinker/Technology feat at 1st level for which you meet prerequisites)" }, source = { source = "WoW p.41", reason = "Gnome ingenuity and bonus feat" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Gnome" }, source = { source = "WoW p.41", reason = "Gnome automatic languages" } },
+]
+summary = "Small Humanoid (Gnome; Alliance Gnomeregan exiles); +2 Int, +2 Cha, -2 Str; speed 20 ft.; Low-light vision; +1 racial bonus on all saving throws; +2 racial bonus on all Craft checks and Listen checks (both always class skills); 1 bonus Tinker/Technology feat at 1st level; Automatic Languages: Common, Gnome (Bonus: Dwarven, Goblin, Thalassian); Favored Class: Tinker; LA +0."
+page = 40
+
+[[races]]
+id = "Goblin (Warcraft)"
+name = "Goblin (Warcraft)"
+species_family = "Goblin"
+branch_axis = "subrace"
+counts_as = ["Goblin", "Goblinoid"]
+size = "S"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Goblin"]
+ability_adjustments = { STR = -2, DEX = 2 }
+vision = ["Low-light"]
+favored_class = "Tinker (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Appraise,Craft (Alchemy),Diplomacy,Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.43", reason = "Goblin mercantile and alchemical knack" } } }, source = { source = "WoW p.43", reason = "Goblin mercantile and alchemical knack" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Craft (Technological Device)", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.43", reason = "Goblin master technologist" } } }, source = { source = "WoW p.43", reason = "Goblin master technologist" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Goblin Tech Mastery & Weapon Familiarity (1 bonus Technology feat at 1st level; treat flintlock pistols and long rifles as martial weapons; +2 Craft with adamantine; Appraise, Craft [Alchemy], Craft [Technological Device], Diplomacy, and Listen are always class skills)" }, source = { source = "WoW p.43", reason = "Goblin racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Goblin" }, source = { source = "WoW p.43", reason = "Goblin automatic languages" } },
+]
+summary = "Small Humanoid (Goblin; Independent trade cartels); +2 Agy (Dex), -2 Str; speed 20 ft.; Low-light vision; 1 bonus Technology feat at 1st level; Weapon Familiarity (flintlock pistol and long rifle treated as martial); +3 racial Craft (Technological Device) and +2 racial Appraise, Craft (Alchemy), Diplomacy, and Listen (all five always class skills), plus +2 Craft on adamantine items; Automatic Languages: Common, Goblin (Bonus: Any unrestricted); Favored Class: Tinker; LA +0."
+page = 41
+
+[[races]]
+id = "Human (Warcraft)"
+name = "Human (Warcraft)"
+species_family = "Human"
+branch_axis = "subrace"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+favored_class = "Any"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+bonus_first_level_feat = true
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "ABILITYPOOL.FEAT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.44", reason = "Human bonus feat at 1st level" } } }, source = { source = "WoW p.44", reason = "Human bonus feat at 1st level" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Diplomacy,Gather Information,Knowledge (Nobility and Royalty)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.44", reason = "Azerothian Human diplomacy" } } }, source = { source = "WoW p.44", reason = "Azerothian Human diplomacy" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Alliance Courage, Mithril Craft & Orc Enmity (+2 racial save vs. fear effects; +2 Craft with mithril items; +1 racial attack bonus vs. orcs; Diplomacy, Gather Information, and Knowledge [Nobility and Royalty] are always class skills)" }, source = { source = "WoW p.44", reason = "Human Warcraft racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "WoW p.44", reason = "Human automatic language" } },
+]
+summary = "Medium Humanoid (Human; Alliance); +0 all abilities; speed 30 ft.; 1 extra feat at 1st level; +4 skill points at 1st level and +1/level; +2 racial save vs. fear; +2 racial Diplomacy, Gather Information, and Knowledge (Nobility and Royalty) (all three always class skills); +2 Craft on mithril items; +1 racial attack vs. orcs; Automatic Language: Common (Bonus: Any unrestricted); Favored Class: Any; LA +0."
+page = 43
+
+[[races]]
+id = "Orc (Warcraft)"
+name = "Orc (Warcraft)"
+species_family = "Orc"
+branch_axis = "subrace"
+counts_as = ["Orc"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Orc"]
+ability_adjustments = { CON = 2, INT = -2 }
+vision = ["Low-light"]
+favored_class = "Barbarian (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.46", reason = "Orc fierceness" } } }, source = { source = "WoW p.46", reason = "Orc fierceness" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Battle Rage (Ex: enter a barbarian rage 1/day, or gain +1 rage/day if a class already grants rage; max 1 rage per encounter)" }, source = { source = "WoW p.46", reason = "Orc Battle Rage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Horde Heritage & Weapon Familiarity (+2 racial Handle Animal with wolves; Intimidate is always a class skill; +1 racial attack vs. humans; treat orc claws of attack as martial weapons)" }, source = { source = "WoW p.46", reason = "Orc racial traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Orcish" }, source = { source = "WoW p.46", reason = "Orc automatic languages" } },
+]
+summary = "Medium Humanoid (Orc; Horde); +2 Sta (Con), -2 Int; speed 30 ft.; Low-light vision; Battle Rage 1/day (as Barbarian rage, or +1 rage/day if class grants rage); +2 racial Intimidate (always a class skill) and +2 Handle Animal (wolves); +1 racial attack vs. humans; Weapon Familiarity (orc claws of attack treated as martial); Automatic Languages: Common, Orcish (Bonus: Goblin, Low Common, Taur-ahe); Favored Class: Barbarian; LA +0."
+page = 45
+
+[[races]]
+id = "Tauren"
+name = "Tauren"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Tauren"]
+ability_adjustments = { STR = 2, DEX = -2 }
+favored_class = "Warrior (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Handle Animal,Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.47", reason = "Tauren plains kinship" } } }, source = { source = "WoW p.47", reason = "Tauren plains kinship" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Natural Horns (Ex: proficient natural gore attack dealing 1d8 + Str piercing/bludgeoning damage)" }, source = { source = "WoW p.47", reason = "Tauren horns" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shu'halo Hunter Training (proficient with longspear and shortspear; treat tauren halberds and tauren totems as martial weapons; Handle Animal and Survival are always class skills)" }, source = { source = "WoW p.47", reason = "Tauren weapon traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Taur-ahe" }, source = { source = "WoW p.47", reason = "Tauren automatic languages" } },
+]
+summary = "Medium Humanoid (Tauren; Horde); +2 Str, -2 Agy (Dex); speed 30 ft.; natural Horns gore attack (1d8 + Str); proficient with longspears and shortspears, plus Weapon Familiarity (tauren halberds and tauren totems treated as martial); +2 racial Handle Animal and Survival (always class skills); Automatic Languages: Common, Taur-ahe (Bonus: Goblin, Low Common, Orcish); Favored Class: Warrior; LA +0."
+page = 46
+
+[[races]]
+id = "Troll (Warcraft)"
+name = "Jungle Troll (Warcraft)"
+species_family = "Troll"
+branch_axis = "subrace"
+counts_as = ["Troll"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Troll"]
+ability_adjustments = { DEX = 2, INT = -2, CHA = -2 }
+vision = ["Low-light"]
+favored_class = "Barbarian (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump,Survival,Tumble", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "WoW p.50", reason = "Jungle Troll agility and bushcraft" } } }, source = { source = "WoW p.50", reason = "Jungle Troll agility and bushcraft" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rapid Healing (Ex: heal double the normal number of hit points from natural rest)" }, source = { source = "WoW p.50", reason = "Jungle Troll Rapid Healing" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Headhunter Precision (+1 racial bonus on attack rolls with thrown weapons; Jump, Survival, and Tumble are always class skills)" }, source = { source = "WoW p.50", reason = "Jungle Troll combat and skill traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Low Common" }, source = { source = "WoW p.50", reason = "Jungle Troll automatic languages" } },
+]
+summary = "Medium Humanoid (Troll; Horde Darkspear Jungle Troll); +2 Agy (Dex), -2 Int, -2 Cha; speed 30 ft.; Low-light vision; Rapid Healing (2x natural healing rate from rest); +1 racial attack bonus with thrown weapons; +2 racial Jump, Survival, and Tumble (all three always class skills); Automatic Languages: Common, Low Common (Bonus: Goblin, Orcish, Taur-ahe); Favored Class: Barbarian; LA +0."
+page = 49
+
+[[races]]
+id = "Forsaken"
+name = "Forsaken"
+branch_axis = "base"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+subtypes = ["Forsaken"]
+ability_adjustments = { STR = 2, DEX = -2 }
+vision = ["Darkvision (60 ft.)"]
+favored_class = "Warrior (Warcraft)"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Forsaken Unlife (Ex: Undead with no Stamina score; uses Cha mod for Concentration; healed by negative energy/death coil and harmed by positive energy; immune to mind-affecting, poison, sleep, paralysis, stunning, disease, death effects, crits, nonlethal damage, ability drain, energy drain, Str/Agy ability damage, fatigue/exhaustion, and Fortitude saves unless affecting objects or harmless; disabled at 0 hp, unconscious/stable from -1 to -9 hp, destroyed at -10 hp; resurrection/true resurrection restore undead unlife)" }, source = { source = "WoW p.52", reason = "Forsaken Undead traits" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "WoW p.53", reason = "Forsaken automatic language" } },
+]
+summary = "Medium Undead (Forsaken; Horde/Independent); +2 Str, -2 Agy (Dex), Sta —; speed 30 ft.; Darkvision 60 ft.; Undead immunities, negative-energy healing, Cha to Concentration, and resilient unlife (disabled at 0 hp, down/stable at -1 to -9 hp, destroyed at -10 hp; restorable via resurrection/true resurrection); does not eat, sleep, or breathe; Automatic Language: Common (Bonus: Goblin, Low Common, Orcish, Thalassian); Favored Class: Warrior; LA +0."
+page = 51
+
+# ------------------------------------------------------------------------------
+# Section 2: Optional 3-Level Racial Classes (6, pp. 35, 37, 39, 48, 50, 53)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Ironforge Dwarf (Racial Class)"
+name = "Ironforge Dwarf (Racial Class)"
+zh_name = "铁炉堡矮人种族职业"
+description = "3-level Ironforge Dwarf racial progression granting Stoneflesh natural armor, +2 Str, giant-fighting mastery, +3 spell saves, and proficiency in 3 iconic dwarven weapons/firearms."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = ["Appraise", "Climb", "Concentration", "Craft", "Listen", "Search", "Sense Motive", "Spot"]
+page = 35
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Ironforge Dwarf" }, { kind = "subtype", value = "Dwarf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ironforge Dwarf (Racial Class)", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "WoW p.35", reason = "Ironforge Dwarf Racial Level 2" } } }, source = { source = "WoW p.35", reason = "Ironforge Dwarf Racial Level 2" } },
+]
+features = [
+  { level = 1, name = "Stoneflesh, Giant Foe & Bonus Weapon Proficiency", summary = "Su/Ex: 1/day gain +2 natural armor per racial class level for Sta mod + racial level rounds; +2 racial attack bonus vs. giants; gain proficiency with 1 chosen dwarven weapon (long rifle, flintlock pistol, dwarven waraxe, dwarven battle hammer, or dwarven tossing hammer); simple weapons and light armor if no base class levels." },
+  { level = 2, name = "+2 Strength, +4 Dodge AC vs. Giants & Bonus Weapon Proficiency", summary = "Permanent +2 Strength; +4 dodge bonus to AC against giants; proficiency with a 2nd dwarven weapon from the list." },
+  { level = 3, name = "+3 Saves vs. Spells & Bonus Weapon Proficiency", summary = "+3 racial bonus on saving throws against spells and spell-like effects; proficiency with a 3rd dwarven weapon from the list." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "High Elf (Racial Class)"
+name = "High Elf (Racial Class)"
+zh_name = "高等精灵种族职业"
+description = "3-level High Elf racial progression stacking fully with arcane caster level while granting +2 Agility, 4/day arcane cantrip SLAs, +1 arcane CL, and 1/day free Empower Magic."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Concentration", "Craft", "Diplomacy", "Knowledge (Arcana)", "Listen", "Sense Motive", "Spellcraft", "Spot"]
+page = 37
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "High Elf (Warcraft)" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "High Elf (Racial Class)", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "HighElfRacialDex1", source = { source = "WoW p.38", reason = "High Elf Racial Level 1" } } }, source = { source = "WoW p.38", reason = "High Elf Racial Level 1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "High Elf (Racial Class)", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "HighElfRacialDex2", source = { source = "WoW p.38", reason = "High Elf Racial Level 2" } } }, source = { source = "WoW p.38", reason = "High Elf Racial Level 2" } },
+]
+features = [
+  { level = 1, name = "+1 Agility, Spell-Like Cantrips & Arcane Caster Level Stacking", summary = "Permanent +1 Agy (Dex); with Int 10+, cast four 0-level Arcanist spells per day as SLAs (CL = racial level); High Elf racial levels stack with highest arcane spellcasting class for caster level." },
+  { level = 2, name = "+1 Agility & Increased Caster Level (+1)", summary = "Permanent +1 Agy (Dex; +2 total); cast all arcane spells (excluding SLAs) at +1 caster level (stacks with racial caster-level stacking)." },
+  { level = 3, name = "Empower Magic 1/day", summary = "Ex: 1/day apply Empower Spell to an arcane spell as cast without increasing casting time or spell slot level." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Night Elf (Racial Class)"
+name = "Night Elf (Racial Class)"
+zh_name = "暗夜精灵种族职业"
+description = "3-level Night Elf racial progression granting +3 total Agility, Shadowmeld (+10 nocturnal Stealth), scaling cold/fire resistance, and proficiency in moonglaive, moon sword, and warglaive."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Handle Animal", "Listen", "Sense Motive", "Spellcraft", "Spot", "Stealth", "Survival"]
+page = 39
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Night Elf" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Night Elf (Racial Class)", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "NightElfRacialDex1", source = { source = "WoW p.39", reason = "Night Elf Racial Level 1" } } }, source = { source = "WoW p.39", reason = "Night Elf Racial Level 1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Night Elf (Racial Class)", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", stack_key = "NightElfRacialDex3", source = { source = "WoW p.39", reason = "Night Elf Racial Level 3" } } }, source = { source = "WoW p.39", reason = "Night Elf Racial Level 3" } },
+]
+features = [
+  { level = 1, name = "+1 Agility, Shadowmeld & Bonus Weapon Proficiency", summary = "Permanent +1 Agy (Dex); Shadowmeld (Su: +10 circumstance bonus on Stealth checks while stationary at night or in low-light environments); gain proficiency with 1 weapon from moonglaive, moon sword, or warglaive." },
+  { level = 2, name = "Cold & Fire Resistance & Bonus Weapon Proficiency", summary = "Ex: Gain resistance to cold 2 and fire 2 (+1 per 4 character levels); gain proficiency with a 2nd weapon from moonglaive, moon sword, or warglaive." },
+  { level = 3, name = "+2 Agility & Bonus Weapon Proficiency", summary = "Permanent +2 Agy (Dex; +3 total); gain proficiency with the remaining weapon among moonglaive, moon sword, and warglaive." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Tauren (Racial Class)"
+name = "Tauren (Racial Class)"
+zh_name = "牛头人种族职业"
+description = "3-level Tauren racial progression with d10 HD, divine caster-level stacking, +2 Str and +2 Spirit, Tauren Charge / Improved Tauren Charge (Large bull-rush build), and tauren weapon proficiencies."
+kind = "racial_paragon"
+hit_die = 10
+max_level = 3
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Concentration", "Handle Animal", "Listen", "Sense Motive", "Spellcraft", "Spot", "Survival"]
+page = 48
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Tauren" }, { kind = "subtype", value = "Tauren" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tauren (Racial Class)", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "TaurenRacialStr1", source = { source = "WoW p.48", reason = "Tauren Racial Level 1" } } }, source = { source = "WoW p.48", reason = "Tauren Racial Level 1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tauren (Racial Class)", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", stack_key = "TaurenRacialWis2", source = { source = "WoW p.48", reason = "Tauren Racial Level 2" } } }, source = { source = "WoW p.48", reason = "Tauren Racial Level 2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Tauren (Racial Class)", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "TaurenRacialStr3", source = { source = "WoW p.48", reason = "Tauren Racial Level 3" } } }, source = { source = "WoW p.48", reason = "Tauren Racial Level 3" } },
+]
+features = [
+  { level = 1, name = "+1 Strength, Tauren Charge & Divine Caster Level Stacking", summary = "Permanent +1 Str; Tauren Charge (Ex: gore on a charge deals 1d8 + 1.5x Str); Tauren racial levels stack with highest divine spellcasting class for caster level." },
+  { level = 2, name = "+2 Spirit & Bonus Weapon Proficiency", summary = "Permanent +2 Spt (Wis); gain proficiency with tauren halberd or tauren totem." },
+  { level = 3, name = "+1 Strength, Improved Tauren Charge & Bonus Weapon Proficiency", summary = "Permanent +1 Str (+2 total); Improved Tauren Charge (Ex: treated as Large for tauren charges and bull rushes, gaining +4 racial bonus on bull rush Str checks); gain proficiency with the remaining tauren weapon." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Jungle Troll (Racial Class)"
+name = "Jungle Troll (Racial Class)"
+zh_name = "丛林巨魔种族职业"
+description = "3-level Jungle Troll racial progression with full BAB, divine caster-level stacking, +2 Stamina, +2 Agility, and escalating regeneration culminating in Fast Healing equal to half Stamina modifier."
+kind = "racial_paragon"
+hit_die = 8
+max_level = 3
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 2
+class_skills = ["Balance", "Climb", "Jump", "Listen", "Spot", "Stealth", "Survival", "Swim", "Tumble"]
+page = 50
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Troll (Warcraft)" }, { kind = "subtype", value = "Troll" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Jungle Troll (Racial Class)", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "TrollRacialCon1", source = { source = "WoW p.51", reason = "Jungle Troll Racial Level 1" } } }, source = { source = "WoW p.51", reason = "Jungle Troll Racial Level 1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Jungle Troll (Racial Class)", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.DEX", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", stack_key = "TrollRacialDex2", source = { source = "WoW p.51", reason = "Jungle Troll Racial Level 2" } } }, source = { source = "WoW p.51", reason = "Jungle Troll Racial Level 2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Jungle Troll (Racial Class)", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CON", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "TrollRacialCon3", source = { source = "WoW p.51", reason = "Jungle Troll Racial Level 3" } } }, source = { source = "WoW p.51", reason = "Jungle Troll Racial Level 3" } },
+]
+features = [
+  { level = 1, name = "+1 Stamina, Improved Rapid Healing & Divine Caster Level Stacking", summary = "Permanent +1 Sta (Con); Improved Rapid Healing (Ex: recover Sta mod hp every hour, replacing Rapid Healing); Jungle Troll racial levels stack with highest divine spellcasting class for caster level." },
+  { level = 2, name = "+2 Agility & Fast Healing 1", summary = "Permanent +2 Agy (Dex); Fast Healing 1 (Ex; replaces Improved Rapid Healing)." },
+  { level = 3, name = "+1 Stamina & Troll Healing", summary = "Permanent +1 Sta (Con; +2 total); Troll Healing (Ex: gain Fast Healing equal to floor(Sta mod / 2), minimum 1, replacing Fast Healing 1)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Forsaken (Racial Class)"
+name = "Forsaken (Racial Class)"
+zh_name = "被遗忘者种族职业"
+description = "3-level Forsaken undead racial progression with d12 Hit Dice, +3 total Strength, +3 natural armor, a 1d6 Slam attack, and Increased Hit Die stepping up all future class Hit Dice by one die size."
+kind = "racial_paragon"
+hit_die = 12
+max_level = 3
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Climb", "Craft", "Disguise", "Intimidate", "Knowledge (Arcana)", "Knowledge (Religion)", "Listen", "Search", "Sense Motive", "Spot", "Stealth"]
+page = 53
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Forsaken" }, { kind = "subtype", value = "Forsaken" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Forsaken (Racial Class)", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "ForsakenRacialStr1", source = { source = "WoW p.53", reason = "Forsaken Racial Level 1" } } }, source = { source = "WoW p.53", reason = "Forsaken Racial Level 1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Forsaken (Racial Class)", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "ForsakenRacialStr2", source = { source = "WoW p.53", reason = "Forsaken Racial Level 2" } } }, source = { source = "WoW p.53", reason = "Forsaken Racial Level 2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Forsaken (Racial Class)", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", stack_key = "ForsakenRacialStr3", source = { source = "WoW p.53", reason = "Forsaken Racial Level 3" } } }, source = { source = "WoW p.53", reason = "Forsaken Racial Level 3" } },
+  { phase = "class", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "WoW p.53", reason = "Forsaken Racial Level natural armor (+1/level)" } } }, source = { source = "WoW p.53", reason = "Forsaken Racial Level natural armor" } },
+]
+features = [
+  { level = 1, name = "+1 Strength & +1 Natural Armor", summary = "Permanent +1 Str and +1 natural armor bonus to AC; proficient with simple weapons and light armor if no base class levels." },
+  { level = 2, name = "+1 Strength, +1 Natural Armor & Slam (1d6)", summary = "Permanent +1 Str (+2 total), +1 additional natural armor (+2 total), and a natural Slam attack dealing 1d6 + Str bludgeoning damage." },
+  { level = 3, name = "+1 Strength, +1 Natural Armor & Increased Hit Die", summary = "Permanent +1 Str (+3 total), +1 additional natural armor (+3 total), and Increased Hit Die (Ex: every future Hit Die gained increases by one die step: d4->d6, d6->d8, d8->d10, d10->d12, d12->d12+2)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = ["light"], shields = [] },
+]

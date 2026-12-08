@@ -1,0 +1,1376 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Drow of the Underdark — Spells, Warlock Invocations, Spider Companion Mods,
+# Chapter 4 Equipment/Poisons/Magic Items, and Chapter 5 Races/Monsters/Templates
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Spider and Drow domains are canonically defined in spell_compendium.
+#   - Lolth is canonically defined in complete_divine.
+#   - Greater Piwafwi, Pearl of Speech, Rod of the Recluse, and Vestments of
+#     Ebonsilk are canonically defined in magic_item_compendium; Fearsome (+5,000 gp
+#     spiked Intimidate armor property, DotU p. 97) is distinct from MIC's
+#     +15,000 gp Fearsome and preserved as id = "Fearsome (DotU)".
+#   - Drow, Drider, Kuo-Toa, and standard Monstrous Spiders are canonically
+#     defined in mm.
+# ==============================================================================
+
+# ==============================================================================
+# Section 1: Chapter 2 Vancian Spells (14 Spells, pp. 60–63)
+# ==============================================================================
+
+[[spells]]
+id = "Armored Vermin"
+name = "Armored Vermin"
+school = "Transmutation"
+class_levels = { Cleric = 4, Druid = 4 }
+summary = "V, S, DF (Drow); 1 std; Close (up to 3 vermin within 30 ft.); 1 round/level (D); Will negates (harmless), SR Yes (harmless). Grants +2 enhancement bonus to natural armor (+1 per 3 CL above 7th, max +6 at CL 19th)."
+page = 60
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level (D)", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Bebilith Blessing"
+name = "Bebilith Blessing"
+school = "Transmutation"
+descriptors = ["Chaotic", "Evil"]
+class_levels = { Cleric = 5 }
+summary = "V, S, DF; 1 std; Close (1 living creature); 1 round/level; Will negates (harmless), SR Yes (harmless). Target counts as evil outsider and gains 2 primary claws (1d6 Medium, sunder as Improved Sunder) and secondary bite (1d8 Medium + injury poison: Fort = spell DC, 1d6 Con/2d6 Con)."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Combat Readiness"
+name = "Combat Readiness"
+school = "Divination"
+class_levels = { Assassin = 1, Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "V; 1 std; Touch (creature touched); 1 min/level; Will negates (harmless), SR Yes (harmless). Grants +1 insight on Initiative per 3 CL (min +1, max +6), and foes flanking the target gain no +2 flanking bonus on attack rolls."
+page = 61
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "touch", duration = "1 minute/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Dominate Vermin"
+name = "Dominate Vermin"
+school = "Transmutation"
+class_levels = { Cleric = 3, Druid = 3 }
+summary = "V, S, DF (Drow); 1 std; Close (1 vermin); 1 min/level; Will negates, SR Yes. Invests your Intelligence into 1 vermin under absolute command (move action to redirect within range; if slain while linked, caster takes 1d4 Wis damage)."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 minute/level", instantaneous = false, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Dridershape"
+name = "Dridershape"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S (Drow); 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a drider (retaining held items and own spellcasting subject to drider Int 15/Wis 16/Cha 16 rather than drider casting) and gain 20 temporary hit points."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Engulfing Terror"
+name = "Engulfing Terror"
+school = "Conjuration"
+subschool = "Creation"
+class_levels = { Druid = 3, Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 full round; Close; 1 round/level; None, SR No. Creates an uncontrolled gelatinous cube in a sufficiently large space; it acts on your turn each round, attacking the nearest living creature."
+page = 61
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "full_round", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Magical Backlash"
+name = "Magical Backlash"
+school = "Abjuration"
+class_levels = { Bard = 2, Hexblade = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V, S; 1 std; Close (1 creature); Instantaneous; Fortitude half, SR Yes. Resonates active spells on the target, dealing 2 points of damage per spell level of every spell currently affecting it."
+page = 62
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "standard", range = "close", duration = "Instantaneous", instantaneous = true, hit_point_damage = true, targets_creatures = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Shadow Double"
+name = "Shadow Double"
+school = "Illusion"
+subschool = "Shadow"
+class_levels = { Assassin = 1, Hexblade = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 std; Close; 1 round/level; Will disbelief, SR No. Manifests a solid-space shadow duplicate (AC 10 + size + save stat mod deflection, 1/5 your full HP; std to teleport <=30 ft. & retarget) attacking 1/round at BAB + save stat mod for 1 Str damage (Will disbelief on 1st hit negates & grants immunity; provides flanking)."
+page = 62
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Shadow Shroud"
+name = "Shadow Shroud"
+school = "Evocation"
+descriptors = ["Darkness"]
+class_levels = { Cleric = 2, Sorcerer = 2, Wizard = 2 }
+summary = "V; 1 immediate; Personal; 1 round/level (D); None, SR No. Negates penalties/harm from light blindness or light vulnerability and grants +5 competence on Hide checks in shadow or darkness (suppressed inside >=3rd-level [Light] spells)."
+page = 62
+profile = { verbal = true, somatic = false, material_or_focus = false, casting_time = "immediate", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Snuff the Light"
+name = "Snuff the Light"
+school = "Transmutation"
+class_levels = { Assassin = 1, Bard = 1, Sorcerer = 1, Wizard = 1 }
+summary = "S; 1 swift; Close (1 nonmagical light source); Instantaneous or 1 round/level; None, SR No. Instantly extinguishes 1 nonmagical flame light (candle, torch, lantern) or suppresses 1 alchemical light source (such as a sunrod) for 1 round/CL."
+page = 63
+profile = { verbal = false, somatic = true, material_or_focus = false, casting_time = "swift", range = "close", duration = "Instantaneous or 1 round/level", instantaneous = false, affects_objects = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spider Form, Lesser"
+name = "Spider Form, Lesser"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 1, Wizard = 1 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Medium fiendish monstrous spider (counted as 2 HD for fiendish template traits) and gain 5 temporary hit points."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spider Form"
+name = "Spider Form"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Large fiendish monstrous spider (counted as 4 HD for fiendish template traits) and gain 5 temporary hit points."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Spider Form, Greater"
+name = "Spider Form, Greater"
+school = "Transmutation"
+subschool = "Polymorph"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "V, S; 1 swift; Personal; 1 round/level (D); None, SR No. Polymorph into a Huge fiendish monstrous spider (counted as 8 HD for fiendish template traits) and gain 5 temporary hit points."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = false, casting_time = "swift", range = "personal", duration = "1 round/level (D)", instantaneous = false, spellguard_defensive = true, targets_creatures = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Yochlol Blessing"
+name = "Yochlol Blessing"
+school = "Transmutation"
+descriptors = ["Chaotic", "Evil"]
+class_levels = { Cleric = 4 }
+summary = "V, S, DF (Drow); 1 std; Close (1 living creature); 1 round/level; Will negates (harmless), SR Yes (harmless). Target counts as evil shapechanger outsider, gains +Cha deflection to AC (min +1, max +5), acid & electricity resist 10, and full-round 8 primary tentacle attacks (1d4 Medium; cannot combine with other weapons)."
+page = 63
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, spellguard_defensive = true, targets_creatures = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = true } }
+
+# ==============================================================================
+# Section 2: Warlock Invocations (2 Invocations, p. 63)
+# ==============================================================================
+
+[[invocations]]
+id = "Spider-Shape"
+name = "Spider-Shape"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "1 hour/level (D)"
+spell_resistance = false
+summary = "1 std, Personal (Polymorph): Transform into a fiendish monstrous spider: Small or Medium (base), Large (8th), Tiny (11th), Huge (15th), or Gargantuan (20th)."
+page = 63
+
+[[invocations]]
+id = "Sudden Swarm"
+name = "Sudden Swarm"
+classes = ["Warlock"]
+grade = "lesser"
+equivalent_level = 4
+duration = "24 hours (swarms last 1 round/level)"
+spell_resistance = false
+summary = "1 std, Personal: For 24 hours, whenever your warlock invocation (including eldritch blast) slays a living creature, a mentally controlled spider swarm (+Warlock level HP and +Warlock level poison save DC) erupts from the corpse for 1 round/CL."
+page = 63
+
+# ==============================================================================
+# Section 3: Spider Companion Progression (p. 52)
+# ==============================================================================
+
+[[companion_mods]]
+id = "SpiderCompanion_1"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 1
+hit_dice_bonus = 0
+abilities = ["Requires Spider Companion feat (Full Druid Level Progression)"]
+races = ["Monstrous Spider (Tiny)", "Monstrous Spider (Small)", "Monstrous Spider (Medium)"]
+page = 52
+
+[[companion_mods]]
+id = "SpiderCompanion_4"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 4
+hit_dice_bonus = 0
+abilities = ["Requires Spider Companion feat (Effective Druid Level -3)"]
+races = ["Monstrous Spider (Large)"]
+page = 52
+
+[[companion_mods]]
+id = "SpiderCompanion_10"
+companion_type = "Animal Companion"
+master_variable = "AnimalCompanionLVL"
+master_level = 10
+hit_dice_bonus = 0
+abilities = ["Requires Spider Companion feat (Effective Druid Level -9)"]
+races = ["Monstrous Spider (Huge)"]
+page = 52
+
+# ==============================================================================
+# Section 4: Magic Weapon, Armor, and Shield Special Abilities (12, pp. 96–97)
+# ==============================================================================
+
+[[equipment_modifiers]]
+id = "Accurate"
+name = "Accurate"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon"]
+summary = "Faint divination, CL 5th (+1 bonus). Whenever you miss an attack with an accurate weapon, gain a +2 circumstance bonus on your next attack roll with it before the end of your next turn."
+page = 96
+
+[[equipment_modifiers]]
+id = "Sparkling"
+name = "Sparkling"
+plus = 2
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Ammunition"]
+summary = "Faint evocation, CL 5th (+2 bonus). Any creature struck by a sparkling weapon or projectile is outlined in multicolored faerie fire for 5 rounds."
+page = 96
+
+[[equipment_modifiers]]
+id = "Spiderkissed"
+name = "Spiderkissed"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Ammunition"]
+summary = "Faint conjuration, CL 5th (+1 bonus). On a confirmed critical hit, target must succeed on a DC 13 Reflex save or become entangled in webbing for 5 rounds."
+page = 96
+
+[[equipment_modifiers]]
+id = "Toxic"
+name = "Toxic"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Faint necromancy, CL 5th (+1 bonus; melee weapons only). A single dose of contact or injury poison applied to a toxic weapon remains potent for 2 successful hits instead of 1."
+page = 96
+
+[[equipment_modifiers]]
+id = "Virulent"
+name = "Virulent"
+plus = 1
+type_tags = ["Magic", "Weapon"]
+item_types = ["Weapon", "Melee"]
+summary = "Faint necromancy, CL 5th (+1 bonus; melee weapons only). Accelerates contact or injury poisons applied to the weapon, reducing the interval before secondary poison damage from 10 rounds to 5 rounds."
+page = 96
+
+[[equipment_modifiers]]
+id = "Dark"
+name = "Dark"
+cost_gp = 8000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+summary = "Moderate illusion, CL 8th (+8,000 gp). Grants +5 circumstance bonus on Hide checks against creatures using darkvision and concealment (20% miss chance) against darkvision sight (inactive in bright illumination)."
+page = 96
+
+[[equipment_modifiers]]
+id = "Fearsome (DotU)"
+name = "Fearsome"
+cost_gp = 5000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Drow of the Underdark p.97", reason = "Fearsome armor enhancement" } } }, source = { source = "Drow of the Underdark p.97", reason = "Fearsome armor" } },
+]
+summary = "Faint necromancy, CL 5th (+5,000 gp; DotU p. 97 printing). Sprouts barbs functioning as armor spikes, grants +5 enhancement bonus on Intimidate checks, and allows demoralizing an opponent in combat as a move action rather than a standard action."
+page = 97
+
+[[equipment_modifiers]]
+id = "Spider Boon"
+name = "Spider Boon"
+cost_gp = 9000.0
+type_tags = ["Magic", "Armor"]
+item_types = ["Armor"]
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Climb,Escape Artist", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Enhancement", source = { source = "Drow of the Underdark p.97", reason = "Spider Boon armor" } } }, source = { source = "Drow of the Underdark p.97", reason = "Spider Boon" } },
+]
+summary = "Moderate transmutation, CL 8th (+9,000 gp). Grants +4 enhancement on Climb and Escape Artist checks, immunity to monstrous spider/ettercap webs, and 3/day command climb speed equal to land speed (+8 Climb) for 8 rounds."
+page = 97
+
+[[equipment_modifiers]]
+id = "Spider Bound (Buckler)"
+name = "Spider Bound (Buckler)"
+cost_gp = 2500.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Shield"]
+summary = "Moderate conjuration, CL 9th (+2,500 gp buckler). 1/day command transforms the buckler into a Tiny fiendish monstrous spider obeying mental commands for 10 rounds (shield AC lost while active; reverts at 0 HP)."
+page = 97
+
+[[equipment_modifiers]]
+id = "Spider Bound (Light Shield)"
+name = "Spider Bound (Light Shield)"
+cost_gp = 5000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Shield"]
+summary = "Moderate conjuration, CL 9th (+5,000 gp light shield). 1/day command transforms the shield into a Small fiendish monstrous spider obeying mental commands for 10 rounds (shield AC lost while active; reverts at 0 HP)."
+page = 97
+
+[[equipment_modifiers]]
+id = "Spider Bound (Heavy Shield)"
+name = "Spider Bound (Heavy Shield)"
+cost_gp = 10000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Shield"]
+summary = "Moderate conjuration, CL 9th (+10,000 gp heavy shield). 1/day command transforms the shield into a Medium fiendish monstrous spider obeying mental commands for 10 rounds (shield AC lost while active; reverts at 0 HP)."
+page = 97
+
+[[equipment_modifiers]]
+id = "Spider Bound (Tower Shield)"
+name = "Spider Bound (Tower Shield)"
+cost_gp = 15000.0
+type_tags = ["Magic", "Shield"]
+item_types = ["Shield"]
+summary = "Moderate conjuration, CL 9th (+15,000 gp tower shield). 1/day command transforms the shield into a Large fiendish monstrous spider obeying mental commands for 10 rounds (shield AC lost while active; reverts at 0 HP)."
+page = 97
+
+# ==============================================================================
+# Section 5: Chapter 4 Mundane Gear, Alchemical Items, Poisons & Magic Items (48)
+# ==============================================================================
+
+# --- Table 4-1: Mundane Adventuring Equipment (7 Items, pp. 91–92) ---
+
+[[equipment]]
+id = "Breathing Hood"
+name = "Breathing Hood"
+cost_gp = 70.0
+weight_lb = 5.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "head"
+summary = "Filtered leather hood granting +4 circumstance bonus on Fortitude saves against inhaled poisons, gases, and airborne spores while imposing -2 on Listen checks."
+page = 91
+
+[[equipment]]
+id = "Cinnabar Eye Cusps"
+name = "Cinnabar Eye Cusps"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "head"
+summary = "Tinted cinnabar eye shells negating light blindness/light sensitivity dazzled penalties in bright light while imposing a -2 penalty on Spot checks."
+page = 91
+
+[[equipment]]
+id = "Guest Cloak"
+name = "Guest Cloak"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Goods", "Clothing"]
+slot = "neck"
+summary = "Distinctive drow noble house visitor cloak signaling temporary safe-conduct status (+2 circumstance Diplomacy with members of that house; -2 Disguise to blend in)."
+page = 91
+
+[[equipment]]
+id = "Mister"
+name = "Mister"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Palm-sized steel atomizer holding 1 dose of contact/inhaled poison or potion; standard action sprays an adjacent target as a 5-ft. ranged touch attack without provoking AoOs."
+page = 91
+
+[[equipment]]
+id = "Potion Bladder"
+name = "Potion Bladder"
+cost_gp = 25.0
+weight_lb = 0.5
+type_tags = ["Goods", "AdventuringGear"]
+slot = "none"
+summary = "Collar-worn flexible bladder holding 1 potion with a mouth suction tube, allowing hands-free drinking as a standard action without drawing or dropping held weapons."
+page = 92
+
+[[equipment]]
+id = "Spider Kit"
+name = "Spider Kit"
+cost_gp = 110.0
+weight_lb = 5.0
+type_tags = ["Goods", "Tools"]
+slot = "none"
+summary = "Pheromone lures, silk tongs, and restraints granting +2 circumstance bonus on Handle Animal and Ride checks made with spiders and other monstrous vermin."
+page = 92
+
+[[equipment]]
+id = "Stoneburners"
+name = "Stoneburners"
+cost_gp = 5.0
+weight_lb = 1.0
+type_tags = ["Goods", "AdventuringGear"]
+slot = "feet"
+summary = "Acid-treated boot soles etching traction pits into slick subterranean rock, granting +2 circumstance bonus on Balance and Climb checks on stone (lasts 24 hours of travel)."
+page = 92
+
+# --- Table 4-2: Alchemical Items (7 Items, pp. 92–93) ---
+
+[[equipment]]
+id = "Bile Droppings"
+name = "Bile Droppings"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "SplashWeapon", "Consumable"]
+slot = "none"
+summary = "Distilled spider excreta flask (thrown splash weapon, 10-ft. range increment): direct hit deals 1d6 acid damage + nauseated 1 round (Fort DC 14 negates nausea; 1 acid splash within 5 ft.)."
+page = 92
+
+[[equipment]]
+id = "Darkvision Powder"
+name = "Darkvision Powder"
+cost_gp = 10.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Luminescent dust invisible to normal and low-light vision but glowing brightly under darkvision, revealing invisible creatures or outlining a 10-ft. area for 1 minute."
+page = 92
+
+[[equipment]]
+id = "Dwarfblind Stone"
+name = "Dwarfblind Stone"
+cost_gp = 50.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Alchemical stone shattered on impact (10-ft. range increment): emits ultraviolet-darkvision glare in a 20-ft. radius that blinds darkvision-using creatures for 1 round (Fort DC 15 dazzles 1d4 rounds instead)."
+page = 92
+
+[[equipment]]
+id = "Shedden"
+name = "Shedden"
+cost_gp = 75.0
+weight_lb = 0.5
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Chitinous gray spider-exoskeleton paste (full-round application): hardens exposed skin to grant a +1 natural armor bonus to AC for 2 minutes."
+page = 93
+
+[[equipment]]
+id = "Spelunker's Oil"
+name = "Spelunker's Oil"
+cost_gp = 15.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Slick mineral lubricant (1 minute to coat body/armor): grants +4 alchemical bonus on Escape Artist checks to squeeze through tight spaces or escape grapples for 1 hour."
+page = 93
+
+[[equipment]]
+id = "Stoneburn Acid"
+name = "Stoneburn Acid"
+cost_gp = 10.0
+weight_lb = 1.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Specialized mineral acid flask dealing 2d6 acid damage ignoring hardness to nonmagical stone, masonry, or earth elementals (harmless to flesh, wood, and metal)."
+page = 93
+
+[[equipment]]
+id = "Vilegrip"
+name = "Vilegrip"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Alchemical", "Consumable"]
+slot = "none"
+summary = "Adhesive arachnid-resin vial applied to gloves or weapon grip: grants +4 alchemical bonus on Climb checks and +4 to resist disarm attempts for 1 hour."
+page = 93
+
+# --- Table 4-3: Poisons (6 Items, pp. 93–94) ---
+
+[[equipment]]
+id = "Darklight Brew"
+name = "Darklight Brew"
+cost_gp = 1500.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 23). Initial: 2d4 Con damage + 1d4 Str damage. Secondary: permanent blindness."
+page = 93
+
+[[equipment]]
+id = "Fish Glue"
+name = "Fish Glue"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 14). Initial: 1d4 Dex damage. Secondary: sickened for 1d4 minutes."
+page = 94
+
+[[equipment]]
+id = "Illithid Mindscorch"
+name = "Illithid Mindscorch"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Inhaled poison distilled from mind flayer brain tissue (Fort DC 22). Initial: 1d6 Int damage. Secondary: 1d6 Int damage."
+page = 94
+
+[[equipment]]
+id = "Psychotropic Rot"
+name = "Psychotropic Rot"
+cost_gp = 125.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Ingested fungal poison (Fort DC 15). Initial: 1d4 Wis damage. Secondary: 3d6 hit point damage and hallucinations."
+page = 94
+
+[[equipment]]
+id = "Roach Paste"
+name = "Roach Paste"
+cost_gp = 50.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Injury poison (Fort DC 12). Initial: nauseated for 1 round. Secondary: exposes victim to filth fever disease."
+page = 94
+
+[[equipment]]
+id = "Underdark Blight"
+name = "Underdark Blight"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Consumable"]
+slot = "none"
+summary = "Contact poison (Fort DC 20). Initial: reduces target's spell resistance by 1 for 1 hour. Secondary: reduces target's spell resistance by an additional 1 for 1 hour."
+page = 94
+
+# --- Table 4-4: Magic-Infused Poisons (5 Items, pp. 94–95) ---
+
+[[equipment]]
+id = "The Calling"
+name = "The Calling"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Magic", "Consumable"]
+slot = "none"
+summary = "Magic-infused ingested spider-egg poison (Fort DC 20; bypasses mundane poison immunity unless SR applies). Initial: 2d6 Con damage. Secondary: 2d6 Con damage (slain victims burst with a spider swarm)."
+page = 94
+
+[[equipment]]
+id = "Creeping Nullscourge"
+name = "Creeping Nullscourge"
+cost_gp = 1000.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Magic", "Consumable"]
+slot = "none"
+summary = "Magic-infused injury poison (Fort DC 20). Initial: reduces target's spell resistance by 5 for 1 hour. Secondary: reduces target's spell resistance by an additional 5 for 1 hour."
+page = 95
+
+[[equipment]]
+id = "Slowswarming Spiderbite"
+name = "Slowswarming Spiderbite"
+cost_gp = 1200.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Magic", "Consumable"]
+slot = "none"
+summary = "Magic-infused ingested poison (Fort DC 25). Initial: 1d2 Con damage + 1d6 Cha damage. Secondary: 1d2 Con damage."
+page = 95
+
+[[equipment]]
+id = "Slow Taint"
+name = "Slow Taint"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Magic", "Consumable"]
+slot = "none"
+summary = "Magic-infused contact poison (Fort DC 15). Initial: target is slowed (as slow spell) for 1d4 rounds. Secondary: slowed for 1 minute."
+page = 95
+
+[[equipment]]
+id = "Swarming Spiderbite"
+name = "Swarming Spiderbite"
+cost_gp = 1800.0
+weight_lb = 0.0
+type_tags = ["Goods", "Poison", "Magic", "Consumable"]
+slot = "none"
+summary = "Magic-infused ingested poison (Fort DC 22). Initial: 1d6 Con damage. Secondary: 2d6 Con damage."
+page = 95
+
+# --- Wondrous Items, Rings, Rods, and Major Artifacts (23 Items, pp. 97–104) ---
+
+[[equipment]]
+id = "Assassin's Cloak"
+name = "Assassin's Cloak"
+cost_gp = 10000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "neck"
+summary = "Moderate illusion/abjuration, CL 9th. 3/day command for up to 10 rounds (ends on attack): gain +10 competence on Hide checks and force attackers to pass Will DC 17 to target you (as sanctuary)."
+page = 98
+
+[[equipment]]
+id = "Belt of the Reinforced Form"
+name = "Belt of the Reinforced Form"
+cost_gp = 5400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Belt"]
+slot = "waist"
+summary = "Moderate transmutation, CL 7th. Grants +4 resistance bonus on saves against transmutation spells and form-altering effects (such as petrification or polymorph), and 1/day lets you cast a personal transmutation spell as a swift action."
+page = 98
+
+[[equipment]]
+id = "Bracers of Murder"
+name = "Bracers of Murder"
+cost_gp = 8000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "wrist"
+summary = "Moderate necromancy, CL 7th. Grants +2 profane bonus on attack and damage rolls against flat-footed targets, +2 save DC on Death Attack, and reroll 1s on Sneak Attack and Sudden Strike dice."
+page = 98
+
+[[equipment]]
+id = "Circlet of Spiderkind Command"
+name = "Circlet of Spiderkind Command"
+cost_gp = 8300.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Moderate transmutation, CL 7th. Grants +4 competence bonus on Handle Animal and Verminfriend checks with spiders, and 1/day command casts dominate vermin (spiders only, Will DC 14)."
+page = 98
+
+[[equipment]]
+id = "Drow House Insignia (1st-Level Spell)"
+name = "Drow House Insignia (1st-Level Spell)"
+cost_gp = 360.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Faint varied, CL 5th. Keyed noble house badge usable 1/day by a keyed bearer to cast one preset 1st-level spell (such as shield of faith, jump, or spider climb) at CL 5th."
+page = 99
+
+[[equipment]]
+id = "Drow House Insignia (2nd-Level Spell)"
+name = "Drow House Insignia (2nd-Level Spell)"
+cost_gp = 1080.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Faint varied, CL 5th. Keyed noble house badge usable 1/day by a keyed bearer to cast one preset 2nd-level spell (such as blur, cat's grace, invisibility, or levitate) at CL 5th."
+page = 99
+
+[[equipment]]
+id = "Drow House Insignia (3rd-Level Spell)"
+name = "Drow House Insignia (3rd-Level Spell)"
+cost_gp = 2700.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Faint varied, CL 5th. Keyed noble house badge usable 1/day by a keyed bearer to cast one preset 3rd-level spell (such as displacement, fly, or haste) at CL 5th."
+page = 99
+
+[[equipment]]
+id = "Drow House Insignia (Transmitting)"
+name = "Drow House Insignia (Transmitting)"
+cost_gp = 3000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "Moderate divination, CL 7th. Keyed noble house badge allowing the wearer 3/day to whisper messages (up to 25 words) to all other bearers of matching house insignias within 1 mile."
+page = 99
+
+[[equipment]]
+id = "Gloom Mask"
+name = "Gloom Mask"
+cost_gp = 3000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+summary = "Moderate evocation, CL 7th. Negates light blindness/sensitivity; 3/day see clearly in normal and magical darkness (including deeper darkness) out to 30 ft. for 5 rounds; 3/day widen a [Darkness] spell or SLA."
+page = 100
+
+[[equipment]]
+id = "Mask of the Matriarch"
+name = "Mask of the Matriarch"
+cost_gp = 9000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Headgear"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Intimidate,Sense Motive", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Competence", source = { source = "Drow of the Underdark p.100", reason = "Mask of the Matriarch" } } }, source = { source = "Drow of the Underdark p.100", reason = "Mask of the Matriarch" } },
+]
+summary = "Moderate enchantment, CL 9th. Grants +4 competence bonus on Intimidate and Sense Motive checks, continuous detect thoughts (1/day for 10 minutes, Will DC 13), and 1/day suggestion (Will DC 14)."
+page = 100
+
+[[equipment]]
+id = "Mother's Corset"
+name = "Mother's Corset"
+cost_gp = 7200.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "body"
+summary = "Moderate transmutation, CL 7th. Command sprouts 8 spider legs for up to 10 minutes/day (divisible), granting a 30-ft. climb speed, +8 racial bonus on Climb checks, and taking 10 on Climb checks even when threatened."
+page = 100
+
+[[equipment]]
+id = "Shadow Cloak"
+name = "Shadow Cloak"
+cost_gp = 5500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cloak"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Deflection", source = { source = "Drow of the Underdark p.101", reason = "Shadow Cloak deflection" } } }, source = { source = "Drow of the Underdark p.101", reason = "Shadow Cloak" } },
+]
+summary = "Faint abjuration/conjuration, CL 5th. Grants +1 deflection bonus to AC; 3/day when attacked, spend an immediate action to gain concealment (20% miss chance) for 1 round OR teleport up to 10 ft. to a visible space."
+page = 101
+
+[[equipment]]
+id = "Trackless Boots"
+name = "Trackless Boots"
+cost_gp = 1000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Faint transmutation, CL 3rd. Imposes a -5 circumstance penalty on Survival checks to track the wearer and renders the wearer undetectable to the scent special ability."
+page = 101
+
+[[equipment]]
+id = "Excruciating Ring"
+name = "Excruciating Ring"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Moderate necromancy, CL 7th. 5/day as an immediate action when struck in melee, inflict 2d6 nonlethal pain damage and sicken the attacker for 1 round (Fort DC 14 negates sickening)."
+page = 97
+
+[[equipment]]
+id = "Ring of Drow Blood"
+name = "Ring of Drow Blood"
+cost_gp = 4800.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Faint transmutation, CL 5th. Non-drow wearer counts as a drow for magic items, spells, and prerequisites, gains darkvision 60 ft., and can use dancing lights, darkness, and faerie fire each 1/day (drow wearer gains +1/day of each SLA)."
+page = 97
+
+[[equipment]]
+id = "Ring of Escaping"
+name = "Ring of Escaping"
+cost_gp = 3100.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "Competence", source = { source = "Drow of the Underdark p.97", reason = "Ring of Escaping" } } }, source = { source = "Drow of the Underdark p.97", reason = "Ring of Escaping" } },
+]
+summary = "Faint transmutation, CL 5th. Grants +5 competence bonus on Escape Artist checks, and 1/day as an immediate action grants freedom of movement for 1 round."
+page = 97
+
+[[equipment]]
+id = "Arachnid Rod"
+name = "Arachnid Rod"
+cost_gp = 12000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Moderate conjuration/transmutation, CL 9th. Grants +4 competence bonus on Climb checks; 3/day fire web (Ref DC 13) or a 60-ft. adhesive silk tether supporting up to 400 lb."
+page = 101
+
+[[equipment]]
+id = "Demon Rod"
+name = "Demon Rod"
+cost_gp = 22000.0
+weight_lb = 6.0
+type_tags = ["Magic", "Rod", "Weapon", "Melee", "Simple", "Bludgeoning", "Piercing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "WEAPON|Morningstar"
+summary = "Moderate conjuration/necromancy, CL 11th. Functions as a +1 morningstar that shakes good creatures hit for 1 round; 3/day melee touch panics living foe 1 round (Will DC 16); summoned CE outsiders gain +2 profane attack/damage."
+page = 101
+
+[[equipment]]
+id = "Flaying Rod"
+name = "Flaying Rod"
+cost_gp = 35000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Rod", "Weapon", "Melee", "Exotic", "Slashing"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+summary = "Moderate transmutation/necromancy, CL 11th. Barbed crimson metal rod functioning as a +1 speed scourge (1d8 slashing); on a confirmed critical hit, living target must pass Fort DC 16 or cower in agony for 1 round."
+page = 102
+
+[[equipment]]
+id = "Rod of Impenetrable Darkness"
+name = "Rod of Impenetrable Darkness"
+cost_gp = 15000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Moderate evocation, CL 9th. Extends darkvision by +30 ft., adds +2 caster level to [Darkness] spells, casts deeper darkness 3/day, and dispels <=3rd-level [Light] effects on touch."
+page = 102
+
+[[equipment]]
+id = "Rod of the Matriarch"
+name = "Rod of the Matriarch"
+cost_gp = 18000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Rod"]
+slot = "none"
+summary = "Moderate enchantment/conjuration, CL 11th (Drow female divine caster). Grants +2 profane bonus to Enchantment save DCs, and 1/day summons a yochlol or Large fiendish monstrous spider for 5 rounds."
+page = 102
+
+[[equipment]]
+id = "Cloak of the Consort"
+name = "Cloak of the Consort"
+cost_gp = 0.0
+weight_lb = 1.0
+type_tags = ["Magic", "Artifact", "MajorArtifact", "Cloak"]
+slot = "neck"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "Deflection", source = { source = "Drow of the Underdark p.103", reason = "Cloak of the Consort" } } }, source = { source = "Drow of the Underdark p.103", reason = "Cloak of the Consort" } },
+]
+summary = "Major Artifact, CL 20th. Grants +6 deflection bonus to AC, immunity to light blindness/sunlight, +10 competence on Hide and Move Silently, and 3/day total concealment in shifting shadows for 5 rounds."
+page = 103
+
+[[equipment]]
+id = "Egg of Lolth"
+name = "Egg of Lolth"
+cost_gp = 0.0
+weight_lb = 2.0
+type_tags = ["Magic", "Artifact", "MajorArtifact"]
+slot = "none"
+summary = "Major Artifact, CL 20th. Fist-sized platinum egg: drow priestesses invoke spider plagues, commune with Lolth, and bolster drow casters within 60 ft. (+2 CL & SR); non-drow touching it suffer 10d6 unholy damage and Will DC 25 plane shift to the Demonweb Pits."
+page = 103
+
+# ==============================================================================
+# Section 6: Chapter 5 Playable Races & Monsters (25 Entries, pp. 106–144)
+# ==============================================================================
+
+# --- Playable Races (3): Albino Drow (Szarkai), Vril, Quaggoth ---
+
+[[races]]
+id = "Albino Drow (Szarkai)"
+name = "Albino Drow (Szarkai)"
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Elf"]
+ability_adjustments = { DEX = 2, CON = -2, INT = 2, CHA = 2 }
+favored_class = "Rogue"
+vision = ["Darkvision (120 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Disguise", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Drow of the Underdark p.118", reason = "Szarkai surface-elf mimicry" } } }, source = { source = "Drow of the Underdark p.118", reason = "Szarkai Disguise bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Search,Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Drow of the Underdark p.118", reason = "Elven keen senses" } } }, source = { source = "Drow of the Underdark p.118", reason = "Elven keen senses" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Spell Resistance (11 + class levels)" }, source = { source = "Drow of the Underdark p.118", reason = "Szarkai SR" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Blindness" }, source = { source = "Drow of the Underdark p.118", reason = "Szarkai trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Drow Spell-Like Abilities (1/day dancing lights, darkness, faerie fire)" }, source = { source = "Drow of the Underdark p.118", reason = "Szarkai SLAs" } },
+]
+summary = "Medium Humanoid (Elf); +2 Dex, -2 Con, +2 Int, +2 Cha; speed 30 ft.; Darkvision 120 ft.; SR 11 + class levels; Light Blindness; immune to magic sleep, +2 racial Will vs. spells/SLAs; +4 racial Disguise (surface elf infiltrator), +2 Listen/Search/Spot; proficient with hand crossbow, rapier, short sword; 1/day dancing lights, darkness, faerie fire; Favored Class: Rogue (or Wizard/Cleric); LA +2."
+page = 118
+
+[[races]]
+id = "Vril"
+name = "Vril"
+size = "S"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Goblinoid"]
+ability_adjustments = { CON = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb,Listen,Move Silently", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "Drow of the Underdark p.120", reason = "Vril racial skills" } } }, source = { source = "Drow of the Underdark p.120", reason = "Vril racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shriek (Ex, 1/day 15-ft. burst or 30-ft. cone, 1d6–4d6 sonic)" }, source = { source = "Drow of the Underdark Errata p.123", reason = "Vril Shriek" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Skinshift (Ex, 1/day + 1/4 lvls move action, DR 5/B, P, or S for 3+Con rds)" }, source = { source = "Drow of the Underdark Errata p.123", reason = "Vril Skinshift" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sonic Resistance 5, Light Blindness & Poison Susceptibility (-4 vs. drow/spider venom)" }, source = { source = "Drow of the Underdark p.125", reason = "Vril racial traits" } },
+]
+summary = "Small Humanoid (Goblinoid) [Official WotC Errata]; +2 Con, -2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; Sonic Resistance 5; Light Blindness; -4 saves vs. drow poison and spider venom; +2 Climb/Listen/Move Silently; Shriek (Ex: 1/day std, 15-ft. burst or 30-ft. cone, 1d6 sonic +1d6 at 3rd/6th/9th/12th max 4d6, Ref DC 10 + 1/2 lvl + Con mod half; usable while raging); Skinshift (Ex: 1/day + 1/4 lvls move, DR 5/chosen B, P, or S for 3 + Con mod rounds); Favored Class: Barbarian; LA +0."
+page = 120
+
+[[races]]
+id = "Quaggoth"
+name = "Quaggoth"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 6, DEX = 2, CON = 4, INT = -4, WIS = 2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (120 ft.)", "Scent"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+racial_hd = 3
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.136", reason = "Quaggoth natural armor" } } }, source = { source = "Drow of the Underdark p.136", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Climb", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Drow of the Underdark p.136", reason = "Climb speed 30 ft." } } }, source = { source = "Drow of the Underdark p.136", reason = "Climb bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 30 ft." }, source = { source = "Drow of the Underdark p.136", reason = "Quaggoth movement" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Battle Frenzy / Rage (Ex) & Immunity to Poison" }, source = { source = "Drow of the Underdark p.136", reason = "Quaggoth traits" } },
+]
+summary = "Medium Monstrous Humanoid; 3d8 RHD; +6 Str, +2 Dex, +4 Con, -4 Int, +2 Wis, -2 Cha; speed 30 ft., climb 30 ft.; +3 natural armor; 2 claws (1d4) and bite (1d6); Darkvision 120 ft., Scent; Poison Immunity, Battle Frenzy (+4 Str/+4 Con, -2 AC when wounded); Favored Class: Barbarian; LA +2."
+page = 136
+
+# --- Monsters (10 Non-Dragon Monsters, pp. 106–144) ---
+
+[[races]]
+id = "Adamantine Spider"
+name = "Adamantine Spider"
+size = "S"
+speed_feet = 30
+creature_type = "Construct"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 2, DEX = 4 }
+vision = ["Darkvision (60 ft.)", "Low-Light", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+damage_reduction = ["10/adamantine"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.106", reason = "Adamantine Spider plating" } } }, source = { source = "Drow of the Underdark p.106", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Adamantine Bite (Bypasses Hardness < 20), Poison Reservoir & Construct Traits" }, source = { source = "Drow of the Underdark p.106", reason = "Adamantine Spider traits" } },
+]
+summary = "CR 3 · 3d10+10 HD (26 hp) · Small Construct (Mindless) · Speed 30 ft., climb 20 ft. · Natural armor +6 · Bite 1d6+1 (adamantine, bypasses hardness < 20 + internal 3-dose poison reservoir) · SQ: DR 10/adamantine, magic immunity (slowed by rusting grasp/transmute metal), tremorsense 60 ft., construct traits."
+page = 106
+
+[[races]]
+id = "Chwidencha"
+name = "Chwidencha"
+size = "M"
+speed_feet = 40
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = -6, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["5/cold iron"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.108", reason = "Chwidencha chitin" } } }, source = { source = "Drow of the Underdark p.108", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 40 ft., Burrow 20 ft., 4 Leg Rakes + Impale/Rend & All-Around Leg Flurry" }, source = { source = "Drow of the Underdark p.108", reason = "Chwidencha traits" } },
+]
+summary = "CR 9 · 9d8+27 HD (67 hp) · Medium Aberration (Lolth-cursed spider-leg horror) · Speed 40 ft., burrow 20 ft., climb 40 ft. · Natural armor +8 · 4 spiked legs 1d6+4 plus impale/rend (2d6+6) · SQ: DR 5/cold iron, SR 19, immune to trip and flanking, tremorsense 60 ft., darkvision 60 ft."
+page = 108
+
+[[races]]
+id = "Draegloth"
+name = "Draegloth"
+size = "L"
+speed_feet = 40
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar"]
+ability_adjustments = { STR = 10, DEX = 4, CON = 8, INT = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (120 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+damage_reduction = ["10/good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.110", reason = "Draegloth natural armor" } } }, source = { source = "Drow of the Underdark p.110", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Four Arms (2 Claws 1d6 + 2 Smaller Claws/Weapons), Bite 1d8, Desecrate/Darkness SLAs & Tanar'ri Immunities" }, source = { source = "Drow of the Underdark p.110", reason = "Draegloth traits" } },
+]
+summary = "CR 7 · 9d8+36 HD (76 hp) · Large Outsider (Chaotic, Evil, Extraplanar; half-drow/half-glabrezu) · Speed 40 ft. · Natural armor +7 · 4 claws and bite · SLAs: at-will darkness, faerie fire; 1/day desecrate, unholy blight · SQ: DR 10/good, SR 18, immune to electricity, poison, and sleep; acid/cold/fire resist 10; telepathy 100 ft."
+page = 110
+
+[[races]]
+id = "Footpad Lizard"
+name = "Footpad Lizard"
+size = "L"
+speed_feet = 40
+creature_type = "Animal"
+ability_adjustments = { STR = 8, DEX = 6, CON = 4, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.133", reason = "Footpad Lizard scales" } } }, source = { source = "Drow of the Underdark p.133", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 40 ft. (Adhesive Toe Pads — Ceiling/Wall Walk) & Stealthy Mount" }, source = { source = "Drow of the Underdark p.133", reason = "Footpad Lizard traits" } },
+]
+summary = "CR 3 · 4d8+8 HD (26 hp) · Large Animal · Speed 40 ft., climb 40 ft. (clings to walls and ceilings as spider climb) · Natural armor +4 · Bite 1d8+6 · SQ: +8 racial Climb/Hide/Move Silently, darkvision 60 ft., low-light vision; favored stealth mount of drow scouts."
+page = 133
+
+[[races]]
+id = "Quicksilver Lizard"
+name = "Quicksilver Lizard"
+size = "L"
+speed_feet = 60
+creature_type = "Animal"
+ability_adjustments = { STR = 6, DEX = 8, CON = 4, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.134", reason = "Quicksilver Lizard scales" } } }, source = { source = "Drow of the Underdark p.134", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 30 ft. & Quicksilver Sprint (6x Run / Sudden Burst)" }, source = { source = "Drow of the Underdark p.134", reason = "Quicksilver Lizard traits" } },
+]
+summary = "CR 2 · 6d8+12 HD (39 hp) · Large Animal · Speed 60 ft., climb 30 ft. · Natural armor +3 · Bite 1d8+4 · SQ: Quicksilver Sprint (high-speed courier/cavalry mount), darkvision 60 ft., low-light vision."
+page = 134
+
+[[races]]
+id = "Subterranean Lizard"
+name = "Subterranean Lizard"
+size = "L"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 10, DEX = 2, CON = 6, INT = -8, WIS = 2, CHA = -6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.135", reason = "Subterranean Lizard hide" } } }, source = { source = "Drow of the Underdark p.135", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 30 ft., Swim 30 ft. & Improved Grab / Bite 2d6+7" }, source = { source = "Drow of the Underdark p.135", reason = "Subterranean Lizard traits" } },
+]
+summary = "CR 3 · 5d10+15 HD (42 hp) · Large Magical Beast · Speed 30 ft., climb 30 ft., swim 30 ft. · Natural armor +6 · Bite 2d6+7 · SQ: Heavy pack and war lizard of drow caravans, darkvision 60 ft., low-light vision."
+page = 135
+
+[[races]]
+id = "Shunned"
+name = "Shunned"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 4, DEX = 6, CON = 4, INT = 2, WIS = 4, CHA = -4 }
+vision = ["Darkvision (120 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.140", reason = "Shunned warped flesh" } } }, source = { source = "Drow of the Underdark p.140", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Aura of Revulsion, Venomous Bite & Lolth's Brand" }, source = { source = "Drow of the Underdark p.140", reason = "Shunned traits" } },
+]
+summary = "CR 7 · 9d8+18 HD (58 hp) · Medium Monstrous Humanoid (Lolth-branded drow outcast) · Speed 30 ft., climb 20 ft. · Natural armor +5 · 2 claws + venomous bite · SQ: Aura of Revulsion, SR 19, darkvision 120 ft., light blindness."
+page = 140
+
+[[races]]
+id = "Spitting Spider"
+name = "Spitting Spider"
+size = "L"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 6, DEX = 8, CON = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.141", reason = "Spitting Spider carapace" } } }, source = { source = "Drow of the Underdark p.141", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Venom Spit (30-ft. Ranged Touch Acid + Blindness/Dex Poison) & Vermin Traits" }, source = { source = "Drow of the Underdark p.141", reason = "Spitting Spider traits" } },
+]
+summary = "CR 5 · 7d8+14 HD (45 hp) · Large Vermin (Mindless) · Speed 30 ft., climb 20 ft. · Natural armor +5 · Bite 1d8+4 + poison; SA: Venom Spit (30-ft. ranged touch globs entangling and blinding/poisoning prey) · SQ: Tremorsense 60 ft., vermin traits."
+page = 141
+
+[[races]]
+id = "Tangle Terror"
+name = "Tangle Terror"
+size = "M"
+speed_feet = 30
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 4, DEX = 8, CON = 4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 8
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.142", reason = "Tangle Terror carapace" } } }, source = { source = "Drow of the Underdark p.142", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 20 ft., Razor Webs (Slashing Damage when Entangled) & Vermin Traits" }, source = { source = "Drow of the Underdark p.142", reason = "Tangle Terror traits" } },
+]
+summary = "CR 6 · 8d8+16 HD (52 hp) · Medium Vermin (Mindless) · Speed 30 ft., climb 20 ft. · Natural armor +6 · Bite 1d6+3 + poison; SA: Razor-sharp gossamer webs slice entangled victims · SQ: Tremorsense 60 ft., vermin traits."
+page = 142
+
+[[races]]
+id = "Widowmaker"
+name = "Widowmaker"
+size = "L"
+speed_feet = 40
+creature_type = "Vermin"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 12, DEX = 8, CON = 8 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (60 ft.)"]
+playability = "non_playable"
+racial_hd = 10
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 9, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.143", reason = "Widowmaker carapace" } } }, source = { source = "Drow of the Underdark p.143", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Climb 30 ft., Pounce/Leap, Lethal Con Venom & Vermin Traits" }, source = { source = "Drow of the Underdark p.143", reason = "Widowmaker traits" } },
+]
+summary = "CR 10 · 10d8+40 HD (85 hp) · Large Vermin (Mindless) · Speed 40 ft., climb 30 ft. · Natural armor +9 · Bite 2d6+9 + virulent Con poison (Fort DC 19) · SQ: Tremorsense 60 ft., vermin traits."
+page = 143
+
+# --- True Dragon: Deep Dragon (12 Age Categories, pp. 114–117) ---
+
+[[races]]
+id = "Dragon (Deep Wyrmling)"
+name = "Deep Dragon, Wyrmling"
+size = "T"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 2, CON = 2, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft., Fly 100 ft. (average), Swim 30 ft., Flesh-Corrosive Gas Cone (2d8) & Immunity to Acid/Charm/Sleep/Paralysis" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 2 · 6d12+6 HD · Tiny Dragon (Earth; CE) · Walk 40 ft., burrow 20 ft., fly 100 ft. (average), swim 30 ft. · NA +5 · Breath: 15-ft. cone of flesh-corrosive gas (2d8, Fort half) · SQ: True Seeing, Alternate Form (winged snake), immunity to acid, charm, sleep, paralysis."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Very Young)"
+name = "Deep Dragon, Very Young"
+size = "S"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 4, CON = 4, INT = 2, WIS = 2, CHA = 2 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (4d8), Alternate Form (Snake & Humanoid/Drow)" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 4 · 9d12+18 HD · Small Dragon (Earth; CE) · Walk 40 ft., burrow 20 ft., fly 150 ft. (poor), swim 30 ft. · NA +8 · Breath: 20-ft. cone flesh-corrosive gas (4d8) · SQ: Alternate Form (snake or drow/humanoid), acid/charm immunity."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Young)"
+name = "Deep Dragon, Young"
+size = "M"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 6, CON = 4, INT = 4, WIS = 4, CHA = 4 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (6d8), Sorcerer CL 1st" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 6 · 12d12+24 HD · Medium Dragon (Earth; CE) · Walk 40 ft., burrow 20 ft., fly 150 ft. (poor), swim 30 ft. · NA +11 · Breath: 30-ft. cone flesh-corrosive gas (6d8) · Casts as 1st-level Sorcerer."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Juvenile)"
+name = "Deep Dragon, Juvenile"
+size = "M"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 8, CON = 6, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 14, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (8d8), Detect Thoughts, Sorcerer CL 3rd" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 9 · 15d12+45 HD · Medium Dragon (Earth; CE) · NA +14 · Breath: 30-ft. cone flesh-corrosive gas (8d8) · Casts as 3rd-level Sorcerer; SLA detect thoughts."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Young Adult)"
+name = "Deep Dragon, Young Adult"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 12, CON = 8, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 18
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 17, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (10d8), Frightful Presence, SR 19, Sorcerer CL 5th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 11 · 18d12+72 HD · Large Dragon (Earth; CE) · NA +17 · DR 5/magic, SR 19 · Breath: 40-ft. cone flesh-corrosive gas (10d8) · Frightful Presence; Sorcerer CL 5th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Adult)"
+name = "Deep Dragon, Adult"
+size = "L"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 14, CON = 8, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 21
+racial_hit_die = 12
+damage_reduction = ["5/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 20, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (12d8), Stone Shape SLA, SR 21, Sorcerer CL 7th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 14 · 21d12+84 HD · Large Dragon (Earth; CE) · NA +20 · DR 5/magic, SR 21 · Breath: 40-ft. cone flesh-corrosive gas (12d8) · SLA stone shape; Sorcerer CL 7th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Mature Adult)"
+name = "Deep Dragon, Mature Adult"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 18, CON = 10, INT = 8, WIS = 8, CHA = 8 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 24
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 23, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (14d8), SR 22, Sorcerer CL 9th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 16 · 24d12+120 HD · Huge Dragon (Earth; CE) · NA +23 · DR 10/magic, SR 22 · Breath: 50-ft. cone flesh-corrosive gas (14d8) · Sorcerer CL 9th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Old)"
+name = "Deep Dragon, Old"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 20, CON = 10, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 27
+racial_hit_die = 12
+damage_reduction = ["10/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 26, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (16d8), Transmute Rock to Mud SLA, SR 24, Sorcerer CL 11th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 18 · 27d12+135 HD · Huge Dragon (Earth; CE) · NA +26 · DR 10/magic, SR 24 · Breath: 50-ft. cone flesh-corrosive gas (16d8) · SLA transmute rock to mud; Sorcerer CL 11th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Very Old)"
+name = "Deep Dragon, Very Old"
+size = "H"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 22, CON = 12, INT = 10, WIS = 10, CHA = 10 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 30
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 29, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (18d8), SR 25, Sorcerer CL 13th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 19 · 30d12+180 HD · Huge Dragon (Earth; CE) · NA +29 · DR 15/magic, SR 25 · Breath: 50-ft. cone flesh-corrosive gas (18d8) · Sorcerer CL 13th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Ancient)"
+name = "Deep Dragon, Ancient"
+size = "G"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 26, CON = 14, INT = 12, WIS = 12, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 33
+racial_hit_die = 12
+damage_reduction = ["15/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 32, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (20d8), Passwall SLA, SR 27, Sorcerer CL 15th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 21 · 33d12+231 HD · Gargantuan Dragon (Earth; CE) · NA +32 · DR 15/magic, SR 27 · Breath: 60-ft. cone flesh-corrosive gas (20d8) · SLA passwall; Sorcerer CL 15th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Wyrm)"
+name = "Deep Dragon, Wyrm"
+size = "G"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 28, CON = 16, INT = 12, WIS = 12, CHA = 12 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 36
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 35, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (22d8), SR 28, Sorcerer CL 17th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 22 · 36d12+288 HD · Gargantuan Dragon (Earth; CE) · NA +35 · DR 20/magic, SR 28 · Breath: 60-ft. cone flesh-corrosive gas (22d8) · Sorcerer CL 17th."
+page = 114
+
+[[races]]
+id = "Dragon (Deep Great Wyrm)"
+name = "Deep Dragon, Great Wyrm"
+size = "G"
+speed_feet = 40
+creature_type = "Dragon"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 30, CON = 16, INT = 14, WIS = 14, CHA = 14 }
+vision = ["Blindsense (60 ft.)", "Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 39
+racial_hit_die = 12
+damage_reduction = ["20/magic"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 38, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } } }, source = { source = "Drow of the Underdark p.114", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Flesh-Corrosive Gas Cone (24d8), Repel Metal or Stone SLA, SR 30, Sorcerer CL 19th" }, source = { source = "Drow of the Underdark p.114", reason = "Deep Dragon traits" } },
+]
+summary = "CR 24 · 39d12+312 HD · Gargantuan Dragon (Earth; CE) · NA +38 · DR 20/magic, SR 30 · Breath: 60-ft. cone flesh-corrosive gas (24d8) · SLA repel metal or stone; Sorcerer CL 19th."
+page = 114
+
+# ==============================================================================
+# Section 7: Chapter 5 Creature Templates (1 Template, p. 126)
+# ==============================================================================
+
+[[templates]]
+id = "Husk Vermin"
+name = "Husk Vermin"
+kind = "acquired"
+playability = "non_playable"
+cr_adjustment = 1
+ability_adjustments = { STR = 2, DEX = 2 }
+hit_die_override = "d12"
+type_override = "Undead"
+vision = ["Darkvision (60 ft.)"]
+damage_reduction = ["5/bludgeoning"]
+type_tags = ["Template", "Acquired", "Undead"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Vermin" }], min_count = 1 } },
+]
+effects = [
+  { phase = "template", action = { action = "grant_special_ability", name = "Undead Traits (Mindless, Con —)" }, source = { source = "Drow of the Underdark p.126", reason = "Husk Vermin undead type" } },
+  { phase = "template", action = { action = "grant_special_ability", name = "Dessicating Bite / Life-Draining Husk & Death Burst (Shards)" }, source = { source = "Drow of the Underdark p.126", reason = "Husk Vermin special attack" } },
+]
+summary = "Acquired template transforming a corporeal Vermin exoskeleton into a necromantic Undead servitor (d12 HD, Con —, Mindless). Gains Str +2, Dex +2, DR 5/bludgeoning, +2 turn resistance, undead traits, and brittle chitin shard burst on destruction. CR +1; Level Adjustment: non-playable."
+page = 126

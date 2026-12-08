@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "complete_champion"
+title = "Complete Champion"
+zh_title = "完全圣战"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_supplement"
+stage = "rewritten"
+errata = "2007-09"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/complete_champion/_complete_champion.pcc"
+includes = [
+  "classes_prestige.toml",
+  "variants.toml",
+  "feats.toml",
+  "spells.toml",
+  "equipment.toml",
+]

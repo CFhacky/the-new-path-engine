@@ -1,0 +1,696 @@
+format = "gladius.module"
+
+# ==============================================================================
+# General & Fighter Feats (39)
+# ==============================================================================
+
+[[feats]]
+id = "Arcane Defense"
+name = "Arcane Defense"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }, { kind = "type", value = "SpellFocus" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose a school of magic in which you have Spell Focus: gain a +3 bonus on saving throws against spells from that school."
+page = 73
+
+[[feats]]
+id = "Arcane Mastery"
+name = "Arcane Mastery"
+feat_types = ["General"]
+summary = "May take 10 on caster level checks (including dispel checks and checks to overcome spell resistance), even while stressed or distracted. Requires ability to cast arcane spells or use invocations."
+page = 73
+
+[[feats]]
+id = "Arcane Preparation"
+name = "Arcane Preparation"
+feat_types = ["General"]
+summary = "Spontaneous arcane spellcaster (Sorcerer or Bard) may prepare arcane spells ahead of time in spell slots, casting metamagic-enhanced spells without increasing their casting time."
+page = 73
+
+[[feats]]
+id = "Battle Caster"
+name = "Battle Caster"
+feat_types = ["General"]
+summary = "Class ability that ignores arcane spell failure from armor extends up by one heavier armor category (Light -> Medium, or Medium -> Heavy; does not grant armor proficiency or shield exemption)."
+page = 75
+
+[[feats]]
+id = "Collegiate Wizard"
+name = "Collegiate Wizard"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { character_level = { max = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wizard", min_level = 1 } }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Arcana)", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "CAr p.181", reason = "Collegiate Wizard" } } }, source = { source = "CAr p.181", reason = "Collegiate Wizard" } },
+]
+summary = "1st-level Wizard only: begin play knowing 6 + Int mod 1st-level spells in spellbook, gain 4 free spells per Wizard level gained (instead of 2), and gain +2 bonus on Knowledge (Arcana) checks."
+page = 181
+
+[[feats]]
+id = "Communicator"
+name = "Communicator"
+feat_types = ["General"]
+summary = "Cast arcane mark, comprehend languages, and message each 1/day as spell-like abilities (CL 1st; save DC 10 + Cha mod + spell level)."
+page = 76
+
+[[feats]]
+id = "Double Wand Wielder"
+name = "Double Wand Wielder"
+feat_types = ["General"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wand" }, { kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 2 } },
+]
+summary = "Full-round action while wielding a wand in each hand: activate both wands in the same round, expending 1 charge from primary wand and 2 charges from off-hand wand."
+page = 77
+
+[[feats]]
+id = "Extra Edge"
+name = "Extra Edge"
+feat_types = ["General"]
+summary = "Increase Warmage Edge bonus damage by +1 + 1 per 4 Warmage levels (+2 at 4th, +3 at 8th, +4 at 12th, +5 at 16th, +6 at 20th)."
+page = 79
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warmage", min_level = 4 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Extra Invocation"
+name = "Extra Invocation"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Warlock", min_level = 6 } }], min_count = 1 } },
+]
+summary = "Learn one additional invocation of one grade lower than the highest invocation grade you can currently use."
+page = 79
+
+[[feats]]
+id = "Extra Slot"
+name = "Extra Slot"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 4 } }], min_count = 1 } },
+]
+summary = "Gain one extra daily spell slot in an existing spellcasting class at any level up to one level lower than the highest spell level you can currently cast."
+page = 79
+
+[[feats]]
+id = "Extra Spell"
+name = "Extra Spell"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 3 } }], min_count = 1 } },
+]
+summary = "Errata 2005-03-16: Learn one additional spell from your class spell list at any level up to one level lower than the highest spell level you can currently cast."
+page = 79
+
+[[feats]]
+id = "Extra Spell Secret"
+name = "Extra Spell Secret"
+feat_types = ["General"]
+repeatable = true
+summary = "Gain one additional permanent Wu Jen Spell Secret (Enlarge, Extend, Still, or Silent at +0 slot on one known Wu Jen spell) and adopt one additional personal taboo."
+page = 80
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wu Jen", min_level = 3 } }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 2 }, { spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+
+[[feats]]
+id = "Guardian Spirit"
+name = "Guardian Spirit"
+feat_types = ["General"]
+summary = "Gain a second daily Watchful Spirit reroll, and expend Watchful Spirit uses to reroll saving throws as well as initiative checks (keeping the better roll)."
+page = 80
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Wu Jen", min_level = 1 } }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Heighten Spell-Like Ability"
+name = "Heighten Spell-Like Ability"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one spell-like ability (requires SLA CL 6th+): 3/day use that SLA at +2 effective spell level (increasing save DC by +2, capped at 1/2 caster level)."
+page = 80
+
+[[feats]]
+id = "Innate Spell"
+name = "Innate Spell"
+feat_types = ["General", "Wizard"]
+repeatable = true
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quicken Spell" }, { kind = "name", value = "Silent Spell" }, { kind = "name", value = "Still Spell" }], excluded = [], min_count = 3 } },
+]
+summary = "Permanently dedicate one spell slot 8 levels higher than a chosen known spell to use that spell at will (1/round) as a spell-like ability (50x costly material component required as focus; XP paid per use)."
+page = 80
+
+[[feats]]
+id = "Insightful"
+name = "Insightful"
+feat_types = ["General"]
+summary = "Cast detect magic, detect secret doors, and read magic each 1/day as spell-like abilities (CL 1st; save DC 10 + Cha mod + spell level)."
+page = 80
+
+[[feats]]
+id = "Mage Slayer"
+name = "Mage Slayer"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { total_bab = { min = 3 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SAVE.Will", operation = "add", value = { numerator = 1, denominator = 1 }, source = { source = "CAr p.81", reason = "Mage Slayer" } } }, source = { source = "CAr p.81", reason = "Mage Slayer" } },
+]
+summary = "+1 bonus on Will saves, and spellcasters you threaten cannot cast defensively (they automatically provoke AoOs when casting); reduces your own caster level for all spells and SLAs by -4."
+page = 81
+
+[[feats]]
+id = "Maximize Spell-Like Ability"
+name = "Maximize Spell-Like Ability"
+feat_types = ["General"]
+repeatable = true
+summary = "Choose one spell-like ability whose equivalent spell level is <= 1/2 your SLA caster level - 2 (min CL 6th): 3/day maximize all variable numeric effects of that SLA."
+page = 81
+
+[[feats]]
+id = "Necropolis Born"
+name = "Necropolis Born"
+feat_types = ["General"]
+summary = "Cast cause fear, ghost sound, and touch of fatigue each 1/day as spell-like abilities (CL 1st; save DC 10 + Cha mod + spell level)."
+page = 81
+
+[[feats]]
+id = "Night Haunt"
+name = "Night Haunt"
+feat_types = ["General"]
+summary = "Cast dancing lights, prestidigitation, and unseen servant each 1/day as spell-like abilities (CL 1st; save DC 10 + Cha mod + spell level)."
+page = 81
+
+[[feats]]
+id = "Obtain Familiar"
+name = "Obtain Familiar"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Arcane", min_level = 3 } }], min_count = 1 } },
+]
+summary = "Call a familiar just as a Sorcerer or Wizard does, stacking levels from all arcane spellcasting classes to determine familiar abilities."
+page = 81
+
+[[feats]]
+id = "Pierce Magical Concealment"
+name = "Pierce Magical Concealment"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Blind-Fight" }, { kind = "name", value = "Mage Slayer" }], excluded = [], min_count = 2 } },
+]
+summary = "Ignore miss chances granted by spells or SLAs (blur, darkness, invisibility, mirror image figments, etc.); reduces your own caster level for all spells and SLAs by a further -4."
+page = 81
+
+[[feats]]
+id = "Pierce Magical Protection"
+name = "Pierce Magical Protection"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Mage Slayer" }], excluded = [], min_count = 1 } },
+]
+summary = "Standard action make one melee attack ignoring all spell/magic-item AC bonuses (mage armor, shield, protection from evil, etc.) and automatically dispelling all AC-granting spells on hit; reduces own CL by -4."
+page = 82
+
+[[feats]]
+id = "Precocious Apprentice"
+name = "Precocious Apprentice"
+feat_types = ["General"]
+requirements = [
+  { character_level = { max = 1 } },
+  { any = [{ stat = { stat = "INT", min = 15 } }, { stat = { stat = "CHA", min = 15 } }] },
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { kind = "Arcane", min_level = 1 } }], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "SKILL.Spellcraft", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "CAr p.181", reason = "Precocious Apprentice" } } }, source = { source = "CAr p.181", reason = "Precocious Apprentice" } },
+]
+summary = "1st-level arcane caster (casting stat 15+): choose one 2nd-level spell and gain one extra 2nd-level slot solely to cast it (DC 8 caster level check until able to cast 2nd-level spells normally), plus +2 bonus on Spellcraft checks."
+page = 181
+
+[[feats]]
+id = "Ranged Spell Specialization"
+name = "Ranged Spell Specialization"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 4 } }, { kind = "class", value = { class_id = "Warlock", min_level = 4 } }], min_count = 1 } },
+]
+summary = "+2 bonus on hit point damage dealt by ranged touch attack spells/blasts against targets within 30 ft. (requires Weapon Focus (ranged spell); applies to first hit/round of multi-ray or multi-round spells)."
+page = 82
+
+[[feats]]
+id = "Reckless Wand Wielder"
+name = "Reckless Wand Wielder"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Use Magic Device", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wand" }], excluded = [], min_count = 1 } },
+]
+summary = "Expend 1 extra wand charge when activating a wand to increase its effective caster level by +2."
+page = 82
+
+[[feats]]
+id = "Soul of the North"
+name = "Soul of the North"
+feat_types = ["General"]
+summary = "Cast chill touch, ray of frost, and resistance each 1/day as spell-like abilities (CL 1st; save DC 10 + Cha mod + spell level)."
+page = 83
+
+[[feats]]
+id = "Spell Hand"
+name = "Spell Hand"
+feat_types = ["General"]
+summary = "Cast mage hand, open/close, and Tenser's floating disk each 1/day as spell-like abilities (CL 1st; save DC 10 + Cha mod + spell level)."
+page = 83
+
+[[feats]]
+id = "Touch Spell Specialization"
+name = "Touch Spell Specialization"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 4 } }], min_count = 1 } },
+]
+summary = "+2 bonus on hit point damage dealt by melee touch attack spells (requires Weapon Focus (touch spell); applies once to first hit of multi-touch spells)."
+page = 83
+
+[[feats]]
+id = "Wand Strike"
+name = "Wand Strike"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Use Magic Device", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+summary = "Standard action make a melee touch attack with a wand, spending 1 charge to deal 1d6 damage plus simultaneously deliver the wand's ray, targeted, or area spell directly onto the struck target."
+page = 84
+
+# ==============================================================================
+# Draconic Feats (9)
+# ==============================================================================
+
+[[feats]]
+id = "Draconic Heritage"
+name = "Draconic Heritage"
+feat_types = ["Draconic"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Sorcerer", min_level = 1 } }], min_count = 1 } },
+]
+summary = "Choose a true dragon ancestor (determining associated energy type and adding one class skill); gain bonus equal to total Draconic feats on saves vs. magic sleep, paralysis, and your ancestor's energy type."
+page = 77
+
+[[feats]]
+id = "Draconic Breath"
+name = "Draconic Breath"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Standard action expend an arcane spell slot (>=1st) to breathe a 30-ft. cone or 60-ft. line (per Draconic Heritage) dealing 2d6 energy damage per spell slot level (Reflex DC 10 + slot level + Cha mod half)."
+page = 77
+
+[[feats]]
+id = "Draconic Claw"
+name = "Draconic Claw"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain natural claw attacks (1d6 Medium); whenever you cast a standard-action arcane spell, make a single claw attack at highest BAB as a swift action."
+page = 77
+
+[[feats]]
+id = "Draconic Flight"
+name = "Draconic Flight"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "For the rest of the round after casting an arcane spell, gain a fly speed (good maneuverability) equal to 10 ft. per spell slot level of the spell just cast."
+page = 77
+
+[[feats]]
+id = "Draconic Legacy"
+name = "Draconic Legacy"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Draconic" }], excluded = [], min_count = 4 } },
+]
+summary = "Add three fixed spells associated with your Draconic Heritage dragon kind permanently to your Sorcerer list of spells known."
+page = 78
+
+[[feats]]
+id = "Draconic Power"
+name = "Draconic Power"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "+1 caster level and +1 to save DCs on all arcane spells matching the energy descriptor of your Draconic Heritage."
+page = 78
+
+[[feats]]
+id = "Draconic Presence"
+name = "Draconic Presence"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Whenever you cast an arcane spell (>=1st), foes within 10 ft. with fewer HD than you become shaken for 10 minutes per spell level (Will DC 10 + spell level + Cha mod negates; 24-hr immunity on save)."
+page = 78
+
+[[feats]]
+id = "Draconic Resistance"
+name = "Draconic Resistance"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain energy resistance equal to 3 x your total number of Draconic feats against the energy type of your Draconic Heritage."
+page = 78
+
+[[feats]]
+id = "Draconic Skin"
+name = "Draconic Skin"
+feat_types = ["Draconic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Heritage" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "CAr p.78", reason = "Draconic Skin" } } }, source = { source = "CAr p.78", reason = "Draconic Skin" } },
+]
+summary = "Your natural armor bonus increases by +1."
+page = 78
+
+# ==============================================================================
+# Item Creation Feat (1)
+# ==============================================================================
+
+[[feats]]
+id = "Craft Contingent Spell"
+name = "Craft Contingent Spell"
+feat_types = ["ItemCreation", "Wizard"]
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 11 } }], min_count = 1 } },
+]
+summary = "Imbue any willing creature with triggered contingent spells (up to target's HD in concurrent contingent spells; base price = spell level x CL x 100 gp)."
+page = 77
+
+# ==============================================================================
+# Metamagic & Sudden Metamagic Feats (26)
+# ==============================================================================
+
+[[feats]]
+id = "Black Lore of Moil"
+name = "Black Lore of Moil"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { class_requirement = { specs = [{ kind = "spellcaster", value = { min_level = 7 } }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus (Necromancy)" }, { kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Cast Necromancy spells (+0 slot) using a crafted Moilian runebone (25 gp/1d6) to add +1d6 negative energy damage + 1d6 per 2 spell levels (half negative energy damage on successful save)."
+page = 75
+
+[[feats]]
+id = "Born of the Three Thunders"
+name = "Born of the Three Thunders"
+feat_types = ["Metamagic", "Wizard", "General"]
+summary = "Damaging [Electricity] or [Sonic] spell (+0 slot) deals half electricity and half sonic damage, stuns damaged foes 1 round (Fort negates) + knocks stunned foes prone (Reflex negates), and dazes caster 1 round."
+page = 76
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Energy Substitution" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "BornOfTheThreeThundersSonicElectricityActive", expression = "1" }, source = { source = "ca_w9", rule_id = "35e:ca_w9:feat:born_of_the_three_thunders:bornofthethreethunderssonicelectricityactive", reason = "Complete Arcane p. 76" } },
+]
+
+[[feats]]
+id = "Chain Spell"
+name = "Chain Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 3, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Single-target spell with range > touch arcs to up to caster level (max 20) secondary targets within 30 ft. (+3 spell slot levels; secondary targets take half damage or get +4 save bonus -> -4 DC)."
+page = 76
+
+[[feats]]
+id = "Cooperative Spell"
+name = "Cooperative Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Two or more adjacent casters with Cooperative Spell simultaneously cast the same spell (+0 slot), increasing save DC by +2 (+1 per extra caster) and SR check by +1 (+1 per extra caster)."
+page = 76
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Delay Spell"
+name = "Delay Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 3, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Area or personal/touch spell activates 1 to 5 rounds after casting (set when cast; +3 spell slot levels)."
+page = 77
+
+[[feats]]
+id = "Energy Admixture"
+name = "Energy Admixture"
+feat_types = ["Metamagic", "Wizard"]
+repeatable = true
+summary = "Add an equal dice packet of your chosen Energy Substitution energy type (acid, cold, electricity, or fire) onto any energy-damage spell (+4 spell slot levels)."
+page = 78
+metamagic_cost = { slot_increase = 4, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Spellcraft", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Energy Substitution" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Energy Substitution"
+name = "Energy Substitution"
+feat_types = ["Metamagic", "Wizard"]
+repeatable = true
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose acid, cold, electricity, or fire: convert the energy descriptor and energy damage of any energy spell to the chosen energy type (+0 spell slot levels)."
+page = 79
+
+[[feats]]
+id = "Explosive Spell"
+name = "Explosive Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 2, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Cone, cylinder, line, or burst Reflex-save spell (+2 spell slot levels) ejects creatures failing their Reflex save outside the area and knocks them prone, dealing +1d6 bludgeoning damage per 10 ft. moved."
+page = 79
+
+[[feats]]
+id = "Fortify Spell"
+name = "Fortify Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Prepare/cast a spell in a higher slot to gain +2 bonus on caster level checks to beat spell resistance per spell slot level added (+1 or more spell slot levels)."
+page = 80
+
+[[feats]]
+id = "Lord of the Uttercold"
+name = "Lord of the Uttercold"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 9 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Energy Substitution" }], excluded = [], min_count = 1 } },
+  { spell_descriptor = { specs = [{ descriptor = "Cold", min_level = 1 }], count = 1 } },
+]
+summary = "Convert any [Cold] spell into an uttercold spell (+0 slot): half of its damage is cold damage and half is negative energy damage (healing undead)."
+page = 80
+
+[[feats]]
+id = "Nonlethal Substitution"
+name = "Nonlethal Substitution"
+feat_types = ["Metamagic", "Wizard"]
+repeatable = true
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Choose acid, cold, electricity, or fire: modify spells of that descriptor to deal nonlethal damage instead of lethal energy damage (+0 spell slot levels)."
+page = 81
+
+[[feats]]
+id = "Persistent Spell"
+name = "Persistent Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Personal or fixed-range non-instantaneous, non-discharged spell lasts 24 hours (+6 spell slot levels)."
+page = 81
+spell_rule = "persistent"
+metamagic_cost = { slot_increase = 6, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Extend Spell" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Repeat Spell"
+name = "Repeat Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 3, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Non-touch spell automatically casts a second time at the start of your next round from the same origin point (+3 spell slot levels)."
+page = 82
+
+[[feats]]
+id = "Sanctum Spell"
+name = "Sanctum Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Spell (+0 slot) has +1 effective spell level when cast inside your designated 10-ft./level sanctum, or -1 effective spell level when cast outside it."
+page = 82
+spell_rule = "sanctum"
+metamagic_cost = { slot_increase = 0, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", excluded = [], min_count = 1, wanted = [{ kind = "type", value = "Metamagic" }] } },
+]
+
+[[feats]]
+id = "Sculpt Spell"
+name = "Sculpt Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Reshape any area spell into a cylinder (10-ft. radius, 30 ft. high), four 10-ft. cubes, a 40-ft. cone, a 120-ft. line, or a 20-ft.-radius ball (+1 spell slot level)."
+page = 83
+
+[[feats]]
+id = "Split Ray"
+name = "Split Ray"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Any ray spell fires one additional ray (+2 spell slot levels; all rays target creatures within 30 ft. of each other)."
+page = 83
+metamagic_cost = { slot_increase = 2, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Sudden Empower"
+name = "Sudden Empower"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Empower Spell (+50% variable numeric effects) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "empower"
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Sudden Enlarge"
+name = "Sudden Enlarge"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Enlarge Spell (2x Close/Medium/Long range) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "enlarge"
+
+[[feats]]
+id = "Sudden Extend"
+name = "Sudden Extend"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Extend Spell (2x duration) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "extend"
+
+[[feats]]
+id = "Sudden Maximize"
+name = "Sudden Maximize"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Maximize Spell (maximize variable numeric effects) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "maximize"
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Sudden Quicken"
+name = "Sudden Quicken"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Quicken Spell (swift-action cast) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "quicken"
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quicken Spell" }, { kind = "name", value = "Sudden Empower" }, { kind = "name", value = "Sudden Extend" }, { kind = "name", value = "Sudden Maximize" }, { kind = "name", value = "Sudden Silent" }, { kind = "name", value = "Sudden Still" }], excluded = [], min_count = 6 } },
+]
+
+[[feats]]
+id = "Sudden Silent"
+name = "Sudden Silent"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Silent Spell (omit verbal component; non-Bard spells) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "silent"
+
+[[feats]]
+id = "Sudden Still"
+name = "Sudden Still"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Still Spell (omit somatic component) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "still"
+
+[[feats]]
+id = "Sudden Widen"
+name = "Sudden Widen"
+feat_types = ["Metamagic", "Wizard"]
+summary = "1/day apply Widen Spell (2x burst/emanation/line/spread area) to any spell without increasing its spell slot level or casting time."
+page = 83
+sudden_rule = "widen"
+
+[[feats]]
+id = "Transdimensional Spell"
+name = "Transdimensional Spell"
+feat_types = ["Metamagic", "Wizard"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Spell affects incorporeal, ethereal, and shadow-plane creatures/objects in coexistent space at full strength with zero miss chance (+1 spell slot level)."
+page = 84
+
+[[feats]]
+id = "Twin Spell"
+name = "Twin Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Spell simultaneously takes effect twice on the same area or target, forcing separate attack rolls/saves for each instance (+4 spell slot levels)."
+page = 84
+metamagic_cost = { slot_increase = 4, casting_only = false }
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+

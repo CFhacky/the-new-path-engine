@@ -1,0 +1,624 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Complete Divine — Relics (Ch. 3, pp. 94–103) + 2004-09 Errata
+# ==============================================================================
+
+[[equipment]]
+id = "Armor of the Fallen Leaves"
+name = "Armor of the Fallen Leaves"
+cost_gp = 17350.0
+weight_lb = 15.0
+armor_bonus = 6
+max_dex_bonus = 3
+armor_check_penalty = -3
+arcane_failure_percent = 25
+type_tags = ["Armor", "Medium", "Magic", "Nonmetal", "Specific", "Relic"]
+slot = "body"
+base_item = "Breastplate"
+page = 94
+summary = "Relic of Obad-Hai/Ehlonna (CL 20th): nonmetal +1 wild breastplate for NG/LN/TN/CN/NE wearers. Relic power (worship + True Believer 11+ HD or 6th-level divine slot): 1/day disperse as swirling leaves (Gaseous Form) up to 30 min."
+
+[[equipment]]
+id = "Axe of Ancestral Virtue"
+name = "Axe of Ancestral Virtue"
+cost_gp = 8530.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Exotic", "Martial", "Slashing", "Adamantine", "Magic", "Specific", "Relic"]
+damage = "1d10"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Dwarven Waraxe"
+base_item = "Dwarven Waraxe"
+material = "Adamantine"
+page = 94
+summary = "Relic of Moradin (CL 20th): +1 keen adamantine dwarven waraxe for LG/LN/NG wielders. Relic power (True Believer 11+ HD or 6th-level divine slot): awakens LN intelligent personality (Int 10, Wis 17, Cha 17, Ego 17, 120-ft. darkvision) casting Bless, Cure Moderate Wounds (wielder), and Faerie Fire 3/day each."
+
+[[equipment]]
+id = "Belt of the Champion"
+name = "Belt of the Champion"
+cost_gp = 4500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Waist", "Belt", "Relic"]
+slot = "waist"
+page = 95
+summary = "Relic of Kord (CL 20th): grants +2 enhancement to Strength for CG/NG/CN wearers. Relic power (True Believer 9+ HD or 5th-level divine slot): +5 competence on Strength checks and +4 morale on saves vs. fear (suppressed 1 hr upon failing a fear save)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.STR", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "complete_divine", reason = "Belt of the Champion" }, bonus_type = "Enhancement" } }, source = { source = "complete_divine", reason = "Belt of the Champion" } },
+]
+
+[[equipment]]
+id = "Boots of the Unending Journey"
+name = "Boots of the Unending Journey"
+cost_gp = 4000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Feet", "Boot", "Relic"]
+slot = "feet"
+page = 95
+summary = "Relic of Fharlanghn (CL 20th): +10 ft. enhancement to base land speed for NG/LN/TN/CN/NE wearers. Relic power (True Believer 7+ HD or 4th-level divine slot): continuous Pass without Trace and immunity to fatigue and exhaustion."
+
+[[equipment]]
+id = "Bow of the Wintermoon"
+name = "Bow of the Wintermoon"
+cost_gp = 3400.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Projectile", "Bow", "Composite", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Longbow"
+base_item = "Composite Longbow"
+page = 95
+summary = "Relic of Corellon Larethian (CL 20th): auto-adjusting Str +1 composite longbow for CG/NG/CN wielders. Relic power (True Believer 7+ HD or 4th-level divine slot): gains Frost (+1d6 cold) and Drow-Bane (+2 enhancement, +2d6 damage vs. drow)."
+
+[[equipment]]
+id = "Censer of the Last Breath"
+name = "Censer of the Last Breath"
+cost_gp = 2500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Relic"]
+slot = "none"
+page = 95
+summary = "Relic of Nerull (CL 20th): burning 10 gp quartz dust creates 20-ft. Obscuring Mist for 10 rounds (transparent to NE/TN/LE/CE bearer). Relic power (5th–8th divine slot or True Believer 9–15 HD + gem dust): produces Solid Fog, Cloudkill, Acid Fog, or Incendiary Cloud (bearer immune)."
+
+[[equipment]]
+id = "Chain of Obeisance"
+name = "Chain of Obeisance"
+cost_gp = 35600.0
+weight_lb = 12.0
+type_tags = ["Weapon", "Melee", "Exotic", "Reach", "Finesseable", "Piercing", "Magic", "Specific", "Relic"]
+damage = "2d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spiked Chain"
+base_item = "Spiked Chain"
+page = 96
+summary = "Relic of Hextor (CL 20th): +1 unholy spiked chain for LE/LN/NE wielders. Relic power (True Believer 13+ HD or 7th-level divine slot): counts as light weapon in grapples; pinned foe must pass Will DC 22 or suffer Dominate Monster (max 1 thrall)."
+
+[[equipment]]
+id = "Chromatic Rod"
+name = "Chromatic Rod"
+cost_gp = 12308.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Rod", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+page = 96
+summary = "Relic of Tiamat (CL 20th): +1 morningstar for LE/LN/NE wielders cycling at will among acid, cold, electricity, or fire (+1d6 energy). Relic power (True Believer 13+ HD or 7th-level divine slot): cast Wall of Ice, Insect Plague, Dominate Person, Find the Path, and Veil 1/day each."
+
+[[equipment]]
+id = "Cornucopia of the Needful"
+name = "Cornucopia of the Needful"
+cost_gp = 6000.0
+weight_lb = 8.0
+type_tags = ["Magic", "Wondrous", "Held", "Tool", "Relic"]
+slot = "none"
+page = 96
+summary = "Relic of Yondalla (CL 20th): produces 1 random magical fruit each dawn (24-hr potency: Heal, Break Enchantment, Heroes' Feast, SR 25, etc.) for LG/NG/LN bearers. Relic power (True Believer 11+ HD or 6th-level divine slot): yields 1d4+1 fruits each dawn."
+
+[[equipment]]
+id = "Cudgel That Never Forgets"
+name = "Cudgel That Never Forgets"
+cost_gp = 20312.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Heavy Mace"
+base_item = "Heavy Mace"
+page = 96
+summary = "Relic of St. Cuthbert (CL 20th): +1 axiomatic heavy mace for LG/LN/TN wielders. Relic power (True Believer 13+ HD or 7th-level divine slot): LN intelligent weapon (Int 16, Wis 10, Cha 16, Ego 12, Cure Moderate Wounds 3/day) gaining +2 enhancement and +2d6 damage against foes that previously struck wielder."
+
+[[equipment]]
+id = "Dagger of Denial"
+name = "Dagger of Denial"
+cost_gp = 20302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 96
+summary = "Relic of Vecna (CL 20th): +1 unholy dagger for LE/NE/CE/TN wielders. Relic power (True Believer 15+ HD or 8th-level divine slot): NE intelligent blade (Int 18, Wis 10, Cha 18, Ego 26, blindsense, Detect Magic at will, Greater Dispel Magic 1/day)."
+
+[[equipment]]
+id = "Dawnstar"
+name = "Dawnstar"
+cost_gp = 9308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Adamantine", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+material = "Adamantine"
+page = 96
+summary = "Relic of Pelor (CL 20th): +2 adamantine morningstar for LG/NG/CG/TN wielders. Relic power (True Believer 13+ HD or 7th-level divine slot): gains Brilliant Energy; if broken, detonates in 30-ft. solar blast (200/150/100 damage, Reflex half, wielder unharmed)."
+
+[[equipment]]
+id = "Dragonscale Cloak"
+name = "Dragonscale Cloak"
+cost_gp = 5000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Shoulders", "Cape", "Relic"]
+slot = "special"
+page = 97
+summary = "Relic of Tiamat (CL 20th): grants resistance 5 to one chosen energy (acid, cold, electricity, fire) for LE/LN/NE wearers. Relic power (True Believer 11+ HD or 6th-level divine slot): resistance rises to 20 and sprouts dragon wings for 60-ft. flight (average) up to 2 hr/day."
+
+[[equipment]]
+id = "Ehlonna's Seed Pouch"
+name = "Ehlonna's Seed Pouch"
+cost_gp = 1400.0
+weight_lb = 4.0
+type_tags = ["Relic", "Wondrous", "Magic", "Tools", "Slotless"]
+slot = "none"
+page = 97
+summary = "Relic of Ehlonna (CL 20th): produces 3 Goodberry acorns/day for LG/NG/CG/TN bearers. Relic power (True Believer 15+ HD or 8th-level divine slot): hurled acorns (100 ft.) conjure Changestaff treant (1 hr), Wall of Thorns, or 11d6 Fire Seeds."
+
+[[equipment]]
+id = "Enveloping Pit"
+name = "Enveloping Pit"
+cost_gp = 3600.0
+weight_lb = 0.0
+type_tags = ["Relic", "Wondrous", "Magic", "Tools", "Slotless"]
+slot = "none"
+page = 97
+summary = "Relic of Kurtulmak (CL 20th): unfolds into a 10-ft. x 10-ft. x 50-ft.-deep extradimensional pit trap for LE/LN/NE users. Relic power (True Believer 9+ HD or 5th-level divine slot): command-open or close pit from up to 60 ft."
+
+[[equipment]]
+id = "Executioner's Hood"
+name = "Executioner's Hood"
+cost_gp = 6000.0
+weight_lb = 0.0
+type_tags = ["Relic", "Wondrous", "Magic", "Head", "Headgear"]
+slot = "head"
+page = 97
+summary = "Relic of Erythnul (CL 20th): CE/CN/NE wearers execute coup de grace as a standard action. Relic power (True Believer 9+ HD or 5th-level divine slot): each lethal coup de grace grants cumulative +2 Str and +2 Con (max +10) for 5 min."
+
+[[equipment]]
+id = "Gauntlets of the Blood-Lord"
+name = "Gauntlets of the Blood-Lord"
+cost_gp = 5120.0
+weight_lb = 2.0
+type_tags = ["Relic", "Wondrous", "Magic", "Hands", "Handwear"]
+slot = "hands"
+page = 98
+summary = "Relic of Hextor (CL 20th): +1 spiked gauntlets for LE/LN/NE wearers. Relic power: +2 luck on melee touch attacks (True Believer 7+ HD or 4th-level divine slot) and free Empower Spell on <=3rd-level melee touch spells (True Believer 11+ HD or 6th-level divine slot)."
+
+[[equipment]]
+id = "Gauntlets of the Talon"
+name = "Gauntlets of the Talon"
+cost_gp = 4000.0
+weight_lb = 2.0
+type_tags = ["Relic", "Wondrous", "Magic", "Hands", "Handwear"]
+slot = "hands"
+page = 98
+summary = "Relic of Bahamut (CL 20th): grant two 1d6 magic primary claw attacks to LG/LN/NG wearers. Relic power (True Believer 5+ HD or 3rd-level divine slot): +5 effective Monk levels for unarmed damage, AC bonus, and Ki Strike, plus slashing unarmed damage option."
+
+[[equipment]]
+id = "Gem of the Glitterdepth"
+name = "Gem of the Glitterdepth"
+cost_gp = 4500.0
+weight_lb = 0.0
+type_tags = ["Relic", "Wondrous", "Magic", "Throat", "Neckwear"]
+slot = "neck"
+page = 98
+summary = "Relic of Garl Glittergold (CL 20th): +2 enhancement to Wisdom for LG/NG/CG/TN wearers. Relic power (True Believer 9+ HD or 5th-level divine slot): 30-ft. blindsense and underground spatial/structural intuition."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.WIS", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "complete_divine", reason = "Gem of the Glitterdepth" }, bonus_type = "Enhancement" } }, source = { source = "complete_divine", reason = "Gem of the Glitterdepth" } },
+]
+
+[[equipment]]
+id = "Helm of the Purple Plume"
+name = "Helm of the Purple Plume"
+cost_gp = 4500.0
+weight_lb = 4.0
+type_tags = ["Relic", "Wondrous", "Magic", "Head", "Headgear"]
+slot = "head"
+page = 98
+summary = "Relic of Heironeous (CL 20th): +2 enhancement to Charisma for LG/NG/LN wearers. Relic power (True Believer 7+ HD or 4th-level divine slot): +5 morale vs. fear, and resisting/ignoring a fear effect triggers Heroism for 10 rounds."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "complete_divine", reason = "Helm of the Purple Plume" }, bonus_type = "Enhancement" } }, source = { source = "complete_divine", reason = "Helm of the Purple Plume" } },
+]
+
+[[equipment]]
+id = "Hooked Hammer of the Hearthfire"
+name = "Hooked Hammer of the Hearthfire"
+cost_gp = 5120.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Exotic", "Double", "Bludgeoning", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Gnome Hooked Hammer"
+base_item = "Gnome Hooked Hammer"
+page = 99
+summary = "Relic of Garl Glittergold (CL 20th): +1/+1 gnome hooked hammer for LG/NG/CG/TN wielders. Relic power (True Believer 5+ HD or 3rd-level divine slot): both heads gain Flaming (+1d6 fire, +2d6 total vs. kobolds and goblinoids)."
+
+[[equipment]]
+id = "Map of Unseen Lands"
+name = "Map of Unseen Lands"
+cost_gp = 5200.0
+weight_lb = 0.0
+type_tags = ["Relic", "Wondrous", "Magic", "Tools", "Held"]
+slot = "none"
+page = 99
+summary = "Relic of Yondalla (CL 20th, Strong Divination per 2004-09 Errata): +5 competence on Knowledge (Geography) and Survival for LG/NG/CG/TN holders. Relic power (True Believer 9+ HD or 5th-level divine slot): 1/day maps terrain, structures, and major lairs within 10 miles."
+
+[[equipment]]
+id = "Millennial Chainmail"
+name = "Millennial Chainmail"
+cost_gp = 8150.0
+weight_lb = 20.0
+armor_bonus = 6
+max_dex_bonus = 4
+armor_check_penalty = -2
+arcane_failure_percent = 20
+type_tags = ["Armor", "Light", "Mithral", "Magic", "Specific", "Relic"]
+slot = "body"
+base_item = "Chainmail"
+material = "Mithral"
+page = 99
+summary = "Relic of Corellon Larethian (CL 20th): +1 mithral chainmail (light armor) for CG/NG/CN wearers. Relic power (True Believer 7+ HD or 4th-level divine slot): Fast Healing 3 whenever standing in bright or normal illumination."
+
+[[equipment]]
+id = "Morningstar of the Many"
+name = "Morningstar of the Many"
+cost_gp = 7308.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Morningstar"
+base_item = "Morningstar"
+page = 99
+summary = "Relic of Erythnul (CL 20th): +1 morningstar for CE/NE/CN wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): 5 charges/day morphing each round through Vicious morningstar, Flaming Burst shortspear, Anarchic morningstar, Wounding battleaxe, Unholy morningstar, and Vorpal longsword."
+
+[[equipment]]
+id = "Pipes of Frenzied Revelry"
+name = "Pipes of Frenzied Revelry"
+cost_gp = 19400.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Tools", "Held", "Relic"]
+slot = "none"
+page = 100
+summary = "Relic of Olidammara (CL 20th): +5 competence on Perform (Wind Instruments) for CG/CN/CE/TN musicians. Relic power (True Believer 9+ HD or 5th-level divine slot): DC 25 Perform check each round inflicts amorous Confusion on other living creatures within 30 ft. (player excluded per Errata)."
+
+[[equipment]]
+id = "Platinum Helm"
+name = "Platinum Helm"
+cost_gp = 5000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Head", "Relic"]
+slot = "head"
+page = 100
+summary = "Relic of Bahamut (CL 20th, Divination aura per 2004-09 Errata): LG/NG/LN wearers ignore evil dragons' frightful presence. Relic power (True Believer 9+ HD or 5th-level divine slot): project 60-ft. frightful presence 3/day and gain 60-ft. blindsense for 1 hr 1/day."
+
+[[equipment]]
+id = "Rapier of Desperate Measures"
+name = "Rapier of Desperate Measures"
+cost_gp = 9320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Finesseable", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 100
+summary = "Relic of Olidammara (CL 20th): +2 rapier for CG/CN/CE/TN wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): gains Keen while wielder is damaged and Speed while wielder is below 50% HP."
+
+[[equipment]]
+id = "Rapier of Unerring Direction"
+name = "Rapier of Unerring Direction"
+cost_gp = 9320.0
+weight_lb = 2.0
+type_tags = ["Weapon", "Melee", "Martial", "Finesseable", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 3
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Rapier"
+base_item = "Rapier"
+page = 100
+summary = "Relic of Fharlanghn (CL 20th): +1 ghost touch rapier for NG/LN/TN/CN/NE wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): melee attacks ignore concealment, Blink, and all other miss chances."
+
+[[equipment]]
+id = "Raptor Arrow"
+name = "Raptor Arrow"
+cost_gp = 6006.0
+weight_lb = 0.15
+type_tags = ["Ammunition", "Arrow", "Magic", "Specific", "Individual", "Relic"]
+slot = "none"
+base_item = "Arrow"
+page = 100
+summary = "Relic of Ehlonna (CL 20th): +1 returning indestructible arrow for LG/NG/CG/TN archers. Relic power (True Believer 7+ HD or 4th-level divine slot): automatically gains Bane (+2 enhancement, +2d6 damage) against any target struck."
+
+[[equipment]]
+id = "Rod of Reversal"
+name = "Rod of Reversal"
+cost_gp = 10000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Relic", "Rod", "Held"]
+slot = "none"
+page = 101
+summary = "Relic of Boccob (CL 17th): 3/day reflect up to 3 spell levels as Spell Turning for LN/NG/TN/NE/CN holders. Relic power (True Believer 15+ HD or 8th-level divine slot): reflect up to 9 spell levels and gain continuous Improved Counterspell."
+
+[[equipment]]
+id = "Rod of the Recluse"
+name = "Rod of the Recluse"
+cost_gp = 9305.0
+weight_lb = 5.0
+type_tags = ["Weapon", "Melee", "Simple", "Bludgeoning", "Finesseable", "Rod", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "Light"
+slot = "weapon"
+proficiency = "Light Mace"
+base_item = "Light Mace"
+page = 101
+summary = "Relic of Lolth (CL 20th): +2 light mace for CE/NE/CN wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): 5/day envenom next melee hit (Fortitude DC 20, 2d6 Str initial/secondary; inflicts Str drain on a critical hit)."
+
+[[equipment]]
+id = "Ruby Blade"
+name = "Ruby Blade"
+cost_gp = 20302.0
+weight_lb = 1.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Slashing", "Finesseable", "Magic", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 2
+wield = "Light"
+slot = "weapon"
+proficiency = "Dagger"
+base_item = "Dagger"
+page = 101
+summary = "Relic of Wee Jas (CL 20th): +1 axiomatic dagger for LG/LN/LE/TN wielders. Relic power (True Believer 11+ HD or 6th-level divine slot): +4 effective Cleric levels when rebuking undead and cast Status 1/day."
+
+[[equipment]]
+id = "Scrolls of Uncertain Provenance"
+name = "Scrolls of Uncertain Provenance"
+cost_gp = 8000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Tools", "Slotless", "Relic"]
+slot = "none"
+page = 101
+summary = "Relic of Wee Jas (CL 20th): +5 competence on all Knowledge checks for LG/LN/LE/TN bearers. Relic power (True Believer 13–17 HD or 7th–9th divine slot + DC 20 Knowledge (Religion)): 1-hr study unlocks casting Renewal Pact, Death Pact, or True Resurrection."
+
+[[equipment]]
+id = "Shard of the Sun"
+name = "Shard of the Sun"
+cost_gp = 3500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Tools", "Held", "Relic"]
+slot = "none"
+page = 101
+summary = "Relic of Pelor (CL 20th): holy symbol emitting continuous 5th-level heightened Daylight for LG/NG/CG/TN bearers. Relic power (True Believer 11/15 HD or 6th/8th divine slot): 3/day fire 2 or 4 simultaneous Searing Light rays (5d8 living, 10d6 undead, 10d8 light-vulnerable undead)."
+
+[[equipment]]
+id = "Shield of the Resolute"
+name = "Shield of the Resolute"
+cost_gp = 5520.0
+weight_lb = 7.0
+armor_bonus = 3
+armor_check_penalty = 0
+arcane_failure_percent = 5
+type_tags = ["Shield", "Heavy", "Mithral", "Magic", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Steel Shield"
+material = "Mithral"
+page = 102
+summary = "Relic of Moradin (CL 20th): +1 light fortification mithral heavy shield for LG/LN/NG bearers. Relic power (True Believer 7+ HD or 4th-level divine slot): 30-ft. gaze vs. giants and goblinoids (Will DC 17 or shaken/frightened 2 rounds)."
+
+[[equipment]]
+id = "Shield of the Severed Hand"
+name = "Shield of the Severed Hand"
+cost_gp = 4657.0
+weight_lb = 10.0
+armor_bonus = 4
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Nonmetal", "Specific", "Relic"]
+damage = "1d4"
+crit_mult = "x2"
+crit_range = 1
+wield = "OneHanded"
+slot = "shield"
+base_item = "Heavy Wooden Shield"
+page = 102
+summary = "Relic of Gruumsh (CL 20th): +2 heavy wooden shield for CE/NE/CN bearers. Relic power (True Believer 7+ HD or 4th-level divine slot): immediate free bull rush (+4 Str, no prone risk on failure) when an adjacent foe misses or strikes in melee."
+
+[[equipment]]
+id = "Skewer-of-Gnomes"
+name = "Skewer-of-Gnomes"
+cost_gp = 9302.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Small", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+page = 102
+summary = "Relic of Kurtulmak (CL 20th): Small +1 gnome-bane spear for LE/LN/NE wielders. Relic power (True Believer 11+ HD or 6th-level divine slot): gains Unholy (+2d6 vs. good) and automatically sets against incoming charges for double damage."
+
+[[equipment]]
+id = "Spear of Retribution"
+name = "Spear of Retribution"
+cost_gp = 9302.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Spear"
+base_item = "Spear"
+page = 102
+summary = "Relic of Gruumsh (CL 20th): +1 returning spear for CE/NE/CN wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): +2 attack and damage against foes that hurt you last round (plus Keen if they scored a critical hit)."
+
+[[equipment]]
+id = "Staff of the Unyielding Oak"
+name = "Staff of the Unyielding Oak"
+cost_gp = 5600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Staff", "Magic", "Specific", "Relic"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Quarterstaff"
+base_item = "Quarterstaff"
+page = 102
+summary = "Relic of Obad-Hai (CL 20th): +1/+1 quarterstaff for TN/NG/NE/LN/CN wielders. Relic power (True Believer 15+ HD or 8th-level divine slot): assume Treant form up to 12 hr/day."
+
+[[equipment]]
+id = "Sword of Mighty Thews"
+name = "Sword of Mighty Thews"
+cost_gp = 9350.0
+weight_lb = 8.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific", "Relic"]
+damage = "2d6"
+crit_mult = "x2"
+crit_range = 2
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+proficiency = "Greatsword"
+base_item = "Greatsword"
+page = 102
+summary = "Relic of Kord (CL 20th): +1 dragon-bane greatsword for CG/NG/CN wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): draconic frightful presence and +5 luck bonus on Reflex saves against dragon breath weapons."
+
+[[equipment]]
+id = "Sword of Virtue Beyond Reproach"
+name = "Sword of Virtue Beyond Reproach"
+cost_gp = 9315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific", "Relic"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+proficiency = "Longsword"
+base_item = "Longsword"
+page = 103
+summary = "Relic of Heironeous (CL 20th): +1 holy longsword for LG/NG/LN wielders. Relic power (True Believer 9+ HD or 5th-level divine slot): failed saves against enemy charms or compulsions delay onset for 1d4 rounds."
+
+[[equipment]]
+id = "Tabard of the Disembodied"
+name = "Tabard of the Disembodied"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Torso", "Relic"]
+slot = "special"
+page = 103
+summary = "Relic of Nerull (CL 20th): 1/day become ethereal for 1 round (TN/LE/NE/CE wearers). Relic power (True Believer 13+ HD or 7th-level divine slot): Ethereal Jaunt up to 10 rounds/day while spells cast from Ethereal affect Material Plane normally."
+
+[[equipment]]
+id = "Tabard of the Great Crusade"
+name = "Tabard of the Great Crusade"
+cost_gp = 5500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Torso", "Relic"]
+slot = "special"
+page = 103
+summary = "Relic of St. Cuthbert (CL 20th): +1 morale bonus on saves for LG/LN/TN wearer and allies within 20 ft. Relic power (True Believer 15+ HD or 8th-level divine slot): DR 5/evil and 1/day ally grasping hem receives Heal (CL 20th)."
+
+[[equipment]]
+id = "Tome of Ancient Lore"
+name = "Tome of Ancient Lore"
+cost_gp = 5500.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Tools", "Slotless", "Relic"]
+slot = "none"
+page = 103
+summary = "Relic of Boccob (CL 20th): 1-hr study grants +5 competence on Knowledge (Arcana) and Spellcraft for 24 hr to TN/NG/NE/LN/CN readers. Relic power (True Believer 9+ HD or 5th-level divine slot): 1/day prepare one unrecorded arcane spell (100% below max spell level, 50% at max)."
+
+[[equipment]]
+id = "Tome of the Stilled Tongue"
+name = "Tome of the Stilled Tongue"
+cost_gp = 7500.0
+weight_lb = 5.0
+type_tags = ["Magic", "Wondrous", "Tools", "Slotless", "Relic"]
+slot = "none"
+page = 103
+summary = "Relic of Vecna (CL 20th): 500-page spellbook detailing lichdom for LE/NE/CE/TN casters. Relic power (True Believer 9+ HD or 5th-level divine slot): 1-hr study grants +1 caster level for 24 hr at -1 max HP per character level."
+
+[[equipment]]
+id = "Vestments of Ebonsilk"
+name = "Vestments of Ebonsilk"
+cost_gp = 5000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Torso", "Relic"]
+slot = "special"
+page = 103
+summary = "Relic of Lolth (CL 20th): +2 resistance bonus on all saving throws for CE/NE/CN wearers. Relic power: continuous Spider Climb (True Believer 7+ HD or 4th-level divine slot) and continuous Freedom of Movement (True Believer 13+ HD or 7th-level divine slot)."
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.ALL", operation = "add", value = { numerator = 2, denominator = 1 }, source = { source = "complete_divine", reason = "Vestments of Ebonsilk" }, bonus_type = "Resistance" } }, source = { source = "complete_divine", reason = "Vestments of Ebonsilk" } },
+]

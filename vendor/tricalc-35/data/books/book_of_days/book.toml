@@ -1,0 +1,13 @@
+format = "gladius.book"
+id = "book_of_days"
+title = "Hamunaptra, The Book of Days"
+zh_title = "哈姆纳塔：岁时之书"
+publisher = "Green Ronin Publishing"
+edition = "3.5e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/35e/green_ronin/hamunaptra/book_of_days/_book_of_days.pcc"
+includes = [
+  "domains.toml",
+  "spells.toml",
+]

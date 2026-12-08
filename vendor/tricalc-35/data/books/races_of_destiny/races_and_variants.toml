@@ -1,0 +1,304 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Races of Destiny — Playable Races (Ch. 3–4) & Racial Substitution Levels (Ch. 6)
+#   - 7 Playable Races: Illumian (pp. 51–55), Half-Ogre (pp. 96–97),
+#     Mongrelfolk (pp. 98–100), Sea Kin (pp. 102–104), Sharakim (pp. 104–106),
+#     Skulk (pp. 106–108), Underfolk (pp. 108–110).
+#     Note: Aasimar, Doppelganger, and Tiefling (Ch. 4) are canonically defined
+#     in mm and omitted here to maintain zero cross-book duplicate IDs.
+#     Note: Human Paragon, Half-Elf Paragon, and Half-Orc Paragon are canonically
+#     defined in unearthed_arcana/classes_paragon.toml.
+#   - 6 Racial Substitution Level Progressions (pp. 156–160):
+#     Half-Elf Bard, Half-Elf Fighter, Half-Elf Ranger,
+#     Half-Orc Barbarian, Half-Orc Druid, Half-Orc Paladin.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Playable Races (7)
+# ------------------------------------------------------------------------------
+
+[[races]]
+id = "Illumian"
+name = "Illumian"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+favored_class = "Any"
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Illumian" }, source = { source = "races_of_destiny", reason = "Illumian automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Luminous Sigils (Su: candle-bright orbiting sigils; std action douse suppresses sigil/word benefits, free action restore)" }, source = { source = "races_of_destiny", reason = "Illumian racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Glyphic Resonance (Ex: -4 saves vs. glyph/rune/sigil/symbol spells if character level < spell CL; immune if character level >= spell CL)" }, source = { source = "races_of_destiny", reason = "Illumian racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Power Sigils (Su: 1 sigil at 1st level [+1 bonus], 2nd sigil at 2nd level in any class [+2 bonus each]: Aesh [Str], Hoon [Wis/Con], Krau [+CL up to HD], Naen [Int], Uur [Dex], Vaul [Cha])" }, source = { source = "races_of_destiny", reason = "Illumian Power Sigils" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Illumian Words (Su: 2-sigil pair grants Aeshkrau, Aeshoon, Aeshuur, Hoonkrau, Hoonvaul, Naenaesh, Naenhoon, Naenkrau, Uurhoon, Uurkrau, Uurnaen, Vaulaesh, Vaulkrau, Vaulnaen, or Vauluur)" }, source = { source = "races_of_destiny", reason = "Illumian Words" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Final Utterance (Ex: disembodied voice utters Illumian syllables for 1 round/HD upon death)" }, source = { source = "races_of_destiny", reason = "Illumian racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Resistance (+2 racial bonus on saves vs. [Shadow] spells)" }, source = { source = "races_of_destiny", reason = "Illumian racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Superior Literacy (Ex: always literate; Speak Language always a class skill)" }, source = { source = "races_of_destiny", reason = "Illumian racial trait" } },
+]
+summary = "Medium Humanoid (Human); speed 30 ft.; Luminous Sigils (Su, candle glow; std douse / free restore); Glyphic Resonance (Ex: -4 save vs. glyph/rune/sigil/symbol spells if HD < CL, immune if HD >= CL); Power Sigils (Su: 1 sigil at 1st [+1], 2nd sigil at 2nd class level [+2 each]: Aesh [Str checks/skills], Hoon [Wis/Con checks/skills], Krau [+CL up to HD], Naen [Int checks/skills], Uur [Dex checks/skills], Vaul [Cha checks/skills]); Illumian Words (Su: 2-sigil word grants Aeshkrau, Aeshoon, Aeshuur, Hoonkrau, Hoonvaul, Naenaesh, Naenhoon, Naenkrau, Uurhoon, Uurkrau, Uurnaen, Vaulaesh, Vaulkrau, Vaulnaen, or Vauluur); Final Utterance (Ex); +2 racial saves vs. [Shadow] spells; Superior Literacy (always literate, Speak Language always a class skill); Favored Class: Any; LA +0."
+page = 53
+
+[[races]]
+id = "Half-Ogre"
+name = "Half-Ogre"
+branch_axis = "base"
+counts_as = ["Half-Ogre", "Ogre", "Human"]
+size = "L"
+speed_feet = 30
+creature_type = "Giant"
+ability_adjustments = { STR = 6, DEX = -2, CON = 2, INT = -2, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Giant" }, source = { source = "races_of_destiny", reason = "Half-Ogre automatic languages" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_destiny", reason = "Half-Ogre natural armor" } } }, source = { source = "races_of_destiny", reason = "Half-Ogre natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Giant Blood (counts as Giant for all race-related effects)" }, source = { source = "races_of_destiny", reason = "Half-Ogre trait" } },
+]
+summary = "Large Giant (10-ft. space, 10-ft. reach); +6 Str, -2 Dex, +2 Con, -2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +4 natural armor bonus; Giant Blood; Automatic Languages: Common, Giant; Favored Class: Barbarian; LA +2."
+page = 96
+
+[[races]]
+id = "Mongrelfolk"
+name = "Mongrelfolk"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { CON = 4, INT = -2, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_destiny", reason = "Mongrelfolk automatic language" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide,Sleight of Hand", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Mongrelfolk racial stealth/sleight" } } }, source = { source = "races_of_destiny", reason = "Mongrelfolk racial skills" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Appraise,Climb,Jump,Listen,Move Silently,Search,Spot", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Mongrelfolk jack-of-all-trades skills" } } }, source = { source = "races_of_destiny", reason = "Mongrelfolk racial skills" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Emulate Race (Ex: auto-emulate any humanoid race for magic items; +4 racial UMD for nonhumanoids)" }, source = { source = "races_of_destiny", reason = "Mongrelfolk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Sound Imitation (Ex: mimic any heard voice or sound; Will DC 16 to detect ruse)" }, source = { source = "races_of_destiny", reason = "Mongrelfolk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Diffuse Blood (immune to magic sleep; +2 saves vs. race-specific spells for human/dwarf/elf/gnome/halfling/goblin/orc; +1 saves vs. enchantment, illusion, and poison)" }, source = { source = "races_of_destiny", reason = "Mongrelfolk racial trait" } },
+]
+summary = "Medium Humanoid (Human); +4 Con, -2 Int, -4 Cha; speed 30 ft.; Low-light vision; immune to magic sleep; Emulate Race (Ex: auto-emulate any humanoid for UMD, +4 racial UMD vs. nonhumanoids); Sound Imitation (Ex, Will DC 16); Diffuse Blood (+2 saves vs. race-targeting spells, +1 saves vs. enchantment, illusion, and poison); +4 racial Hide and Sleight of Hand, +1 racial Appraise, Climb, Jump, Listen, Move Silently, Search, Spot; Favored Class: Rogue; LA +0."
+page = 98
+
+[[races]]
+id = "Sea Kin"
+name = "Sea Kin"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+favored_class = "Druid"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_destiny", reason = "Sea Kin automatic language" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Escape Artist", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Sea Kin lubricating skin" } } }, source = { source = "races_of_destiny", reason = "Sea Kin Escape Artist bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Swim", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Sea Kin swim speed" } } }, source = { source = "races_of_destiny", reason = "Sea Kin swim speed" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim Speed 30 ft. & Hold Breath (Ex: 8 x Con rounds; requires weekly water immersion)" }, source = { source = "races_of_destiny", reason = "Sea Kin aquatic adaptation" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (proficient with trident; net treated as martial weapon)" }, source = { source = "races_of_destiny", reason = "Sea Kin weapon familiarity" } },
+]
+summary = "Medium Humanoid (Human); speed 30 ft., swim 30 ft. (+8 racial Swim, take 10 swimming); Low-light vision; +4 skill points at 1st level and +1/level thereafter; +2 racial Escape Artist; Hold Breath (8 x Con rounds; -1 Con checks/hour if unimmersed > 1 week); proficient with trident and treats net as martial weapon; Favored Class: Druid; LA +0."
+page = 102
+
+[[races]]
+id = "Sharakim"
+name = "Sharakim"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { STR = 2, DEX = -2, INT = 2, CHA = -2 }
+favored_class = "Wizard"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_destiny", reason = "Sharakim automatic language" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "races_of_destiny", reason = "Sharakim natural armor" } } }, source = { source = "races_of_destiny", reason = "Sharakim natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: dazzled / -1 attack in bright sunlight or daylight spell)" }, source = { source = "races_of_destiny", reason = "Sharakim trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Shadow Affinity (Ex: +2 racial Hide, Move Silently, Search, and Spot in darkness or shadowy illumination)" }, source = { source = "races_of_destiny", reason = "Sharakim trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Orc Hatred (+1 racial attack rolls vs. orcs and half-orcs)" }, source = { source = "races_of_destiny", reason = "Sharakim trait" } },
+]
+summary = "Medium Humanoid (Human); +2 Str, -2 Dex, +2 Int, -2 Cha; speed 30 ft.; Darkvision 60 ft.; +1 natural armor; Light Sensitivity (-1 attack in bright sunlight/daylight); Shadow Affinity (+2 racial Hide, Move Silently, Search, Spot in darkness/shadowy illumination); +1 racial attack vs. orcs and half-orcs; Favored Class: Wizard; LA +1."
+page = 104
+
+[[races]]
+id = "Skulk"
+name = "Skulk"
+species_family = "Human"
+branch_axis = "heritage"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+ability_adjustments = { DEX = 4, WIS = -2, CHA = -4 }
+favored_class = "Rogue"
+vision = ["Low-light"]
+playable = true
+playability = "playable"
+level_adjustment = 1
+racial_hd = 2
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common" }, source = { source = "races_of_destiny", reason = "Skulk automatic language" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Skulk chameleon skin (in no/light armor and light load)" } } }, source = { source = "races_of_destiny", reason = "Skulk Hide bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Move Silently", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Skulk stealth (in no/light armor and light load)" } } }, source = { source = "races_of_destiny", reason = "Skulk Move Silently bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Innate Nondetection (Su: continuous nondetection, caster level = HD, DC 15 + HD)" }, source = { source = "races_of_destiny", reason = "Skulk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Peerless Camouflage (Ex: move at full speed or run while hiding with 0 Hide penalty)" }, source = { source = "races_of_destiny", reason = "Skulk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Trackless Path (Ex: +10 to Survival DC to track a skulk)" }, source = { source = "races_of_destiny", reason = "Skulk racial trait" } },
+]
+summary = "Medium Humanoid (Human); 2d8 Humanoid RHD (BAB +1, Ref +3); +4 Dex, -2 Wis, -4 Cha; speed 30 ft.; Low-light vision; Innate Nondetection (Su, CL = HD, DC 15 + HD); Peerless Camouflage (Ex: full-speed/running Hide at 0 penalty); Trackless Path (Ex: +10 track DC); +15 racial Hide and +8 racial Move Silently (lost in medium/heavy armor or medium/heavy load); Favored Class: Rogue; LA +1."
+page = 106
+
+[[races]]
+id = "Underfolk"
+name = "Underfolk"
+species_family = "Human"
+branch_axis = "subrace"
+counts_as = ["Human"]
+size = "M"
+speed_feet = 30
+creature_type = "Humanoid"
+subtypes = ["Human"]
+favored_class = "Any"
+extra_skill_points_per_level = 1
+skill_multiplier = 4
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+level_adjustment = 0
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Undercommon" }, source = { source = "races_of_destiny", reason = "Underfolk automatic languages" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Underfolk keen underground hearing" } } }, source = { source = "races_of_destiny", reason = "Underfolk Listen bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Hide", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "races_of_destiny", reason = "Underfolk Camouflage (+10 in rocky terrain)" } } }, source = { source = "races_of_destiny", reason = "Underfolk Camouflage" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Camouflage (Ex: +4 racial Hide, rising to +10 in rocky/subterranean terrain)" }, source = { source = "races_of_destiny", reason = "Underfolk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Light Sensitivity (Ex: dazzled in bright sunlight or daylight spell)" }, source = { source = "races_of_destiny", reason = "Underfolk racial trait" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Weapon Familiarity (light pick and heavy pick treated as simple weapons)" }, source = { source = "races_of_destiny", reason = "Underfolk weapon familiarity" } },
+]
+summary = "Medium Humanoid (Human); speed 30 ft.; Darkvision 60 ft.; Light Sensitivity (dazzled in bright sunlight/daylight); +4 skill points at 1st level and +1/level thereafter; Camouflage (Ex: +4 racial Hide, +10 in rocky terrain); +2 racial Listen; treats light pick and heavy pick as simple weapons; Favored Class: Any; LA +0."
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 2: Racial Substitution Levels (6, pp. 156–160)
+# ------------------------------------------------------------------------------
+
+[[variants]]
+id = "rod:sub:half_elf_bard"
+name = "Half-Elf Bard"
+target_class = "Bard"
+kind = "substitution"
+spellcaster_advance = true
+replaces = ["Countersong", "Suggestion", "3rd-Level Bard Spell Slot (1 slot at 8th)"]
+grants = [
+  { level = 1, name = "Soothing Voice", summary = "Su: Requires Diplomacy 4+ ranks; expend 1 Bardic Music use as a standard action to calm living creatures within 30 ft. as calm emotions (Will DC = Diplomacy check result negates, maintained up to 1 min via concentration; replaces Countersong)." },
+  { level = 6, name = "Command", summary = "Sp: Requires Diplomacy 9+ ranks; expend 1 Bardic Music use against a creature currently fascinated by you to compel it as command (CL = Bard level, Will DC 10 + 1/2 Bard level + Cha mod; replaces Suggestion)." },
+  { level = 8, name = "Secrets of the Diplomat", summary = "Ex: Add charm monster, discern lies, sending, and tongues to your spells known as 3rd-level Bard spells (costs 1 fewer 3rd-level Bard spell per day starting at 8th level)." },
+]
+summary = "Req: Half-Elf. Substitution levels at 1st, 6th, and 8th trade Countersong, Suggestion, and 1 3rd-level spell slot for Soothing Voice (Diplomacy-DC calm emotions), Bardic Command, and Secrets of the Diplomat bonus spells known."
+page = 157
+
+[[variants]]
+id = "rod:sub:half_elf_fighter"
+name = "Half-Elf Fighter"
+target_class = "Fighter"
+kind = "substitution"
+override_hit_die = 8
+override_skill_points = 4
+add_class_skills = ["Bluff", "Diplomacy", "Sense Motive"]
+replaces = ["Bonus Feat (1st)", "Bonus Feat (2nd)", "Bonus Feat (6th)"]
+grants = [
+  { level = 1, name = "Blade Focus", summary = "Ex: Gain +1 bonus on attack rolls with both the longsword and rapier; counts as having Weapon Focus (longsword) and Weapon Focus (rapier) for all feat and prestige class prerequisites." },
+  { level = 2, name = "Main-Gauche", summary = "Ex: Requires Two-Weapon Fighting; when wielding a longsword or rapier in primary hand and a dagger or punching dagger in off hand, you may forgo off-hand attacks for the round to gain a +1 shield bonus to AC (+2 when fighting defensively or using Combat Expertise)." },
+  { level = 6, name = "Confusing Banter", summary = "Ex: Make a Bluff or Diplomacy check as a swift action against one melee opponent who understands you (opposed by target's Sense Motive + BAB); on success, gain +2 bonus on melee attack rolls against that target until end of turn." },
+]
+summary = "Req: Half-Elf. Uses d8 HD and 4 + Int skill points with Bluff, Diplomacy, and Sense Motive on substitution levels (1st, 2nd, 6th), replacing Fighter Bonus Feats with Blade Focus (longsword/rapier), Main-Gauche parry defense, and Confusing Banter."
+page = 157
+
+[[variants]]
+id = "rod:sub:half_elf_ranger"
+name = "Half-Elf Ranger"
+target_class = "Ranger"
+kind = "substitution"
+spellcaster_advance = true
+add_class_skills = ["Diplomacy", "Gather Information", "Knowledge (Local)", "Sense Motive"]
+replaces = ["Track", "Animal Companion", "Camouflage"]
+grants = [
+  { level = 1, name = "Urban Tracking", summary = "Gain Urban Tracking as a bonus feat instead of Track." },
+  { level = 4, name = "Street Magic", summary = "Add urban spells to your Ranger spell list — 1st: comprehend languages, detect secret doors, message; 2nd: detect thoughts, knock, tongues; 3rd: discern lies, suggestion; 4th: dimension door, locate creature (replaces Animal Companion)." },
+  { level = 13, name = "Skill Mastery (Urban)", summary = "Ex: Take 10 even under stress or distraction on Diplomacy, Gather Information, Hide, Move Silently, and Sense Motive checks (replaces Camouflage)." },
+]
+summary = "Req: Half-Elf. Adds Diplomacy, Gather Information, Knowledge (Local), and Sense Motive on substitution levels (1st, 4th, 13th), trading Track, Animal Companion, and Camouflage for Urban Tracking, Street Magic spell list expansion, and urban Skill Mastery."
+page = 158
+
+[[variants]]
+id = "rod:sub:half_orc_barbarian"
+name = "Half-Orc Barbarian"
+target_class = "Barbarian"
+kind = "substitution"
+replaces = ["Uncanny Dodge", "Improved Uncanny Dodge", "Damage Reduction 1/—"]
+grants = [
+  { level = 2, name = "Reckless Charge", summary = "Ex: Whenever you charge, you may opt to take a +4 bonus on your melee attack roll and a -4 penalty to AC until the start of your next turn (instead of the normal +2/-2; replaces Uncanny Dodge)." },
+  { level = 5, name = "Insightful Rage", summary = "Ex: Gain a +4 bonus on Will saving throws against illusion spells and effects while raging (replaces Improved Uncanny Dodge)." },
+  { level = 7, name = "Two-Handed Strike", summary = "Ex: Gain a +2 bonus on weapon damage rolls when attacking with a two-handed melee weapon (replaces 7th-level DR 1/—, shifting DR progression to begin at 10th level)." },
+]
+summary = "Req: Half-Orc. Substitution levels at 2nd, 5th, and 7th trade Uncanny Dodge, Improved Uncanny Dodge, and initial DR 1/— for Reckless Charge (+4 atk/-4 AC), Insightful Rage (+4 Will vs. illusions), and Two-Handed Strike (+2 damage)."
+page = 159
+
+[[variants]]
+id = "rod:sub:half_orc_druid"
+name = "Half-Orc Druid"
+target_class = "Druid"
+kind = "substitution"
+override_hit_die = 10
+spellcaster_advance = true
+add_class_skills = ["Intimidate"]
+replaces = ["Animal Companion (modified)", "Resist Nature's Lure", "Wild Shape (2/day at 6th)"]
+grants = [
+  { level = 1, name = "Tough Animal Companion", summary = "Ex: Your animal companion gains Toughness as a bonus feat at 1st level and an additional bonus Toughness feat for every 3 effective Druid levels thereafter." },
+  { level = 4, name = "Bully Animal", summary = "Ex: Apply your Strength modifier instead of your Charisma modifier on Wild Empathy checks (replaces Resist Nature's Lure)." },
+  { level = 6, name = "Augmented Nature's Allies", summary = "Ex: Creatures you summon with summon nature's ally spells gain a +4 enhancement bonus to Strength and Constitution (replaces the extra daily use of Wild Shape gained at 6th level)." },
+]
+summary = "Req: Half-Orc. Uses d10 HD and adds Intimidate on substitution levels (1st, 4th, 6th), granting scaling Toughness to your animal companion, Str-based Bully Animal Wild Empathy, and +4 Str/Con Augmented Nature's Allies."
+page = 159
+
+[[variants]]
+id = "rod:sub:half_orc_paladin"
+name = "Half-Orc Paladin"
+target_class = "Paladin"
+kind = "substitution"
+spellcaster_advance = true
+add_class_skills = ["Intimidate"]
+replaces = ["Smite Evil 1/day", "Aura of Courage", "Remove Disease 1/week"]
+grants = [
+  { level = 1, name = "Righteous Fury", summary = "Su: 1/day (+1/day at 5th and every 5 Paladin levels thereafter) free action enter righteous fury for 3 + Cha mod rounds (min 1), gaining DR 2/evil (DR 5/evil at 10th) and +2 morale bonus on melee weapon damage against evil creatures (+4 at 10th, +6 at 20th; replaces Smite Evil)." },
+  { level = 3, name = "Aura of Awe", summary = "Su: Gain immunity to fear; evil creatures within 10 ft. take a -2 penalty on saving throws against fear effects and on checks opposing your Intimidate checks (lost while unconscious; replaces Aura of Courage)." },
+  { level = 6, name = "Remove Fatigue", summary = "Sp: 1/week (+1/week per 3 Paladin levels after 6th, matching Remove Disease progression) standard action removes the fatigued condition from all allies within a 30-ft. burst (or reduces exhausted to fatigued; replaces Remove Disease)." },
+]
+summary = "Req: Half-Orc. Adds Intimidate on substitution levels (1st, 3rd, 6th), trading Smite Evil, Aura of Courage, and Remove Disease for Righteous Fury (DR/evil + scaling melee damage), Aura of Awe (-2 fear/Intimidate aura), and AoE Remove Fatigue."
+page = 160

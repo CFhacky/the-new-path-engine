@@ -1,0 +1,21 @@
+format = "gladius.book"
+id = "mm"
+title = "Monster Manual - Core Rulebook III v.3.5"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_core"
+stage = "rewritten"
+errata = "2004-03"
+bahamut_pcc = "data/35e/wizards_of_the_coast/core/monster_manual/_monster_manual.pcc"
+ruleset = "dnd35"
+includes = [
+  "rules_and_feats.toml",
+  "templates.toml",
+  "races_playable.toml",
+  "races_cohorts.toml",
+  "races_dragons.toml",
+  "races_monsters_a_f.toml",
+  "races_monsters_g_o.toml",
+  "races_monsters_p_z.toml",
+  "races_animals_vermin.toml",
+]

@@ -1,0 +1,14 @@
+format = "gladius.book"
+id = "secrets_of_sarlona"
+title = "Secrets of Sarlona"
+zh_title = "萨洛纳的秘密"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_setting"
+setting = "Eberron"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/campaign_settings/eberron/secrets_of_sarlona/_secrets_of_sarlona.pcc"
+includes = [
+  "classes_and_feats.toml",
+  "powers_items_monsters.toml",
+]

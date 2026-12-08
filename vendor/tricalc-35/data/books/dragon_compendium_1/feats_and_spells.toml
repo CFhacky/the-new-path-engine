@@ -1,0 +1,1122 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Dragon Compendium, Volume 1 (October 2005) + Official Errata (2006-02)
+# Chapter 4: Feats (59) & Chapter 2/6: Spells (2) + Spell List Extensions (100)
+#
+# Cross-Book Canonical Deduplication & Disambiguation Notes:
+#   - Feats already in prior books omitted: Academic Priest (dragonlance),
+#     Arcane Preparation (complete_arcane), Carmendine Monk (champions_of_valor).
+#   - Celestial Bloodline (Dragon Compendium) and Fiendish Bloodline (Dragon
+#     Compendium) are disambiguated from races_of_faerun's planetouched feats.
+#   - Dead Eye incorporates Official Errata (BAB +1 instead of +14).
+#   - Spells already in complete_arcane, races_of_eberron, or spell_compendium
+#     (Repair Minor/Light/Moderate/Serious/Critical Damage, Mass Repair *, and
+#     Scatterspray) are linked via [[spell_list_extensions]].
+#   - Equipment already in prior books omitted: Flight Arrow & Signal Arrow
+#     (races_of_faerun), Catstink (complete_adventurer), Liquid Ice (frostburn),
+#     Spinning Sword (secrets_of_sarlona), River Sandals (deleted by Errata).
+#   - All monsters/templates with RAW Level Adjustment: — strictly set
+#     playability = "non_playable".
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 4 Feats (59 Feats: General, Fighter, Bloodline & Metamagic)
+# ------------------------------------------------------------------------------
+
+[[feats]]
+id = "Ability Enhancer"
+name = "Ability Enhancer"
+feat_types = ["General"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } }]
+summary = "Requires Spell Focus (Transmutation): Any transmutation spell you cast that grants an enhancement bonus to an ability score increases that enhancement bonus by +2."
+page = 91
+
+[[feats]]
+id = "Air Bloodline"
+name = "Air Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus spell known per spell level 1–9 (Shocking Grasp, Gust of Wind, Fly, Ice Storm, Overland Flight, Chain Lightning, Control Weather, Whirlwind, Elemental Swarm [air]); cannot learn or cast [Earth] spells."
+page = 91
+
+[[feats]]
+id = "Anarchic Bloodline"
+name = "Anarchic Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ alignment = { allowed = ["CG", "CN", "CE"] } }, { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Non-lawful spontaneous arcane caster only: Gain 1 bonus chaotic-themed spell known per spell level 1–9 (Protection from Law, Shatter, Rage, Confusion, Chaos Hammer/Dismissal, Mislead, Word of Chaos, Cloak of Chaos, Summon Monster IX [chaotic]); cannot cast [Lawful] spells."
+page = 92
+
+[[feats]]
+id = "Astral Tracking"
+name = "Astral Tracking"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "WIS", min = 15 } }, { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 8 }], min_count = 2 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } }]
+summary = "Track creatures across the featureless wastes of the Astral Plane (base Survival DC 25) and follow psychic wakes through color pools."
+page = 92
+
+[[feats]]
+id = "Axiomatic Bloodline"
+name = "Axiomatic Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ alignment = { allowed = ["LG", "LN", "LE"] } }, { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Lawful spontaneous arcane caster only: Gain 1 bonus lawful-themed spell known per spell level 1–9 (Protection from Chaos, Calm Emotions, Hold Person, Order's Wrath/Dimensional Anchor, Dominate Person, Hold Monster, Dictum, Shield of Law, Summon Monster IX [lawful]); cannot cast [Chaotic] spells."
+page = 92
+
+[[feats]]
+id = "Bend Spell"
+name = "Bend Spell"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Metamagic (+1 slot): Ranged touch, ray, or line spell curves around barriers, ignoring cover bonuses to AC/Reflex (short of total cover)."
+page = 93
+
+[[feats]]
+id = "Braced for Charge"
+name = "Braced for Charge"
+feat_types = ["General", "Fighter"]
+requirements = [{ total_bab = { min = 1 } }]
+summary = "Ready any polearm or two-handed piercing weapon against a charge to deal double damage (or triple damage if the weapon already deals double damage when set against a charge)."
+page = 93
+
+[[feats]]
+id = "Celestial Bloodline (Dragon Compendium)"
+name = "Celestial Bloodline (Dragon Compendium)"
+feat_types = ["General", "Bloodline"]
+requirements = [{ alignment = { allowed = ["LG", "NG", "CG"] } }, { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Good spontaneous arcane caster only: Gain 1 bonus celestial spell known per spell level 1–9 (Protection from Evil, Aid, Daylight, Dismissal, Dispel Evil, Heroes' Feast, Holy Word, Holy Aura, Summon Monster IX [good]); cannot cast [Evil] spells."
+page = 93
+
+[[feats]]
+id = "Celestial Light"
+name = "Celestial Light"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Celestial Bloodline (Dragon Compendium)" }, { kind = "name", value = "Celestial Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Su: Shed Light at will from your palm and unleash a 30-ft. searing Daylight ray 1/day dealing 1d6/2 levels (2x vs. undead/light-vulnerable)."
+page = 94
+
+[[feats]]
+id = "Charming"
+name = "Charming"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "WIS", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } }]
+summary = "Requires Spell Focus (Enchantment): Gain +3 competence bonus on opposed Charisma checks made to compel creatures affected by your Charm spells."
+page = 94
+
+[[feats]]
+id = "Circle Student"
+name = "Circle Student"
+feat_types = ["General", "Fighter"]
+requirements = [{ total_bab = { min = 4 } }, { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 2 }], min_count = 1 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dodge" }], excluded = [], min_count = 1 } }]
+summary = "Master's Wheel fencing: Gain +1 competence bonus on melee attack rolls in addition to Dodge's +1 AC against your designated Dodge opponent (-1 AC vs. all other foes)."
+page = 94
+
+[[feats]]
+id = "Circle Master"
+name = "Circle Master"
+feat_types = ["General", "Fighter"]
+requirements = [{ total_bab = { min = 8 } }, { skill_ranks = { specs = [{ name = "Concentration", is_type = false, min_ranks = 4 }], min_count = 1 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Circle Student" }, { kind = "name", value = "Dodge" }], excluded = [], min_count = 2 } }]
+summary = "Expand Circle Student's +1 Dodge AC and +1 melee attack bonus to apply simultaneously against all adjacent foes you threaten, with zero AC penalty."
+page = 94
+
+[[feats]]
+id = "Combat Charm"
+name = "Combat Charm"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "WIS", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Charming" }], excluded = [], min_count = 1 } }]
+summary = "Targets of your Charm spells do not gain the normal +5 saving throw bonus when threatened or attacked by you or your allies."
+page = 95
+
+[[feats]]
+id = "Commanding"
+name = "Commanding"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "WIS", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Spell Focus" }], excluded = [], min_count = 1 } }]
+summary = "Requires Spell Focus (Enchantment): Increase the save DC of your Enchantment (Compulsion) spells by +1 (stacks with Spell Focus)."
+page = 95
+
+[[feats]]
+id = "Cuthbert's Smite"
+name = "Cuthbert's Smite"
+feat_types = ["General"]
+requirements = [{ alignment = { allowed = ["LG", "LN"] } }]
+summary = "Requires Smite Evil and patron deity St. Cuthbert: Apply your Smite ability against Chaotic creatures as well as Evil creatures."
+page = 95
+
+[[feats]]
+id = "Cutpurse"
+name = "Cutpurse"
+feat_types = ["General"]
+requirements = [{ skill_ranks = { specs = [{ name = "Bluff", is_type = false, min_ranks = 4 }, { name = "Sleight of Hand", is_type = false, min_ranks = 4 }], min_count = 2 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } }]
+summary = "Make Sleight of Hand checks to pick a melee opponent's pockets as a free action without provoking AoOs (at -5 instead of -20 rushed penalty)."
+page = 95
+
+[[feats]]
+id = "Dead Eye"
+name = "Dead Eye"
+feat_types = ["General", "Fighter"]
+summary = "Errata p. 95 (BAB +1): Add your Dexterity bonus to damage rolls with ranged weapons in which you have Weapon Focus against targets within 30 ft. (does not apply vs. creatures immune to critical hits)."
+page = 95
+requirements = [
+  { stat = { stat = "DEX", min = 17 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Point Blank Shot" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "define_variable", name = "DeadEyeDexToRangedDamage30Ft", expression = "1" }, source = { source = "dc_w9", rule_id = "35e:dc_w9:feat:dead_eye:deadeyedextorangeddamage30ft", reason = "Dragon Compendium p. 95" } },
+]
+
+[[feats]]
+id = "Deceptive Dodge"
+name = "Deceptive Dodge"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "DEX", min = 13 } }, { stat = { stat = "INT", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Dodge" }], excluded = [], min_count = 2 } }]
+summary = "1/round when your designated Dodge target misses you in melee while fighting defensively/total defense, redirect that missed attack against another creature adjacent to both of you."
+page = 95
+
+[[feats]]
+id = "Divine Fervor"
+name = "Divine Fervor"
+feat_types = ["General"]
+summary = "Requires a patron deity: 1/day as a free action gain a +2 sacred/profane bonus to any one ability score for 1 + Cha mod rounds (min 1 round)."
+page = 96
+
+[[feats]]
+id = "Divine Conduit"
+name = "Divine Conduit"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "CHA", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Divine Fervor" }], excluded = [], min_count = 1 } }]
+summary = "Requires Turn/Rebuke Undead: Spend Turn/Rebuke uses (1 + metamagic slot cost) as a standard touch to empower a co-religionist divine caster's next spell with a Metamagic feat."
+page = 96
+
+[[feats]]
+id = "Draconic Bloodline"
+name = "Draconic Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus draconic spell known per spell level 1–9 (Comprehend Languages, Resist Energy, Suggestion, Fear, Overland Flight, True Seeing, Spell Turning, Protection from Spells, Dominate Monster)."
+page = 96
+
+[[feats]]
+id = "Dragon Sight"
+name = "Dragon Sight"
+feat_types = ["General", "Bloodline"]
+requirements = [{ stat = { stat = "WIS", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Draconic Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Ex: Gain Low-Light Vision (4x human), Darkvision 60 ft. (+30 ft. if already possessed), and Blindsense 5 ft. per 4 caster levels."
+page = 97
+
+[[feats]]
+id = "Earth Bloodline"
+name = "Earth Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus earth spell known per spell level 1–9 (Enlarge Person, Shatter, Keen Edge, Spike Stones, Wall of Stone, Move Earth, Statue, Iron Body, Elemental Swarm [earth]); cannot learn or cast [Air] spells."
+page = 97
+
+[[feats]]
+id = "Elemental Theurgy"
+name = "Elemental Theurgy"
+feat_types = ["General"]
+summary = "Requires an Elemental Cleric domain (Air, Earth, Fire, or Water) and arcane spells with that descriptor: Stack all arcane and divine spellcasting class levels for caster level when casting spells of that elemental descriptor."
+page = 98
+
+[[feats]]
+id = "Faerie Mysteries Initiate"
+name = "Faerie Mysteries Initiate"
+feat_types = ["General"]
+summary = "Perform a daily 15-minute Fey Mystery trance with another initiate for 24 hours: choose Caress (+2 Heal/Survival), Glamour (+4 saves vs. illusion/sleep/paralysis), or Passions (use Intelligence modifier in place of Constitution modifier for bonus hit points per Hit Die)."
+page = 98
+
+[[feats]]
+id = "Fey Bloodline"
+name = "Fey Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ alignment = { allowed = ["NG", "CG", "TN", "CN", "NE", "CE"] } }, { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Non-lawful spontaneous arcane caster only: Gain 1 bonus woodland/illusion spell known per spell level 1–9 (Entangle, Tasha's Hideous Laughter, Deep Slumber, Freedom of Movement, Tree Stride, Mislead, Project Image, Otto's Irresistible Dance, Shapechange)."
+page = 98
+
+[[feats]]
+id = "Fey's Fate"
+name = "Fey's Fate"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Fey Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Su: 1/day force an opponent targeting you to reroll one attack roll or saving throw and take the new result."
+page = 99
+
+[[feats]]
+id = "Fiendish Bloodline (Dragon Compendium)"
+name = "Fiendish Bloodline (Dragon Compendium)"
+feat_types = ["General", "Bloodline"]
+requirements = [{ alignment = { allowed = ["LE", "NE", "CE"] } }, { spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Evil spontaneous arcane caster only: Gain 1 bonus fiendish spell known per spell level 1–9 (Protection from Good, Darkness, Contagion, Poison, Dispel Good, Harm, Blasphemy, Unholy Aura, Summon Monster IX [evil]); cannot cast [Good] spells."
+page = 99
+
+[[feats]]
+id = "Fire Bloodline"
+name = "Fire Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus fire spell known per spell level 1–9 (Burning Hands, Scorching Ray, Fireball, Wall of Fire, Fire Shield, Fire Seeds, Delayed Blast Fireball, Incendiary Cloud, Elemental Swarm [fire]); cannot learn or cast [Water] or [Cold] spells."
+page = 99
+
+[[feats]]
+id = "Friend of the Earth"
+name = "Friend of the Earth"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Earth Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Su: Gain Tremorsense 15 ft. while standing directly on natural stone, dirt, or earth."
+page = 100
+
+[[feats]]
+id = "Illithid Bloodline"
+name = "Illithid Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus cerebral spell known per spell level 1–9 (Charm Person, Detect Thoughts, Suggestion, Confusion, Telekinesis, Probe Thoughts/Geas, Plane Shift, Mind Blank, Astral Projection)."
+page = 100
+
+[[feats]]
+id = "Kin Mastery"
+name = "Kin Mastery"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Turn or rebuke creatures matching your Bloodline feat's ancestry (elementals, fey, dragons, outsiders, oozes/plants, or undead) 1 + Cha mod times/day as a Cleric of half your arcane caster level."
+page = 101
+
+[[feats]]
+id = "Kung Fu Genius"
+name = "Kung Fu Genius"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "INT", min = 13 } }]
+summary = "Must be taken at or before 1st Monk level: Use your Intelligence modifier in place of your Wisdom modifier for all Monk class abilities that normally rely on Wisdom (including AC Bonus, Stunning Fist DC, and Quivering Palm DC)."
+page = 101
+
+[[feats]]
+id = "Long Strike"
+name = "Long Strike"
+feat_types = ["General", "Fighter"]
+requirements = [{ total_bab = { min = 4 } }]
+summary = "Full-round action sliding your grip to the butt of a polearm or spear makes a single melee attack with +5 ft. extra reach (10 ft. for non-reach spears, 15 ft. for reach polearms)."
+page = 101
+
+[[feats]]
+id = "Mercurial Strike"
+name = "Mercurial Strike"
+feat_types = ["General", "Fighter"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Draw" }], excluded = [], min_count = 1 } }]
+summary = "While unarmed with a sheathed melee weapon, if an enemy provokes an AoO, quick-draw your weapon to strike that foe flat-footed (denied its Dexterity bonus to AC)."
+page = 101
+
+[[feats]]
+id = "Mighty are Fallen"
+name = "Mighty are Fallen"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "DEX", min = 13 } }, { stat = { stat = "INT", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Dodge" }], excluded = [], min_count = 2 } }]
+summary = "Whenever an opponent attacks you using Power Attack, add a bonus to your AC against that attack equal to half the attack penalty your foe took for Power Attack."
+page = 102
+
+[[feats]]
+id = "Mind Weapon"
+name = "Mind Weapon"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Illithid Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Su: 1/day unleash a 30-ft. cone Mind Blast stunning creatures for 1d4 rounds (Will DC 10 + 1/2 character level + Cha mod negates)."
+page = 102
+
+[[feats]]
+id = "Necromantic Bloodline"
+name = "Necromantic Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus necromancy spell known per spell level 1–9 (Cause Fear, Scare, Gentle Repose, Animate Dead, Blight, Create Undead, Control Undead, Horrid Wilting, Energy Drain); cannot cast healing/Conjuration (Healing) spells."
+page = 102
+
+[[feats]]
+id = "Pack Tactics"
+name = "Pack Tactics"
+feat_types = ["General", "Fighter"]
+requirements = [{ total_bab = { min = 3 } }]
+summary = "Whenever you flank an opponent, all allies threatening that opponent (even if not in flanking positions themselves) gain +1 competence bonus on melee attack rolls against it."
+page = 103
+
+[[feats]]
+id = "Pack Feint"
+name = "Pack Feint"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "INT", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Improved Feint" }, { kind = "name", value = "Pack Tactics" }], excluded = [], min_count = 3 } }]
+summary = "When you successfully feint an opponent in melee, one chosen ally also threatening that opponent treats it as flat-footed on their next melee attack before your next turn."
+page = 103
+
+[[feats]]
+id = "Pebble Underfoot"
+name = "Pebble Underfoot"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "INT", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Improved Trip" }], excluded = [], min_count = 2 } }]
+summary = "Gain +4 bonus on Strength checks to trip opponents at least one size category larger than you (up to two sizes larger)."
+page = 103
+
+[[feats]]
+id = "Penumbra Bloodline"
+name = "Penumbra Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus shadow spell known per spell level 1–9 (Obscuring Mist, Darkness, Deeper Darkness, Shadow Conjuration, Shadow Evocation, Shadow Walk, Greater Shadow Conjuration, Greater Shadow Evocation, Shades); cannot cast [Light] spells."
+page = 103
+
+[[feats]]
+id = "Plant Bloodline"
+name = "Plant Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus plant spell known per spell level 1–9 (Entangle, Barkskin, Plant Growth, Command Plants, Wall of Thorns, Liveoak, Animate Plants, Control Plants, Shambler); cannot cast [Death] spells."
+page = 104
+
+[[feats]]
+id = "Power in the Blood"
+name = "Power in the Blood"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "1/day cast any one bonus spell granted by your Bloodline feat without expending a daily spell slot."
+page = 104
+
+[[feats]]
+id = "Precise Strike"
+name = "Precise Strike"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "DEX", min = 13 } }, { stat = { stat = "INT", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } }]
+summary = "Sacrifice sneak attack dice on a melee attack to gain a +2 circumstance bonus on that attack roll per 1d6 sneak attack die sacrificed."
+page = 105
+
+[[feats]]
+id = "Puppet Master"
+name = "Puppet Master"
+feat_types = ["General"]
+requirements = [{ stat = { stat = "WIS", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Commanding" }], excluded = [], min_count = 1 } }]
+summary = "Increase the Sense Motive DC to detect that a creature is under your Enchantment (Charm or Compulsion) magic by +10 (to DC 35 for Charm, DC 25 for Dominate)."
+page = 105
+
+[[feats]]
+id = "Ring the Golden Bell"
+name = "Ring the Golden Bell"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "WIS", min = 13 } }, { total_bab = { min = 5 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Unarmed Strike" }, { kind = "name", value = "Stunning Fist" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 3 } }]
+summary = "1 + Wis mod times/day (min 1/day), project your unarmed strike (including Stunning Fist/Quivering Palm) as a ranged attack out to 5 ft. + 5 ft. per Wis bonus."
+page = 105
+
+[[feats]]
+id = "Riposte"
+name = "Riposte"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "INT", min = 13 } }, { total_bab = { min = 5 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }], excluded = [], min_count = 1 } }]
+summary = "1/round when fighting with Combat Expertise (penalty >= -1), the first melee opponent who misses you provokes an immediate AoO from you."
+page = 105
+
+[[feats]]
+id = "Scalding Faith of the Sun"
+name = "Scalding Faith of the Sun"
+feat_types = ["General"]
+summary = "Requires Turn Undead and patron deity Pelor (or sun deity): Undead successfully turned (not destroyed) take 1 point of positive/fire damage per Cleric level."
+page = 105
+
+[[feats]]
+id = "Scathing Wit"
+name = "Scathing Wit"
+feat_types = ["General"]
+requirements = [{ skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 5 }], min_count = 1 } }]
+summary = "Standard action opposed Intimidate check vs. target's d20 + character level + Wis mod within 30 ft. imposes -1 morale penalty on attack rolls, saves, and skill checks for Cha mod rounds."
+page = 105
+
+[[feats]]
+id = "Seer"
+name = "Seer"
+feat_types = ["General", "Bloodline"]
+requirements = [{ ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Water Bloodline" }], excluded = [], min_count = 1 } }]
+summary = "Sp: Use Scrying 1/day over any natural basin of calm water (CL = arcane caster level)."
+page = 106
+
+[[feats]]
+id = "Serenity"
+name = "Serenity"
+feat_types = ["General"]
+summary = "Requires Divine Grace: Use your Wisdom bonus in place of your Charisma bonus for Divine Grace, Lay on Hands, Smite Evil, and Turn Undead."
+page = 106
+
+[[feats]]
+id = "Shield Maiden's Grace"
+name = "Shield Maiden's Grace"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "DEX", min = 13 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Proficiency" }, { kind = "name", value = "Two-Weapon Fighting" }], excluded = [], min_count = 2 } }]
+summary = "Retain your light or heavy shield's AC bonus when making off-hand shield bash attacks and treat a heavy shield as a light off-hand weapon for Two-Weapon Fighting penalties."
+page = 106
+
+[[feats]]
+id = "Shorten Grip"
+name = "Shorten Grip"
+feat_types = ["General", "Fighter"]
+requirements = [{ total_bab = { min = 3 } }]
+summary = "Attack adjacent foes (5-ft. squares) with any reach polearm or spear without switching weapons by taking a -2 penalty on attack rolls."
+page = 106
+
+[[feats]]
+id = "Single Blade Style"
+name = "Single Blade Style"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "INT", min = 13 } }, { total_bab = { min = 10 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Combat Expertise" }, { kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 2 } }]
+summary = "Gain +2 dodge bonus to AC when wielding a single light or one-handed Weapon Focus weapon in light/no armor with your off-hand completely empty."
+page = 106
+
+[[feats]]
+id = "Song of the Dead"
+name = "Song of the Dead"
+feat_types = ["Metamagic"]
+metamagic_cost = { slot_increase = 1, casting_only = false }
+summary = "Metamagic (+1 slot): Infuse a mind-affecting spell with necromantic energy (becomes Necromancy school) so it affects intelligent undead normally, while living creatures, constructs, and mindless undead become immune."
+page = 106
+
+[[feats]]
+id = "Staggering Blow"
+name = "Staggering Blow"
+feat_types = ["General", "Fighter"]
+requirements = [{ stat = { stat = "STR", min = 13 } }, { total_bab = { min = 12 } }, { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 3 }], min_count = 1 } }, { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Improved Critical" }, { kind = "name", value = "Power Attack" }], excluded = [], min_count = 2 } }]
+summary = "On a confirmed melee critical hit dealing bludgeoning or nonlethal damage, target must pass Fortitude DC 10 + 1/2 character level + Str mod or be stunned for 1 round."
+page = 106
+
+[[feats]]
+id = "Unorthodox Flurry"
+name = "Unorthodox Flurry"
+feat_types = ["General"]
+summary = "Requires Flurry of Blows: Choose one light melee weapon (must already be proficient if exotic); become proficient with it and treat it as a special Monk weapon usable in Flurry of Blows."
+page = 108
+
+[[feats]]
+id = "Water Bloodline"
+name = "Water Bloodline"
+feat_types = ["General", "Bloodline"]
+requirements = [{ spell_type = { specs = [{ spell_type = "Arcane", min_level = 1 }], count = 1 } }]
+summary = "Spontaneous arcane caster only: Gain 1 bonus water spell known per spell level 1–9 (Expeditious Retreat, Fog Cloud, Water Breathing, Quench, Transmute Rock to Mud, Otiluke's Freezing Sphere, Control Weather, Summon Monster VIII [water], Elemental Swarm [water]); cannot learn or cast [Fire] spells."
+page = 108
+
+# ------------------------------------------------------------------------------
+# Section 2: DCv1-Exclusive Spells (2) & Consolidated Spell List Extensions (80)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Citygate"
+name = "Citygate"
+school = "Conjuration"
+subschool = "Teleportation"
+class_levels = { "Urban Druid" = 5 }
+summary = "V, S, DF; 1 std; Touch; 1 round/level; None, SR Yes. Opens a shimmering doorway inside a stone/masonry archway or wall in your Favored City, stepping instantly to another archway up to 500 ft. + 100 ft./CL away (or between two Favored Cities at L13+)."
+page = 62
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = true } }
+
+[[spells]]
+id = "Susurrus of the City"
+name = "Susurrus of the City"
+school = "Divination"
+class_levels = { "Urban Druid" = 5 }
+summary = "V, S, DF; 10 min; Personal; Instantaneous; None, SR No. Commune with the collective genius loci of a settlement within 1 mile/CL (as Commune with Nature for urban streets, guilds, sewers, notable citizens, hidden shrines, and unnatural intrusions)."
+page = 62
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "longer", range = "personal", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spell_list_extensions]]
+spell = "Repair Minor Damage"
+source_book = "complete_arcane"
+class_levels = { "Urban Druid" = 0 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Light Damage"
+source_book = "complete_arcane"
+class_levels = { "Urban Druid" = 1 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Moderate Damage"
+source_book = "complete_arcane"
+class_levels = { "Urban Druid" = 2 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Serious Damage"
+source_book = "complete_arcane"
+class_levels = { "Urban Druid" = 3 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Critical Damage"
+source_book = "complete_arcane"
+class_levels = { "Urban Druid" = 4 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Light Damage (Mass)"
+source_book = "races_of_eberron"
+class_levels = { "Urban Druid" = 5 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Moderate Damage (Mass)"
+source_book = "races_of_eberron"
+class_levels = { "Urban Druid" = 6 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Serious Damage (Mass)"
+source_book = "races_of_eberron"
+class_levels = { "Urban Druid" = 7 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Repair Critical Damage (Mass)"
+source_book = "races_of_eberron"
+class_levels = { "Urban Druid" = 8 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Scatterspray"
+source_book = "spell_compendium"
+class_levels = { Jester = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Create Water"
+source_book = "phb"
+class_levels = { Jester = 0, "Urban Druid" = 0 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Detect Magic"
+source_book = "phb"
+class_levels = { "Death Master" = 0, Jester = 0, "Urban Druid" = 0 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Disrupt Undead"
+source_book = "phb"
+class_levels = { "Death Master" = 0 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Inflict Minor Wounds"
+source_book = "phb"
+class_levels = { "Death Master" = 0 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Touch of Fatigue"
+source_book = "phb"
+class_levels = { "Death Master" = 0 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Dancing Lights"
+source_book = "phb"
+class_levels = { Jester = 0 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Daze"
+source_book = "phb"
+class_levels = { Jester = 0 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Ghost Sound"
+source_book = "phb"
+class_levels = { Jester = 0 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Mending"
+source_book = "phb"
+class_levels = { Jester = 0, "Urban Druid" = 0 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Prestidigitation"
+source_book = "phb"
+class_levels = { Jester = 0 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Cure Minor Wounds"
+source_book = "phb"
+class_levels = { "Urban Druid" = 0 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Guidance"
+source_book = "phb"
+class_levels = { "Urban Druid" = 0 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Animate Rope"
+source_book = "phb"
+class_levels = { Jester = 1, "Urban Druid" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Bane"
+source_book = "phb"
+class_levels = { "Death Master" = 1, Jester = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Cause Fear"
+source_book = "phb"
+class_levels = { "Death Master" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Charm Person"
+source_book = "phb"
+class_levels = { Jester = 1, "Urban Druid" = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Chill Touch"
+source_book = "phb"
+class_levels = { "Death Master" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Urban Druid" = 1 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Detect Secret Doors"
+source_book = "phb"
+class_levels = { "Urban Druid" = 1 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Disguise Self"
+source_book = "phb"
+class_levels = { Jester = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Grease"
+source_book = "phb"
+class_levels = { Jester = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Inflict Light Wounds"
+source_book = "phb"
+class_levels = { "Death Master" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Ray of Enfeeblement"
+source_book = "phb"
+class_levels = { "Death Master" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Shield"
+source_book = "phb"
+class_levels = { "Death Master" = 1 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Silent Image"
+source_book = "phb"
+class_levels = { Jester = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Ventriloquism"
+source_book = "phb"
+class_levels = { Jester = 1 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Command Undead"
+source_book = "phb"
+class_levels = { "Death Master" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Desecrate"
+source_book = "phb"
+class_levels = { "Death Master" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "False Life"
+source_book = "phb"
+class_levels = { "Death Master" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Ghoul Touch"
+source_book = "phb"
+class_levels = { "Death Master" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Glitterdust"
+source_book = "phb"
+class_levels = { Jester = 2 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Knock"
+source_book = "phb"
+class_levels = { "Urban Druid" = 2 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Mirror Image"
+source_book = "phb"
+class_levels = { Jester = 2 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Rope Trick"
+source_book = "phb"
+class_levels = { "Urban Druid" = 2 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Spectral Hand"
+source_book = "phb"
+class_levels = { "Death Master" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Spider Climb"
+source_book = "phb"
+class_levels = { "Urban Druid" = 2 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Tasha's Hideous Laughter"
+source_book = "phb"
+class_levels = { Jester = 2 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Animate Dead"
+source_book = "phb"
+class_levels = { "Death Master" = 2 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Confusion"
+source_book = "phb"
+class_levels = { "Death Master" = 4, Jester = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Contagion"
+source_book = "phb"
+class_levels = { "Death Master" = 3, "Urban Druid" = 3 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Dispel Magic"
+source_book = "phb"
+class_levels = { "Death Master" = 3, Jester = 3, "Urban Druid" = 3 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Glibness"
+source_book = "phb"
+class_levels = { Jester = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Slow"
+source_book = "phb"
+class_levels = { Jester = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Speak with Dead"
+source_book = "phb"
+class_levels = { "Death Master" = 3, "Urban Druid" = 3 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Suggestion"
+source_book = "phb"
+class_levels = { Jester = 3 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Vampiric Touch"
+source_book = "phb"
+class_levels = { "Death Master" = 3 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Bestow Curse"
+source_book = "phb"
+class_levels = { "Death Master" = 3, Jester = 4 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Dimension Door"
+source_book = "phb"
+class_levels = { Jester = 4, "Urban Druid" = 4 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Dominate Person"
+source_book = "phb"
+class_levels = { Jester = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Enervation"
+source_book = "phb"
+class_levels = { "Death Master" = 4 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Fear"
+source_book = "phb"
+class_levels = { "Death Master" = 4 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Greater Invisibility"
+source_book = "phb"
+class_levels = { Jester = 4 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Modify Memory"
+source_book = "phb"
+class_levels = { Jester = 4, "Urban Druid" = 4 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Stoneskin"
+source_book = "phb"
+class_levels = { "Urban Druid" = 4 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Animate Objects"
+source_book = "phb"
+class_levels = { "Urban Druid" = 5 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Cloudkill"
+source_book = "phb"
+class_levels = { "Death Master" = 5 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Create Undead"
+source_book = "phb"
+class_levels = { "Death Master" = 5 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Fabricate"
+source_book = "phb"
+class_levels = { "Urban Druid" = 5 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Magic Jar"
+source_book = "phb"
+class_levels = { "Death Master" = 5 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Passwall"
+source_book = "phb"
+class_levels = { "Urban Druid" = 5 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Slay Living"
+source_book = "phb"
+class_levels = { "Death Master" = 5 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Song of Discord"
+source_book = "phb"
+class_levels = { Jester = 5 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Circle of Death"
+source_book = "phb"
+class_levels = { "Death Master" = 6 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Harm"
+source_book = "phb"
+class_levels = { "Death Master" = 6 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Heal"
+source_book = "phb"
+class_levels = { "Urban Druid" = 6 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Otto's Irresistible Dance"
+source_book = "phb"
+class_levels = { Jester = 6 }
+page = 39
+
+[[spell_list_extensions]]
+spell = "Stone Tell"
+source_book = "phb"
+class_levels = { "Urban Druid" = 6 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Control Undead"
+source_book = "phb"
+class_levels = { "Death Master" = 7 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Finger of Death"
+source_book = "phb"
+class_levels = { "Death Master" = 7 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Ethereal Jaunt"
+source_book = "phb"
+class_levels = { "Urban Druid" = 7 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Create Greater Undead"
+source_book = "phb"
+class_levels = { "Death Master" = 8 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Earthquake"
+source_book = "phb"
+class_levels = { "Sha'ir" = 8, "Urban Druid" = 8 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Horrid Wilting"
+source_book = "phb"
+class_levels = { "Death Master" = 8 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Energy Drain"
+source_book = "phb"
+class_levels = { "Death Master" = 9 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Gate"
+source_book = "phb"
+class_levels = { "Urban Druid" = 9 }
+page = 61
+
+[[spell_list_extensions]]
+spell = "Shapechange"
+source_book = "phb"
+class_levels = { "Death Master" = 9, "Urban Druid" = 9 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Soul Bind"
+source_book = "phb"
+class_levels = { "Death Master" = 9 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Wail of the Banshee"
+source_book = "phb"
+class_levels = { "Death Master" = 9 }
+page = 35
+
+[[spell_list_extensions]]
+spell = "Chaos Hammer"
+source_book = "phb"
+class_levels = { "Sha'ir" = 4 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Order's Wrath"
+source_book = "phb"
+class_levels = { "Sha'ir" = 4 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Divination"
+source_book = "phb"
+class_levels = { "Sha'ir" = 4 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Find the Path"
+source_book = "phb"
+class_levels = { "Sha'ir" = 6, "Urban Druid" = 6 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Fire Seeds"
+source_book = "phb"
+class_levels = { "Sha'ir" = 6 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Word of Chaos"
+source_book = "phb"
+class_levels = { "Sha'ir" = 7 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Dictum"
+source_book = "phb"
+class_levels = { "Sha'ir" = 7 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Sunbeam"
+source_book = "phb"
+class_levels = { "Sha'ir" = 7 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Cloak of Chaos"
+source_book = "phb"
+class_levels = { "Sha'ir" = 8 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Shield of Law"
+source_book = "phb"
+class_levels = { "Sha'ir" = 8 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Sunburst"
+source_book = "phb"
+class_levels = { "Sha'ir" = 8 }
+page = 52
+
+[[spell_list_extensions]]
+spell = "Miracle"
+source_book = "phb"
+class_levels = { "Sha'ir" = 9 }
+page = 52

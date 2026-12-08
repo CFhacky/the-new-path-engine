@@ -1,0 +1,12 @@
+format = "gladius.book"
+id = "armies_of_the_abyss_30e"
+title = "Armies of the Abyss, Book of Fiends Volume 2"
+zh_title = "深渊军团：邪魔之书卷二"
+publisher = "Green Ronin Publishing"
+edition = "3.0e"
+tier = "third_party"
+stage = "rewritten"
+bahamut_pcc = "data/3e/green_ronin/armies_of_the_abyss/_armies_of_the_abyss.pcc"
+includes = [
+  "classes_feats_domains_spells.toml",
+]

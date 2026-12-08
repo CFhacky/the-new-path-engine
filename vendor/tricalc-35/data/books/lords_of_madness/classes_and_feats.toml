@@ -1,0 +1,954 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Lords of Madness — Skills, Prestige Classes & Feats
+#   - Section 1: Skills (1: Craft [Crystalwork], p. 115)
+#   - Section 2: Prestige Classes (9, pp. 23–25, 42–44, 182–205)
+#   - Section 3: Aboleth, Beholder, Psionic, Grell, Telepathy, Aberrant &
+#     Anti-Aberration Feats (39 LoM-exclusive feats; Wild Talent omitted as
+#     canonically owned by expanded_psionics_handbook)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Skills (1, p. 115)
+# ------------------------------------------------------------------------------
+
+[[skills]]
+id = "Craft (Crystalwork)"
+name = "Craft (Crystalwork)"
+key_stat = "INT"
+trained_only = true
+armor_check = false
+type_tags = ["Intelligence", "Craft"]
+page = 115
+
+# ------------------------------------------------------------------------------
+# Section 2: Prestige Classes (9, pp. 23–25, 42–44, 182–205)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Savant Aboleth"
+name = "Savant Aboleth"
+zh_name = "底栖魔鱼智者"
+description = "5-level monstrous prestige class for Aboleths advancing full arcane spellcasting (5/5) while mastering discounted Aboleth Glyphs, Ossification natural armor, Enlarged/True Enslave, Recrudescent Memories, and Greater/Elder Glyph of Warding SLAs."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Forgery",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+]
+page = 23
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ability Focus (Enslave)" }, { kind = "name", value = "Ability Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ability Focus (Slime)" }, { kind = "name", value = "Ability Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Aboleth Glyph" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quickslime" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Existing Arcane Class)", summary = "Advance spells per day, caster level, and spells known in an existing arcane spellcasting class at every level (1st–5th)." },
+  { level = 1, name = "Glyph Mastery", summary = "Reduce XP and raw-material costs for Craft Aboleth Glyph to 75% of normal, and cast Glyph of Warding as an SLA 1/day per class level (costs 200 gp materials or 8 XP per use) (Sp)." },
+  { level = 1, name = "Ossification +1", summary = "Hardened calcified plates increase natural armor bonus by +1 (+2 at 3rd level, +3 at 5th level) (Ex)." },
+  { level = 2, name = "Enlarged Enslave & Recrudescent Memories +2", summary = "Enslave range doubles from 30 ft. to 60 ft. (Su); permanently add +2 racial bonus to Int, Wis, or Cha (Ex)." },
+  { level = 3, name = "Greater Glyph & Ossification +2", summary = "Glyph SLA upgrades to Greater Glyph of Warding (400 gp or 16 XP per use; may undercast as Glyph of Warding) (Sp); Ossification reaches +2." },
+  { level = 4, name = "True Enslave & Recrudescent Memories +4", summary = "Enslave has no daily breaking save and persists at any same-plane range unless dispelled (Su); gain a second +2 racial bonus to Int, Wis, or Cha (stacking) (Ex)." },
+  { level = 5, name = "Elder Glyph & Ossification +3", summary = "Glyph SLA upgrades to Elder Glyph of Warding (1,000 gp or 40 XP per use; may undercast lower glyphs) (Sp); Ossification reaches +3." },
+]
+
+[[classes]]
+id = "Psionic Aboleth Savant"
+name = "Psionic Aboleth Savant"
+zh_name = "灵能底栖魔鱼智者"
+description = "5-level psionic adaptation of Savant Aboleth (LoM p. 24) advancing full psionic manifesting (5/5) while granting Glyph Mastery, Ossification, automatically Enlarged Psionic Dominate, Recrudescent Memories, True Enslave, and Elder Glyph SLAs."
+kind = "prestige"
+psionic = true
+hit_die = 8
+max_level = 5
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Autohypnosis",
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Forgery",
+  "Gather Information",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "Listen",
+  "Psicraft",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+  "Swim",
+]
+page = 24
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ability Focus (Slime)" }, { kind = "name", value = "Ability Focus" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Aboleth Glyph" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quickslime" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Psionic", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "psionic" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Manifesting (+1 Existing Psionic Class)", summary = "Advance power points/day, manifester level, and powers known in an existing psionic manifesting class at every level (1st–5th)." },
+  { level = 1, name = "Glyph Mastery & Ossification +1", summary = "Craft Aboleth Glyph costs 75% XP/materials; use Glyph of Warding SLA 1/day per class level (200 gp or 8 XP); +1 natural armor (+2 at 3rd, +3 at 5th)." },
+  { level = 2, name = "Psionic Enlarged Enslave & Recrudescent Memories +2", summary = "Psionic Dominate PLA/power automatically gains Enlarge Power at +0 PP cost (Su); permanently add +2 racial bonus to Int, Wis, or Cha (Ex)." },
+  { level = 3, name = "Greater Glyph & Ossification +2", summary = "Glyph SLA upgrades to Greater Glyph of Warding (400 gp or 16 XP) (Sp); Ossification reaches +2." },
+  { level = 4, name = "True Enslave & Recrudescent Memories +4", summary = "Enslave/Psionic Dominate subjects get no daily save to break free and remain bound at any same-plane range (Su); gain a second +2 racial bonus to Int, Wis, or Cha (Ex)." },
+  { level = 5, name = "Elder Glyph & Ossification +3", summary = "Glyph SLA upgrades to Elder Glyph of Warding (1,000 gp or 40 XP) (Sp); Ossification reaches +3." },
+]
+
+[[classes]]
+id = "Beholder Mage"
+name = "Beholder Mage"
+zh_name = "眼魔奥术师"
+description = "10-level monstrous prestige class for a true Beholder that puts out its central antimagic eye, progressively converting its 10 eyestalks into Spellstalks that spontaneously fire 0th–9th-level Sorcerer/Wizard spellbook spells as free actions."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = ["Appraise", "Concentration", "Craft (Alchemy)", "Decipher Script", "TYPE.Knowledge", "Speak Language", "Spellcraft", "Use Magic Device"]
+page = 42
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Beholder" }, { kind = "name", value = "Elder Orb" }], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "BeholderMageFreeActionRaysPerRound", expression = "min(10,ClassLevel_beholder_20mage)" }, source = { source = "lom_w4", rule_id = "35e:lom_w4:class:beholder_mage:beholdermagefreeactionraysperround", reason = "BeholderMageFreeActionRaysPerRound" } },
+  { phase = "class", action = { action = "define_variable", name = "BeholderMageMaxSpellLevel", expression = "min(9,ClassLevel_beholder_20mage)" }, source = { source = "lom_w4", rule_id = "35e:lom_w4:class:beholder_mage:beholdermagemaxspelllevel", reason = "BeholderMageMaxSpellLevel" } },
+]
+features = [
+  { level = 1, name = "Arcane Hands, Spellstalks, Spells", summary = "Lords of Madness, Beholder Mage p. 190. Level 1: Arcane Hands, Spellstalks, Spells; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 2, name = "Spellstalk 2", summary = "Lords of Madness, Beholder Mage p. 190. Level 2: Spellstalk 2; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 3, name = "Spellstalk 3", summary = "Lords of Madness, Beholder Mage p. 190. Level 3: Spellstalk 3; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 4, name = "Spellstalk 4", summary = "Lords of Madness, Beholder Mage p. 190. Level 4: Spellstalk 4; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 5, name = "Spellstalk 5", summary = "Lords of Madness, Beholder Mage p. 190. Level 5: Spellstalk 5; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 6, name = "Spellstalk 6", summary = "Lords of Madness, Beholder Mage p. 190. Level 6: Spellstalk 6; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 7, name = "Spellstalk 7", summary = "Lords of Madness, Beholder Mage p. 190. Level 7: Spellstalk 7; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 8, name = "Spellstalk 8", summary = "Lords of Madness, Beholder Mage p. 190. Level 8: Spellstalk 8; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 9, name = "Spellstalk 9", summary = "Lords of Madness, Beholder Mage p. 190. Level 9: Spellstalk 9; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+  { level = 10, name = "Spellstalk 10", summary = "Lords of Madness, Beholder Mage p. 190. Level 10: Spellstalk 10; see feature_values for level-scaled resources.", qualification = "partial", execution = "partial", note = "Boundary: Entry requires a true beholder sacrificing its central eye and eye rays; racial transformation and spellstalk targeting require DM adjudication." },
+]
+[classes.casting]
+ability = "INT"
+mode = "spontaneous"
+power = "arcane"
+slots = [
+  { level = 1, slots = [6, 3] },
+  { level = 2, slots = [6, 5, 3] },
+  { level = 3, slots = [6, 6, 5, 3] },
+  { level = 4, slots = [6, 6, 6, 5, 3] },
+  { level = 5, slots = [6, 6, 6, 6, 5, 3] },
+  { level = 6, slots = [6, 6, 6, 6, 6, 5, 3] },
+  { level = 7, slots = [6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 8, slots = [6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 9, slots = [6, 6, 6, 6, 6, 6, 6, 6, 5, 3] },
+  { level = 10, slots = [6, 6, 6, 6, 6, 6, 6, 6, 6, 5] },
+]
+[classes.magic]
+list_access = [
+  { at_level = 1, target_class = "Beholder Mage", list = "Wizard", max_spell_level = 9, divine_unless_on = [] },
+]
+feature_values = [
+  { at_level = 1, name = "BeholderMageFreeActionRaysPerRound", values = { value = "min(10,CLASSLEVEL)" } },
+  { at_level = 1, name = "BeholderMageMaxSpellLevel", values = { value = "min(9,CLASSLEVEL)" } },
+]
+caster_level_formula = "2*CASTINGLEVEL"
+
+[[classes]]
+id = "Abolisher"
+name = "Abolisher"
+zh_name = "灭异者"
+description = "10-level nonchaotic divine hunter of aberrations advancing divine spellcasting (8/10), animal companion, and Wild Shape while gaining Favored Enemy (Aberration), Winds of Nature's Grace, Pierce Aberrant Defense, Crystals of Nature's Wrath, Waves of Nature's Purity, and Fires of Nature's Rage."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Escape Artist",
+  "Gather Information",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+]
+page = 182
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE", "NG", "TN", "NE"] } },
+  { not = { race_matches = { specs = [{ kind = "creature_type", value = "Aberration" }], min_count = 1 } } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 }, { name = "Knowledge (Nature)", is_type = false, min_ranks = 9 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Empathy"], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Favored Enemy (Aberration +2), Animal Companion & Wild Shape", summary = "Gain Favored Enemy (Aberration) +2 (stacking with existing Ranger bonus, +2 more at 4th, 7th, and 10th); Abolisher levels stack with Druid/Ranger for Animal Companion and with Druid for Wild Shape duration/sizes (or grant Medium animal Wild Shape 1/day at L4 and 2/day at L8 if lacking Wild Shape)." },
+  { level = 2, name = "Winds of Nature's Grace & Spellcasting", summary = "+1 bonus on all saves against aberration attacks (increases to Cha bonus, min +2, while in animal, elemental, or plant Wild Shape) (Ex); +1 divine spellcasting level at 2nd–5th and 7th–10th." },
+  { level = 3, name = "Pierce Aberrant Defense +1", summary = "+1 bonus (+2 at 6th, +3 at 9th) on caster level checks to overcome spell resistance of aberrations (Ex)." },
+  { level = 4, name = "Favored Enemy (Aberration +4)", summary = "Favored Enemy (Aberration) bonus increases by +2." },
+  { level = 5, name = "Crystals of Nature's Wrath", summary = "Wild Shape natural attacks sicken struck aberrations for 1 minute unless they pass a Fortitude save (DC 10 + class level + Cha mod; 24h/wild-shape-use immunity on pass) (Su)." },
+  { level = 6, name = "Pierce Aberrant Defense +2", summary = "Spell resistance penetration bonus vs. aberrations increases to +2." },
+  { level = 7, name = "Waves of Nature's Purity 1/day & Favored Enemy (Aberration +6)", summary = "Standard action (no AoO): emit a 20-ft.-radius aura for Cha mod rounds (min 1) that nauseates aberrations inside each round (Fort DC 10 + class level + Cha mod negates) (Su); Favored Enemy (Aberration) +2." },
+  { level = 9, name = "Pierce Aberrant Defense +3", summary = "Spell resistance penetration bonus vs. aberrations increases to +3." },
+  { level = 10, name = "Fires of Nature's Rage 3/day & Favored Enemy (Aberration +8)", summary = "Free action in Wild Shape (3/day, lasts 1 round): natural attacks deal +3d6 fire damage to aberrations, and aberrations striking you in melee take 3d6 fire damage (Su); Favored Enemy (Aberration) +2." },
+]
+
+[[classes]]
+id = "Darkrunner"
+name = "Darkrunner"
+zh_name = "暗行者"
+description = "10-level subterranean pathfinder and guild scout gaining underground navigation, Spelunking mobility, scaling Darkvision, Tremorsense 30 ft., Cavefighting bonuses, Tunnelport/Greater Tunnelport, Deepsong, and Stonewalking."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Diplomacy",
+  "Escape Artist",
+  "Gather Information",
+  "Heal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Architecture and Engineering)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Geography)",
+  "Knowledge (Local)",
+  "Knowledge (Nature)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Tumble",
+]
+page = 185
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 5 }, { name = "Search", is_type = false, min_ranks = 5 }, { name = "Survival", is_type = false, min_ranks = 5 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Alertness" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Track" }], excluded = [], min_count = 1 } },
+  { vision = { specs = [{ kind = "Darkvision", distance = { min = 1 } }], min_count = 1 } },
+]
+features = [
+  { level = 1, name = "Weapon & Armor Proficiency, Direction Sense, Spelunking & Darkrunner Emblem", summary = "Proficient with all simple/martial weapons and light armor; study an underground site 8 hr to trace shortest route within 5 miles (as Find the Path) (Ex); +class level competence on underground Climb/Escape Artist/Jump/Survival/Swim and squeeze as 1 size smaller (Ex); receive guild Darkrunner Emblem." },
+  { level = 2, name = "Aberration Lore +2 & Darkvision +10 ft.", summary = "+2 competence bonus on skill checks, attack rolls, and saving throws against aberrations (Ex); existing Darkvision increases by +10 ft. (+10 ft. more every even level, up to +50 ft. at 10th) (Ex)." },
+  { level = 3, name = "Cavefighting & Tunnelport 1/day", summary = "Underground: add Int bonus to Initiative, ignore difficult terrain movement costs, and gain +2 circumstance AC while standing in difficult terrain (Ex); 1/day Enlarged Dimension Door SLA (CL = 2x class level) following passages <=10 ft. wide without crossing solid barriers (Sp)." },
+  { level = 4, name = "Tremorsense 30 ft. & Darkvision +20 ft.", summary = "Gain Tremorsense 30 ft. (Ex) and +20 ft. total Darkvision." },
+  { level = 5, name = "Lore of the Stones", summary = "Treat unworked stone as very soft ground for Track Survival checks, and use Stone Tell 1/day as an SLA (CL = class level) (Sp)." },
+  { level = 6, name = "Aberration Specialist (+4) & Darkvision +30 ft.", summary = "Choose one underground aberration kind: Aberration Lore bonus against it increases from +2 to +4 (Ex); +30 ft. total Darkvision." },
+  { level = 7, name = "Deepsong", summary = "+2 morale bonus on all Will saves while underground, and Stone Tell SLA yields complete descriptions of up to 3 subterranean topics per use (Su)." },
+  { level = 8, name = "Improved Cavefighting & Darkvision +40 ft.", summary = "Take 10 while threatened underground on Balance/Climb/Escape Artist/Jump/Swim, and add Int bonus (min +1) circumstance damage to melee attacks and ranged attacks within 30 ft. while standing in difficult terrain (Ex); +40 ft. total Darkvision." },
+  { level = 9, name = "Greater Tunnelport", summary = "Tunnelport SLA upgrades to Greater Teleport (CL = 2x class level, still following <=10-ft. open passages) (Sp)." },
+  { level = 10, name = "Stonewalking & Darkvision +50 ft.", summary = "Free action for up to 10 + Int mod nonconsecutive rounds/day: glide through earth/stone (except metal) at base land speed leaving no tunnel (Su); +50 ft. total Darkvision." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light"], shields = [] },
+]
+
+[[classes]]
+id = "Fleshwarper"
+name = "Fleshwarper"
+zh_name = "血肉塑形师"
+description = "10-level nonlawful arcane/divine surgical mutator advancing existing spellcasting (9/10) while gaining a refreshing XP Graft Reserve, an Aberrant Familiar, Elder Secrets, cross-racial Graft Mastery, Rapid Grafting, and Aberrant Apotheosis."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Heal",
+  "TYPE.Knowledge",
+  "Search",
+  "Speak Language",
+  "Spellcraft",
+  "Use Magic Device",
+]
+page = 189
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 4 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Graft Flesh" }, { kind = "type", value = "GraftFlesh" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Summon Familiar"], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Graft Reserve & Aberrant Familiar", summary = "Receive a per-level XP Graft Reserve for Graft Flesh creation (500, 700, 900, 1,100, 1,400, 1,700, 2,100, 2,500, 3,200, 4,000 XP at L1–L10; non-cumulative); familiar becomes an Aberration with Darkvision 60 ft., stacking Fleshwarper levels, and 1 Aberrant Familiar form trait at 1st, 4th, 7th, and 10th (Amorphous Form, Scales, Size Increase, Tentacle, or Wings)." },
+  { level = 2, name = "Spellcasting (+1 Existing Class) & Elder Secret (1st)", summary = "Advance spells/day, CL, and spells known in an existing spellcasting class at every level from 2nd–10th (9/10); gain 1 Elder Secret at 2nd, 5th, and 8th (Aboleth swim/+8, Beholder +4 Search & Spot/unflankable, Choker +4 Init/+1 Ref, Destrachan sonic immunity, Ettercap climb/+8, Gibbering Mouther 25% fortification, Mind Flayer +4 vs. mind-affecting, Otyugh disease immunity, or Umber Hulk +2 NA) (Su)." },
+  { level = 3, name = "Graft Mastery (1st)", summary = "Unlock an additional graft tradition (Aboleth, Illithid, Silthilar, Beholder, Fiendish, Undead, or Yuan-ti) ignoring racial creator restrictions (+1 more tradition at 5th, 7th, and 9th) (Ex)." },
+  { level = 4, name = "Aberrant Familiar (2nd Trait)", summary = "Familiar gains a 2nd Aberrant Familiar form ability." },
+  { level = 5, name = "Elder Secret (2nd) & Graft Mastery (2nd)", summary = "Gain a 2nd Elder Secret and a 2nd bonus Graft Mastery tradition." },
+  { level = 6, name = "Rapid Grafting", summary = "Graft Flesh creation time drops from 1 day per 1,000 gp to 1 hour per 1,000 gp (Ex)." },
+  { level = 7, name = "Aberrant Familiar (3rd Trait) & Graft Mastery (3rd)", summary = "Familiar gains a 3rd form ability; unlock a 3rd bonus Graft Mastery tradition." },
+  { level = 8, name = "Elder Secret (3rd)", summary = "Gain a 3rd Elder Secret." },
+  { level = 9, name = "Graft Mastery (4th)", summary = "Unlock a 4th bonus Graft Mastery tradition." },
+  { level = 10, name = "Aberrant Apotheosis & Aberrant Familiar (4th Trait)", summary = "Type permanently becomes Aberration (Native), gaining +2 racial Constitution, Darkvision 60 ft., and +4 bonus on Bluff/Diplomacy/Intimidate with aberrations (-2 with humanoids) (Su); familiar gains a 4th form ability." },
+]
+
+[[classes]]
+id = "Keeper of the Cerulean Sign"
+name = "Keeper of the Cerulean Sign"
+zh_name = "蔚蓝印记守卫"
+description = "10-level secret-society spellcaster advancing full spellcasting (10/10) while wielding a personal Cerulean Focus to detect aberrant taint, triple Aberration Banemagic, shatter aberrant illusions, ward portals, inflict Mental Backlash, and Cleanse Aberrations."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Decipher Script",
+  "Disguise",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Use Magic Device",
+]
+page = 193
+requirements = [
+  { not = { race_matches = { specs = [{ kind = "creature_type", value = "Aberration" }], min_count = 1 } } },
+  { skill_ranks = { specs = [{ name = "Gather Information", is_type = false, min_ranks = 5 }, { name = "Knowledge (Arcana)", is_type = false, min_ranks = 8 }, { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 8 }, { name = "Sense Motive", is_type = false, min_ranks = 5 }], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Banemagic" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Craft Wondrous Item" }], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Spellcasting (+1 Existing Class), Cerulean Focus & Detect Aberrant Taint", summary = "Advance existing spellcasting at every level (1st–10th); craft/wear personal Cerulean Focus (1,000 gp / 40 XP) to use Detect Aberration SLA 1/day per class level, also revealing aberration-placed mind-affecting effects and willing aberration cultists (Sp)." },
+  { level = 2, name = "Greater Banemagic 1/day", summary = "Free action 1/day per 2 class levels (1/day at L2, 2/day at L4, 3/day at L6, 4/day at L8, 5/day at L10): triple Aberration Banemagic bonus damage from +2d6 to +6d6 on one spell (Su)." },
+  { level = 3, name = "Word of Revelation 1/day", summary = "Standard action 30-ft.-radius burst: area Dispel Magic against all Illusion spells/effects cast by aberrations or cultists, plus aberrations/cultists in burst take 1d4 Cha damage (Fort DC 10 + class level + Cha mod negates) (Su)." },
+  { level = 5, name = "Portal Warding 1/day", summary = "Ward one doorway or magic portal indefinitely (1 active at a time): aberrations attempting to cross or break it must pass Will DC 10 + class level + Cha mod or be blocked and take 3d6 damage while alerting you on the same plane (Su)." },
+  { level = 7, name = "Mental Backlash 1/day", summary = "Immediate action when you succeed on a save vs. a mind-affecting spell/ability from an aberration or cultist: deal 1d6 damage/class level and nauseate attacker 1d4 rounds (Fort DC 10 + class level + Cha mod halves damage and negates nausea) (Su)." },
+  { level = 10, name = "Cleanse Aberration 1/day", summary = "Standard action against one aberration within 30 ft.: target must pass Fort DC 10 + class level + Cha mod or die instantly, healing you for the slain aberration's remaining HP (Su)." },
+]
+
+[[classes]]
+id = "Sanctified Mind"
+name = "Sanctified Mind"
+zh_name = "圣洁心灵"
+description = "6-level nonevil martial anti-psionic crusader with full BAB, advancing existing divine spellcasting or psionic manifesting (5/6) while gaining Partition Mind, Cleansing Strike, Disrupting Blow, Hard to Hold, and Power Resistance."
+kind = "prestige"
+psionic = true
+hit_die = 8
+max_level = 6
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = ["Concentration", "Disguise", "Gather Information", "Intimidate", "Knowledge (Arcana)", "Knowledge (Dungeoneering)", "Knowledge (Psionics)", "Listen", "Psicraft", "Search", "Sense Motive", "Spot"]
+page = 198
+requirements = [
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Psionics)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "SanctifiedMindShieldOfThoughtBonus", expression = "ClassLevel_sanctified_20mind" }, source = { source = "sanctified_mind_w5", rule_id = "35e:sanctified_mind_w5:sanctified_mind:sanctifiedmindshieldofthoughtbonus", reason = "Sanctified Mind: SanctifiedMindShieldOfThoughtBonus (p. 198)" } },
+  { phase = "class", action = { action = "define_variable", name = "PartitionedMindActive", expression = "if(ClassLevel_sanctified_20mind>=6,1,0)" }, source = { source = "sanctified_mind_w5", rule_id = "35e:sanctified_mind_w5:sanctified_mind:partitionedmindactive", reason = "Sanctified Mind: PartitionedMindActive (p. 198)" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 2, scope = "psionic" },
+  { level = 3, scope = "any" },
+  { level = 3, scope = "psionic" },
+  { level = 4, scope = "any" },
+  { level = 4, scope = "psionic" },
+  { level = 5, scope = "any" },
+  { level = 5, scope = "psionic" },
+  { level = 6, scope = "any" },
+  { level = 6, scope = "psionic" },
+]
+features = [
+  { level = 1, name = "Shield of thought", summary = "Lords of Madness p. 198: SanctifiedMindShieldOfThoughtBonus = 1; PartitionedMindActive = if(1>=6,1,0).", qualification = "partial", execution = "partial", note = "Boundary: Partitioned Mind, psionic foes and the choice between casting or manifesting progression require explicit table adjudication." },
+  { level = 2, name = "Core feature progression / +1 any or psionic level", summary = "Lords of Madness p. 198: SanctifiedMindShieldOfThoughtBonus = 2; PartitionedMindActive = if(2>=6,1,0). Advances one selected any or psionic class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Partitioned Mind, psionic foes and the choice between casting or manifesting progression require explicit table adjudication." },
+  { level = 3, name = "Core feature progression / +1 any or psionic level", summary = "Lords of Madness p. 198: SanctifiedMindShieldOfThoughtBonus = 3; PartitionedMindActive = if(3>=6,1,0). Advances one selected any or psionic class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Partitioned Mind, psionic foes and the choice between casting or manifesting progression require explicit table adjudication." },
+  { level = 4, name = "Core feature progression / +1 any or psionic level", summary = "Lords of Madness p. 198: SanctifiedMindShieldOfThoughtBonus = 4; PartitionedMindActive = if(4>=6,1,0). Advances one selected any or psionic class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Partitioned Mind, psionic foes and the choice between casting or manifesting progression require explicit table adjudication." },
+  { level = 5, name = "Core feature progression / +1 any or psionic level", summary = "Lords of Madness p. 198: SanctifiedMindShieldOfThoughtBonus = 5; PartitionedMindActive = if(5>=6,1,0). Advances one selected any or psionic class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Partitioned Mind, psionic foes and the choice between casting or manifesting progression require explicit table adjudication." },
+  { level = 6, name = "Partitioned mind / +1 any or psionic level", summary = "Lords of Madness p. 198: SanctifiedMindShieldOfThoughtBonus = 6; PartitionedMindActive = if(6>=6,1,0). Advances one selected any or psionic class by one level.", qualification = "partial", execution = "partial", note = "Boundary: Partitioned Mind, psionic foes and the choice between casting or manifesting progression require explicit table adjudication." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 1, name = "SanctifiedMindShieldOfThoughtBonus", values = { value = "CLASSLEVEL" } },
+  { at_level = 1, name = "PartitionedMindActive", values = { value = "if(CLASSLEVEL>=6,1,0)" } },
+]
+
+[[classes]]
+id = "Topaz Guardian"
+name = "Topaz Guardian"
+zh_name = "黄玉卫士"
+description = "5-level Good-aligned knight of the Topaz Order with full BAB, advancing existing spellcasting or manifesting (3/5) while wielding a sacred Topaz Diadem, Smite Aberration, and Hard to Hold."
+kind = "prestige"
+hit_die = 8
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Dungeoneering)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spot",
+]
+page = 203
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 }, { name = "Sense Motive", is_type = false, min_ranks = 4 }, { name = "Spot", is_type = false, min_ranks = 2 }], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Quick Recovery" }], excluded = [], min_count = 1 } },
+  { any = [
+    { base_save = { save = "Will", min = 2 } },
+    { special_ability = { prefixes = ["Divine Grace"], min_count = 1 } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+]
+features = [
+  { level = 1, name = "Topaz Diadem (+1 Sacred)", summary = "Receive a bonded Topaz Diadem granting +1 sacred bonus (+2 at 3rd, +3 at 5th) to AC and saves against evil creatures' attacks/effects, plus continuous mental-control/possession warding as Protection from Evil." },
+  { level = 2, name = "Smite Aberration 1/day & Spellcasting (+1 Existing Class)", summary = "1/day (+2/day at 4th): add Cha bonus to melee attack roll and +2x Topaz Guardian level damage against an aberration (Su); advance an existing spellcasting/manifesting class at 2nd, 4th, and 5th levels." },
+  { level = 3, name = "Hard to Hold & Topaz Diadem (+2 Sacred)", summary = "+class level bonus on grapple checks to resist or escape a grapple (Ex); Topaz Diadem sacred bonus increases to +2." },
+  { level = 4, name = "Smite Aberration 2/day & Spellcasting", summary = "Smite Aberration usable 2/day; +1 existing spellcasting/manifesting level." },
+  { level = 5, name = "Topaz Diadem (+3 Sacred) & Spellcasting", summary = "Topaz Diadem sacred bonus increases to +3; +1 existing spellcasting/manifesting level." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 3: Feats (39 LoM-Exclusive Feats, pp. 21–23, 44–45, 69, 114, 126, 178–182, 216)
+# ------------------------------------------------------------------------------
+
+# --- Chapter 2: Aboleth Monstrous Feats (9, pp. 21–23) ---
+
+[[feats]]
+id = "Craft Aboleth Glyph"
+name = "Craft Aboleth Glyph"
+feat_types = ["ItemCreation", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+]
+summary = "Aboleth, CL/ML 5th+: craft permanent self-resetting Aboleth Glyphs (base price CL x spell level x 1,000 gp; resets 1 minute after triggering or being dispelled) and unique Master Glyphs."
+page = 21
+
+[[feats]]
+id = "Death Frenzy"
+name = "Death Frenzy"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Diehard" }, { kind = "name", value = "Endurance" }], excluded = [], min_count = 2 } },
+]
+summary = "Immediate action when reduced below HP = total HD: gain +4 morale Str/Dex, doubled natural attack threat ranges, +1 extra attack at highest BAB on full attack, +10 ft. land / +20 ft. swim speed, and Fast Healing 2 (blocks spells/SLAs/Su attacks; take 1d4 Str damage when healed back to >= HD)."
+page = 22
+
+[[feats]]
+id = "Enlarge Mucus Cloud"
+name = "Enlarge Mucus Cloud"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { stat = { stat = "CON", min = 20 } },
+]
+summary = "Extend mucus cloud radius out to your natural reach (10 ft. for a standard Huge aboleth; forms an equal-radius mucus puddle on land)."
+page = 22
+
+[[feats]]
+id = "Memory Eater"
+name = "Memory Eater"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { stat = { stat = "CHA", min = 21 } },
+]
+summary = "Draw upon ancestral memories of devoured victims to make untrained skill checks with any skill, including trained-only skills in which you have 0 ranks."
+page = 22
+
+[[feats]]
+id = "Powerful Bite"
+name = "Powerful Bite"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { stat = { stat = "STR", min = 28 } },
+]
+summary = "Aboleth (requires Str 28, Weapon Focus [tentacle] or natural attack focus): gain a secondary natural bite attack dealing 2d6 + 1/2 Str mod damage (-5 attack on full attack)."
+page = 22
+
+[[feats]]
+id = "Quickslime"
+name = "Quickslime"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Ability Focus (Slime)" }, { kind = "name", value = "Ability Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Increase aboleth Slime Fortitude save DC by an additional +2, and accelerate Slime skin transformation from 1d4+1 minutes to 1d4+1 rounds."
+page = 22
+
+[[feats]]
+id = "Reach Bite"
+name = "Reach Bite"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { stat = { stat = "STR", min = 28 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Powerful Bite" }], excluded = [], min_count = 1 } },
+]
+summary = "Extend the reach of your aboleth bite attack by +5 feet."
+page = 22
+
+[[feats]]
+id = "Thicken Mucus"
+name = "Thicken Mucus"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { stat = { stat = "CON", min = 20 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Enlarge Mucus Cloud" }], excluded = [], min_count = 1 } },
+]
+summary = "Non-aboleth/non-skum/non-slimed foes starting movement in your mucus cloud/puddle have their swim (or land) speed halved and take -1 on melee attack rolls, AC, and Reflex saves (negated by Freedom of Movement)."
+page = 23
+
+[[feats]]
+id = "Toxic Mucus"
+name = "Toxic Mucus"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Aboleth" }, { kind = "pattern", value = "Aboleth%" }, { kind = "name", value = "Psionic Aboleth" }, { kind = "name", value = "Amphibious Aboleth" }, { kind = "name", value = "Stygian Aboleth" }, { kind = "name", value = "Uobilyth" }], min_count = 1 } },
+  { stat = { stat = "CON", min = 22 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Enlarge Mucus Cloud" }, { kind = "name", value = "Thicken Mucus" }], excluded = [], min_count = 2 } },
+]
+summary = "Non-aboleth/non-skum/non-slimed creatures contacting your mucus cloud/puddle are poisoned (Fort DC 10 + 1/2 HD + Con mod; initial and secondary 1d4 Dex damage)."
+page = 23
+
+# --- Chapter 3: Beholder Monstrous Feats (7, pp. 44–45) ---
+
+[[feats]]
+id = "Agile Tyrant"
+name = "Agile Tyrant"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Beholder" }, { kind = "pattern", value = "Beholder%" }, { kind = "name", value = "Elder Orb" }, { kind = "name", value = "Director" }, { kind = "name", value = "Eye of the Deep" }, { kind = "name", value = "Hive Mother" }, { kind = "name", value = "Overseer" }, { kind = "name", value = "Spectator" }], min_count = 1 } },
+]
+summary = "Flexible eyestalks allow you to aim 1 additional eye ray into any single 90-degree firing arc each round."
+page = 44
+
+[[feats]]
+id = "Bane of the Unclean"
+name = "Bane of the Unclean"
+feat_types = ["General", "Monstrous"]
+summary = "True Beholder or Favored Enemy (Aberration): gain +2 morale bonus on attack rolls, weapon/ray damage rolls, touch AC, and saving throws against beholderkin and mutated beholders."
+page = 44
+
+[[feats]]
+id = "Disintegration Finesse"
+name = "Disintegration Finesse"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+]
+summary = "Requires Disintegrate spell/SLA/eye ray: selectively spare chosen parts of a target, voluntarily reduce damage dealt, or sculpt nonliving matter (via Craft [Sculpting] check) within original volume."
+page = 44
+
+[[feats]]
+id = "Disjunction Ray"
+name = "Disjunction Ray"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 19 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Focused Antimagic" }], excluded = [], min_count = 1 } },
+]
+summary = "Beholder with functional central antimagic eye: standard action narrow the antimagic cone into a 150-ft. ranged touch ray that disjoins one struck magical effect or magic item (as Mordenkainen's Disjunction)."
+page = 45
+
+[[feats]]
+id = "Focused Antimagic"
+name = "Focused Antimagic"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "name", value = "Beholder" }, { kind = "pattern", value = "Beholder%" }, { kind = "name", value = "Elder Orb" }, { kind = "name", value = "Hive Mother" }], min_count = 1 } },
+]
+summary = "Beholder with functional central antimagic eye: narrow the 150-ft. antimagic cone to suppress magic on only a single chosen creature or object within range and line of sight."
+page = 45
+
+[[feats]]
+id = "Metaray"
+name = "Metaray"
+feat_types = ["General", "Monstrous"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metamagic" }], excluded = [], min_count = 1 } },
+]
+summary = "1/round as a standard action, apply one possessed Metamagic feat (+0 to +3 slot adjustment max) to one natural eye ray, disabling that eyestalk for rounds equal to the feat's slot increase while leaving other stalks free."
+page = 45
+
+[[feats]]
+id = "Skilled Telekinetic"
+name = "Skilled Telekinetic"
+feat_types = ["General", "Monstrous"]
+summary = "Requires supernatural Telekinesis: standard action telekinetically activate an unattended command-word, spell-completion, or spell-trigger magic item within telekinesis range and weight limits."
+page = 45
+
+# --- Chapter 4, 6, 7: Psionic Seal, Grell & Telepathy Feats (3, pp. 69, 114, 126) ---
+
+[[feats]]
+id = "Craft Psionic Seal"
+name = "Craft Psionic Seal"
+feat_types = ["ItemCreation", "Psionic"]
+requirements = [
+  { stat = { stat = "INT", min = 15 } },
+]
+summary = "Psionic creature, CL/ML 7th+: imbue armor, weapons, or objects with a triggered Psionic Seal storing a known power (base price power level x ML x 50 gp + 5x XP cost)."
+page = 69
+
+[[feats]]
+id = "Grell Alchemy"
+name = "Grell Alchemy"
+feat_types = ["ItemCreation"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "CL 1st+: craft Grellcraft magic items (Lightning Lances, Greater Lightning Lances, Silverspears); gain +2 on caster level checks to beat SR with Grellcraft items, and impose -2 on non-Grell-Alchemy Spellcraft/dispel checks against them."
+page = 114
+
+[[feats]]
+id = "Mindsight"
+name = "Mindsight"
+feat_types = ["General"]
+summary = "Requires Telepathy special quality: automatically detect and pinpoint the square, creature type, and Intelligence score of every non-mindless thinking creature (Int 1+) within your telepathy range (works like blindsense; blocked only by barriers that block telepathy)."
+page = 126
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Mindsight (Ex)" }, source = { source = "Lords of Madness p.126", reason = "Mindsight" } },
+  { phase = "feat", action = { action = "define_variable", name = "MindsightRangeFeet", expression = "100" }, source = { source = "lom_minmax", rule_id = "35e:lom_minmax:feat:mindsight:mindsightrangefeet", reason = "Lords of Madness p. 126" } },
+]
+
+[[feats]]
+id = "Aberration Blood"
+name = "Aberration Blood"
+feat_types = ["Aberrant"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Humanoid" }], min_count = 1 } },
+]
+summary = "Humanoid only: manifest one permanent aberrant physical trait granting a racial bonus — Bulging Eyes (+2 Spot), Flexible Limbs (+2 Grapple), Segmented Eyes (+3 Search), Slimy Skin (+4 Escape Artist), Sticky Fingers (+3 Climb), Tail (+4 Balance), or Webbed Hands (+4 Swim)."
+page = 178
+
+[[feats]]
+id = "Aberration Wild Shape"
+name = "Aberration Wild Shape"
+feat_types = ["Aberrant", "Wild"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+  { special_ability = { prefixes = ["Wild Shape"], min_count = 1 } },
+]
+summary = "Use Wild Shape to assume the forms of Small, Medium, or size-unlocked Aberrations (gaining extraordinary special attacks, movement modes, and natural armor, but not supernatural or spell-like abilities)."
+page = 178
+
+[[feats]]
+id = "Bestial Hide"
+name = "Bestial Hide"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain a natural armor bonus (or improve existing natural armor) equal to +1 per 2 Aberrant feats you possess (rounded down, minimum +1 with Aberration Blood + Bestial Hide)."
+page = 179
+
+[[feats]]
+id = "Deepspawn"
+name = "Deepspawn"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Aberrant" }], excluded = [], min_count = 2 } },
+]
+summary = "Sprout two waist tentacles granting 2 natural tentacle attacks (1d4 + Str primary or -5/+1/2 Str secondary for Medium) and +2 racial bonus on grapple checks."
+page = 179
+
+[[feats]]
+id = "Durable Form"
+name = "Durable Form"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +2 hit points for each Aberrant feat you possess (including this one and any Aberrant feats taken later)."
+page = 179
+
+[[feats]]
+id = "Inhuman Reach"
+name = "Inhuman Reach"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.REACH", operation = "add", value = { numerator = 5, denominator = 1 }, source = { source = "Lords of Madness p.180", reason = "Inhuman Reach" } } }, source = { source = "Lords of Madness p.180", reason = "Inhuman Reach" } },
+]
+summary = "Elongated multi-jointed arms increase your natural reach by +5 feet (stacking with reach weapons) and grant +2 bonus on Climb checks, at a -1 penalty on all melee attack rolls."
+page = 180
+
+[[feats]]
+id = "Inhuman Vision"
+name = "Inhuman Vision"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain Darkvision out to 5 ft. per Aberrant feat you possess (or extend existing Darkvision by that amount) and +1 racial bonus on Spot checks per Aberrant feat."
+page = 180
+
+[[feats]]
+id = "Scavenging Gullet"
+name = "Scavenging Gullet"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+]
+summary = "Derive full nourishment from any organic matter regardless of spoilage, and gain +4 racial bonus on Fortitude saves against ingested poisons and ingested diseases."
+page = 181
+
+[[feats]]
+id = "Starspawn"
+name = "Starspawn"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Aberrant" }], excluded = [], min_count = 2 } },
+]
+summary = "Membranous wings grant fly speed = 1/2 base land speed (rounded down to 5 ft., average) for up to 1 + Con mod consecutive rounds (1-round rest between flights), Cold Resistance 5, and immunity to altitude fatigue/sickness."
+page = 181
+
+[[feats]]
+id = "Warped Mind"
+name = "Warped Mind"
+feat_types = ["Aberrant", "Psionic"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+]
+summary = "Gain +1 power point per Aberrant feat you possess (unlocking psionic subtype/focus) and a racial bonus on Will saves against mind-affecting spells/abilities equal to 1/2 your Aberrant feat count."
+page = 181
+
+[[feats]]
+id = "Waterspawn"
+name = "Waterspawn"
+feat_types = ["Aberrant"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Aberration Blood" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Aberrant" }], excluded = [], min_count = 2 } },
+]
+summary = "Gain Amphibious (breathe water and air equally), Swim speed equal to base land speed (+8 racial on Swim checks, always take 10, run while swimming), and Cold Resistance 5."
+page = 182
+
+# --- Chapter 9: General, Metamagic & Graft Feats (9, pp. 178–181 & p. 216) ---
+
+[[feats]]
+id = "Aberration Banemagic"
+name = "Aberration Banemagic"
+feat_types = ["General"]
+summary = "Spells you cast that deal hit point damage deal an extra +2d6 damage of the spell's type to creatures of the Aberration type."
+page = 178
+
+[[feats]]
+id = "Aquatic Spellcasting"
+name = "Aquatic Spellcasting"
+feat_types = ["General"]
+summary = "Cast spells into, out of, or under water without surface line-of-effect blockage or submerged cover, and cast [Fire] spells underwater normally without a Spellcraft check."
+page = 179
+
+[[feats]]
+id = "Darkstalker"
+name = "Darkstalker"
+feat_types = ["General"]
+summary = "When you use Hide and Move Silently, creatures with blindsense, blindsight, scent, or tremorsense must succeed on opposed Listen or Spot checks to detect you; also allows you to flank creatures with All-Around Vision."
+page = 179
+effects = [
+  { phase = "feat", action = { action = "grant_special_ability", name = "Darkstalker" }, source = { source = "Lords of Madness p.179", reason = "Darkstalker" } },
+  { phase = "feat", action = { action = "define_variable", name = "DarkstalkerSpecialSensesRequireChecks", expression = "1" }, source = { source = "lom_minmax", rule_id = "35e:lom_minmax:feat:darkstalker:darkstalkerspecialsensesrequirechecks", reason = "Lords of Madness Darkstalker (bundled feat row)" } },
+]
+
+[[feats]]
+id = "Graft Flesh"
+name = "Graft Flesh"
+feat_types = ["ItemCreation", "GraftFlesh"]
+repeatable = true
+requirements = [
+  { skill_ranks = { specs = [{ name = "Heal", is_type = false, min_ranks = 10 }], min_count = 1 } },
+]
+summary = "Choose one graft tradition whose racial prerequisite you meet (Silthilar [any race], Aboleth [aboleth only], Illithid [illithid only], or other graft types): create and surgically attach fleshwarping grafts (1 day per 1,000 gp, 1/2 base price raw materials, 1/25 base price XP)."
+page = 216
+
+[[feats]]
+id = "Music of the Outer Spheres"
+name = "Music of the Outer Spheres"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 11 }], min_count = 1 } },
+  { class_requirement = { specs = [{ kind = "class", value = { class_id = "Bard", min_level = 9 } }], min_count = 1 } },
+]
+summary = "Gain 3 anti-/pro-aberration Bardic Music performances: Lull Aberration (Slow 1 aberration + 1/3 Bard levels >9th within 30 ft., Will DC 10 + 1/2 Bard lvl + Cha), Sicken Aberration (30-ft. spread sickens aberrations, Fort negates), and Vitalize Aberration (30-ft. spread grants aberrations +2 morale to save DCs and +1 dodge AC)."
+page = 180
+
+[[feats]]
+id = "Ocular Spell"
+name = "Ocular Spell"
+feat_types = ["Metamagic", "Wizard"]
+summary = "Cast any non-personal ray or targeted spell (casting time <=1 full round, +2 spell slot levels) into one of your eyes for up to 8 hours (max 2 stored); full-round action fires both stored ocular spells simultaneously as 60-ft. ranged touch rays."
+page = 181
+metamagic_cost = { slot_increase = 2, casting_only = false }
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 4 }], min_count = 1 } },
+]
+
+[[feats]]
+id = "Parrying Shield"
+name = "Parrying Shield"
+feat_types = ["General", "Fighter"]
+requirements = [
+  { shield_prof = { categories = ["Buckler", "Light", "Heavy", "Tower", "Shield"] } },
+]
+summary = "Apply your shield bonus to AC (including your shield's enhancement bonus) to your Touch AC against melee and ranged touch attacks."
+page = 181
+
+[[feats]]
+id = "Quick Recovery"
+name = "Quick Recovery"
+feat_types = ["General"]
+summary = "When starting your turn dazed or stunned, spend a move action to attempt a new saving throw against the original DC (or Will DC 10 + 1/2 attacker's HD/CL + ability/Cha mod for no-save effects) to end the condition immediately."
+page = 181
+
+[[feats]]
+id = "Thrall Bred"
+name = "Thrall Bred"
+feat_types = ["General"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Humanoid" }], min_count = 1 } },
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Designate one higher-HD master/charge (changeable 1/month): gain +1 morale bonus on weapon damage rolls and saving throws while within 30 ft. of your conscious charge, or take -2 morale penalty when separated or if your charge falls."
+page = 181

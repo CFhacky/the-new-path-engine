@@ -1,0 +1,392 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Homebrew — Rich Burlew (Giant in the Playground Gaming Articles)
+# Spells & Spell List Extensions:
+#   - Section 1: Polymorph Rework Spells (12)
+#   - Section 2: Arcane Spells — Transmutation (5), Divination (4) & Illusion (5)
+#   - Section 3: Champion (Rich Burlew) PHB Spell List Extensions (31)
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Polymorph Rework Spells (12)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Aeromorph/Geomorph/Hydromorph/Pyromorph"
+name = "Aeromorph/Geomorph/Hydromorph/Pyromorph"
+school = "Transmutation"
+class_levels = { Druid = 7, Sorcerer = 5, Wizard = 5 }
+summary = "As animorph, applying the Polymorphed template for an Elemental, an Air/Earth/Fire/Water Outsider, or an Animal/Magical Beast with an elemental template (gains matching elemental spell descriptor when cast)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Alter"
+name = "Alter"
+school = "Transmutation"
+class_levels = { Bard = 2, Sorcerer = 2, Wizard = 2 }
+summary = "Reshape a willing living creature's surface features, coloration, gender, cosmetic horns/limbs, and empty-slot mock gear within its type and size (+6 shapechanging and +4 circumstance bonus to Disguise; replaces alter self)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Animorph"
+name = "Animorph"
+school = "Transmutation"
+class_levels = { Druid = 4, Sorcerer = 4, Wizard = 4 }
+summary = "Grant a willing living creature the Polymorphed template in a familiar untemplated non-Swarm Animal or Magical Beast form (HD <= CL, Fine to +1 size step; dispels animal growth, enlarge person, and reduce person)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Anthromorph"
+name = "Anthromorph"
+school = "Transmutation"
+class_levels = { Bard = 5, Sorcerer = 4, Wizard = 4 }
+summary = "Functions as animorph, except the assumed Polymorphed shape must be of the Fey, Giant, Humanoid, or Monstrous Humanoid creature type."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Dracomorph"
+name = "Dracomorph"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Functions as animorph for a Dragon form up to 2 size categories larger than normal; once during the duration, subject may unleash the assumed dragon's breath weapon (save DC 10 + 1/2 HD + modified Con mod)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Infinimorph"
+name = "Infinimorph"
+school = "Transmutation"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "1/round free action, apply or remove the Polymorphed template in any familiar creature type from Fine to Colossal (HD <= 2x CL; at most 1 template with CR increase <= 1/4 CL; replaces shapechange)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Mass Animorph"
+name = "Mass Animorph"
+school = "Transmutation"
+class_levels = { Druid = 8 }
+domains = ["Animal"]
+summary = "Animorph, Mass (Animal 7, Druid 8; replaces animal shapes): Apply the Polymorphed template in one shared Animal form (not Magical Beast) to up to 1 willing living creature/level within 30 ft. of each other (each may revert as a full-round action)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "close", duration = "1 hour/level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Necromorph"
+name = "Necromorph"
+school = "Transmutation"
+class_levels = { Cleric = 5, Sorcerer = 4, Wizard = 4 }
+summary = "Grant a willing undead creature touched the Polymorphed template in the shape of an untemplated Undead or a Skeleton/Zombie-templated Animal, Giant, Humanoid, Magical Beast, or Monstrous Humanoid."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Planomorph"
+name = "Planomorph"
+school = "Transmutation"
+class_levels = { Cleric = 7, Sorcerer = 6, Wizard = 6 }
+summary = "Functions as animorph for a non-elemental Outsider or Celestial/Fiendish Animal or Magical Beast; natural and wielded weapons count as aligned with the assumed shape's Chaotic/Evil/Good/Lawful subtypes (gains matching spell descriptors)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Transmogrification"
+name = "Transmogrification"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Turn a nonmagical object (<= 100 cu. ft./level) or creature into a single uniform non-precious object (1 day/level, Fort negates), or grant a willing construct the Polymorphed template for 10 min./level while keeping higher base natural armor (replaces polymorph any object)."
+profile = { verbal = true, somatic = true, material_or_focus = true, affects_objects = true, casting_time = "standard", range = "close", duration = "1 day/level or 10 min./level (D)", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Turn to Frog"
+name = "Turn to Frog"
+school = "Transmutation"
+class_levels = { Druid = 5, Sorcerer = 5, Wizard = 5 }
+summary = "Turn one living creature into a Diminutive frog via the Polymorphed template without melding gear (Fort negates; secondary Will save or lose Ex/Su/Sp abilities and adopt frog Int/Wis/Cha; 5 gp crown + live insect; replaces baleful polymorph)."
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 5, casting_time = "standard", range = "close", duration = "1 day/level (D)", instantaneous = false, defense = { save = "fortitude", on_save = "negates", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Xenomorph"
+name = "Xenomorph"
+school = "Transmutation"
+class_levels = { Sorcerer = 5, Wizard = 5 }
+summary = "Functions as animorph, except the assumed Polymorphed shape must be of the Aberration, Ooze, or Vermin creature type."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 2: Arcane Spells — Transmutation (5), Divination (4) & Illusion (5)
+# ------------------------------------------------------------------------------
+
+[[spells]]
+id = "Annihilation Gaze"
+name = "Annihilation Gaze"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Single-target gaze attack utterly destroys one creature into fine ash; Reflex save avoids destruction, though averting/closing eyes at the last instant still nauseates the target for 2d6 rounds."
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "reflex", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Banality"
+name = "Banality"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Assassin = 4, Bard = 4, Sorcerer = 5, Wizard = 5 }
+summary = "Long-range emanation makes you appear utterly inconsequential (-5 enemy Spot/Listen, Hide while observed, and foes must pass Will save [+4 if you attacked them] to attack you) or hides an unattended object (-10 Search/Spot; permanency 1,500 XP at CL 11+)."
+profile = { verbal = true, somatic = true, widenable = true, casting_time = "standard", range = "long", duration = "10 min./level (D)", instantaneous = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Creature Sense"
+name = "Creature Sense"
+school = "Divination"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "Instantly sense the distance, direction, size, and creature type (not subtype or exact species) of all creatures within 400 ft. + 40 ft./level, penetrating earth unless blocked by lead or nondetection/misdirection."
+profile = { verbal = true, somatic = true, material_or_focus = true, widenable = true, casting_time = "standard", range = "long", duration = "Instantaneous", instantaneous = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Empower Construct"
+name = "Empower Construct"
+school = "Transmutation"
+class_levels = { Sorcerer = 8, Wizard = 8 }
+summary = "Enhance a personally crafted construct: grows +1 size category (+2/+4/+8 size Str, -2 Dex, size bonus HP), uses max(its BAB, your CL) and max(its base saves, yours), +8 natural armor, and gains Hardness = 1/2 CL."
+profile = { verbal = false, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 min./level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "False Trail"
+name = "False Trail"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 2, Wizard = 2 }
+summary = "1 creature/level leaves visual and scent tracks matching chosen familiar creatures within +/-1 size step; tracks linger 1 day/CL (Will disbelief if touched or smelled)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 hour/level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Imperceptible"
+name = "Imperceptible"
+school = "Illusion"
+subschool = "Glamer"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "Undetectable to all senses except touch: greater invisibility immune to see invisibility/true seeing/invisibility purge/glitterdust (pinpoint requires +30 Spot), one-way sound silence, immune to blindsight/tremorsense/scent/tracks, and foils <9th-level divinations and proximity triggers."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "personal", duration = "10 min./level (D)", instantaneous = false, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Inversion"
+name = "Inversion"
+school = "Transmutation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Momentarily turn one creature inside out, dealing 1d6 damage/caster level (max 30d6; Fort half) and exploding slain targets into unrecognizable gore."
+profile = { verbal = true, somatic = true, material_or_focus = true, hit_point_damage = true, variable_numeric_effect = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "fortitude", on_save = "half", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Phantasmal Bane"
+name = "Phantasmal Bane"
+school = "Illusion"
+subschool = "Phantasm"
+descriptors = ["Mind-Affecting"]
+class_levels = { Bard = 5, Sorcerer = 5, Wizard = 5 }
+summary = "Convince one creature that a held melee weapon is forged of its deadliest bane: on a failed Will disbelief save when first struck, the weapon bypasses all magic, material, damage-type, and alignment DR (except DR/— and DR/epic)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "medium", duration = "1 min./level", instantaneous = false, defense = { save = "will", on_save = "negates", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Reassembly"
+name = "Reassembly"
+school = "Transmutation"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Restore a non-temporary construct (that possessed Int, Wis, and Cha and >= 2 HD, destroyed <= 1 day/level) to working order at 1 HP/HD with -1 permanent HD/level loss (5,000 gp emeralds)."
+profile = { verbal = true, somatic = true, material_or_focus = true, material_cost_gp = 5000, casting_time = "longer", range = "touch", duration = "Instantaneous", instantaneous = true, harmless_or_willing = true, defense = { save = "none", on_save = "none", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sense of Timing"
+name = "Sense of Timing"
+school = "Divination"
+class_levels = { Sorcerer = 7, Wizard = 7 }
+summary = "Touched creature provokes no attacks of opportunity regardless of actions taken and fights as if possessing Combat Reflexes (500 gp diamond-dust hourglass focus)."
+profile = { verbal = true, somatic = true, material_or_focus = true, casting_time = "standard", range = "touch", duration = "1 round/level", instantaneous = false, harmless_or_willing = true, defense = { save = "will", on_save = "negates", harmless = true, spell_resistance = false } }
+
+[[spells]]
+id = "Sensory Overload"
+name = "Sensory Overload"
+school = "Illusion"
+subschool = "Figment"
+class_levels = { Sorcerer = 6, Wizard = 6 }
+summary = "Overwhelm 1 creature/level (within 60 ft. of each other) with kaleidoscopic sights, sounds, and odors: Will save or stunned (sickened even on save; stunned targets using true seeing must pass a second Will save or suffer permanent insanity)."
+profile = { verbal = true, somatic = true, casting_time = "standard", range = "medium", duration = "1 round/level", instantaneous = false, defense = { save = "will", on_save = "partial", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Softening"
+name = "Softening"
+school = "Transmutation"
+class_levels = { Sorcerer = 3, Wizard = 3 }
+summary = "Ranged touch blue ray imposes a penalty equal to 1d6 + 1 per 2 caster levels (max 1d6 + 10) on the subject's next Fortitude saving throw."
+profile = { verbal = true, somatic = true, ranged_touch = true, variable_numeric_effect = true, casting_time = "standard", range = "medium", duration = "1 round/level or until discharged", instantaneous = false, discharged = true, defense = { save = "none", on_save = "none", harmless = false, spell_resistance = true } }
+
+[[spells]]
+id = "Terrible Revelation"
+name = "Terrible Revelation"
+school = "Divination"
+class_levels = { Sorcerer = 9, Wizard = 9 }
+summary = "As terrible secret, except unleashed upon all living creatures within Medium range (shielding yourself and up to 1 chosen creature/caster level; requires Int 22+ outsider brain focus)."
+profile = { verbal = true, somatic = false, material_or_focus = true, hit_point_damage = true, variable_numeric_effect = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = false } }
+
+[[spells]]
+id = "Terrible Secret"
+name = "Terrible Secret"
+school = "Divination"
+class_levels = { Bard = 6, Sorcerer = 5, Wizard = 5 }
+summary = "Whisper a sanity-shattering truth to one hearing intelligent non-deific creature, dealing 1d6 damage/level (max 15d6; Will half, target's Int modifier increases save DC; +4 save on repeat exposure; Int 14+ outsider brain focus)."
+profile = { verbal = true, somatic = false, material_or_focus = true, hit_point_damage = true, variable_numeric_effect = true, casting_time = "standard", range = "medium", duration = "Instantaneous", instantaneous = true, defense = { save = "will", on_save = "half", harmless = false, spell_resistance = false } }
+
+# ------------------------------------------------------------------------------
+# Section 3: Champion (Rich Burlew) Spell List Extensions (31 PHB Spells)
+# ------------------------------------------------------------------------------
+
+[[spell_list_extensions]]
+spell = "Bless"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Bless Weapon"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Cure Light Wounds"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Detect Evil"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Divine Favor"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Endure Elements"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Magic Weapon"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Protection from Evil"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Remove Fear"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Shield of Faith"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 1 }
+
+[[spell_list_extensions]]
+spell = "Bear's Endurance"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Bull's Strength"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Cat's Grace"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Cure Moderate Wounds"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Eagle's Splendor"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Fox's Cunning"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Owl's Wisdom"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Resist Energy"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Shield Other"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 2 }
+
+[[spell_list_extensions]]
+spell = "Cure Serious Wounds"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Fly"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Heroism"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Magic Circle against Evil"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Prayer"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Protection from Energy"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 3 }
+
+[[spell_list_extensions]]
+spell = "Cure Critical Wounds"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Death Ward"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Dispel Evil"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Divine Power"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Freedom of Movement"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 4 }
+
+[[spell_list_extensions]]
+spell = "Holy Sword"
+source_book = "phb"
+class_levels = { "Champion (Rich Burlew)" = 4 }

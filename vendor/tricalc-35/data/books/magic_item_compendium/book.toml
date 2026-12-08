@@ -1,0 +1,18 @@
+format = "gladius.book"
+id = "magic_item_compendium"
+title = "Magic Item Compendium"
+zh_title = "魔法物品大全"
+publisher = "Wizards of the Coast"
+edition = "3.5e"
+tier = "wotc_core"
+stage = "rewritten"
+errata = "2007-07"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/magic_item_compendium/_magic_item_compendium.pcc"
+includes = [
+  "equipment_modifiers.toml",
+  "items_armor_weapons_crystals.toml",
+  "items_rings_rods_staffs_sets.toml",
+  "items_wondrous_a_d.toml",
+  "items_wondrous_e_m.toml",
+  "items_wondrous_n_z.toml",
+]

@@ -1,0 +1,816 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Complete Champion — Chapter 4/6: Equipment, Holy Symbols & Magic Items (pp. 131–144)
+# Verified against D&D 3.5e RAW and Official 2007-09 Complete Champion Errata.
+# ==============================================================================
+
+# --- Optional Spell Components (22 items, pp. 131–133) ---
+
+[[equipment]]
+id = "Angel's Blood"
+name = "Angel's Blood"
+cost_gp = 85.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for [Evil] spells: +1 save DC."
+page = 131
+
+[[equipment]]
+id = "Ashes of Power"
+name = "Ashes of Power"
+cost_gp = 1750.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for break enchantment, dispel magic, or greater dispel magic: roll two dispel checks and keep the higher result."
+page = 131
+
+[[equipment]]
+id = "Aurial Sapphire"
+name = "Aurial Sapphire"
+cost_gp = 215.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Air domain or [Air] spells: applies Quicken Spell with +0 spell-slot increase."
+page = 131
+
+[[equipment]]
+id = "Crypt Powder"
+name = "Crypt Powder"
+cost_gp = 150.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for spells targeting corpses or undead: +1 caster level and +1 save DC."
+page = 132
+
+[[equipment]]
+id = "Doppelganger Bile"
+name = "Doppelganger Bile"
+cost_gp = 95.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for spells granting invisibility or a Disguise bonus: doubles spell duration."
+page = 132
+
+[[equipment]]
+id = "Dragon Ruby"
+name = "Dragon Ruby"
+cost_gp = 175.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for [Fire] spells: doubles spell area."
+page = 132
+
+[[equipment]]
+id = "Essence of Order"
+name = "Essence of Order"
+cost_gp = 300.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Inhaled single dose cures 1 point of poison/disease mental ability damage; or as optional component for [Lawful] spells, adds +1 save DC."
+page = 132
+
+[[equipment]]
+id = "Feather of the Far Reaches"
+name = "Feather of the Far Reaches"
+cost_gp = 95.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Travel domain spells: adds +10 ft. speed (if granting/improving movement) or +1 effective caster level."
+page = 132
+
+[[equipment]]
+id = "Game of Fate"
+name = "Game of Fate"
+cost_gp = 550.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for spells granting bonuses on attacks, damage, saves, or checks (d100): 01–45 +1 CL; 46–90 2x duration; 91–100 retains slot as pearl of power."
+page = 132
+
+[[equipment]]
+id = "Guardinal Feather"
+name = "Guardinal Feather"
+cost_gp = 600.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for spells granting an AC bonus or energy resistance: increases the bonus or resistance by +2."
+page = 132
+
+[[equipment]]
+id = "Hero's Tears"
+name = "Hero's Tears"
+cost_gp = 675.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for [Good] spells: +2 effective caster level."
+page = 132
+
+[[equipment]]
+id = "Horn of Gorgon"
+name = "Horn of Gorgon"
+cost_gp = 575.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for spells enhancing Strength (by enhancement, size, or otherwise): adds +2 additional Strength."
+page = 132
+
+[[equipment]]
+id = "Kiss of Discord"
+name = "Kiss of Discord"
+cost_gp = 310.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Ingested herb causes confusion for 1d3 hours (Fort DC 13 negates); or as optional component for [Chaotic] spells, adds +2 effective caster level."
+page = 132
+
+[[equipment]]
+id = "Obaddis Leaf"
+name = "Obaddis Leaf"
+cost_gp = 130.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Plant domain spells or spells specifically targeting plants: doubles both area and duration."
+page = 132
+
+[[equipment]]
+id = "Pearl of the Waves"
+name = "Pearl of the Waves"
+cost_gp = 225.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Water domain or [Water] spells: applies Quicken Spell with +0 spell-slot increase."
+page = 132
+
+[[equipment]]
+id = "Scholar's Dreams"
+name = "Scholar's Dreams"
+cost_gp = 175.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Knowledge domain spells: doubles both range and duration."
+page = 132
+
+[[equipment]]
+id = "Soil of Stone"
+name = "Soil of Stone"
+cost_gp = 65.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Earth domain or [Earth] spells: doubles spell duration."
+page = 132
+
+[[equipment]]
+id = "Sunflower of Pelor"
+name = "Sunflower of Pelor"
+cost_gp = 100.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Sun domain or [Light] spells: doubles spell area."
+page = 132
+
+[[equipment]]
+id = "Talon of Ehlonna"
+name = "Talon of Ehlonna"
+cost_gp = 370.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for Animal domain spells or spells specifically targeting animals: +2 effective caster level."
+page = 132
+
+[[equipment]]
+id = "True Warrior's Blade"
+name = "True Warrior's Blade"
+cost_gp = 650.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for HP-damaging divine spells: adds +2 damage per spell level."
+page = 132
+
+[[equipment]]
+id = "Twilight Green"
+name = "Twilight Green"
+cost_gp = 250.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component", "Poison"]
+slot = "none"
+summary = "Ingested poison (Fort DC 14, 1d4 Con / 1d4 Con); or as optional component for spells dealing negative energy damage, adds +1 damage per spell level."
+page = 133
+
+[[equipment]]
+id = "Unicorn Horn"
+name = "Unicorn Horn"
+cost_gp = 190.0
+weight_lb = 0.0
+type_tags = ["Goods", "Component"]
+slot = "none"
+summary = "Optional material component for touch conjuration (healing) spells: converts delivery into a 30-ft. ranged touch ray."
+page = 133
+
+# --- Deity-Specific & Domain-Focused Holy Symbols (21 items, pp. 133–135) ---
+
+[[equipment]]
+id = "Blood-Face of Erythnul"
+name = "Blood-Face of Erythnul"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Erythnul (hardness 5, 10 HP): +1 save DC when used as focus for illusion or [Chaotic] spells."
+page = 133
+
+[[equipment]]
+id = "Barbs of Hextor"
+name = "Barbs of Hextor"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Hextor (hardness 5, 10 HP): +1 effective caster level on Evil domain and [Evil] spells."
+page = 133
+
+[[equipment]]
+id = "Bolt of Heironeous"
+name = "Bolt of Heironeous"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Heironeous (hardness 5, 10 HP): +1 effective caster level on Good domain and [Good] spells."
+page = 133
+
+[[equipment]]
+id = "Devastation of Nerull"
+name = "Devastation of Nerull"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Nerull (hardness 5, 10 HP): +1 effective caster level on necromancy and Death domain spells and when rebuking/commanding unintelligent undead."
+page = 133
+
+[[equipment]]
+id = "Ehlonna's Brooch"
+name = "Ehlonna's Brooch"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Ehlonna (hardness 5, 10 HP): creatures summoned with summon nature's ally or summon monster gain +1 HP per HD."
+page = 134
+
+[[equipment]]
+id = "Fharlanghn's Badge"
+name = "Fharlanghn's Badge"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Fharlanghn (hardness 5, 10 HP): spells increasing creature speed or granting a new movement mode add +5 ft. additional speed."
+page = 134
+
+[[equipment]]
+id = "Obad-Hai's Green Man"
+name = "Obad-Hai's Green Man"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Obad-Hai (hardness 5, 10 HP): +2 caster level on Animal and Plant domain spells, plus +1 on turn/rebuke checks vs plant creatures."
+page = 134
+
+[[equipment]]
+id = "Mirror of Olidammara"
+name = "Mirror of Olidammara"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Olidammara (hardness 5, 10 HP): +1 effective caster level on Luck domain and [Chaotic] spells."
+page = 134
+
+[[equipment]]
+id = "Moradin's Forge"
+name = "Moradin's Forge"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Moradin (hardness 5, 10 HP): +1 save DC on Earth domain and [Earth] spells, plus +1 effective level when turning/rebuking air creatures."
+page = 134
+
+[[equipment]]
+id = "Nugget of Garl Glittergold"
+name = "Nugget of Garl Glittergold"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Garl Glittergold (hardness 5, 10 HP): +1 effective caster level on Trickery domain and illusion spells."
+page = 134
+
+[[equipment]]
+id = "Ruby Skull of Wee Jas"
+name = "Ruby Skull of Wee Jas"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Wee Jas (hardness 5, 10 HP): +1 effective caster level on Death domain and necromancy spells, plus +1 turning damage when rebuking/commanding undead."
+page = 134
+
+[[equipment]]
+id = "Silver Badge of Larethian"
+name = "Silver Badge of Larethian"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Corellon Larethian (hardness 5, 10 HP): +1 effective caster level on Protection domain and abjuration spells."
+page = 134
+
+[[equipment]]
+id = "Stone Socket of Gruumsh"
+name = "Stone Socket of Gruumsh"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Gruumsh (hardness 5, 10 HP): +1 damage per die (capped at spell's normal maximum roll) on War domain and [Evil] spells."
+page = 134
+
+[[equipment]]
+id = "Sun Disk of Pelor"
+name = "Sun Disk of Pelor"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Pelor (hardness 5, 10 HP): +1 healing or damage (capped at spell's normal maximum roll) on Sun domain and conjuration (healing) spells."
+page = 134
+
+[[equipment]]
+id = "Talisman of Boccob"
+name = "Talisman of Boccob"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Boccob (hardness 5, 10 HP): +1 bonus on caster level checks and follow-up Spellcraft checks for Knowledge domain and divination spells."
+page = 135
+
+[[equipment]]
+id = "Vanguard of Kord"
+name = "Vanguard of Kord"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Kord (hardness 5, 10 HP): +1 effective caster level on Luck domain and transmutation spells."
+page = 135
+
+[[equipment]]
+id = "Vecna's Hand and Eye"
+name = "Vecna's Hand and Eye"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Vecna (hardness 5, 10 HP): +1 effective caster level and +1 save DC on Knowledge and Magic domain spells."
+page = 135
+
+[[equipment]]
+id = "War Cross of St. Cuthbert"
+name = "War Cross of St. Cuthbert"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of St. Cuthbert (hardness 5, 10 HP): +1 effective divine caster level on mind-affecting spells and when turning (not rebuking) undead."
+page = 135
+
+[[equipment]]
+id = "Yondalla's Cornucopia"
+name = "Yondalla's Cornucopia"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Special holy symbol of Yondalla (hardness 5, 10 HP): +1 effective caster level on Law domain spells, [Good] spells, and food/water-creating spells."
+page = 135
+
+[[equipment]]
+id = "Nature's Sickle"
+name = "Nature's Sickle"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Domain-focused holy symbol (hardness 5, 10 HP): +1 effective caster level on Earth, Plant, and Sun domain spells."
+page = 135
+
+[[equipment]]
+id = "Nature's Children"
+name = "Nature's Children"
+cost_gp = 350.0
+weight_lb = 1.0
+type_tags = ["Goods", "Tools", "DivineFocus", "HolySymbol"]
+slot = "none"
+summary = "Domain-focused holy symbol (hardness 5, 10 HP): +1 effective caster level on Animal domain spells and spells that aid, protect, speak with, or summon animals."
+page = 135
+
+# --- Specific Magic Armor & Shields (3 items, pp. 135–136) ---
+
+[[equipment]]
+id = "Armor of the Beast"
+name = "Armor of the Beast"
+cost_gp = 26175.0
+weight_lb = 20.0
+armor_bonus = 4
+max_dex_bonus = 5
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Armor", "Light", "Magic", "Nonmetal", "Specific"]
+slot = "body"
+base_item = "Studded Leather"
+summary = "+1 wild studded leather granting +1 Wild Shape use/day (if Wild Shape is already held). Trappings of the Beast set (3/3 with Mantle & Ring): +5 competence Wild Empathy and +1 effective level for Wild Shape. Moderate transmutation; CL 10th."
+page = 135
+
+[[equipment]]
+id = "Bastion of Righteous War"
+name = "Bastion of Righteous War"
+cost_gp = 18170.0
+weight_lb = 15.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Specific"]
+slot = "shield"
+base_item = "Heavy Steel Shield"
+material = "Steel"
+summary = "+1 heavy steel shield: immediate action before crit confirmation expends 1 turn/rebuke undead attempt (+1 per crit multiplier step above x2) to negate a critical threat against you. Regalia of Righteous War set (3/3 with Blade & Helm): immediate action spend 1 turn/rebuke for an AoO with the Blade against a threatened foe hitting an ally. Moderate evocation; CL 7th."
+page = 136
+
+[[equipment]]
+id = "Bulwark of the Living"
+name = "Bulwark of the Living"
+cost_gp = 10157.0
+weight_lb = 10.0
+armor_bonus = 3
+armor_check_penalty = -1
+arcane_failure_percent = 15
+type_tags = ["Shield", "Heavy", "Magic", "Nonmetal", "Specific"]
+slot = "shield"
+base_item = "Heavy Wooden Shield"
+material = "Wood"
+summary = "+1 blinding heavy wooden shield: good-aligned bearer may expend a 4th+ level divine spell/slot as a standard action to cast death ward on self. Moderate necromancy; CL 7th."
+page = 136
+
+# --- Specific Magic Weapons (4 items, p. 137) ---
+
+[[equipment]]
+id = "Blade of Righteous War"
+name = "Blade of Righteous War"
+cost_gp = 12315.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Martial", "Slashing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x2"
+crit_range = 2
+wield = "OneHanded"
+slot = "weapon"
+base_item = "Longsword"
+proficiency = "WEAPON|Longsword"
+material = "Steel"
+summary = "+1 longsword: free action on a critical threat expends 1 turn/rebuke undead attempt for +4 on the confirmation roll (part of Regalia of Righteous War set). Moderate evocation; CL 7th."
+page = 137
+
+[[equipment]]
+id = "Bow of Elvenkind"
+name = "Bow of Elvenkind"
+cost_gp = 14700.0
+weight_lb = 3.0
+type_tags = ["Weapon", "Ranged", "Martial", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Composite Longbow"
+proficiency = "WEAPON|Longbow"
+material = "Wood"
+summary = "+1 composite longbow adjusting pull to any elf wielder's Str bonus; for Corellon Larethian clerics, gains seeking and critical hits shake target 5 rds (Will DC 14 negates); grants Far Shot to elves/Corellon clerics firing from Quiver of Elvenkind. Moderate transmutation; CL 12th."
+page = 137
+
+[[equipment]]
+id = "Spear of the Wild"
+name = "Spear of the Wild"
+cost_gp = 24302.0
+weight_lb = 6.0
+type_tags = ["Weapon", "Melee", "Ranged", "Thrown", "Simple", "Piercing", "Magic", "Specific"]
+damage = "1d8"
+crit_mult = "x3"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Spear"
+proficiency = "WEAPON|Spear"
+material = "Wood"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Nature),Survival", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "complete_champion", reason = "Spear of the Wild" } } }, source = { source = "complete_champion", reason = "Spear of the Wild" } },
+]
+summary = "+1 spear granting +2 competence on Knowledge (Nature) and Survival; for Druids, Rangers, or Animal-domain Clerics, critical hits cast baleful polymorph on target up to 3/day (Fort DC 15 + Wis mod negates). Strong transmutation; CL 12th."
+page = 137
+
+[[equipment]]
+id = "Staff of the Vagabond"
+name = "Staff of the Vagabond"
+cost_gp = 3600.0
+weight_lb = 4.0
+type_tags = ["Weapon", "Melee", "Simple", "Double", "Bludgeoning", "Magic", "Specific"]
+damage = "1d6"
+crit_mult = "x2"
+crit_range = 1
+wield = "TwoHanded"
+slots = 2
+slot = "weapon"
+base_item = "Quarterstaff"
+proficiency = "WEAPON|Quarterstaff"
+material = "Wood"
+summary = "Masterwork quarterstaff functioning as +1/+1 while carrying no other weapons. Garb of the Vagabond set: +2 other pieces grants merciful on both ends; all 4 pieces also grants ki focus on both ends. Moderate transmutation; CL 9th."
+page = 137
+
+# --- Magic Clothing, Rings & Wondrous Gear (22 items, pp. 138–144) ---
+
+[[equipment]]
+id = "Boots of the Wanderer"
+name = "Boots of the Wanderer"
+cost_gp = 1500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Auto-succeed on Con checks for running and forced marches; worshipers of Fharlanghn or any Travel-domain deity also gain +5 ft. enhancement to land speed. Faint conjuration; CL 3rd."
+page = 138
+
+[[equipment]]
+id = "Bracers of Divine Luck"
+name = "Bracers of Divine Luck"
+cost_gp = 8000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Bracer"]
+slot = "wrist"
+summary = "Casting a divine spell grants +1 luck bonus until start of next turn to your choice of attacks, saves, or AC (applies to all three simultaneously for worshipers of Olidammara or any Luck-domain deity). Moderate abjuration; CL 9th."
+page = 138
+
+[[equipment]]
+id = "Cloak of the Dragon"
+name = "Cloak of the Dragon"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "+1 enhancement to natural armor (10 chromatic/metallic varieties); worshipers of Bahamut, Tiamat, or draconic deities may activate 1/day (10 min.) for draconic wings (fly = land speed) and 1 half-dragon breath weapon matching cloak hue. Moderate transmutation; CL 10th."
+page = 138
+
+[[equipment]]
+id = "Cloak of the Vagabond"
+name = "Cloak of the Vagabond"
+cost_gp = 9000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "Grants cold resistance 5 and fire resistance 5. Garb of the Vagabond set: wearing with 2+ other set pieces adds electricity resistance 5. Moderate abjuration; CL 11th."
+page = 139
+
+[[equipment]]
+id = "Crest of Valor"
+name = "Crest of Valor"
+cost_gp = 2000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Helm"]
+slot = "head"
+summary = "While at <=50% max HP, gain +2 morale bonus on melee weapon damage rolls. Raiment of Valor set (3/3 with Periapt & Tabard): self and allies within 10 ft. gain +4 bonus on saves vs fear. Moderate enchantment; CL 7th."
+page = 139
+
+[[equipment]]
+id = "Gauntlets of War"
+name = "Gauntlets of War"
+cost_gp = 4000.0
+weight_lb = 4.0
+type_tags = ["Magic", "Wondrous", "Glove"]
+slot = "hands"
+summary = "+1 bonus on melee weapon damage rolls (+3 with favored weapon if worshiping a deity offering the War domain). Moderate transmutation; CL 3rd."
+page = 139
+
+[[equipment]]
+id = "Helm of Righteous War"
+name = "Helm of Righteous War"
+cost_gp = 5000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Helm"]
+slot = "head"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "complete_champion", reason = "Helm of Righteous War" } } }, source = { source = "complete_champion", reason = "Helm of Righteous War" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Insight", source = { source = "complete_champion", reason = "Helm of Righteous War" } } }, source = { source = "complete_champion", reason = "Helm of Righteous War" } },
+]
+summary = "+2 insight on Initiative and Spot checks; up to 5/day swift action expends 1 turn/rebuke undead attempt to pinpoint all foes within 10 ft. (including invisible) and gain flanking immunity until next turn (part of Regalia of Righteous War set). Moderate evocation; CL 9th."
+page = 139
+
+[[equipment]]
+id = "Lancer's Spurs"
+name = "Lancer's Spurs"
+cost_gp = 12000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+summary = "Mount you ride gains +1 enhancement on natural weapon attacks and damage (+2 and good- or evil-aligned for DR when riding your Special Mount). Moderate transmutation; CL 7th."
+page = 139
+
+[[equipment]]
+id = "Mantle of the Beast"
+name = "Mantle of the Beast"
+cost_gp = 18000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous", "Cape"]
+slot = "none"
+summary = "Use Wild Shape as a swift action and gain +1 enhancement on natural weapon attack and damage rolls while Wild Shaped (part of Trappings of the Beast set). Moderate transmutation; CL 10th."
+page = 140
+
+[[equipment]]
+id = "Pendant of Redemption"
+name = "Pendant of Redemption"
+cost_gp = 8000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Amulet", "DivineFocus"]
+slot = "neck"
+summary = "For worshipers of LG, NG, or LN deities: functions as divine focus, +5 competence Diplomacy with redeemable beings (+10 when guiding Paladin-divined penance) or +5 competence Intimidate with unredeemable beings; Paladin detect evil reveals redeemability and required atonement act. Strong divination; CL 13th."
+page = 140
+
+[[equipment]]
+id = "Periapt of Valor"
+name = "Periapt of Valor"
+cost_gp = 4000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Amulet"]
+slot = "neck"
+summary = "While at <=50% max HP, gain +2 morale bonus to AC and on all saving throws (part of Raiment of Valor set). Moderate enchantment; CL 7th."
+page = 140
+
+[[equipment]]
+id = "Ring of the Beast"
+name = "Ring of the Beast"
+cost_gp = 8000.0
+weight_lb = 0.0
+type_tags = ["Magic", "Ring"]
+slot = "special"
+summary = "Treat summon nature's ally spells you cast (prepared or spontaneous) as 1 level higher, capped at the highest spell level you can normally cast in that class; functions while Wild Shaped (part of Trappings of the Beast set). Moderate conjuration; CL 10th."
+page = 141
+
+[[equipment]]
+id = "Robe of the Vagabond"
+name = "Robe of the Vagabond"
+cost_gp = 6000.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous", "Robe"]
+slot = "body"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "complete_champion", reason = "Robe of the Vagabond" } } }, source = { source = "complete_champion", reason = "Robe of the Vagabond" } },
+  { phase = "equipment", action = { action = "modify", modifier = { target = "SAVE.Fortitude,Reflex,Will", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Luck", source = { source = "complete_champion", reason = "Robe of the Vagabond" } } }, source = { source = "complete_champion", reason = "Robe of the Vagabond" } },
+]
+summary = "Grants +1 luck bonus to AC and on all saving throws (part of Garb of the Vagabond set). Strong evocation; CL 18th."
+page = 141
+
+[[equipment]]
+id = "Sandals of the Vagabond"
+name = "Sandals of the Vagabond"
+cost_gp = 4000.0
+weight_lb = 0.5
+type_tags = ["Magic", "Wondrous", "Boot"]
+slot = "feet"
+effects = [
+  { phase = "equipment", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Luck", source = { source = "complete_champion", reason = "Sandals of the Vagabond" } } }, source = { source = "complete_champion", reason = "Sandals of the Vagabond" } },
+]
+summary = "+2 luck bonus on Initiative checks and immunity to exhaustion (exhausting effects cause or extend fatigue instead; part of Garb of the Vagabond set). Moderate divination; CL 11th."
+page = 142
+
+[[equipment]]
+id = "Tabard of Valor"
+name = "Tabard of Valor"
+cost_gp = 16000.0
+weight_lb = 3.0
+type_tags = ["Magic", "Wondrous", "Robe"]
+slot = "body"
+summary = "While at <=50% max HP, gain Mettle (or Improved Mettle if Mettle is already held; part of Raiment of Valor set). Moderate enchantment; CL 7th."
+page = 142
+
+[[equipment]]
+id = "Aspergillum of Perpetual Benediction"
+name = "Aspergillum of Perpetual Benediction"
+cost_gp = 1500.0
+weight_lb = 1.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Vessel holding 1 pint of holy water (or chaotic/evil/lawful water variant) that refills each dawn; dispensed water loses potency after 24 hours. Faint transmutation; CL 3rd."
+page = 142
+
+[[equipment]]
+id = "Book of All Knowledge"
+name = "Book of All Knowledge"
+cost_gp = 3000.0
+weight_lb = 8.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "1/day after 2d4 hours of study (1d4 hours for worshipers of Boccob or any Knowledge-domain deity), make 1 Knowledge check as if trained with a +10 insight bonus. Faint divination; CL 5th."
+page = 142
+
+[[equipment]]
+id = "Domain Staff"
+name = "Domain Staff"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Attuned to 1 chosen clerical domain (1st–9th domain spells): expend a prepared divine spell or divine spell slot of equal or higher level to cast any spell on that domain's list (each spell max 1/day). Strong (school varies); CL 17th."
+page = 143
+
+[[equipment]]
+id = "Domain Staff of Death"
+name = "Domain Staff of Death"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Expend a divine spell/slot of >= spell level to cast each 1/day: cause fear (1st), death knell (2nd), animate dead (3rd), death ward (4th), slay living (5th), create undead (6th), destruction (7th), create greater undead (8th), wail of the banshee (9th). Strong necromancy; CL 17th."
+page = 143
+
+[[equipment]]
+id = "Domain Staff of Nobility"
+name = "Domain Staff of Nobility"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Expend a divine spell/slot of >= spell level to cast each 1/day: divine favor (1st), enthrall (2nd), magic vestment (3rd), discern lies (4th), greater command (5th), geas/quest (6th), repulsion (7th), demand (8th), storm of vengeance (9th). Strong conjuration; CL 17th."
+page = 143
+
+[[equipment]]
+id = "Domain Staff of Healing"
+name = "Domain Staff of Healing"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Expend a divine spell/slot of >= spell level to cast each 1/day: cure light wounds (1st), cure moderate wounds (2nd), cure serious wounds (3rd), cure critical wounds (4th), mass cure light wounds (5th), heal (6th), regenerate (7th), mass cure critical wounds (8th), mass heal (9th). Strong conjuration; CL 17th."
+page = 144
+
+[[equipment]]
+id = "Domain Staff of War"
+name = "Domain Staff of War"
+cost_gp = 36000.0
+weight_lb = 5.0
+type_tags = ["Magic", "Staff"]
+slot = "none"
+summary = "Expend a divine spell/slot of >= spell level to cast each 1/day: magic weapon (1st), spiritual weapon (2nd), magic vestment (3rd), divine power (4th), flame strike (5th), blade barrier (6th), power word blind (7th), power word stun (8th), power word kill (9th). Strong enchantment; CL 17th."
+page = 144
+
+[[equipment]]
+id = "Iconic Guardian"
+name = "Iconic Guardian"
+cost_gp = 3300.0
+weight_lb = 0.0
+type_tags = ["Magic", "Wondrous", "Consumable"]
+slot = "none"
+summary = "Single-use thrown icon (standard action) that manifests a spiritual guardian (as the spell, CL 11th) and crumbles to dust when the duration expires. Moderate evocation; CL 11th."
+page = 144
+
+[[equipment]]
+id = "Quiver of Elvenkind"
+name = "Quiver of Elvenkind"
+cost_gp = 8000.0
+weight_lb = 2.0
+type_tags = ["Magic", "Wondrous"]
+slot = "none"
+summary = "Holds up to 50 arrows; nonmagical arrows stored >=1 hour draw as +1 arrows for 1 round (+1 orc bane arrows that permanently blind living foes on crit [Fort DC 14 negates] for elves and Corellon Larethian worshipers; synergizes with Bow of Elvenkind). Moderate necromancy (Errata); CL 9th."
+page = 144

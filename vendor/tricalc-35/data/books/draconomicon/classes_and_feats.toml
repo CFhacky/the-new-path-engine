@@ -1,0 +1,1772 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e Draconomicon: The Book of Dragons — Prestige Classes & Feats
+#
+# Coverage & Cross-Book Deduplication Notes:
+# - Chapter 2 True Dragon Prestige Classes (8 classes, pp. 86–98):
+#   Bloodscaled Fury, Disciple of Ashardalon, Dispassionate Watcher of
+#   Chronepsis, Dragon Ascendant, Elemental Master, Hidecarved Dragon,
+#   Sacred Warder of Bahamut, Unholy Ravager of Tiamat.
+# - Chapter 3 Campaign Prestige Classes (10 classes, pp. 122–135):
+#   Dracolyte, Dragonkith, Dragonrider, Dragonslayer, Dragonsong Lyrist,
+#   Dragonstalker, Hoardstealer, Initiate of the Draconic Mysteries,
+#   Platinum Knight, Talon of Tiamat.
+# - Chapters 2 & 3 Feats (55 Draconomicon-exclusive feats, pp. 66–75, 105–107):
+#   * `Close-Quarters Fighting` (p. 105) is omitted because it is already
+#     authored in `complete_warrior/feats.toml`.
+#   * `Draconic Knowledge` (Monstrous, p. 68) uses `id = "Draconic Knowledge (Monstrous)"`
+#     with `name = "Draconic Knowledge"` so it does not collide with the
+#     homonymous `[Draconic]` feat in `dragon_magic/feats_and_invocations.toml`.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Section 1: Chapter 2 — True Dragon Prestige Classes (8, pp. 86–98)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Bloodscaled Fury"
+name = "Bloodscaled Fury"
+zh_name = "血鳞狂龙"
+description = "12-level chaotic dragon berserker prestige class enhancing rage (+2/+4/+6 extra Str & Con and +1/+2/+3 Will), frightful presence (+class level DC), natural armor (+4/+5/+6 while raging), Rend, Extended/Tireless Fury, Incite Rage, and 12 rounds/day of Blinding Speed."
+kind = "prestige"
+hit_die = 12
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Intimidate",
+  "Jump",
+  "Listen",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 86
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { total_bab = { min = 22 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 14 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Power Attack" },
+    { kind = "name", value = "Shock Wave" },
+    { kind = "name", value = "Wingstorm" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires frightful presence and ability to rage 3/day)." },
+  { level = 1, name = "Fearsome Presence", summary = "Ex: Add Bloodscaled Fury class level to your frightful presence Will save DC." },
+  { level = 2, name = "Draconic Fury (+2 Str/Con, +1 Will)", summary = "Ex: Rage bonuses increase by an additional +2 Str, +2 Con, and +1 morale on Will saves (+4/+4/+2 at 6th; +6/+6/+3 at 10th)." },
+  { level = 3, name = "Scales of Blood (+4 Natural Armor)", summary = "Ex: While raging, oozing blood hardens along scale edges to grant +4 natural armor (+5 at 7th; +6 at 11th)." },
+  { level = 4, name = "Rend", summary = "Ex: Gain Rend as a bonus feat even without meeting its prerequisites." },
+  { level = 5, name = "Extended Fury", summary = "Ex: Rage duration increases to 6 + (newly improved) Constitution modifier rounds." },
+  { level = 6, name = "Draconic Fury (+4 Str/Con, +2 Will)", summary = "Ex: Additional rage bonuses increase to +4 Str, +4 Con, and +2 morale on Will saves." },
+  { level = 7, name = "Scales of Blood (+5 Natural Armor)", summary = "Ex: Raging natural armor bonus increases to +5." },
+  { level = 8, name = "Incite Rage", summary = "Ex: Entering rage grants all willing allies within 60 ft. +4 morale Str, +4 morale Con, +2 morale Will, and -2 AC for up to 3 + Bloodscaled Fury Con mod rounds." },
+  { level = 9, name = "Tireless Fury", summary = "Ex: No longer fatigued when a rage ends." },
+  { level = 10, name = "Draconic Fury (+6 Str/Con, +3 Will)", summary = "Ex: Additional rage bonuses reach +6 Str, +6 Con, and +3 morale on Will saves." },
+  { level = 11, name = "Scales of Blood (+6 Natural Armor)", summary = "Ex: Raging natural armor bonus reaches +6." },
+  { level = 12, name = "Blinding Speed", summary = "Su: Free action act as if hasted for up to 12 rounds/day (nonconsecutive)." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 4, feat = "Rend" },
+]
+
+[[classes]]
+id = "Disciple of Ashardalon"
+name = "Disciple of Ashardalon"
+zh_name = "阿沙达隆门徒"
+description = "12-level fiend-hearted evil dragon prestige class granting scaling acid/cold/electricity/fire resistance (5 to 20), fiendish spell-like abilities up to horrid wilting and destruction, bonus skill pools, automatic physical/mental stat boosts, poison immunity, and full Half-Fiend Outsider apotheosis."
+kind = "prestige"
+hit_die = 8
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Concentration",
+  "Hide",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+page = 87
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { total_bab = { min = 18 } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 18 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 18 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Quicken Spell-Like Ability" },
+  ], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Ashardalon", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR,DEX,INT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L3)" } } }, source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L3)" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Ashardalon", min_level = 6 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR,DEX,INT,CON,CHA", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L6)" } } }, source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L6)" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Ashardalon", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Disciple of Ashardalon Natural Armor +1" } } }, source = { source = "draconomicon", reason = "Disciple of Ashardalon Natural Armor +1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Ashardalon", min_level = 9 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR,DEX,INT", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L9)" } } }, source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L9)" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Disciple of Ashardalon", min_level = 12 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.STR,DEX,INT,CON,CHA", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L12)" } } }, source = { source = "draconomicon", reason = "Disciple of Ashardalon Ability Increase (L12)" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Fiendbond", summary = "Gains no weapon/armor proficiencies; ritual binds a demonic spirit in place of the dragon's heart (-1 Con from initiation ritual, healed via Fiendbond)." },
+  { level = 1, name = "Resistance (5) & Darkness (3/day)", summary = "Ex/Sp: Gain Resistance 5 to acid, cold, electricity, and fire (10 at 4th, 15 at 8th, 20 at 12th); SLAs (CL = class level, Cha-based): 3/day darkness." },
+  { level = 2, name = "Skill Point Increase & Desecrate (1/day)", summary = "Gain bonus skill points equal to your racial Dragon Hit Dice; SLA: 1/day desecrate." },
+  { level = 3, name = "Ability Increase (+1 Str/Dex/Int) & Unholy Blight (1/day)", summary = "+1 Str, +1 Dex, +1 Int; SLA: 1/day unholy blight." },
+  { level = 4, name = "Resistance (10) & Poison (3/day)", summary = "Acid/cold/electricity/fire resistance rises to 10; SLA: 3/day poison." },
+  { level = 5, name = "Contagion (1/day)", summary = "SLA: 1/day contagion." },
+  { level = 6, name = "Ability Increase (+1 Str/Dex/Con/Int/Cha), Poison Immunity & Blasphemy (1/day)", summary = "Cumulative +2 Str/Dex/Int and +1 Con/Cha; gain immunity to all poisons; SLA: 1/day blasphemy." },
+  { level = 7, name = "Natural Armor Increase (+1) & Unhallow (1/day)", summary = "Natural armor improves by +1; SLA: 1/day unhallow." },
+  { level = 8, name = "Resistance (15) & Unholy Aura (3/day)", summary = "Acid/cold/electricity/fire resistance rises to 15; SLA: 3/day unholy aura." },
+  { level = 9, name = "Ability Increase (+1 Str/Dex/Int) & Horrid Wilting (1/day)", summary = "Cumulative +3 Str/Dex/Int; SLA: 1/day horrid wilting." },
+  { level = 10, name = "Skill Point Increase", summary = "Gain a second bonus skill point pool equal to your racial Dragon Hit Dice." },
+  { level = 11, name = "Destruction (1/day)", summary = "SLA: 1/day destruction." },
+  { level = 12, name = "Fiendish Perfection (+4 Str/Dex/Int, +2 Con/Cha, Resistance 20)", summary = "Gain the Half-Fiend template without extra ability/skill/NA duplication: creature type becomes Outsider (Native/Extraplanar), gaining Smite Good 1/day, DR 10/magic, and SR = HD + 10 (max 35)." },
+]
+
+[[classes]]
+id = "Dispassionate Watcher of Chronepsis"
+name = "Dispassionate Watcher of Chronepsis"
+zh_name = "克罗奈普西斯冷眼守望者"
+description = "12-level neutral divine dragon oracle of Chronepsis converting innate Sorcerer casting to divine Cleric casting, advancing 11/12 divine spellcasting, replacing frightful presence with a Calming Aura, and unlocking Draconic Knowledge, Stunning Rebuke, Discern Lies, Clearsight, Vision, and Analyze Dweomer."
+kind = "prestige"
+hit_die = 8
+max_level = 12
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Decipher Script",
+  "TYPE.Knowledge",
+  "Spellcraft",
+]
+page = 89
+requirements = [
+  { alignment = { allowed = ["LN", "NG", "TN", "NE", "CN"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 20 }], min_count = 2 } },
+  { has_spell_type = { spell_type = "Divine" } },
+  { any = [
+    { domain = { names = ["Knowledge"] } },
+    { known_spell = { names = ["Clairaudience/Clairvoyance", "Detect Secret Doors", "Detect Thoughts", "Discern Location", "Divination", "Find the Path", "Foresight", "Legend Lore", "True Seeing"] } },
+  ] },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+  { level = 11, scope = "divine" },
+  { level = 12, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires Knowledge domain or ability to cast 3 divination spells)." },
+  { level = 1, name = "Divine Conversion", summary = "Convert all innate racial Sorcerer spellcasting levels into effective Cleric divine spellcasting levels (retaining access to racial arcane list choices only if granted by domains)." },
+  { level = 1, name = "Calming Aura", summary = "Su: Replaces frightful presence with a calm emotions aura out to normal frightful presence range (or 5 ft./HD; Will DC 10 + 1/2 HD + Cha mod)." },
+  { level = 1, name = "Draconic Knowledge", summary = "Ex: Gain Draconic Knowledge as a bonus feat and add Dispassionate Watcher class level to Draconic Knowledge checks." },
+  { level = 2, name = "Spellcasting & Comprehend Languages", summary = "Sp: +1 level of existing divine spellcasting class (levels 2–12); use comprehend languages at will." },
+  { level = 4, name = "Stunning Rebuke", summary = "Su: 1/day (2/day at 8th) thunderous rebuke stuns 1 creature within 100 ft. for 1d4 rounds (Will DC 10 + class level + Wis mod negates)." },
+  { level = 5, name = "Tongues", summary = "Sp: Use tongues at will." },
+  { level = 6, name = "Discern Lies", summary = "Su: Continuously know whenever any non-deity creature within earshot deliberately speaks a lie (as discern lies, no save)." },
+  { level = 8, name = "Stunning Rebuke (2/day)", summary = "Su: Stunning Rebuke usable twice per day." },
+  { level = 9, name = "Clearsight", summary = "Su: Continuously pierce illusions, disguises, and transmutations within normal line of sight (as true seeing, excluding Ethereal sight and darkness penetration beyond innate vision)." },
+  { level = 10, name = "Vision (3/day)", summary = "Sp: Cast vision 3/day as a standard action without XP cost." },
+  { level = 12, name = "Analyze Dweomer", summary = "Sp: Use analyze dweomer at will." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 1, feat = "Draconic Knowledge (Monstrous)" },
+]
+
+[[classes]]
+id = "Dragon Ascendant"
+name = "Dragon Ascendant"
+zh_name = "升神巨龙"
+description = "12-level epic-threshold true dragon apotheosis prestige class consuming a 1,000,000+ gp hoard to awaken an Awesome Aura, +1 HP/HD every 2 levels, immunity to polymorph/petrification, energy drain/ability damage, and mind-affecting effects, epic DR, Cha deflection AC, SR 33, and quasi-deity Immortality."
+kind = "prestige"
+hit_die = 12
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "Listen",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+]
+page = 90
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { total_bab = { min = 30 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Draconic Knowledge" },
+    { kind = "name", value = "Fast Healing" },
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Improved Speed" },
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Lightning Reflexes" },
+  ], excluded = [], min_count = 6 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Code of Conduct", summary = "Gains no weapon/armor proficiencies (additionally requires Epic feat Fast Healing and consuming entire hoard worth >=1,000,000 gp; must uphold alignment ideals or lose Awesome Aura)." },
+  { level = 1, name = "Awesome Aura", summary = "Su: Replaces frightful presence with a selectable aura (radius up to 30 ft./age category, Will DC 10 + 1/2 HD + Cha mod + class level): Fright (shaken; <HD panicked), Resolve (+4 morale saves/attacks/AC for allies), or Respect (compelled awe/nonaggression)." },
+  { level = 2, name = "Hit Point Increase (+1 HP/HD)", summary = "Ex: Gain +1 bonus hit point per total Hit Die (racial + class) at 2nd, 4th, 6th, 8th, 10th, and 12th level (cumulative +6 HP/HD at 12th)." },
+  { level = 3, name = "Transmutation Immunity", summary = "Ex: Immune to polymorphing, petrification, and involuntary form-altering effects." },
+  { level = 4, name = "Increased Damage Reduction (/epic) & HP Increase (+2 HP/HD)", summary = "Ex: Existing natural DR is overcome only by epic weapons; +2 cumulative HP/HD." },
+  { level = 6, name = "Lifewarding & HP Increase (+3 HP/HD)", summary = "Ex: Immune to energy drain, ability drain, and ability damage; +3 cumulative HP/HD." },
+  { level = 7, name = "Deflection Bonus", summary = "Su: Gain a deflection bonus to AC equal to your Charisma bonus (minimum +0)." },
+  { level = 8, name = "Increased Damage Reduction (+5) & HP Increase (+4 HP/HD)", summary = "Ex: Amount of natural DR increases by +5 (e.g., 20/magic becomes 25/epic); +4 cumulative HP/HD." },
+  { level = 9, name = "Iron Mind", summary = "Ex: Immune to all mind-affecting effects (charms, compulsions, phantasms, patterns, and morale effects)." },
+  { level = 10, name = "Hit Point Increase (+5 HP/HD)", summary = "Ex: Cumulative +5 bonus HP per total Hit Die." },
+  { level = 11, name = "Resistance to Fire (20) & Spell Resistance (33)", summary = "Ex: Gain Fire Resistance 20 (unless already immune) and Spell Resistance 33 (or retain higher)." },
+  { level = 12, name = "Immortality & HP Increase (+6 HP/HD)", summary = "Ex: Ascend to Divine Rank 0 quasi-deity (ageless, never dies of natural causes, needs no food, sleep, or air, DR 10/epic minimum, immune disease/poison/stunning); +6 cumulative HP/HD." },
+]
+
+[[classes]]
+id = "Elemental Master"
+name = "Elemental Master"
+zh_name = "元素主宰龙"
+description = "12-level primordial dragon prestige class attuning elemental subtypes and energy breath weapons to turn/rebuke elementals, substitute spell energy, summon scaling elementals via breath, boost energy spell DCs (+1 to +4), unleash Energy Bursts and Energy Storms, and gain full Elemental immunities."
+kind = "prestige"
+hit_die = 12
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "Spellcraft",
+  "Survival",
+]
+page = 92
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { race_matches = { specs = [
+    { kind = "subtype", value = "Air" },
+    { kind = "subtype", value = "Cold" },
+    { kind = "subtype", value = "Earth" },
+    { kind = "subtype", value = "Electricity" },
+    { kind = "subtype", value = "Fire" },
+    { kind = "subtype", value = "Water" },
+  ], min_count = 1 } },
+  { total_bab = { min = 20 } },
+  { has_spell_type = { spell_type = "Arcane" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "type", value = "Metabreath" }], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (requires an energy-damage breath weapon)." },
+  { level = 1, name = "Element Mastery, Elemental Command & Energy Attunement", summary = "Su: Attune to elemental subtype (Air, Earth, Fire, or Water) and primary breath energy; turn/destroy opposed elementals and rebuke/command matching elementals (3 + Cha mod/day, effective Cleric level = class level)." },
+  { level = 2, name = "Energy Substitution & Summon Elemental (Medium)", summary = "Ex/Su: Spontaneously substitute attuned energy into any energy spell without slot increase; 1/day breathe forth a loyal Medium elemental for 1 hour (Large at 5th, Huge at 8th, Greater at 11th)." },
+  { level = 3, name = "Energy Focus (+1 DC)", summary = "Ex: Add +1 to save DCs of spells matching your attuned energy descriptor (+2 at 6th, +3 at 9th, +4 at 12th)." },
+  { level = 4, name = "Energy Burst (1/day)", summary = "Su: 1/day (2/day at 8th, 3/day at 12th) 60-ft.-radius burst of attuned energy around yourself dealing damage equal to your breath weapon (Ref DC = breath DC half)." },
+  { level = 5, name = "Summon Elemental (Large)", summary = "Su: Summon Elemental calls a Large elemental." },
+  { level = 6, name = "Energy Focus (+2 DC)", summary = "Ex: Attuned energy spell save DC bonus rises to +2." },
+  { level = 7, name = "Energy Storm (1/day)", summary = "Su: 1/day (2/day at 11th) surround self with a 60-ft. energy vortex for 1 round/class level (blocks ranged attacks, halves visibility, deals 1/2 breath damage per round)." },
+  { level = 8, name = "Energy Burst (2/day) & Summon Elemental (Huge)", summary = "Su: Energy Burst 2/day; Summon Elemental calls a Huge elemental." },
+  { level = 9, name = "Energy Focus (+3 DC)", summary = "Ex: Attuned energy spell save DC bonus rises to +3." },
+  { level = 10, name = "Spell-Like Ability (1/day)", summary = "Sp: 1/day elemental SLA (CL = HD): Air whirlwind, Earth earthquake, Fire incendiary cloud, or Water horrid wilting." },
+  { level = 11, name = "Energy Storm (2/day) & Summon Elemental (Greater)", summary = "Su: Energy Storm 2/day; Summon Elemental calls a Greater elemental." },
+  { level = 12, name = "Elemental Qualities, Energy Burst (3/day) & Energy Focus (+4 DC)", summary = "Ex: Gain immunity to poison, sleep, paralysis, stunning, critical hits, and flanking; Energy Burst 3/day; Energy Focus +4 DC." },
+]
+
+[[classes]]
+id = "Hidecarved Dragon"
+name = "Hidecarved Dragon"
+zh_name = "刻鳞古龙"
+description = "12-level lawful ascetic rune-carved dragon prestige class stacking class level onto SR, suppressing/overcoming energy weaknesses, adding +2/+4/+6 natural armor, extra energy resistances and immunities, Wholeness of Body, Poison Immunity, and DR X/epic and chaotic."
+kind = "prestige"
+hit_die = 10
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Climb",
+  "Concentration",
+  "Diplomacy",
+  "Escape Artist",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Move Silently",
+  "Sense Motive",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 94
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "LE"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { base_save = { save = "Will", min = 12 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Hidecarved Dragon", min_level = 4 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Hidecarved Dragon Natural Armor +2" } } }, source = { source = "draconomicon", reason = "Hidecarved Dragon Natural Armor +2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Hidecarved Dragon", min_level = 8 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Hidecarved Dragon Natural Armor +4" } } }, source = { source = "draconomicon", reason = "Hidecarved Dragon Natural Armor +4" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Hidecarved Dragon", min_level = 12 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Hidecarved Dragon Natural Armor +6" } } }, source = { source = "draconomicon", reason = "Hidecarved Dragon Natural Armor +6" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Increased Spell Resistance", summary = "Ex: Gains no weapon/armor proficiencies (requires natural armor bonus >= +20); add Hidecarved Dragon class level to existing natural Spell Resistance." },
+  { level = 2, name = "Suppress Weakness & Poison Resistance (+4)", summary = "Ex: Gain Suppress Weakness as a bonus feat (if vulnerable to an energy) and +4 bonus on Fortitude saves vs. poison." },
+  { level = 3, name = "Energy Resistance (10 x2)", summary = "Ex: Gain Resistance 10 to two chosen energy types (acid, cold, electricity, fire, or sonic)." },
+  { level = 4, name = "Natural Armor (+2) & Still Mind", summary = "Ex: Natural armor increases by +2 (+4 at 8th, +6 at 12th); gain +2 bonus on saves against enchantment spells and effects." },
+  { level = 5, name = "Increased Damage Reduction (+5 / chaotic)", summary = "Su: Natural DR amount increases by +5 and requires chaotic magic weapons to bypass." },
+  { level = 6, name = "Extra Energy Immunity (1st)", summary = "Ex: Upgrade 1 resistant energy type to full Immunity, raise 1 other Resistance 10 to 20, and gain Resistance 10 to a new energy type." },
+  { level = 7, name = "Overcome Weakness & Death Ward (1/day)", summary = "Ex/Sp: Gain Overcome Weakness as a bonus feat (if vulnerable) and cast death ward on self 1/day (CL = class level)." },
+  { level = 8, name = "Natural Armor (+4) & Death Ward (2/day)", summary = "Ex/Sp: Natural armor bonus rises to +4; Death Ward usable 2/day." },
+  { level = 9, name = "Wholeness of Body", summary = "Su: Standard action heal self up to 3 x class level HP per day (divisible across uses)." },
+  { level = 10, name = "Poison Immunity", summary = "Ex: Gain complete immunity to all poisons." },
+  { level = 11, name = "Superior Damage Reduction (/epic and chaotic)", summary = "Su: Natural DR can be overcome only by epic chaotic weapons." },
+  { level = 12, name = "Natural Armor (+6) & Extra Energy Immunity (2nd)", summary = "Ex: Natural armor bonus reaches +6; upgrade a 2nd resistant energy type to full Immunity and raise remaining Resistance 10 to 20." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 2, feat = "Suppress Weakness" },
+  { level = 7, feat = "Overcome Weakness" },
+]
+
+[[classes]]
+id = "Sacred Warder of Bahamut"
+name = "Sacred Warder of Bahamut"
+zh_name = "巴哈姆特圣卫龙"
+description = "12-level good divine guardian dragon of Bahamut converting innate Sorcerer casting to divine casting, advancing 11/12 divine spellcasting, smiting evil dragons, inspiring allies via Aura of Courage, and projecting a warding Sacred Shield."
+kind = "prestige"
+hit_die = 10
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Religion)",
+  "Sense Motive",
+]
+page = 96
+requirements = [
+  { alignment = { allowed = ["LG", "NG"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { total_bab = { min = 15 } },
+  { has_spell_type = { spell_type = "Divine" } },
+  { domain = { names = ["Protection"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Endure Blows" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 2 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+  { level = 11, scope = "divine" },
+  { level = 12, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Divine Conversion", summary = "Gains no weapon/armor proficiencies (requires DR 5/magic or better); converts innate racial Sorcerer spellcasting levels into effective Cleric divine spellcasting levels." },
+  { level = 2, name = "Spellcasting & Smite Evil Dragons (1/day)", summary = "Su: +1 level of existing divine spellcasting class (levels 2–12); 1/day (2/day at 6th, 3/day at 10th) melee smite vs. evil dragon adds +Cha bonus to attack and +2 x class level damage." },
+  { level = 3, name = "Aura of Courage", summary = "Su: Immune to fear; frightful presence also grants allies within range +4 morale on saves vs. fear and +2 morale on attack and weapon damage rolls." },
+  { level = 6, name = "Smite Evil Dragons (2/day)", summary = "Su: Smite Evil Dragons usable 2/day." },
+  { level = 7, name = "Sacred Shield (1/day)", summary = "Su: 1/day (2/day at 11th) 10-min personal ward grants immunity to acid/cold/electricity/fire/sonic, magic missiles, and 1st–4th level spells (blocks spell/breath/SLA effects as lesser globe of invulnerability)." },
+  { level = 10, name = "Smite Evil Dragons (3/day)", summary = "Su: Smite Evil Dragons usable 3/day." },
+  { level = 11, name = "Sacred Shield (2/day)", summary = "Su: Sacred Shield usable 2/day." },
+  { level = 12, name = "Area Sacred Shield", summary = "Su: Extend Sacred Shield across a 30-ft.-radius emanation centered anywhere within Medium range to shelter allies." },
+]
+
+[[classes]]
+id = "Unholy Ravager of Tiamat"
+name = "Unholy Ravager of Tiamat"
+zh_name = "提亚马特渎神毁灭龙"
+description = "12-level lawful/neutral evil divine champion dragon of Tiamat converting innate Sorcerer casting to divine casting, advancing 11/12 divine spellcasting, stacking Destruction smites, shifting breath energy at will across Tiamat's 4 chromatic elements, radiating Aura of Despair, and unleashing Profane Blasts."
+kind = "prestige"
+hit_die = 10
+max_level = 12
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+]
+page = 97
+requirements = [
+  { alignment = { allowed = ["LE", "NE"] } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { total_bab = { min = 15 } },
+  { has_spell_type = { spell_type = "Divine" } },
+  { domain = { names = ["Destruction"] } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Maximize Breath" },
+    { kind = "name", value = "Recover Breath" },
+    { kind = "name", value = "Tempest Breath" },
+  ], excluded = [], min_count = 3 } },
+]
+advancement = [
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+  { level = 11, scope = "divine" },
+  { level = 12, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency, Divine Conversion & Smite", summary = "Gains no weapon/armor proficiencies; converts innate racial Sorcerer casting into effective Cleric divine casting, and stacks Unholy Ravager levels with Cleric levels for Destruction domain Smite damage." },
+  { level = 2, name = "Spellcasting & Breath Weapon Substitution", summary = "Su: +1 level of existing divine spellcasting class (levels 2–12); freely substitute breath weapon energy to acid, cold, electricity, or fire (+1 round breath recharge)." },
+  { level = 3, name = "Aura of Despair", summary = "Su: Foes within frightful presence radius take a -2 morale penalty on all saving throws regardless of whether they pass the fear save." },
+  { level = 7, name = "Profane Blast (3/day)", summary = "Su: 3/day ranged touch ray (Close range) deals 1d6 profane damage/class level to good creatures (1d8/level vs. good dragons & good outsiders) and nauseates 1d4 rounds (Fort DC 10 + class level + Cha mod negates nausea)." },
+  { level = 12, name = "Mass Profane Blast", summary = "Su: Profane Blast fills your entire breath weapon cone/line area (Ref DC = breath DC half damage, Fort negates nausea)." },
+]
+
+# ------------------------------------------------------------------------------
+# Section 2: Chapter 3 — Campaign Prestige Classes (10, pp. 122–135)
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Dracolyte"
+name = "Dracolyte"
+zh_name = "崇龙祭司"
+description = "10-level divine dragon-revering priest advancing full 10/10 divine spellcasting while gaining the Glory or Domination bonus domain, Alertness, a fostered wyrmling dragon companion, sleep/paralysis immunities, keen draconic senses, and 1/day Summon Dragon."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Spellcraft",
+]
+page = 122
+requirements = [
+  { not = { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 8 },
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 8 },
+  ], min_count = 4 } },
+  { any = [
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonfriend" }], excluded = [], min_count = 1 } },
+    { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonthrall" }], excluded = [], min_count = 1 } },
+  ] },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 2 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Spellcasting & Prestige Domain", summary = "+1 level of existing divine spellcasting class (all 10 levels); gain Glory domain (if good or positive-channeling neutral) or Domination domain (if evil or negative-channeling neutral)." },
+  { level = 3, name = "Alertness", summary = "Gain Alertness as a bonus feat." },
+  { level = 5, name = "Foster Dragon", summary = "Entrusted with an alignment-matching wyrmling true dragon ward (up to CR 3 at 5th, scaling with Dracolyte level)." },
+  { level = 7, name = "Immunities", summary = "Ex: Gain immunity to magic sleep and paralysis effects." },
+  { level = 9, name = "Keen Senses", summary = "Ex: Gain Darkvision 60 ft., Low-light vision, and see 4x as far in shadowy illumination (2x in normal light)." },
+  { level = 10, name = "Summon Dragon (1/day)", summary = "Sp: 1/day full-round action summons an alignment-matching adult or young adult true dragon (up to CR 11) to serve loyally for 1 round/caster level." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 3, feat = "Alertness" },
+]
+
+[[classes]]
+id = "Dragonkith"
+name = "Dragonkith"
+zh_name = "龙眷盟卫"
+description = "10-level sworn mortal cohort bonded to a true dragon patron, growing matching dragon Scales (+1 to +4 natural armor), Mighty Attacks (+1d6 to +3d6), Energy Resistance (5 to 20), 1-mile Telepathic Link, Sorcerous Knack, and Share Spells."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Intimidate",
+  "TYPE.Knowledge",
+  "TYPE.Profession",
+  "Search",
+  "Spot",
+]
+page = 123
+requirements = [
+  { total_bab = { min = 6 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 1 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Endurance" },
+  ], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragonkith", min_level = 1 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Dragonkith Scales +1" } } }, source = { source = "draconomicon", reason = "Dragonkith Scales +1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragonkith", min_level = 4 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Dragonkith Scales +2" } } }, source = { source = "draconomicon", reason = "Dragonkith Scales +2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragonkith", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Dragonkith Scales +3" } } }, source = { source = "draconomicon", reason = "Dragonkith Scales +3" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Dragonkith", min_level = 10 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Dragonkith Scales +4" } } }, source = { source = "draconomicon", reason = "Dragonkith Scales +4" } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies (must be chosen by a dragon patron of identical alignment)." },
+  { level = 1, name = "Scales (+1) & Telepathic Plea", summary = "Ex/Su: Natural armor improves by +1 (+2 at 4th, +3 at 7th, +4 at 10th); patron dragon can send an instantaneous distress plea with exact direction and distance across any range on the same plane." },
+  { level = 2, name = "Mighty Attack (+1d6, 1/day)", summary = "Su: 1/day declare before rolling to add +1d6 damage on one melee/ranged attack (+2d6 2/day at 5th; +3d6 3/day at 8th)." },
+  { level = 3, name = "Detect Treasure & Energy Resistance (5)", summary = "Sp/Ex: 1/day detect treasure (60-ft. cone senses hoards worth >=1,000 gp); gain Resistance 5 to patron dragon's breath energy (10 at 6th, 15 at 8th, 20 at 10th)." },
+  { level = 4, name = "Scales (+2) & Telepathic Link", summary = "Ex/Su: Natural armor +2; continuous 1-mile two-way telepathy with patron dragon." },
+  { level = 5, name = "Mighty Attack (+2d6, 2/day)", summary = "Su: Mighty Attack deals +2d6 extra damage and is usable 2/day." },
+  { level = 6, name = "Energy Resistance (10) & Sorcerous Knack", summary = "Ex/Sp: Patron energy resistance rises to 10; choose 1 Sorcerer spell known by patron dragon (up to 3rd level) to cast 1/day as a Sorcerer of your class level." },
+  { level = 7, name = "Scales (+3)", summary = "Ex: Natural armor bonus rises to +3." },
+  { level = 8, name = "Mighty Attack (+3d6, 3/day) & Energy Resistance (15)", summary = "Su/Ex: Mighty Attack +3d6 3/day; patron energy resistance rises to 15." },
+  { level = 9, name = "Share Spells", summary = "Su: Patron dragon and Dragonkith can share personal/self spells while touching." },
+  { level = 10, name = "Scales (+4) & Energy Resistance (20)", summary = "Ex: Natural armor bonus reaches +4; patron energy resistance reaches 20." },
+]
+
+[[classes]]
+id = "Dragonrider"
+name = "Dragonrider"
+zh_name = "龙骑士"
+description = "5-level aerial cavalry prestige class improving dragon mounts' flight maneuverability by one category, granting Ride bonuses, frightful presence immunity, Mounted Spellcasting (+5 Concentration), a mounted bonus feat, Flyby Attack for the mount, and Spur Mount."
+kind = "prestige"
+hit_die = 10
+max_level = 5
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Concentration",
+  "Diplomacy",
+  "Handle Animal",
+  "Jump",
+  "Ride",
+  "Spot",
+  "Tumble",
+]
+page = 124
+requirements = [
+  { total_bab = { min = 5 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Handle Animal", is_type = false, min_ranks = 4 },
+    { name = "Ride", is_type = false, min_ranks = 8 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Mounted Combat" },
+    { kind = "name", value = "Skill Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+feat_pools = [
+  { id = "dragonrider_bonus_feat", name = "Dragonrider Bonus Feat", levels = [3], allowed_types = ["Fighter", "General"], allowed_feats = ["Mounted Archery", "Ride-By Attack", "Spirited Charge", "Trample", "Weapon Focus", "Weapon Specialization"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with simple weapons, lance, longspear, shortbow, light/medium/heavy armor, and shields (except tower shields; requires Skill Focus [Ride])." },
+  { level = 1, name = "Dragonriding & Immune to Frightful Presence", summary = "Ex: Add class level to Ride checks when riding a dragon, and improve any ridden dragon's flight maneuverability by 1 step (up to good); immune to dragon frightful presence while mounted on or within 10 ft. of your dragon mount." },
+  { level = 2, name = "Mounted Spellcasting", summary = "Ex: +5 bonus on Concentration checks to cast spells while mounted." },
+  { level = 3, name = "Bonus Feat", summary = "Select Mounted Archery, Ride-By Attack, Spirited Charge, Trample, Weapon Focus (lance), or Weapon Specialization (lance)." },
+  { level = 4, name = "Flyby Attack", summary = "Ex: Any dragon mount you ride is treated as having the Flyby Attack feat." },
+  { level = 5, name = "Spur Mount", summary = "Ex: DC 20 Ride check increases dragon mount's land and fly speeds by +10 ft. (+30 ft. if fly >= 100 ft.) for 1 round (deals 1d6 nonlethal damage to mount after Con mod consecutive rounds)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Lance", "Longspear", "Shortbow"], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Dragonslayer"
+name = "Dragonslayer"
+zh_name = "屠龙勇士"
+description = "10-level fearless martial-caster prestige class advancing 5/10 spellcasting on odd levels while gaining Aura of Courage, scaling anti-dragon weapon damage, SR penetration, DR 1/- to 3/-, all-element Energy Resistance 5/10, Lightning Reflexes, anti-dragon Improved Critical, and move-action True Strike."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "TYPE.Craft",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Search",
+  "Tumble",
+]
+page = 125
+requirements = [
+  { total_bab = { min = 5 } },
+  { skill_ranks = { specs = [{ name = "Tumble", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Iron Will" },
+  ], excluded = [], min_count = 2 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 9, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light/medium/heavy armor, shields, and tower shields." },
+  { level = 1, name = "Spellcasting, Aura of Courage & Damage Bonus", summary = "+1 level of existing spellcasting class at odd levels (1st, 3rd, 5th, 7th, 9th); immune to fear (+4 morale vs. fear to allies within 10 ft.); add class level to weapon damage rolls vs. dragons." },
+  { level = 2, name = "Overcome Draconic Spell Resistance", summary = "Ex: Add Dragonslayer class level to caster level checks made to overcome a dragon's spell resistance." },
+  { level = 3, name = "Damage Reduction 1/-", summary = "Ex: Gain DR 1/- (improves to DR 2/- at 6th and DR 3/- at 9th)." },
+  { level = 5, name = "Energy Resistance (5)", summary = "Ex: Gain Resistance 5 to acid, cold, electricity, fire, and sonic (stacks with other class/racial resistances up to 20; improves to 10 at 10th)." },
+  { level = 6, name = "Damage Reduction 2/- & Lightning Reflexes", summary = "Ex: DR improves to 2/-; gain Lightning Reflexes as a bonus feat." },
+  { level = 7, name = "Improved Critical (vs. Dragons)", summary = "Ex: Threat range of any weapon you wield against a dragon doubles (as Improved Critical; does not stack with keen/Improved Critical)." },
+  { level = 9, name = "Damage Reduction 3/-", summary = "Ex: DR reaches 3/-." },
+  { level = 10, name = "Energy Resistance (10) & True Strike (1/day)", summary = "Ex/Sp: Acid/cold/electricity/fire/sonic resistance rises to 10; use true strike 1/day as a move action." },
+]
+[classes.magic]
+bonus_feats = [
+  { level = 6, feat = "Lightning Reflexes" },
+]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy", "tower"] },
+]
+
+[[classes]]
+id = "Dragonsong Lyrist"
+name = "Dragonsong Lyrist"
+zh_name = "龙歌诗人"
+description = "5-level non-evil vocal virtuoso channeling ancient draconic lyrics into five Greater Dragonsong effects (Strength, Compulsion, Flight, Fear, and Healing) while advancing 2/5 spellcasting."
+kind = "prestige"
+hit_die = 6
+max_level = 5
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Knowledge (Arcana)",
+  "Listen",
+  "TYPE.Perform",
+  "Sense Motive",
+]
+page = 127
+requirements = [
+  { alignment = { allowed = ["LG", "LN", "NG", "TN", "CG", "CN"] } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 5 },
+    { name = "Diplomacy", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 5 },
+  ], min_count = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Perform (Oratory)", is_type = false, min_ranks = 10 },
+    { name = "Perform (Sing)", is_type = false, min_ranks = 10 },
+  ], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonsong" }], excluded = [], min_count = 1 } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no additional weapon, armor, or shield proficiencies." },
+  { level = 1, name = "Greater Dragonsong — Song of Strength", summary = "Su: 1/day per class level (std action): self and allies within 30 ft. gain +4 enhancement bonus to Strength for Concentration + 5 rounds." },
+  { level = 2, name = "Spellcasting & Song of Compulsion", summary = "+1 level of existing spellcasting class (2nd and 4th); Su [Mind-Affecting]: issue suggestion to 1 creature within 30 ft. (Will DC 10 + class level + Cha mod +2 Dragonsong negates)." },
+  { level = 3, name = "Song of Flight", summary = "Su: Grant fly (60 ft. good, as fly spell) to self and up to 1 ally/class level within 30 ft. for Concentration + 1 min/class level." },
+  { level = 4, name = "Spellcasting & Song of Fear", summary = "+1 level of existing spellcasting class; Su [Fear, Mind-Affecting]: foes within 30 ft. x class level with HD < character level save (Will DC 10 + class level + Cha mod +2 Dragonsong) or become shaken 2d6 rounds." },
+  { level = 5, name = "Song of Healing", summary = "Su: Heal self and each ally within 30 ft. for 2d8 + character level HP (max +20)." },
+]
+
+[[classes]]
+id = "Dragonstalker"
+name = "Dragonstalker"
+zh_name = "猎龙潜行者"
+description = "10-level stealth dragon-hunter prestige class combining full BAB, +class level anti-dragon perception/bluff bonuses, up to +8d6 Sneak Attack (Dragon), Ignore Natural Armor strikes, Hide Scent, Foil Blindsense, and Dragonstrike."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Bluff",
+  "Climb",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Search",
+  "Spot",
+  "Survival",
+]
+page = 128
+requirements = [
+  { total_bab = { min = 5 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+    { name = "Hide", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Move Silently", is_type = false, min_ranks = 6 },
+    { name = "Search", is_type = false, min_ranks = 6 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Blind-Fight" },
+    { kind = "name", value = "Track" },
+  ], excluded = [], min_count = 2 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with simple weapons, longbow, longspear, net, shortbow, light armor, and shields (except tower shields)." },
+  { level = 1, name = "Hunting Bonus", summary = "Ex: Add Dragonstalker class level on Bluff, Listen, Search, Sense Motive, and Spot checks against dragons (stacks with Favored Enemy)." },
+  { level = 2, name = "Sneak Attack (Dragon) +2d6", summary = "Ex: Deal +2d6 sneak attack damage against flanked or Dex-denied dragons (+4d6 at 4th, +6d6 at 6th, +8d6 at 8th; stacks with standard Sneak Attack)." },
+  { level = 3, name = "Ignore Natural Armor (1/day)", summary = "Ex: 1/day (2/day at 7th) declare before rolling one melee or ranged attack to ignore the target's entire natural armor bonus (including natural armor enhancements)." },
+  { level = 4, name = "Sneak Attack (Dragon) +4d6", summary = "Ex: Anti-dragon sneak attack rises to +4d6." },
+  { level = 5, name = "Hide Scent", summary = "Ex: Mask your own or an ally's scent via Disguise check (-10 penalty) opposed by scent-user's Wisdom check." },
+  { level = 6, name = "Sneak Attack (Dragon) +6d6", summary = "Ex: Anti-dragon sneak attack rises to +6d6." },
+  { level = 7, name = "Ignore Natural Armor (2/day)", summary = "Ex: Ignore Natural Armor usable 2/day." },
+  { level = 8, name = "Sneak Attack (Dragon) +8d6", summary = "Ex: Anti-dragon sneak attack reaches +8d6." },
+  { level = 9, name = "Foil Blindsense (1/day)", summary = "Su: 1/day standard action renders you completely imperceptible to blindsense for 1 minute/class level." },
+  { level = 10, name = "Dragonstrike", summary = "Su: Any weapon you wield against a dragon gains +2 effective enhancement bonus and deals +2d6 extra damage (stacks with Bane)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = ["Longbow", "Longspear", "Net", "Shortbow"], armor = ["light"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Hoardstealer"
+name = "Hoardstealer"
+zh_name = "盗宝潜贼"
+description = "10-level non-lawful treasure-vault infiltrator casting prepared Int-based 1st–4th arcane spells while gaining +30/+60/+90 ft. Darkvision, Trapfinding, Hide from Dragons, Trap Sense (+2/+4/+6), Deep Pockets extradimensional storage, Treasure Dowsing, and Skill Mastery."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Appraise",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Decipher Script",
+  "Disable Device",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "Move Silently",
+  "Open Lock",
+  "Search",
+  "Swim",
+  "Use Magic Device",
+  "Use Rope",
+]
+page = 130
+requirements = [
+  { alignment = { allowed = ["NG", "TN", "NE", "CG", "CN", "CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 8 },
+    { name = "Disable Device", is_type = false, min_ranks = 4 },
+    { name = "Escape Artist", is_type = false, min_ranks = 4 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+    { name = "Open Lock", is_type = false, min_ranks = 4 },
+    { name = "Search", is_type = false, min_ranks = 8 },
+  ], min_count = 7 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with simple weapons, and with no armor or shields (requires having helped locate and recover a hoard worth >=5,000 gp)." },
+  { level = 1, name = "Spells", summary = "Cast prepared Int-based arcane spells (1st–4th level) from the Hoardstealer spell list (1st: detect magic, detect secret doors, expeditious retreat, floating disk, ghost sound, identify, magic aura, read magic, unseen servant; 2nd: cat's grace, invisibility, knock, locate object, misdirection, obscure object, resist energy, rope trick, spider climb; 3rd: arcane sight, clairaudience/clairvoyance, dispel magic, gaseous form, nondetection, protection from energy, secret page, shrink item, water breathing; 4th: arcane eye, detect scrying, dimension door, freedom of movement, glibness, greater invisibility, hide from dragons, locate creature)." },
+  { level = 1, name = "Darkvision (+30 ft.) & Trapfinding", summary = "Su/Ex: Gain Darkvision 30 ft. (or extend existing Darkvision by +30 ft.; +60 ft. at 5th, +90 ft. at 9th); locate and disarm DC 20+ and magic traps as a Rogue." },
+  { level = 2, name = "Hide from Dragons (1/day)", summary = "Sp: Cast personal hide from dragons 1/day (2/day at 6th, 3/day at 10th; CL = class level)." },
+  { level = 3, name = "Trap Sense (+2) & Deep Pockets", summary = "Ex/Su: +2 Reflex and dodge AC vs. traps (+4 at 6th, +6 at 9th; stacks with Rogue/Barbarian); 1/day turn any nonmagical container into a bag of holding holding up to 100 lb./class level (10 cu. ft./level) for class level hours." },
+  { level = 4, name = "Treasure Dowsing (1/day)", summary = "Su: 1/day (2/day at 7th, 3/day at 10th) full-round concentration locates the largest metal/mineral/gem hoard within 100 ft. + 20 ft./class level." },
+  { level = 5, name = "Darkvision (+60 ft.)", summary = "Su: Darkvision bonus increases to 60 ft." },
+  { level = 6, name = "Hide from Dragons (2/day) & Trap Sense (+4)", summary = "Sp/Ex: Hide from Dragons 2/day; Trap Sense +4." },
+  { level = 7, name = "Treasure Dowsing (2/day)", summary = "Su: Treasure Dowsing usable 2/day." },
+  { level = 8, name = "Skill Mastery", summary = "Ex: Take 10 even under stress/distraction with 3 + Int mod chosen skills." },
+  { level = 9, name = "Darkvision (+90 ft.) & Trap Sense (+6)", summary = "Su/Ex: Darkvision bonus reaches 90 ft.; Trap Sense reaches +6." },
+  { level = 10, name = "Hide from Dragons (3/day) & Treasure Dowsing (3/day)", summary = "Sp/Su: Hide from Dragons 3/day and Treasure Dowsing 3/day." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 1, 0] },
+  { level = 4, slots = [0, 1, 1] },
+  { level = 5, slots = [0, 1, 1, 0] },
+  { level = 6, slots = [0, 1, 1, 1] },
+  { level = 7, slots = [0, 2, 1, 1, 0] },
+  { level = 8, slots = [0, 2, 1, 1, 1] },
+  { level = 9, slots = [0, 2, 2, 1, 1] },
+  { level = 10, slots = [0, 2, 2, 2, 1] },
+]
+[classes.magic]
+first_spell_level = 1
+save_dc_ability = "INT"
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple"], weapons = [], armor = [], shields = [] },
+]
+
+[[classes]]
+id = "Initiate of the Draconic Mysteries"
+name = "Initiate of the Draconic Mysteries"
+zh_name = "龙秘武僧"
+description = "10-level martial-artist prestige class emulating dragonkind with Evasion/Improved Evasion, magic slashing Claws of the Dragon, Keen Senses, two unarmed damage die steps, Frightful Presence, SR 15 + class level, x3 unarmed criticals, Timeless Body, and 1/day Dragon Shape."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Concentration",
+  "Diplomacy",
+  "Escape Artist",
+  "Heal",
+  "Jump",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Listen",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 131
+requirements = [
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Concentration", is_type = false, min_ranks = 6 },
+    { name = "Jump", is_type = false, min_ranks = 8 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 6 },
+    { name = "Knowledge (Religion)", is_type = false, min_ranks = 4 },
+    { name = "Tumble", is_type = false, min_ranks = 4 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Improved Unarmed Strike" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 3 } },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency & Evasion", summary = "Ex: Gains no weapon/armor proficiencies; gain Evasion in light or no armor." },
+  { level = 2, name = "Claws of the Dragon", summary = "Su: Unarmed strikes count as magic weapons for overcoming DR and can deal slashing or bludgeoning damage at your choice (free action)." },
+  { level = 3, name = "Keen Senses", summary = "Ex: Gain Darkvision 60 ft. and Low-light vision." },
+  { level = 4, name = "Increased Unarmed Damage (+1 Die Step)", summary = "Ex: Unarmed strike damage increases by one die step (e.g., 1d3->1d4, 1d6->1d8, 1d8->1d10, 1d10->2d6, 2d6->2d8; increases a second step at 8th)." },
+  { level = 5, name = "Frightful Presence", summary = "Ex: Free action when attacking/charging: creatures within 5 ft./class level with HD < character level save (Will DC 10 + class level + Cha mod, 24-hr immunity on pass) or become shaken for 4d6 rounds (dragons immune)." },
+  { level = 6, name = "Improved Evasion", summary = "Ex: Gain Improved Evasion in light or no armor." },
+  { level = 7, name = "Spell Resistance", summary = "Ex: Gain Spell Resistance equal to 15 + class level." },
+  { level = 8, name = "Increased Unarmed Damage (+2 Die Steps)", summary = "Ex: Unarmed strike damage increases by a second die step." },
+  { level = 9, name = "Deadly Strike (x3 Crit) & Timeless Body", summary = "Ex: Unarmed strikes deal x3 damage on a critical hit; no longer take aging penalties to physical stats." },
+  { level = 10, name = "Dragon Shape (1/day)", summary = "Su: 1/day transform into any Tiny to Large true dragon up to 15 HD for up to 1 hour (as shapechange for a single chosen dragon form, gaining its physical stats, natural attacks, movement, and extraordinary/supernatural breath weapon)." },
+]
+
+[[classes]]
+id = "Platinum Knight"
+name = "Platinum Knight"
+zh_name = "白金圣骑"
+description = "10-level good-aligned holy champion of Bahamut advancing 5/10 spellcasting on even levels while gaining Smite Evil Dragon, frightful presence immunity, Platinum Scales (+1/+2 natural armor), Bahamut's Grace (+Cha saves vs. evil dragons), +2 Charisma, and at-will True Seeing."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Diplomacy",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Ride",
+  "Sense Motive",
+]
+page = 133
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG"] } },
+  { total_bab = { min = 5 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonfriend" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Platinum Knight", min_level = 3 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Platinum Scales +1" } } }, source = { source = "draconomicon", reason = "Platinum Scales +1" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Platinum Knight", min_level = 7 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "draconomicon", reason = "Platinum Scales +2" } } }, source = { source = "draconomicon", reason = "Platinum Scales +2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Platinum Knight", min_level = 9 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Platinum Knight Charisma Bonus" } } }, source = { source = "draconomicon", reason = "Platinum Knight Charisma Bonus" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light/medium/heavy armor, and shields (except tower shields)." },
+  { level = 1, name = "Smite Evil Dragon (1/day) & Immune to Frightful Presence", summary = "Su/Ex: 1/day (2/day at 4th, 3/day at 8th) melee smite vs. evil dragon adds +Cha mod to attack and +2 x class level damage (stacks with Paladin Smite Evil uses); count as a dragon for immunity to frightful presence." },
+  { level = 2, name = "Spellcasting", summary = "+1 level of existing spellcasting class at even levels (2nd, 4th, 6th, 8th, 10th)." },
+  { level = 3, name = "Platinum Scales (+1)", summary = "Ex: Natural armor bonus increases by +1 (+2 at 7th)." },
+  { level = 4, name = "Smite Evil Dragon (2/day)", summary = "Su: Smite Evil Dragon usable 2/day." },
+  { level = 5, name = "Bahamut's Grace", summary = "Su: Add Charisma bonus (if positive) on all saving throws against attacks, spells, and special abilities of evil dragons (stacks with Paladin Divine Grace)." },
+  { level = 7, name = "Platinum Scales (+2)", summary = "Ex: Natural armor bonus increase rises to +2." },
+  { level = 8, name = "Smite Evil Dragon (3/day)", summary = "Su: Smite Evil Dragon usable 3/day." },
+  { level = 9, name = "Charisma Bonus (+2 Cha)", summary = "Ex: Permanently increase Charisma by +2." },
+  { level = 10, name = "True Seeing", summary = "Su: Continuously see all things as they actually are (as true seeing,usable at will)." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+[[classes]]
+id = "Talon of Tiamat"
+name = "Talon of Tiamat"
+zh_name = "提亚马特魔爪使"
+description = "10-level evil chromatic cultist advancing 5/10 spellcasting on even levels while unlocking all five chromatic Breath Weapons (cold, acid, corrosive gas, lightning, and fire), Voice of the Dragon, Keen Senses, sleep/paralysis/energy Immunities, Frightful Presence, and Dominate Dragon."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 134
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { total_bab = { min = 4 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 4 },
+    { name = "Intimidate", is_type = false, min_ranks = 4 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonthrall" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Talon of Tiamat", min_level = 2 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Bluff,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Voice of the Dragon +2" } } }, source = { source = "draconomicon", reason = "Voice of the Dragon +2" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Talon of Tiamat", min_level = 6 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Bluff,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Voice of the Dragon +4" } } }, source = { source = "draconomicon", reason = "Voice of the Dragon +4" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Talon of Tiamat", min_level = 10 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "SKILL.Bluff,Intimidate", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Untyped", source = { source = "draconomicon", reason = "Voice of the Dragon +6" } } }, source = { source = "draconomicon", reason = "Voice of the Dragon +6" } },
+]
+advancement = [
+  { level = 2, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light/medium/heavy armor, and shields (except tower shields)." },
+  { level = 1, name = "Breath Weapon (Cone of Cold, 3d6)", summary = "Su: 1/day per unlocked breath weapon (min 1d4 rounds between breaths; Ref DC 10 + class level + Con mod half; Medium 30-ft. cone / 60-ft. line): 1st Cone of Cold (3d6 cold)." },
+  { level = 2, name = "Spellcasting & Voice of the Dragon (+2)", summary = "+1 level of existing spellcasting class at even levels (2nd, 4th, 6th, 8th, 10th); +2 bonus on Bluff and Intimidate checks (+4 at 6th, +6 at 10th)." },
+  { level = 3, name = "Breath Weapon (Line of Acid, 8d4)", summary = "Su: Unlock 1/day 60-ft. Line of Acid dealing 8d4 acid damage." },
+  { level = 4, name = "Keen Senses (Low-Light Vision)", summary = "Ex: Gain Low-light vision." },
+  { level = 5, name = "Breath Weapon (Cone of Corrosive Gas, 10d6)", summary = "Su: Unlock 1/day 30-ft. Cone of Corrosive Gas dealing 10d6 acid damage." },
+  { level = 6, name = "Immunities & Voice of the Dragon (+4)", summary = "Ex: Gain immunity to magic sleep, paralysis, and 1 chosen energy type (acid, cold, electricity, or fire); Bluff/Intimidate bonus rises to +4." },
+  { level = 7, name = "Breath Weapon (Line of Lightning, 12d8)", summary = "Su: Unlock 1/day 60-ft. Line of Lightning dealing 12d8 electricity damage." },
+  { level = 8, name = "Frightful Presence & Darkvision (60 ft.)", summary = "Ex: Gain Darkvision 60 ft.; free-action frightful presence within 5 ft./class level shakes foes with HD < character level for 4d6 rounds (Will DC 10 + class level + Cha mod; dragons immune)." },
+  { level = 9, name = "Breath Weapon (Cone of Fire, 16d10)", summary = "Su: Unlock 1/day 30-ft. Cone of Fire dealing 16d10 fire damage." },
+  { level = 10, name = "Dominate Dragon (1/day) & Voice of the Dragon (+6)", summary = "Sp: 1/day dominate dragon (as dominate monster on dragons only, Will DC 19 + Cha mod, CL = character level); Bluff/Intimidate bonus reaches +6." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium", "heavy"], shields = ["buckler", "light", "heavy"] },
+]
+
+# ==============================================================================
+# Section 3: Metabreath Feats (12 Feats, pp. 66–74)
+# ==============================================================================
+
+[[feats]]
+id = "Clinging Breath"
+name = "Clinging Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Req: Con 13, breath weapon with recharge in rounds. Breath weapon clings to targets for 1 extra round, dealing half its initial damage on your next turn (no new save; +1 round to breath recharge; stackable)."
+page = 66
+
+[[feats]]
+id = "Enlarge Breath"
+name = "Enlarge Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Req: Con 13, breath weapon with recharge in rounds. Increase breath weapon length by +50% (rounded down to nearest 5 ft.; cones widen proportionally, lines do not; +1 round to breath recharge; stackable)."
+page = 70
+
+[[feats]]
+id = "Extend Spreading Breath"
+name = "Extend Spreading Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { size_at_least = { size = "S" } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Shape Breath" },
+    { kind = "name", value = "Spreading Breath" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Con 13, Small+, Shape Breath, Spreading Breath, breath weapon with recharge in rounds. Project a Spreading Breath cloud centered at a distance equal to your normal line breath length (+2 rounds to breath recharge)."
+page = 70
+
+[[feats]]
+id = "Heighten Breath"
+name = "Heighten Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+]
+summary = "Req: Con 13, breath weapon with recharge in rounds. Increase your breath weapon save DC by up to +Con bonus, adding +1 round to your breath weapon recharge per +1 DC added."
+page = 70
+
+[[feats]]
+id = "Lingering Breath"
+name = "Lingering Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Clinging Breath" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Con 15, Clinging Breath, breath weapon with recharge in rounds. Breath weapon lingers as a hazard cloud for 1 round (+2 rounds to breath recharge; stackable for +1 lingering round per +2 recharge rounds), dealing half normal damage (or full non-damaging effect) to creatures entering or ending turn inside."
+page = 71
+
+[[feats]]
+id = "Maximize Breath"
+name = "Maximize Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 17 } },
+]
+summary = "Req: Con 17, breath weapon with recharge in rounds. Full-round action maximizes all variable numeric effects of your breath weapon (+3 rounds to breath recharge)."
+page = 71
+
+[[feats]]
+id = "Quicken Breath"
+name = "Quicken Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 19 } },
+]
+summary = "Req: Con 19, breath weapon with recharge in rounds. Expel your breath weapon as a free action (max 1 quickened breath or SLA per round; +4 rounds to breath recharge)."
+page = 72
+
+[[feats]]
+id = "Recover Breath"
+name = "Recover Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 17 } },
+]
+summary = "Req: Con 17, breath weapon with recharge in rounds. Reduce the wait time between breath weapon uses by 1 round (minimum 1 round between uses)."
+page = 72
+
+[[feats]]
+id = "Shape Breath"
+name = "Shape Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { size_at_least = { size = "S" } },
+]
+summary = "Req: Con 13, Small+, breath weapon with recharge in rounds. Reshape a line breath weapon into a standard-size cone for your size, or reshape a cone breath weapon into a standard-size line (+1 round to breath recharge)."
+page = 73
+
+[[feats]]
+id = "Split Breath"
+name = "Split Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { size_at_least = { size = "S" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shape Breath" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Con 13, Small+, Shape Breath, breath weapon with recharge in rounds. Split a cone into two lines or a line into two cones (each dealing half normal damage, or -2 DC on non-damaging breaths; +1 round to breath recharge)."
+page = 73
+
+[[feats]]
+id = "Spreading Breath"
+name = "Spreading Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+  { size_at_least = { size = "S" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shape Breath" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Con 15, Small+, Shape Breath, breath weapon with recharge in rounds. Expel breath weapon as an adjacent spread (radius = 1/3 normal line length, excluding your own space; +2 rounds to breath recharge)."
+page = 73
+
+[[feats]]
+id = "Tempest Breath"
+name = "Tempest Breath"
+feat_types = ["Metabreath"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { size_at_least = { size = "L" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 13, Large+, Power Attack, breath weapon with recharge in rounds. Infuse breath weapon with severe/windstorm/hurricane/tornado wind force by size (Large/Huge/Gargantuan/Colossal; +1 round to breath recharge)."
+page = 74
+
+# ==============================================================================
+# Section 4: Monstrous & Aerial Combat Feats (26 Feats, pp. 66–75)
+# ==============================================================================
+
+[[feats]]
+id = "Adroit Flyby Attack"
+name = "Adroit Flyby Attack"
+feat_types = ["General"]
+requirements = [
+  { movement_at_least = { mode = "Fly", feet = 90 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Flyby Attack" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Hover" },
+    { kind = "name", value = "Wingover" },
+  ], excluded = [], min_count = 1 } },
+]
+summary = "Req: Fly 90 ft., Flyby Attack, Hover or Wingover. During a Flyby Attack, make one melee attack without provoking an AoO from the target and freely turn 180 degrees as part of the flyby movement."
+page = 66
+
+[[feats]]
+id = "Awaken Frightful Presence"
+name = "Awaken Frightful Presence"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CHA", min = 11 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+]
+summary = "Req: Dragon type, Cha 11. Gain frightful presence (radius 5 ft. per 2 racial HD, Will DC 10 + 1/2 HD + Cha mod), or if you already have frightful presence, increase its radius by +50% and its save DC by +2."
+page = 66
+
+[[feats]]
+id = "Awaken Spell Resistance"
+name = "Awaken Spell Resistance"
+feat_types = ["Monstrous"]
+repeatable = true
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+]
+summary = "Req: Dragon type, Con 13. Gain Spell Resistance equal to racial HD - 2, or if you already possess innate SR, increase your SR by +2 (selectable multiple times; effects stack)."
+page = 66
+
+[[feats]]
+id = "Draconic Knowledge (Monstrous)"
+name = "Draconic Knowledge"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "INT", min = 19 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Knowledge", is_type = true, min_ranks = 1 }], min_count = 3 } },
+]
+summary = "Req: Dragon type, Int 19, ranks in 3 Knowledge skills. Make bardic knowledge checks rolling d20 + dragon age category (or +1 if non-aging dragon) + Int modifier (+2 synergy if Knowledge [History] >= 5 ranks)."
+page = 68
+
+[[feats]]
+id = "Embed Spell Focus"
+name = "Embed Spell Focus"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CON", min = 13 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "ANY", min_level = 1 }], count = 1 } },
+]
+summary = "Req: Dragon type, Con 13, caster level 1st. Permanently fuse a focus item into your scales over 24 hours so you need not hold or manipulate it when casting spells using that focus."
+page = 70
+
+[[feats]]
+id = "Endure Blows"
+name = "Endure Blows"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "CON", min = 19 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Toughness" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Dragon type, Con 19, Toughness. Gain DR 2/- (stacks with any existing DR/-, or functions alongside bypassable DR such as DR X/magic)."
+page = 70
+
+[[feats]]
+id = "Frightful Presence"
+name = "Frightful Presence"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 15 } },
+  { skill_ranks = { specs = [{ name = "Intimidate", is_type = false, min_ranks = 9 }], min_count = 1 } },
+]
+summary = "Req: Cha 15, Intimidate 9 ranks. Whenever you attack or charge, opponents within 30 ft. with fewer HD than yours save (Will DC 10 + 1/2 character level + Cha mod; 24-hr immunity on pass; dragons immune) or become shaken for 1d6 + Cha mod rounds."
+page = 70
+
+[[feats]]
+id = "Improved Maneuverability"
+name = "Improved Maneuverability"
+feat_types = ["General"]
+repeatable = true
+requirements = [
+  { movement_at_least = { mode = "Fly", feet = 150 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Hover" },
+    { kind = "name", value = "Wingover" },
+  ], excluded = [], min_count = 1 } },
+]
+summary = "Req: Fly 150 ft., Hover or Wingover. Improve your flight maneuverability by one category (clumsy->poor->average->good, maximum good; repeatable)."
+page = 70
+
+[[feats]]
+id = "Improved Multiattack"
+name = "Improved Multiattack"
+feat_types = ["Monstrous"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Multiattack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Three or more natural weapons, Multiattack. Eliminate the -2 attack roll penalty on all secondary natural weapon attacks (secondary attacks still add 1/2 Str bonus to damage)."
+page = 70
+
+[[feats]]
+id = "Improved Rapidstrike"
+name = "Improved Rapidstrike"
+feat_types = ["Monstrous", "General"]
+repeatable = true
+summary = "Req: Aberration/Dragon/Elemental/Magical Beast/Plant, pair of natural weapons, Rapidstrike, BAB +15. Beyond Rapidstrike's first extra attack at -5, make up to three additional iterative attacks with one weapon of that pair at -10, -15, and -20."
+page = 70
+requirements = [
+  { total_bab = { min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Rapidstrike" }], excluded = [], min_count = 1 } },
+]
+
+[[feats]]
+id = "Improved Snatch"
+name = "Improved Snatch"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "H" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Snatch" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Huge+, Snatch. Use Snatch against creatures up to two size categories smaller than you (instead of three or more size categories smaller)."
+page = 71
+
+[[feats]]
+id = "Improved Speed"
+name = "Improved Speed"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+]
+summary = "Req: Dragon type, Str 13. Increase your fly speed (if any) by +20 ft. and increase all of your other movement modes by +10 ft."
+page = 71
+
+[[feats]]
+id = "Large and in Charge"
+name = "Large and in Charge"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 17 } },
+  { size_at_least = { size = "L" } },
+]
+summary = "Req: Large+ (reach >= 10 ft.), Str 17. When your AoO hits an opponent moving inside your threatened reach, make an opposed Strength check (+4 per size category larger, +1 per 5 damage dealt) to push the foe back into the square it just left and halt its movement."
+page = 71
+
+[[feats]]
+id = "Multisnatch"
+name = "Multisnatch"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 17 } },
+  { size_at_least = { size = "H" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Snatch" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Huge+, Str 17, Snatch. Reduce the grapple check penalty for holding a snatched victim in only your mouth or a single claw from -20 to -10, allowing you to snatch and hold multiple victims simultaneously."
+page = 71
+
+[[feats]]
+id = "Overcome Weakness"
+name = "Overcome Weakness"
+feat_types = ["Monstrous"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Suppress Weakness" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Energy vulnerability, Iron Will, Suppress Weakness. Completely eliminate your innate vulnerability to an energy type so you take normal (0% extra) damage from that energy."
+page = 72
+
+[[feats]]
+id = "Power Climb"
+name = "Power Climb"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+]
+summary = "Req: Str 15, fly speed with average or better maneuverability. Double-move climb in flight at full fly speed instead of half speed (climbing up to half fly speed vertically; requires DC 10 Con check +2/extra round or become fatigued)."
+page = 72
+
+[[feats]]
+id = "Power Dive"
+name = "Power Dive"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { size_at_least = { size = "L" } },
+  { movement_at_least = { mode = "Fly", feet = 1 } },
+]
+summary = "Req: Large+, Str 15, fly speed with average or better maneuverability. Dive >=30 ft. onto a smaller grounded target to deal Crush-sized bludgeoning damage (Ref DC 10 + 1/2 HD + Str mod negates) and initiate a free trip attempt without provoking AoOs."
+page = 72
+
+[[feats]]
+id = "Rapidstrike"
+name = "Rapidstrike"
+feat_types = ["Monstrous", "General"]
+repeatable = true
+summary = "Req: Aberration/Dragon/Elemental/Magical Beast/Plant, pair of natural weapons (claws, wings, slams, or tentacles), BAB +10. Gain 1 extra attack per full attack with one weapon of the chosen pair at a -5 penalty."
+page = 73
+requirements = [
+  { total_bab = { min = 10 } },
+]
+
+[[feats]]
+id = "Rend"
+name = "Rend"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 15 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Str 15, two claw attacks, Power Attack. Whenever you hit the same opponent with two claw attacks in the same round, automatically rend for extra damage equal to 2x claw die + 1.5x Str bonus."
+page = 73
+
+[[feats]]
+id = "Shock Wave"
+name = "Shock Wave"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { size_at_least = { size = "L" } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Large+, Str 13, Power Attack. Full-round ground slam radiates a shock wave out to 5 ft./HD: grounded creatures save (Ref DC 10 + 1/2 HD + Str mod) or fall prone and take 1d4 nonlethal damage (structures take 2d8)."
+page = 73
+
+[[feats]]
+id = "Snatch and Swallow"
+name = "Snatch and Swallow"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 19 } },
+  { size_at_least = { size = "H" } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Snatch" },
+    { kind = "name", value = "Snatch" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Dragon type, Huge+, Str 19, Snatch, Improved Snatch. Swallow a creature snatched in your jaws on a grapple check (stomach AC = 10 + 1/2 natural armor; deals bite bludgeoning + energy/acid damage each round until victim cuts free)."
+page = 73
+
+[[feats]]
+id = "Suppress Weakness"
+name = "Suppress Weakness"
+feat_types = ["Monstrous"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Iron Will" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Energy vulnerability, Iron Will. Reduce extra damage taken from your vulnerable energy type from +50% to +25%."
+page = 74
+
+[[feats]]
+id = "Tail Constrict"
+name = "Tail Constrict"
+feat_types = ["Monstrous"]
+requirements = [
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Improved Snatch" },
+    { kind = "name", value = "Snatch" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Dragon type, tail slap attack, Snatch, Improved Snatch. Start a grapple on a tail slap hit against a foe >=2 sizes smaller and constrict each round for automatic tail slap damage."
+page = 74
+
+[[feats]]
+id = "Tail Sweep Knockdown"
+name = "Tail Sweep Knockdown"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "G" } },
+]
+summary = "Req: Tail sweep special attack (Gargantuan+ dragon). Any creature that fails its Reflex save against your tail sweep is also knocked prone."
+page = 74
+
+[[feats]]
+id = "Whirlwind Tail Sweep"
+name = "Whirlwind Tail Sweep"
+feat_types = ["Monstrous"]
+requirements = [
+  { size_at_least = { size = "G" } },
+]
+summary = "Req: Tail sweep special attack (Gargantuan+ dragon). Expand your tail sweep from a half-circle to a full 360-degree circle around your space with radius equal to your tail sweep reach."
+page = 75
+
+[[feats]]
+id = "Wingstorm"
+name = "Wingstorm"
+feat_types = ["Monstrous"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { size_at_least = { size = "L" } },
+  { movement_at_least = { mode = "Fly", feet = 20 } },
+  { race_matches = { specs = [{ kind = "creature_type", value = "Dragon" }], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Hover" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Dragon type, Large+, Str 13, Fly 20 ft., Hover, Power Attack. Standard action wingbeats generate a cylinder of severe/windstorm/hurricane/tornado wind around you (radius 5 ft./2 HD) for 1 round."
+page = 75
+
+# ==============================================================================
+# Section 5: Campaign, Dragon-Hunter & Wild Shape Feats (17 Feats, pp. 105–107)
+# ==============================================================================
+
+[[feats]]
+id = "Cunning Sidestep"
+name = "Cunning Sidestep"
+feat_types = ["General"]
+requirements = [
+  { size_at_least = { size = "S" } },
+  { size_at_most = { size = "M" } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Clever Wrestling" },
+    { kind = "name", value = "Improved Unarmed Strike" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Small or Medium humanoid, Improved Unarmed Strike, Clever Wrestling. When a Large+ creature fails a bull rush or overrun against you, take an immediate free 5-ft. step and force the attacker to pass a DC 15 Balance check (-2 per size > Large) or fall prone."
+page = 105
+
+[[feats]]
+id = "Dragon Cohort"
+name = "Dragon Cohort"
+feat_types = ["General"]
+requirements = [
+  { character_level = { min = 9 } },
+  { language = { names = ["Draconic"] } },
+]
+summary = "Req: Character level 9th, Speak Language (Draconic). Attract a loyal dragon cohort as Leadership, treating the dragon's effective cohort ECL as 3 lower than listed on the Dragon Cohorts table."
+page = 104
+
+[[feats]]
+id = "Dragon Familiar"
+name = "Dragon Familiar"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { language = { names = ["Draconic"] } },
+  { spellcasting_level = { scope = "arcane", level = 7 } },
+]
+summary = "Req: Arcane caster level 7th, Cha 13, Speak Language (Draconic), ability to acquire a new familiar. Call a wyrmling true dragon as your arcane familiar (by caster level 7th–16th+ and alignment)."
+page = 104
+
+[[feats]]
+id = "Dragon Hunter"
+name = "Dragon Hunter"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+]
+summary = "Req: Wis 13, Knowledge (Arcana) 2 ranks. Gain +2 dodge bonus to AC against dragon attacks and +2 competence bonus on opposed checks and saves against spells/attacks/abilities of dragons."
+page = 105
+
+[[feats]]
+id = "Dragon Hunter Bravery"
+name = "Dragon Hunter Bravery"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragon Hunter" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Wis 13, Dragon Hunter. You and allies within 30 ft. count as having +4 HD against dragon frightful presence and gain +4 morale bonus on Will saves against dragon frightful presence."
+page = 105
+
+[[feats]]
+id = "Dragon Hunter Defense"
+name = "Dragon Hunter Defense"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "WIS", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragon Hunter" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Wis 13, Dragon Hunter. Gain Evasion against dragon breath weapons and a competence bonus equal to 1/2 character level on saves against supernatural and spell-like abilities of dragons (replaces Dragon Hunter's +2 save bonus)."
+page = 105
+
+[[feats]]
+id = "Dragon Steed"
+name = "Dragon Steed"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [{ name = "Ride", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+summary = "Req: Cha 13, Ride 8 ranks, Speak Language (Draconic). Gain the service of a loyal Dragonnel steed (or call a Dragonnel as a Paladin Special Mount at effective Paladin level - 4)."
+page = 105
+
+[[feats]]
+id = "Dragon Wild Shape (Draconomicon)"
+name = "Dragon Wild Shape"
+feat_types = ["General", "Wild"]
+requirements = [
+  { stat = { stat = "WIS", min = 19 } },
+  { skill_ranks = { specs = [{ name = "Knowledge (Nature)", is_type = false, min_ranks = 15 }], min_count = 1 } },
+]
+summary = "Req: Wis 19, Knowledge (Nature) 15 ranks, Wild Shape ability. Spend a Wild Shape use to assume the form of any Small or Medium true dragon (up to your Wild Shape HD cap), gaining all extraordinary and supernatural abilities (including breath weapon) of the assumed dragon."
+page = 105
+
+[[feats]]
+id = "Dragonbane"
+name = "Dragonbane"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Dragonfoe" }], excluded = [], min_count = 1 } },
+]
+summary = "Req: Int 13, Dragonfoe, BAB +6. As a full-round action, make a single melee or ranged attack against a dragon with a +4 attack bonus and +2d6 extra damage."
+page = 105
+
+[[feats]]
+id = "Dragoncrafter"
+name = "Dragoncrafter"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Arcana)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Req: Knowledge (Arcana) 2 ranks, any Craft 6 ranks. Craft masterwork dragoncraft weapons, dragonbone bows, dragonhide mantles, and energy-resistant dragoncraft armor and shields from harvested dragon parts."
+page = 105
+
+[[feats]]
+id = "Dragondoom"
+name = "Dragondoom"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { total_bab = { min = 10 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dragonbane" },
+    { kind = "name", value = "Dragonfoe" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Int 13, Dragonfoe, Dragonbane, BAB +10. Increase your weapon's critical multiplier by +1 against dragons (x2->x3, x3->x4, x4->x5)."
+page = 106
+
+[[feats]]
+id = "Dragonfoe"
+name = "Dragonfoe"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+]
+summary = "Req: Int 13. Gain +2 bonus on attack rolls to confirm critical hits against dragons, +2 bonus on caster level checks to overcome dragon SR, and impose a -2 penalty on dragons' saves against your spells and abilities."
+page = 106
+
+[[feats]]
+id = "Dragonfriend"
+name = "Dragonfriend"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LG", "NG", "CG", "LN", "TN", "CN"] } },
+  { stat = { stat = "CHA", min = 11 } },
+  { language = { names = ["Draconic"] } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Dragonthrall"], min_count = 0 } },
+]
+summary = "Req: Non-evil, Cha 11, Speak Language (Draconic). Gain +4 competence bonus on Diplomacy checks with good dragons, +2 on Ride checks when riding good dragons, and +4 morale bonus on saves against dragon frightful presence."
+page = 106
+
+[[feats]]
+id = "Dragonsong"
+name = "Dragonsong"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CHA", min = 13 } },
+  { language = { names = ["Draconic"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Perform", is_type = true, min_ranks = 6 },
+  ], min_count = 2 } },
+]
+summary = "Req: Cha 13, Knowledge (Arcana) 4 ranks, Perform (Sing or Oratory) 6 ranks, Speak Language (Draconic). Gain +2 insight bonus on Perform (Sing/Oratory) checks and +2 bonus to save DCs of mind-affecting effects based on song or poetics (including Bardic Music)."
+page = 106
+
+[[feats]]
+id = "Dragonthrall"
+name = "Dragonthrall"
+feat_types = ["General"]
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE", "LN", "TN", "CN"] } },
+  { language = { names = ["Draconic"] } },
+  { ability_requirement = { category = "FEAT", wanted = [], excluded = ["Dragonfriend"], min_count = 0 } },
+]
+summary = "Req: Non-good, Speak Language (Draconic). Gain +4 competence bonus on Bluff and Diplomacy checks with evil dragons, +2 on Ride checks on evil dragons, +4 save vs. dragon frightful presence, and -2 penalty on saves vs. dragon enchantment spells/abilities."
+page = 106
+
+[[feats]]
+id = "Overhead Thrust"
+name = "Overhead Thrust"
+feat_types = ["General"]
+requirements = [
+  { total_bab = { min = 6 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Close-Quarters Fighting" },
+    { kind = "name", value = "Power Attack" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Power Attack, Close-Quarters Fighting, BAB +6. Make an AoO when a larger creature attacks you from above (including Power Dive or Crush), dealing bonus damage (+100% vs. 1 size larger, +200% vs. 2 sizes, +300% vs. 3, +400% vs. 4+)."
+page = 106
+
+[[feats]]
+id = "Sense Weakness"
+name = "Sense Weakness"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "INT", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Combat Expertise" },
+    { kind = "name", value = "Weapon Focus" },
+  ], excluded = [], min_count = 2 } },
+]
+summary = "Req: Int 13, Combat Expertise, Weapon Focus. Your melee and ranged weapon attacks reduce the target's Damage Reduction or object hardness by 5 points (cannot reduce below 0; ineffective against DR X/-)."
+page = 106

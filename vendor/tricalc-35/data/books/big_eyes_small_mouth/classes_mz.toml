@@ -1,0 +1,416 @@
+format = "gladius.module"
+
+# ==============================================================================
+# D&D 3.5e OGL — Big Eyes, Small Mouth d20 Revised (Guardians of Order, 2004)
+# Module 3: Chapter 5 Base Classes N–Z (7 Classes, pp. 24–30)
+#
+# Semantic RAW & Disambiguation Notes:
+#   - `Ninja (BESM d20)` and `Samurai (BESM d20)` are disambiguated from
+#     Complete Adventurer's Ninja and Complete Warrior / Oriental Adventures'
+#     Samurai so `bahamut_inclusive.toml` compiles with zero ID collisions.
+#   - Missing PCGen .lst numbers on Pet Monster Trainer (L4 = +3 CP, L8 = +3 CP),
+#     Samurai (L17 = +3 CP, L20 = +4 CP), and Sentai Member (L20 = +4 CP + Extra
+#     Attacks* +1) are restored directly from BESM d20 Revised Tables 5-13..5-15.
+# ==============================================================================
+
+[[classes]]
+id = "Ninja (BESM d20)"
+name = "Ninja (BESM d20)"
+zh_name = "忍者 (BESM)"
+description = "Supernatural shinobi shadow-operative (d8, 3/4 BAB, Good Reflex and Will, 4 skill points; Table 5-12) mastering Jumping, Sneak Attack, Light-Footed/Untrackable/Cat-Like/Wall-Crawling Special Movement, Teleport, Darkness/Silence Control, and Invisibility."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Archery",
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Controlled Breathing",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Area)",
+  "Knowledge (Architecture)",
+  "Knowledge (Occult)",
+  "Knowledge (Streetwise) (BESM d20)",
+  "Listen",
+  "Melee Attack",
+  "Move Silently",
+  "Open Lock",
+  "Pick Pocket (BESM d20)",
+  "Poisons",
+  "Read Lips (BESM d20)",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spot",
+  "Survival",
+  "Thrown Weapons",
+  "Tumble",
+  "Unarmed Attack",
+  "Unarmed Defence",
+  "Use Rope",
+  "Wilderness Lore (BESM d20)",
+  "Wilderness Tracking",
+]
+page = 24
+features = [
+  { level = 1, name = "Jumping +1 & Personal Gear +1", summary = "Gain Jumping +1 and Personal Gear +1 (shinobi tools, shuriken, and grappling gear)." },
+  { level = 2, name = "Improved Initiative Feat", summary = "Gain Improved Initiative as a bonus feat." },
+  { level = 3, name = "Heightened Senses (Hearing) +1 & Sneak Attack Feat", summary = "Gain Heightened Senses (Hearing) +1 and Sneak Attack as a bonus feat." },
+  { level = 4, name = "Special Movement (Light-Footed) +1", summary = "Gain Special Movement (Light-Footed) +1." },
+  { level = 5, name = "Bonus Character Points (+4 CP) & Personal Gear +1", summary = "Gain +4 Bonus Character Points; Personal Gear increases to Rank 2." },
+  { level = 6, name = "Jumping +1", summary = "Jumping increases by +1 rank (Rank 2 total)." },
+  { level = 7, name = "Teleport +1 & Sixth Sense (Sense Ki-Energy) +1", summary = "Gain Teleport +1 (smoke-vanish step) and Sixth Sense (Sense Ki-Energy) +1." },
+  { level = 8, name = "Sneak Attack Feat & Environmental Control (Darkness) +1", summary = "Gain an additional rank of Sneak Attack and Environmental Control (Darkness) +1." },
+  { level = 9, name = "Speed +1 & Heightened Senses (Sight) +1", summary = "Gain Speed +1 and Heightened Senses (Sight) +1." },
+  { level = 10, name = "Bonus Character Points (+3 CP) & Improved Initiative Feat", summary = "Gain +3 Bonus Character Points and an additional stack of Improved Initiative." },
+  { level = 11, name = "Jumping +1 & Blind-Fight Feat", summary = "Jumping increases to Rank 3; gain Blind-Fight as a bonus feat." },
+  { level = 12, name = "Defence Combat Mastery +1 & Special Movement (Untrackable) +1", summary = "Gain Defence Combat Mastery +1 and Special Movement (Untrackable) +1." },
+  { level = 13, name = "Sneak Attack Feat", summary = "Gain an additional stack of Sneak Attack." },
+  { level = 14, name = "Sixth Sense (Sense Spirits) +1 & Teleport +1", summary = "Gain Sixth Sense (Sense Spirits) +1; Teleport increases to Rank 2." },
+  { level = 15, name = "Bonus Character Points (+2 CP) & Environmental Control (Silence) +1", summary = "Gain +2 Bonus Character Points and Environmental Control (Silence) +1." },
+  { level = 16, name = "Jumping +1 & Special Movement (Cat-Like) +1", summary = "Jumping increases to Rank 4; gain Special Movement (Cat-Like) +1." },
+  { level = 17, name = "Invisibility +1 & Defence Combat Mastery +1", summary = "Gain Invisibility +1; Defence Combat Mastery increases to Rank 2." },
+  { level = 18, name = "Speed +1 & Sneak Attack Feat", summary = "Speed increases to Rank 2; gain an additional stack of Sneak Attack." },
+  { level = 19, name = "Heightened Senses (Smell) +1", summary = "Gain Heightened Senses (Smell) +1." },
+  { level = 20, name = "Bonus Character Points (+2 CP) & Special Movement (Wall-Crawling) +1", summary = "Gain +2 Bonus Character Points and Special Movement (Wall-Crawling) +1." },
+]
+
+[[classes]]
+id = "Pet Monster Trainer"
+name = "Pet Monster Trainer"
+zh_name = "怪兽训练师"
+description = "Monster-collecting anime tamer and battle strategist (d4, 1/2 BAB, Good Will, 4 skill points; Table 5-13) scaling Pet Monster to Rank 10 alongside Train a Cute Monster, Animal Friendship, Telepathy (With Pet Monster), and Bonus Character Points."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Disable Device",
+  "Gamble",
+  "Handle Animal",
+  "Knowledge (Biological Sciences)",
+  "Knowledge (Nature)",
+  "Medical",
+  "Speak Language",
+]
+page = 25
+features = [
+  { level = 1, anchor = "pet_monster_bond", name = "Pet Monster +1 & Animal Friendship +1", summary = "Begin play bonded with a loyal battle creature built via Pet Monster Rank 1 plus Animal Friendship +1." },
+  { level = 2, name = "Bonus Character Points (+3 CP) & Train a Cute Monster +1", summary = "Gain +3 Bonus Character Points and Train a Cute Monster +1 (capture, house, and command additional pocket monsters)." },
+  { level = 3, name = "Pet Monster +1", summary = "Pet Monster increases by +1 rank (Rank 2 total)." },
+  { level = 4, name = "Bonus Character Points (+3 CP)", summary = "Gain +3 Bonus Character Points." },
+  { level = 5, name = "Pet Monster +1 & Train a Cute Monster +1", summary = "Pet Monster increases to Rank 3; Train a Cute Monster increases to Rank 2." },
+  { level = 6, name = "Animal Friendship +1 & Telepathy (With Pet Monster) +1", summary = "Animal Friendship increases to Rank 2; gain Telepathy (With Pet Monster) +1." },
+  { level = 7, name = "Pet Monster +1", summary = "Pet Monster increases by +1 rank (Rank 4 total)." },
+  { level = 8, name = "Bonus Character Points (+3 CP) & Train a Cute Monster +1", summary = "Gain +3 Bonus Character Points; Train a Cute Monster increases to Rank 3." },
+  { level = 9, name = "Pet Monster +1", summary = "Pet Monster increases by +1 rank (Rank 5 total)." },
+  { level = 10, name = "Bonus Character Points (+3 CP) & Animal Friendship +1", summary = "Gain +3 Bonus Character Points; Animal Friendship increases to Rank 3." },
+  { level = 11, name = "Pet Monster +1 & Train a Cute Monster +1", summary = "Pet Monster increases to Rank 6; Train a Cute Monster increases to Rank 4." },
+  { level = 12, name = "Telepathy (With Pet Monster) +1", summary = "Telepathy (With Pet Monster) increases by +1 rank (Rank 2 total)." },
+  { level = 13, name = "Pet Monster +1", summary = "Pet Monster increases by +1 rank (Rank 7 total)." },
+  { level = 14, name = "Bonus Character Points (+4 CP) & Train a Cute Monster +1", summary = "Gain +4 Bonus Character Points; Train a Cute Monster increases to Rank 5." },
+  { level = 15, name = "Pet Monster +1 & Wealth +1", summary = "Pet Monster increases to Rank 8; gain Wealth +1 (tournament prize winnings)." },
+  { level = 16, name = "Bonus Character Points (+4 CP) & Animal Friendship +1", summary = "Gain +4 Bonus Character Points; Animal Friendship increases to Rank 4." },
+  { level = 17, name = "Pet Monster +1 & Train a Cute Monster +1", summary = "Pet Monster increases to Rank 9; Train a Cute Monster increases to Rank 6." },
+  { level = 18, name = "Bonus Character Points (+4 CP) & Telepathy (With Pet Monster) +1", summary = "Gain +4 Bonus Character Points; Telepathy (With Pet Monster) increases to Rank 3." },
+  { level = 19, name = "Pet Monster +1", summary = "Pet Monster increases by +1 rank (Rank 10 total)." },
+  { level = 20, name = "Bonus Character Points (+5 CP) & Train a Cute Monster +1", summary = "Gain +5 Bonus Character Points; Train a Cute Monster increases to Rank 7." },
+]
+
+[[classes]]
+id = "Samurai (BESM d20)"
+name = "Samurai (BESM d20)"
+zh_name = "武士 (BESM)"
+description = "Chambara anime swordmaster (d10, Full BAB, Good Fortitude, 4 skill points; Table 5-14) cutting through steel with Massive Damage (Sword), Aura of Command, Leap Attack, Judge Opponent, Blind-Fight, Two-Weapon Fighting, and iaijutsu Speed."
+kind = "base"
+hit_die = 10
+max_level = 20
+attack = "full"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Archery",
+  "Controlled Breathing",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Cultural Arts)",
+  "Knowledge (Domestic Arts)",
+  "Knowledge (Foreign Culture)",
+  "Knowledge (Religion)",
+  "Knowledge (Social Sciences)",
+  "Knowledge (Streetwise) (BESM d20)",
+  "Listen",
+  "Melee Attack",
+  "Melee Defence",
+  "TYPE.Perform",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spot",
+  "Survival",
+  "Wilderness Tracking",
+]
+page = 26
+features = [
+  { level = 1, name = "Improved Initiative Feat", summary = "Gain Improved Initiative as a bonus feat." },
+  { level = 2, name = "Personal Gear +1 & Speed +1", summary = "Gain Personal Gear +1 (ancestral daisho blades) and Speed +1." },
+  { level = 3, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 4, name = "Judge Opponent Feat", summary = "Gain Judge Opponent as a bonus feat." },
+  { level = 5, name = "Bonus Character Points (+3 CP) & Aura of Command +1", summary = "Gain +3 Bonus Character Points and Aura of Command +1." },
+  { level = 6, name = "Massive Damage (Sword) +1", summary = "Gain Massive Damage (Sword) +1." },
+  { level = 7, name = "Jumping +1 & Leap Attack Feat", summary = "Gain Jumping +1 and Leap Attack (BESM d20) as a bonus feat." },
+  { level = 8, name = "Heightened Awareness +1", summary = "Gain Heightened Awareness +1." },
+  { level = 9, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+  { level = 10, name = "Aura of Command +1 & Blind-Fight Feat", summary = "Aura of Command increases to Rank 2; gain Blind-Fight as a bonus feat." },
+  { level = 11, name = "Special Attack +1", summary = "Gain Special Attack +1 (vacuum blade wave or iaijutsu strike)." },
+  { level = 12, name = "Massive Damage (Sword) +1", summary = "Massive Damage (Sword) increases by +1 rank (Rank 2 total)." },
+  { level = 13, name = "Two-Weapon Fighting Feat", summary = "Gain Two-Weapon Fighting as a bonus feat (niten ichi-ryu katana-and-wakizashi style)." },
+  { level = 14, name = "Jumping +1 & Divine Relationship +1", summary = "Jumping increases to Rank 2; gain Divine Relationship +1." },
+  { level = 15, name = "Aura of Command +1", summary = "Aura of Command increases by +1 rank (Rank 3 total)." },
+  { level = 16, name = "Heightened Awareness +1", summary = "Heightened Awareness increases by +1 rank (Rank 2 total)." },
+  { level = 17, name = "Bonus Character Points (+3 CP)", summary = "Gain +3 Bonus Character Points." },
+  { level = 18, name = "Massive Damage (Sword) +1", summary = "Massive Damage (Sword) increases by +1 rank (Rank 3 total)." },
+  { level = 19, name = "Aura of Command +1", summary = "Aura of Command increases by +1 rank (Rank 4 total)." },
+  { level = 20, name = "Bonus Character Points (+4 CP)", summary = "Gain +4 Bonus Character Points." },
+]
+
+[[classes]]
+id = "Sentai Member"
+name = "Sentai Member"
+zh_name = "战队成员"
+description = "Color-coded tokusatsu/anime team hero (d6, 3/4 BAB, Good Fortitude and Will, 4 skill points; Table 5-15) unlocking synchronized Combination Attacks, team-linked Attack Combat Mastery*, Extra Attacks*, Massive Damage*, Telepathy, and Rejuvenation."
+kind = "base"
+hit_die = 6
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 4
+class_skills = [
+  "Balance",
+  "Diplomacy",
+  "Jump",
+  "Knowledge (Occult)",
+  "Melee Attack",
+  "Melee Defence",
+  "TYPE.Perform",
+  "Power Usage",
+  "Speak Language",
+  "Spot",
+  "Tumble",
+]
+page = 27
+features = [
+  { level = 1, anchor = "sentai_synergy", name = "Sixth Sense (Danger to Team Members) +1 & Personal Gear +1", summary = "Gain Sixth Sense (Danger to Team Members) +1 and Personal Gear +1 (henshin changer and team suit); asterisked (*) Sentai attributes require fighting in proximity to at least one other Sentai Member." },
+  { level = 2, name = "Massive Damage* (Specific Attack) +1", summary = "Gain team-linked Massive Damage* (Specific Attack) +1." },
+  { level = 3, name = "Divine Relationship* +1", summary = "Gain team-linked Divine Relationship* +1." },
+  { level = 4, name = "Combination Attack +1 & Rejuvenation +1", summary = "Gain Combination Attack +1 (synchronized team finisher) and Rejuvenation +1." },
+  { level = 5, name = "Bonus Character Points (+3 CP) & Attack Combat Mastery* +1", summary = "Gain +3 Bonus Character Points and team-linked Attack Combat Mastery* +1." },
+  { level = 6, name = "Art of Distraction* +1", summary = "Gain team-linked Art of Distraction* +1 (dramatic roll-call poses)." },
+  { level = 7, name = "Telepathy (Other Sentai Members) +1", summary = "Gain Telepathy (Other Sentai Members) +1." },
+  { level = 8, name = "Bonus Character Points (+4 CP) & Divine Relationship* +1", summary = "Gain +4 Bonus Character Points; Divine Relationship* increases to Rank 2." },
+  { level = 9, name = "Attack Combat Mastery* +1 & Rejuvenation +1", summary = "Attack Combat Mastery* and Rejuvenation each increase to Rank 2." },
+  { level = 10, name = "Bonus Character Points (+3 CP) & Extra Attacks* +1", summary = "Gain +3 Bonus Character Points and team-linked Extra Attacks* +1." },
+  { level = 11, name = "Combination Attack +1 & Heightened Awareness* +1", summary = "Combination Attack increases to Rank 2; gain team-linked Heightened Awareness* +1." },
+  { level = 12, name = "Massive Damage* (Specific Attack) +1 & Personal Gear +1", summary = "Massive Damage* (Specific Attack) and Personal Gear each increase to Rank 2." },
+  { level = 13, name = "Attack Combat Mastery* +1 & Divine Relationship* +1", summary = "Attack Combat Mastery* and Divine Relationship* each increase to Rank 3." },
+  { level = 14, name = "Telepathy (Other Sentai Members) +1", summary = "Telepathy (Other Sentai Members) increases by +1 rank (Rank 2 total)." },
+  { level = 15, name = "Bonus Character Points (+3 CP) & Rejuvenation +1", summary = "Gain +3 Bonus Character Points; Rejuvenation increases to Rank 3." },
+  { level = 16, name = "Bonus Character Points (+3 CP) & Special Movement* +1", summary = "Gain +3 Bonus Character Points and team-linked Special Movement* +1." },
+  { level = 17, name = "Bonus Character Points (+3 CP) & Attack Combat Mastery* +1", summary = "Gain +3 Bonus Character Points; Attack Combat Mastery* increases to Rank 4." },
+  { level = 18, name = "Combination Attack +1 & Divine Relationship* +1", summary = "Combination Attack increases to Rank 3; Divine Relationship* increases to Rank 4." },
+  { level = 19, name = "Bonus Character Points (+3 CP) & Rejuvenation +1", summary = "Gain +3 Bonus Character Points; Rejuvenation increases to Rank 4." },
+  { level = 20, name = "Bonus Character Points (+4 CP) & Extra Attacks* +1", summary = "Gain +4 Bonus Character Points; team-linked Extra Attacks* increases to Rank 2." },
+]
+
+[[classes]]
+id = "Shapechanger"
+name = "Shapechanger"
+zh_name = "变形者"
+description = "Metamorphic anime infiltrator, cursed martial shifter, or bio-weapon (d8, 3/4 BAB, Good Fortitude, 2 skill points; Table 5-16) evolving Cosmetic and Full-Powered Alternate Forms alongside Elasticity, Regeneration, and Mimic (All)."
+kind = "base"
+hit_die = 8
+max_level = 20
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "poor"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Controlled Breathing",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "Knowledge (Cultural Arts)",
+  "Knowledge (Foreign Culture)",
+  "Move Silently",
+  "Powerlifting",
+  "Seduction",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Speak Language",
+  "Spot",
+]
+page = 28
+features = [
+  { level = 1, name = "Alternate Form (Cosmetic Changes)", summary = "At will, alter minor physical appearance, coloration, hair, voice, or facial features (Cosmetic Alternate Form)." },
+  { level = 2, name = "Elasticity +1", summary = "Gain Elasticity +1." },
+  { level = 3, name = "Alternate Form (Full-Powered) +1", summary = "Gain Alternate Form (Full-Powered) +1." },
+  { level = 4, name = "Bonus Character Points (+1 CP)", summary = "Gain +1 Bonus Character Point." },
+  { level = 5, name = "Regeneration +1", summary = "Gain Regeneration +1." },
+  { level = 6, name = "Alternate Form (Full-Powered) +1", summary = "Alternate Form (Full-Powered) increases by +1 rank (Rank 2 total)." },
+  { level = 7, name = "Bonus Character Points (+1 CP)", summary = "Gain +1 Bonus Character Point." },
+  { level = 8, name = "Elasticity +1", summary = "Elasticity increases by +1 rank (Rank 2 total)." },
+  { level = 9, name = "Mimic (All) +1", summary = "Gain Mimic (All) +1 to copy another creature's Attributes and traits." },
+  { level = 10, name = "Regeneration +1", summary = "Regeneration increases by +1 rank (Rank 2 total)." },
+  { level = 11, name = "Bonus Character Points (+1 CP)", summary = "Gain +1 Bonus Character Point." },
+  { level = 12, name = "Alternate Form (Full-Powered) +1", summary = "Alternate Form (Full-Powered) increases by +1 rank (Rank 3 total)." },
+  { level = 13, name = "Elasticity +1", summary = "Elasticity increases by +1 rank (Rank 3 total)." },
+  { level = 14, name = "Regeneration +1", summary = "Regeneration increases by +1 rank (Rank 3 total)." },
+  { level = 15, name = "Mimic (All) +1", summary = "Mimic (All) increases by +1 rank (Rank 2 total)." },
+  { level = 16, name = "Bonus Character Points (+1 CP)", summary = "Gain +1 Bonus Character Point." },
+  { level = 17, name = "Elasticity +1", summary = "Elasticity increases by +1 rank (Rank 4 total)." },
+  { level = 18, name = "Bonus Character Points (+1 CP)", summary = "Gain +1 Bonus Character Point." },
+  { level = 19, name = "Alternate Form (Full-Powered) +1", summary = "Alternate Form (Full-Powered) increases by +1 rank (Rank 4 total)." },
+  { level = 20, name = "Bonus Character Points (+2 CP)", summary = "Gain +2 Bonus Character Points." },
+]
+
+[[classes]]
+id = "Student"
+name = "Student"
+zh_name = "学生"
+description = "Plucky anime high-schooler plunged into supernatural intrigue (d4, 1/2 BAB, Good Reflex, 8 skill points; Table 5-17) surviving on sheer luck (Divine Relationship), Sixth Sense, school club Flunkies, Art of Distraction, Mind Shield, and 41 Bonus Character Points."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 8
+class_skills = [
+  "Computer Use",
+  "TYPE.Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Gamble",
+  "Knowledge (Architecture)",
+  "Knowledge (Area)",
+  "Knowledge (Biological Sciences)",
+  "Knowledge (Business)",
+  "Knowledge (Cultural Arts)",
+  "Knowledge (Domestic Arts)",
+  "Knowledge (Foreign Culture)",
+  "Knowledge (Law) (BESM d20)",
+  "Knowledge (Nature)",
+  "Knowledge (Physical Sciences)",
+  "Knowledge (Religion)",
+  "Knowledge (Social Sciences)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Research (BESM d20)",
+  "Speak Language",
+  "Sports",
+  "Swim",
+]
+page = 29
+features = [
+  { level = 1, name = "Divine Relationship +1 & Sixth Sense +1", summary = "Gain Divine Relationship +1 and Sixth Sense +1." },
+  { level = 2, name = "Flunkies +1 & Mind Shield +1", summary = "Gain Flunkies +1 (classmates or club members) and Mind Shield +1." },
+  { level = 3, name = "Bonus Character Points (+3 CP), Art of Distraction +1 & Personal Gear +1", summary = "Gain +3 Bonus Character Points, Art of Distraction +1, and Personal Gear +1." },
+  { level = 4, name = "Bonus Character Points (+3 CP) & Aura of Command +1", summary = "Gain +3 Bonus Character Points and Aura of Command +1." },
+  { level = 5, name = "Animal Friendship +1, Divine Relationship +1 & Flunkies +1", summary = "Gain Animal Friendship +1; Divine Relationship and Flunkies each increase to Rank 2." },
+  { level = 6, name = "Bonus Character Points (+2 CP) & Organisational Ties +1", summary = "Gain +2 Bonus Character Points and Organisational Ties +1 (student council or school)." },
+  { level = 7, name = "Art of Distraction +1 & Personal Gear +1", summary = "Art of Distraction and Personal Gear each increase to Rank 2." },
+  { level = 8, name = "Bonus Character Points (+2 CP), Aura of Command +1 & Flunkies +1", summary = "Gain +2 Bonus Character Points; Aura of Command increases to Rank 2 and Flunkies to Rank 3." },
+  { level = 9, name = "Animal Friendship +1 & Divine Relationship +1", summary = "Animal Friendship increases to Rank 2 and Divine Relationship to Rank 3." },
+  { level = 10, name = "Bonus Character Points (+5 CP) & Special Movement +1", summary = "Gain +5 Bonus Character Points and Special Movement +1." },
+  { level = 11, name = "Flunkies +1 & Item of Power +1", summary = "Flunkies increases to Rank 4; gain Item of Power +1." },
+  { level = 12, name = "Bonus Character Points (+3 CP) & Organisational Ties +1", summary = "Gain +3 Bonus Character Points; Organisational Ties increases to Rank 2." },
+  { level = 13, name = "Bonus Character Points (+4 CP) & Divine Relationship +1", summary = "Gain +4 Bonus Character Points; Divine Relationship increases to Rank 4." },
+  { level = 14, name = "Flunkies +1 & Mechanical Genius +1", summary = "Flunkies increases to Rank 5; gain Mechanical Genius +1." },
+  { level = 15, name = "Bonus Character Points (+3 CP) & Special Attack +1", summary = "Gain +3 Bonus Character Points and Special Attack +1." },
+  { level = 16, name = "Bonus Character Points (+3 CP) & Mind Shield +1", summary = "Gain +3 Bonus Character Points; Mind Shield increases to Rank 2." },
+  { level = 17, name = "Divine Relationship +1 & Flunkies +1", summary = "Divine Relationship increases to Rank 5 and Flunkies to Rank 6." },
+  { level = 18, name = "Bonus Character Points (+4 CP) & Organisational Ties +1", summary = "Gain +4 Bonus Character Points; Organisational Ties increases to Rank 3." },
+  { level = 19, name = "Bonus Character Points (+4 CP) & Mind Shield +1", summary = "Gain +4 Bonus Character Points; Mind Shield increases to Rank 3." },
+  { level = 20, name = "Bonus Character Points (+5 CP)", summary = "Gain +5 Bonus Character Points." },
+]
+
+[[classes]]
+id = "Tech Genius"
+name = "Tech Genius"
+zh_name = "科技天才"
+description = "Mad scientist, hacker prodigy, and gadgeteer inventor (d4, 1/2 BAB, Good Will, 8 skill points; Table 5-18) amassing Mechanical Genius, Computer Scanning, Personal Gear, prototype Items of Power, lab-assistant Flunkies, and Wealth."
+kind = "base"
+hit_die = 4
+max_level = 20
+attack = "half"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 8
+class_skills = [
+  "Computer Use",
+  "Decipher Script",
+  "Demolitions",
+  "Disable Device",
+  "Drive",
+  "Knowledge (Electronics)",
+  "Knowledge (Mechanics)",
+  "Knowledge (Physical Sciences)",
+  "TYPE.Profession",
+  "Repair",
+  "Research (BESM d20)",
+  "Speak Language",
+]
+page = 30
+features = [
+  { level = 1, name = "Mechanical Genius +1 & Personal Gear +1", summary = "Gain Mechanical Genius +1 and Personal Gear +1." },
+  { level = 2, name = "Flunkies +1", summary = "Gain Flunkies +1 (lab assistants or helper drones)." },
+  { level = 3, name = "Computer Scanning +1", summary = "Gain Computer Scanning +1." },
+  { level = 4, name = "Item of Power +1 & Personal Gear +1", summary = "Gain Item of Power +1 (prototype invention); Personal Gear increases to Rank 2." },
+  { level = 5, name = "Bonus Character Points (+5 CP) & Mechanical Genius +1", summary = "Gain +5 Bonus Character Points; Mechanical Genius increases to Rank 2." },
+  { level = 6, name = "Flunkies +1 & Wealth +1", summary = "Flunkies increases to Rank 2; gain Wealth +1 (patents and R&D grants)." },
+  { level = 7, name = "Personal Gear +1", summary = "Personal Gear increases by +1 rank (Rank 3 total)." },
+  { level = 8, name = "Item of Power +1 & Mechanical Genius +1", summary = "Item of Power increases to Rank 2; Mechanical Genius increases to Rank 3." },
+  { level = 9, name = "Computer Scanning +1", summary = "Computer Scanning increases by +1 rank (Rank 2 total)." },
+  { level = 10, name = "Bonus Character Points (+3 CP), Flunkies +1 & Personal Gear +1", summary = "Gain +3 Bonus Character Points; Flunkies increases to Rank 3 and Personal Gear to Rank 4." },
+  { level = 11, name = "Bonus Character Points (+3 CP) & Mechanical Genius +1", summary = "Gain +3 Bonus Character Points; Mechanical Genius increases to Rank 4." },
+  { level = 12, name = "Item of Power +1 & Wealth +1", summary = "Item of Power increases to Rank 3; Wealth increases to Rank 2." },
+  { level = 13, name = "Personal Gear +1", summary = "Personal Gear increases by +1 rank (Rank 5 total)." },
+  { level = 14, name = "Flunkies +1 & Mechanical Genius +1", summary = "Flunkies increases to Rank 4; Mechanical Genius increases to Rank 5." },
+  { level = 15, name = "Bonus Character Points (+5 CP) & Computer Scanning +1", summary = "Gain +5 Bonus Character Points; Computer Scanning increases to Rank 3." },
+  { level = 16, name = "Item of Power +1 & Personal Gear +1", summary = "Item of Power increases to Rank 4; Personal Gear increases to Rank 6." },
+  { level = 17, name = "Mechanical Genius +1", summary = "Mechanical Genius increases by +1 rank (Rank 6 total)." },
+  { level = 18, name = "Flunkies +1 & Wealth +1", summary = "Flunkies increases to Rank 5; Wealth increases to Rank 3." },
+  { level = 19, name = "Bonus Character Points (+2 CP) & Item of Power +1", summary = "Gain +2 Bonus Character Points; Item of Power increases to Rank 5." },
+  { level = 20, name = "Bonus Character Points (+4 CP)", summary = "Gain +4 Bonus Character Points." },
+]

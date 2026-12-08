@@ -1,0 +1,582 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Monster Compendium: Monsters of Faerun (WotC 2001 + Official v.3.5 Player's
+# Guide to Faerun Web Enhancement "Monster Update") — Monsters A–G (27 Entries)
+#
+# Cross-Book Canonical 3.5e Deduplication Notes (Omitted Reprints):
+#   - `races_of_faerun`: Aarakocra, Arctic Dwarf, Dekanter Goblin, Fey'ri,
+#     Genasi (Air/Earth/Fire/Water), Gold Dwarf, Hybsil, Lythari, Shield Dwarf,
+#     Tanarukk, Urdunnir, Wemic, Wild Dwarf.
+#   - `frcs` (PGtF Ch. 7 Updates): Baneguard, Baneguard (Direguard),
+#     Swarm (Crawling Claw), Darkenbeast, Ghaunadan, Golem (Ruby/Emerald/
+#     Diamond/Thayan), Ibrandlin, Malaugrym, Nishruu, Revenant, Sharn, Siv,
+#     Spectral Harpist, Spectral Panther, Tall Mouther, Tomb Tapper.
+#   - `lost_empires_of_faerun`: Curst, Deepspawn, Demon (Ghour), Helmed Horror,
+#     Phaerimm (7 age categories).
+#   - `fiendish_codex_ii`: Abishai (White, Black, Green, Blue, Red).
+#   - `lords_of_madness`: Alhoon, Beholder Mage.
+#   - `underdark`: Chitine.
+#   - `shining_south`: Dark Tree.
+#   - `city_of_splendors_waterdeep`: Doppelganger (Greater), Leucrotta.
+#   - `drow_of_the_underdark`: Dragon (Deep, 12 ages), Draegloth, Quaggoth.
+#   - `draconomicon`: Dragon (Fang, 12 ages), Dragon (Shadow, 12 ages), Dragonkin.
+#   - `unapproachable_east`: Dread Warrior.
+# ==============================================================================
+
+[[races]]
+id = "Aballin"
+name = "Aballin"
+size = "L"
+speed_feet = 20
+creature_type = "Ooze"
+subtypes = ["Mindless"]
+ability_adjustments = { STR = 10, DEX = 2, CON = 4, WIS = -2, CHA = -4 }
+vision = ["Blindsight (60 ft.)"]
+playability = "non_playable"
+racial_hd = 3
+racial_hit_die = 10
+damage_reduction = ["10/bludgeoning and magic"]
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Pseudopod Slam (1d8+7 Bludgeoning/Acid) & Drown Grapple (Ex)" }, source = { source = "Monsters of Faerun, p.11", reason = "Aballin special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Passive State (Ex: Indistinguishable from Normal Pool of Water)" }, source = { source = "Monsters of Faerun, p.11", reason = "Aballin special quality" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold, Electricity, Fire, Piercing & Slashing Weapons; Ooze Traits" }, source = { source = "Monsters of Faerun, p.11", reason = "Aballin immunities" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Vulnerability to Water-Affecting Magic (Control Water, Transmute Mud to Rock)" }, source = { source = "Monsters of Faerun, p.11", reason = "Aballin vulnerability" } },
+]
+summary = "CR 4. Always N. Large Ooze (Mindless); Walk 20 ft., Swim 40 ft.; Space/Reach 5 ft./10 ft.; Blindsight 60 ft.; 3d10 RHD, LA —; DR 10/bludgeoning and magic. Pseudopod slam 1d8+7 + Drown grapple (engulfs in caustic liquid, water breathing ineffective; piercing/slashing deal 0 to aballin with 25% chance to hit victim); Passive State, immune to cold, electricity, fire, piercing, and slashing."
+page = 11
+
+[[races]]
+id = "Alaghi"
+name = "Alaghi"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 8, DEX = 2, CON = 2, INT = -4 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 9
+racial_hit_die = 8
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.14", reason = "Alaghi thick fur" } } }, source = { source = "Monsters of Faerun, p.14", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Sylvan" }, source = { source = "Monsters of Faerun, p.14", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Fists/Slams (1d4+4) & Woodland Stealth (+4 Racial Hide and Move Silently in Forests)" }, source = { source = "Monsters of Faerun, p.14", reason = "Alaghi traits" } },
+]
+summary = "CR 4. Usually N. Medium Monstrous Humanoid; Walk 30 ft.; Darkvision 60 ft.; +5 NA; 9d8 RHD + LA +2 (ECL 11). Reclusive barrel-chested forest yeti-kin with 2 slams 1d4+4 (or handaxe/javelins) and +4 racial Hide and Move Silently in wooded terrain."
+page = 14
+
+[[races]]
+id = "Asabi"
+name = "Asabi"
+size = "M"
+speed_feet = 50
+creature_type = "Monstrous Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { DEX = 2, INT = 2, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.15", reason = "Asabi scaly hide" } } }, source = { source = "Monsters of Faerun, p.15", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.15", reason = "Asabi desert leaping" } } }, source = { source = "Monsters of Faerun, p.15", reason = "Racial Jump bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.15", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 20 ft. (Sand), Bite (1d4) & +4 Racial Hide in Sand/Desert" }, source = { source = "Monsters of Faerun, p.15", reason = "Asabi traits" } },
+]
+summary = "CR 1. Usually LE. Medium Monstrous Humanoid (Reptilian); Walk 50 ft., Burrow 20 ft. (sand); Darkvision 60 ft.; +2 NA; 3d8 RHD + LA +3 (ECL 6). Agile Anauroch desert reptilian warrior (Laerti) with bite 1d4 (or scimitar/light crossbow), +8 racial Jump, and +4 Hide in sand."
+page = 15
+
+[[races]]
+id = "Asabi (Stingtail)"
+name = "Asabi, Stingtail"
+size = "L"
+speed_feet = 40
+creature_type = "Monstrous Humanoid"
+subtypes = ["Reptilian"]
+ability_adjustments = { STR = 4, CON = 4, INT = -4, WIS = -2, CHA = -2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 7
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.15", reason = "Stingtail heavy scales" } } }, source = { source = "Monsters of Faerun, p.15", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Jump", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.15", reason = "Stingtail leaping" } } }, source = { source = "Monsters of Faerun, p.15", reason = "Racial Jump bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.15", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Poison Tail Slap (1d4 + Fort DC 15: 2d6 HP / 1d4 Con + Will DC 15 Confusion 2 rds)" }, source = { source = "Monsters of Faerun, p.15", reason = "Stingtail venom" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 30 ft., 2 Claws (1d6) & Bite (1d6), Immunity to Enchantment" }, source = { source = "Monsters of Faerun, p.15", reason = "Stingtail traits" } },
+]
+summary = "CR 3. Usually CE. Large Monstrous Humanoid (Reptilian); Walk 40 ft., Burrow 30 ft.; Space/Reach 10 ft./10 ft.; Darkvision 60 ft.; +6 NA; 7d8 RHD + LA +5 (ECL 12). Brutish venomous-tailed asabi subcaste with 2 claws 1d6, bite 1d6, poison tail slap 1d4 (Fort DC 15 + confusion), and immunity to enchantment."
+page = 15
+
+[[races]]
+id = "Banedead"
+name = "Banedead"
+size = "M"
+speed_feet = 30
+creature_type = "Undead"
+ability_adjustments = { STR = 2, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 6
+racial_hit_die = 12
+damage_reduction = ["5/silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.16", reason = "Banedead natural armor" } } }, source = { source = "Monsters of Faerun, p.16", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Withered Claw (1d4 + 1d6 Dexterity Damage, Su) & Bite (1d6)" }, source = { source = "Monsters of Faerun, p.16", reason = "Banedead special attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Turn Resistance +2 & Undead Traits" }, source = { source = "Monsters of Faerun, p.16", reason = "Banedead traits" } },
+]
+summary = "CR 3. Always LE. Medium Undead; Walk 30 ft.; Darkvision 60 ft.; +6 NA; 6d12 RHD, LA —; DR 5/silver, Turn Resistance +2. Fanatical undead worshipper of Bane/Xvim armed with a shriveled black claw that drains 1d6 Dexterity per hit (Su) and bite 1d6."
+page = 16
+
+[[races]]
+id = "Banelar"
+name = "Banelar"
+size = "H"
+speed_feet = 30
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 6, WIS = 6, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 7
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.18", reason = "Banelar scales" } } }, source = { source = "Monsters of Faerun, p.18", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Draconic|Orc" }, source = { source = "Monsters of Faerun, p.18", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Dual Spellcasting (6th-Level Cleric [Evil, Magic, Water] & 6th-Level Wizard; Free Action Tentacle Magic Item Use)" }, source = { source = "Monsters of Faerun, p.18", reason = "Banelar spellcasting" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Venomous Bite (1d3) & Tail Sting (2d4) (Poison Fort DC 18: 2d4 Con / 1d3 Hr Unconsciousness)" }, source = { source = "Monsters of Faerun, p.18", reason = "Banelar poison" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 30 ft., Water Breathing, Fast Healing 2, Immunity to Acid & Poison, +3 Save vs. Petrification" }, source = { source = "Monsters of Faerun, p.18", reason = "Banelar qualities" } },
+]
+summary = "CR 6. Usually LE. Huge Magical Beast; Walk 30 ft., Swim 30 ft.; Space/Reach 15 ft./15 ft.; Darkvision 60 ft., Low-Light; +5 NA; 7d10 RHD, LA —. Naga-like agent of Bane/Cyric casting spells as both a 6th-level Cleric and 6th-level Wizard while facial tentacles activate wands/rings; sting 2d4+8 & bite 1d3+4 + poison (Fort DC 18); Fast Healing 2, immune to acid/poison."
+page = 18
+
+[[races]]
+id = "Deep Bat (Bonebat)"
+name = "Deep Bat, Bonebat"
+size = "M"
+speed_feet = 10
+creature_type = "Undead"
+ability_adjustments = { STR = 2, DEX = 2, INT = -4, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "See Invisibility (60 ft.)"]
+playability = "non_playable"
+racial_hd = 4
+racial_hit_die = 12
+damage_reduction = ["5/bludgeoning"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.19", reason = "Bonebat skeletal frame" } } }, source = { source = "Monsters of Faerun, p.19", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (Average) & Paralyzing Bite (1d6+1 + Paralysis 1d6+2 Min, Fort DC 14)" }, source = { source = "Monsters of Faerun, p.19", reason = "Bonebat attack" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Immunity to Cold, Continuous See Invisibility (60 ft.) & Undead Traits" }, source = { source = "Monsters of Faerun, p.19", reason = "Bonebat qualities" } },
+]
+summary = "CR 2. Always NE. Medium Undead; Walk 10 ft., Fly 50 ft. (average); Darkvision 60 ft., See Invisibility 60 ft.; +2 NA; 4d12 RHD, LA —; DR 5/bludgeoning. Skeletal Underdark bat sentinel with paralyzing bite 1d6+1 (Fort DC 14, 1d6+2 min) and cold immunity."
+page = 19
+
+[[races]]
+id = "Deep Bat (Night Hunter)"
+name = "Deep Bat, Night Hunter"
+size = "M"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { DEX = 6, CON = 2 }
+vision = ["Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 2
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (Perfect), Bite (1d6), 2 Wing Claws (1d4), Spade Tail Slash (1d6) & Frightful Presence (30 ft., Will DC 12)" }, source = { source = "Monsters of Faerun, p.19", reason = "Night Hunter traits" } },
+]
+summary = "CR 1. Usually NE. Medium Magical Beast; Walk 10 ft., Fly 50 ft. (perfect); Darkvision 120 ft., Low-Light; 2d10 RHD, LA —. Razor-tailed Underdark pack bat with bite 1d6, 2 claws 1d4, tail slash 1d6, and swooping Frightful Presence (30 ft., Will DC 12)."
+page = 19
+
+[[races]]
+id = "Deep Bat (Sinister)"
+name = "Deep Bat, Sinister"
+size = "L"
+speed_feet = 10
+creature_type = "Magical Beast"
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = 2, WIS = 4, CHA = 2 }
+vision = ["Darkvision (120 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 5
+racial_hit_die = 10
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.19", reason = "Sinister hide" } } }, source = { source = "Monsters of Faerun, p.19", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Deflection", source = { source = "Monsters of Faerun, p.19", reason = "Missile Deflection aura" } } }, source = { source = "Monsters of Faerun, p.19", reason = "Deflection AC" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 50 ft. (Perfect), Hold Monster (Sp, 1/day, Will DC 15) & Missile Deflection (Su: +4 Deflection AC, Repels Ranged Weapons & Magic Missile)" }, source = { source = "Monsters of Faerun, p.19", reason = "Sinister traits" } },
+]
+summary = "CR 3. Usually N. Large Magical Beast; Walk 10 ft., Fly 50 ft. (perfect); Space/Reach 10 ft./5 ft.; Darkvision 120 ft., Low-Light; +3 NA, +4 deflection AC; 5d10 RHD, LA —. Intelligent manta-shaped cave bat with bite 1d6+6, hold monster 1/day (CL 5th), and supernatural Missile Deflection."
+page = 19
+
+[[races]]
+id = "Beast of Malar"
+name = "Beast of Malar"
+size = "M"
+speed_feet = 60
+creature_type = "Magical Beast"
+subtypes = ["Shapechanger"]
+ability_adjustments = { STR = 4, DEX = 12, CON = 10, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 10
+damage_reduction = ["10/magic and silver"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.20", reason = "Beast of Malar hide" } } }, source = { source = "Monsters of Faerun, p.20", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Listen,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.20", reason = "Predator senses" } } }, source = { source = "Monsters of Faerun, p.20", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Tri-Form Shapechanger (Su: Hunting Panther [Speed 60 ft., Pounce/Rake], Claw Slayer [Str 30, +11 NA, 4 Claws 1d6+10 & Bite 2d6+5], Bat Form [Fly 30 ft., Flyby Attack])" }, source = { source = "Monsters of Faerun, p.20", reason = "Beast of Malar forms" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Regeneration 6 (Bypassed by Divine Spells & Blessed Weapons), Immunity to Fear, Scent" }, source = { source = "Monsters of Faerun, p.20", reason = "Beast of Malar qualities" } },
+]
+summary = "CR 11. Always CE. Medium Magical Beast (Shapechanger); Darkvision 60 ft., Low-Light, Scent; 9d10 RHD, LA —; DR 10/magic and silver, Regeneration 6 (divine spells/blessed weapons), Immunity to Fear. Savage sacred predator of Malar shifting freely among Hunting Panther (60 ft., Pounce, Improved Grab, Rake), Claw Slayer (20 ft./climb 20 ft., Str +20, +11 NA, 4 claws 1d6+10 & bite 2d6+5), and Bat Form (fly 30 ft., Flyby Attack)."
+page = 20
+
+[[races]]
+id = "Beholderkin (Death Kiss)"
+name = "Beholderkin, Death Kiss"
+size = "L"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = 6, DEX = 4, CON = 6, WIS = 2, CHA = 4 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 12
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.23", reason = "Death Kiss hide" } } }, source = { source = "Monsters of Faerun, p.23", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "10 Hooked Tentacles (1d4+3), Improved Grab & Blood Drain (Fort DC 18: 1d3 Con Drain + 1d6 Temp/Healed HP)" }, source = { source = "Monsters of Faerun, p.23", reason = "Death Kiss attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 30 ft. (Good, Ex), Electric Aura (1d10 Shock Backlash, Ref DC 15), Death Shiver (2d10 Burst) & Immunity to Electricity" }, source = { source = "Monsters of Faerun, p.23", reason = "Death Kiss qualities" } },
+]
+summary = "CR 11. Usually NE. Large Aberration; Walk 5 ft., Fly 30 ft. (good); Space/Reach 10 ft./10 ft.; Darkvision 60 ft., All-Around Vision; +5 NA; 12d8 RHD, LA —. Vampiric beholderkin ('eye of terror') replacing eye rays with 10 blood-sucking tentacles (1d4+3 + Improved Grab + Blood Drain), Electric Aura, Death Shiver, and electricity immunity."
+page = 23
+
+[[races]]
+id = "Beholderkin (Eyeball)"
+name = "Beholderkin, Eyeball"
+size = "D"
+speed_feet = 5
+creature_type = "Aberration"
+ability_adjustments = { STR = -4, DEX = 6, CON = -2, INT = -8 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 1
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.24", reason = "Eyeball hide" } } }, source = { source = "Monsters of Faerun, p.24", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.24", reason = "All-Around Vision" } } }, source = { source = "Monsters of Faerun, p.24", reason = "Racial Search bonus" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.24", reason = "All-Around Vision" } } }, source = { source = "Monsters of Faerun, p.24", reason = "Racial Spot bonus" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 40 ft. (Good, Ex), 4 Eye Rays (35 ft.: Cause Fear, Daze, Mage Hand, Ray of Frost) & Familiar Spellray" }, source = { source = "Monsters of Faerun, p.24", reason = "Eyeball traits" } },
+]
+summary = "CR 1/2. Usually NE. Diminutive Aberration; Walk 5 ft., Fly 40 ft. (good); Space/Reach 1 ft./0 ft.; Darkvision 60 ft., All-Around Vision; +1 NA; 1d8 RHD, LA —. Fist-sized four-stalked beholderkin firing 1 ray/round (cause fear, daze, mage hand, ray of frost); prized as a 3rd+-level evil wizard/sorcerer Improved Familiar granting Spellray ranged touch delivery."
+page = 24
+
+[[races]]
+id = "Beholderkin (Gouger)"
+name = "Beholderkin, Gouger"
+size = "L"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, DEX = 4, CON = 6, INT = -2, WIS = -2, CHA = 2 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 13, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.25", reason = "Gouger chitinous shell" } } }, source = { source = "Monsters of Faerun, p.25", reason = "Natural armor" } },
+  { phase = "race", action = { action = "modify", modifier = { target = "SKILL.Search,Spot", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "Racial", source = { source = "Monsters of Faerun, p.25", reason = "All-Around Vision" } } }, source = { source = "Monsters of Faerun, p.25", reason = "Racial skill bonus" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Beholder|Common|Undercommon" }, source = { source = "Monsters of Faerun, p.25", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Antimagic Cone (150 ft., Su), Barbed Tongue Eye Gouge (1d8+5, 15-ft. Reach, Disables Beholder Eyes Ref DC 18) & Bite (2d6+5)" }, source = { source = "Monsters of Faerun, p.25", reason = "Gouger attacks" } },
+]
+summary = "CR 11. Usually CE. Large Aberration; Walk 10 ft., Fly 40 ft. (good); Space/Reach 10 ft./5 ft. (15 ft. tongue); Darkvision 60 ft., All-Around Vision; +13 NA; 14d8 RHD, LA —. Phaerimm-bred beholder-hunter with 10 small eyes around a 150-ft. Antimagic Cone central eye, bite 2d6+5, and 10-ft. barbed tongue 1d8+5 with Eye Gouge."
+page = 25
+
+[[races]]
+id = "Bullywug"
+name = "Bullywug"
+size = "M"
+speed_feet = 20
+creature_type = "Humanoid"
+subtypes = ["Aquatic"]
+ability_adjustments = { STR = 2, CON = 6, INT = -4, WIS = -4, CHA = -4 }
+favored_class = "Barbarian"
+playable = true
+playability = "playable"
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.26", reason = "Bullywug rubbery hide" } } }, source = { source = "Monsters of Faerun, p.26", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Bullywug" }, source = { source = "Monsters of Faerun, p.26", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Swim 30 ft., Amphibious, Marsh Move (Ex: No Mud/Marsh Movement Penalty), Camouflage (+6 Hide in Marshes) & Chaotic Summoning" }, source = { source = "Monsters of Faerun, p.26", reason = "Bullywug racial traits" } },
+]
+summary = "CR 1/2 (1st-lvl Warrior). Usually CE. Medium Humanoid (Aquatic); Walk 20 ft., Swim 30 ft.; +3 NA; LA +1. Batrachian swamp raider with Amphibious, Marsh Move, +6 Hide in marshes (+8 Swim), and erratic Summoning (bullywug clerics have 50% chance for +1 summoned monster and 25% rampage chance). Favored Class: Barbarian."
+page = 26
+
+[[races]]
+id = "Choldrith"
+name = "Choldrith"
+size = "L"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 8, DEX = 6, CON = 6, INT = 4, WIS = 6, CHA = 4 }
+favored_class = "Cleric"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 7, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.28", reason = "Choldrith carapace" } } }, source = { source = "Monsters of Faerun, p.28", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Undercommon" }, source = { source = "Monsters of Faerun, p.28", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "4th-Level Cleric Spellcasting (Chaos, Evil, Protection), Poison Bite (2d4+4, Fort DC 15: 1d4 Con/1d4 Con), Web (Ex, 8/day) & SR 13" }, source = { source = "Monsters of Faerun, p.28", reason = "Choldrith traits" } },
+]
+summary = "CR 4. Always CE. Large Aberration; Walk 30 ft., Climb 20 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft.; +7 NA; 4d8 RHD + LA +5 (ECL 9); SR 13. Bloated arachnid priest-caste ruling chitine colonies: casts as 4th-level Cleric of Lolth, poison bite 2d4+6 (Fort DC 15), Web 8/day, bless and darkness 2/day. Favored Class: Cleric."
+page = 28
+
+[[races]]
+id = "Chosen One"
+name = "Chosen One"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { DEX = 2, INT = -4, WIS = 2 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.29", reason = "Chosen One toughened skin" } } }, source = { source = "Monsters of Faerun, p.29", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Venomous Claws (1d8 + Poison Fort DC 11: 1d4 Str / 1d4 Str) & Symbiotic Damage Link to Red Wizard Creator" }, source = { source = "Monsters of Faerun, p.29", reason = "Chosen One traits" } },
+]
+summary = "CR 2. Always CE. Medium Monstrous Humanoid; Walk 30 ft.; Darkvision 60 ft.; +2 NA; 3d8 RHD + LA +3 (ECL 6). Warped human bodyguard created by Red Wizards via create chosen one: 2 oversized venomous claws 1d8 (Fort DC 11, 1d4 Str/1d4 Str); creator takes 1 nonlethal damage per hit dealt to the Chosen One."
+page = 29
+
+[[races]]
+id = "Cloaker Lord"
+name = "Cloaker Lord"
+size = "H"
+speed_feet = 10
+creature_type = "Aberration"
+ability_adjustments = { STR = 16, DEX = 2, CON = 10, INT = 8, WIS = 6, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 9
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 8, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.29", reason = "Cloaker Lord hide" } } }, source = { source = "Monsters of Faerun, p.29", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Undercommon" }, source = { source = "Monsters of Faerun, p.29", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "9th-Level Illusionist (Shadow) Spellcasting, Moan (DC 16), Engulf (Large or Smaller), Shadow Shift & Shadow Plane Shift; SR 18" }, source = { source = "Monsters of Faerun, p.29", reason = "Cloaker Lord traits" } },
+]
+summary = "CR 7. Usually CN/CE. Huge Aberration; Walk 10 ft., Fly 50 ft. (average); Space/Reach 15 ft./10 ft.; Darkvision 60 ft.; +8 NA; 9d8 RHD, LA —; SR 18. Giant ruler of cloaker conclaves casting as a 9th-level Wizard (Illusion/Shadow specialist): tail slap 2d6+8 & bite 2d4+4, Engulf, Moan (Unnerve/Fear/Nausea/Stupor, DC 16), Shadow Shift, and Plane Shift (Shadow)."
+page = 29
+
+[[races]]
+id = "Demon (Yochlol)"
+name = "Demon, Yochlol"
+size = "M"
+speed_feet = 30
+creature_type = "Outsider"
+subtypes = ["Chaotic", "Evil", "Extraplanar", "Shapechanger"]
+ability_adjustments = { STR = 8, DEX = 4, CON = 2, INT = 4, WIS = 4, CHA = 6 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 6
+racial_hit_die = 8
+level_adjustment = 6
+damage_reduction = ["10/cold iron or good"]
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 4, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.34", reason = "Yochlol natural armor" } } }, source = { source = "Monsters of Faerun, p.34", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Abyssal|Common|Elven|Undercommon" }, source = { source = "Monsters of Faerun, p.34", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fourfold Shapechange (Su: 8-Pseudopod Slime [8x 1d4+4], Female Drow/Humanoid, Monstrous Spider [Climb 20 ft., Poison Bite Fort DC 14], Stinking Cloud Gaseous Form)" }, source = { source = "Monsters of Faerun, p.34", reason = "Yochlol forms" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "SLAs (At Will: Charm Person, Darkness, Desecrate, Detect Good, Detect Thoughts, Dominate Person, Spider Climb, Stone Shape, Teleport, Web), Psionics/Mind Blank, Immunity to Electricity & Poison, Acid/Cold/Fire Resistance 10, Telepathy 100 ft., SR 17" }, source = { source = "Monsters of Faerun, p.34", reason = "Yochlol traits" } },
+]
+summary = "CR 5. Always CE. Medium Outsider (Chaotic, Evil, Extraplanar, Shapechanger); Walk 30 ft.; Darkvision 60 ft.; +4 NA; 6d8 RHD + LA +6 (ECL 12); DR 10/cold iron or good, SR 17. Handmaiden of Lolth shifting at will between 8-pseudopod ooze pillar, female drow, giant spider (poison bite), and stinking cloud gas; at-will SLAs (dominate person, spider climb, stone shape, teleport, web) and Telepathy 100 ft."
+page = 34
+
+[[races]]
+id = "Doomsphere"
+name = "Doomsphere"
+size = "L"
+speed_feet = 0
+creature_type = "Undead"
+subtypes = ["Incorporeal"]
+ability_adjustments = { DEX = 4, INT = 6, WIS = 4, CHA = 8 }
+vision = ["Darkvision (60 ft.)", "All-Around Vision"]
+playability = "non_playable"
+racial_hd = 11
+racial_hit_die = 12
+effects = [
+  { phase = "race", action = { action = "grant_special_ability", name = "Fly 20 ft. (Good), Incorporeal Deflection (+Cha AC), Antimagic Cone (150 ft.) & Spectral Eye Rays (Chill Ray 2d6 + Energy Drain, Fear, Slow, Telekinesis)" }, source = { source = "Monsters of Faerun, p.88", reason = "Doomsphere attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Chilling Bite (1d6 Cold + 1d4 Str Drain), Rejuvenation, Turn Resistance +4 & Immunity to Cold and Electricity" }, source = { source = "Monsters of Faerun, p.88", reason = "Doomsphere qualities" } },
+]
+summary = "CR 13. Always LE/NE/CE. Large Undead (Incorporeal); Fly 20 ft. (good); Space/Reach 10 ft./5 ft.; Darkvision 60 ft., All-Around Vision; 11d12 RHD, LA —; Turn Resistance +4. Ghostly beholder destroyed in an arcane catastrophe, retaining its 150-ft. Antimagic Cone alongside spectral Chill/Energy-Drain, Fear, Slow, and Telekinesis eye rays and Rejuvenation."
+page = 88
+
+[[races]]
+id = "Firenewt"
+name = "Firenewt"
+size = "M"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+subtypes = ["Fire", "Reptilian"]
+ability_adjustments = { DEX = 2, CON = 2, INT = -4, CHA = -2 }
+favored_class = "Barbarian"
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 2
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Draconic" }, source = { source = "Monsters of Faerun, p.49", reason = "Automatic language" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Breathe Fire (Su: 1/10 min 5-ft. Line, 1d6 Fire, Ref DC 12 Half), Immunity to Fire & Vulnerability to Cold" }, source = { source = "Monsters of Faerun, p.49", reason = "Firenewt traits" } },
+]
+summary = "CR 1. Usually NE. Medium Monstrous Humanoid (Fire, Reptilian); Walk 30 ft.; Darkvision 60 ft.; 2d8 RHD + LA +3 (ECL 5); Immunity to Fire, Vulnerability to Cold. Volcanic lizard-folk cavalry riding giant striders, armed with chainmail, longsword, and a 5-ft. fire breath weapon (1d6 fire, Ref DC 12 half). Favored Class: Barbarian."
+page = 49
+
+[[races]]
+id = "Giant (Fog)"
+name = "Fog Giant"
+size = "H"
+speed_feet = 40
+creature_type = "Giant"
+subtypes = ["Air"]
+ability_adjustments = { STR = 18, CON = 10, INT = 2, WIS = 4 }
+vision = ["Low-Light"]
+playability = "non_playable"
+racial_hd = 14
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 11, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.50", reason = "Fog Giant natural armor" } } }, source = { source = "Monsters of Faerun, p.50", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Giant" }, source = { source = "Monsters of Faerun, p.50", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Rock Throwing (2d6+14, 140-ft. Incr.), Rock Catching, Scent, Fog Camouflage (+12/+15 Hide in Fog) & Fog Cloud/Obscuring Mist SLAs" }, source = { source = "Monsters of Faerun, p.50", reason = "Fog Giant traits" } },
+]
+summary = "CR 8. Usually N/NE. Huge Giant (Air); Walk 40 ft.; Space/Reach 15 ft./15 ft.; Low-Light, Scent; +11 NA; 14d8 RHD, LA —. Stealthy coastal/marsh cousin of cloud giants wielding a Huge greatclub (4d6+21) and thrown boulders (2d6+14) from bank-shrouding fog."
+page = 50
+
+[[races]]
+id = "Giant (Phaerlin)"
+name = "Phaerlin Giant"
+size = "H"
+speed_feet = 30
+creature_type = "Giant"
+subtypes = ["Earth"]
+ability_adjustments = { STR = 10, DEX = -2, CON = 8, INT = -4, WIS = -2, CHA = -4 }
+vision = ["Darkvision (90 ft.)", "Low-Light"]
+playable = true
+playability = "playable"
+racial_hd = 8
+racial_hit_die = 8
+level_adjustment = 5
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 10, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.51", reason = "Phaerlin Giant stony hide" } } }, source = { source = "Monsters of Faerun, p.51", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Giant|Undercommon" }, source = { source = "Monsters of Faerun, p.51", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "2 Claws (2d4+5) & Bite (1d8+2), Frightful Presence (30 ft., Will DC 13), Scent & SR 14" }, source = { source = "Monsters of Faerun, p.51", reason = "Phaerlin Giant traits" } },
+]
+summary = "CR 3. Usually CE. Huge Giant (Earth); Walk 30 ft.; Space/Reach 15 ft./15 ft.; Darkvision 90 ft., Low-Light, Scent; +10 NA; 8d8 RHD + LA +5 (ECL 13); SR 14. Hunched, degenerative Underdark stone-giant offshoot of the Phaerimm wars with 2 claws 2d4+5, bite 1d8+2, and Frightful Presence (DC 13)."
+page = 51
+
+[[races]]
+id = "Giant Strider"
+name = "Giant Strider"
+size = "L"
+speed_feet = 50
+creature_type = "Magical Beast"
+subtypes = ["Fire"]
+ability_adjustments = { STR = 8, DEX = 2, CON = 6, INT = -6, WIS = 2, CHA = -2 }
+vision = ["Darkvision (60 ft.)", "Low-Light"]
+playability = "cohort_only"
+racial_hd = 2
+racial_hit_die = 10
+level_adjustment = 2
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.51", reason = "Giant Strider scales" } } }, source = { source = "Monsters of Faerun, p.51", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fireball Spit (Su: 2/hour 60-ft. Range, 10-ft. Burst, 2d6 Fire, Ref DC 14), Bite (1d8+4) & Kick (1d8+2)" }, source = { source = "Monsters of Faerun, p.51", reason = "Giant Strider attacks" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Fire Healing (Ex: Immune to Fire; Intense Flame Heals), +2 Racial Save vs. Spells & Vulnerability to Cold" }, source = { source = "Monsters of Faerun, p.51", reason = "Giant Strider qualities" } },
+]
+summary = "CR 1. Always N. Large Magical Beast (Fire); Walk 50 ft.; Space/Reach 10 ft./5 ft.; Darkvision 60 ft., Low-Light; +6 NA; 2d10 RHD + LA +2 (cohort). Flightless volcanic biped mount of firenewts: bite 1d8+4 & kick 1d8+2, spits 10-ft. fireballs 2/hour, healed by fire, +2 saves vs. magic, cold vulnerability."
+page = 51
+
+[[races]]
+id = "Gibberling"
+name = "Gibberling"
+size = "S"
+speed_feet = 30
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { INT = -6, WIS = -4, CHA = -6 }
+vision = ["Darkvision (60 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 1
+racial_hit_die = 8
+level_adjustment = 1
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.52", reason = "Gibberling natural armor" } } }, source = { source = "Monsters of Faerun, p.52", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Gibber (Ex: <2 HD Shaken Will DC 10; -2 Concentration), Bunching (Up to 3 per 5-ft. Square), Teamwork (+2 Grapple/Ally) & Fire/Sunlight Aversion" }, source = { source = "Monsters of Faerun, p.52", reason = "Gibberling traits" } },
+]
+summary = "CR 1/3. Always CN. Small Monstrous Humanoid; Walk 30 ft.; Darkvision 60 ft.; +1 NA; 1d8 RHD + LA +1 (ECL 2). Shrieking nocturnal horde creature fighting with short swords/bite (1d3): Gibber (shakes <2 HD, -2 Concentration), Bunching (3 per 5-ft. space), Teamwork, and fear/penalty in fire or bright sunlight."
+page = 52
+
+[[races]]
+id = "Green Warder"
+name = "Green Warder"
+size = "M"
+speed_feet = 20
+creature_type = "Plant"
+ability_adjustments = { STR = 4, CON = 4, INT = 4, WIS = 6 }
+vision = ["Low-Light"]
+playable = true
+playability = "playable"
+racial_hd = 4
+racial_hit_die = 8
+level_adjustment = 4
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 6, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.56", reason = "Green Warder bark skin" } } }, source = { source = "Monsters of Faerun, p.56", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Elven|Sylvan" }, source = { source = "Monsters of Faerun, p.56", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Pollen SLAs (Sleep Every 3 Rds, Confusion Every 6 Rds, Alarm 2/day), 2 Claws (1d4+2), +12 Hide in Forests & Plant Traits" }, source = { source = "Monsters of Faerun, p.56", reason = "Green Warder traits" } },
+]
+summary = "CR 4. Usually NG/LN. Medium Plant; Walk 20 ft.; Low-Light; +6 NA; 4d8 RHD + LA +4 (ECL 8). Intelligent leafy guardian of ancient elven forests (Cormanthor/High Forest) releasing sleep and confusion pollen clouds, alarm 2/day, +12 Hide in forests, and full Plant immunities."
+page = 56
+
+[[races]]
+id = "Groundling"
+name = "Groundling"
+size = "M"
+speed_feet = 20
+creature_type = "Monstrous Humanoid"
+ability_adjustments = { STR = 2, DEX = 2, CON = 4, INT = -4, WIS = 2, CHA = -4 }
+vision = ["Darkvision (60 ft.)", "Tremorsense (30 ft.)"]
+playable = true
+playability = "playable"
+racial_hd = 3
+racial_hit_die = 8
+level_adjustment = 3
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 5, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.57", reason = "Groundling hide" } } }, source = { source = "Monsters of Faerun, p.57", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_tag", tag = "LANG|Common|Dwarven" }, source = { source = "Monsters of Faerun, p.57", reason = "Automatic languages" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "Burrow 30 ft., 2 Claws (1d4+1) & Bite (1d8) with Improved Grab, +2 Racial Save vs. Spells and Poison" }, source = { source = "Monsters of Faerun, p.57", reason = "Groundling traits" } },
+]
+summary = "CR 2. Always LE. Medium Monstrous Humanoid; Walk 20 ft., Burrow 30 ft.; Darkvision 60 ft., Tremorsense 30 ft.; +5 NA; 3d8 RHD + LA +3 (ECL 6). Badger-warped Zhentarim subterranean assassin dragging prey underground with Improved Grab, 2 claws 1d4+1 & bite 1d8, and +2 saves vs. spells and poison."
+page = 57
+
+[[races]]
+id = "Gulguthydra"
+name = "Gulguthydra"
+size = "H"
+speed_feet = 30
+creature_type = "Aberration"
+ability_adjustments = { STR = 10, CON = 14, INT = -4, WIS = -2, CHA = 4 }
+vision = ["Darkvision (60 ft.)"]
+playability = "non_playable"
+racial_hd = 15
+racial_hit_die = 8
+effects = [
+  { phase = "race", action = { action = "modify", modifier = { target = "COMBAT.AC", operation = "add", value = { numerator = 15, denominator = 1 }, bonus_type = "NaturalArmor", source = { source = "Monsters of Faerun, p.58", reason = "Gulguthydra hide" } } }, source = { source = "Monsters of Faerun, p.58", reason = "Natural armor" } },
+  { phase = "race", action = { action = "grant_special_ability", name = "6 Hydra Bites (2d8+5), 2 Otyugh Tentacles (1d6+2) with Improved Grab & Nauseating Stench (80 ft., <=8 HD Fort DC 24 Nauseated 1d10 Rds)" }, source = { source = "Monsters of Faerun, p.58", reason = "Gulguthydra traits" } },
+]
+summary = "CR 12. Usually N/CE. Huge Aberration; Walk 30 ft., Swim 30 ft.; Space/Reach 15 ft./15 ft.; Darkvision 60 ft.; +15 NA; 15d8 RHD, LA —. Putrid six-headed otyugh-hydra hybrid lurking in swamp and sewer offal: 6 bites 2d8+5 & 2 tentacles 1d6+2 (Improved Grab), plus an 80-ft. Nauseating Stench (Fort DC 24)."
+page = 58

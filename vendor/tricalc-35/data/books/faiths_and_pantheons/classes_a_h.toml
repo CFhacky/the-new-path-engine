@@ -1,0 +1,614 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Faiths and Pantheons — Chapter 4: Champions of Faith (Prestige Classes A–H)
+#   - 9 Faiths and Pantheons-Exclusive Prestige Classes (pp. 182–198):
+#     Arachne, Auspician, Doomguide, Dreadmaster, Elemental Archon,
+#     Forest Master, Goldeye, Heartwarder, Horned Harbinger
+#
+# Cross-Book Canonical Deduplication Notes:
+#   - Dweomerkeeper (F&P p. 189) was updated to D&D 3.5e in the Complete Divine
+#     Web Enhancement and is canonically authored in `complete_divine`.
+#   - 3.0e skill names are adapted per the official D&D 3.5e Update Booklet
+#     (Intuit Direction & Wilderness Lore -> Survival; Innuendo -> Bluff;
+#     Alchemy -> Craft (Alchemy); Animal Empathy and Scry removed).
+# ==============================================================================
+
+[[classes]]
+id = "Arachne"
+name = "Arachne"
+zh_name = "蛛后祭司"
+description = "10-level Chaotic Evil female priestess of Lolth who has survived the Test of Lolth, advancing divine spellcasting at all 10 levels while gaining a Hairy Spider Familiar, Spider Affinity, Spidereyes, Webspinner, a Giant Spider Mount, Dominate Male Drow, Zin-Carla creation, and Outsider Transcendence with Yochlol Form."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Handle Animal",
+  "Heal",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Religion)",
+  "Ride",
+  "Spellcraft",
+]
+page = 182
+requirements = [
+  { alignment = { allowed = ["CE"] } },
+  { skill_ranks = { specs = [
+    { name = "Handle Animal", is_type = false, min_ranks = 3 },
+    { name = "Knowledge (Arcana)", is_type = false, min_ranks = 4 },
+    { name = "Speak Language", is_type = false, min_ranks = 1 },
+    { name = "Spellcraft", is_type = false, min_ranks = 4 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Still Spell" },
+  ], excluded = [], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Survivor (Faerun)" },
+    { kind = "name", value = "Survivor" },
+  ], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Exotic Weapon Proficiency" },
+    { kind = "name", value = "Weapon Finesse" },
+  ], excluded = [], min_count = 1 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires female aranea, choldrith, deep dragon, drow, half-drow, or draegloth, patron Lolth, Spider domain, Abyssal language, and passing the Test of Lolth)." },
+  { level = 1, name = "Familiar, Spider Affinity & +1 Divine Spellcasting", summary = "Summon a hairy spider familiar using highest divine caster level; gain +4 sacred/profane bonus on Handle Animal/diplomatic checks with spiders and immunity to spider venom; +1 level of existing divine spellcasting class." },
+  { level = 2, name = "Spidereyes & +1 Divine Spellcasting", summary = "Su: Sprout four tiny spider eyes granting +4 racial Spot bonus, all-around vision (cannot be flanked), and Darkvision +30 ft.; +1 divine spellcasting." },
+  { level = 3, name = "Webspinner & +1 Divine Spellcasting", summary = "Sp: Cast web 3/day at highest divine caster level; +1 divine spellcasting." },
+  { level = 4, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 5, name = "Spider Mount & +1 Divine Spellcasting", summary = "Call a loyal Large monstrous spider (or sword spider) mount that gains bonus HD, natural armor, Strength, and empathic link like a Paladin's special mount; +1 divine spellcasting." },
+  { level = 6, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 7, name = "Dominate Male Drow & +1 Divine Spellcasting", summary = "Sp: 1/day use dominate person (CL = divine CL) targeting any male drow; +1 divine spellcasting." },
+  { level = 8, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 9, name = "Zin-Carla & +1 Divine Spellcasting", summary = "Ritually animate one deceased drow corpse at a time as a Zin-Carla spirit-wraith (see Zin-Carla template) with Lolth's sanction; +1 divine spellcasting." },
+  { level = 10, name = "Transcendence, Yochlol Form & +1 Divine Spellcasting", summary = "Creature type becomes Outsider (Chaotic, Evil); 1/day assume the form of a yochlol (handmaiden of Lolth) for up to 1 hour (Su); +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Auspician"
+name = "Auspician"
+zh_name = "司运祭司"
+description = "10-level Chaotic priest of Tymora and fortune who survived drinking Tyche's blood, advancing spellcasting at all 10 levels while wielding the Fate domain, Lucky Blow (+20/+25/+30), Tyche's Curse, Fickle Finger of Fate, Luck Infusion, Mark of Fortune, and Luck of the Gods."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Concentration",
+  "Disable Device",
+  "Escape Artist",
+  "Listen",
+  "Search",
+  "Sense Motive",
+  "Spellcraft",
+  "Spot",
+  "Swim",
+  "Tumble",
+]
+page = 184
+requirements = [
+  { alignment = { allowed = ["CG", "CN", "CE"] } },
+  { base_save = { save = "Fortitude", min = 5 } },
+  { base_save = { save = "Reflex", min = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Great Fortitude" },
+    { kind = "name", value = "Iron Will" },
+    { kind = "name", value = "Lightning Reflexes" },
+  ], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 1 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires Luck domain and surviving ingestion of Tyche's blood poison [Fort DC 22])." },
+  { level = 1, name = "Fate Domain, Lucky Blow (+20) & +1 Spellcasting", summary = "Gain the Fate domain and its uncanny dodge granted power; 1/day free action add +20 luck bonus to one attack roll (+25 at 5th, +30 at 9th, Su); +1 level of existing spellcasting class." },
+  { level = 2, name = "Tyche's Curse 1/day & +1 Spellcasting", summary = "Su: 1/day (2/day at 6th) curse a visible foe within 60 ft. (Will DC 10 + class lvl + Cha mod negates) with -2 luck penalty on attacks, saves, ability checks, and skill checks for 1 min/level; +1 spellcasting." },
+  { level = 3, name = "Fickle Finger of Fate & +1 Spellcasting", summary = "Su: 1/day force any creature within 30 ft. to reroll a d20 roll just made and take the new result (Will DC 10 + class lvl + Cha mod negates if unwilling); +1 spellcasting." },
+  { level = 4, name = "Luck Infusion & +1 Spellcasting", summary = "Su: 1/day grant yourself +2 luck bonus to AC, saves, and skill checks for 10 min/class level (becomes continuous at 8th level); +1 spellcasting." },
+  { level = 5, name = "Lucky Blow (+25) & +1 Spellcasting", summary = "Lucky Blow attack bonus increases to +25; +1 spellcasting." },
+  { level = 6, name = "Tyche's Curse 2/day & +1 Spellcasting", summary = "Use Tyche's Curse 2/day; +1 spellcasting." },
+  { level = 7, name = "Mark of Fortune & +1 Spellcasting", summary = "Su: 1/day transfer your Luck Infusion (+2 luck AC, saves, skill checks) onto a touched ally for 10 min/class level; +1 spellcasting." },
+  { level = 8, name = "Permanent Infusion & +1 Spellcasting", summary = "Su: Luck Infusion (+2 luck bonus to AC, saving throws, and skill checks) becomes continuously active on you (suspended while lent via Mark of Fortune); +1 spellcasting." },
+  { level = 9, name = "Lucky Blow (+30) & +1 Spellcasting", summary = "Lucky Blow attack bonus increases to +30; +1 spellcasting." },
+  { level = 10, name = "Luck of the Gods & +1 Spellcasting", summary = "Su: Gain a second daily use of the Luck domain's good fortune reroll, and 1/day negate a fatal blow or failed save by retroactively treating the d20 as a natural 20; +1 spellcasting." },
+]
+
+[[classes]]
+id = "Doomguide"
+name = "Doomguide"
+zh_name = "冥途引者"
+description = "10-level Lawful Neutral funerary knight-priest of Kelemvor advancing divine spellcasting and Turn Undead at all 10 levels while wielding Rite of the Passing, Bond of Fatal Touch (ghost touch, undead bane, disruption), Ethereal Purge, turning bonus feats, and Kelemvor's Grace."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Heal",
+  "Knowledge (Arcana)",
+  "Knowledge (Nature)",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 186
+requirements = [
+  { alignment = { allowed = ["LN"] } },
+  { base_save = { save = "Will", min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Diplomacy", is_type = false, min_ranks = 5 },
+    { name = "Knowledge (The Planes)", is_type = false, min_ranks = 5 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Extra Turning" },
+    { kind = "name", value = "Great Fortitude" },
+  ], excluded = [], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+feat_pools = [
+  { id = "doomguide_bonus_feat", name = "Doomguide Bonus Feat", levels = [3, 6, 10], allowed_types = [], allowed_feats = ["Divine Vengeance", "Empower Turning", "Extra Turning", "Heighten Turning", "Quicken Turning"] },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Kelemvor, proficiency with bastard sword, ability to cast speak with dead, and having helped destroy a 5+ HD undead)." },
+  { level = 1, name = "Kelemvor's Boon, Rite of the Passing & +1 Divine Spellcasting", summary = "Class levels stack with Cleric for Turn Undead; 1-minute rite on a corpse permanently prevents it from rising as undead short of deity intervention (Su); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Converse with Dead & +1 Divine Spellcasting", summary = "Su: Speak with dead allows 1 question per caster level instead of 1 per 2 caster levels; +1 divine spellcasting." },
+  { level = 3, name = "Bonus Feat (3rd) & +1 Divine Spellcasting", summary = "Select a bonus feat from the Doomguide turning feat list; +1 divine spellcasting." },
+  { level = 4, name = "Save Bonus +1 & +1 Divine Spellcasting", summary = "Ex: +1 resistance bonus on saving throws against spells and abilities of undead (+2 at 8th); +1 divine spellcasting." },
+  { level = 5, name = "Bond of Fatal Touch (Ghost Touch) & +1 Divine Spellcasting", summary = "Su: Any bastard sword (or melee weapon) wielded by the Doomguide gains the ghost touch property; +1 divine spellcasting." },
+  { level = 6, name = "Bonus Feat (6th) & +1 Divine Spellcasting", summary = "Select a second bonus feat from the Doomguide turning feat list; +1 divine spellcasting." },
+  { level = 7, name = "Bond of Fatal Touch (Undead Bane) & +1 Divine Spellcasting", summary = "Su: Wielded bastard sword/melee weapon gains undead bane in addition to ghost touch; +1 divine spellcasting." },
+  { level = 8, name = "Ethereal Purge, Save Bonus +2 & +1 Divine Spellcasting", summary = "Sp: 1/day force ethereal creatures within 5 ft./class level onto the Material Plane for 1 min/level (Will negates); save bonus vs. undead rises to +2; +1 divine spellcasting." },
+  { level = 9, name = "Bond of Fatal Touch (Disruption) & +1 Divine Spellcasting", summary = "Su: Wielded melee weapon also gains the disruption property (even on slashing/piercing weapons); +1 divine spellcasting." },
+  { level = 10, name = "Kelemvor's Grace, Bonus Feat (10th) & +1 Divine Spellcasting", summary = "Su: Complete immunity to death effects and energy drain, and allies within 10 ft. gain +4 sacred save bonus against both; third Doomguide bonus feat; +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Dreadmaster"
+name = "Dreadmaster"
+zh_name = "怖主祭司"
+description = "10-level Lawful Evil high prelate of Bane advancing divine spellcasting at all 10 levels while radiating an expanding Dominating Aura, crafting scepters and rods via Rodcraft, and commanding fanatically loyal minions and fiendish Special Cohorts."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Arcana)",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+  "Knowledge (Religion)",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 188
+requirements = [
+  { alignment = { allowed = ["LE"] } },
+  { total_bab = { min = 4 } },
+  { skill_ranks = { specs = [
+    { name = "Intimidate", is_type = false, min_ranks = 5 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Leadership" },
+    { kind = "name", value = "Skill Focus" },
+    { kind = "name", value = "Spell Focus" },
+  ], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Bane, Skill Focus [Intimidate], Spell Focus [Enchantment], Hatred or Tyranny domain if Cleric, and a 6th-level cohort)." },
+  { level = 1, name = "Dominating Aura (20 ft.) & +1 Divine Spellcasting", summary = "Su: Immune to all fear; enemies within 20 ft. take a -4 morale penalty on saves vs. fear (expands by +10 ft. every odd level to 60 ft. at 9th); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Insidious Insight & +1 Divine Spellcasting", summary = "Ex: +2 competence/circumstance bonus on Gather Information and Sense Motive checks; +1 divine spellcasting." },
+  { level = 3, name = "Dominating Aura (30 ft.) & +1 Divine Spellcasting", summary = "Dominating Aura radius increases to 30 ft.; +1 divine spellcasting." },
+  { level = 4, name = "Rodcraft & +1 Divine Spellcasting", summary = "Craft magic rods, scepters, and staves as if possessing Craft Rod and Craft Staff (meeting normal spell, gp, and XP prerequisites); +1 divine spellcasting." },
+  { level = 5, name = "Dominating Aura (40 ft.) & +1 Divine Spellcasting", summary = "Dominating Aura radius increases to 40 ft.; +1 divine spellcasting." },
+  { level = 6, name = "Enhanced Leadership +2 & +1 Divine Spellcasting", summary = "+2 bonus to Leadership score (+4 at 8th, +6 at 10th) and ignore the -2 Leadership penalty for causing one cohort's death; +1 divine spellcasting." },
+  { level = 7, name = "Dominating Aura (50 ft.) & +1 Divine Spellcasting", summary = "Dominating Aura radius increases to 50 ft.; +1 divine spellcasting." },
+  { level = 8, name = "Enhanced Leadership +4, Fanatical Loyalty, Special Cohort & +1 Divine Spellcasting", summary = "Leadership bonus +4; cohorts and followers obey suicidal/cruel orders without morale failure and waive saves/SR against your Enchantment spells; attract an additional Lawful Evil monstrous/fiendish cohort; +1 divine spellcasting." },
+  { level = 9, name = "Dominating Aura (60 ft.) & +1 Divine Spellcasting", summary = "Dominating Aura radius increases to 60 ft.; +1 divine spellcasting." },
+  { level = 10, name = "Enhanced Leadership +6, Second Special Cohort & +1 Divine Spellcasting", summary = "Leadership bonus rises to +6 (waiving cruelty penalties) and attract a second monstrous/fiendish Special Cohort; +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Elemental Archon"
+name = "Elemental Archon"
+zh_name = "元素执政官"
+description = "10-level divine champion of Akadi, Grumbar, Istishia, or Kossuth commanding a triad of Mephit Underlings, striking opposed-element foes with Power of Arrogance, gaining 30-point Elemental Resilience, advancing divine spellcasting (7/10), and achieving Elemental Transcendence."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Concentration",
+  "Handle Animal",
+  "Heal",
+  "Knowledge (Nature)",
+  "Knowledge (The Planes)",
+  "Spellcraft",
+  "Survival",
+  "Swim",
+]
+page = 190
+requirements = [
+  { alignment = { allowed = ["LN", "NG", "TN", "NE", "CN"] } },
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 },
+    { name = "Speak Language", is_type = false, min_ranks = 1 },
+  ], min_count = 2 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", action = { action = "define_variable", name = "MephitUnderlingLVL", expression = "ClassLevel_elemental_20archon" }, source = { source = "F&P p.190", reason = "Elemental Archon Mephit Underling scaling" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Akadi [Auran], Grumbar [Terran], Istishia [Aquan], or Kossuth [Ignan], and ability to cast protection from energy as a divine spell)." },
+  { level = 1, name = "Mephit Underlings & +1 Divine Spellcasting", summary = "Call a triad of three loyal mephit servitors matching your element (Air: air/dust/ice; Earth: earth/salt; Fire: fire/magma/steam; Water: water/ooze) that scale at 3rd, 6th, and 9th level; +1 level of existing divine spellcasting." },
+  { level = 2, name = "Power of Arrogance & +1 Divine Spellcasting", summary = "Su: +2 competence bonus on attack rolls and +2d6 bonus damage against creatures and clergy of the opposed element (Air vs. Earth, Fire vs. Water); +1 divine spellcasting." },
+  { level = 3, name = "Elemental Resilience 10", summary = "Ex: Gain energy resistance 10 matching your element (Air: electricity; Earth: acid; Fire: fire; Water: cold; rises to 20 at 6th and 30 at 9th)." },
+  { level = 4, name = "Elemental Affinity & +1 Divine Spellcasting", summary = "Ex: Cast spells with your chosen elemental descriptor ([Air], [Earth], [Fire], or [Water]) at +1 caster level (stacks with other bonuses); +1 divine spellcasting." },
+  { level = 5, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 6, name = "Elemental Resilience 20", summary = "Chosen elemental energy resistance increases to 20." },
+  { level = 7, name = "Elemental Expertise & +1 Divine Spellcasting", summary = "Ex: +1 circumstance bonus on attack and damage rolls in your element (both airborne for Air, both grounded for Earth, within 20 ft. of open flame for Fire, both touching water for Water); +1 divine spellcasting." },
+  { level = 8, name = "+1 Divine Spellcasting", summary = "Gain +1 level of existing divine spellcasting class." },
+  { level = 9, name = "Elemental Resilience 30", summary = "Chosen elemental energy resistance increases to 30." },
+  { level = 10, name = "Elemental Transcendence & +1 Divine Spellcasting", summary = "Type permanently becomes Elemental ([Air], [Earth], [Fire], or [Water]), gaining Darkvision 60 ft. and immunity to poison, sleep, paralysis, stunning, and critical hits/flanking; +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Forest Master"
+name = "Forest Master"
+zh_name = "森之主宰"
+description = "10-level primeval guardian of Silvanus advancing divine spellcasting (8/10) while wielding an elemental Great Mallet maul, rebuking plants, growing +7 barkskin natural armor, and transforming into a living Plant elder via Oakheart and Forest Might."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Climb",
+  "Concentration",
+  "Handle Animal",
+  "Heal",
+  "Jump",
+  "Knowledge (Nature)",
+  "Listen",
+  "Spellcraft",
+  "Spot",
+  "Survival",
+  "Swim",
+]
+page = 193
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 },
+    { name = "Survival", is_type = false, min_ranks = 13 },
+  ], min_count = 2 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Endurance" },
+    { kind = "name", value = "Power Attack" },
+    { kind = "name", value = "Skill Focus" },
+  ], excluded = [], min_count = 4 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 4 }], count = 1 } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Silvanus, Skill Focus [Survival], proficiency with the maul, ability to cast entangle, plant growth, and command/control plants, and peaceful contact with a treant)." },
+  { level = 1, name = "Nature Sense, Tree Brother & +1 Divine Spellcasting", summary = "Gain Druid Nature Sense (+2 Knowledge [Nature] and Survival); use tree shape 1/day (Sp, CL = divine CL); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Forest Dominion, Great Mallet (+2 Frost/Shock) & +1 Divine Spellcasting", summary = "Rebuke or command plant creatures (3 + Cha mod)/day (Su); any maul wielded functions as a +2 frost or +2 shock maul (chosen as a free action, Su); +1 divine spellcasting." },
+  { level = 3, name = "Natural Armor +3 & +1 Divine Spellcasting", summary = "Ex: Toughened barklike skin grants +3 natural armor bonus (+5 at 5th, +7 at 7th); +1 divine spellcasting." },
+  { level = 4, name = "Oak Strength", summary = "Ex: Gain +2 inherent/racial bonus to Strength and +4 stability bonus against bull rush and trip attempts while standing on earth." },
+  { level = 5, name = "Natural Armor +5, Spruce Growth & +1 Divine Spellcasting", summary = "Natural armor rises to +5; 1/day use righteous might (Sp, CL = class level, appearing treelike); +1 divine spellcasting." },
+  { level = 6, name = "Great Mallet (+2 Burst) & +1 Divine Spellcasting", summary = "Wielded maul upgrades to +2 icy burst or +2 shocking burst; +1 divine spellcasting." },
+  { level = 7, name = "Natural Armor +7, Oakheart & +1 Divine Spellcasting", summary = "Natural armor rises to +7, and creature type becomes Plant (immune to mind-affecting, poison, sleep, paralysis, polymorph, stunning, and critical hits); +1 divine spellcasting." },
+  { level = 8, name = "Deep Roots & Forest Longevity", summary = "1/day root into natural soil to gain fast healing 5 while immobilized (effective Dex 1, Su); take no physical aging penalties and double maximum age (Ex)." },
+  { level = 9, name = "Great Mallet (+3 Mighty Cleaving) & +1 Divine Spellcasting", summary = "Wielded maul upgrades to +3 icy/shocking burst mighty cleaving; +1 divine spellcasting." },
+  { level = 10, name = "Forest Might & +1 Divine Spellcasting", summary = "Ex: Gain an additional +2 Str and +2 Con, take half damage from piercing weapons, and gain fast healing 1 whenever standing on fertile earth; +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Goldeye"
+name = "Goldeye"
+zh_name = "金眸商祭"
+description = "10-level True Neutral merchant-priest of Waukeen advancing divine spellcasting at all 10 levels while mastering Trade Pidgin, at-will Detect Thoughts, Secret Cache, Dragon's Eye appraisal, Coinscry, Splendorous Attire, True Seeing, and Gate."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 4
+class_skills = [
+  "Appraise",
+  "Bluff",
+  "Concentration",
+  "Diplomacy",
+  "Forgery",
+  "Gather Information",
+  "Intimidate",
+  "Knowledge (Geography)",
+  "Knowledge (History)",
+  "Knowledge (Local)",
+  "Knowledge (Nobility and Royalty)",
+]
+page = 194
+requirements = [
+  { alignment = { allowed = ["TN"] } },
+  { skill_ranks = { specs = [
+    { name = "Appraise", is_type = false, min_ranks = 4 },
+    { name = "Bluff", is_type = false, min_ranks = 2 },
+    { name = "Diplomacy", is_type = false, min_ranks = 4 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Exotic Weapon Proficiency" },
+    { kind = "name", value = "Skill Focus" },
+  ], excluded = [], min_count = 3 } },
+  { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Goldeye", min_level = 4 } }], min_count = 1 } }, action = { action = "grant", entity = { ruleset = "dnd35", source = "complete_adventurer", entity_type = "feat", key = "jack_of_all_trades" }, ignore_prerequisites = true }, source = { source = "F&P p.195", reason = "Goldeye 4th-level Jack of All Trades" } },
+]
+advancement = [
+  { level = 1, scope = "divine" },
+  { level = 2, scope = "divine" },
+  { level = 3, scope = "divine" },
+  { level = 4, scope = "divine" },
+  { level = 5, scope = "divine" },
+  { level = 6, scope = "divine" },
+  { level = 7, scope = "divine" },
+  { level = 8, scope = "divine" },
+  { level = 9, scope = "divine" },
+  { level = 10, scope = "divine" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Waukeen, EWP [Nunchaku], Skill Focus [Diplomacy], 2 foreign regional languages, and 5,000+ gp in personal wealth/investments)." },
+  { level = 1, name = "Bonus Language (Abyssal), Trade Pidgin & +1 Divine Spellcasting", summary = "Learn Abyssal automatically, and communicate basic commerce with any intelligent creature after 1 minute (DC 15 Wis check, Su); +1 level of existing divine spellcasting." },
+  { level = 2, name = "Detect Thoughts & +1 Divine Spellcasting", summary = "Sp: Use detect thoughts at will (CL = Goldeye level); +1 divine spellcasting." },
+  { level = 3, name = "Hoard Defender & +1 Divine Spellcasting", summary = "Ex: +2 morale bonus on attack rolls, saving throws, and skill checks while defending personal or Waukeenite wealth/property worth at least 5,000 gp; +1 divine spellcasting." },
+  { level = 4, name = "Jack of All Trades & +1 Divine Spellcasting", summary = "Gain Jack of All Trades as a bonus feat (use any trained-only skill untrained); +1 divine spellcasting." },
+  { level = 5, name = "Secret Cache & +1 Divine Spellcasting", summary = "Su: Personal extradimensional pocket holding up to 10 lb./class level (max 1 cu. ft./level) accessible only by you; +1 divine spellcasting." },
+  { level = 6, name = "Dragon's Eye & +1 Divine Spellcasting", summary = "Ex: +4 bonus on Appraise checks, and identify a magic item's properties via 8 hours of study and a DC 20 Spellcraft check with zero gp cost; +1 divine spellcasting." },
+  { level = 7, name = "Coinscry & +1 Divine Spellcasting", summary = "Su: Cast scrying using any polished gold/platinum coin or gem as your focus, including scrying directly on coins you have handled within class level days; +1 divine spellcasting." },
+  { level = 8, name = "Splendorous Attire & +1 Divine Spellcasting", summary = "Su: Function as bearing a rod of splendor (garments +4 Cha enhancement and 1/tenday palatial pavilion); +1 divine spellcasting." },
+  { level = 9, name = "True Seeing & +1 Divine Spellcasting", summary = "Sp: Cast true seeing 1/day (CL = divine CL); +1 divine spellcasting." },
+  { level = 10, name = "Gate & +1 Divine Spellcasting", summary = "Sp: Cast gate 1/day (CL = divine CL; planar travel or calling with normal XP cost); +1 divine spellcasting." },
+]
+
+[[classes]]
+id = "Heartwarder"
+name = "Heartwarder"
+zh_name = "护心祭司"
+description = "10-level Chaotic Good aesthete-enchanter of Sune advancing existing spellcasting at all 10 levels while gaining +5 inherent Charisma, Heart of Passion, Lips of Rapture, Voice of a Siren, Tears of Evergold, and Fey Metamorphosis."
+kind = "prestige"
+hit_die = 4
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Gather Information",
+  "Heal",
+  "Knowledge (Religion)",
+  "TYPE.Perform",
+  "TYPE.Profession",
+  "Sense Motive",
+  "Spellcraft",
+]
+page = 196
+requirements = [
+  { alignment = { allowed = ["CG"] } },
+  { stat = { stat = "CHA", min = 14 } },
+  { base_save = { save = "Reflex", min = 2 } },
+  { skill_ranks = { specs = [
+    { name = "Bluff", is_type = false, min_ranks = 3 },
+    { name = "Diplomacy", is_type = false, min_ranks = 6 },
+    { name = "Speak Language", is_type = false, min_ranks = 1 },
+  ], min_count = 3 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Dodge" },
+    { kind = "name", value = "Exotic Weapon Proficiency" },
+    { kind = "name", value = "Mobility" },
+    { kind = "name", value = "Spell Focus" },
+  ], excluded = [], min_count = 4 } },
+  { any = [
+    { spell_type = { specs = [{ spell_type = "Arcane", min_level = 3 }], count = 1 } },
+    { spell_type = { specs = [{ spell_type = "Divine", min_level = 3 }], count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "STAT.CHA", operation = "add", value = { numerator = 1, denominator = 1 }, bonus_type = "Inherent", source = { source = "F&P p.196", reason = "Heartwarder Charisma Increase (1st)" } } }, condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Heartwarder", min_level = 1 } }], min_count = 1 } }, source = { source = "F&P p.196", reason = "Heartwarder Cha +1" } },
+]
+advancement = [
+  { level = 1, scope = "any" },
+  { level = 2, scope = "any" },
+  { level = 3, scope = "any" },
+  { level = 4, scope = "any" },
+  { level = 5, scope = "any" },
+  { level = 6, scope = "any" },
+  { level = 7, scope = "any" },
+  { level = 8, scope = "any" },
+  { level = 9, scope = "any" },
+  { level = 10, scope = "any" },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Sune, Sylvan language, EWP [Whip], and Spell Focus [Enchantment])." },
+  { level = 1, name = "Charisma Increase (+1) & +1 Spellcasting", summary = "Gain +1 inherent bonus to Charisma (rises by +1 every odd level: +2 at 3rd, +3 at 5th, +4 at 7th, +5 at 9th); +1 level of existing spellcasting class." },
+  { level = 2, name = "Heart of Passion & +1 Spellcasting", summary = "Ex: Add Charisma modifier as a morale/sacred bonus on all skill checks made with Charisma-based skills or Perform, and gain +2 bonus vs. fear and compulsion; +1 spellcasting." },
+  { level = 3, name = "Charisma Increase (+2) & +1 Spellcasting", summary = "Inherent bonus to Charisma increases to +2; +1 spellcasting." },
+  { level = 4, name = "Lips of Rapture & +1 Spellcasting", summary = "Su: Cha mod/day (min 1/day) touch/kiss grants a willing ally +2 morale on attacks/saves/checks for 5 rounds, or forces a foe to pass Will DC (10 + class lvl + Cha mod) or be dazed 1 round; +1 spellcasting." },
+  { level = 5, name = "Charisma Increase (+3) & +1 Spellcasting", summary = "Inherent bonus to Charisma increases to +3; +1 spellcasting." },
+  { level = 6, name = "Voice of a Siren & +1 Spellcasting", summary = "Su: Gain Greater Spell Focus (Enchantment) and Spell Penetration on all spells you cast that have a verbal component; +1 spellcasting." },
+  { level = 7, name = "Charisma Increase (+4) & +1 Spellcasting", summary = "Inherent bonus to Charisma increases to +4; +1 spellcasting." },
+  { level = 8, name = "Tears of Evergold & +1 Spellcasting", summary = "Su: Brew 1 vial/day of golden tears functioning as holy water or elixir of love (Will DC 14); +1 spellcasting." },
+  { level = 9, name = "Charisma Increase (+5) & +1 Spellcasting", summary = "Inherent bonus to Charisma increases to +5; +1 spellcasting." },
+  { level = 10, name = "Fey Metamorphosis & +1 Spellcasting", summary = "Creature type permanently becomes Fey: gain Low-Light Vision, immunity to humanoid-targeting spells, and DR 10/cold iron; +1 spellcasting." },
+]
+
+[[classes]]
+id = "Horned Harbinger"
+name = "Horned Harbinger"
+zh_name = "骨角先驱"
+description = "10-level Evil necromantic warlord of the dead god Myrkul who has touched the Crown of Horns, growing Bone Horns, rebuking undead, unlocking the Death domain, animating legions at range, and commanding vast undead armies as a General of Undeath."
+kind = "prestige"
+hit_die = 8
+max_level = 10
+attack = "three_quarter"
+fortitude = "good"
+reflex = "poor"
+will = "good"
+skill_points = 2
+class_skills = [
+  "Bluff",
+  "Concentration",
+  "TYPE.Craft",
+  "Diplomacy",
+  "Disguise",
+  "Heal",
+  "Knowledge (Religion)",
+  "Knowledge (The Planes)",
+  "TYPE.Profession",
+  "Spellcraft",
+]
+page = 197
+requirements = [
+  { alignment = { allowed = ["LE", "NE", "CE"] } },
+  { skill_ranks = { specs = [{ name = "Knowledge (The Planes)", is_type = false, min_ranks = 8 }], min_count = 1 } },
+]
+feat_pools = [
+  { id = "horned_harbinger_bonus_feat", name = "Horned Harbinger Bonus Feat", levels = [3, 4, 7, 9], allowed_types = [], allowed_feats = ["Divine Vengeance", "Empower Turning", "Extra Turning", "Heighten Turning", "Leadership", "Quicken Turning", "Weapon Focus"] },
+]
+features = [
+  { level = 1, name = "Weapon and Armor Proficiency", summary = "Gains no new weapon, armor, or shield proficiencies (requires patron Myrkul and having physically touched the Crown of Horns since the Time of Troubles)." },
+  { level = 1, name = "Bone Horns, Death Domain & Rebuke Undead", summary = "Grow six curved skull horns (natural melee gore 1d6 + Str, 2x damage on charge, Ex); gain Death domain granted power (stacks with Cleric); Rebuke/Command Undead as Cleric of class level (stacks with existing Rebuke Undead, Su)." },
+  { level = 2, name = "Animate Dead & Deathwatch", summary = "Use deathwatch continuously/at will (Ex), and cast animate dead 1/day (Sp, CL = class level + Cha bonus) without material component cost." },
+  { level = 3, name = "Bonus Feat (3rd)", summary = "Select a bonus feat from the Horned Harbinger list (Divine Vengeance, Empower/Extra/Heighten/Quicken Turning, Leadership [undead cohorts], or Weapon Focus [Bone Horns])." },
+  { level = 4, name = "Bonus Feat (4th)", summary = "Select a second Horned Harbinger bonus feat." },
+  { level = 5, name = "Captain of Undeath", summary = "Ex: Maximum HD of undead controlled via animate dead increases to (5 + Cha mod) x caster level (rising to (10 + Cha mod) x CL at 10th)." },
+  { level = 6, name = "Create Undead", summary = "Sp: Cast create undead 1/day (CL = class level + Cha bonus) without material components." },
+  { level = 7, name = "Bonus Feat (7th) & Ranged Animation", summary = "Select a third bonus feat; animate dead, create undead, and create greater undead SLAs function at Close range instead of Touch (Su)." },
+  { level = 8, name = "Create Greater Undead", summary = "Sp: Cast create greater undead 1/day (CL = class level + Cha bonus) without material components." },
+  { level = 9, name = "Bonus Feat (9th)", summary = "Select a fourth Horned Harbinger bonus feat." },
+  { level = 10, name = "General of Undeath", summary = "Ex: Control up to (10 + Cha mod) x caster level HD of animated undead, and Rebuke/Command Undead pool cap doubles." },
+]

@@ -1,0 +1,257 @@
+format = "gladius.module"
+
+# Pathfinder 1e Advanced Feats, Traits, Arcanist Exploits, Witch Hexes & Magus Arcana
+
+# --- Traits ---
+
+[[feats]]
+id = "Magical Knack"
+name = "Magical Knack"
+feat_types = ["General", "Trait", "MagicTrait"]
+summary = "Increases caster level for one chosen spellcasting class by +2, clamped not to exceed total character Hit Dice."
+page = 329
+
+[[feats]]
+id = "Fate's Favored"
+name = "Fate's Favored"
+feat_types = ["General", "Trait", "FaithTrait"]
+summary = "Whenever you are under the effect of a luck bonus of any kind, that bonus increases by +1."
+page = 53
+
+[[feats]]
+id = "Reactionary"
+name = "Reactionary"
+feat_types = ["General", "Trait", "CombatTrait"]
+summary = "Gain a +2 trait bonus on initiative checks."
+page = 328
+effects = [
+  { phase = "feat", action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Trait", source = { source = "PF1 APG", reason = "Reactionary trait" } } }, source = { source = "PF1 APG", reason = "Reactionary trait" } },
+]
+
+# --- Iconic Combat, Shield, Grace & Obedience Feats ---
+
+[[feats]]
+id = "Shield Focus"
+name = "Shield Focus"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { total_bab = { min = 1 } },
+]
+summary = "Increase the AC bonus granted by any shield you are using by +1."
+page = 133
+
+[[feats]]
+id = "Unhindering Shield"
+name = "Unhindering Shield"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { total_bab = { min = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Shield Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Retain buckler AC bonus when attacking with the shared arm and treat the buckler hand as free for Spell Combat, Two-Weapon Fighting, Swashbuckler Precise Strike, and Monk unarmored bonuses."
+page = 19
+
+[[feats]]
+id = "Slashing Grace"
+name = "Slashing Grace"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Add Dexterity modifier instead of Strength modifier on melee damage rolls with one chosen light or one-handed slashing weapon while the off-hand is unoccupied (Melee delivery only)."
+page = 156
+
+[[feats]]
+id = "Fencing Grace"
+name = "Fencing Grace"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Focus" }], excluded = [], min_count = 1 } },
+]
+summary = "Add Dexterity modifier instead of Strength modifier on melee damage rolls with a rapier while the off-hand is unoccupied (Melee delivery only)."
+page = 148
+
+[[feats]]
+id = "Dervish Dance"
+name = "Dervish Dance"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "DEX", min = 13 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+  { skill_ranks = { specs = [{ name = "Perform", is_type = true, min_ranks = 2 }], min_count = 1 } },
+]
+summary = "Use Dexterity modifier instead of Strength modifier on melee attack and damage rolls when wielding a scimitar in one hand with nothing in the off-hand."
+page = 13
+
+[[feats]]
+id = "Piranha Strike"
+name = "Piranha Strike"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Finesse" }], excluded = [], min_count = 1 } },
+  { total_bab = { min = 1 } },
+]
+summary = "Trade -1 melee attack (-1 per 4 BAB) for +2 damage (+2 per 4 BAB) with light weapons."
+page = 153
+
+[[feats]]
+id = "Furious Focus"
+name = "Furious Focus"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { stat = { stat = "STR", min = 13 } },
+  { total_bab = { min = 1 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Power Attack" }], excluded = [], min_count = 1 } },
+]
+summary = "Negate the Power Attack penalty on the first two-handed melee attack made each round."
+page = 161
+
+[[feats]]
+id = "Point-Blank Master"
+name = "Point-Blank Master"
+feat_types = ["Combat", "Fighter"]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Weapon Specialization" }], excluded = [], min_count = 1 } },
+]
+summary = "Do not provoke attacks of opportunity when firing the chosen ranged weapon while threatened."
+page = 166
+
+[[feats]]
+id = "Deific Obedience"
+name = "Deific Obedience"
+feat_types = ["General"]
+requirements = [
+  { skill_ranks = { specs = [{ name = "Knowledge (Religion)", is_type = false, min_ranks = 3 }], min_count = 1 } },
+]
+summary = "Perform a daily ritual for your patron deity to gain a unique sacred bonus and qualify for Evangelist, Exalted, or Sentinel boons."
+page = 210
+
+[[feats]]
+id = "Raging Vitality"
+name = "Raging Vitality"
+feat_types = ["General"]
+requirements = [
+  { stat = { stat = "CON", min = 15 } },
+]
+summary = "Gain an additional +2 Constitution while raging and remain raging even if knocked unconscious."
+page = 168
+
+[[feats]]
+id = "Extra Hex"
+name = "Extra Hex"
+feat_types = ["General"]
+repeatable = true
+summary = "Gain one additional Witch or Shaman Hex for which you qualify."
+page = 160
+
+[[feats]]
+id = "Extra Arcanist Exploit"
+name = "Extra Arcanist Exploit"
+feat_types = ["General"]
+repeatable = true
+summary = "Gain one additional Arcanist Exploit for which you qualify."
+page = 148
+
+[[feats]]
+id = "Extra Arcane Pool"
+name = "Extra Arcane Pool"
+feat_types = ["General"]
+repeatable = true
+summary = "Your Arcane Pool capacity increases by +2 points."
+page = 149
+
+# --- Arcanist Exploits ---
+
+[[feats]]
+id = "Quick Study"
+name = "Quick Study"
+feat_types = ["General", "ArcanistExploit"]
+summary = "Full-round action spends 1 Arcane Reservoir point to swap one prepared Arcanist spell with another spell of the same or lower level from the spellbook."
+page = 11
+
+[[feats]]
+id = "Metamixing"
+name = "Metamixing"
+feat_types = ["General", "ArcanistExploit"]
+summary = "Spend 1 Arcane Reservoir point when casting a prepared Arcanist spell to apply a metamagic feat without increasing the spell's casting time."
+page = 10
+
+[[feats]]
+id = "Potent Magic"
+name = "Potent Magic"
+feat_types = ["General", "ArcanistExploit"]
+summary = "Spending 1 Arcane Reservoir point raises caster level or spell save DC by +2 instead of +1."
+page = 11
+
+[[feats]]
+id = "Dimensional Slide"
+name = "Dimensional Slide"
+feat_types = ["General", "ArcanistExploit"]
+summary = "Spend 1 Arcane Reservoir point during a move action to teleport up to 10 feet per Arcanist level without provoking AoOs."
+page = 10
+
+# --- Skald Signature Feature Ability ---
+
+[[feats]]
+id = "Spell Kenning"
+name = "Spell Kenning"
+feat_types = ["General", "SkaldFeature"]
+summary = "Once per day (scaling at L11/L17), spend a Skald spell slot as a full-round action to spontaneously cast any Bard, Cleric, or Sorcerer/Wizard spell of that level or lower."
+page = 51
+
+# --- Witch Hexes ---
+
+[[feats]]
+id = "Evil Eye"
+name = "Evil Eye"
+feat_types = ["General", "WitchHex"]
+summary = "Standard action inflicts -2 penalty (-4 at L8+) to AC, ability checks, attack rolls, saving throws, or skill checks for 3 + Int mod rounds (1 round on successful Will save; extendable via Cackle)."
+page = 66
+
+[[feats]]
+id = "Cackle"
+name = "Cackle"
+feat_types = ["General", "WitchHex"]
+summary = "Move action extends active Evil Eye, Misfortune, Fortune, Agony, and Charm hexes within 30 feet by +1 round."
+page = 66
+
+[[feats]]
+id = "Misfortune"
+name = "Misfortune"
+feat_types = ["General", "WitchHex"]
+summary = "Standard action forces a target within 30 ft. (Will negates) to roll every d20 twice and take the worse result for 1 round (+1 round at L8 and L16; extendable via Cackle)."
+page = 66
+
+[[feats]]
+id = "Slumber"
+name = "Slumber"
+feat_types = ["General", "WitchHex"]
+summary = "Standard action puts a target within 30 ft. to sleep (Will negates, no HD cap) for 1 round per Witch level (not extendable via Cackle)."
+page = 67
+
+[[feats]]
+id = "Protective Luck"
+name = "Protective Luck"
+feat_types = ["General", "WitchHex"]
+summary = "Standard action forces attackers targeting an ally within 30 ft. to roll attack rolls twice and take the worse result for 1 round (extendable via Cackle)."
+page = 29
+
+# --- Magus Arcana ---
+
+[[feats]]
+id = "Arcane Accuracy"
+name = "Arcane Accuracy"
+feat_types = ["General", "MagusArcana"]
+summary = "Swift action spends 1 Arcane Pool point to gain an insight bonus equal to Intelligence modifier on all attack rolls until the end of the turn."
+page = 12
+
+[[feats]]
+id = "Empowered Magic"
+name = "Empowered Magic"
+feat_types = ["General", "MagusArcana"]
+summary = "Once per day cast a Magus spell as though modified by Empower Spell without increasing its spell slot level or casting time."
+page = 12

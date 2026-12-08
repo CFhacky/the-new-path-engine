@@ -1,0 +1,714 @@
+format = "gladius.module"
+
+# ==============================================================================
+# Cityscape — Prestige Classes (Ch. 3, pp. 79–103) &
+# Official WotC Cityscape Web Enhancement Part 1: Urban Class Features (pp. 1–11)
+#   - 3 Prestige Classes:
+#     1. Crimson Scourge (pp. 92–95)
+#     2. Ebonmar Infiltrator (pp. 79–82)
+#     3. Urban Savant (pp. 100–103; 9/10 arcane spellcasting RAW)
+#   - 29 Concrete-Class Alternative Class Feature Variants covering all 17
+#     Urban Class Features across Barbarian, Druid, Fighter, Paladin, Ranger,
+#     Scout, and Spirit Shaman
+# ==============================================================================
+
+[[classes]]
+id = "Crimson Scourge"
+name = "Crimson Scourge"
+zh_name = "绯红惩戒者"
+description = "10-level full-BAB d10 non-good urban bounty hunter and sanctioned enforcer prestige class with Kid Gloves lethal/nonlethal mastery, Special Dispensation, Swift Urban Tracking, Painful Strike (+1d6 to +3d6 nonlethal vs. unarmed), Immovable Heart, Improved Disarm, move-action Threaten, Deadened Hide nonlethal/pain immunity, and Smell of Blood."
+kind = "prestige"
+hit_die = 10
+max_level = 10
+attack = "full"
+fortitude = "good"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Craft (Trapmaking)",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Gather Information",
+  "Handle Animal",
+  "Hide",
+  "Intimidate",
+  "Jump",
+  "Knowledge (Local)",
+  "Listen",
+  "Move Silently",
+  "Ride",
+  "Search",
+  "Sense Motive",
+  "Spot",
+  "Survival",
+  "Swim",
+  "Use Rope",
+]
+requirements = [
+  { alignment = { allowed = ["LN", "LE", "TN", "NE", "CN", "CE"] } },
+  { total_bab = { min = 4 } },
+  { base_save = { save = "Fortitude", min = 3 } },
+  { skill_ranks = { specs = [
+    { name = "Gather Information", is_type = false, min_ranks = 4 },
+    { name = "Handle Animal", is_type = false, min_ranks = 8 },
+    { name = "Heal", is_type = false, min_ranks = 1 },
+    { name = "Intimidate", is_type = false, min_ranks = 3 },
+  ], min_count = 4 } },
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Urban Tracking" }], excluded = [], min_count = 1 } },
+]
+effects = [
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Crimson Scourge", min_level = 10 } }], min_count = 1 } }, action = { action = "grant_special_ability", name = "Scent" }, source = { source = "Cityscape p.94", reason = "Crimson Scourge Smell of Blood" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Crimson Scourge", min_level = 10 } }], min_count = 1 } }, action = { action = "modify", modifier = { target = "COMBAT.INITIATIVE", operation = "add", value = { numerator = 3, denominator = 1 }, bonus_type = "Insight", source = { source = "Cityscape p.94", reason = "Crimson Scourge Smell of Blood" } } }, source = { source = "Cityscape p.94", reason = "Smell of Blood" } },
+]
+feat_pools = [
+  { id = "crimson_scourge_exotic_weapon", name = "Crimson Scourge Exotic Weapon Proficiency (Bolas, Net, or Whip)", levels = [1], allowed_types = [], allowed_feats = ["Exotic Weapon Proficiency"] },
+]
+page = 92
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency", summary = "Proficient with all simple and martial weapons, light and medium armor, shields (except tower shields), plus Exotic Weapon Proficiency with one chosen capture weapon: bolas, net, or whip." },
+  { level = 1, anchor = "kid_gloves", name = "Kid Gloves", summary = "Ex: Deal nonlethal damage with a lethal weapon or lethal damage with a nonlethal weapon without taking the standard -4 attack roll penalty." },
+  { level = 1, anchor = "special_dispensation", name = "Special Dispensation", summary = "Gain the benefit of the Special Dispensation feat (ignoring prerequisites) whenever operating where bounty hunting is permitted, a slavers' guild has presence, or backed by an influential patron." },
+  { level = 2, anchor = "swift_tracker", name = "Swift Tracker", summary = "Ex: Make Gather Information checks for Urban Tracking every 30 minutes (instead of 1 hour) without taking the -5 penalty." },
+  { level = 3, anchor = "painful_strike_1", name = "Painful Strike +1d6", summary = "Ex: Deal +1d6 bonus nonlethal melee damage (+2d6 at 6th, +3d6 at 9th; not multiplied on critical hits) when dealing nonlethal damage to an opponent holding no weapon in either hand (foes with Improved Unarmed Strike still count as unarmed; constructs, oozes, plants, incorporeal, and nonlethal-immune creatures are unaffected)." },
+  { level = 4, anchor = "immovable_heart", name = "Immovable Heart", summary = "Ex: Gain a +2 competence bonus on saving throws against enchantment spells/effects and fear effects." },
+  { level = 5, anchor = "improved_disarm", name = "Improved Disarm", summary = "Gain Improved Disarm as a bonus feat even if you do not meet the prerequisites." },
+  { level = 6, name = "Painful Strike +2d6", summary = "Ex: Painful Strike bonus nonlethal damage increases to +2d6." },
+  { level = 7, anchor = "threaten", name = "Threaten", summary = "Ex: Demoralize an opponent via Intimidate as a move action (instead of a standard action) with a +2 bonus on the check; shaken condition lasts max(1, Str mod) rounds." },
+  { level = 8, anchor = "deadened_hide", name = "Deadened Hide", summary = "Ex: Gain immunity to nonlethal damage and to spells or effects that inflict or manipulate pain." },
+  { level = 9, name = "Painful Strike +3d6", summary = "Ex: Painful Strike bonus nonlethal damage reaches +3d6." },
+  { level = 10, anchor = "smell_of_blood", name = "Smell of Blood", summary = "Ex: Gain the Scent special quality and a +3 insight bonus on Initiative checks." },
+]
+[classes.magic]
+proficiencies = [
+  { level = 1, weapon_groups = ["Simple", "Martial"], weapons = [], armor = ["light", "medium"], shields = ["buckler", "light", "heavy"] },
+]
+bonus_feats = [
+  { level = 1, feat = "Special Dispensation" },
+  { level = 5, feat = "Improved Disarm" },
+]
+feature_values = [
+  { at_level = 3, name = "Painful Strike", values = { nonlethal_d6 = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "Cityscape p.93" } },
+  { at_level = 4, name = "Immovable Heart", values = { enchantment_fear_save_bonus = "2" }, classification = { kind = "extraordinary", source = "Cityscape p.93" } },
+  { at_level = 7, name = "Threaten", values = { demoralize_bonus = "2", shaken_rounds = "max(1,STR)" }, classification = { kind = "extraordinary", source = "Cityscape p.93" } },
+  { at_level = 10, name = "Smell of Blood", values = { initiative_insight_bonus = "3" }, classification = { kind = "extraordinary", source = "Cityscape p.94" } },
+]
+
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Ebonmar Infiltrator"
+name = "Ebonmar Infiltrator"
+zh_name = "乌檀潜行者"
+description = "10-level 3/4-BAB d6 urban espionage and covert reconnaissance prestige class preparing 1st–4th level Int-based arcane spells (0% ASF in light armor if proficient) with Piercing Insight, Speed Reader, +3d6 Sneak Attack, Combat Anticipation, Uncanny Dodge, Hide in Plain Sight, Hyper-Awareness, and 1/day Shadow in the Night ethereal jaunt."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "three_quarter"
+fortitude = "poor"
+reflex = "good"
+will = "poor"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Craft",
+  "Decipher Script",
+  "Diplomacy",
+  "Disable Device",
+  "Disguise",
+  "Escape Artist",
+  "Forgery",
+  "Gather Information",
+  "Hide",
+  "Jump",
+  "Knowledge (Nobility and Royalty)",
+  "Listen",
+  "Move Silently",
+  "Open Lock",
+  "Search",
+  "Sense Motive",
+  "Sleight of Hand",
+  "Spot",
+  "Swim",
+  "Tumble",
+  "Use Rope",
+]
+requirements = [
+  { skill_ranks = { specs = [
+    { name = "Decipher Script", is_type = false, min_ranks = 4 },
+    { name = "Hide", is_type = false, min_ranks = 8 },
+    { name = "Move Silently", is_type = false, min_ranks = 8 },
+    { name = "Search", is_type = false, min_ranks = 4 },
+    { name = "Sense Motive", is_type = false, min_ranks = 4 },
+  ], min_count = 5 } },
+  { ability_requirement = { category = "FEAT", wanted = [
+    { kind = "name", value = "Alertness" },
+    { kind = "name", value = "Deceitful" },
+    { kind = "name", value = "Investigator" },
+    { kind = "name", value = "Negotiator" },
+    { kind = "name", value = "Stealthy" },
+  ], excluded = [], min_count = 2 } },
+]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "SneakAttackDice", initial = { numerator = 0, denominator = 1 } }, source = { source = "Cityscape p.80", reason = "Ebonmar Infiltrator Sneak Attack" } },
+  { phase = "class", action = { action = "modify_variable", names = ["SneakAttackDice"], expression = "floor((ClassLevel_ebonmar_20infiltrator+1)/3)", source = { source = "Cityscape p.80", reason = "Ebonmar Infiltrator Sneak Attack (+1d6 at 2nd, 5th, 8th)" } }, source = { source = "Cityscape p.80", reason = "Ebonmar Infiltrator Sneak Attack" } },
+  { phase = "class", action = { action = "declare_variable", name = "UncannyDodgeFlankingLevel", initial = { numerator = 0, denominator = 1 } }, source = { source = "Cityscape p.80", reason = "Ebonmar Infiltrator Uncanny Dodge" } },
+  { phase = "class", condition = { class_requirement = { specs = [{ kind = "class", value = { class_id = "Ebonmar Infiltrator", min_level = 4 } }], min_count = 1 } }, action = { action = "modify_variable", names = ["UncannyDodgeFlankingLevel"], expression = "ClassLevel_ebonmar_20infiltrator", source = { source = "Cityscape p.80", reason = "Ebonmar Infiltrator Uncanny Dodge" } }, source = { source = "Cityscape p.80", reason = "Ebonmar Infiltrator Uncanny Dodge" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Search", expression = "floor((ClassLevel_ebonmar_20infiltrator+2)/3)", source = { source = "Cityscape p.80", reason = "Piercing Insight" } }, source = { source = "Cityscape p.80", reason = "Piercing Insight" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Sense Motive", expression = "floor((ClassLevel_ebonmar_20infiltrator+2)/3)", source = { source = "Cityscape p.80", reason = "Piercing Insight" } }, source = { source = "Cityscape p.80", reason = "Piercing Insight" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Spot", expression = "floor((ClassLevel_ebonmar_20infiltrator+2)/3)", source = { source = "Cityscape p.80", reason = "Piercing Insight" } }, source = { source = "Cityscape p.80", reason = "Piercing Insight" } },
+]
+page = 79
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Armored Casting", summary = "Gains no new weapon or armor proficiencies. If already proficient with light armor, cast Ebonmar Infiltrator spells in light armor without arcane spell failure (does not extend to other arcane classes). Special entry: membership in House Ebonmar or equivalent intelligence house." },
+  { level = 1, anchor = "spells", name = "Spellcasting", summary = "Int-based prepared arcane spellcasting from the complete Ebonmar Infiltrator spell list (1st–4th level; 0 base slots at 1st level grants bonus spells only for high Int)." },
+  { level = 1, anchor = "piercing_insight_1", name = "Piercing Insight +1", summary = "Ex: Gain +1 bonus on Search, Sense Motive, and Spot checks (+2 at 4th, +3 at 7th, +4 at 10th)." },
+  { level = 1, anchor = "speed_reader", name = "Speed Reader", summary = "Ex: Read a single page of text as a full-round action (applies even when reading via comprehend languages or Decipher Script)." },
+  { level = 2, anchor = "sneak_attack_1", name = "Sneak Attack +1d6", summary = "Ex: +1d6 precision damage (+2d6 at 5th, +3d6 at 8th; stacks with other Sneak Attack sources)." },
+  { level = 3, anchor = "combat_anticipation_1", name = "Combat Anticipation +1", summary = "Ex: While wearing light or no armor, gain +1 dodge bonus to AC and +1 bonus on Reflex saves and Initiative checks against humanoids, monstrous humanoids, and giants (+2 at 6th)." },
+  { level = 4, anchor = "uncanny_dodge", name = "Piercing Insight +2 & Uncanny Dodge", summary = "Piercing Insight rises to +2. Ex Uncanny Dodge: retain Dex bonus to AC when flat-footed or struck by an invisible attacker (grants Improved Uncanny Dodge if already possessing Uncanny Dodge)." },
+  { level = 5, name = "Sneak Attack +2d6", summary = "Ex: Ebonmar Infiltrator Sneak Attack rises to +2d6." },
+  { level = 6, name = "Combat Anticipation +2", summary = "Ex: Combat Anticipation bonuses increase to +2." },
+  { level = 7, name = "Piercing Insight +3", summary = "Ex: Piercing Insight bonus rises to +3." },
+  { level = 8, anchor = "hide_in_plain_sight", name = "Sneak Attack +3d6 & Hide in Plain Sight", summary = "Sneak Attack reaches +3d6. Ex Hide in Plain Sight: use Hide in natural terrain even while being observed (as the Ranger ability)." },
+  { level = 9, anchor = "hyper_awareness", name = "Hyper-Awareness", summary = "Su: Gain darkvision out to 60 ft. and blindsense out to 5 ft." },
+  { level = 10, anchor = "shadow_in_the_night", name = "Piercing Insight +4 & Shadow in the Night", summary = "Piercing Insight reaches +4. Sp Shadow in the Night: 1/day become ethereal for up to 1 + max(Int mod, 0) rounds, as ethereal jaunt." },
+]
+[classes.casting]
+ability = "INT"
+mode = "prepared"
+power = "arcane"
+slots = [
+  { level = 1, slots = [0, 0] },
+  { level = 2, slots = [0, 1] },
+  { level = 3, slots = [0, 2, 0] },
+  { level = 4, slots = [0, 3, 1] },
+  { level = 5, slots = [0, 3, 2, 0] },
+  { level = 6, slots = [0, 3, 3, 1] },
+  { level = 7, slots = [0, 3, 3, 2, 0] },
+  { level = 8, slots = [0, 3, 3, 3, 1] },
+  { level = 9, slots = [0, 3, 3, 3, 2] },
+  { level = 10, slots = [0, 3, 3, 3, 3] },
+]
+[classes.magic]
+prepared_entire_list = true
+first_spell_level = 1
+feature_values = [
+  { at_level = 1, name = "Piercing Insight", values = { skill_bonus = "floor((CLASSLEVEL+2)/3)" }, classification = { kind = "extraordinary", source = "Cityscape p.80" } },
+  { at_level = 2, name = "Sneak Attack", values = { d6 = "floor((CLASSLEVEL+1)/3)" }, classification = { kind = "extraordinary", source = "Cityscape p.80" } },
+  { at_level = 3, name = "Combat Anticipation", values = { bonus = "if(CLASSLEVEL>=6,2,1)" }, classification = { kind = "extraordinary", source = "Cityscape p.80" } },
+  { at_level = 9, name = "Hyper-Awareness", values = { darkvision_feet = "60", blindsense_feet = "5" }, classification = { kind = "supernatural", source = "Cityscape p.81" } },
+  { at_level = 10, name = "Shadow in the Night", values = { duration_rounds = "1+max(INT,0)" }, daily_uses = "1", classification = { kind = "spell_like", source = "Cityscape p.81" } },
+]
+
+# ------------------------------------------------------------------------------
+
+[[classes]]
+id = "Urban Savant"
+name = "Urban Savant"
+zh_name = "都市博学者"
+description = "10-level 1/2-BAB d6 civic scholar and League of Eyes loremaster advancing 9/10 arcane spellcasting (levels 1–9) with light-armor casting, move-action Urban Savvy tactical analysis (Strengths, Weaknesses, Methods +1d6 to +3d6, True Nature protection aura), Urban Empathy, Continuing Education, and Eyes of the City."
+kind = "prestige"
+hit_die = 6
+max_level = 10
+attack = "half"
+fortitude = "poor"
+reflex = "good"
+will = "good"
+skill_points = 6
+class_skills = [
+  "Balance",
+  "Bluff",
+  "Climb",
+  "Concentration",
+  "Decipher Script",
+  "Diplomacy",
+  "Gather Information",
+  "Hide",
+  "Knowledge",
+  "Listen",
+  "Move Silently",
+  "Profession",
+  "Search",
+  "Sense Motive",
+  "Speak Language",
+  "Spellcraft",
+  "Spot",
+  "Tumble",
+  "Use Magic Device",
+]
+requirements = [
+  { ability_requirement = { category = "FEAT", wanted = [{ kind = "name", value = "Favored" }], excluded = [], min_count = 1 } },
+  { any = [
+    { skill_ranks = { specs = [
+      { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 8 },
+      { name = "Knowledge (Local)", is_type = false, min_ranks = 2 },
+      { name = "Knowledge (Nature)", is_type = false, min_ranks = 2 },
+    ], min_count = 3 } },
+    { skill_ranks = { specs = [
+      { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 2 },
+      { name = "Knowledge (Local)", is_type = false, min_ranks = 8 },
+      { name = "Knowledge (Nature)", is_type = false, min_ranks = 2 },
+    ], min_count = 3 } },
+    { skill_ranks = { specs = [
+      { name = "Knowledge (Dungeoneering)", is_type = false, min_ranks = 2 },
+      { name = "Knowledge (Local)", is_type = false, min_ranks = 2 },
+      { name = "Knowledge (Nature)", is_type = false, min_ranks = 8 },
+    ], min_count = 3 } },
+  ] },
+  { any = [
+    { special_ability = { prefixes = ["Bardic Knowledge"], min_count = 1 } },
+    { skill_ranks = { specs = [{ name = "Knowledge (History)", is_type = false, min_ranks = 2 }], min_count = 1 } },
+  ] },
+]
+effects = [
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Knowledge (Dungeoneering)", expression = "floor(ClassLevel_urban_20savant/3)", bonus_type = "Insight", source = { source = "Cityscape p.102", reason = "Continuing Education" } }, source = { source = "Cityscape p.102", reason = "Continuing Education" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Knowledge (Local)", expression = "floor(ClassLevel_urban_20savant/3)", bonus_type = "Insight", source = { source = "Cityscape p.102", reason = "Continuing Education" } }, source = { source = "Cityscape p.102", reason = "Continuing Education" } },
+  { phase = "class", action = { action = "modify_formula", target = "SKILL.Knowledge (Nature)", expression = "floor(ClassLevel_urban_20savant/3)", bonus_type = "Insight", source = { source = "Cityscape p.102", reason = "Continuing Education" } }, source = { source = "Cityscape p.102", reason = "Continuing Education" } },
+]
+advancement = [
+  { level = 1, scope = "arcane" },
+  { level = 2, scope = "arcane" },
+  { level = 3, scope = "arcane" },
+  { level = 4, scope = "arcane" },
+  { level = 5, scope = "arcane" },
+  { level = 6, scope = "arcane" },
+  { level = 7, scope = "arcane" },
+  { level = 8, scope = "arcane" },
+  { level = 9, scope = "arcane" },
+]
+page = 100
+features = [
+  { level = 1, anchor = "proficiencies", name = "Weapon and Armor Proficiency & Armored Casting", summary = "Gains no new weapon or armor proficiencies. If already proficient with light armor and capable of arcane spellcasting, ignore arcane spell failure in light armor (as Battle Caster [Light]). Special entry: member in good standing of the League of Eyes or similar organization." },
+  { level = 1, anchor = "spellcasting", name = "Spellcasting (+1 Arcane, Levels 1–9)", summary = "Advances spells per day, spells known (if applicable), and caster level in one existing arcane spellcasting class at every level from 1st through 9th (no spellcasting advancement at 10th level)." },
+  { level = 1, anchor = "urban_savvy_strengths", name = "Urban Savvy (Strengths)", summary = "Ex: Move action within 60 ft. (line of sight, 1/target group) DC 15 Knowledge check against urban creature types (aberrations, animals, humanoids, monstrous humanoids, oozes, vermin) reveals target BAB, AC, and combat feats." },
+  { level = 2, anchor = "urban_empathy", name = "Urban Empathy", summary = "Ex: Substitute an appropriate Knowledge check for Diplomacy to influence starting attitudes of non-mindless creatures in cities (against animals, add Urban Savant level as Wild Empathy)." },
+  { level = 3, anchor = "continuing_education_1", name = "Continuing Education +1", summary = "Ex: Gain +1 insight bonus on Knowledge (Dungeoneering), Knowledge (Local), Knowledge (Nature), and Bardic Knowledge checks (+2 at 6th, +3 at 9th)." },
+  { level = 4, anchor = "urban_savvy_weaknesses", name = "Urban Savvy (Weaknesses)", summary = "Ex: Urban Savvy check also reveals target Hit Dice, damage reduction (and how to bypass it), and saving throw strengths/weaknesses." },
+  { level = 5, anchor = "eyes_of_the_city_vision", name = "Eyes of the City (Low-Light Vision)", summary = "Ex: Gain low-light vision (or double existing low-light vision range)." },
+  { level = 6, name = "Continuing Education +2", summary = "Ex: Continuing Education insight bonus rises to +2." },
+  { level = 7, anchor = "urban_savvy_methods", name = "Urban Savvy (Methods)", summary = "Ex: Successful Urban Savvy check grants self and allies within 60 ft. +1d6 weapon damage against analyzed target(s) for 1 minute (+2d6 on check >= 25, +3d6 on check >= 35)." },
+  { level = 8, anchor = "eyes_of_the_city_pierce", name = "Eyes of the City (Pierce Deception)", summary = "Ex: In an urban environment, attempt a Knowledge (Arcana) check to detect disguised/concealed objects or creatures (DC 20 reveals whether appearance is altered; DC 30 identifies the method; if magical, Spellcraft DC 20 + spell level identifies exact spell)." },
+  { level = 9, name = "Continuing Education +3", summary = "Ex: Continuing Education insight bonus reaches +3." },
+  { level = 10, anchor = "urban_savvy_true_nature", name = "Urban Savvy (True Nature)", summary = "Su: Successful Urban Savvy check wards self and allies within 60 ft. as protection from chaos/evil/good/law against analyzed target(s) (CL = Urban Savant level; deflection/resistance bonus +2 at DC 15, +3 at >= 25, +4 at >= 35)." },
+]
+[classes.magic]
+feature_values = [
+  { at_level = 3, name = "Continuing Education", values = { insight_bonus = "floor(CLASSLEVEL/3)" }, classification = { kind = "extraordinary", source = "Cityscape p.102" } },
+]
+
+# ==============================================================================
+# Urban Class Features — Official WotC Cityscape Web Enhancement Part 1 (pp. 1–11)
+# ==============================================================================
+
+# --- Barbarian ACFs (4) ---
+
+[[variants]]
+id = "ci:variant:barbarian_ferocity"
+name = "Ferocity"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Rage 1/day", "Greater Rage", "Indomitable Will", "Tireless Rage", "Mighty Rage (6/day)"]
+grants = [
+  { level = 1, name = "Ferocity 1/day (+4 Str/+4 Dex)", summary = "Ex: Enter Ferocity as an immediate action (even applying +Dex to Initiative) 1/day (+1/day per 4 levels) for 4 + Con mod rounds: +4 Str, +4 Dex, -2 penalty on ranged attacks beyond 30 ft. (no AC penalty); cannot use Cha/Int skills (except Intimidate) or Concentration; sickened for remainder of encounter afterward instead of fatigued." },
+  { level = 11, name = "Greater Ferocity (+6 Str/+6 Dex)", summary = "Ex: Ferocity bonuses rise to +6 Str and +6 Dex, and duration increases by +1 round." },
+  { level = 14, name = "Shifting Stance", summary = "Ex: Replaces Indomitable Will; while in Ferocity, gain +1 dodge AC and +1 Reflex saves (+2/+2 at 17th) and stand from prone as a swift action without provoking AoOs (except from foes with BAB >= yours + 4)." },
+  { level = 17, name = "Relentless Ferocity", summary = "Ex: No longer become sickened after Ferocity ends; Shifting Stance rises to +2 dodge AC and +2 Reflex, and duration increases by +1 additional round." },
+  { level = 20, name = "Unstoppable Ferocity (+8 Str/+8 Dex)", summary = "Ex: Ferocity bonuses reach +8 Str and +8 Dex." },
+]
+summary = "Replaces Barbarian Rage and Indomitable Will progression with immediate-action Ferocity (+4/+6/+8 Str & Dex, -2 ranged >30 ft., Shifting Stance at 14th, no post-frenzy sickened at 17th)."
+page = 3
+
+[[variants]]
+id = "ci:variant:barbarian_roof_dweller"
+name = "Roof-Dweller"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Fast Movement"]
+effects = [
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "cityscape", entity_type = "feat", key = "roofwalker" }, ignore_prerequisites = true }, source = { source = "Cityscape Web Enhancement p.8", reason = "Barbarian Roof-Dweller ACF" } },
+]
+grants = [
+  { level = 1, name = "Roof-Dweller (Roofwalker)", summary = "Ex: Gain the Roofwalker tactical feat at 1st level without meeting its prerequisites." },
+  { level = 6, name = "Roof-Jumper Qualification", summary = "Ex: Qualify to select the Roof-Jumper tactical feat starting at 6th level without needing Dodge or Mobility." },
+]
+summary = "Trades Barbarian Fast Movement for bonus Roofwalker at 1st level and Dodge/Mobility-free eligibility for Roof-Jumper at 6th level."
+page = 8
+
+[[variants]]
+id = "ci:variant:barbarian_streetfighter"
+name = "Streetfighter"
+target_class = "Barbarian"
+kind = "acf"
+replaces = ["Damage Reduction 1/—", "Damage Reduction 2/—", "Damage Reduction 3/—", "Damage Reduction 4/—", "Damage Reduction 5/—"]
+grants = [
+  { level = 7, name = "Streetfighter (+1 Crit Range on Charge / Flat-Footed)", summary = "Ex: Threat range of any melee weapon you wield increases by +1 on a charge or against a flat-footed opponent (stacks with Keen/Improved Critical, added last)." },
+  { level = 10, name = "Streetfighter (90-Degree Charge Turn)", summary = "Ex: Make up to one 90-degree turn during a charge." },
+  { level = 13, name = "Streetfighter (Crowd Charge)", summary = "Ex: Charge freely through squares occupied by allies or noncombatants." },
+  { level = 16, name = "Streetfighter (Quadruple Charge)", summary = "Ex: Move up to 4x your speed (instead of 2x) when making a charge." },
+  { level = 19, name = "Streetfighter (Chain Charge)", summary = "Ex: Dropping a foe on the first attack of a charge with >= 10 ft. of charge movement remaining lets you immediately continue charging a next foe until you fail to drop a target or run out of movement (does not stack with Cleave/Great Cleave)." },
+]
+summary = "Trades Barbarian Damage Reduction (7th–19th) for +1 crit threat on charges/flat-footed foes (7th), 90-degree turns (10th), charging through allies/bystanders (13th), 4x-speed charges (16th), and chain-charging dropped foes (19th)."
+page = 9
+
+[[variants]]
+id = "ci:variant:barbarian_skilled_city_dweller"
+name = "Skilled City-Dweller (Barbarian)"
+target_class = "Barbarian"
+kind = "acf"
+add_class_skills = ["Gather Information", "Knowledge (Local)", "Sense Motive", "Tumble"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade any chosen wilderness class skills one-for-one for urban class skills: Handle Animal -> Gather Information, Knowledge (Nature) -> Knowledge (Local), Ride -> Tumble, and/or Survival -> Sense Motive." },
+]
+summary = "Swaps Barbarian wilderness class skills one-for-one for Gather Information, Knowledge (Local), Tumble, and/or Sense Motive."
+page = 8
+
+# --- Druid ACFs (9) ---
+
+[[variants]]
+id = "ci:variant:druid_city_shape"
+name = "City-Shape"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Shape (Large)", "Wild Shape (Tiny)", "Wild Shape (Plant)", "Wild Shape (Huge)"]
+grants = [
+  { level = 8, name = "City-Shape (Small/Medium Vermin)", summary = "Su: Instead of Large animals, assume the form of Small or Medium vermin." },
+  { level = 11, name = "City-Shape (Tiny Animals & Vermin)", summary = "Su: Assume the form of Tiny animals or Tiny vermin." },
+  { level = 12, name = "City-Shape (Swarm)", summary = "Su: Instead of plant creatures, assume the form of any animal- or vermin-based swarm (including Pest Swarm)." },
+  { level = 15, name = "City-Shape (Large Animals & Vermin)", summary = "Su: Instead of Huge animals, assume the form of Large animals or Large vermin (Elemental Wild Shape at 16th–20th remains unchanged unless traded for City Soul)." },
+]
+summary = "Trades Large/Plant/Huge Wild Shape tiers for Small/Medium vermin (8th), Tiny animals/vermin (11th), animal/vermin swarms (12th), and Large animals/vermin (15th)."
+page = 1
+
+[[variants]]
+id = "ci:variant:druid_city_soul"
+name = "City Soul"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Shape (Elemental 1/day)", "Wild Shape (Elemental 2/day)", "Wild Shape (Elemental 3/day, Huge)"]
+grants = [
+  { level = 16, name = "City Soul (Animated Object 1/day)", summary = "Su: 1/day assume the form of a Small, Medium, or Large animated object (gaining its Ex abilities plus construct low-light vision, darkvision, and immunity to critical hits, poison, disease, paralysis, and stunning)." },
+  { level = 18, name = "City Soul (Animated Object 2/day)", summary = "Su: Animated object Wild Shape uses increase to 2/day." },
+  { level = 20, name = "City Soul (Animated Object 3/day, Huge)", summary = "Su: Animated object Wild Shape uses reach 3/day and include Huge animated objects." },
+]
+summary = "Replaces Druid Elemental Wild Shape (16th/18th/20th) with Small–Large (and Huge at 20th) animated object Wild Shape 1–3/day."
+page = 2
+
+[[variants]]
+id = "ci:variant:druid_crowd_walker"
+name = "Crowd-Walker (Druid)"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Woodland Stride"]
+grants = [
+  { level = 2, name = "Crowd-Walker", summary = "Ex: Move through crowds and light urban debris at normal speed without impairment, and treat heavy debris as light debris." },
+]
+summary = "Trades Druid Woodland Stride (2nd) to move unimpeded through urban crowds and light debris and treat heavy debris as light."
+page = 3
+
+[[variants]]
+id = "ci:variant:druid_go_to_ground"
+name = "Go to Ground (Druid)"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Trackless Step"]
+grants = [
+  { level = 3, name = "Go to Ground", summary = "Ex: Whenever you deliberately lay low in an urban community, all nonmagical attempts to locate you via Urban Tracking fail automatically." },
+]
+summary = "Trades Druid Trackless Step (3rd) to automatically foil all Urban Tracking checks while laying low in a settlement."
+page = 5
+
+[[variants]]
+id = "ci:variant:druid_iron_constitution"
+name = "Iron Constitution"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Resist Nature's Lure"]
+effects = [
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "cityscape", entity_type = "feat", key = "strong stomach" }, ignore_prerequisites = true }, source = { source = "Cityscape Web Enhancement p.6", reason = "Druid Iron Constitution ACF" } },
+]
+grants = [
+  { level = 4, name = "Iron Constitution", summary = "Ex: Gain Strong Stomach as a bonus feat (or another feat for which you qualify if already possessed) plus a +2 bonus on saving throws against disease." },
+]
+summary = "Trades Druid Resist Nature's Lure (4th) for bonus Strong Stomach and +2 on saving throws against disease."
+page = 6
+
+[[variants]]
+id = "ci:variant:druid_urban_companion"
+name = "Urban Companion (Druid)"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Animal Companion"]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "UrbanCompanionLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "Cityscape Web Enhancement p.10", reason = "Druid Urban Companion progression" } },
+  { phase = "class", action = { action = "modify_variable", names = ["UrbanCompanionLVL"], expression = "ClassLevel_druid", source = { source = "Cityscape Web Enhancement p.10", reason = "Druid full functional level" } }, source = { source = "Cityscape Web Enhancement p.10", reason = "Druid Urban Companion" } },
+]
+grants = [
+  { level = 1, name = "Urban Companion", summary = "Su: Summon a stealthy Magical Beast companion (Bat, Cat, Hawk, Lizard, Owl, Rat, Raven, Tiny Viper, Toad, or Weasel; 24 hr, 100 gp) progressing at functional level = Druid level as a familiar with key upgrades: HP = 3/4 master's HP, zero XP penalty on companion death (replaceable after 24 hr), and Speak with Animals of Its Kind at 1st level." },
+  { level = 7, name = "Speak with Companion's Kind", summary = "Sp: Master can converse at will with animals of the Urban Companion's kind (as speak with animals)." },
+]
+summary = "Trades Druid Animal Companion for a tough (3/4 master HP, zero death XP loss) familiar-style Urban Companion and 7th-level at-will speak with animals of its kind."
+page = 10
+
+[[variants]]
+id = "ci:variant:druid_urban_sense"
+name = "Urban Sense"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Nature Sense"]
+effects = [
+  { phase = "class", action = { action = "modify", modifier = { target = "SKILL.Knowledge (Local)", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Cityscape Web Enhancement p.11", reason = "Urban Sense" } } }, source = { source = "Cityscape Web Enhancement p.11", reason = "Urban Sense" } },
+  { phase = "class", action = { action = "modify", modifier = { target = "SKILL.Sense Motive", operation = "add", value = { numerator = 2, denominator = 1 }, bonus_type = "Competence", source = { source = "Cityscape Web Enhancement p.11", reason = "Urban Sense" } } }, source = { source = "Cityscape Web Enhancement p.11", reason = "Urban Sense" } },
+]
+grants = [
+  { level = 1, name = "Urban Sense", summary = "Ex: Gain a +2 bonus on Knowledge (Local) and Sense Motive checks." },
+]
+summary = "Trades Druid Nature Sense (1st) for +2 on Knowledge (Local) and Sense Motive checks."
+page = 11
+
+[[variants]]
+id = "ci:variant:druid_voice_of_the_city"
+name = "Voice of the City (Druid)"
+target_class = "Druid"
+kind = "acf"
+replaces = ["Wild Empathy"]
+add_class_skills = ["Speak Language"]
+grants = [
+  { level = 1, name = "Voice of the City", summary = "Ex: Add Speak Language as a class skill and communicate across unshared languages via tone and body language (simple concepts automatic; complex concepts 1/conversation check 1d20 + class level + max(Wis, Cha) vs. DC 20 same alphabet / DC 30 different alphabet, +5 fey/giant/monstrous humanoid, +10 elemental, -2 cooperative speaker, +4 eavesdropping)." },
+]
+summary = "Trades Druid Wild Empathy for Speak Language as a class skill and cross-language nonverbal/paralinguistic comprehension."
+page = 11
+
+[[variants]]
+id = "ci:variant:druid_skilled_city_dweller"
+name = "Skilled City-Dweller (Druid)"
+target_class = "Druid"
+kind = "acf"
+add_class_skills = ["Gather Information", "Knowledge (Local)", "Sense Motive", "Tumble"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade any chosen wilderness class skills one-for-one for urban class skills: Handle Animal -> Gather Information, Knowledge (Nature) -> Knowledge (Local), Ride -> Tumble, and/or Survival -> Sense Motive." },
+]
+summary = "Swaps Druid wilderness class skills one-for-one for Gather Information, Knowledge (Local), Tumble, and/or Sense Motive."
+page = 8
+
+# --- Fighter ACF (1) ---
+
+[[variants]]
+id = "ci:variant:fighter_skilled_city_dweller"
+name = "Skilled City-Dweller (Fighter)"
+target_class = "Fighter"
+kind = "acf"
+add_class_skills = ["Gather Information", "Tumble"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade Handle Animal -> Gather Information and/or Ride -> Tumble on the Fighter class skill list." },
+]
+summary = "Swaps Fighter Handle Animal and/or Ride class skills for Gather Information and/or Tumble."
+page = 8
+
+# --- Paladin ACFs (2) ---
+
+[[variants]]
+id = "ci:variant:paladin_stand_fast"
+name = "Stand Fast"
+target_class = "Paladin"
+kind = "acf"
+replaces = ["Special Mount"]
+grants = [
+  { level = 5, name = "Stand Fast (1/day)", summary = "Ex: 1/day (2/day at 11th, 3/day at 18th) as an immediate action grant your Divine Grace bonus to all allies within 20 ft. on 1 saving throw; plus 1/day (2/day at 11th, 3/day at 18th) add your Divine Grace bonus defensively to a roll resisting a bull rush, disarm, grapple, sunder, or trip." },
+  { level = 11, name = "Stand Fast (2/day)", summary = "Ex: Both Stand Fast daily pools increase to 2/day." },
+  { level = 18, name = "Stand Fast (3/day)", summary = "Ex: Both Stand Fast daily pools reach 3/day." },
+]
+summary = "Trades Paladin Special Mount (5th) for 1–3/day immediate-action party Divine Grace save boosts (20 ft.) and 1–3/day Divine Grace defense vs. combat maneuvers."
+page = 9
+
+[[variants]]
+id = "ci:variant:paladin_skilled_city_dweller"
+name = "Skilled City-Dweller (Paladin)"
+target_class = "Paladin"
+kind = "acf"
+add_class_skills = ["Gather Information", "Tumble"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade Handle Animal -> Gather Information and/or Ride -> Tumble on the Paladin class skill list." },
+]
+summary = "Swaps Paladin Handle Animal and/or Ride class skills for Gather Information and/or Tumble."
+page = 8
+
+# --- Ranger ACFs (7) ---
+
+[[variants]]
+id = "ci:variant:ranger_crowd_walker"
+name = "Crowd-Walker (Ranger)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Woodland Stride"]
+grants = [
+  { level = 7, name = "Crowd-Walker", summary = "Ex: Move through crowds and light urban debris at normal speed without impairment, and treat heavy debris as light debris." },
+]
+summary = "Trades Ranger Woodland Stride (7th) to move unimpeded through urban crowds and light debris and treat heavy debris as light."
+page = 3
+
+[[variants]]
+id = "ci:variant:ranger_hidden_stalker"
+name = "Hidden Stalker (Ranger)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Camouflage", "Hide in Plain Sight"]
+grants = [
+  { level = 13, name = "Hidden Stalker", summary = "Ex: Ignore the -5 Hide penalty when moving faster than half speed and the -10 Hide penalty following a brief distraction, and treat any other people within 5 ft. as sufficient cover to Hide in crowds." },
+  { level = 17, name = "Hide in Plain Sight (Urban)", summary = "Ex: Use the Hide skill even while being observed anywhere within an urban environment." },
+]
+summary = "Trades Ranger Camouflage (13th) and natural Hide in Plain Sight (17th) for penalty-free crowd stealth and urban Hide in Plain Sight."
+page = 5
+
+[[variants]]
+id = "ci:variant:ranger_rival_organization"
+name = "Rival Organization"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["1st Favored Enemy", "2nd Favored Enemy", "3rd Favored Enemy", "4th Favored Enemy", "5th Favored Enemy"]
+grants = [
+  { level = 1, name = "Rival Organization (+2)", summary = "Ex: Choose a specific church, guild, noble house, or civic faction instead of a creature type; gain +2 on Bluff, Gather Information, Intimidate, Knowledge (Local), and Sense Motive checks involving members of that group and +2 dodge/insight-equivalent class bonus to AC against its members (+1 organization and +2 increase to any one rival organization at 5th, 10th, 15th, and 20th)." },
+]
+summary = "Replaces Ranger Favored Enemy progression (1st–20th) with scaling +2/+4/+6/+8/+10 social-skill and AC bonuses against chosen rival guilds, churches, or noble houses."
+page = 7
+
+[[variants]]
+id = "ci:variant:ranger_urban_companion"
+name = "Urban Companion (Ranger)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Animal Companion"]
+effects = [
+  { phase = "class", action = { action = "declare_variable", name = "UrbanCompanionLVL", initial = { numerator = 0, denominator = 1 } }, source = { source = "Cityscape Web Enhancement p.10", reason = "Ranger Urban Companion progression" } },
+  { phase = "class", action = { action = "modify_variable", names = ["UrbanCompanionLVL"], expression = "floor(ClassLevel_ranger/2)", source = { source = "Cityscape Web Enhancement p.10", reason = "Ranger half functional level" } }, source = { source = "Cityscape Web Enhancement p.10", reason = "Ranger Urban Companion" } },
+]
+grants = [
+  { level = 4, name = "Urban Companion", summary = "Su: Summon an Urban Companion (Bat, Cat, Hawk, Lizard, Owl, Rat, Raven, Tiny Viper, Toad, or Weasel; 24 hr, 100 gp) at functional level = floor(Ranger level / 2), with 3/4 master HP, zero XP loss on death (replaceable after 24 hr), Speak with Animals of Its Kind at 1st functional level, and master at-will speak with animals of its kind at 7th functional level (Ranger 14th)." },
+]
+summary = "Trades Ranger Animal Companion (4th) for a familiar-style Urban Companion progressing at half Ranger level with 3/4 master HP and zero death XP penalty."
+page = 10
+
+[[variants]]
+id = "ci:variant:ranger_urban_tracker"
+name = "Urban Tracker"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Track"]
+effects = [
+  { phase = "class", action = { action = "grant", entity = { ruleset = "dnd35", source = "unearthed_arcana", entity_type = "feat", key = "urban tracking" }, ignore_prerequisites = true }, source = { source = "Cityscape Web Enhancement p.11", reason = "Ranger Urban Tracker ACF" } },
+]
+grants = [
+  { level = 1, name = "Urban Tracking", summary = "Gain Urban Tracking as a 1st-level bonus feat in place of Track." },
+]
+summary = "Trades Ranger 1st-level Track bonus feat for Urban Tracking."
+page = 11
+
+[[variants]]
+id = "ci:variant:ranger_voice_of_the_city"
+name = "Voice of the City (Ranger)"
+target_class = "Ranger"
+kind = "acf"
+replaces = ["Wild Empathy"]
+add_class_skills = ["Speak Language"]
+grants = [
+  { level = 1, name = "Voice of the City", summary = "Ex: Add Speak Language as a class skill and communicate across unshared languages via tone and body language (1/conversation check 1d20 + class level + max(Wis, Cha) vs. DC 20 same alphabet / DC 30 different alphabet)." },
+]
+summary = "Trades Ranger Wild Empathy for Speak Language as a class skill and cross-language nonverbal/paralinguistic comprehension."
+page = 11
+
+[[variants]]
+id = "ci:variant:ranger_skilled_city_dweller"
+name = "Skilled City-Dweller (Ranger)"
+target_class = "Ranger"
+kind = "acf"
+add_class_skills = ["Gather Information", "Knowledge (Local)", "Sense Motive", "Tumble"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade any chosen wilderness class skills one-for-one for urban class skills: Handle Animal -> Gather Information, Knowledge (Nature) -> Knowledge (Local), Ride -> Tumble, and/or Survival -> Sense Motive." },
+]
+summary = "Swaps Ranger wilderness class skills one-for-one for Gather Information, Knowledge (Local), Tumble, and/or Sense Motive."
+page = 8
+
+# --- Scout ACFs (4) ---
+
+[[variants]]
+id = "ci:variant:scout_go_to_ground"
+name = "Go to Ground (Scout)"
+target_class = "Scout"
+kind = "acf"
+replaces = ["Trackless Step"]
+grants = [
+  { level = 3, name = "Go to Ground", summary = "Ex: Whenever you deliberately lay low in an urban community, all nonmagical attempts to locate you via Urban Tracking fail automatically." },
+]
+summary = "Trades Scout Trackless Step (3rd) to automatically foil all Urban Tracking checks while laying low in a settlement."
+page = 5
+
+[[variants]]
+id = "ci:variant:scout_hidden_stalker"
+name = "Hidden Stalker (Scout)"
+target_class = "Scout"
+kind = "acf"
+replaces = ["Camouflage", "Hide in Plain Sight"]
+grants = [
+  { level = 8, name = "Hidden Stalker", summary = "Ex: Ignore the -5 Hide penalty when moving faster than half speed and the -10 Hide penalty following a brief distraction, and treat any other people within 5 ft. as sufficient cover to Hide in crowds." },
+  { level = 14, name = "Hide in Plain Sight (Urban)", summary = "Ex: Use the Hide skill even while being observed anywhere within an urban environment." },
+]
+summary = "Trades Scout Camouflage (8th) and natural Hide in Plain Sight (14th) for penalty-free crowd stealth and urban Hide in Plain Sight."
+page = 5
+
+[[variants]]
+id = "ci:variant:scout_riposte"
+name = "Riposte"
+target_class = "Scout"
+kind = "acf"
+replaces = ["Skirmish (+1d6)", "Skirmish (+1d6, +1 AC)", "Skirmish (+2d6, +1 AC)", "Skirmish (+2d6, +2 AC)", "Skirmish (+3d6, +2 AC)", "Skirmish (+3d6, +3 AC)", "Skirmish (+4d6, +3 AC)", "Skirmish (+4d6, +4 AC)", "Skirmish (+5d6, +4 AC)", "Skirmish (+5d6, +5 AC)"]
+grants = [
+  { level = 1, name = "Riposte (+1d6)", summary = "Ex: In light/no armor and light load, deal +1d6 precision damage (+1d6 at 5th, 9th, 13th, 17th; melee or ranged within 30 ft., crit-vulnerable targets only) against any opponent who attacked you (hit or miss) during the previous round; starting at 3rd level, also gain +1 competence bonus to AC (+1 at 7th, 11th, 15th, 19th) until your next turn against foes dealt Riposte damage." },
+]
+summary = "Replaces Scout Skirmish movement trigger with counterattacking Riposte (+1d6 to +5d6 damage and +1 to +5 competence AC vs. foes who attacked you last round)."
+page = 6
+
+[[variants]]
+id = "ci:variant:scout_skilled_city_dweller"
+name = "Skilled City-Dweller (Scout)"
+target_class = "Scout"
+kind = "acf"
+add_class_skills = ["Knowledge (Local)"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade Knowledge (Nature) -> Knowledge (Local) on the Scout class skill list (Scout already possesses Sense Motive and Tumble)." },
+]
+summary = "Swaps Scout Knowledge (Nature) class skill for Knowledge (Local)."
+page = 8
+
+# --- Spirit Shaman ACFs (2) ---
+
+[[variants]]
+id = "ci:variant:spirit_shaman_voice_of_the_city"
+name = "Voice of the City (Spirit Shaman)"
+target_class = "Spirit Shaman"
+kind = "acf"
+replaces = ["Wild Empathy"]
+add_class_skills = ["Speak Language"]
+grants = [
+  { level = 1, name = "Voice of the City", summary = "Ex: Add Speak Language as a class skill and communicate across unshared languages via tone and body language (1/conversation check 1d20 + class level + max(Wis, Cha) vs. DC 20 same alphabet / DC 30 different alphabet)." },
+]
+summary = "Trades Spirit Shaman Wild Empathy for Speak Language as a class skill and cross-language nonverbal/paralinguistic comprehension."
+page = 11
+
+[[variants]]
+id = "ci:variant:spirit_shaman_skilled_city_dweller"
+name = "Skilled City-Dweller (Spirit Shaman)"
+target_class = "Spirit Shaman"
+kind = "acf"
+add_class_skills = ["Gather Information", "Sense Motive", "Tumble"]
+grants = [
+  { level = 1, name = "Skilled City-Dweller", summary = "Trade Handle Animal -> Gather Information, Ride -> Tumble, and/or Survival -> Sense Motive on the Spirit Shaman class skill list." },
+]
+summary = "Swaps Spirit Shaman Handle Animal, Ride, and/or Survival class skills for Gather Information, Tumble, and/or Sense Motive."
+page = 8

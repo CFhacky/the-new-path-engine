@@ -1,0 +1,17 @@
+format = "gladius.book"
+id = "savage_species"
+title = "Savage Species"
+zh_title = "野蛮物种"
+publisher = "Wizards of the Coast"
+edition = "3.0e_adapted"
+tier = "wotc_legacy"
+stage = "rewritten"
+bahamut_pcc = "data/35e/wizards_of_the_coast/supplement/savage_species/_savage_species.pcc"
+includes = [
+  "classes_prestige.toml",
+  "classes_monster_progression.toml",
+  "feats.toml",
+  "templates.toml",
+  "races_anthropomorphic.toml",
+  "spells_and_equipment.toml",
+]
