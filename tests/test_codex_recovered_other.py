@@ -49,11 +49,11 @@ class Table(unittest.TestCase):
                                 "terms_and_affixes": 143, "teatd_realm": 55,
                                 "whfb_wargame": 73, "wh40k_wargame": 18})
         done = {f: counts[f]["converted"] for f in counts}
-        self.assertGreaterEqual(done["ad2e_monster"], 49)
+        self.assertGreaterEqual(done["ad2e_monster"], 67)
         self.assertGreaterEqual(done["whfb_wargame"], 55)
         self.assertGreaterEqual(done["wh40k_wargame"], 7)
-        self.assertGreaterEqual(done["terms_and_affixes"], 6)
-        self.assertEqual(done.get("prestige_class", 0), 0)
+        self.assertGreaterEqual(done["terms_and_affixes"], 7)
+        self.assertGreaterEqual(done["prestige_class"], 8)
         self.assertEqual(done.get("teatd_realm", 0), 0)
 
     def test_table_holds_engine_values_and_receipts_only(self):
@@ -84,10 +84,11 @@ class Table(unittest.TestCase):
     @unittest.skipUnless(HAVE_EXPORT, NO_EXPORT)
     def test_committed_table_is_the_converter_output(self):
         rows, _ = c.recovered_rows(EXPORT)
+        names = c.context(EXPORT)
         table = c.table_cache()
         for key, row in rows:
             want = {k: v for k, v in table[key].items() if k != "fighter"}
-            self.assertEqual(dumps(c.convert(row)), dumps(want), key)
+            self.assertEqual(dumps(c.convert(row, names)), dumps(want), key)
 
 
 class Parsers(unittest.TestCase):
@@ -123,6 +124,55 @@ class Parsers(unittest.TestCase):
         self.assertEqual([(e["dice"], e["bonus"], e["accuracy"]) for e in full],
                          [("1d4", 4, 7), ("1d4", 4, 7), ("2d6", 0, 7)])
 
+    def test_adnd2_qualified_values_and_size_variants(self):
+        base = dict(armor_class="2", no_of_attacks="1", damage_attack="1d8", movement="12",
+                    special_attacks="Nil", special_defenses="Nil", magic_resistance="Nil")
+        overlay, _ = c.adnd2_overlay(dict(base, thac0="15 (made-up note)", hit_dice="5"))
+        self.assertEqual(overlay["bab"], 5)
+        self.assertIn("THAC0 qualifier in parentheses (described in the text) not carded",
+                      overlay["omitted"])
+        row = dict(base, thac0="17 (4 HD), 13 (8 HD)", hit_dice="4 or 8",
+                   damage_attack="1d4 + 1 hp/HD")
+        overlay, _ = c.adnd2_overlay(row)
+        self.assertEqual((overlay["bab"], overlay["hp"]), (3, 18))
+        attack = overlay["abilities"]["Attack"]["effects"][0]
+        self.assertEqual((attack["dice"], attack["bonus"]), ("1d4", 4))
+        self.assertEqual(c.adnd2_intake(row), dict(thac0="17", hit_dice="4"))
+        overlay, _ = c.adnd2_overlay(dict(base, armor_class="5, tail 1", thac0="16",
+                                          hit_dice="4"))
+        self.assertEqual(overlay["ac"], 15)
+        with self.assertRaisesRegex(c.Unsupported, "number of attacks"):
+            c.adnd2_overlay(dict(base, thac0="16", hit_dice="4", no_of_attacks="Special"))
+        with self.assertRaisesRegex(c.Unsupported, "THAC0 not a fixed value"):
+            c.adnd2_overlay(dict(base, thac0="Varies (16)", hit_dice="4"))
+
+    def test_prestige_level_table(self):
+        text = ("Invented heading line\nWARDEN OF NOWHERE\nClass Base Fort Ref Will\n"
+                "1st +1 +2 +0 +0 Made-up feature\n2nd +2 #3 +0 +0\n3rd +3 +3 +] +1\n"
+                "4th\nSth\nSkill Points at Each Level: 4 + Int modifier.\n")
+        f = {"hit_die": "d10"}
+        rule = c.prestige_progression("Warden of Nowhere", f, text, {"Warden of Nowhere"})
+        self.assertEqual({k: rule[k] for k in ("hit_die", "bab", "fort", "ref", "will",
+                                                "skill_points", "levels")},
+                         dict(hit_die=10, bab="good", fort="good", ref="poor", will="poor",
+                              skill_points=4, levels=5))
+        c.validate_progression(rule)
+        # A table under another class's heading is not this class's.
+        other = text.replace("WARDEN OF NOWHERE\n", "WARDEN OF NOWHERE\nOTHER INVENTED PATH\n")
+        with self.assertRaisesRegex(c.Unsupported, "level table unreadable"):
+            c.prestige_progression("Warden of Nowhere", f, other,
+                                   {"Warden of Nowhere", "Other Invented Path"})
+        with self.assertRaisesRegex(c.Unsupported, "no heading"):
+            c.prestige_progression("Some Other Class", f, text, {"Warden of Nowhere"})
+        with self.assertRaisesRegex(c.Unsupported, "base class"):
+            c.prestige_progression("Warden of Nowhere", {"hit_die": "d10 (a) / d6 (b)"}, text, ())
+        bad = text.replace("3rd +3 +3", "3rd +3 +5")
+        with self.assertRaisesRegex(c.Unsupported, "nonstandard"):
+            c.prestige_progression("Warden of Nowhere", f, bad, {"Warden of Nowhere"})
+        self.assertEqual(c.table_value("42", 3), 2)
+        self.assertEqual(c.table_value("#3", 4), 3)
+        self.assertIsNone(c.table_value("+9", 3))
+
     def test_wargame_profiles(self):
         card, actor = c.tabletop_card({"profile": "M 4 WS 4 BS 4 S 4 T 4 W 1 I 4 A 1 Ld 8 Sv 3+"},
                                       "wh40k")
@@ -135,6 +185,8 @@ class Parsers(unittest.TestCase):
             c.tabletop_card({"profile": "BS 4 Front 11 Side 11 Rear 10"}, "wh40k")
         with self.assertRaisesRegex(c.Unsupported, "random or variable T"):
             c.tabletop_card({"profile": "M 6 WS 3 S 4 T D3 W 2 A 1"}, "whfb")
+        with self.assertRaisesRegex(c.Unsupported, "'-' for T"):
+            c.tabletop_card({"profile": "M - WS 4 S 3 T - W - I 4 A 1 Ld 7"}, "whfb")
 
     def test_affixes_read_their_number_or_name_their_gap(self):
         patch, kind = c.dmg_affix("Shock", "Made-up text: it deals an extra 2d4 points of "
@@ -152,6 +204,13 @@ class Parsers(unittest.TestCase):
                         "points of acid damage.")
         with self.assertRaisesRegex(c.Unsupported, "alignment-conditional"):
             c.dmg_affix("Holy", "")
+        patch, kind = c.dmg_affix("Keen", "Made up: it doubles the threat range of a blade.")
+        self.assertEqual((kind, patch), ("weapon", {"threat_multiplier": 2}))
+        self.assertEqual(c.apply_weapon(c.REFERENCE_PROFILE, patch)["critical"], 17)
+        self.assertEqual(c.apply_weapon(dict(c.REFERENCE_PROFILE, critical=20),
+                                        patch)["critical"], 19)
+        with self.assertRaisesRegex(c.Unsupported, "unreadable"):
+            c.dmg_affix("Keen", "Made up: sharp.")
         self.assertIn("(+20%)", c.gurps_modifier_gap({"cost": "+20%"}))
         self.assertIn("limitation", c.gurps_modifier_gap({"cost": "-10%/level"}))
 
@@ -178,7 +237,24 @@ class Rules(unittest.TestCase):
                 card = c.apply_armor({"resistance": {}}, e["rule"])
                 self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
             kinds[e["kind"]] += 1
-        self.assertEqual(kinds, Counter(weapon=1, armor=5))
+        self.assertEqual(kinds, Counter(weapon=2, armor=5))
+
+    def test_prestige_progressions_give_level_values(self):
+        rows = converted("class_progression")
+        self.assertGreaterEqual(len(rows), 8)
+        for key, e in rows:
+            family, book, name = key.split("#")[0].split("|", 2)
+            last = c.progression(family, book, name, e["rule"]["levels"])
+            first = c.progression(family, book, name, 1)
+            self.assertEqual(first["fort"], 2 if e["rule"]["fort"] == "good" else 0, key)
+            self.assertGreaterEqual(last["bab"], first["bab"], key)
+            with self.assertRaises(ValueError):
+                c.progression(family, book, name, e["rule"]["levels"] + 1)
+        dragon = ("prestige_class",
+                  "Dragon Magazine Prestige Class Compendium (Issues 274-353)")
+        self.assertEqual(c.progression(*dragon, "Sworn Slayer", 4),
+                         dict(hit_die=10, skill_points=4, bab=4, fort=4, ref=1, will=1))
+        self.assertIsNone(c.progression(*dragon, "No Such Class", 1))
 
     def test_plugin_contract(self):
         dmg = ("35", "terms_and_affixes", "Dungeon Masters Guide v3.5")
@@ -251,18 +327,20 @@ class KernelParity(unittest.TestCase):
         self.assertEqual(set(turns), {"ad2e_monster", "whfb_wargame", "wh40k_wargame"})
 
     def test_affixes_match_on_the_kernel(self):
-        """The Shock rider on the hobgoblin's longsword against an evoker who
-        wears each resistance patch (plus a test-only 1d6 rider of the patch's
-        energy, so every resistance meets damage of its kind)."""
+        """The Shock rider and the Keen threat range on the hobgoblin's
+        longsword against an evoker who wears each resistance patch (plus a
+        test-only 1d6 rider of the patch's energy, so every resistance meets
+        damage of its kind)."""
         hob = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         evoker = json.loads((CONTROLS / "evoker.json").read_text(encoding="utf8"))
-        (_, shock), = converted("weapon")
+        (_, shock), = [x for x in converted("weapon") if "riders" in x[1]["rule"]]
+        (_, keen), = [x for x in converted("weapon") if "threat_multiplier" in x[1]["rule"]]
         armors = converted("armor")
         tmp = [ROOT / "tests" / f"_rec_unit{k}.json" for k in range(2)]
         hits = Counter()
         try:
             for key, armor in [(None, None)] + armors:
-                riders = [copy.deepcopy(shock["rule"])]
+                riders = [copy.deepcopy(shock["rule"]), copy.deepcopy(keen["rule"])]
                 if armor:
                     (kind, _), = armor["rule"]["resistance"].items()
                     riders.append({"riders": [{"kind": kind, "value": "1d6"}]})

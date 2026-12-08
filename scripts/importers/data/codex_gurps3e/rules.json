@@ -1440,7 +1440,7 @@
   "sha256": "034257d9f25657b2ca0af4f05c2f114ea17dfcbb56c042604661d7519eb549d5"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Animate Furniture": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "35ef911332e14af1b1b5604d625cc9ab4ceeabb7af61b7217d7feb1da5614db1"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Appraiser’s Loupe": {
@@ -1448,7 +1448,7 @@
   "sha256": "8d4fcb34f5e2a6f65414658f8feb02be09014d1d91847ad7a43a85debefd93c7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Armor of the Grand Caliph": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "bc65c29f36d4cbdced7ce08cdb605ad3f07d297d5db6c92533f7e5e4b963e4be"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Arreniken’s Arcane Atlas": {
@@ -1505,8 +1505,20 @@
   "sha256": "aada58d40b553c6a9c1c4a5583d7b3636fa97dd915dff7b718b8e17e094c5b98"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Bloodstlaker": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "c52809bfef387d38839ca4f61bd4b2dcd732ce36b1c877006c93dd415c86e7c4"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "c52809bfef387d38839ca4f61bd4b2dcd732ce36b1c877006c93dd415c86e7c4",
+  "weapon": {
+   "accuracy": 1,
+   "base": "Thrusting Broadsword",
+   "omitted": [
+    "fatigue drain on a hit (needs primitive: fatigue damage)"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Body Oil": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -1569,19 +1581,25 @@
   "sha256": "4b599d7a5bd443a60771a5fb56e9b0496ae3be07f8c8d7a1c13c25f09cbfa596"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Centaur’s Bow": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: mounted-combat modifiers",
   "sha256": "48e5e42fe1f3bcad74ed83cc692f2fe5e28e90ab3fc5a32375477a7751c6c235"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Cesti of Giant Fists": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: doubled swing damage",
   "sha256": "ad793d7fe9c0ff5cb66fc5d5bde8483ed22393c758ddd96aa4562fe3e3f68305"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Chainlash Shield": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "defense": {
+   "omitted": [
+    "entangles a blocked weapon (Contest of Skills)"
+   ],
+   "pd": 3
+  },
+  "params": [],
   "sha256": "561c59b1ca2ec479d4068839190dae506b858d675b0db81dc42544e7dc49f418"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Chainmail Bikini": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "66e4dab33914056b619534111f1f45ca87ba2ded023be00c19638b178e74cbb7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Chime of Impressive Service": {
@@ -1685,15 +1703,26 @@
   "sha256": "26e1cb14d8539ad44632b22b7b7bf937356d33ccbf8fd66f9aeaed6c406afa02"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Damnable Dagger": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "8356027015bab01a6ddff86114ebe6a7f054f156e25d0fbb76b3ed2ea3770dd6"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "8356027015bab01a6ddff86114ebe6a7f054f156e25d0fbb76b3ed2ea3770dd6",
+  "weapon": {
+   "base": "Dagger",
+   "omitted": [
+    "possessing spirit (Contest of Wills, outside the fight)"
+   ],
+   "puissance": 2
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Dancing Pipes": {
   "gap": "source: no combat rule in the text (utility or plot item)",
   "sha256": "2e99ca7bf31bba07fdb918eb3aaaa24ac9214487d8a2afe79161221bfa23d5a0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Dancing Shield": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated defender (independent blocks)",
   "sha256": "910d49870e40fbd78d006944d1ee3152909fc9fefc178423c275fcdc5a48a6d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Dark Throne": {
@@ -1709,8 +1738,20 @@
   "sha256": "dc6dac271e8c1a04819832ecff85b42925f0d9a36a4bc44f6bb6e94bb2ecd5a1"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Deathknell": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "fc08edcbb810c619ce241665e38bcee3e74cb6aa78bdc6e4e6dcdbed3ec79dba"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "fc08edcbb810c619ce241665e38bcee3e74cb6aa78bdc6e4e6dcdbed3ec79dba",
+  "weapon": {
+   "accuracy": 1,
+   "base": "Shortsword",
+   "omitted": [
+    "wounds bleed (needs primitive: bleeding)"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Debonair Cravat": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -1733,8 +1774,24 @@
   "sha256": "3d1f20e0d0aa94f796b4874d2f06f59ecad31cdbc4231baebce918cf99a70e4e"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Diamond Nails": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "8b9bd228457e208dc7b999785f0b1c9ee58d01c9ec3602e613f4bc922f36c3ed"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "8b9bd228457e208dc7b999785f0b1c9ee58d01c9ec3602e613f4bc922f36c3ed",
+  "weapon": {
+   "modes": [
+    {
+     "base": "2",
+     "reach": "C",
+     "st": "sw",
+     "type": "cut",
+     "usage": "Swung"
+    }
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Diseased Lute": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -1838,7 +1895,7 @@
   "sha256": "63a61940ea87cd90d17fe0039e613ae347a32f3603a09586692c8c6742657080"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Explosive Arrows": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: explosion (damage in adjacent hexes)",
   "sha256": "2e7eee585679f6d4fc0dba0b18f34a13a253282fcf212d472171eb4bafc7bdfe"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Faithful Feather Duster": {
@@ -1854,11 +1911,11 @@
   "sha256": "3329dabb67cbbeb235cb1cc62337c45eb66876ee931c926ccd1563095dc71ea2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Fishscale Mail": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "f7c46353a2da3ab369d91cd6a08765b8d98d226e3ddd01451a0afce3c5f12609"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Flame-Servant’s Urn": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "be921812f694e7fb94813fe3ffbebb27d67c1d2afacd6d209579093fdd6b1543"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Flatterer’s Foil": {
@@ -1906,7 +1963,7 @@
   "sha256": "4253cdd7044d401b6e0ab5e9728608d1b36df36712f90c6943bcdbb89cb080f7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Glass Turtle": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "8e3352efcad4bfe598c0e3c7266b05e8070483347a6ec049a3a3578eab95f70a"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Glitterguard": {
@@ -1914,8 +1971,20 @@
   "sha256": "4c63edd7354256735eb5598e5efd6802d2268ee2fe116532af3e9a81f8ec2a81"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Gloom": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "ebc731331009b52f2b66c522615b2b5c0301ff8c38c230e16370b40cd5f24893"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "ebc731331009b52f2b66c522615b2b5c0301ff8c38c230e16370b40cd5f24893",
+  "weapon": {
+   "accuracy": 3,
+   "base": "Thrusting Broadsword",
+   "omitted": [
+    "darkness on adjacent hexes (needs primitive: area effect)"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Glutton’s Girdle": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -1938,7 +2007,7 @@
   "sha256": "923d24e95809a7e8548765a859787fb3c4ed72c498a9635f666d05d1d5022fe5"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Happy Hammer": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "source: does not attack living beings",
   "sha256": "8ab3735f2807b990437224d6da5a36afb94b6d89521e277b4043fd66821f050f"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Harvester’s Scythe": {
@@ -1962,15 +2031,15 @@
   "sha256": "95057e55b11d54c946c2a8ef9804fd3d9a3d246668b4cd6c92ae876f6f7a09e4"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helm of Awareness": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "80dd9af38b4a728b0e7a52e0388ed62799f78163624fcd9c2d43771514c658b3"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helm of Command": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "881b143552bf7e358c97c450a20da4e4743625a4c299de5af3aac39dbc293285"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helm of Fortitude": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "2676eb4e1940740ad55441458bd987a20cbd891832ea35299c7f311a752d65d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Helpful Bookcase": {
@@ -1982,7 +2051,7 @@
   "sha256": "8e37c5794d77059f506930edf3c4226ee3ed1d9c1c1950134acaed6ff54746b6"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Hippolyta’s Girdle": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "4bc51a1c0e87d9b3ef3457e7e763703dd52c38cd07020d1ee3f90b9e55e4a51b"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Hiram’s Hat": {
@@ -2034,8 +2103,21 @@
   "sha256": "583afa7fcef16713435da0c7e285fc3b7cfe31d261f63a0e5ead31f1ef0585ee"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Infamy": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "40d33146bbd42c37b4237fbcc952b1d692bb621e37df61f2d82e7cf0e77424ae"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "40d33146bbd42c37b4237fbcc952b1d692bb621e37df61f2d82e7cf0e77424ae",
+  "weapon": {
+   "accuracy": 1,
+   "base": "Broadsword",
+   "omitted": [
+    "Shatterproof",
+    "reputation modifier"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Infinite Ladder": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -2090,7 +2172,7 @@
   "sha256": "99a0eef36909efd8535633d3fcbe051f37b8f45c9cfe79da54c4d3c1fb3f9f80"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Juggling Gloves": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: skill modifier",
   "sha256": "d3e9b020cf381a8d485df00d74d084d8770803721926cf013d37b80218f3b058"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Knowing Rose": {
@@ -2150,7 +2232,7 @@
   "sha256": "cb20b37980cc67e52aff190477a93e1e78e909eb939c39a13c2635b842e8b1e1"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Macho Leathers": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "3db8727628f52edfe38f36bf0dd171dc81dc2a1fd07c62181a109cc25aa3600d"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Madness Mirror": {
@@ -2206,7 +2288,7 @@
   "sha256": "a3b7c9223903aa2b16ec4d939b0988da840b281fab1612a050b61c33cd5c4291"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Mariner’s Mail": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "6fe6fe0f0626ff5c9d980b8ab7967e378bb6f5b6318e21133149d36b76019f69"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Martial Bagpipes": {
@@ -2218,7 +2300,7 @@
   "sha256": "2710ed601492247476fcd2d19395f8b41a634e0c33e94572dd8cd33771ab5484"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Medusa Helm": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "033f52b21eba913f4e200b79a9bcd417d9e10d68e5cbfa38a7ee796ce353afd3"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Midas Glove": {
@@ -2258,8 +2340,32 @@
   "sha256": "74cda4d586967b7882ac128c21a33c0ab69ecca84553ee6467656133e0efdfca"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Mountaineer’s Pole": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "ec72b6d5f54bc3b2f4fb4006ff77899f58325c9263f4aa5db16b489248bcaf17"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "ec72b6d5f54bc3b2f4fb4006ff77899f58325c9263f4aa5db16b489248bcaf17",
+  "weapon": {
+   "modes": [
+    {
+     "base": "1",
+     "st": "sw",
+     "type": "imp",
+     "usage": "Swung"
+    },
+    {
+     "base": "2",
+     "st": "thr",
+     "type": "imp",
+     "usage": "Thrust"
+    }
+   ],
+   "omitted": [
+    "unbalanced; Halberd-3 or Polearm-2 skill (fold into attack)"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Narcissus Window": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -2274,7 +2380,7 @@
   "sha256": "6f750925c682c8225393c05edde6d7f03deb750b7d23574aa5a7f1b7aafe7478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu’s Nightmare": {
@@ -2298,23 +2404,44 @@
   "sha256": "21e01f45093eebc57deca5b8252ce589c6d247ed1ac4b5c795b23785fe16e5e0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Octopus Harness": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "252450e16097d31805579f38eba2e8c953fe7bef8247f8ee1b119f19acce770c"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Ogre Club": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "98d5b9b8b8f6422878bb5ed0c8ac2ace47c96819717fbcccfb58603c37cc178a"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "98d5b9b8b8f6422878bb5ed0c8ac2ace47c96819717fbcccfb58603c37cc178a",
+  "weapon": {
+   "modes": [
+    {
+     "base": "4",
+     "st": "sw",
+     "strength": "15",
+     "type": "cr",
+     "usage": "Swung"
+    }
+   ],
+   "omitted": [
+    "6 extra fatigue points",
+    "Shatterproof and fire immunity",
+    "breaks weapons as a 25 lb. weapon"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Ogre’s Shoulders": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "62170c41e41fcef4a91e12f4a5ce08599d0e2729c92ff1c16da806ee41284478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|One-Stroke Axe": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "source: damage applies to plants only",
   "sha256": "93dbe3126a997c1bf7b6a0da2265b2f4efbb5e1b57989e38a122a9a58e59a909"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Orcbalm": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "source: healing amount not stated (energy of the Major Healing effect)",
   "sha256": "fd7f9287924535a46bd8bb5627bc38d12bddcccba2c2d7e36fbd99432e4ac6af"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Orchestral Kazoo": {
@@ -2330,7 +2457,7 @@
   "sha256": "d30ecef0e00a66d57c00dde28587b2c9430809efd5443f24ee4f626a845feee0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Peacemaker’s Staff": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: quick contest against the subject's attribute (resisted spell)",
   "sha256": "544e53ce3fa21f81aeb1a5683d771eb7adbc5cfca77cee7d7f69c95bc5fe1224"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Pen of Translation": {
@@ -2390,7 +2517,7 @@
   "sha256": "c549ff914e566ec46c1c96302c1f075ca2c5174d618c20c96ba81ded2e792165"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Productive Ice Pick": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: damage rider conditional on penetrating DR",
   "sha256": "a18a19ba2266c6bc37130c8d1c2d53f0ae05d57f84c21e8a04f6a810736a2831"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Pyrotechnic Arrows": {
@@ -2402,7 +2529,7 @@
   "sha256": "52a2749ab1936a43fc8c43335a98e023d7af614f62241712d45161dc71fbf8ff"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rainbow Chainmail": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "5dbdf9f396462dfe95f348558ca1719f4224e055dca28e82e61be922e9971b11"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rapunzel’s Shampoo": {
@@ -2422,7 +2549,7 @@
   "sha256": "d82d7cbe53415277e68215ec7217b0db1b52592543795538f61aed4de0b12124"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Relentless Pursuer": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "f7f8c143a3b27b045b1f00c7452c9e373b632a32accc353202a9dbe73566fb87"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Relic Cloth": {
@@ -2466,7 +2593,7 @@
   "sha256": "a2407cad8e0219403b2036a74bd692fd53d024dc395bb3e324a99f611b2da3c1"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rolling Hill": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "cb7dda77260544412129cbee3df08d3f4146e04bedc2f9fe038997b85967f034"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rootboots": {
@@ -2474,7 +2601,7 @@
   "sha256": "911b26d65f934dcf704df259a34f25e58a323581b7e614fc571da3cde7d16ab7"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Rubber Armor": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "b44d6d5a03b4c149485121ea833337c9dfeed5718e5ebe878126a1bba3b14bff"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sacred Ewer": {
@@ -2494,7 +2621,14 @@
   "sha256": "010b9d71c38c14f2f689f96f003a3b5b035a61982235472cb5762513909395a3"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Salamander Shield": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "defense": {
+   "omitted": [
+    "blocked weapons may shatter (roll per block)",
+    "cold haze within 2 hexes"
+   ],
+   "pd": 2
+  },
+  "params": [],
   "sha256": "5b189a31a6680797c08a1123915cf7dbd3c3f0dda91540af1f0aceeee4dc767f"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sanctuary Stone": {
@@ -2538,7 +2672,7 @@
   "sha256": "2b3c1e693efe7e1eee0aba4211acd6d82531f9abf7a82ed6901d30163b0ba269"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shabby Armor": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "dcf6439f362ba9fe914154c8624cc899d39664e04fb6cb26d073c77b750076ff"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shadow Gown": {
@@ -2550,7 +2684,7 @@
   "sha256": "60f6b527f625ef91ccedc32e18678a8ed1ad303c41b0462945c6c2925a3ed1ac"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shimmering Surcoat": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "e286bd0b20bf97e915ab58dd2a4978fe26aaad1dab77bc3f9ee4b6e6eba6dc84"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Shoe Fly Powder": {
@@ -2634,7 +2768,7 @@
   "sha256": "ebaf1704ad142d7463ddf49542dfbeaf8921d24fda6050ec10484c7f53604d5a"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Staff of Cursing": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: multi-second casting (Curse)",
   "sha256": "8341d5b5327ba66526adacbf64a7b083c38eb1fb2588a4c7c041baedcc189e7d"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Stalker’s Hat": {
@@ -2678,7 +2812,7 @@
   "sha256": "193c06530dbb6325f9041ab2b7ec6344796ad3366ef983cb10fcfd263a393aa2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Strombolt’s Armor": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "10aa0dc5f64a4ff15842a13f2b9f445edce3f105c6f3f3d094e6fbb89ee589d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sturdyfoot Ring": {
@@ -2724,7 +2858,7 @@
   "sha256": "9a2de9ea595f22a26a54e49bd35dd65f6f107eef32c0666f4ad1da4c420c445a"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Superior Sledgehammer": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "5f89de37f29e183612d9d3f5e90feb3793531a8d1040bde6dc66a364fbedd020"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Swashbuckler’s Boots": {
@@ -2732,7 +2866,7 @@
   "sha256": "cafaf993ebc6597be9485c17f7c2d77976c7c27737bf0dfd07e33a05410106c9"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Swashbuckler’s Cloak": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: skill modifier",
   "sha256": "ea9511dbd058290372066168672f69214be4a6f983f82a11895340cf49ba6b6b"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Switchblade": {
@@ -2804,7 +2938,7 @@
   "sha256": "4fdeaa78f161b32faac44f1df5e8bc8c72ec02c57f8bbba59348543eec1ef732"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Tireless Excavator": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "f3ce17f99d4333618dec875e863893b808725f1b92183077fc86843ff8dd4487"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Tithing Bowl": {
@@ -2872,7 +3006,7 @@
   "sha256": "d9d39691cc46643db9ebb5f6adbaa06654aed5e3524c47638aeef71032fc0fb6"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Watch Spider": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: animated servant (Golem)",
   "sha256": "8fe903c6212851231842b39d709e612aa500fb9e053dc2ad45841fa0b417e8e0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Watchbird": {
@@ -2916,7 +3050,7 @@
   "sha256": "dd99e06bc9b4b7a7b1963af57ae79a1b5b65099e5082cfb2c99b0e3203c4f6f0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Wondrous Waterhelm": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: DR modifier",
   "sha256": "4ff47d3f77e508b90bcab1222c174dc1c2a9cc7deec5d444e7123db506950bcd"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Woodland Guide": {
@@ -2972,8 +3106,22 @@
   "sha256": "81f84732e0850040167c05caff0b9d2c1c78c7fad724e6170f01faf6624dd98b"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Assassin's Knives": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "dd57e3865d1f84b901f03ec01f7a587b7d7eb2dd5b28492f11206fdc2559dbba"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "dd57e3865d1f84b901f03ec01f7a587b7d7eb2dd5b28492f11206fdc2559dbba",
+  "weapon": {
+   "base": "Large Knife",
+   "omitted": [
+    "invisible and silent in flight",
+    "returns after one hour",
+    "melee use at -1"
+   ],
+   "puissance": 3,
+   "usage": "Thrown"
+  }
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Audio Armor": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -2988,8 +3136,35 @@
   "sha256": "82d1d83b35033bd220a9c4707fc62cb79c89c240e93af603fceafd67b2f9e77e"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Bishop's Smiter": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
-  "sha256": "5f67abc7e35d52bc494b8e3b15bf60d574fadebe1afcb34e533ff08067c3833e"
+  "params": [
+   "st",
+   "attack",
+   "usage"
+  ],
+  "sha256": "5f67abc7e35d52bc494b8e3b15bf60d574fadebe1afcb34e533ff08067c3833e",
+  "weapon": {
+   "modes": [
+    {
+     "base": "3",
+     "reach": "2",
+     "st": "sw",
+     "type": "cr",
+     "usage": "Swung"
+    },
+    {
+     "base": "-1",
+     "reach": "2",
+     "st": "thr",
+     "type": "cr",
+     "usage": "Thrust"
+    }
+   ],
+   "omitted": [
+    "one turn to ready after a swing",
+    "strikes first against a sensed attack"
+   ],
+   "puissance": 0
+  }
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Bomb Disposal Golem": {
   "gap": "source: no combat rule in the text (utility or plot item)",
@@ -3156,7 +3331,30 @@
   "sha256": "4393c25bb13d43b22d2f07e3c700d50cda97f49e7bab493164fe3599a8f7eaad"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Kahlder's Staff": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "casts": {
+   "omitted": [
+    "Hinder, Haste and Levitate at 16",
+    "glass made passable"
+   ],
+   "skill": 16,
+   "spell": "Minor Healing",
+   "translation": {
+    "energy": [
+     1,
+     3
+    ],
+    "kind": "heal",
+    "omitted": [
+     "cast on another by touch",
+     "-3 per repeat on a subject per day"
+    ],
+    "per": 1
+   }
+  },
+  "params": [
+   "energy",
+   "attack"
+  ],
   "sha256": "0156a027a93718692c06c7172ba5c484d3efb2bccf8dde6b636a05318cad4eeb"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Karmic Restorer": {
@@ -3236,7 +3434,7 @@
   "sha256": "31813d4285f97669b1fa1b1919740e925ff3de0c5b81af000ae1ab431d25e79c"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Quantrill's Pistol": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "source: base firearm not in the GCS Basic Set records",
   "sha256": "a2c8b98cd4b594ab7ec1263d739bf6efc403d263a53127b7096c68e9aae6c8d6"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Restorative Ring": {
@@ -3814,7 +4012,7 @@
   "sha256": "3348994cd8901a872bd90313a44dbdc87ac6996548be170115b0348a7cae28f4"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Duplicate": {
-  "gap": "needs primitive: multi-second casting (equal to the cost, in seconds)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "45492935d23cd6af43eb8b3e8b5f4df5c65b84deaacda0fa71325dc67856275f"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Earth to Water": {
@@ -3850,7 +4048,7 @@
   "sha256": "3f09b038f354538f92d56edf9b01efd11846aa407b13f489a27a552b43075c4b"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enlarge": {
-  "gap": "needs primitive: multi-second casting (5 seconds. enlargement occurs in a few turns)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "d3647134264be54ecef6d7fcbd129dfb5eda917efd4ecfc03655289ed7973873"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Enlarge Object": {
@@ -4170,7 +4368,7 @@
   "sha256": "1beac31314cefb28fd437a59ac2da6ff4f29c4b0e3134642446fa76d6dd22af0"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Maintain Spell": {
-  "gap": "needs primitive: multi-second casting (2 seconds, plus “programming time” if neces-)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "c786eccaaa7cec39f9cfb73c3ae663ea21a4434cf1e740008b79da42e5042336"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Malefice": {
@@ -4614,7 +4812,7 @@
   }
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shrink": {
-  "gap": "needs primitive: multi-second casting (5 seconds. shrinkage occurs in a few turns)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "a51a11aed143ee86152a311961a9a02ab320492c482ad93d11faeba0f592d3c6"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Shrink Object": {
@@ -4710,7 +4908,7 @@
   "sha256": "bd669bf0b07fc0446866ce091ff2bbc723e66c4e3d818dda77be2ad01543f84e"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Power/TL": {
-  "gap": "needs primitive: multi-second casting (2 seconds per point of regained st)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "f073402927c5265809a6c9ae161e100dde682bb5d6227691c942b599bfa6fa7c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Steal Skill": {
@@ -5034,7 +5232,7 @@
   "sha256": "fd27cd1382122b140e9759998402d5942c102abf2078dce4709ae8b9a2a7c070"
  },
  "gurps3e_spell|GURPS Magic (3e)|Alertness": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: sense roll modifier",
   "sha256": "624b345977ffd715dfa9708c19f4a129144d20721b65e8c3c4354d3c35bef2c3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Alter Body": {
@@ -5122,7 +5320,7 @@
   "sha256": "e2bedd04f1228aca014b4f03a4c828a767d55972513dae8b7047fd6e988551eb"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless": {
-  "gap": "needs primitive: multi-second casting (1 minute for every point of energy in the spell)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "900b5427262432498fcfaa4c0bcf8dd098283574a3f34d9b9c1aa882471d2aff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Bless Plants": {
@@ -5242,7 +5440,7 @@
   "sha256": "cca74bdad2b2ae2531c179b324b1959d9e9e49915d8b366ecb1579234928d161"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create (Earth) Elemental": {
-  "gap": "needs primitive: multi-second casting (seconds equal to the total attributes of the elemental)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "2dc1f85a57ad9fa0723ce1b29eb11e1bf24269efce019ef0d7f89ce5b5824a49"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Air": {
@@ -5250,7 +5448,7 @@
   "sha256": "22d122fc375c95475a390d43b2794c89fe5be5ad034b1707a86133425d662a4a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Animal": {
-  "gap": "needs primitive: multi-second casting (equal to cost, in seconds)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "9a08a8d7067a33fcfd811f1bed7f45c9fe59a31444a8c44161c24be21d508eb8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Earth": {
@@ -5262,7 +5460,7 @@
   "sha256": "ed84406b731c85e97b08b480e453c6a77de2bd28fcf8c79eb9a92e71223728c7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Object": {
-  "gap": "needs primitive: multi-second casting (equal to cost, in seconds)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "5125cca6099f8c290ecb978d6a9b1fe02a56d10c9ee37c7d42e7bbeda827001d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Create Plant": {
@@ -5286,11 +5484,11 @@
   "sha256": "76e60c1108264b19c4fa00dd9b575f18b7b41f5837ceec7c0756d7d91e3623b8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Cure Disease": {
-  "gap": "needs primitive: multi-second casting (10 minutes. one try)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "3e10a8029a63d6e0b34b73a65d1ecae050a069c6d85f400adb5bd13a01366540"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse": {
-  "gap": "needs primitive: multi-second casting (2 seconds for a 1-point curse, 4 for a 2-point curse, 6 for)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "8fcf0b359c6712ea9c0216a7714102a1859b1861dc9fad4536169e50f3196db3"
  },
  "gurps3e_spell|GURPS Magic (3e)|Curse-Missile": {
@@ -5354,7 +5552,7 @@
   "sha256": "f88627eef4016e5d71666b741320334f839b787a65c4120f160ee3aed9471145"
  },
  "gurps3e_spell|GURPS Magic (3e)|Disintegrate": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "source: affects objects only",
   "sha256": "185b389a063277a75ae99e7ed598f5741d0fb4b9198dcb3f4c0e78bb3fefb491"
  },
  "gurps3e_spell|GURPS Magic (3e)|Dispel Creation": {
@@ -5665,7 +5863,7 @@
   "sha256": "0b659ce58f0068c775484584ad6584dc9a3215e6df97ac355212208f53a8e879"
  },
  "gurps3e_spell|GURPS Magic (3e)|Heat": {
-  "gap": "needs primitive: multi-second casting (1 minute. each minute raises the target’s temperature by)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "9fbfd31013eefc9bda0422350adc9ffb837a819b06abf1d4846394425593790e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Hex": {
@@ -5799,7 +5997,7 @@
   "sha256": "431125da7e8919ae4213525e917bc1e514a8368d18b2eb8efa53410d28432e30"
  },
  "gurps3e_spell|GURPS Magic (3e)|Instant Regeneration": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: limb regrowth",
   "sha256": "4ae727660e79c120531e69be448e29f7954bceeb7031603178fff8b1db90912d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Instant Restoration": {
@@ -5847,7 +6045,7 @@
   "sha256": "1b5f2b93293b7590d954631fe51fd5bf88b82f133b6484bda63c2056b987edff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lend Health": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: healing that expires",
   "sha256": "4ab8e5abbd538c3a7877fa9a567068d219be32b95174c87084e5162656570d8d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lend Language": {
@@ -5859,7 +6057,7 @@
   "sha256": "7988e0757b24c5b6dcd73de64c45207fde73013f9155e57a813494698005307e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lend Strength": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: fatigue restored to another subject",
   "sha256": "76101dd73ee6e35b748727096db623ab892839f010383711b8ce50324327ec79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Lesser Geas": {
@@ -6072,7 +6270,7 @@
   "sha256": "82a582f9aec413ee04c02898fc669ae1120d7afb21e4ca72c8fb26bab4382945"
  },
  "gurps3e_spell|GURPS Magic (3e)|Neutralize Poison": {
-  "gap": "needs primitive: multi-second casting (30 seconds (beware fast-acting poisons!). one try)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "10d7014221e59f7ab420599376458f4fe137bbaeeae6b85a6a9a0ec4043b9cbe"
  },
  "gurps3e_spell|GURPS Magic (3e)|Night Vision": {
@@ -6192,7 +6390,7 @@
   "sha256": "5bb8e8175e19b84f4a03cc9195fc322c4e9f5814e16dc36d277017949b6378e8"
  },
  "gurps3e_spell|GURPS Magic (3e)|Purify Water": {
-  "gap": "needs primitive: multi-second casting (usually 5 to 10 seconds per gallon, unless a large)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "dd969d848047d9c12ac42d2b210731448acc7b49a8c062469b19cd8a9a9eb398"
  },
  "gurps3e_spell|GURPS Magic (3e)|Quick March": {
@@ -6212,7 +6410,7 @@
   "sha256": "e0002fe381d5c4b72a2778c30b115db350f4afea331d28f4bfa88c6657418b49"
  },
  "gurps3e_spell|GURPS Magic (3e)|Recover Strength": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "source: affects resting recovery only (outside the fight)",
   "sha256": "a56c525aa6d39199f66203ac7893eb3cb400b1fc71454fdaa151923de580bce2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reflect": {
@@ -6220,11 +6418,11 @@
   "sha256": "e3186436009d03b6419d34013e0eeb6c784083ca2a3129e2cb37e70f812d2665"
  },
  "gurps3e_spell|GURPS Magic (3e)|Regeneration": {
-  "gap": "needs primitive: multi-second casting (a minute to cast the spell; a month before the process of)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "a48d188948d7bb624eb8028853951c994bb9ef4c90813ed1fa8ddbc3c81acbdf"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rejoin": {
-  "gap": "needs primitive: multi-second casting (4 seconds per 10 lbs. of subject’s weight)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "bea3209ad6ee937f81d364d44d8331ed7c73c2649b0b609e49e480edb498ec96"
  },
  "gurps3e_spell|GURPS Magic (3e)|Remove Curse": {
@@ -6240,7 +6438,7 @@
   "sha256": "51933f0811d95830db09fc5cca35f8c6bb12588c4a91b8cce67a799d49049b97"
  },
  "gurps3e_spell|GURPS Magic (3e)|Repair Arrow": {
-  "gap": "needs primitive: multi-second casting (4 seconds per arrow)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "e49ee721c095d97219e7b86526e63cc52fd4b24b670089c11b6263af1c31047e"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reptile Control": {
@@ -6252,11 +6450,11 @@
   "sha256": "a6bc0115100d938b7a35277fb9322c14d1cb3c2b97ba1be560da791d7e938351"
  },
  "gurps3e_spell|GURPS Magic (3e)|Resist Cold": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: granted damage-kind immunity",
   "sha256": "2efb80a61670f859526aeb962b14b6e92d1b7fd39ff8bbcd5c7cc38bbb037aed"
  },
  "gurps3e_spell|GURPS Magic (3e)|Resist Fire": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: granted damage-kind immunity",
   "sha256": "69e00b137bcfcd71e565cb4898cf42ad4e4b0a4aa25b1be6cfd0d344db9df099"
  },
  "gurps3e_spell|GURPS Magic (3e)|Resist Pain": {
@@ -6264,7 +6462,7 @@
   "sha256": "c01b31be8fe6c04dd68decfcd28316a78e8e3282b7b0bd944a27ee453721ad51"
  },
  "gurps3e_spell|GURPS Magic (3e)|Restoration": {
-  "gap": "needs primitive: multi-second casting (a minute to cast the spell: a month before the process of)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "2502115c98ce9a41f20041e14165996896a155c4bbb0758e5b0f93484e97d4e2"
  },
  "gurps3e_spell|GURPS Magic (3e)|Restore": {
@@ -6276,7 +6474,7 @@
   "sha256": "5de1321f47c8bee8c2f8a12d0628de18356666228047c9c889076cb3d656cf79"
  },
  "gurps3e_spell|GURPS Magic (3e)|Reverse Missiles": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: missile reflection",
   "sha256": "14783ea2b682f9ae13755c1444a500c01d9afca1757518d5d59f71313becb45d"
  },
  "gurps3e_spell|GURPS Magic (3e)|Rider": {
@@ -6296,7 +6494,7 @@
   "sha256": "62eabe5e1bec73fe58145f92a133736f7f7adb9fab18246a77809c3fd1656044"
  },
  "gurps3e_spell|GURPS Magic (3e)|Ruin": {
-  "gap": "needs primitive: multi-second casting (5 seconds per pound of material ruined)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "20fc636cf430832f37052dc6c3fef00f64e54ca92f38812d5912c80b153f862f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sand Jet": {
@@ -6404,7 +6602,7 @@
   "sha256": "80b99ca8d6f905467da8ec3cdd23d10622da8a184671d873fd72da6889e181ee"
  },
  "gurps3e_spell|GURPS Magic (3e)|Share Strength": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: fatigue shared with another caster",
   "sha256": "04d0e83710eb50310576129d18e038fdb39ff8ad4f135683008694be3e53ed98"
  },
  "gurps3e_spell|GURPS Magic (3e)|Sharpen": {
@@ -6508,11 +6706,11 @@
   "sha256": "2ed7f91ceeb3b61a7021c9648052ebc9c7212b61c2b382296b8a6b2dbf8e881a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Health": {
-  "gap": "needs primitive: multi-second casting (1 minute for every 3 ht drained from the subject)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "61b3a6b15faf7be388289590d25fbd308a8a576a182df123a2443a6a26c53999"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Strength": {
-  "gap": "needs primitive: multi-second casting (1 minute for every 3 st drained from the subject)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "a864708f38275ac8741ff15903a574798d2b157bf7bb5dfa42c6eef921499de4"
  },
  "gurps3e_spell|GURPS Magic (3e)|Steal Youth": {
@@ -6586,7 +6784,7 @@
   "sha256": "338400b8c70fad20e9a99fa6a62c7e5e31ccd297307afd07f84a7a5b1237359f"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon (Earth) Elemental": {
-  "gap": "needs primitive: multi-second casting (30 seconds. gm rolls 2 dice to determine how many)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "4b93fe14bc999b3e2d3e4cca13b29ed8804adbb3df04bf93471636a5f0539c27"
  },
  "gurps3e_spell|GURPS Magic (3e)|Summon Demon": {
@@ -6682,7 +6880,7 @@
   "sha256": "7c68802be51fb7c53f4c963c8f1b9e5bd07de136d0efcdceaee989b09b9b64ff"
  },
  "gurps3e_spell|GURPS Magic (3e)|Volcano": {
-  "gap": "needs primitive: multi-second casting (one hour until the first effects are visible. continued)",
+  "gap": "needs primitive: multi-second casting (scaled or variable time)",
   "sha256": "124306350d60ec45893f15fe6d3250ef8dc56509c3673d5a6b74d2a825eff34c"
  },
  "gurps3e_spell|GURPS Magic (3e)|Walk Through Earth": {
@@ -6742,11 +6940,11 @@
   "sha256": "bb0d383bd5871b274021fdf02972194baeab755ef0c51270e790621c34dc917a"
  },
  "gurps3e_spell|GURPS Magic (3e)|Winged Knife": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "source: damage and energy depend on the thrown weapon",
   "sha256": "21192e67a821c972bfc7a2e26978a7217afd45b1a19d4d5797c8c968b0dd1fef"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wisdom": {
-  "gap": "source: no combat rule in the text (utility spell)",
+  "gap": "needs primitive: GURPS attribute modifier (IQ)",
   "sha256": "ade81cee59735a1411f095b09c067664b3d74fd0841ac0be7aea516d6ac591b7"
  },
  "gurps3e_spell|GURPS Magic (3e)|Wish": {

@@ -823,10 +823,76 @@
    "sha256": "d3656dc49f890328005650bb814fced6c249bd9af81c0f88f9e71684f1a3a833"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Darklight": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "93989bdd207893a67262c188ec67b0407162d3d27fb4f01993098795145fdcbf",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "darklight-ad2e",
+   "intake": {
+    "hit_dice": "6+6",
+    "thac0": "13"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 7,
+        "bonus": 0,
+        "dice": "1d4",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     },
+     "Attack (2 attacks)": {
+      "effects": [
+       {
+        "accuracy": 7,
+        "bonus": 0,
+        "dice": "1d4",
+        "offsets": [
+         0,
+         0
+        ],
+        "op": "profile"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "bab": 7,
+    "defense": 0,
+    "dr": 0,
+    "hp": 33,
+    "initiative": 0,
+    "max_hp": 33,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 0, THAC0 13"
+    ],
+    "omitted": [
+     "THAC0 qualifier in parentheses (described in the text) not carded",
+     "hit dice qualifier in parentheses (described in the text) not carded",
+     "movement modes beyond the first rate",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 2,
+     "ref": 2,
+     "will": 2
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "ae1b9fa719f4c5b12ac0e29ef74b9824d36a7e25fdf220580126a822ce1646ae"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Devete": {
@@ -1061,7 +1127,7 @@
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Facet": {
    "edition": "ad&d 2e",
    "fields_sha256": "02ecc97ada898035fdac58429c48a608f89f37a197af75a6fa2e45b3151e3073",
-   "gap": "source: THAC0 not a fixed value",
+   "gap": "source: damage not a dice list",
    "rule": null,
    "sha256": "22f41c6e05b8005e650d248d2c26751fa5a35a86ab53f9302124c4b9f0dafa9a"
   },
@@ -1584,10 +1650,58 @@
    "sha256": "c6b4e6f56b894fadb1b2e0836ba9088f72663a256d83011432cc28c194123f2a"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Ooze Sprite": {
+   "actor": {
+    "speed": 15
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "da000c8686501e14e005b4c60d8273f21f3600134538b17c8770d9a193e6c680",
-   "gap": "source: hit dice not a fixed value",
-   "rule": null,
+   "fighter": "ooze-sprite-ad2e",
+   "intake": {
+    "hit_dice": "3",
+    "thac0": "17"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 3,
+        "bonus": 0,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 14,
+    "bab": 3,
+    "defense": 0,
+    "dr": 0,
+    "hp": 13,
+    "initiative": 0,
+    "max_hp": 13,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 6, THAC0 17"
+    ],
+    "omitted": [
+     "hit dice qualifier in parentheses (described in the text) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "b7f12c9197f4400ecd8f980f235038b51c9fd1bdc4d50bbd154055a5a70d6d8b"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Opposition": {
@@ -1598,30 +1712,174 @@
    "sha256": "7b6ac19466c31b2d3503afff3675c316681a0a666203e9bac14a0d54428e77c0"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Paraelemental, Ice": {
+   "actor": {
+    "speed": 15
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "707a9b6f502e22e47113d57e4bdd466cb72fe089d77eca6019ab67cecbd857c7",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "paraelemental-ice-ad2e",
+   "intake": {
+    "hit_dice": "8",
+    "thac0": "13"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 7,
+        "bonus": 0,
+        "dice": "3d8",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 17,
+    "bab": 7,
+    "defense": 0,
+    "dr": 0,
+    "hp": 36,
+    "initiative": 0,
+    "max_hp": 36,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 3, THAC0 13"
+    ],
+    "omitted": [
+     "size variants above 8 HD (8, 12 or 16 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 2,
+     "ref": 2,
+     "will": 2
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "fe813c574faea96fa705e7b7209890928cb75531ad17707114d3c8dcd26e2557"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Paraelemental, Magma": {
+   "actor": {
+    "speed": 15
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "47ebb2da41ab814687143988b61e23be5a311f0ae76ba3ad753faea34939486f",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "paraelemental-magma-ad2e",
+   "intake": {
+    "hit_dice": "8",
+    "thac0": "13"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 7,
+        "bonus": 0,
+        "dice": "3d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 17,
+    "bab": 7,
+    "defense": 0,
+    "dr": 0,
+    "hp": 36,
+    "initiative": 0,
+    "max_hp": 36,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 3, THAC0 13"
+    ],
+    "omitted": [
+     "size variants above 8 HD (8, 12 or 16 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 2,
+     "ref": 2,
+     "will": 2
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "fe813c574faea96fa705e7b7209890928cb75531ad17707114d3c8dcd26e2557"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Paraelemental, Ooze": {
+   "actor": {
+    "speed": 90
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "f674a8fb0ad42df01af34a029585ccd7751edba717fbb392fe91f12f0da1ed2d",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "paraelemental-ooze-ad2e",
+   "intake": {
+    "hit_dice": "8",
+    "thac0": "13"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 7,
+        "bonus": 0,
+        "dice": "2d8",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "bab": 7,
+    "defense": 0,
+    "dr": 0,
+    "hp": 36,
+    "initiative": 0,
+    "max_hp": 36,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 0, THAC0 13"
+    ],
+    "omitted": [
+     "size variants above 8 HD (8, 12 or 16 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 2,
+     "ref": 2,
+     "will": 2
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "fe813c574faea96fa705e7b7209890928cb75531ad17707114d3c8dcd26e2557"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Paraelemental, Smoke": {
    "edition": "ad&d 2e",
    "fields_sha256": "84e5a55fbc40cdda845ccf8510fc54aa0f4a00bccda954b92750c10fa3699e47",
-   "gap": "source: THAC0 not a fixed value",
+   "gap": "source: number of attacks not a fixed value",
    "rule": null,
    "sha256": "fe813c574faea96fa705e7b7209890928cb75531ad17707114d3c8dcd26e2557"
   },
@@ -1960,59 +2218,445 @@
    "sha256": "881ed582557b1c44ab744a9b8399e2f70407ce4be7223697c0b1e0fe68bba649"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Negative), Ash": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "c55c29ddc595bd646f91aa3a1ee9ea937d4c42c803b08ef80e66bbb502b47cbf",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-negative-ash-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 17,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 3, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "4e82f96badd55b81e9e542b8fb2c56cd3b08439fefc986c22a4a8fa4dd4a8354"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Negative), Dust": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "23465d48af5b754750284c3385047635b2e04cf26275dc4b9ca8afc145296a66",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-negative-dust-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 21,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC -1, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "4e82f96badd55b81e9e542b8fb2c56cd3b08439fefc986c22a4a8fa4dd4a8354"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Negative), Salt": {
+   "actor": {
+    "speed": 10
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "c0003a08e2f7b5f3ecf686d9c655dcb896c8deed9a5fb0bdaebf30edd1ef5b14",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-negative-salt-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d8",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 19,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 1, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "4e82f96badd55b81e9e542b8fb2c56cd3b08439fefc986c22a4a8fa4dd4a8354"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Negative), Vacuum": {
+   "actor": {
+    "speed": 90
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "6356593e8df70d007afbe74f257aa57d76e08c501e588095cf76f6a2aaae2be1",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-negative-vacuum-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d4",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 21,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC -1, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "4e82f96badd55b81e9e542b8fb2c56cd3b08439fefc986c22a4a8fa4dd4a8354"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Positive), Lightning": {
+   "actor": {
+    "speed": 45
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "a982c8fbd82c8fd7164a49a14af9dd0f9b90de17cb0369dcddc5272c80f8c58c",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-positive-lightning-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 18,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 2, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "movement modes beyond the first rate",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "5e8f087f299f63176efee6aaf19de5b3c6f5b01b95b336f5212a038b03650480"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Positive), Mineral": {
+   "actor": {
+    "speed": 15
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "44e17f184a7a06d5aaa4e7065455633e804132d17fd2678c4541de1b256abf5a",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-positive-mineral-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d8",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 0, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "5e8f087f299f63176efee6aaf19de5b3c6f5b01b95b336f5212a038b03650480"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Positive), Radiance": {
+   "actor": {
+    "speed": 120
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "9b6c166a3970f3aaed665e53d0d5ac8dc4ff68c71f490b364422fadbc399f378",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-positive-radiance-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d3",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 0, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "movement modes beyond the first rate",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "5e8f087f299f63176efee6aaf19de5b3c6f5b01b95b336f5212a038b03650480"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Quasielemental (Positive), Steam": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "19132be8b92140175d6f002b14e5a95e4231fca378f772a39c5de326cca032e8",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "quasielemental-positive-steam-ad2e",
+   "intake": {
+    "hit_dice": "6",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 18,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 2, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 6 HD (6, 9 or 12 HD) not carded",
+     "movement modes beyond the first rate",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "5e8f087f299f63176efee6aaf19de5b3c6f5b01b95b336f5212a038b03650480"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Rast": {
@@ -2198,7 +2842,7 @@
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Scile": {
    "edition": "ad&d 2e",
    "fields_sha256": "fbb4337f520657a8375132619a3a66ace1d930dd1c5e329c140d38651f21d4fe",
-   "gap": "source: damage not a dice list",
+   "gap": "source: number of attacks not a fixed value",
    "rule": null,
    "sha256": "90ac221c57742f83110f9f653658c638c243edc317188c3685d27e77248ca22b"
   },
@@ -2271,10 +2915,76 @@
    "sha256": "5ca11e2d3a03de423c50fdcec6d4c36e91554f6df29a00cb3742158fb193a075"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Sislan": {
+   "actor": {
+    "speed": 60
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "2f02bf0d32c56ca14fbb55444cd71a8eed3b29ed41861eb7e663fa1af530e43f",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "sislan-ad2e",
+   "intake": {
+    "hit_dice": "6+3",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     },
+     "Attack (3 attacks)": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "1d6",
+        "offsets": [
+         0,
+         0,
+         0
+        ],
+        "op": "profile"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 18,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 30,
+    "initiative": 0,
+    "max_hp": 30,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 2, THAC0 15"
+    ],
+    "omitted": [
+     "THAC0 qualifier in parentheses (described in the text) not carded",
+     "movement modes beyond the first rate",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "5d68fd0f338ab2fcd7114118ff63a40c90508dfaa063b1d41067a587a5294c7f"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Suisseen": {
@@ -2358,10 +3068,60 @@
    "sha256": "ce66f0848f348a30eff50fb75fea62aa51565a292f1a7c9c61684dfd6fb58b6b"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Thoqqua": {
+   "actor": {
+    "speed": 30
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "de900a8a0b618148408c8f61d1c54398b289ab0d371ecb830ffd311f8374d5ff",
-   "gap": "source: hit dice not a fixed value",
-   "rule": null,
+   "fighter": "thoqqua-ad2e",
+   "intake": {
+    "hit_dice": "3",
+    "thac0": "17"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 3,
+        "bonus": 0,
+        "dice": "2d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 18,
+    "bab": 3,
+    "defense": 0,
+    "dr": 0,
+    "hp": 13,
+    "initiative": 0,
+    "max_hp": 13,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 2, THAC0 17"
+    ],
+    "omitted": [
+     "hit dice qualifier in parentheses (described in the text) not carded",
+     "alternative attack routines (\"or\") not carded",
+     "movement modes beyond the first rate",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "4a084f8b21b0528fe034336e4033e62d714507974c3bf85b6362f3e40c565704"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Trilloch": {
@@ -2608,17 +3368,135 @@
    "sha256": "9278e850f650ed87ce125120c2179cad79bbf1b3b42619b7071180fe463f2580"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Xag-ya/Xeg-yi": {
+   "actor": {
+    "speed": 15
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "146708343a6e599f33fc898e42f7f25a4b41a5186ff358d05fe1ba2468c65699",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "xag-ya-xeg-yi-ad2e",
+   "intake": {
+    "hit_dice": "5",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 6,
+        "dice": "1d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 22,
+    "initiative": 0,
+    "max_hp": 22,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 0, THAC0 15"
+    ],
+    "omitted": [
+     "size variants above 5 HD (5-8 HD) not carded",
+     "movement modes beyond the first rate",
+     "special attacks",
+     "special defenses",
+     "magic resistance (2e MR is not 3.5 SR)"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "38cd8e69efebe878e2f1a3a49b34e7dcdc58293729b7879d8215e2eedd350afd"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix III|Xill": {
+   "actor": {
+    "speed": 40
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "75cba5b94a6a0eb7fe5c6adaf359edb3cc9b9231673b7c70b31d9081972c985b",
-   "gap": "source: THAC0 not a fixed value",
-   "rule": null,
+   "fighter": "xill-ad2e",
+   "intake": {
+    "hit_dice": "5",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "1d4",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     },
+     "Attack (4 attacks)": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "1d4",
+        "offsets": [
+         0,
+         0,
+         0,
+         0
+        ],
+        "op": "profile"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 20,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 22,
+    "initiative": 0,
+    "max_hp": 22,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 0, THAC0 15"
+    ],
+    "omitted": [
+     "THAC0 qualifier in parentheses (described in the text) not carded",
+     "alternative attack routines (\"or\") not carded",
+     "special attacks",
+     "special defenses",
+     "magic resistance (2e MR is not 3.5 SR)"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "715c7cf4e7aa6fbac14b27eace5b505863552dc069d6ab13a7c27aa9ed3c5346"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix II|Aasimar": {
@@ -3046,10 +3924,87 @@
    "sha256": "566285f057bba5581fa90a14a5c1ec7d77ddb084b44f2a4b3ea004a8f16f5746"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix II|Fhorge": {
+   "actor": {
+    "speed": 40
+   },
    "edition": "ad&d 2e",
    "fields_sha256": "11a16b3b2554133276e5a98322b9f4fdee2377bf17de001a4509dc44ed770aa1",
-   "gap": "source: armor class not a fixed value",
-   "rule": null,
+   "fighter": "fhorge-ad2e",
+   "intake": {
+    "hit_dice": "5+5",
+    "thac0": "15"
+   },
+   "kind": "creature",
+   "rule": {
+    "abilities": {
+     "Attack 1 (3d6)": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "3d6",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     },
+     "Attack 2 (1d3)": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "1d3",
+        "op": "profile"
+       }
+      ],
+      "time": "main"
+     },
+     "Full attack (2 attacks)": {
+      "effects": [
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "3d6",
+        "op": "profile"
+       },
+       {
+        "accuracy": 5,
+        "bonus": 0,
+        "dice": "1d3",
+        "op": "profile"
+       }
+      ],
+      "full_round": true,
+      "time": "main"
+     }
+    },
+    "ac": 14,
+    "bab": 5,
+    "defense": 0,
+    "dr": 0,
+    "hp": 27,
+    "initiative": 0,
+    "max_hp": 27,
+    "notes": [
+     "fixture: AD&D 2e to d20 with AC 20-AC and attack 20-THAC0 (the same hit chance), average HD d8 hit points, saves (20-THAC0)//3, speed MV x2.5 ft; not an owner ruling",
+     "AD&D 2e AC 6, THAC0 15"
+    ],
+    "omitted": [
+     "armor class of one body part (head) not carded",
+     "special attacks",
+     "special defenses"
+    ],
+    "reviewed": true,
+    "saves": {
+     "fort": 1,
+     "ref": 1,
+     "will": 1
+    },
+    "scope": "AC, THAC0, hit dice, attacks and damage under the labelled fixture; special attacks, special defenses and magic resistance are listed under omitted.",
+    "sr": 0,
+    "status": "AD&D 2e stat block conversion",
+    "touch": 10
+   },
    "sha256": "e262fb88cc4de17f293259499a4f8dc78147e7a2b6245962f950c9dabafc27b8"
   },
   "ad2e_monster|Planescape Monstrous Compendium Appendix II|Guardinal, Cervidal": {
@@ -3800,798 +4755,906 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Aerial Avenger": {
    "edition": "35",
    "fields_sha256": "b62fb470332cae1a6f3b7e775a620a8b99a41edcd50a8e0e66aff4c3f5068b0c",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "860aaff8507c709713e8c8f7d7b1bbc128cd861a03dc6755ae4739f67b4e4885"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Aeromancer": {
    "edition": "35",
    "fields_sha256": "9b96fdbd96ce141e356ee6bb2b6f3a442575e12a2d5619552add7d9047e3f8a8",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "4f70e8581a2d1f4de19650abaef83a73fe01a0bbb2f9f79cc2eb0709f215e49e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Anarchomancer": {
    "edition": "35",
    "fields_sha256": "d8d80588bbca0d75e1890f9b41706832e5825601eb86ffca2ea743a3b406e810",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "43c4e2aa2dc677ebf43fe25f534eb4bb71b7922570c9babec2ee805c082ec41e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ancestral Avenger": {
    "edition": "35",
    "fields_sha256": "f1e395439b89e27e72ab93cebd0bff1ed12ce1924b870ee4b83b97e753e840da",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "9068a592d7d03651ec8301ecf0df5ad366ba86acc1a1050dc1b6179142c72519"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Arcanopath Monk": {
    "edition": "35",
    "fields_sha256": "8935555b70110e9dbc3ed915bca69fcebc05687e858b35cd93a123d9bfdf96b5",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "c3946662589af40eb6c119d270c5dac4e6b1035e5084a8325df236a0beacbcc7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Artist's Vengeance": {
    "edition": "35",
    "fields_sha256": "00f49c1d0322f069433d54d525077bb089f5bc1235a43cb68692d7aff54fcd70",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "936fe950c4a7fddb9a2d97f44d8280b3492633a07086defc0d20bb42ad977d93"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Arvoreen's Keeper": {
    "edition": "35",
    "fields_sha256": "de4cffe882c8862a53653b00b9f6593104f38681275fbb6612d6913b89a21cf2",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "ebc30feff82e8bba3061ce453ca08e2d6c1164c73ad22a732a1c31c67edfcfc3"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Arvoreen's Warder": {
    "edition": "35",
    "fields_sha256": "470c181027bb23f623336161366148771a7ffb5e0c0f3620212c5047b2a1455e",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "411165da6bc0094c3ee273d999ea377805e18074832efaf9dd8736beca3cf90f"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Barber": {
    "edition": "35",
    "fields_sha256": "7fbd06e00667c5d494ae401ea742d096c0d18760d5b0a5bad980504786761c28",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "255b42e5bc117d32cd2bb11a075e4bb8a2d42ee45bc3d6fe287f871f5ffe7707"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Battleguard of Tempus": {
    "edition": "35",
    "fields_sha256": "e96fa10a87e05b83baf4431b57b0815374ded7fff234b403c5e21a71a1d69a36",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "75bcf3cc86ae11f05e11d9defe28f6a6713b8a9c92479cd4dbd8d81b38cd563e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Battlepriest of Cormyr": {
    "edition": "35",
    "fields_sha256": "87d90e293588dfa71f054447ff982f3ab1bdf74fb1760d4fc223ea9972426cc6",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "ffcbcd90897a8afdeb800fd78cf130d2e8283f887d2139688e57f9a3eccb118b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Bowman Charger": {
    "edition": "35",
    "fields_sha256": "9da6958216947fd25adfa5567713e836230b68388e83f44ccdcc50637d4f460e",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "6ea4e0651ad4f356b33f2892b25bfc5419f8962383d424e1e578058a5405bd93"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Cave Stalker": {
    "edition": "35",
    "fields_sha256": "442ec1850added01afaaa7e881ba83d4635ba1d8b1b8c526c3d3b27e89afb028",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "37f5f0ce590e1717ddc1efe10d87ccf8f8b094dc0cd00cf9fa4aec79ed00e6d7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Cerebrex": {
    "edition": "35",
    "fields_sha256": "0eb56fef7558291bccb5acc8de659cf53d3cf4b13e81cee4368dfefac314dfcb",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "1c6c4b22d9f35b021840b75d3b7ca5a298ca16521ce3b2beb153da264ba51f88"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Charlatan": {
    "edition": "35",
    "fields_sha256": "10c0c558c0cbeaa76b883a64943e8444e853b799b5389496813390c5699955af",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "b57e525033c6dd8daaa9b153015dbd77a71d1ad5cd791a1ae91e051d44357f31"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Chimeric Champion of Garl Glittergold": {
    "edition": "35",
    "fields_sha256": "8b8407b19bd5d34783e66b1944802f8a01628f3bcadf5094bac65782831d9d28",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "24125e7faacc9d814338d282e9f125f579ca85ac3fbaaaa39245e312b2c5e9d1"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Corsair": {
    "edition": "35",
    "fields_sha256": "42de3ea5ed819fcbe70b77561bf6d5a8b08910a3d4e8cdc1096c1715c436c877",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "b5282da96dba3c66cceaf15df3a69d442a1858a98cefb732d96bc6d196d6d9bc"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Council Mage of Cormyr": {
    "edition": "35",
    "fields_sha256": "50f3370ca0caaf2f14176d347717248a4ecc256c6739c6c779869f1f1a358298",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "3824b576cb2dc13ec37415d55941907303a228b4fb5d9096de261c58c04f57de"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dancer of Sharess": {
    "edition": "35",
    "fields_sha256": "9a8d464b6374be1c2aa25a4b36e9ab140f1e7f3cc8600f5ccddc267922bb5995",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "161e1b4d3fe6b5412fdbc82dfef09be5287b0a5526460f3f496559edc2ce5f4e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Darkwater Knight": {
    "edition": "35",
    "fields_sha256": "c351cdce39bd30c2a29ab057542d373f04cfd10bc6c1a694b90d43894f41f3f8",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "574d48fcafeb0329371d853942a014472cc85bc5abc7d3fbd767dc6d3c22c42b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Darkwood Stalker": {
    "edition": "35",
    "fields_sha256": "638bdfbb149da7680315ce085f0335313e3577c4e097f7efba4fde2f7eabfccc",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "163bcd3f35a9dfd10c952aee808752e2b1183ac339b10b329fac48113a40d902"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deathstalker of Bhaal": {
    "edition": "35",
    "fields_sha256": "156d6a40811ad86641ed2a910b6bb9886171bb57546e1d531afab4b8387ed228",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "5a8be2399eebbc5882371560689d6a5331145aa96401fc1b138d35d9abf80de4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deep Thrall": {
    "edition": "35",
    "fields_sha256": "506e5af0ab8524ea57c8a44ac4f8cda99d3bc9c1d6707c6746bc080e476b089c",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "aa957dc54e6e724e6defba28690015d4af3ca8256805aa7c1037ac5290279648"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonkith": {
    "edition": "35",
    "fields_sha256": "8d075b69e0c2cd4c4564a0be2caafe0c4c23383377fd5c0736c6b0c2ae46ea7b",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "9a732f878a117a6e2ab89ccc184f425351bc931154628b60bf7ef45951485f2d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonmark Heir": {
    "edition": "35",
    "fields_sha256": "d5e221f0f39d558ccb7d9c48b7d8db8d55a7d0d81094b2b141bb7a354d4b5d17",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "19927e72ec83ed6b3be885e588c9f558ce8207cad636f7a4c8b651eec93e64e0"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dreadmaster": {
    "edition": "35",
    "fields_sha256": "017e7e288683897a870320ed195415594cc302670d4971b0e9688510392269dc",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "cad0fca1bfcd64ea71a4fa2a6f61d194a0ad46226e7047b039cc83c6f6e209ff"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Duelist": {
    "edition": "35",
    "fields_sha256": "50a9d20223826df9e8bbf82ee41100f4c6b2fbd6a97ba7c259836c795bff5c4a",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "b2257e72cabea7791d41dc2facf70000c09ca06c9bafe2f481f9c1976bc58ae0"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dwarven Thane": {
    "edition": "35",
    "fields_sha256": "35544570f183c9f61ac7e41be5cca1b4cdf97ea3694b62f979263e689b5ca6ae",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "e597eaf6204de3659326676868fc210d2d23c73e63417daf5cdb61e24ef0fd1d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Earthshaker": {
    "edition": "35",
    "fields_sha256": "33d386ca86ce36cd85c8abba28d20e77fc805ed8a37c549dc6fba1fcc0044590",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "1a6aeef25e413a6ced3cfc6094eee16a8fa3eb3842bf76af4e06de6eb2a5cf7a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Elder Druid": {
    "edition": "35",
    "fields_sha256": "9aec26bb3e15814d0ed0686a0b201bafb6eae2efee83be5500c16db137105255",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "cf7e756d58ae3f5c6d38aeb8ce63aa35f7977c356be10596cf3debc502178fd6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Eldritch Master": {
    "edition": "35",
    "fields_sha256": "ac3dc9c0ac4a5b2c098875c705a0f3394a7da07b3a452c00c2cd9e11aca4fb1c",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "4cc4614d2e88f578c82f0b02c107cc530b0af2f44c8e44139236ba8d1ad5aa2e"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Faceless One": {
    "edition": "35",
    "fields_sha256": "0c7292f1284902f8a82ad058bdb05d7b8e3e94f5f2e320dee262c77b650195f6",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "d1137811d3bc933b286415a89a97aa85547b7ccb0fbe32fa3a5d07170a6b3b8d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Fiend Binder": {
    "edition": "35",
    "fields_sha256": "0dcdbbc2156ad242769d5286e3fd6a7b3761e90e2ffd688bc84593b7eff75de3",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "de3dd44ea83f63af4f1d8dd14a3efaebff48fff9c9fabe01a981cc00afad4f8a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Firestorm Berserker": {
    "edition": "35",
    "fields_sha256": "0c8664ab8f3d96107e24d4ad2c425ce14a1eb0dbe019d35427c05674450a7815",
-   "gap": "needs primitive: prestige-class level progression (hit die d12; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "0229cec0d378405ede5428920ebad37d2d7c5698109693b670329fc738df9073"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Flame Steward": {
    "edition": "35",
    "fields_sha256": "5ad5d92c7185de27cff5525d895807116051241cdd6eaa00e6439b71ea1247eb",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "a516fa1ab66aed98d50e1f38a09f925edc8fb894d6e7762f8fcf4c473df8d054"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Fleet Runner of Ehlonna": {
    "edition": "35",
    "fields_sha256": "13dc56798dd2fea22c12ea698816e39738a0bd44c1a017d0e85f9da054401725",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "727516969dfb83ad71660ed72da0363f930a5bcb4435bfdede5c785aacc44895"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Flesheater": {
    "edition": "35",
    "fields_sha256": "453986a682d75582735ac5a4e79a5aef7c6772022e1fb5b4f19cf569bb136173",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "49a3a0490ceb6b30e19968d342c15db2ad56f0c3b104d06814ffde2d534ee220"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Flux Adept": {
    "edition": "35",
    "fields_sha256": "90d0a7de395d66732767b47be027a3246fcb5629b2339be23ffc710808772c85",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "b2525389a9aac41e21b84fac20aa7a8a3522621ac4436cd8e25c92a39c335a64"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Follower of the Skyserpent": {
    "edition": "35",
    "fields_sha256": "a42650c3c356ea7a40be3f255d6b79a6ac2ec895bc84e83a2881d235cc2dc69d",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "poor",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "46e5611a86c5110d2cbb343a8e620bed77eef960c947017c6089de3f6667e5a9"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ghost-Faced Killer": {
    "edition": "35",
    "fields_sha256": "d20bda01db798e477f811ec77e72da9e11cd8455985972c0550b158bebc29ec7",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "a0cd47a38246e3c21db7cbe545e265e058baac077ce4e2042d64dafec6c5d33c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Gnome Giant-Killer": {
    "edition": "35",
    "fields_sha256": "73b3d6479ac2d2a7c682609cb9e3b9e4ea84d1f5fb15fd5ae096603a29760529",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "bdffb8891a9a3ae650c8255f523ce3aa15968ba99d50e27930acfabb5c174e88"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Green Hunter": {
    "edition": "35",
    "fields_sha256": "b52bf28f08f5662c5994e75a7ed1837761ed8f19d24616cab71174bcfec37128",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "683b9875985f0150bf84be41f5800e246ce7911b61d42b0dc808089487720f95"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Green Whisperer": {
    "edition": "35",
    "fields_sha256": "55398aa54606259e161f4455decce07c525334b6e688eaace706b13b30be3d28",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "ba15383385783f33f8185503552e9232709aa5fdaf5a2a4226fefc8ffbbb5987"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Harmonium Peacekeeper": {
    "edition": "35",
    "fields_sha256": "e9d8bd2ba3204fced7ad355b3fca6020224331104bf6529d7838be05152867ed",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "402a93f56d365b3e50f1d2b420ef668798bdc3dcfec23efd119a68dd5d56f0b4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Heartseeker": {
    "edition": "35",
    "fields_sha256": "7d151bf4ad089f29e5d200ec1c51784708abb90fc5e76e9033270e23259f1380",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "30b71391e4c72607f73dcd862e5b83c9963d9765242d69313a3c7d0c16b9a0f6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Holy Slayer": {
    "edition": "35",
    "fields_sha256": "5606b7d13b3756f8006e3512d9046859581b1c23e7fc0add58c29e655e30237b",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "dd9b273fc3fef37adfc4faaaa6ee585e6e200b031ad213f3a9d5694d2b5b3515"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Hunter of the Dead": {
    "edition": "35",
    "fields_sha256": "858610933c94483a749d4839f60b3e8f8f840865ce059aca7322af52534fd01c",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "9aaf42fb0a0e14d5bc06eb31110ffce4bb13dc02d3cf5f59f15f9433989eddae"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Icesinger": {
    "edition": "35",
    "fields_sha256": "1726922a678e942e1d6a29630362cc15e432fbe584bac832f067eec53d72d87c",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "7690367b25a494cc5f01c6b0fe8c479cc8255e71fe80777f32f6297363933dcd"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Illithidkin": {
    "edition": "35",
    "fields_sha256": "f2300cef8a3565ca5306e87d949b65a2b308ffc1277fe12f05fee84e7e05329a",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "1e6cf2593894efea870d8c9cbe7261ef6bc6086d824ad2deeb6e4438336805ce"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Invisible Blade": {
    "edition": "35",
    "fields_sha256": "6e2118aab62fafb11d09208de3e73308a352a2416f5eac49bc2ee4bf4887f386",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "15175130b421f42302a8e09993f8ac78da723d392720ae0a198a54aca8687310"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Itinerant Warder of Yondalla": {
    "edition": "35",
    "fields_sha256": "6b0ffddc34005631084797b4d96d2ff6b18775bcd8aa3233efc9f41c302fc43e",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "b26968cc0c02432f621a58d2c20c6d11c42497d940ea0f22b286a3629ad7e4bf"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Jester": {
    "edition": "35",
    "fields_sha256": "0dadc6602e8e3a400849ec17bb29f75e377e55ba5fd8bb5106f534fd29cae575",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "ec79d05b12db3bd34fdddd940f1b4d025f571fe7df8e281e2b8af325d494d4b8"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Justicar": {
    "edition": "35",
    "fields_sha256": "77bf9901fa2d1c40780fba09fa126f9c452b180ad2f8162e27718948c6d5c56e",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "3df117458f06ccf0cdf5de361f12acde8ced788a7b662ac2930c91c8b7dc2c53"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Justice Hammer of Moradin": {
    "edition": "35",
    "fields_sha256": "24f46f780c9a55ba14788fb4af341a0637cea767c1f5f0f4badfdfd6a97c6526",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "5d377761f1dc0f3b3373dd34c157c4519ba68ed7e333362330f34fba29009fd6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Lifedrinker": {
    "edition": "35",
    "fields_sha256": "807385a85c0aaa16e2e47c91fe5215c789b21fc462aacb5f7e7193a8a87c6a78",
-   "gap": "needs primitive: prestige-class level progression (hit die d12; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "8f5dc06e2bc9a7c04bfbcdd8c692154b487604c0b1dbc429e3130c49b78beadc"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Lightbearer": {
    "edition": "35",
    "fields_sha256": "be12093ae063a222e3c9bf7a713778dcec94979a3742ddc47f3f227cc895798f",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "e892be29a1d3ae1c310321216fcefcf12de0937b982409defb6a1185d8828421"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Luminaire": {
    "edition": "35",
    "fields_sha256": "4c998d6b0c46e9fa468469e5518528abc98daca7a52f2c849dc081974710abc2",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "b0458c3c6f8060d9ab17dd0feab2bb92903d534d13811f799dac9533bb4eca73"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mamluk": {
    "edition": "35",
    "fields_sha256": "12972903e798144f6b8063bd18f237261afd8791753780147d80e4916343ddc9",
-   "gap": "needs primitive: prestige-class level progression (hit die d12; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "9ceb269eb9590c025a007c81e925ee8c7a6033656315a879de76711aa53fdda5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mask of Johydee": {
    "edition": "35",
    "fields_sha256": "d0b9c00d28bc0a7c760fdbb80e57032f8534a35ff0749919687d554392257072",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "62b80c32647d532116a46a89419210d74fecf26877d9a6fd6de694d7e03466a7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Master Astrologer": {
    "edition": "35",
    "fields_sha256": "3027d12b4874391f6c387e488d6a6d5ba4a11aca63e0c73b1911b7fe201d8e45",
-   "gap": "needs primitive: prestige-class level progression (hit die d4; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "f50a6d9ed86e8e93636f1440d6afed4e0c3d8f8acb47b5424d34c75da8d6d855"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Master Siege Engineer": {
    "edition": "35",
    "fields_sha256": "e7625f55437773ef7163061cc408d9aa1ef29bca6f37980698e15170bb907233",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "96ed7fc84e35fc850d455ca922473e5c375538e9d4a8db58da7e7c2b4b743324"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mighty Contender of Kord": {
    "edition": "35",
    "fields_sha256": "86ee79c8ce5aa25f4df85eddce9c8f2b32ce19e2922574bed94a5a0bef65e9e6",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "58352552f140be7829f6351e263467dda98ff4e2c86c6cb108cc09ebc7a809a9"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mourner": {
    "edition": "35",
    "fields_sha256": "ddda0749ce52e2b1105fc8efb7483b16e9853bbfd53901fd39dc8b673b95271a",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "99693084598422f9291b133db448fa36981aa4c80b5f16333892ceb63fe4287d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mystic Keeper of Corellon Larethian": {
    "edition": "35",
    "fields_sha256": "98b6c7119ae35cbc547988e0a915b644210d4c1d8c31d0b299f39860bdc2051e",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "25857abf1cdff9ae425cf60a11cbc48ea7e0ffce983f1fc94157681354ef047f"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightcloak": {
    "edition": "35",
    "fields_sha256": "0b3dc1e8955ab79bd9ec23baf35ae78873ef54966153de2407df67573e9e1a54",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "c9e8e8291b3750ebd4196303f5647312072885763b87b2cf4208718c6d5d977b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightsong Infiltrator": {
    "edition": "35",
    "fields_sha256": "f2f198055da2449b744791a0345f650705573e8812b837d86121505710c9371e",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "43638451e845bfeafe75d69d3be84d33cdd667428e97847b8c50b57a8fd05ba5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Occult Slayer": {
    "edition": "35",
    "fields_sha256": "f752e911604ea65f5f82a8c9df8039e5cfd3f95c86afb9d4488d99fc1c0e1272",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "b4349a2161aa6384cfa0b0c2cd68e0247dd6e22bc013b9ae04b1faa4c11c2b80"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Omatu Master": {
    "edition": "35",
    "fields_sha256": "61981319ab782b0db20184921b426a3902550a83f25a9d43faadc68a11f00704",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "ac70da22e1019d1a7cfd8873ad2484cdde8a8ca167dfbe1e378b64e5e7288670"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Oppressor": {
    "edition": "35",
    "fields_sha256": "f7ab3522c2b6ce593e294ecf80bc7478dae786d41fafc1d10fb11bb3b15f346d",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "62c2bee6c4ee730386781164b1eda04b14a1e3c859dbada8a8c6e5d960742d09"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Orc Blademaster": {
    "edition": "35",
    "fields_sha256": "4f2a477244af9497a43792b30327be6d9b19c7ec65c9ceb0f0f8a9ef4752ce9d",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "1dc67e8e02e000a11ee6c8510ea77528c63c2124f439c832029381adf3830c8c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Osteomancer": {
    "edition": "35",
    "fields_sha256": "2c344e95a60bd01f250eb659c572cb88852b8d1553014d2c2ce90745fc9a9568",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "2f4067c6ba825235d8eb21aabc5c33c12e394a694b7235f8a7a9587369056be5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Poison Fist": {
    "edition": "35",
    "fields_sha256": "842feff99a9d78a0d571c2265e8a78958e85459a0bc5922c14e4c62b8a035e3e",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "171abb0975e19a224450d8356ed9dd6b156e19ca9e7507298438b6e197486082"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Poisoner": {
    "edition": "35",
    "fields_sha256": "3b4913c7d3de1aacd147f3d7748e9ece510343b5e4eac2c70bff505927c97b5b",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "71236e243d0350f3440a7a1f7abc70245c43dda170bb6c21a325424a0f912bd0"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Prairie Runner": {
    "edition": "35",
    "fields_sha256": "6b5bcbef98572b1b83edff13ff017c909efa918cda1d72c258aa801a15156455",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "210ee98d06f301a0f2374f2b9779bfacdf1db2053de66947354b54daa292dc3f"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Psi-Hunter": {
    "edition": "35",
    "fields_sha256": "62c478354af166460b11d9cec7ec1995084da6216c2f9bc35d8ab2120ff401ac",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "bd436d62d3fbda8e8e99f35ada6b1d8915817cb23a699fc74765c5344a3915f5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Purebreath Devotee": {
    "edition": "35",
    "fields_sha256": "01f38d085aa23d6b7fb786700f0551d845dbb7d704550dcceadc91804428ed0a",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "0f73f5b2bcdb1606e4e02d315f440e121513360273f59934386fc791f327fb57"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Radiant Servant of Pelor": {
    "edition": "35",
    "fields_sha256": "a740294f63fc0398b5d2d7ead3388dea5c78c8626db730e70fabc7209052a763",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "7db07d71f563e0ab9b8814f1044f5479f8f2d0604dfb2d643296b2e540e73c3c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Rage Mage": {
    "edition": "35",
    "fields_sha256": "4309859e2be410f1f0f3b59c6de030b939163ac23b3883dbd8f981ffc8348fec",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "18e9fdf99685b6264a5e07b9a026870a37867168b007998c3177b06880c842bc"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ranger of the Night's Watch": {
    "edition": "35",
    "fields_sha256": "3e48c4ce1539c6858c4e9af559d6537cfe634caeec56c2831b34b1fa9abc7971",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "f470564ae6d9149810282153f690fae25289abfbe4e8988ed8ef94d78156d038"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Reaping Mauler": {
    "edition": "35",
    "fields_sha256": "08191e79cf8ca3e5dd5ddca99d9fb3468aaf8d6fc40e674e13f598c440e18383",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "87333f5c886c2a9e01a9c59b9ec0879928815e09da08577ac5ddf1032d65968a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Replacement Killer": {
    "edition": "35",
    "fields_sha256": "95f108da5372b0a737e9588d94d5b79a921ffb3794de1c626fd98803b935a1ab",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "f64c73c37a8053bbab292985204f009ee3d2804c6b2b93ecd0901663ac97f638"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shaper of Form": {
    "edition": "35",
    "fields_sha256": "ff71147564630d06f0e7c279c8cf5c3bfbfc5624aedc438a8e024cdde348dea6",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "9238418352ad6fe8e1d3116d990a7b6de9e1559315b1a3fe4db9eda26f8377e7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Crane)": {
    "edition": "35",
    "fields_sha256": "5dcd56dff3dfc5e2850dfafd91cd2875a43b4bdca8f8fa13320612e7db37f837",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "148f05c08ae184092d4c716542fc0c18b3029c18d8d6c0da6f8e8d3b695a4731"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Dragon)": {
    "edition": "35",
    "fields_sha256": "385c77cd5e4cf964433ee74a532156ab0f5e69d9ceaa07132d9c48d43cfdf964",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "d8780c17d3c118d1918668ccc68b8fca88c87027f168cd4cf087b664d794eae7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Mantis)": {
    "edition": "35",
    "fields_sha256": "59bf7e805a66fd6fe7edeb1454846877f6f5ba412a86c5507b6ea6650be0e6ed",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "a6e0052c90537be509d01ec1bb35e6a59c3cf799fbcc83acd2fbdba4092b2d0b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Monkey)": {
    "edition": "35",
    "fields_sha256": "e5200886ebaad1473c9972e68469d923c59c54f7df71a46cf1c925ca5f5419d4",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "a6e0052c90537be509d01ec1bb35e6a59c3cf799fbcc83acd2fbdba4092b2d0b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Panther)": {
    "edition": "35",
    "fields_sha256": "3aff47009db10585ae98316d33383c54961a7a1745d551f07e9ad6ebe8ff5cc2",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "26739575014ac47e73bbb62b9beca3f821ebd40de0c25ff19c63faaa9b013d97"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Snake)": {
    "edition": "35",
    "fields_sha256": "d816e877da0fc271382ff5c53ab967b0086eed01424391ebe9f69b3fed63d033",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "26739575014ac47e73bbb62b9beca3f821ebd40de0c25ff19c63faaa9b013d97"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Tiger)": {
    "edition": "35",
    "fields_sha256": "b29ee5ab3b78c9569f397bcfa6c8048b84327b0c801fc323ad29188a47009f3e",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "b040cd038790c25c692339acc22dc50a38d7e6736f8e5085aa5ef1e295a92fad"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shoal Servant": {
    "edition": "35",
    "fields_sha256": "6b018459a9aa9883506fd99673c59b88e9db3644eff497decc30cbbeced7b0a9",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "e522cc2a7c050c91fba403d21808e8d76ed3f5b3043179407192a98c6a32e9c3"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Silverstar": {
    "edition": "35",
    "fields_sha256": "49429597f360597811f95f402b502a11adbadd512aa508a5ee7f113e7350359f",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "ddfec580eb6ead37c726a4e5fd4b227a4c4e82696ec24655a6bc577aa5103cdf"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Snake Servant": {
    "edition": "35",
    "fields_sha256": "46bac7d2a623b0b611e91818885e2ffb1863b3eae5b4134d86b61c42b481f626",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "7fbf8c630d20070919721a8a912e8ed06e56543708376396a9c4b4d1c37d0f3d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Sphere Minion": {
    "edition": "35",
    "fields_sha256": "da6ebd190d818dfe2052fa709b3c9e3803d248c4036b4caa25a369265a69a993",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "ad4a7a97eaf315ff2f8b35a41c0379708ae806dc52dac8839593192950525d05"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Spirit Speaker": {
    "edition": "35",
    "fields_sha256": "4cb238dcde37988f23ae1bf38f0c4bd6572ab31ef167c96939c61ad7ba716a46",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "653de7d07e3eb3146c51ecf2f5e24fe2408027e44544a370de4a810e3f5ccf4d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Stonelord": {
    "edition": "35",
    "fields_sha256": "31a8693ba0ac92fafda776c6e58f5c0dfc395c34b23ee2a92902c3324ed0e232",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "5143606c42b14671c8143c1a00f8a037a51742c348249592cb32695726fc524b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Sworn Slayer": {
    "edition": "35",
    "fields_sha256": "dd87aa2d601791c76a7fd03b29b5f51278511b74f9254c9056bf44cb386eb386",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
    "sha256": "242de447e29a0ad8445c8b7e934fcaaf90c5ebfaefc23d162baf8dab1bd98d31"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Athar": {
    "edition": "35",
    "fields_sha256": "f6ea9792acadc3ade1e8d98a965e7a06bc8cbc254c2cfd13ceaea2dad8f41619",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "affbc44ff1c06e21812920b26bdaa6039bb78b1899ddf5de2c0cdd35a8fcdb9c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Cipher": {
    "edition": "35",
    "fields_sha256": "8f8d6163bc037e01318efd3e9ed945ab15f7c9e2437298432780fcb15564e355",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "1f223aa98dbbf270ba69f1328ffe069d7b12f1eb511d15fa6ac6bd0b0f7b71de"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Infused": {
    "edition": "35",
    "fields_sha256": "dc978e65206a82263efa1d7c1f902e6bc74633fe91be9c88e62a7833de3de23c",
-   "gap": "needs primitive: prestige-class level progression (hit die d12 (warrior) / d8 (spellcaster); BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: hit die depends on the character's base class",
    "rule": null,
    "sha256": "4ef3be71d7cdb11a67bd40c21a3f211849531e36ea93c05b30c663267cb5faea"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Sensate": {
    "edition": "35",
    "fields_sha256": "d124ff76fbfb31fa654d1cfa62f5111380a5cb810a4423365536e90772c299f4",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "8c1b18dc7b38abd553173c05887f647f0b892c42524565e2353094e4392224f6"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Sinker": {
    "edition": "35",
    "fields_sha256": "f9f501dba418894f91d499d8669b0b1977a975eb3e28d16c64f209ff7bc98111",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "c02211b30d56f8a0a3215e5cba5131c8f783aee865dcead74c33c7c27999ab73"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Tainted": {
    "edition": "35",
    "fields_sha256": "8c6dbe28f56404ffe1fa6eba92ba5638fde3ba17560a11522e0947edc08936b0",
-   "gap": "needs primitive: prestige-class level progression (hit die d10 (warrior) / d6 (spellcaster); BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: hit die depends on the character's base class",
    "rule": null,
    "sha256": "67cc444db3f010151c741dfe7fe667a7a53594d8ab7d6c93df910214517b416b"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Taker": {
    "edition": "35",
    "fields_sha256": "f70f3c2c7824e064c66ca0be80af76eb5862442cfe4a929b4eb9edfabcb18816",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "4625bd967e76b97191bbb6b19f74b911e0b5bccbcbd1ba21a33040de5dbc7c87"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|The Xaositect": {
    "edition": "35",
    "fields_sha256": "c6c4e4339accd0b6bc77164355fd3d417789421b56122b3bf59f926e6cc372a8",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "af8a0a06f4e44011bce62cb03e8598a295b018ffb7a32a38bf999af8d557549c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Tiger Mask": {
    "edition": "35",
    "fields_sha256": "4589e2f604e8044434add12ec4110498245ec86bdc09597a199e64bc12e3d381",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "4b05c548148b8829c746610c8daf0c70349d97c5940cec32b92c1d3085a5098a"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Tree-Friend": {
    "edition": "35",
    "fields_sha256": "65d619224b0befef27eea6f898d70a493b591eaf21ff433b78f13c0243852f30",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "1fd9a5fd30c93554e680ce6d284c842a40017bc0ea30f4bff6ddce51ed9d1ac4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Truth Seeker": {
    "edition": "35",
    "fields_sha256": "6a9dbd9c23ce44cabe6f3f587e5ea1ffe5451a2462d1b8a3ccb797eb36e93907",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "3a48710346b04f1d83ad700ce38b1cde54a1c24cf3d0aced76023e9860f1d631"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Vengeance Sworn": {
    "edition": "35",
    "fields_sha256": "2af1234a560e3a75623d25d9a195a24c28d09d65bfd75b193ded61acb83ae254",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "b9e2495eb6439d8705948a8e0b83cd50cf647eda17799d2acac9c0ab8d92d5da"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Waker of the Beast": {
    "edition": "35",
    "fields_sha256": "a3fdaf5b166029ff07b68515407a95e601a74786bded25909bc03bd81bec502c",
-   "gap": "needs primitive: prestige-class level progression (hit die d12; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "e6c5b1bd61714d958b404f25c5f631d7414350968a85e4493acba5053dc46f55"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Weightless Foot": {
    "edition": "35",
    "fields_sha256": "8a7cdbc21445290b01cffa88986a310e53cbf8ffc6b6e183132db49339b6e942",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "4c3eebec99235f613b7aa7c05cc90e8f7416c67ab5ce1186eae2973e49f0a7a4"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Whitehorn": {
    "edition": "35",
    "fields_sha256": "99840131b25b903fae3d08d2839b17096253c0264d29df541091582e39026cd0",
-   "gap": "needs primitive: prestige-class level progression (hit die d10; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "225588ef05ddbe22cdd5255abbbd4465592dda48b432e37be4abe354f77fc014"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Worldspeaker": {
    "edition": "35",
    "fields_sha256": "c8341234ce50240f262f634a4a23ebb4620313f5243fb1f0b25f31518eafbd46",
-   "gap": "needs primitive: prestige-class level progression (hit die d6; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 6,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "good",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "d31bfa7264fae1f7cba2d6f7002d0b48e73e3e82e55664f4bccff7dae8254f0d"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Wormhunter": {
    "edition": "35",
    "fields_sha256": "1a550ece1c0349df16e9dd06898263903e3a057d035d2b2a25c5935e99ee2852",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
-   "rule": null,
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements",
+     "skill points per level (unreadable in the recovered text)"
+    ],
+    "ref": "poor",
+    "skill_points": null,
+    "will": "good"
+   },
    "sha256": "f1f71911a0b48d4fbe270c70f1083d0378d5d5776a303395dd303dbe7b958264"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Zerth Cenobite": {
    "edition": "35",
    "fields_sha256": "018454c46445ccdc09dd36d78371c9da28cd704ad5d116b186614698a848cdef",
-   "gap": "needs primitive: prestige-class level progression (hit die d8; BAB, saves and class features by level; engine classes are base classes only)",
+   "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "3dc6d78037ef1d58b1b95f05300e87672bc74149d2ab84e53344c1c474e3a38f"
   },
@@ -5188,8 +6251,10 @@
   "terms_and_affixes|Dungeon Masters Guide v3.5|Keen": {
    "edition": "35",
    "fields_sha256": "e138d7bc6aa99618fe6db39edb716f571ab159c56cb87fcb178c8acdaca86229",
-   "gap": "needs primitive: threat range doubled relative to the base weapon",
-   "rule": null,
+   "kind": "weapon",
+   "rule": {
+    "threat_multiplier": 2
+   },
    "sha256": "775f7ee3f68a8b46a196b0f5a3d56905e575d8b0dabd99589c1146e0bd400fad"
   },
   "terms_and_affixes|Dungeon Masters Guide v3.5|Ki Focus": {
@@ -6764,7 +7829,7 @@
   "whfb_wargame|Armybook_8ed - Daemons of Chaos - 2012|Daemonette Crew": {
    "edition": "whfb",
    "fields_sha256": "1158f97adb3f0bdec952e31c01418b9d79f180a4e22c00643c2f9d0f5a4ab6cb",
-   "gap": "needs primitive: random or variable T",
+   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
    "rule": null,
    "sha256": "73049839093f8dee08e3122da8cf1d93ec9bd9f22180c5629826634acd562bba"
   },
@@ -7597,7 +8662,7 @@
   "whfb_wargame|Armybook_8ed - Dwarfs - 2014|Shieldbearers": {
    "edition": "whfb",
    "fields_sha256": "0818b617f059c4c2c7ec1dee508982d3ecb98a14d7d15c8564264aecba08bfb7",
-   "gap": "needs primitive: random or variable T",
+   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
    "rule": null,
    "sha256": "f1a60bfea774938987be949039af22650583f6c43947bc15f003483121450a71"
   },
@@ -8593,7 +9658,7 @@
   "whfb_wargame|Armybook_8ed - Lizardmen|Skink Oracle Rider": {
    "edition": "whfb",
    "fields_sha256": "f2ef0440a26e1e44afa8d96bb9a08f62b86f7266fe6a1f82d8495fe1cd01c22d",
-   "gap": "needs primitive: random or variable T",
+   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
    "rule": null,
    "sha256": "85d6506ad73b1b8a92834f224b2f843c18d973f0cb89d387cc9bece8e14e6d99"
   },
@@ -9071,14 +10136,14 @@
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Chariot": {
    "edition": "whfb",
    "fields_sha256": "45462bc52d33c17153fa11e41e0ec9723eb9cd78c42df6197d63c8c086c95852",
-   "gap": "needs primitive: random or variable WS",
+   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for WS: the value comes from another part of the model)",
    "rule": null,
    "sha256": "a631f83340b496e612556825d40b485df39304159ac63e6b428d77c2474537da"
   },
   "whfb_wargame|Armybook_8ed - Warriors of Chaos 2012|Chaos Charioteer": {
    "edition": "whfb",
    "fields_sha256": "1252c844c56b88b54ddf1fb546415cb2b6639e9fdbf7b79de5dd88ecad9c4f65",
-   "gap": "needs primitive: random or variable T",
+   "gap": "needs primitive: combined crew/chariot/mount profile ('-' for T: the value comes from another part of the model)",
    "rule": null,
    "sha256": "2e81473280d6a1f0c5e3e42545bad34dda7af1cdb7d707e3151eac867fcd621c"
   },
