@@ -47,7 +47,10 @@ Stat blocks are parsed deterministically
   (WHFB gives every model one; 40K profiles list no wargear). WHFB Frenzy is
   +1 Attack; Flaming Attacks is fire damage. Second-edition rows whose column
   labels were lost (`c1 .. c9`) are read as M WS BS S T W I A Ld only when
-  there are exactly nine columns (or ten with Ld 10 split).
+  there are exactly nine columns (or ten with Ld 10 split). Every other
+  special rule the row lists (the WHFB `SPECIAL RULES:` line, or the rule
+  list a 40K entry opens with) is named on the card under omitted as
+  `special rule <name>: not modelled`, never dropped silently.
 
 ### The labelled fixtures
 

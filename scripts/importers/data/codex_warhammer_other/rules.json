@@ -18803,6 +18803,7 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -18857,6 +18858,7 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -18929,6 +18931,7 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -18951,7 +18954,9 @@
    "speed": 30
   },
   "fighter": "brother-captain-tycho-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Preferred Enemy": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -19001,6 +19006,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
+    "special rule Preferred Enemy",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19073,6 +19081,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19145,6 +19156,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Honor of the Chapter: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Litanies of Hate: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19239,7 +19253,10 @@
    "speed": 30
   },
   "fighter": "company-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Feel No Pain": 1,
+   "Furious Charge": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -19288,6 +19305,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Feel No Pain",
+    "special rule Furious Charge",
+    "special rule Black Rage: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19360,6 +19381,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19432,6 +19456,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19454,7 +19480,9 @@
    "speed": 30
   },
   "fighter": "cpt-tycho-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Preferred Enemy": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -19504,6 +19532,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Preferred Enemy",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19577,6 +19609,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19599,7 +19634,10 @@
    "speed": 30
   },
   "fighter": "death-company-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Feel No Pain": 1,
+   "Furious Charge": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -19648,6 +19686,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Feel No Pain",
+    "special rule Furious Charge",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19743,6 +19784,7 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19833,6 +19875,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Independent Character: not modelled",
+    "special rule Honor of the Chapter: not modelled",
+    "special rule Litanies of Hate: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19905,6 +19950,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -19978,6 +20025,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20000,7 +20050,9 @@
    "speed": 30
   },
   "fighter": "mephiston-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Feel No Pain": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -20051,6 +20103,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Feel No Pain",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20123,6 +20178,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Move Through Cover: not modelled",
+    "special rule Combat Squads: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20177,6 +20236,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Blessing of the Omnissiah: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20231,6 +20292,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Blessing of the Omnissiah: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20356,6 +20419,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Blessing of the Omnissiah: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20427,6 +20492,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Deep Strike: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20449,7 +20516,9 @@
    "speed": 30
   },
   "fighter": "tycho-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Preferred Enemy": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -20499,6 +20568,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Preferred Enemy",
+    "special rule Independent Character: not modelled",
+    "special rule Rites of Battle: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20570,6 +20643,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20641,6 +20716,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Move Through Cover: not modelled",
+    "special rule Combat Squads: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20712,6 +20791,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Deep Strike: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -20783,6 +20865,7 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23191,6 +23274,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23262,6 +23347,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23333,6 +23420,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23405,6 +23494,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23477,6 +23569,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23548,6 +23643,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23620,6 +23717,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23692,6 +23791,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23834,6 +23936,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23905,6 +24009,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Slow and Purposeful: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23976,6 +24082,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Fearless: not modelled",
+    "special rule Slow and Purposeful: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -23998,7 +24106,9 @@
    "speed": 30
   },
   "fighter": "darnath-lysander-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Eternal Warrior": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -24048,6 +24158,11 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Eternal Warrior",
+    "special rule Bolster Defences: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24131,6 +24246,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24215,6 +24332,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24287,6 +24407,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24388,6 +24511,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24410,7 +24536,9 @@
    "speed": 30
   },
   "fighter": "marneus-calgar-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Eternal Warrior": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -24461,6 +24589,13 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
+    "special rule Titanic Might: not modelled",
+    "special rule God of War: not modelled",
+    "special rule Orbital Bombardment: not modelled",
+    "special rule Eternal Warrior",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24483,7 +24618,9 @@
    "speed": 30
   },
   "fighter": "marneus-calqar-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Eternal Warrior": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -24534,6 +24671,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Eternal Warrior",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24605,6 +24746,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24627,7 +24771,9 @@
    "speed": 30
   },
   "fighter": "ortan-cassius-wh40k",
-  "omitted": {},
+  "omitted": {
+   "Feel No Pain": 1
+  },
   "params": [
    "FIXTURE_TABLETOP"
   ],
@@ -24676,6 +24822,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Combat Tactics: not modelled",
+    "special rule Feel No Pain",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24748,6 +24897,10 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Orbital Bombardment: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24820,6 +24973,12 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Move Through Cover: not modelled",
+    "special rule Scouts: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24874,6 +25033,11 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Scouts: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -24945,6 +25109,11 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Scouts: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25016,6 +25185,12 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Move Through Cover: not modelled",
+    "special rule Scouts: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25087,6 +25262,13 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Stealth: not modelled",
+    "special rule Acute Senses: not modelled",
+    "special rule Infiltrate: not modelled",
+    "special rule Move Through Cover: not modelled",
+    "special rule Scout: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25195,6 +25377,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25249,6 +25433,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25320,6 +25506,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25445,6 +25633,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Independent Character: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule And They Shall Know No Fear: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25516,6 +25707,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25587,6 +25781,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Squads: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25658,6 +25855,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25735,6 +25935,8 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25813,6 +26015,9 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule And They Shall Know No Fear: not modelled",
+    "special rule Combat Tactics: not modelled",
+    "special rule Independent Character: not modelled",
     "wargear: 40K profiles list no weapons; ranged attacks not carded"
    ],
    "reviewed": false,
@@ -25971,6 +26176,7 @@
    "omitted": [
     "profile BS unreadable: neutral value used",
     "profile Ld unreadable: neutral value used",
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -26027,6 +26233,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -26154,6 +26361,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Magic Resistance (ward save vs spells)"
    ],
@@ -26310,8 +26518,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
+    "special rule Large Target: not modelled",
     "special rule Magic Resistance (ward save vs spells)",
     "special rule Terror",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -26590,6 +26800,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -26666,6 +26877,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeenteh: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -26953,6 +27165,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)"
    ],
    "reviewed": false,
@@ -27030,7 +27243,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Nurgle: not modelled",
     "special rule Daemonic (ward save)",
+    "special rule Large Target: not modelled",
     "special rule Poisoned Attacks",
     "special rule Terror",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -27248,6 +27463,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Nurgle: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -27463,6 +27679,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -27608,6 +27825,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -27667,8 +27885,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
+    "special rule Large Target: not modelled",
     "special rule Terror",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -27746,6 +27966,8 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ambushers: not modelled",
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Hatred (re-roll misses)"
    ],
@@ -28046,8 +28268,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
+    "special rule Large Target: not modelled",
     "special rule Terror",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -28250,6 +28474,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -28306,6 +28531,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Nurgle: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -28380,6 +28606,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Nurgle: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -28454,6 +28681,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Nurgle: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -28599,6 +28827,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Nurgle: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -28675,6 +28904,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -28832,7 +29062,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
+    "special rule Large Target: not modelled",
     "special rule Magic Resistance (ward save vs spells)",
     "special rule Terror",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -28916,6 +29148,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Khorne: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Hatred (re-roll misses)"
    ],
@@ -29123,6 +29356,7 @@
    ],
    "omitted": [
     "profile M unreadable: neutral value used",
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "special rule Fly",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -29180,6 +29414,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemon of Tzeentch: not modelled",
     "special rule Daemonic (ward save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -29334,6 +29569,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "special rule Stubborn",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -29539,6 +29777,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Stubborn",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -29671,6 +29910,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "special rule Unbreakable",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -29742,6 +29984,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -29820,7 +30065,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Fly",
+    "special rule Relentless: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -29893,7 +30140,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Fly",
+    "special rule Relentless: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -29967,6 +30216,10 @@
    ],
    "omitted": [
     "profile Ld unreadable: neutral value used",
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "special rule Stubborn",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -30038,6 +30291,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30091,6 +30347,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30144,6 +30403,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30197,6 +30459,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30269,6 +30534,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Scouts: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30343,6 +30612,10 @@
    ],
    "omitted": [
     "profile Ld unreadable: neutral value used",
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "special rule Stubborn",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -30399,7 +30672,11 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Immune to Psychology",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30472,6 +30749,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30542,6 +30823,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30595,6 +30879,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30648,6 +30935,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Scouts: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30720,7 +31011,11 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Immune to Psychology",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30797,6 +31092,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30850,6 +31148,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30903,6 +31205,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Scouts: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -30976,6 +31282,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Armour Piercing",
     "special rule Magic Resistance (ward save vs spells)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -31051,6 +31358,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
     "special rule Armour Piercing",
     "special rule Magic Resistance (ward save vs spells)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -31114,6 +31422,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "special rule Unbreakable",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -31186,6 +31497,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31317,6 +31632,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31391,6 +31710,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
     "special rule Unbreakable",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -31462,6 +31784,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Ancestral Grudge: not modelled",
+    "special rule Relentless: not modelled",
+    "special rule Resolute: not modelled",
+    "special rule Shieldwall: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31518,6 +31844,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31574,6 +31902,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Fast Cavalry: not modelled",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31630,6 +31961,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31686,6 +32019,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Fast Cavalry: not modelled",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31742,6 +32078,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31815,6 +32153,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31871,6 +32211,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -31944,6 +32286,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -32017,6 +32361,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -32073,6 +32419,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -32129,6 +32477,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Martial Prowess: not modelled",
+    "special rule Valour of Ages: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -32205,8 +32555,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Immune to Psychology",
     "special rule Impact Hits",
+    "special rule Large Target: not modelled",
     "special rule Stubborn",
     "special rule Terror"
    ],
@@ -32353,6 +32705,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
+    "special rule Large Target: not modelled",
+    "special rule Multiple Wounds (D 3): not modelled",
     "special rule Terror",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -32558,8 +32913,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
-    "special rule Predatory Fighter"
+    "special rule Predatory Fighter",
+    "special rule Stupidity: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -32927,6 +33284,8 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
     "special rule Predatory Fighter"
    ],
@@ -33003,6 +33362,8 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
     "special rule Predatory Fighter"
    ],
@@ -33255,8 +33616,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
-    "special rule Predatory Fighter"
+    "special rule Predatory Fighter",
+    "special rule Stupidity: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -33527,6 +33890,7 @@
    ],
    "omitted": [
     "special rule Armour Piercing",
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
     "special rule Fly",
     "special rule Killing Blow"
@@ -33605,6 +33969,7 @@
    ],
    "omitted": [
     "special rule Armour Piercing",
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
     "special rule Fly",
     "special rule Killing Blow"
@@ -33754,6 +34119,7 @@
    ],
    "omitted": [
     "special rule Armour Piercing",
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
     "special rule Fly",
     "special rule Killing Blow"
@@ -33828,7 +34194,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
-    "special rule Fear"
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled",
+    "special rule Fear",
+    "special rule Skirmishers: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -34045,6 +34414,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Predatory Fighter"
    ],
    "reviewed": false,
@@ -34097,7 +34467,10 @@
    "notes": [
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
-   "omitted": [],
+   "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled"
+   ],
    "reviewed": false,
    "saves": {
     "fort": -1,
@@ -34165,7 +34538,10 @@
    "notes": [
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
-   "omitted": [],
+   "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled"
+   ],
    "reviewed": false,
    "saves": {
     "fort": -1,
@@ -34234,7 +34610,10 @@
    "notes": [
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
-   "omitted": [],
+   "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled"
+   ],
    "reviewed": false,
    "saves": {
     "fort": 1,
@@ -34294,7 +34673,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
-    "special rule Fear"
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled",
+    "special rule Fear",
+    "special rule Skirmishers: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -34352,7 +34734,10 @@
    "notes": [
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
-   "omitted": [],
+   "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled"
+   ],
    "reviewed": false,
    "saves": {
     "fort": -1,
@@ -34403,7 +34788,10 @@
    "notes": [
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
-   "omitted": [],
+   "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled"
+   ],
    "reviewed": false,
    "saves": {
     "fort": -1,
@@ -34458,8 +34846,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
-    "special rule Fly"
+    "special rule Fly",
+    "special rule Forest Strider: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -34585,6 +34975,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Predatory Fighter"
    ],
    "reviewed": false,
@@ -34715,8 +35106,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Immune to Psychology",
     "special rule Impact Hits",
+    "special rule Large Target: not modelled",
     "special rule Stubborn",
     "special rule Terror"
    ],
@@ -34915,8 +35308,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
-    "special rule Fly"
+    "special rule Fly",
+    "special rule Forest Strider: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -34972,8 +35367,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Cold-blooded: not modelled",
     "special rule Fear",
-    "special rule Fly"
+    "special rule Fly",
+    "special rule Forest Strider: not modelled"
    ],
    "reviewed": false,
    "saves": {
@@ -35172,6 +35569,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Aquatic: not modelled",
+    "special rule Cold-blooded: not modelled",
+    "special rule Large Target: not modelled",
     "special rule Poisoned Attacks",
     "special rule Predatory Fighter",
     "special rule Terror"
@@ -35253,6 +35653,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Spectral Steeds: not modelled",
     "special rule Undead",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -35546,6 +35947,7 @@
    "omitted": [
     "profile M unreadable: neutral value used",
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -35789,6 +36191,7 @@
    ],
    "omitted": [
     "special rule Undead",
+    "special rule Vanguard: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -36140,6 +36543,7 @@
    ],
    "omitted": [
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -36217,6 +36621,7 @@
    "omitted": [
     "special rule Hatred (re-roll misses)",
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -36480,6 +36885,7 @@
    ],
    "omitted": [
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -36789,6 +37195,7 @@
    "omitted": [
     "profile M unreadable: neutral value used",
     "special rule Fly",
+    "special rule Large Target: not modelled",
     "special rule Regeneration (ward save)",
     "special rule Terror",
     "special rule Undead",
@@ -36870,6 +37277,7 @@
    ],
    "omitted": [
     "special rule Fly",
+    "special rule Large Target: not modelled",
     "special rule Regeneration (ward save)",
     "special rule Terror",
     "special rule Undead",
@@ -37014,6 +37422,7 @@
    ],
    "omitted": [
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -37090,6 +37499,7 @@
    ],
    "omitted": [
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -37168,6 +37578,7 @@
     "profile BS unreadable: neutral value used",
     "special rule Fly",
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -37250,6 +37661,7 @@
     "special rule Regeneration (ward save)",
     "special rule Terror",
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -37328,6 +37740,7 @@
    "omitted": [
     "special rule Fly",
     "special rule Undead",
+    "special rule Vampiric: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -37485,6 +37898,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Spectral Steeds: not modelled",
     "special rule Undead",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -37626,6 +38040,8 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Large Target: not modelled",
+    "special rule Monster and Handlers: not modelled",
     "special rule Terror",
     "special rule Unbreakable",
     "needs primitive: ward save (unmodifiable d6 save)"
@@ -38132,6 +38548,7 @@
    "omitted": [
     "special rule Fear",
     "special rule Random Attacks",
+    "special rule Random Movement (2D 6): not modelled",
     "special rule Unbreakable",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -38649,6 +39066,7 @@
    ],
    "omitted": [
     "special rule Immune to Psychology",
+    "special rule Large Target: not modelled",
     "special rule Terror",
     "needs primitive: ward save (unmodifiable d6 save)"
    ],
@@ -38796,6 +39214,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Eye of the Gods: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -38949,6 +39368,8 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Large Target: not modelled",
+    "special rule Monster and Handlers: not modelled",
     "special rule Terror",
     "special rule Unbreakable",
     "needs primitive: ward save (unmodifiable d6 save)"
@@ -39024,6 +39445,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemonic Attacks: not modelled",
     "special rule Fear",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -39148,6 +39570,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Fast Cavalry: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -39218,6 +39641,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Fast Cavalry: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -39375,6 +39799,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Daemonic Attacks: not modelled",
     "special rule Fear",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -39724,6 +40149,8 @@
    ],
    "omitted": [
     "special rule Armour Piercing",
+    "special rule Daemonic Attacks: not modelled",
+    "special rule Fast Cavalry: not modelled",
     "special rule Fear",
     "special rule Poisoned Attacks",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -39870,6 +40297,8 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Eye o f the Gods: not modelled",
+    "special rule Mark o f Tzeentch: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -39923,6 +40352,7 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Fast Cavalry: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -40144,6 +40574,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Stubborn",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -40221,7 +40652,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Immune to Psychology",
+    "special rule Skirmishers: not modelled",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -40298,6 +40731,7 @@
    ],
    "omitted": [
     "special rule Fear",
+    "special rule Forest Spirit: not modelled",
     "special rule Hatred (re-roll misses)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -40373,7 +40807,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Blessings of the Ancients: not modelled",
     "special rule Fear",
+    "special rule Forest Spirit: not modelled",
     "special rule Hatred (re-roll misses)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -40504,6 +40940,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
+    "special rule Scouts: not modelled",
+    "special rule Skirmishers: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -40578,6 +41017,7 @@
    ],
    "omitted": [
     "special rule Fear",
+    "special rule Forest Spirit: not modelled",
     "special rule Hatred (re-roll misses)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -40781,6 +41221,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Ambushers: not modelled",
+    "special rule Fast Cavalry: not modelled",
+    "special rule Forest Stalker: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -40838,6 +41281,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Stubborn",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -40913,6 +41357,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Stubborn",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -41061,6 +41506,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -41117,6 +41563,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -41198,6 +41645,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -41351,6 +41799,7 @@
    ],
    "omitted": [
     "special rule Fear",
+    "special rule Forest Spirit: not modelled",
     "special rule Impact Hits",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -41584,6 +42033,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -41640,6 +42090,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
+    "special rule Scouts: not modelled",
+    "special rule Skirmishers: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -41859,6 +42312,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Blessings of the Ancients: not modelled",
+    "special rule Forest Stalker: not modelled",
     "special rule Immune to Psychology",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -41918,6 +42373,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Fast Cavalry: not modelled",
+    "special rule Forest Stalker: not modelled",
     "special rule Poisoned Attacks",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -41976,6 +42433,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Blessings of the Ancients: not modelled",
+    "special rule Forest Stalker: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -42087,6 +42546,8 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Fast Cavalry: not modelled",
+    "special rule Forest Stalker: not modelled",
     "special rule Poisoned Attacks",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
@@ -42166,7 +42627,9 @@
    "omitted": [
     "special rule Always Strikes First",
     "special rule Devastating Charge",
+    "special rule Fast Cavalry: not modelled",
     "special rule Fear",
+    "special rule Forest Stalker: not modelled",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -42244,6 +42707,9 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Flammable: not modelled",
+    "special rule Forest Spirit: not modelled",
+    "special rule Large Target: not modelled",
     "special rule Stubborn",
     "special rule Terror"
    ],
@@ -42319,6 +42785,10 @@
     "fixture: tabletop profile x10 read as WFRP 2e characteristics, Wounds = W x (2T+5), armour save n+ -> AC +2(7-n), a hand weapon at the model's S; not an owner ruling"
    ],
    "omitted": [
+    "special rule Blessings of the Ancients: not modelled",
+    "special rule Flammable: not modelled",
+    "special rule Forest Spirit: not modelled",
+    "special rule Large Target: not modelled",
     "special rule Stubborn",
     "special rule Terror"
    ],
@@ -42396,6 +42866,7 @@
    ],
    "omitted": [
     "special rule Fear",
+    "special rule Forest Spirit: not modelled",
     "special rule Magic Resistance (ward save vs spells)",
     "armour: WHFB equipment is not in the profile; AC from Dex only",
     "text: needs primitive: charge-only weapon bonus"
@@ -42456,7 +42927,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Immune to Psychology",
+    "special rule Skirmishers: not modelled",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -42594,6 +43067,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
+    "special rule Scouts: not modelled",
+    "special rule Sniper: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -42650,6 +43126,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
+    "special rule Scouts: not modelled",
+    "special rule Skirmishers: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -42706,6 +43185,9 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
+    "special rule Scouts: not modelled",
+    "special rule Skirmishers: not modelled",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
    "reviewed": false,
@@ -42784,7 +43266,9 @@
    "omitted": [
     "special rule Always Strikes First",
     "special rule Devastating Charge",
+    "special rule Fast Cavalry: not modelled",
     "special rule Fear",
+    "special rule Forest Stalker: not modelled",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -42863,7 +43347,9 @@
    "omitted": [
     "special rule Always Strikes First",
     "special rule Devastating Charge",
+    "special rule Fast Cavalry: not modelled",
     "special rule Fear",
+    "special rule Forest Stalker: not modelled",
     "needs primitive: ward save (unmodifiable d6 save)",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -42922,6 +43408,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Immune to Psychology",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],
@@ -42997,6 +43484,7 @@
    ],
    "omitted": [
     "special rule Always Strikes First",
+    "special rule Forest Stalker: not modelled",
     "special rule Immune to Psychology",
     "armour: WHFB equipment is not in the profile; AC from Dex only"
    ],

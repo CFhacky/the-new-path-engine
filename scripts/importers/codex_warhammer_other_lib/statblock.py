@@ -611,6 +611,49 @@ def special_rules(full):
     return names
 
 
+def _title_case(name):
+    words = [w for w in re.split(r"[\s:]+", name) if len(w) > 3]
+    return name[:1].isupper() and all(w[0].isupper() for w in words)
+
+
+def leading_rules(full):
+    """Names of the rules a 40K row lists first, without a 'SPECIAL RULES:'
+    label: a comma list ending in a full stop, or one bulleted name per line,
+    before the rules' own descriptions begin. [] when the text does not open
+    with such a list."""
+    items, text, closed = [], "", False
+    for line in (full or "").splitlines():
+        s = re.sub(r"\s*\(.*?\)", "", line).strip()  # '(see page 71 for details)'
+        if not s:
+            if items or text:
+                break
+            continue
+        if re.search(r"\.\s+\S", s):  # a description sentence has started
+            break
+        if s.startswith("\u2022"):
+            items.append(s.lstrip("\u2022").strip())
+        elif items:
+            if not _title_case(s) or len(items[-1] + s) > 40:
+                break
+            items[-1] += " " + s  # a bulleted name wrapped onto the next line
+        else:
+            text += " " + s
+            if s.endswith("."):
+                closed = True
+                break
+    if not items and not closed:
+        return []
+    parts = items or text.rstrip(".").split(",")
+    names = [re.sub(r"\s+", " ", x).strip().rstrip(".") for x in parts]
+    names = [x for x in names if x]
+    if not all(_title_case(x) and len(x) < 40 and not x.isupper()
+               and not re.search(r"[\d~]", x)
+               and x.casefold() not in ("unit type", "wargear", "armour", "armor", "type")
+               for x in names):
+        return []
+    return names
+
+
 def tabletop_card(row, system):
     """(card, gaps, actor) for a WHFB or 40K unit profile row."""
     f = row.get("f") or {}
@@ -639,6 +682,8 @@ def tabletop_card(row, system):
     ld = 10 * (extra["Ld"] or 7)
     attacks = vals["A"]
     names = special_rules(row.get("full"))
+    if not names and system == "wh40k":
+        names = leading_rules(row.get("full"))
     low = [n.casefold() for n in names]
     natural_save = None
     kind = None
@@ -651,13 +696,17 @@ def tabletop_card(row, system):
     nat = re.search(r"natural armour save of (\d)\s*\+", row.get("full") or "", re.I)
     if nat:
         natural_save = min(natural_save or 7, int(nat[1]))
-    for n in low:
+    for name, n in zip(names, low):
+        base = re.sub(r"\s*[(:].*$", "", n)
         if n.startswith("flaming attacks"):
             kind = "fire"
-        base = re.sub(r"\s*\(.*$", "", n)
-        if base in NAMED:
+        elif base in NAMED:
             omitted.append("special rule " + NAMED[base])
             gaps[NAMED[base]] = gaps.get(NAMED[base], 0) + 1
+        elif _title_case(name) and not (n.startswith("scaly skin") or (
+                n.startswith("frenzy") and system == "whfb")):
+            # Listed in the source but not carded: say so rather than drop it.
+            omitted.append(f"special rule {name}: not modelled")
     if re.search(r"ward save", row.get("full") or "", re.I):
         tag = "needs primitive: ward save (unmodifiable d6 save)"
         omitted.append(tag)
