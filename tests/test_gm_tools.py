@@ -1,0 +1,88 @@
+import base64
+import hashlib
+import unittest
+from unittest.mock import patch
+
+from scripts import gm_tools
+
+
+class SkillTests(unittest.TestCase):
+    def test_surface_reads_only_the_selected_arc_and_reports_missing_reference(self):
+        def file_at(_repo, revision, path):
+            self.assertEqual(revision, gm_tools.VAULT_REV)
+            self.assertNotIn("arc-shivan-waterdeep", path)
+            if path.endswith("voice-corrections.md"):
+                raise gm_tools.ProviderError("HTTP 404")
+            return "content", "blob", "sha256"
+
+        with patch.object(gm_tools, "github_file", side_effect=file_at) as reader:
+            receipt = gm_tools.load_gm_skill(gm_tools.SURFACE_SKILL, "arik-north")
+        self.assertFalse(receipt["complete"])
+        self.assertEqual(reader.call_count, 5)
+        self.assertTrue(receipt["files"][1]["path"].endswith("arc-arik-north.md"))
+        self.assertTrue(receipt["errors"][0]["path"].endswith("voice-corrections.md"))
+
+    def test_ambiguous_surface_skill_stops_before_retrieval(self):
+        with patch.object(gm_tools, "github_file") as reader:
+            self.assertFalse(gm_tools.load_gm_skill(gm_tools.SURFACE_SKILL)["complete"])
+            reader.assert_not_called()
+
+    def test_github_content_is_verified_against_blob(self):
+        raw = "Rune: Máttarvegr\n".encode()
+        blob = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False).hexdigest()
+        payload = {
+            "encoding": "base64", "content": base64.encodebytes(raw).decode(),
+            "path": "skills/test/SKILL.md", "sha": blob,
+        }
+        with patch.object(gm_tools, "request_json", return_value=payload) as request:
+            content, actual_blob, digest = gm_tools.github_file("owner/repo", "pinned", payload["path"])
+        self.assertIn("?ref=pinned", request.call_args.args[0])
+        self.assertEqual(content.encode(), raw)
+        self.assertEqual(actual_blob, blob)
+        self.assertEqual(digest, hashlib.sha256(raw).hexdigest())
+        payload["sha"] = "wrong"
+        with patch.object(gm_tools, "request_json", return_value=payload):
+            with self.assertRaises(gm_tools.ProviderError):
+                gm_tools.github_file("owner/repo", "pinned", payload["path"])
+
+
+class CanonTests(unittest.TestCase):
+    def test_scope_pagination_and_supersession_are_preserved(self):
+        payload = {"results": [{
+            "id": "record",
+            "url": "https://www.notion.so/record",
+            "last_edited_time": "2026-10-23T16:00:00.000Z",
+            "properties": {
+                "Change": {"type": "title", "title": [{"plain_text": "Critical hit ruling"}]},
+                "In-world Date": {"type": "rich_text", "rich_text": [{"plain_text": "1495 DR"}]},
+                "Page URL": {"type": "url", "url": "https://www.notion.so/governing-page"},
+                "Campaign Arc": {"type": "multi_select", "multi_select": [{"name": "Arik"}]},
+                "Superseded By": {"type": "relation", "relation": [{"id": "later"}], "has_more": True},
+            },
+        }], "has_more": True, "next_cursor": "next"}
+        with patch.object(gm_tools, "notion_query", return_value=payload) as reader:
+            result = gm_tools.lookup_canon("critical", "Arik", 2, "current")
+        body = reader.call_args.args[0]
+        self.assertEqual(body["start_cursor"], "current")
+        self.assertEqual(body["page_size"], 2)
+        text_filter, arc_filter = body["filter"]["and"]
+        self.assertEqual({item["property"] for item in text_filter["or"]}, {"Change", "Summary"})
+        self.assertEqual(arc_filter["multi_select"], {"contains": "Arik"})
+        self.assertEqual(result["status"], "matches")
+        self.assertEqual(result["next_cursor"], "next")
+        self.assertEqual(result["records"][0]["properties"]["In-world Date"], "1495 DR")
+        self.assertEqual(result["records"][0]["properties"]["Superseded By"],
+                         {"page_ids": ["later"], "has_more": True})
+
+    def test_distinguishes_empty_search_from_provider_failure(self):
+        with patch.object(gm_tools, "notion_query") as reader:
+            self.assertEqual(gm_tools.lookup_canon()["status"], "invalid_request")
+            reader.assert_not_called()
+            reader.return_value = {"results": [], "has_more": False, "next_cursor": None}
+            self.assertEqual(gm_tools.lookup_canon("test")["status"], "no_matches")
+            reader.side_effect = gm_tools.ProviderError("HTTP 403")
+            self.assertEqual(gm_tools.lookup_canon("test")["status"], "unavailable")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,15 @@
+**
+!native/
+!native/Cargo.lock
+!native/src/
+!native/src/bin/
+!native/src/bin/gm-scene.rs
+!native/src/gm_deliberation.rs
+!native/src/gm_procedures.rs
+!native/src/gm_settlement.rs
+!native/src/gm_witness.rs
+!hosted/
+!hosted/pinned/
+!hosted/pinned/Cargo.toml
+!hosted/scene_service.py
+!hosted/engine.sha256

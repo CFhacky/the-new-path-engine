@@ -1,0 +1,11 @@
+# Synthetic witness service
+
+This service runs one fixed, read-only Rust operation. Use it for fictional tests where the chat cannot compile its own binary. It has no campaign journal, Notion client, GitHub credential, shell command interface, or account integration. Inputs are processed in memory. Do not send live campaign data or private information. The synthetic flag and fixture labels are scope checks, not authentication.
+
+POST a JSON object with `synthetic: true` and a `packet` following the [hosted witness guide](../docs/runtime-control/HOSTED_GM_PLAYTESTS.md) to `/v1/witness`. The response contains the Rust result plus a receipt with the engine revision, exit code, byte count and SHA-256 of actual stdout. Evidence sources must use `fixture:` labels with only ASCII letters, digits, dots, dashes or underscores following the colon. The server rejects every other operation, oversized bodies, repeated evidence event IDs, and excessive concurrent evaluations. It does not open URLs or write a database.
+
+The equivalent streamable HTTP MCP endpoint is `/mcp`. It exposes only `inspect_synthetic_witness`, with the same two arguments. `/health` reports readiness. Do not register production credentials with this synthetic service.
+
+For a loopback test, build the release gm-scene binary, install the pinned dependencies from the Dockerfile and set `GM_SCENE_BIN` to its absolute path. Run `python hosted/scene_service.py`. Default binding is loopback. The test suite starts its own temporary service and calls it using the real HTTP and MCP clients. The Docker build checks the pinned Rust sources before compiling. Its final image includes the evaluator, transport and dependencies only. External binding requires explicit `GM_PUBLIC_SYNTHETIC_ONLY=yes`. On Render the approved hostname is taken from `RENDER_EXTERNAL_HOSTNAME`. No existing application or production deployment must be changed to run a separate test service.
+
+The witness container builds with the original manifest in `hosted/pinned/Cargo.toml`, the locked dependencies and the five source files covered by `engine.sha256`. This keeps a full-engine dependency update from changing the revision reported by the public witness fixture.

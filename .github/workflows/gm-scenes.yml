@@ -1,0 +1,48 @@
+name: GM scene integration
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  scene-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install 'mcp==1.25.0' 'jsonschema>=4.18,<5'
+      - run: cargo build --locked --release --manifest-path native/Cargo.toml --bin gm-scene --bin gm-plan --bin gm-handoff
+      - run: python -m unittest discover -s tests -p 'test_gm*.py' -v
+      - name: Check out the exact revision for the portable build
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Build and smoke-test the standalone Linux GM evaluator
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUSTFLAGS='-C target-feature=+crt-static' cargo build --locked --release --manifest-path native/Cargo.toml --target x86_64-unknown-linux-gnu --bin gm-scene
+          mkdir gm-scene-linux
+          install -m755 native/target/x86_64-unknown-linux-gnu/release/gm-scene gm-scene-linux/gm-scene
+          strip gm-scene-linux/gm-scene
+          if readelf -l gm-scene-linux/gm-scene | grep -q INTERP; then echo 'Expected a statically linked executable'; exit 1; fi
+          echo '{"op":"witness_statement","subject":"test","at":0,"topics":["empty"],"draft":"","episodes":[]}' | gm-scene-linux/gm-scene | python -c 'import json,sys; assert json.load(sys.stdin)["status"] == "evidence_incomplete"'
+          git rev-parse HEAD > gm-scene-linux/REVISION.txt
+          (cd gm-scene-linux && sha256sum gm-scene > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gm-scene-linux-x86_64
+          path: gm-scene-linux/
+          retention-days: 14
+          if-no-files-found: error
+      - name: Build the isolated witness container and exercise its HTTP route
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -f hosted/Dockerfile -t gm-witness-test .
+          docker run -d --rm --read-only --cap-drop ALL --security-opt no-new-privileges --name gm-witness -p 127.0.0.1:18718:8000 -e GM_PUBLIC_SYNTHETIC_ONLY=yes gm-witness-test
+          trap 'docker stop gm-witness >/dev/null 2>&1 || true' EXIT
+          for attempt in {1..30}; do curl -fsS http://127.0.0.1:18718/health && break; sleep 1; done
+          curl --fail-with-body -H 'Content-Type: application/json' --data '{"synthetic":true,"packet":{"op":"witness_statement","subject":"test","at":0,"topics":["empty"],"draft":"","episodes":[]}}' http://127.0.0.1:18718/v1/witness | python -c 'import json,sys; r=json.load(sys.stdin); assert r["result"]["status"]=="evidence_incomplete" and r["receipt"]["exit"]==0 and r["receipt"]["stdout_bytes"]>0'

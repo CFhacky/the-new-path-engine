@@ -1,0 +1,112 @@
+{
+  "name": "Demonstration wharf",
+  "source": "fixture:wharf/area",
+  "roles": {
+    "chandler": {
+      "names": [
+        "Mara",
+        "Enid"
+      ],
+      "activities": [
+        "measuring cordage",
+        "closing the daybook"
+      ],
+      "value_sets": [
+        [
+          "reciprocity",
+          "keep promises"
+        ]
+      ],
+      "obligation_sets": [
+        [
+          "ferry order"
+        ]
+      ],
+      "limits": {
+        "personal_credit": 4,
+        "guarantors": [
+          "purser"
+        ]
+      },
+      "contacts": [
+        {
+          "name": "sister",
+          "supplies": "rope",
+          "reachable": true
+        },
+        {
+          "name": "Arik",
+          "jobs": [
+            "cart"
+          ]
+        },
+        {
+          "name": "Nella",
+          "jobs": [
+            "cart"
+          ]
+        },
+        {
+          "name": "carter",
+          "jobs": [
+            "cart"
+          ],
+          "usual": true
+        }
+      ],
+      "beliefs": [],
+      "options": []
+    },
+    "porter": {
+      "names": [
+        "Renn",
+        "Tomas"
+      ],
+      "activities": [
+        "stowing a handbarrow"
+      ],
+      "value_sets": [
+        [
+          "protect apprentice"
+        ]
+      ],
+      "obligation_sets": [
+        [
+          "close yard"
+        ]
+      ],
+      "limits": {},
+      "contacts": [],
+      "beliefs": [
+        {
+          "fact": "yard open",
+          "value": true
+        }
+      ],
+      "options": [
+        {
+          "topic": "look for a lost parcel",
+          "action": "ask the apprentice to check the yard",
+          "requires": {
+            "yard open": true,
+            "apprentice safe": true
+          },
+          "serves": [
+            "protect apprentice",
+            "close yard"
+          ]
+        },
+        {
+          "topic": "look for a lost parcel",
+          "action": "offer to check personally",
+          "requires": {
+            "yard open": true
+          },
+          "serves": [
+            "protect apprentice"
+          ]
+        }
+      ]
+    }
+  }
+}

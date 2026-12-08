@@ -1,0 +1,90 @@
+{
+  "contract": "new-path.gm-handoff",
+  "version": "1.0.0",
+  "campaign": {
+    "universe": "Universe 2",
+    "lane": "Arik surface",
+    "branch": "Paper Ferry rehearsal",
+    "mode": "synthetic"
+  },
+  "session_id": "PF-005",
+  "handoff_id": "PF-005-H01",
+  "clock": {
+    "value": "10:00, fixture shop clock",
+    "source": "master"
+  },
+  "sources": [
+    {
+      "id": "master",
+      "ref": "fixture:paper-ferry-master",
+      "locator": "PF-005, lines 2–6"
+    },
+    {
+      "id": "stock",
+      "ref": "fixture:paper-ferry-stock",
+      "locator": "Guild seal account, current balance"
+    },
+    {
+      "id": "job",
+      "ref": "fixture:paper-ferry-inspection-order",
+      "locator": "Original accepted private writer request"
+    }
+  ],
+  "confirmed": [
+    {
+      "kind": "operational",
+      "text": "Lio offered the gauge at the counter and remains responsible for the shop.",
+      "source": "master",
+      "tags": [
+        "[[CHAR:Lio]]",
+        "[[LOC:Paper Ferry]]"
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "text": "The bridge survey was mentioned for tomorrow. No booking was made.",
+      "source": "master",
+      "tags": []
+    }
+  ],
+  "custody": [
+    {
+      "item": "Survey gauge",
+      "owner": "Lio",
+      "holder": "Lio",
+      "location": "Shop counter",
+      "source": "master"
+    }
+  ],
+  "knowledge": [
+    {
+      "actor": "Lio",
+      "claim": "The carter said the lower road is flooded.",
+      "basis": "reported",
+      "source": "master"
+    }
+  ],
+  "rolls": [],
+  "effects": [
+    {
+      "event_id": "PF-INSPECT",
+      "effect_id": "PF-INSPECT:seal",
+      "status": "pending",
+      "source": "job",
+      "description": "The accepted inspection has a proposed one-seal cost. The writer has not acknowledged it.",
+      "proposed_delta": -1,
+      "balance": {
+        "amount": 3,
+        "unit": "brass seals",
+        "source": "stock"
+      },
+      "request_ref": "fixture:paper-ferry-inspection-order",
+      "confirmation": null
+    }
+  ],
+  "close": {
+    "status": "open"
+  },
+  "next_decision": "Arik may wait for the clerk or leave."
+}

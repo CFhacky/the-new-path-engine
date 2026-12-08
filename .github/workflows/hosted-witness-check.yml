@@ -1,0 +1,58 @@
+name: Hosted synthetic witness verification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/hosted-witness-check.yml']
+permissions: {}
+jobs:
+  public-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public HTTP and MCP against the recorded Rust result
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, time
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+          host = "https://baen-gm-witness-playtest.onrender.com"
+          def send(path, data=None, headers=None):
+              h = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream", **(headers or {})}
+              req = Request(host+path, data=None if data is None else json.dumps(data).encode(), headers=h)
+              with urlopen(req, timeout=80) as r:
+                  raw = r.read()
+                  return json.loads(raw) if raw else None
+          for attempt in range(3):
+              try:
+                  if send("/health") == {"service":"synthetic-witness","ready":True}: break
+              except (URLError, ValueError, TimeoutError):
+                  if attempt == 2: raise
+              time.sleep(4)
+          else: raise RuntimeError("unready")
+          packet = {"op":"witness_statement","subject":"Vela","at":23,"topics":["unload"],"draft":"I counted seven red jars at unloading.","episodes":[{"kind":"witness_evidence","source":"fixture:quay-a3f9","event_id":"witness-unload-60b7","at":19,"evidence":{"observer":"Vela","topic":"unload","occurred_at":18,"fact":{"basis":"count","quantity":7,"noun":"jars","descriptors":[],"occasion":"at unloading"}}}]}
+          body={"synthetic":True,"packet":packet}
+          expected={"operation":"witness_statement","engine_revision":"f6a890de77dff3ad67594588416b292659fa84ab","exit":0,"stdout_bytes":539,"stdout_sha256":"1ce36ddf34aaf5c0aab6120e021f70d228f746aa4538767fea861d7379d1eb46"}
+          reply=send("/v1/witness",body)
+          assert reply["receipt"] == expected, reply
+          print("HTTP",json.dumps(reply,sort_keys=True))
+          try: send("/v1/witness",{**body,"synthetic":False})
+          except HTTPError as e: assert e.code==400,e.code
+          else: raise RuntimeError("non-synthetic request accepted")
+          print("HTTP rejected non-synthetic input with 400")
+          def rpc(method, params, ident, headers=None):
+              msg={"jsonrpc":"2.0","method":method,"params":params}
+              if ident is not None: msg["id"]=ident
+              return send("/mcp",msg,headers)
+          init=rpc("initialize",{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"deployment-check","version":"1"}},1)
+          headers={"MCP-Protocol-Version":init["result"]["protocolVersion"]}
+          rpc("notifications/initialized",{},None,headers)
+          listing=rpc("tools/list",{},2,headers)["result"]["tools"]
+          assert [t["name"] for t in listing]==["inspect_synthetic_witness"]
+          assert listing[0]["annotations"]["readOnlyHint"] is True
+          response=rpc("tools/call",{"name":listing[0]["name"],"arguments":body},3,headers)["result"]
+          assert not response.get("isError"),response
+          payload=response.get("structuredContent") or json.loads(response["content"][0]["text"])
+          assert payload == reply,(payload,reply)
+          print("MCP matched REST result and receipt",json.dumps(expected,sort_keys=True))
+          PY

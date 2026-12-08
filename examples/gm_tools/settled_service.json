@@ -1,0 +1,35 @@
+{
+  "mode": "settle_accepted_offer",
+  "source": "fixture:play",
+  "offer": {
+    "id": "service-1",
+    "source": "fixture:offer",
+    "at": 10,
+    "seller": "Clerk",
+    "service": "Covered berth for the morning",
+    "currency": "silver",
+    "price": 3,
+    "commission": 1,
+    "rebate": 1,
+    "receipt_requires": []
+  },
+  "acceptance": {
+    "offer_id": "service-1",
+    "buyer": "Traveler",
+    "source": "fixture:acceptance",
+    "at": 12
+  },
+  "payment": {
+    "offer_id": "service-1",
+    "payer": "Traveler",
+    "payee": "Clerk",
+    "currency": "silver",
+    "amount": 3,
+    "source": "fixture:payment",
+    "at": 12
+  },
+  "proposed_receipt_conditions": [
+    "registry_name"
+  ],
+  "fulfilled": []
+}
