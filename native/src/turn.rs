@@ -68,7 +68,7 @@ fn unsupported<T>(why: impl Into<String>) -> R<T> {
     Err(Stop::Unsupported(why.into()))
 }
 
-const STATE_KEYS: [&str; 25] = [
+const STATE_KEYS: [&str; 26] = [
     "reserve_save",
     "delay_stun",
     "decline_cleave",
@@ -77,6 +77,7 @@ const STATE_KEYS: [&str; 25] = [
     "stun_duration",
     "adaptive",
     "tactics_revision",
+    "caution",
     "summons",
     "activity",
     "actors",
@@ -788,8 +789,12 @@ struct Turn {
     flanking_pair: Option<(usize, usize)>,
     /// abilities.Turn.adaptive: actors whose reactions tactics.select ranks.
     adaptive: Vec<bool>,
-    /// tactics_revision 2 (tactics.select `cautious`).
-    cautious: bool,
+    /// tactics_revision 2 (tactics.select `cautious`), per actor.
+    cautious: Vec<bool>,
+    /// tactics_revision given per actor: a novice's trace says sheet order.
+    tiers: bool,
+    /// The caution step per actor: 0 neutral, -1 slightly lower.
+    caution: Vec<i64>,
     /// roster.Turn.pair: who faces whom during a Cleave swing.
     pair: Option<(usize, usize)>,
     /// HP lost by a caster while a summoning is under way (roster Body.watch).
@@ -905,11 +910,24 @@ impl Turn {
             }
             Some(_) => return unsupported("adaptive actors"),
         };
-        let cautious = match state.get("tactics_revision") {
-            None => false,
-            Some(v) if v == &json!(1) => false,
-            Some(v) if v == &json!(2) => true,
+        // Owner rulings, 7 December 2026: the revision is global or one
+        // entry per actor, and caution is one entry per actor.
+        let tier = |v: &Value| if v == &json!(1) { Some(false) } else if v == &json!(2) { Some(true) } else { None };
+        let tiers = matches!(state.get("tactics_revision"), Some(Value::Array(_)));
+        let cautious: Vec<bool> = match state.get("tactics_revision") {
+            None => vec![false; n],
+            Some(Value::Array(l)) if l.len() == n && l.iter().all(|v| tier(v).is_some()) => {
+                l.iter().map(|v| tier(v).unwrap_or(false)).collect()
+            }
+            Some(v) if tier(v).is_some() => vec![tier(v).unwrap_or(false); n],
             Some(_) => return unsupported("tactical revision"),
+        };
+        let caution: Vec<i64> = match state.get("caution") {
+            None => vec![0; n],
+            Some(Value::Array(l)) if l.len() == n && l.iter().all(|v| v == &json!(0) || v == &json!(-1)) => {
+                l.iter().map(|v| v.as_i64().unwrap_or(0)).collect()
+            }
+            Some(_) => return unsupported("caution"),
         };
         let trace = match state.get("trace_choices") {
             None => false,
@@ -1285,6 +1303,8 @@ impl Turn {
             tumbling: Tumbling::default(),
             adaptive,
             cautious,
+            tiers,
+            caution,
             window: Map::new(),
             lock: false,
             paying_stride: false,
@@ -4033,7 +4053,8 @@ impl Turn {
             }
             Value::Object(m)
         };
-        let cautious = self.cautious;
+        let cautious = self.cautious[i];
+        let caution = self.caution[i];
         let known = self.other(i).and_then(|t| u.get("assessed").and_then(|a| a.get(t.to_string()))).cloned();
         let mut reasons = Map::new();
         let mut scores = Vec::new();
@@ -4093,11 +4114,15 @@ impl Turn {
                     (70, "recover expended options while an ordinary action is legal")
                 }
             } else if window == "swift" && flag("stance_change") {
-                let mut want_guard = hp * 2 <= maximum || u.get("pressure") == Some(&json!(true));
-                if cautious {
-                    want_guard = want_guard || u.get("saw_idle") != Some(&json!(true));
-                }
-                if (rule["stance_change"] == json!("guard")) == want_guard {
+                let mut want_guard = hp * 2 <= maximum || u.get("pressure").is_some_and(truthy);
+                let unseen = cautious && !u.get("saw_idle").is_some_and(truthy);
+                if unseen && !want_guard && caution < 0 {
+                    // Slightly lower caution drops only the guard for an
+                    // opponent not yet seen idle.
+                    (if rule["stance_change"] == json!("guard") { -1 } else { 45 },
+                     "press before seeing the opponent idle (lower caution)")
+                } else if (rule["stance_change"] == json!("guard")) == (want_guard || unseen) {
+                    want_guard = want_guard || unseen;
                     (45, if want_guard { "guard under pressure" } else { "increase damage while healthy" })
                 } else {
                     (-1, "keep current stance")
@@ -4162,6 +4187,9 @@ impl Turn {
         let (mut ranked, mut reasons) = (legal.clone(), Map::new());
         if self.adaptive[k] && chosen.is_none() {
             (ranked, reasons) = self.select(k, window, &legal)?;
+        } else if chosen.is_none() && self.tiers {
+            // Per-fighter skill tiers: a novice takes sheet order.
+            reasons = legal.iter().map(|n| (n.clone(), json!("sheet order (novice tier)"))).collect();
         }
         if self.trace && (!legal.is_empty() || out["rejected"].as_object().is_some_and(|r| !r.is_empty())) {
             let preferred = match &chosen {

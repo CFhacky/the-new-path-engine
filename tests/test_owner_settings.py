@@ -185,22 +185,44 @@ class OpeningVisibility(unittest.TestCase):
 
 
 @unittest.skipUnless(NATIVE, "native kernel not built")
-class KernelRefusesNewSettings(unittest.TestCase):
-    """The Rust ranking has neither caution nor per-fighter tiers yet: it
-    fails closed. Familiarity needs no port: it pre-fills ``assessed``, which
-    the kernel already reads."""
+@unittest.skipUnless(NATIVE, "Rust unavailable")
+class KernelMatchesNewSettings(unittest.TestCase):
+    """The kernel ranks with caution and per-fighter tiers as the reference
+    does: whole fights, stepped by both on the same dice, are identical.
+    Familiarity needs no port: it pre-fills ``assessed``, which the kernel
+    already reads."""
 
-    def test_each_setting_is_unsupported(self):
+    def test_each_setting_replays(self):
         exe = kernel()
         cards = pit.prepare("measured", "default")
+        seen = collections.Counter()
         for settings in (
             dict(caution={"Rilvyr": -1}),
+            dict(caution={"Arik": -1, "Rilvyr": -1}),
             dict(skill={"Arik": "veteran", "Rilvyr": "middle"}),
+            dict(skill={"Arik": "novice", "Rilvyr": "veteran"}),
         ):
-            s = pit.setup(cards, 5, 5000, adaptive=[0, 1], revision=2, **settings)
-            plan = pit.choose(pit.r.Turn(s), "measured", [])
-            with bridge.native(exe), self.assertRaises(bridge.Unsupported, msg=str(settings)):
-                bridge.turn(s, plan, shared_sheets=True, ordered=False)
+            for seed in range(5000, 5004):
+                start = pit.setup(cards, 5, seed, adaptive=[0, 1], revision=2, trace=True, **settings)
+                walk, plans, dice = copy.deepcopy(start), [], []
+                while not walk["winner"] and walk["index"] < 60:
+                    plan = pit.choose(pit.r.Turn(copy.deepcopy(walk)), "measured", [])
+                    walk, log = pit.r.step(walk, plan)
+                    plans.append(plan)
+                    dice += log["dice"]
+                taped = dict(copy.deepcopy(start), tape=[list(d) for d in dice], cursor=0)
+                python, native = copy.deepcopy(taped), copy.deepcopy(taped)
+                with self.subTest(settings=settings, seed=seed), bridge.native(exe, "replay"):
+                    for plan in plans:
+                        python, a = pit.r.step(python, plan)
+                        native, b = bridge.turn(native, plan)
+                        self.assertEqual(ic.json.dumps(a, sort_keys=True), ic.json.dumps(b, sort_keys=True))
+                        self.assertEqual(ic.json.dumps(python, sort_keys=True), ic.json.dumps(native, sort_keys=True))
+                        for e in a["events"]:
+                            for why in (e.get("reasons") or {}).values():
+                                seen[why] += 1
+        self.assertGreater(seen["press before seeing the opponent idle (lower caution)"], 0)
+        self.assertGreater(seen["sheet order (novice tier)"], 0)
 
 
 if __name__ == "__main__":

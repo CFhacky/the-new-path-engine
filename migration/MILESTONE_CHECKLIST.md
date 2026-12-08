@@ -107,7 +107,7 @@ The existing Codex is the source for repertoire entries. The compiler can [bind 
     - Opening visibility: Rilvyr's eligibility no longer reads Arik's sheet.
     - Wins under the ruled setup: Arik 24 of 24 (95% interval 0.86–1.00). A novice Rilvyr wins 1 of 24 (0.01–0.20).
     - Every choice still resolves, and every legal and refused option has a reason.
-    - Still pending: the heal cut-off at a third of maximum HP ships with its Rust port. The kernel refuses caution and per-fighter tiers until they are ported. Opponent modelling waits for Milestones 2 and 3. [Tests](../tests/test_owner_settings.py)
+    - The heal cut-off at a third of maximum HP shipped in Python and Rust together (#161). The kernel ranks with caution and per-fighter tiers, and bouts using them replay identically on it. Still pending: opponent modelling waits for Milestones 2 and 3. [Tests](../tests/test_owner_settings.py)
 
 ## Milestone 7 — Campaign integration
 
