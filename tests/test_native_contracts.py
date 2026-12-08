@@ -205,7 +205,7 @@ class Gaps(Contract):
 
     def ask(self, request):
         out = subprocess.run([str(self.exe)], input=json.dumps(request) + "\n",
-                             capture_output=True, text=True, check=True).stdout
+                             capture_output=True, text=True, encoding="utf-8", check=True).stdout
         return json.loads(out)
 
     @unittest.expectedFailure
@@ -218,7 +218,6 @@ class Gaps(Contract):
                               start=dict(reports=reports, actors=actors, seed=4, scoped=True)))
         self.assertEqual(dumps(reply.get("state")), dumps(wire(r.start(reports, actors, 4, True))))
 
-    @unittest.expectedFailure
     def test_native_run_to_the_winner(self):
         """{"version": 1, "scope", "run": {state, limit}} returns
         {"state", "logs"}: kernel turns with empty plans until a winner or
@@ -230,7 +229,6 @@ class Gaps(Contract):
         self.assertEqual(dumps(reply.get("state")), dumps(final))
         self.assertEqual(dumps(reply.get("logs")), dumps(logs))
 
-    @unittest.expectedFailure
     def test_checkpoint_format_stamp(self):
         """A state key ``format`` equal to "new-path-encounter/1" is accepted
         and returned unchanged; any other value is refused as

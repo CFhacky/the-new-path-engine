@@ -123,6 +123,9 @@ fn dispatch(line: &str) -> Result<Value, String> {
     if v.get("turn").is_some() {
         return turn::resolve(v);
     }
+    if v.get("run").is_some() {
+        return turn::run_to_winner(v);
+    }
     if v.get("location").is_some() {
         return critical::resolve(line);
     }

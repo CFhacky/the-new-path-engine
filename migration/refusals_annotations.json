@@ -24,6 +24,12 @@
    ]
   },
   {
+   "id": "checkpoint-format",
+   "match": "^unsupported checkpoint format$",
+   "scope": "input guard",
+   "reference": "A checkpoint whose state key format is not this release's \"new-path-encounter/1\" (turn.rs FORMAT): another release's encounter state. The reference never writes another stamp."
+  },
+  {
    "id": "actor-keys",
    "match": "^actor\\ key\\ \\{k\\}$",
    "scope": "per value",
