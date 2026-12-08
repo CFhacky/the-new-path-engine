@@ -22,6 +22,15 @@ material, including private beliefs and unpublished adventure details.
 | `validate_gm_record` | Checks a saved ordinary GM note in the published Notion format. Pass the authenticated page readback as Markdown or fetch JSON. Supply the expected source, known unsettled effect IDs or superseded receipt URLs from independent reads when available. |
 | `plan_gm_record` | Reads a private page fetch, prepares one exact edit and recognizes the same filing after readback. Works with an already signed-in Notion client. |
 | `keep_gm_record` | Runs private read, targeted write and readback on an installation-designated ordinary-note page. Supports filing, amendment, recovery and adoption of an existing note. |
+| `inspect_nemesis_npc` | Reads a single recurring NPC by exact campaign and NPC IDs from the local Nemesis Desk, including condition, equipment, resources, learned evidence and return eligibility. |
+
+Start the private Nemesis Desk with its existing save directory before calling
+`inspect_nemesis_npc`. The Desk release must support
+`GET /api/campaign/{id}/npc/{npc}`. The client connects only to 127.0.0.1 and
+uses port 8774 unless `GM_TOOLS_NEMESIS_PORT` is set on its host. An older save
+must be explicitly opened by the Desk to upgrade it. This lookup returns GM-only
+state and leaves the save, campaign clock and succession unchanged. Use the
+actor's evidence and cited sources before narrating what that actor knows.
 
 Before reporting an ordinary GM record as verified, open the saved page through the approved Notion connection and pass that result to `validate_gm_record`. A result of `valid_structure` covers formatting and the explicit comparisons requested. Check the source and any authoritative receipts before certifying the facts or account balance. The private checker can also read a saved fetch via `python -m scripts.gm_record_check note.json`. It accepts no credentials, follows no links and performs no writes. Session Logs, Canon Change Log entries, other native records and handoff packets retain their own validation procedures.
 
