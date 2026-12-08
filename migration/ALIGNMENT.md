@@ -16,13 +16,13 @@ A match may carry `"alignments"`, a list drawn from lawful, chaotic, good, evil.
 
 A match with both a type part (`types`, `subtypes`) and an alignment part holds only when both parts hold. A match with one part tests only that part.
 
-Neutral targets are handled through branch order, as Holy Smite does (vendor/opentemple/Scripts/Spells/HolySmite.cs:44-49): an evil branch first, then the base effect for everything else.
+Neutral targets are reached through branch order. Holy Smite (vendor/opentemple/Scripts/Spells/HolySmite.cs:44-49) tests good first (unaffected), then evil, and leaves everything else, neutral included, to its last arm. In the engine that is `except {"alignments": ["good"]}`, then a `by_type` branch on evil, then the base effect.
 
 ## Refusals
 
 - "creature type filter needs the target's creature type": a match with a type part meets a target without `type`.
 - "alignment filter needs the target's alignment": a match with an alignment part meets a target without `alignment`. The source does not say how such a target is handled, so the engine refuses rather than guessing.
-- "card alignment" (native input guard): the effect's match shape is malformed.
+- "card alignment" (native input guard): the target card's `alignment` is not one of the nine names. abilities.validate_alignment refuses such a card before a fight ("invalid alignment"), so the guard is not reached from a validated report. A malformed match is refused by abilities.validate_type_match ("invalid creature type match"); natively by "creature type match only/except" or "by_type branch".
 
 The type check runs before the alignment check, over every match on the effect.
 
