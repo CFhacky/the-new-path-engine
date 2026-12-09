@@ -49,6 +49,18 @@ d100 and d20 is applied, because none is ratified):
   inert_items.py converts the row into the inert item record a sheet's
   inventory carries (inert_item returns that record).
 
+Rows the patterns above do not read were translated by hand from each row's
+text and committed in data/codex_recovered_warhammer/rules.json as
+``{"<family>|<book>|<name>": {"sha256": [...], <one of> "mutation" | "weapon"
+| "tests" | "gap", "omitted", "note"}}`` (no book text; the sha256 list holds
+the digest of every export row of that identity). A hand entry overrides the
+patterns only while every row's text still has a listed digest: "mutation" is
+the parsed form parse_mutation returns, "weapon" the parsed form of a weapon
+row (a 40K range in metres, "range_m", becomes the four-times maximum),
+"tests" the [stat, value] list of an unconditional d100 test modifier, and
+"gap" the row's verdict (a missing primitive, a source fault, or a no-combat
+verdict that scripts/importers/noncombat.py reads).
+
 Everything else gets the first source rule the engine cannot express, per
 entry (``codex_gap``). The fight engine's own mechanics (d20 against AC,
 3d6 active defense, Fury) resolve the converted profiles; the source's d100
@@ -72,6 +84,7 @@ import sys
 NAME = "codex_recovered_warhammer"
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_EXPORT = ROOT.parent / "private" / "codex-build" / "engine_data.json"
+HAND = Path(__file__).resolve().parent / "data" / "codex_recovered_warhammer" / "rules.json"
 FAMILIES = {
     "wh40krp_weapon": "wh40k roleplay",
     "wh40krp_armour": "wh40k roleplay",
@@ -144,6 +157,48 @@ def available():
     """True when the export is present and holds recovered rows of the six
     families."""
     return bool(recovered())
+
+
+# --------------------------------------------------------------------------
+# Hand translations (data/codex_recovered_warhammer/rules.json)
+# --------------------------------------------------------------------------
+
+HAND_KINDS = ("mutation", "weapon", "tests", "gap")
+HAND_KEYS = set(HAND_KINDS) | {"sha256", "omitted", "note", "repair", "of"}
+
+
+@lru_cache(maxsize=None)
+def hand_table():
+    """{(family, book, name) folded: entry} of the hand translations."""
+    if not HAND.is_file():
+        return {}
+    table = {}
+    for key, entry in json.loads(HAND.read_text(encoding="utf8")).items():
+        family, book, name = key.split("|")
+        if family not in FAMILIES or set(entry) - HAND_KEYS:
+            raise ValueError("malformed hand entry: " + key)
+        if sum(k in entry for k in HAND_KINDS) != 1 or not entry.get("sha256"):
+            raise ValueError("a hand entry has one translation and its digests: " + key)
+        table[family, fold(book), fold(name)] = entry
+    return table
+
+
+def hand_entry(row):
+    """The row's hand translation, or None. Raises Unsupported when the row's
+    text no longer matches the digests it was translated from."""
+    entry = hand_table().get((row["fam"], fold(row.get("book")), fold(row["name"])))
+    if entry is None:
+        return None
+    if digest(row["full"]) not in entry["sha256"]:
+        raise Unsupported("source: text changed since its hand translation", row["name"])
+    return entry
+
+
+def _hand_weapon(entry):
+    parsed = dict(entry["weapon"])
+    if "range_m" in parsed:
+        parsed["range_feet"] = int(FORTY_K_MAX_RANGE * parsed.pop("range_m") * FEET_PER_METRE)
+    return parsed
 
 
 # --------------------------------------------------------------------------
@@ -714,7 +769,7 @@ def inert_item(row):
     encumbrance cells as the row gives them (40K Roleplay: weight, cost;
     WFRP: encumbrance, price), every field, and a digest pointer to the text
     in the private export. A sheet carries it in its inventory."""
-    if row["fam"] not in ("wh40krp_gear", "wfrp_gear") or gear_gap(row) != INERT_GAP:
+    if row["fam"] not in ("wh40krp_gear", "wfrp_gear") or row_result(row) != (False, INERT_GAP):
         raise Unsupported("source: not an inert gear row")
     from . import inert_items
 
@@ -1020,6 +1075,20 @@ def parse_mutation(row, _seen=()):
     return dict(dr=dr, attack=damage, characteristics=changes)
 
 
+def mutation_parsed(row):
+    """parse_mutation's result, or the row's hand translation of it."""
+    entry = hand_entry(row)
+    if entry is None:
+        return parse_mutation(row)
+    if "mutation" not in entry:
+        raise Unsupported(entry.get("gap") or "source: hand entry is not a mutation")
+    parsed = json.loads(json.dumps(entry["mutation"]))
+    parsed.setdefault("attack", None)
+    if parsed["attack"] is not None:
+        parsed["attack"].setdefault("per_gain", 0)
+    return parsed
+
+
 def characteristic_ranges(parsed, gains=1):
     """{k: (least, most)} signed total change per characteristic: clauses on
     one characteristic add, and a clause with a repeat-gain rule is rolled
@@ -1038,7 +1107,7 @@ def _mutation(row, attack, strength_bonus, gains, rolls):
     initial rule, the characteristic changes. ``rolls`` is {k: signed total}
     for each characteristic the mutation changes by a roll (the source rolls
     once when it is gained); a fixed change needs none."""
-    parsed = parse_mutation(row)
+    parsed = mutation_parsed(row)
     if type(gains) is not int or gains < 1:
         raise ValueError("gains must be a positive integer")
     if gains > 1 and not (parsed["attack"] and parsed["attack"]["per_gain"]) and not any(
@@ -1084,6 +1153,9 @@ def _mutation(row, attack, strength_bonus, gains, rolls):
             fragment.setdefault("abilities", {})[row["name"] + " (characteristics)"] = rule
         if set(applied) - {"s", "t"}:
             omitted.append("d100 tests against the changed characteristics")
+    entry = hand_entry(row)
+    if entry is not None:
+        omitted += entry.get("omitted", [])
     return fragment, receipt(row, kind="mutation", gains=gains, omitted=omitted,
                              characteristics=applied)
 
@@ -1137,10 +1209,21 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
     Strength Bonus, ``gains`` is how many times it was gained, ``rolls`` the
     rolled characteristic changes). Raises Unsupported."""
     k = kind(row)
+    entry = hand_entry(row)
+    if entry is not None:
+        if "gap" in entry:
+            raise Unsupported(entry["gap"])
+        if ("mutation" in entry) != (k == "mutation"):
+            raise ValueError("hand entry kind does not fit the row: " + row["name"])
     if k == "mutation":
         return _mutation(row, attack, strength_bonus, gains, rolls)
-    if k == "attack":
-        parsed = parse_weapon(row)
+    if entry is not None and "tests" in entry:
+        tests = [(stat, value) for stat, value in entry["tests"]]
+        return {row["name"]: test_rule(row["name"], tests)}, receipt(
+            row, kind="test modifier", tests=dict(tests), hand=True,
+            omitted=["the modifier applies while the item is used"] + entry.get("omitted", []))
+    if k == "attack" or (entry is not None and "weapon" in entry):
+        parsed = _hand_weapon(entry) if entry is not None else parse_weapon(row)
         effect = _profile(parsed, attack, strength_bonus)
         rule = dict(time="main", effects=[effect])
         if parsed.get("braced"):
@@ -1157,9 +1240,12 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
             omitted.append("range-band test modifiers")
             if row["fam"] == "wh40krp_weapon":
                 omitted.append("semi- and full-auto modes, clip and reload")
+        extra = dict(hand=True, of=entry["of"]) if entry is not None and "of" in entry else {}
+        if entry is not None:
+            omitted += entry.get("omitted", [])
         return rule, receipt(row, kind="attack", damage_type=parsed["damage_type"],
                              no_engine_effect=[q for q in parsed["kept"] if q not in APPLIED],
-                             omitted=omitted)
+                             omitted=omitted, **extra)
     if k == "armour":
         record = _armour(row)
         return dict(dr=armour_dr(record), armour=record), receipt(row, kind="armour")
@@ -1189,10 +1275,12 @@ SAMPLE = dict(attack=5, strength_bonus=3)
 def row_result(row):
     """(converted, gap) for one recovered row."""
     try:
-        sample = SAMPLE if kind(row) in ("attack", "mutation") else {}
+        entry = hand_entry(row)
+        weapon = entry is not None and "weapon" in entry
+        sample = SAMPLE if kind(row) in ("attack", "mutation") or weapon else {}
         if kind(row) == "mutation":
             # The least roll of each characteristic change is a legal sheet.
-            rolls = {k: least for k, (least, _) in characteristic_ranges(parse_mutation(row)).items()}
+            rolls = {k: least for k, (least, _) in characteristic_ranges(mutation_parsed(row)).items()}
             sample = dict(sample, rolls=rolls)
         compile_row(row, **sample)
         return True, None

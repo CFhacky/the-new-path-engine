@@ -43,6 +43,24 @@ Offense, Divine Might, Armor of God, Air/Law/Protection Devotion, Ascetic Mage,
 True Believer, Divine Fortune, Enhanced Elan Resistance, Dexterous Fortitude,
 Dexterous Will.
 
+### Corpus-translator pass, batch 1 (export of 2026-12-08)
+
+The table now holds 1,386 rows (feat 1,232, epic_feat 154); this converter
+runs 112 of them (feat 104, epic_feat 8). Batch 1 read 120 queued rows:
+
+* converted (5): Favored in Guild (+2 competence on the guild skill),
+  Precocious Apprentice (+2 Spellcraft), Grenadier (+1 attack and damage with
+  a splash weapon), PHB2 Melee Weapon Mastery (row title is OCR damage: "Focus
+  with selected weapon, Weapon Special"; +2 attack and damage), ELH Epic Spell
+  Focus (+6 to the school's save DCs, overlapping Spell Focus and Greater
+  Spell Focus: opt in this one alone);
+* no combat effect (37): item creation feats, languages, utility spell-likes,
+  truename research and similar, with gap `source: no combat effect (...)`,
+  the verdict scripts/importers/noncombat.py records;
+* needs an engine piece (78): each with a specific `needs primitive: ...`
+  gap, or a source verdict for duplicate section-header titles and rows that
+  are alternative class features rather than feats.
+
 Run `python scripts/importers/codex_dnd35_feat.py gaps` for every gap reason
 with its count. The largest: spellcasting or manifesting modifiers (144),
 rows with no recognised combat mechanic (123), metamagic (87), no full text
