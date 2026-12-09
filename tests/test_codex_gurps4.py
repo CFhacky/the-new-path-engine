@@ -88,7 +88,8 @@ class Contract(unittest.TestCase):
         self.assertTrue(c.codex_converted("gurps4", "gurps_spell", "GURPS Magic", "Armor"))
         self.assertTrue(c.codex_converted("gurps4", "gurps_spell", "GURPS Magic", "Blink"))
         self.assertEqual(c.codex_gap("gurps4", "gurps_spell", "GURPS Magic", "Air Jet"),
-                         "needs primitive: knockback")
+                         "needs primitive: knockback-only damage (2d knockback per energy; "
+                         "injury only to vaporous beings and swarms)")
 
     def test_gcs_rows_stay_with_the_gcs_converter(self):
         for family, book, name in (("gurps_spell", "GURPS Magic", "Fireball"),
@@ -159,6 +160,7 @@ class Contract(unittest.TestCase):
         """translations.CREATURES: the rows' own attack lines, compiled."""
         for fighter, dice, bonus, ranged in (("clatternorn-g4", "5d6", 0, False),
                                              ("rat-corpse-g4", "1d1", 0, False),
+                                             ("salamander-g4", "1d6", -4, False),
                                              ("sylph-g4", "1d6", -5, True)):
             with self.subTest(fighter=fighter):
                 card = c.creature_card(fighter)
@@ -170,6 +172,8 @@ class Contract(unittest.TestCase):
         self.assertEqual(c.creature_card("clatternorn-g4")["dr"], 5)
         self.assertEqual(c.creature_card("sylph-g4")["hp"], 10)
         self.assertGreaterEqual(len(c.creature_card("hellsharks-g4")["abilities"]), 2)
+        salamander = c.creature_card("salamander-g4")
+        self.assertTrue(any("Flaming Aura" in o for o in salamander["omitted"]))
 
     def test_armor_materials_give_their_dr(self):
         rules, receipt = c.compile_gear("Plate, Heavy")
@@ -206,6 +210,18 @@ class Contract(unittest.TestCase):
         self.assertTrue(any("enchanting energy" in o for o in receipt["omitted"]))
         with self.assertRaises(Exception):
             c.compile_spell("Deflect", db=6)
+
+    def test_fortify_and_puissance(self):
+        """Corpus-translator batch 4: armor DR and weapon damage enchantments."""
+        for name, param, stat, top in (("Fortify", "dr", "dr", 5), ("Puissance", "plus", "bonus", 3)):
+            rules, receipt = c.compile_spell(name, **{param: 2})
+            rule = rules[name]
+            self.assertEqual(rule["time"], "initial")
+            mod = rule["effects"][0]
+            self.assertEqual((mod["op"], mod["stat"], mod["value"]), ("mod", stat, 2))
+            self.assertTrue(any("enchanting energy" in o for o in receipt["omitted"]))
+            with self.assertRaises(Exception):
+                c.compile_spell(name, **{param: top + 1})
 
     def test_named_verdicts(self):
         from importers.codex_gurps4_lib import translations

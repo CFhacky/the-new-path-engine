@@ -995,3 +995,367 @@ VERDICTS.update({
     ("gurps_technique", "TA \u2013 Grab, Strike, or Throw"): _TA,
     ("gurps_technique", "TA \u2013 Grapple"): _TA,
 })
+
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 4): re-checked GURPS Magic spells (Essential
+# Water to Youth) and Basic Set traits (360-degree Vision to Klutz), each read
+# from the row's full text after the no-combat screen found a combat term.
+# ---------------------------------------------------------------------------
+
+SPELLS.update({
+    # Enchantments on armor and weapons, active from the start of the fight
+    # (as Deflect); the enchanting energy is not charged.
+    "Fortify": spell(
+        dict(time="initial", effects=[_mod("dr", "{dr}", group="fortify")]),
+        params=("dr",), sample=dict(dr=1), limits=dict(dr=[1, 5]),
+        omitted=["an enchanted suit of armor or clothing: its DR bonus is active from the "
+                 "start of the fight; the enchanting energy (50 to 8,000 by bonus) is not "
+                 "charged",
+                 "piece-by-piece armor (a fraction of the cost for one location): the "
+                 "engine applies the bonus to every strike",
+                 "recasting at a higher level"]),
+    "Puissance": spell(
+        dict(time="initial", effects=[_mod("bonus", "{plus}", group="puissance")]),
+        params=("plus",), sample=dict(plus=1), limits=dict(plus=[1, 3]),
+        omitted=["an enchanted weapon: its damage bonus is active from the start of the "
+                 "fight; the enchanting energy (250 to 5,000 by bonus; /10 for a missile, x2 "
+                 "for a missile weapon) is not charged",
+                 "the bonus applies to every attack of the sheet, the enchantment to one weapon",
+                 "recasting at a higher level"]),
+})
+
+SEES = "needs primitive: a sense granted by a rule (the engine's sight senses are card fields)"
+FACING = "needs primitive: facing (attacks from the sides and rear)"
+SELF_CONTROL = "needs primitive: self-control roll that costs the turn"
+_SPELL_VERDICTS_4 = {
+    "Essential Water": NC + "puts out fire and quenches thirst",
+    "Fast Fire": "source: multiplies an existing fire's damage, which the text does not "
+        "state (Great Haste on fire beings)",
+    "Gift of Letters": NC + "grants literacy for a minute",
+    "Halt Aging": NC + "stops aging for a month",
+    "Hide Thoughts": "needs primitive: Quick Contest a mind-reading or thought-control "
+        "ability must win before the subject's own resistance roll",
+    "Hold Breath": "needs primitive: immunity to inhaled gas and suffocation (Doesn't "
+        "Breathe)",
+    "Identify Plant": NC + "Information spell (a plant's species and properties)",
+    "Illusion Shell": NC + "an illusion over an object; the object's own damage is unchanged",
+    "Infravision": SEES + " (Infravision; does not reveal invisible beings)",
+    "Know Illusion": NC + "Information spell (whether the subject is an illusion)",
+    "Know Location": NC + "Information spell (the caster's geographical location)",
+    "Lesser Wish": "needs primitive: the wearer names the result of one die roll",
+    "Ley Supply": NC + "raises a ley line's Intensity",
+    "Light Tread": NC + "leaves no tracks and sets off no pressure plates",
+    "Metal Vision": NC + "sees through metal",
+    "Minor Conduct Power/TL": NC + "the caster carries electrical power (the HP loss is "
+        "from overloading himself)",
+    "Minor Draw Power/TL": NC + "draws spell energy from electrical power",
+    "Mirror": "needs primitive: a reflector's burning damage every 10 seconds (1 per yard "
+        "of radius, in sunlight, at the GM's option)",
+    "Monk\u2019s Banquet": NC + "a day without food or water",
+    "Musical Scribe": NC + "an animated pen writes down music",
+    "New Spell: Detect Raw Magic": NC + "Information spell (finds Raw Magic)",
+    "Night Vision": SEES + " (Night Vision 9; blind in utter darkness)",
+    "Plant Form": NC + "the caster becomes a plant that cannot move, attack or cast "
+        "spoken spells",
+    "Plant Vision": NC + "sees through vegetation",
+    "Plastic Vision": NC + "sees through plastic",
+    "Poison Food": NC + "poisons a meal; the poison acts when it is eaten",
+    "Purify Food": NC + "removes poison and decay from food",
+    "Rear Vision": FACING + " (360-degree Vision)",
+    "Rejuvenate Plant": NC + "revives a dead or dying plant",
+    "Repel (Ethical Category)": "needs primitive: repulsion of beings of one ethical "
+        "alignment (ST worth of repulsion, as Repel)",
+    "Resist Pressure": NC + "Pressure Support or Vacuum Support",
+    "Resist Radiation": RADIATION + " (a Protection Factor against it)",
+    "Rider": NC + "rides a creature as a trained mount",
+    "Scroll": "source: the scroll casts another spell (that row's rule) at twice its "
+        "casting time; the scroll itself states no effect",
+    "See Invisible": SEES + " (sees invisible beings)",
+    "Seek Machine/TL": NC + "Information spell (finds machinery)",
+    "Seek Magic": NC + "Information spell (finds magic)",
+    "Sense Danger": NC + "Information spell (warns of nearby danger)",
+    "Sense Emotion": NC + "reads a subject's emotions and loyalty",
+    "Shape Light": NC + "shapes and bends light",
+    "Slow Fall": NC + "falls at 1 yard per second without falling damage",
+    "Soul Stone": "needs primitive: automatic HT death checks while a hidden object "
+        "survives (immunity to disease, poison and aging)",
+    "Sound Vision": SEES + " (Scanning Sense (Sonar))",
+    "Spectrum Vision": NC + "sees the whole electromagnetic spectrum",
+    "Speed Spell Arrow": "needs primitive: a spell stored in an arrow (Spell Arrow), whose "
+        "arming time this halves",
+    "Stop Paralysis": "needs primitive: ends paralysis from any source (a resistance roll "
+        "against an ongoing spell)",
+    "Stop Spasm": "needs primitive: ends a seizure from any source",
+    "Sure": "source: damaged row: the text under this heading (GURPS Magic p. 127) is the "
+        "tail of Pentagram and Suspend Curse; there is no spell named Sure",
+    "Suspend Enchantment": NC + "suppresses an item's enchantment for an hour",
+    "Test Food": NC + "Information spell (whether food is safe)",
+    "Touch": NC + "a light touch that only attracts attention",
+    "Vigil": NC + "a night without sleep",
+    "Voices": NC + "produces voices or music",
+    "Walk Through Wood": NC + "passes through wood",
+    "Walk on Air": NC + "Walk on Air (movement)",
+    "Youth": NC + "removes a year of age",
+}
+VERDICTS.update({("gurps_spell", name): v for name, v in _SPELL_VERDICTS_4.items()})
+_TRAIT_VERDICTS_4 = {
+    "360\u00b0 Vision": FACING + " (no defense penalty from the sides or rear; -2 to hit "
+        "there)",
+    "Absolute Timing": NC + "an accurate mental clock",
+    "Acute Taste and Smell": NC + "a bonus to notice tastes and smells",
+    "Alcoholism": NC + "an addiction",
+    "Allies": NC + "an NPC companion's cost and frequency of appearance (the ally fights "
+        "from its own sheet)",
+    "Alternate Identity": NC + "a second legal or illegal identity",
+    "Ambidexterity": "needs primitive: off-hand penalty (-4 DX), which this removes",
+    "Amnesia": NC + "lost memory",
+    "Animal Empathy": NC + "reads animals' emotions",
+    "Appearance": NC + "reaction modifiers only",
+    "Arm DX": NC + "DX for tasks with one arm; combat skills do not benefit",
+    "Artificer": NC + "a talent for building and repair skills",
+    "Bad Back": "needs primitive: HT roll after an attack or defense roll of 17 or 18, "
+        "with DX and IQ penalties on a failure",
+    "Bad Sight": SKILL_MOD + " (-2 to melee, double range for ranged attacks; -3 DX in "
+        "close combat when farsighted)",
+    "Bestial": NC + "animal behavior",
+    "Cannot Learn": NC + "cannot improve with earned points",
+    "Catfall": NC + "less falling damage",
+    "Channeling": NC + "spirits speak through a trance",
+    "Charitable": NC + "a self-control roll to refuse help",
+    "Chronic Depression": NC + "a self-control roll to act",
+    "Chronic Pain": "needs primitive: a daily pain bout (frequency roll) with DX and IQ "
+        "penalties",
+    "Chronolocation": NC + "always knows the absolute time",
+    "Claim to Hospitality": NC + "lodging and aid from a group",
+    "Clairsentience": NC + "displaced senses",
+    "Clinging": NC + "walks on walls and ceilings",
+    "Compartmentalized Mind": "needs primitive: an extra mental maneuver each turn "
+        "(concentrate on a spell while attacking)",
+    "Compulsive Behavior": NC + "a habit indulged daily",
+    "Confused": SELF_CONTROL + " (Do Nothing each turn, -10 in battle; defends and "
+        "counterattacks an attacker)",
+    "Congenial": NC + "prefers group action",
+    "Contacts": NC + "an information source",
+    "Cybernetics": NC + "implants are bought as their equivalent traits (each its own row)",
+    "Decreased Time Rate": "needs primitive: a turn only every second second",
+    "Deep Sleeper": NC + "sleeps through disturbances",
+    "Dependency": NC + "HP loss over minutes to weeks without a substance",
+    "Dependents": NC + "an NPC to protect",
+    "Detect": NC + "senses a substance",
+    "Digital Mind": "needs primitive: immunity to telepathic powers and to spells that "
+        "affect living minds",
+    "Divine Curse": NC + "a curse taking the form of another trait (each its own row) or a "
+        "commandment",
+    "Doesn\u2019t Breathe": "needs primitive: immunity to inhaled toxins, choking and "
+        "strangulation",
+    "Dominance": NC + "infection that turns the victim over 2d days; control is bought as "
+        "an Ally",
+    "Draining": NC + "2 HP lost once a day",
+    "Dread": "needs primitive: compelled movement away from a substance within a radius "
+        "(helpless if it cannot)",
+    "Duty": NC + "an obligation",
+    "Electrical": "needs primitive: unconsciousness on a critical hit by an electrical "
+        "attack (and vulnerability to attacks only on Electrical)",
+    "Enemies": NC + "an NPC adversary's cost and frequency of appearance",
+    "Enhanced Move": "needs primitive: a target's speed in the ranged speed/range modifier "
+        "(top speed on straight courses only; no effect on Move or Dodge)",
+    "Epilepsy": "needs primitive: HT roll under stress against a seizure that costs 1d "
+        "minutes and 1d FP",
+    "Extra Legs": NC + "keeps moving after losing a leg; the kick is the normal kick",
+    "Fanaticism": "needs primitive: conditional resistance bonus (+3 Will against mind "
+        "control only when failure would betray the cause)",
+    "Frightens Animals": NC + "reaction penalties with animals",
+    "Fur": NC + "prevents sunburn; DR and other traits are bought separately",
+    "G-Experience": NC + "less penalty in other gravity",
+    "Gluttony": NC + "a self-control roll against food",
+    "Honesty": NC + "obeys the law",
+    "Horizontal": "needs primitive: kick damage -1 per die and a two-hex body",
+    "Increased Life Support": NC + "logistical requirements",
+    "Indecisive": SELF_CONTROL + " (each second in combat until the subject decides)",
+    "Infravision": SEES + " (no darkness penalty against heat-emitting targets; +2 to spot "
+        "them)",
+    "Insomniac": NC + "lost sleep",
+    "Intuition": NC + "the GM steers a choice",
+    "Jumper": NC + "travel through time or to parallel worlds",
+    "Klutz": NC + "a daily DX roll against blunders",
+}
+VERDICTS.update({("gurps_trait", name): v for name, v in _TRAIT_VERDICTS_4.items()})
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 5): the Salamander familiar's bite, and named
+# verdicts for the rest of the Basic Set traits, the creatures whose only
+# attacks are afflictions, bindings, auras or fatigue attacks, the Ultra-Tech
+# split-DR armor, and seven spells.
+# ---------------------------------------------------------------------------
+CREATURES["Salamander"] = dict(
+    attacks=[_bite("Bite or Claw", 14, 1, -4, "cut",
+                   notes=["skill is the statblock's Bite or Claw (14)"])],
+    omitted=["Flaming Aura: 2d burning to anyone who touches the salamander or whom it "
+             "touches (Aura, Selective Effect): needs primitive: aura damage on contact",
+             "DR 20 against heat and fire only: needs primitive: DR against one damage type"])
+
+FRIGHT = "needs primitive: fright check"
+DARK = "needs primitive: GURPS darkness penalty to combat"
+_TRAIT_VERDICTS_5 = {
+    "Lecherousness": NC + "a self-control roll against making a romantic pass",
+    "Legal Immunity": NC + "exemption from ordinary law",
+    "Light Sleeper": NC + "a HT roll to fall asleep; wakes at nearby activity",
+    "Lightning Calculator": NC + "instant mental arithmetic",
+    "Likes": NC + "a preference (quirk)",
+    "Maintenance": NC + "periodic skilled care to avoid HT loss",
+    "Medium": NC + "perceives and calls spirits, with no power to control them",
+    "Metabolism Control": "needs primitive: GURPS bleeding roll (+1 per level to HT rolls "
+        "against bleeding; the deathlike trance is out of combat)",
+    "Microscopic Vision": NC + "magnification of objects within 1 foot",
+    "Mimicry": NC + "imitates sounds and voices (no stunning or deafening, stated)",
+    "Mind Reading": NC + "reads surface thoughts (Quick Contest of IQ vs. Will)",
+    "Mind Shield": "needs primitive: resistance bonus against telepathic abilities and "
+        "Communication and Empathy or Mind Control spells (+level to IQ or Will)",
+    "Mindlink": NC + "automatic telepathic contact with named people",
+    "Mistaken Identity": NC + "mistaken for someone else",
+    "Mundane Background": NC + "no supernatural skills or equipment",
+    "Neutered": NC + "immune to seduction",
+    "Sexless": NC + "immune to seduction",
+    "Night Blindness": DARK + " (double the usual penalty, at least -3; blind at -5 or "
+        "worse)",
+    "Night Vision": SEES + " (ignores -1 of darkness penalty per level, up to 9; none in "
+        "total darkness)",
+    "Nightmares": "needs primitive: a morning self-control roll whose failure costs 1 FP "
+        "and, on 17 or 18, -1 to all skill and Perception rolls for the day",
+    "Nocturnal": "needs primitive: paralysis and coma while the sun is above the horizon",
+    "Non-Iconographic": NC + "cannot process symbols, maps or runes",
+    "Numb": "needs primitive: Ham-Fisted penalty on hand-eye-coordination tasks "
+        "(one level, unless the task takes twice as long)",
+    "Oracle": NC + "reads omens once a day",
+    "Patrons": NC + "an NPC patron's cost and frequency of appearance",
+    "Payload": NC + "carries cargo inside the body",
+    "Peripheral Vision": FACING + " (melee into side hexes; no defense penalty from the "
+        "sides, -2 from the rear)",
+    "Permeation": NC + "moves through a solid material at Basic Move",
+    "Phantom Voices": FRIGHT + " (Disturbing voices may force one) and a Will roll "
+        "against Diabolical voices' orders, both at the GM's discretion",
+    "Plant Empathy": NC + "senses plants' health; Empathy with sentient plants",
+    "Pressure Support": NC + "survives high pressure",
+    "Psi Static": "needs primitive: immunity to psionic abilities",
+    "Puppet": NC + "an Ally or Dependent who cannot resist the owner's Possession",
+    "Quadriplegic": "needs primitive: no movement or manipulation (Paraplegic and No "
+        "Manipulators)",
+    "Radiation Tolerance": RADIATION + " (divides the effective dose)",
+    "Rapier Wit": "needs primitive: GURPS mental stun (a free-action Quick Contest of "
+        "Public Speaking vs. Will)",
+    "Recovery": "needs primitive: unconsciousness duration (all times divided by 60)",
+    "Reduced Consumption": NC + "less food and water",
+    "Reprogrammable": NC + "obeys programming from a master",
+    "Reputation": NC + "reaction modifiers only",
+    "Restricted Diet": NC + "a rare food or fuel",
+    "Restricted Vision": FACING + " (a narrower arc: side hexes become back hexes, or "
+        "only the front hexes are seen)",
+    "Scanning Sense": SEES + " (Scanning Sense: ignores darkness penalties in combat)",
+    "Sealed": "needs primitive: immunity to corrosive and toxic contact agents",
+    "Secret": NC + "a hidden fact",
+    "See Invisible": SEES + " (sees invisible beings)",
+    "Self-Destruct": NC + "rapid aging after the aging threshold",
+    "Semi-Upright": NC + "posture and gait",
+    "Shtick": NC + "no combat or reaction bonus (stated)",
+    "Slave Mentality": "needs primitive: an IQ-8 roll before any action that is not an "
+        "order or routine",
+    "Sleepwalker": NC + "walks in sleep",
+    "Sleepy": NC + "sleeps more than the human norm",
+    "Snatcher": NC + "snatches a small item from a parallel world (10 seconds' "
+        "concentration)",
+    "Social Stigma": NC + "reaction modifiers and social limits only",
+    "Speak With Animals": NC + "converses with animals",
+    "Squeamish": "needs primitive: self-control roll (as a Phobia of vermin, gore and "
+        "filth; Fright Check on a failure)",
+    "Super Jump": "needs primitive: a slam at jumping Move (and jump distance x2 per "
+        "level)",
+    "Susceptible": "needs primitive: HT-roll penalty against disease or poison",
+    "Telecommunication": NC + "long-distance communication",
+    "Telescopic Vision": "needs primitive: Accuracy from Aim (+1 per level, Aiming for "
+        "seconds equal to the bonus)",
+    "Temperature Tolerance": NC + "a wider comfort zone; no resistance to fire or ice "
+        "attacks (stated)",
+    "Terminally Ill": NC + "death within a set time",
+    "Timesickness": "needs primitive: stun after teleportation (HT roll; hours on a failure)",
+    "Trained By A Master": "needs primitive: halved Rapid Strike and multiple-parry "
+        "penalties",
+    "Trickster": NC + "a daily self-control roll to trick a dangerous subject",
+    "Ultravision": NC + "+2 to Vision, Forensics, Observation and Search rolls in UV light",
+    "Uncontrollable Appetite": NC + "a self-control roll to feed and to stop feeding",
+    "Universal Digestion": NC + "digests any nontoxic protein",
+    "Unusual Biochemistry": NC + "drugs for humans have unpredictable effects",
+    "Vacuum Support": NC + "immune to vacuum",
+    "Vibration Sense": SEES + " (Vibration Sense: locates objects and foes by a Sense roll)",
+    "Visualization": NC + "useless in combat (stated)",
+    "Walk on Air": NC + "walks on air at ground Move",
+    "Walk on Liquid": NC + "walks on liquid at ground Move",
+    "Weakness": NC + "1d HP lost per 1 to 30 minutes near a substance",
+    "Wild Talent": "needs primitive: a once-per-session roll of an unlearned skill at its "
+        "attribute",
+    "Wounded": "needs primitive: a targetable wound (-7 to hit; wounding multiplier 1.5)",
+    "Xenophilia": FRIGHT + " (a bonus to Fright Checks against strange creatures) and a "
+        "self-control roll on meeting them",
+    "Zeroed": NC + "no official records",
+}
+VERDICTS.update({("gurps_trait", name): v for name, v in _TRAIT_VERDICTS_5.items()})
+
+AFFLICTION = "needs primitive: affliction"
+_CREATURE_VERDICTS_5 = {
+    "Acidriad": "needs primitive: armor divisor (Bite 1d+1 cut, armor at half DR, with a "
+        "1d corrosion follow-up) and a three-shots-a-day pool on a creature card (2d "
+        "corrosion spit, 10 yards, after a second priming the gland)",
+    "Acóatl": AFFLICTION + " (Stunning Venom: Daze, resisted by HT-2) and a "
+        "constriction attack whose damage the statblock does not print",
+    "Beetle, Grappling": "needs primitive: cone attack (Acid Spray 1d corrosion, 1-yard "
+        "cone) and binding attack (Binding 10, Engulfing)",
+    "Fideal": "needs primitive: binding attack (Entangle: Binding 13, melee)",
+    "Household Guardian": AFFLICTION + " (Petty Curse of Protection: Will-resisted "
+        "malediction that dazes) and possession",
+    "Ice Thrower": "needs primitive: fatigue damage (Ice Stream: Fatigue Attack 1d jet, "
+        "resisted by HT, 8/day)",
+    "Major Ghost": AFFLICTION + " (Finger of Doom: Will-resisted malediction that "
+        "paralyzes) and possession",
+    "Pangolin": "needs primitive: damage to an attacker that strikes or grapples it "
+        "(Spines, scales 1d-3 cut) and affliction (Spray: Bad Smell, resisted by HT)",
+    "Predator Weed": "needs primitive: binding attack (Ensnare: Binding 10 jet) and aura "
+        "damage on contact (Weed Bed: 2d corrosion)",
+    "Sand Wraith": "needs primitive: area innate attack (Sandstorm: 2d cutting emanation, "
+        "2-yard area, only while its Control is active)",
+    "Spirit Of Place": "needs primitive: binding attack (Entangling Ground: ST 15 binding, "
+        "8-yard radius), affliction (Mental Mirages) and possession",
+    "Syphon": "needs primitive: fatigue damage (Siphon: Fatigue Attack 1d-1, cyclic) and "
+        "affliction (Numb follow-up)",
+    "Trantid": "needs primitive: contact damage and DR that rise as it nears water (1d-3 "
+        "burning and +1 DR up to 2d and +6) and a gaze Quick Contest of Will that "
+        "mentally stuns",
+    "Worm, Ice": "source: Bite damage type not printed (2d+4, Reach C, 1-2); the Cold "
+        "Aura (Numb affliction) and Cold Breath (2d fatigue cone) need primitives",
+}
+VERDICTS.update({("gurps_creature", name): v for name, v in _CREATURE_VERDICTS_5.items()})
+
+SPLIT_DR = ("needs primitive: split DR (the Ultra-Tech armor table's {}: the lower value "
+            "against crushing; flexible, marked *)")
+_SPLIT = {"Monocrys": "24/8", "Nanoweave": "18/6", "Reflex": "12/4"}
+_GLOVES = {"Monocrys": "12/4", "Nanoweave": "9/3", "Reflex": "6/2"}
+for _mat, _dr in _SPLIT.items():
+    for _piece in ("Bodysuit", "Jacket", "Suit", "Trousers", "Vest"):
+        VERDICTS[("gurps_gear", f"{_mat} {_piece}")] = SPLIT_DR.format(_dr)
+    VERDICTS[("gurps_gear", f"{_mat} Gloves")] = SPLIT_DR.format(_GLOVES[_mat])
+
+VERDICTS.update({("gurps_spell", name): v for name, v in {
+    "Air Jet": "needs primitive: knockback-only damage (2d knockback per energy; injury "
+        "only to vaporous beings and swarms)",
+    "Alertness": "needs primitive: Sense roll modifier (+1 per 2 energy, up to +5)",
+    "Ball of Lightning": "needs primitive: guided floating missile that explodes on "
+        "command or contact (1d-1 burning per 2 energy within 1 yard, divided by 3x "
+        "distance beyond)",
+    "Blackout": DARK + " (total darkness in the area, B394; engine clouds are d20 "
+        "concealment)",
+    "Blade of Grass": "source: the weapon takes its type's weapon-table stats, which the "
+        "row does not print (knife to greatsword by blade length)",
+    "Bladeturning": "needs primitive: a Quick Contest against each blade attacker's DX "
+        "that turns the hit to crushing damage and unreadies the weapon",
+    "Bless": "needs primitive: die-roll modifier (+1 to +3 to all the subject's rolls) that "
+        "ends when it averts one serious danger, at the GM's choice",
+}.items()})

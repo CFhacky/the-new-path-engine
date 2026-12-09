@@ -37,7 +37,7 @@ Spells and magic items compile from code:
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 673 |
-| gurps3e_item | 752 | 68 |
+| gurps3e_item | 752 | 79 |
 | gurps3e_spell | 766 | 47 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
@@ -45,8 +45,8 @@ table. The largest gaps:
 
 | Gap | Rows |
 |---|---:|
-| source: no combat rule in the text (utility or plot item) | 422 |
-| source: no combat rule in the text (utility spell) | 134 |
+| source: no combat rule in the text (utility or plot item) | 270 |
+| source: no combat rule in the text (utility spell) | 77 |
 | source: damage not legible in the stat block (OCR) | 90 |
 | source: information spell (no combat effect) | 52 |
 | needs primitive: enchantment (item creation) | 49 |
@@ -149,6 +149,44 @@ updates under "batch 4" in `codex_gurps3e_lib/translate.py`):
   change, removal from the fight (gold, cages, the Monster Box), creature-type
   damage, random effect tables, parry-only bonuses, immunity by attack speed or
   material, stored HP pools, storm-only weapons, no-mana zones and so on.
+
+Corpus-translator batch 5 (the next 120 magic items the non-combat screen
+sent back for a combat re-check, Padded Box to Toy Airplane, each read in the
+full-text export; the WEAPONS, ARMOR and ITEM_GAPS updates under "batch 5" in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated (9 items):** Sirocco (thrusting broadsword, Accuracy +3,
+  Puissance +3), the Complete Thief's Kit's knife (large knife, Accuracy +3,
+  Puissance +3), the Rapid Firing Crossbow, the Sacrificial Knife, the Spectral
+  Javelin and the Tutoring Sword on a named Basic Set base; the Stoneform
+  Amulet (PD 2, DR 4), the Metal Tiger Armor (PD 3, DR 5) and the Throne of
+  Influence (PD 3, DR 20) as worn protection with stated numbers.
+- **No-combat verdicts:** 60 rows say what they do instead. "Permanent
+  Possession or Exchange" is not an item: the Magic Items 1 OCR shows it is a
+  heading line of the Common Necromantic Spells sidebar.
+- **Named gaps:** 51 name the primitive or the missing source value: the
+  pending DR-bypass ruling (Penetrating Bow), creature-type damage, emotion
+  control, vision penalties in an area, vehicles, Old West base revolvers,
+  stored fatigue, knockback immunity, magic immunity, removal from the fight
+  and so on.
+
+Corpus-translator batch 6 (the last 38 magic items the non-combat screen sent
+back, Tree House Latch to Zombie Coffin, 82 spells it sent back, and the
+first needs-feature items, each read in the full-text export; the ARMOR,
+ITEM_GAPS and SPELL_GAPS updates under "batch 6" in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated (2 items):** Visual Armor (PD 1, DR 8) and the Armor of the
+  Grand Caliph (PD 4, DR 9) as worn protection with stated numbers.
+- **No-combat verdicts:** 77 rows say what they do, or keep the information
+  spell, reaction-only or utility verdict the text bears out. A no-combat
+  description no longer holds "; ": the non-combat converter splits a gap on
+  it, so a batch 5 description with one was read as a second, unmatched part.
+- **Named gaps:** 41 name the primitive or the missing source value: granted
+  damage-kind immunity (Resist Acid, Lightning, Sound), seeing invisible
+  creatures, facing, barriers, extra arms, hand-location DR, missiles that
+  ignore cover, encasement, lasso and web grapples, thrown spells, golems
+  and so on.
 
 ## How rows are converted
 

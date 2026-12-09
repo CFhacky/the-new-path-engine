@@ -230,6 +230,44 @@ class HandRead(unittest.TestCase):
                                           "Unarmed Warrior").startswith(
             "needs primitive: damage die cap (Primitive X)"))
 
+    def test_batch_four_rows(self):
+        # Bio-lightning: the Dark Heresy Power Roll (Psy Rating d10 + WP Bonus
+        # against Threshold 14), 1d10 + WP Bonus Energy (doubled scale), one
+        # more bolt per 10 points of Overbleed.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Bio-lightning", "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+                                  pr=3, wpb=4)
+        roll = rule["effects"][0]
+        self.assertEqual((roll["op"], roll["dice"], roll["bonus"], roll["threshold"], roll["step"]),
+                         ("power_roll", "3d10", 4, 14, 10))
+        self.assertEqual(roll["effects"][0]["value"], "2d10+8")
+        self.assertEqual([t["effects"][0]["packets"] for t in roll["degrees"]], [1, 2])
+        # Fire Bolt: each Overbleed bolt (per 5 points) makes its own
+        # Willpower Test to strike.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Fire Bolt", "Dark Heresy — Core Rulebook (WH40K Roleplay)",
+                                  pr=3, wpb=4)
+        tiers = rule["effects"][0]["degrees"]
+        self.assertEqual([len(t["effects"]) for t in tiers], [1, 2, 3, 4])
+        self.assertTrue(all(e["op"] == "test" for t in tiers for e in t["effects"]))
+        # Flesh Like Iron: TB +2, +1 per 5 Overbleed, at most double the bonus added.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Flesh Like Iron",
+                                  "Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)", pr=3, wpb=4, tb=2)
+        self.assertEqual([t["effects"][0]["value"] for t in rule["effects"][0]["degrees"]],
+                         [2, 3, 4, 4])
+        # Chaos Mind: an Opposed Willpower Test, damage ignoring Armour and TB.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Chaos Mind", "Rogue Trader — Into the Storm (WH40K Roleplay)",
+                                  pr=2)
+        test = rule["effects"][0]
+        self.assertEqual(test["opposed"], {"stat": "wp"})
+        self.assertNotEqual(test["effects"][0]["kind"], "physical")
+        # Cursed Oracle: the split characteristic row read by hand.
+        self.assertTrue(c._result("wh40krp_adversary", "Black Crusade: Core Rulebook",
+                                  "Cursed Oracle")[0])
+        self.assertEqual(translate.verdict("wh40krp_psychic", "Only War — Core Rulebook",
+                                           "Dominate"), translate.CONTROL)
+        self.assertTrue(translate.verdict("wh40krp_talent", "Dark Heresy Core Rulebook",
+                                          "Psychic Power").startswith("no combat effect"))
+
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):
@@ -334,10 +372,20 @@ class KernelParity(unittest.TestCase):
     def setUpClass(cls):
         cls.exe = kernel()
         cls.hob = characters.compile_files([CONTROLS / "hobgoblin-warrior.json"])
+        # An opposed d100 test rolls the opponent's own characteristic: the
+        # same control hobgoblin, given the sample 40K characteristics.
+        hob = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        hob["characteristics"] = {k: c.SAMPLE.get(k, 40) for k in statblock.CHARACTERISTICS}
+        tmp = ROOT / "tests" / "_wh40krp_hob.json"
+        try:
+            tmp.write_text(json.dumps(hob), encoding="utf8")
+            cls.hob_d100 = characters.compile_files([tmp])
+        finally:
+            tmp.unlink(missing_ok=True)
 
-    def turn(self, report, plan, hurt=False):
+    def turn(self, report, plan, hurt=False, opponent=None):
         state = r.start(
-            [report, copy.deepcopy(self.hob)],
+            [report, copy.deepcopy(opponent or self.hob)],
             [dict(id="Tester", team="a", position=[0, 0, 0], speed=30, living=True),
              dict(id="Hob", team="b", position=[5, 0, 0], speed=30, standard=["Longsword"],
                   dodge_override=dict(value=8, label="parity fixture"))],
@@ -388,8 +436,10 @@ class KernelParity(unittest.TestCase):
                     # with it in force.
                     self.turn(report, {})
                 else:
+                    opposed = '"opposed"' in json.dumps(rule)
                     log = self.turn(report, {"main" if rule["time"] == "main" else "swift": name},
-                                    hurt=entry.get("kind") == "healing")
+                                    hurt=entry.get("kind") == "healing",
+                                    opponent=self.hob_d100 if opposed else None)
                     self.assertTrue(log["events"])
             kinds[entry["kind"]] += 1
         # Every converted armoury weapon.
