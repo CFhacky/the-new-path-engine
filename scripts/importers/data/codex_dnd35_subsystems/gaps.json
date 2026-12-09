@@ -647,10 +647,6 @@
   "gap": "needs primitive: created or summoned creature",
   "sha256": "bb38adb0d30b94315fcaf1f5a9105f17dcd72b8ca27e319a5c1ab3b9a270ab5d"
  },
- "mystery|Tome of Magic (Shadow Magic)|Thoughts of Shadow": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "82cdd54f2d8b59d962cf71f5edd653d5d00581a6fbcd72ff167e28386e3aab56"
- },
  "mystery|Tome of Magic (Shadow Magic)|Tomb of Night": {
   "gap": "needs primitive: instant death, petrification or banishment",
   "sha256": "a081dafb04d7254cf63c2d637f59b706737f5e927c5d93319ffed3653cedf824"
@@ -672,11 +668,11 @@
   "sha256": "bcb10d8973dcd6145d5a3af2274df22dca2bdc48a0a8e68713eb52ee7146d810"
  },
  "mystery|Tome of Magic (Shadow Magic)|Unveil": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: end named conditions on a touched creature (ability damage, blinded, confused, dazed, dazzled, deafened, diseased, exhausted, fatigued, immobilized, nauseated, sickened, stunned, poisoned)",
   "sha256": "3a59abac3312f823ddc1a2cff1f93d8367a1cd193bdeace68c8dc532934ec15c"
  },
  "mystery|Tome of Magic (Shadow Magic)|Voice of Shadow": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: command (a one-word compulsion; Will negates) or a 1-round daze limited to undead and constructs, one version per casting",
   "sha256": "ff65bd1f0d858ff451c93e5855a4bebe42b0dc0aeeccaccf0b6075a1a78e8f13"
  },
  "mystery|Tome of Magic (Shadow Magic)|Voyage into Shadow": {
@@ -724,7 +720,7 @@
   "sha256": "1c49e34260b00e8475b0e3b6781f1134ab1c7e75e373cf408dd6f9e2d18cb30e"
  },
  "power|Complete Psionic|Call Armor": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: a conjured suit of armor or shield of a chosen kind, donned for the duration",
   "sha256": "a95bd7c5e15daa21367103bd4c5b6df1199b1ffc8c2f7692a94c216b0dd5bf60"
  },
  "power|Complete Psionic|Cerebral Phantasm": {
@@ -784,7 +780,7 @@
   "sha256": "a39dc08be86d6219cea5dd57214d823dd5ca911ba0c06603bc8a7190ff01cebc"
  },
  "power|Complete Psionic|Earth Walk": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: climb speed on stone and earth at base speed, attacking and keeping the Dexterity bonus to Armor Class while climbing",
   "sha256": "a98ef05266d0e292931a8a37f2c8f81e3fcecf3e93ab7c0ab7f621135a3f224e"
  },
  "power|Complete Psionic|Earthquake, Psionic": {
@@ -836,7 +832,7 @@
   "sha256": "8b70e1e3c5417232ee6f26fd9acb69a90f23277195e4b90eaf49dc48699a6668"
  },
  "power|Complete Psionic|Ethereal Agent": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: an ethereal scrying sensor creature (AC 14 + Dexterity modifier, destroyed by 10 points of damage)",
   "sha256": "59c7e872e177126c0b81703ecb973720091e34171fa83b1e02b84ea45ad2ee2b"
  },
  "power|Complete Psionic|Ethereal Volley": {
@@ -852,7 +848,7 @@
   "sha256": "9bcd996d174162d47253bcf3fc910bf931dbd18c4864592809f2d4b932f3fff9"
  },
  "power|Complete Psionic|Extend Range": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: weapon range increment multiplier (doubles the range increment of a thrown or ranged weapon)",
   "sha256": "0985237da8629983d46a24326fcc356e08d07dd343dda036dacf228e4c4fc325"
  },
  "power|Complete Psionic|Extend Reach": {
@@ -907,10 +903,6 @@
   "gap": "needs primitive: power points, psionic focus or powers of the target",
   "sha256": "25066390d21db3bf67613d5f1e68a32c265522e8cafc25c99da21410b361eba9"
  },
- "power|Complete Psionic|Mighty Spring": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "039abce6d93facd0b0a750e69de196fbe98272e1282b2dfb4ad18aec53e5352b"
- },
  "power|Complete Psionic|Mind Over Energy": {
   "gap": "needs primitive: energy resistance or immunity as an effect",
   "sha256": "603cc7630f93d12ff678dde7dcabc221d22ded84fc48d5d81423b316cae9b357"
@@ -920,7 +912,7 @@
   "sha256": "743f1d621d93962f08bc944328c0f79e298b653cdcb324b306f28fb2461148fc"
  },
  "power|Complete Psionic|Moment Of Insight": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: ignore concealment (not invisibility) of creatures within 30 ft. for 1 round",
   "sha256": "11369c6cade70dd308da0afd3fc601dd894af73fbacdfa8fbce23d8cdff52827"
  },
  "power|Complete Psionic|Perfect Archery": {
@@ -1124,7 +1116,7 @@
   "sha256": "c4288449c07f17aa6d0054aa7e19768f24eeb04c2e374b383878cd01707b7487"
  },
  "power|Expanded Psionics Handbook|Adapt Body": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: environmental hazard damage (the manifester takes half of any environment's per-round damage dice, such as lava)",
   "sha256": "5925c88be4cd4d09a1093f3e329c1225a6b571396fca44a6600d7fb601aef925"
  },
  "power|Expanded Psionics Handbook|Affinity Field": {
@@ -1164,11 +1156,11 @@
   "sha256": "d756c84b8064f09f93e56d32d4231e57a62915702c4eb2b3e244f5d5e9157ce8"
  },
  "power|Expanded Psionics Handbook|Aura Alteration": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: a new saving throw at +2 against a compulsion or charm already affecting the subject",
   "sha256": "2cc2e2c1ad32e8f57f9e8705e1047b5feedf51e1d6a3715648e44663cd5bbd76"
  },
  "power|Expanded Psionics Handbook|Aura Sight": {
-  "gap": "needs primitive: divination or information",
+  "gap": "needs primitive: divination by rounds of study (auras), whose third round dazes the manifester for 1 round and ends the power when a creature seen has 5 or more Hit Dice more",
   "sha256": "96e9b613f8639d1b2b23998f08cbbc924e0ad915d0fe50f6f2dcdda7b8ce1a98"
  },
  "power|Expanded Psionics Handbook|Aversion": {
@@ -1180,7 +1172,7 @@
   "sha256": "aab0b461bcb39aac208b0ee8af09f2b05beb1b73b624c10a3ce8444317f6796c"
  },
  "power|Expanded Psionics Handbook|Bend Reality": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: duplicate a chosen power up to a level cap, or a chosen effect of that power level (a creature's next attack automatically hits, or -8 on its next saving throw)",
   "sha256": "c024c0c9e1803f7b5d1ad1f353e69c836118c51b3dfdb0636531d94d05ab383a"
  },
  "power|Expanded Psionics Handbook|Bestow Power": {
@@ -1224,12 +1216,8 @@
   "sha256": "fe77ae4a64c4ce4a02dc49ed1e3500c155d85c63bda27cbe8fcccb3b6811a78b"
  },
  "power|Expanded Psionics Handbook|Catfall": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: falling damage (taken as if the fall were 10 ft. shorter)",
   "sha256": "82f4df86e9e41c7a5fcd7e47f67d84f6b2f7245ce01f93eb41aa891cbd202b98"
- },
- "power|Expanded Psionics Handbook|Chameleon": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "8f3505fbcccc1194536c6795cfa585fd8391fd513f1fa77bbeeb9db382d13a5c"
  },
  "power|Expanded Psionics Handbook|Charm, Psionic": {
   "gap": "needs primitive: charm, compulsion or mind control",
@@ -1276,7 +1264,7 @@
   "sha256": "88d2de37f1a0d86960aadf47cdf1b0bbedda5ef44e3bca673d651a8cd1de0834"
  },
  "power|Expanded Psionics Handbook|Contingency, Psionic": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: a stored companion power brought into effect by a stated trigger",
   "sha256": "b24ad780d13379d0599ade74c3650ed108048ff1b134e7f4c19d98151d698dd8"
  },
  "power|Expanded Psionics Handbook|Control Air": {
@@ -1288,11 +1276,11 @@
   "sha256": "6e74b4f327a2929c7d420603bc2a9af5d1d61f76df74ae74ded9b6e9b7647a95"
  },
  "power|Expanded Psionics Handbook|Control Flames": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: an animated nonmagical fire that moves as a creature and deals damage per round by its size, and the DC 25 Reflex save to put out a controlled fire",
   "sha256": "72d834902af7c6ab10954d72f4ce98e45c24c730e3f3afed57cd44369f53eda5"
  },
  "power|Expanded Psionics Handbook|Control Light": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: area illumination level (each 25% less light gives +1 circumstance bonus on Hide checks in the area; more light can dazzle light-sensitive creatures)",
   "sha256": "1563a967b2fbb99156c25dc0e3157d3f0024459da7da220b90dfa9583ae81e91"
  },
  "power|Expanded Psionics Handbook|Control Object": {
@@ -1396,7 +1384,7 @@
   "sha256": "c09132366d2fe6078a223cf1e86bf0635af30bd29f3d2139c60ca7e505f46fcd"
  },
  "power|Expanded Psionics Handbook|Divert Teleport": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: redirect another creature's teleportation destination (Will negates, power resistance applies)",
   "sha256": "ae28b392d67067e4d21b0517cf098fa757eff139f499e40b107ca6a2a746bf10"
  },
  "power|Expanded Psionics Handbook|Divination, Psionic": {
@@ -1430,10 +1418,6 @@
  "power|Expanded Psionics Handbook|Ectoplasmic Shambler": {
   "gap": "needs primitive: created or summoned creature",
   "sha256": "29c6cfac17b988b96916731d7a2d062d698ac670689eaee3024bc4241aa11fab"
- },
- "power|Expanded Psionics Handbook|Elfsight": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "e7d8a88ea70b3a0bded4edc168b951562f8a79958c4ad52e80a2b9d29caf6175"
  },
  "power|Expanded Psionics Handbook|Empathic Feedback": {
   "gap": "needs primitive: trigger on an event the engine has no window for",
@@ -1504,7 +1488,7 @@
   "sha256": "e1d300c29bd06e67951104c6460b21c999664750f7caed2725677eaec8fb32ee"
  },
  "power|Expanded Psionics Handbook|False Sensory Input": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: falsified sense of one creature (a distracted manifester makes Concentration checks as if grappled or pinned)",
   "sha256": "10f2d721329fb5a2bf49d121ac58674b801df64ded5605bc950ff30025cf792a"
  },
  "power|Expanded Psionics Handbook|Far Hand": {
@@ -1628,7 +1612,7 @@
   "sha256": "ea16c9ca92c462accc624d3bc92d2378245a6ea5fb321f69736f07a10e1fe8aa"
  },
  "power|Expanded Psionics Handbook|Matter Manipulation": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: object hardness and hit points change (hardness +/-5, 3 hp per inch per point gained, 2 lost)",
   "sha256": "3e2936ca13e9ba1831c960e0644e058f02b2a361e022a2c7c0eb5add59023b2b"
  },
  "power|Expanded Psionics Handbook|Metaconcert": {
@@ -2031,10 +2015,6 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "672cd9688434dd8b80bb3118b91aaf9e6b8b7fb4ef80e54da901114498d23548"
  },
- "soulmeld|Magic of Incarnum|Acrobat Boots": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "5c9a31d2cb777f1d9aa661df6e1e69e95ffff34df0c8920378e7281f3298516f"
- },
  "soulmeld|Magic of Incarnum|Adamant Pauldrons": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "13204d2ebe86f33a6eb99f8deed7b4b82f479df220583cb90f90c18dd1ce9cb9"
@@ -2071,33 +2051,17 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "b9ee0287b7d97914ae8ac7df47aaa9c2752e9b106f1051fb2bab07e017809dd4"
  },
- "soulmeld|Magic of Incarnum|Brass Mane": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "54fb2451f13a889ce93f8bb0cb003d0a36d1c2a60a23966ca0d4cc498c47b661"
- },
  "soulmeld|Magic of Incarnum|Cerulean Sandals": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "b69ebca2cd423332411055d2818901c5b42acf33749f9ab489fbb30463033458"
- },
- "soulmeld|Magic of Incarnum|Diadem of Purelight": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "b550c96e72f8bdc84df2e30887393d0abc4b726aeccfd4d49a865f8758b9f9e6"
  },
  "soulmeld|Magic of Incarnum|Disenchanter Mask": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "a6371aa27f354b1ae2339655b1ac20bfe8b07cc40050722e3b1debb1324371ca"
  },
- "soulmeld|Magic of Incarnum|Displacer Mantle": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "cefd5ad2565f315cb0eb5047510b25686298e659e69d8825b621faa1684153b6"
- },
  "soulmeld|Magic of Incarnum|Dread Carapace": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "4093238b887e8806b5a7b29caf085d02405943b3d9932b2d0fa3302556a6b224"
- },
- "soulmeld|Magic of Incarnum|Fearsome Mask": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "afe6c6110ad3d24f96de467ee6576c05927aa65b340fa40ad5eda329749352b4"
  },
  "soulmeld|Magic of Incarnum|Fellmist Robe": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
@@ -2119,17 +2083,9 @@
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "f87f9c81edf74a5ea231ff9610cdf99f699f5f896014a657fa67494df5c01b90"
  },
- "soulmeld|Magic of Incarnum|Great Raptor Mask": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "a6911fbeaf0b52b583374e103f41c082ed93b78ed3725b1da4836663107bff0a"
- },
  "soulmeld|Magic of Incarnum|Heart of Fire": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "8bb7e609ed851ae6da74132f7f28373fe77fc3a72573ce9bd7c7d98e8c0614c6"
- },
- "soulmeld|Magic of Incarnum|Hunter’s Circlet": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "6aeecc483894aca155a75dcf1f337262dffd44bb9d38e08bc7a88675070c422b"
  },
  "soulmeld|Magic of Incarnum|Illusion Veil": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
@@ -2139,33 +2095,17 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "d55a009256572edeebbdfba2ea669367a3a04c37b8031b2d77e97f6fc3c4ca4d"
  },
- "soulmeld|Magic of Incarnum|Keeneye Lenses": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "85968ad11f5cd1eefc9f5ed15cfb54468779668c40c658da52107d35442618e4"
- },
  "soulmeld|Magic of Incarnum|Kraken Mantle": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "f199da9339db94f851b114751143c71ee4fddd7979237235c97874debb0221ca"
- },
- "soulmeld|Magic of Incarnum|Krenshar Mask": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "41e31b46f103d9a8561bf8e53c8393012014735f3725978cb091a1de2f1bc0b5"
  },
  "soulmeld|Magic of Incarnum|Kruthik Claws": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "1f1c0d6122852ceb8361b8a8ad05a6e373ec1e29ab95ecec8faaa992aa58757c"
  },
- "soulmeld|Magic of Incarnum|Lamia Belt": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "3abe0dae6a6b29a35757b2fbe8507bf3149ede9ce1f9333abbf6cc4f2e83116e"
- },
  "soulmeld|Magic of Incarnum|Lammasu Mantle": {
   "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
   "sha256": "865dc90d1bdd58c75cf85591a9505436c2f33fea19eec4ff117bc2780bba0b53"
- },
- "soulmeld|Magic of Incarnum|Landshark Boots": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "4b69c623b042249c4bd9093c52e4fcee265d6be6dae9b2ef5a77411d97b5ec75"
  },
  "soulmeld|Magic of Incarnum|Lifebond Vestments": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
@@ -2174,14 +2114,6 @@
  "soulmeld|Magic of Incarnum|Lucky Dice": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "96747a1d32ef085b9572709880b82a9513d46da938f9af87f06d0c600ef15faa"
- },
- "soulmeld|Magic of Incarnum|Mage’s Spectacles": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "45167360f05213facb539d80962f7b8d29751189ed854da0d6c185b9068d6c85"
- },
- "soulmeld|Magic of Incarnum|Manticore Belt": {
-  "gap": "needs primitive: skill, utility or out-of-combat benefit",
-  "sha256": "bf235a0e8508f41871570976800b5f2c5e166aef0c909eab07212b29a0db4675"
  },
  "soulmeld|Magic of Incarnum|Mantle of Flame": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
@@ -2219,10 +2151,6 @@
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "3acf211a6228d2e47a3981fe4e48fb4d10234af249d4f771be8ce82e71f27775"
  },
- "soulmeld|Magic of Incarnum|Phase Cloak": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "f2b59cb5b381a60b1e8d96bb9f72caeb1644e4a769462a93bbc4d6201b1ea801"
- },
  "soulmeld|Magic of Incarnum|Phoenix Belt": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "d5463d2b4aac1ff96a6ac9728b05cba8502ed4de959164880197f82ef03dd02a"
@@ -2246,10 +2174,6 @@
  "soulmeld|Magic of Incarnum|Sailor’s Bracers": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
   "sha256": "35b94926a2e9fd96f930a1d4a43e91af24e537df969bb53d7abbbbe66ac1238f"
- },
- "soulmeld|Magic of Incarnum|Shadow Mantle": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "acbe9c2dcf7f4d6b273f80ee1e3d955866741cdf9f42fae9b33c384b659f965c"
  },
  "soulmeld|Magic of Incarnum|Shedu Crown": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
@@ -2275,10 +2199,6 @@
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "06529d78a1572475c929da2864e92720bd2a26fefc5b39c93d58a31ce310d39d"
  },
- "soulmeld|Magic of Incarnum|Sphinx Claws": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "ffc5799087123db81e2557d0c4c3ed4b36d22ef5756ef97a4aaab994f34f05b7"
- },
  "soulmeld|Magic of Incarnum|Strongheart Vest": {
   "gap": "needs primitive: skill, utility or out-of-combat benefit",
   "sha256": "2e9959534ee2015ed657a82d670d6a66f8daaa6f4c3bbb608a7fe76558bf86d3"
@@ -2303,10 +2223,6 @@
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "66091dd5f1978c586dc62a2a94a97837257073f12a2a7a9a02a2f9d7ac0892a8"
  },
- "soulmeld|Magic of Incarnum|Truthseeker Goggles": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "c122a55684373a2071070415cf346dd5158d4257013f89fa815da17faf910423"
- },
  "soulmeld|Magic of Incarnum|Unicorn Horn": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "8b8b7be8a4ec178170df6d43979de9a520d7903730ac4f82d9a22073ffd1af7d"
@@ -2326,14 +2242,6 @@
  "soulmeld|Magic of Incarnum|Winter Mask": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "cd7ce7554d802253fe2f1d8a840ca157a58812cbe22c4b53ca4335cedd69b80c"
- },
- "soulmeld|Magic of Incarnum|Worg Pelt": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "66d3086c6d870faaa2a1fed352a31f5f0e9c5726389af00085dc86af968f7985"
- },
- "soulmeld|Magic of Incarnum|Yrthak Mask": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
-  "sha256": "11bf3b5309b7d25caa3fb9a806d0689685df4910937703147e49717854de3b0f"
  },
  "utterance|Tome of Magic (Truename Magic)|Accelerated Attack": {
   "gap": "needs primitive: extra action or feat granted for a turn",
@@ -2410,10 +2318,6 @@
  "utterance|Tome of Magic (Truename Magic)|Fortify Armor": {
   "gap": "needs primitive: fortification (chance to negate critical hits)",
   "sha256": "ce06ef8687fa264ada79f8586171160316fc250068d361fba8d2b82b44b81993"
- },
- "utterance|Tome of Magic (Truename Magic)|Hidden Truth": {
-  "gap": "needs primitive: divination or information",
-  "sha256": "c9b9e0ab7399d6cfe94823a1579296b5853f566c33775736de50bc6b06dc7a92"
  },
  "utterance|Tome of Magic (Truename Magic)|Incarnation of Angels": {
   "gap": "needs primitive: creature template",
@@ -2503,14 +2407,6 @@
   "gap": "needs primitive: object or item effects",
   "sha256": "61c6d4c70227c8ec6fb32dfe009849c5f21066576ae7b8b8fcae1f945dda8346"
  },
- "utterance|Tome of Magic (Truename Magic)|Temporal Spiral": {
-  "gap": "needs primitive: extra action or feat granted for a turn",
-  "sha256": "9181e6fc2260596659cbcb2a7f3bcc6e203a9a91e3f14e9baedb5d238b7b8960"
- },
- "utterance|Tome of Magic (Truename Magic)|Temporal Twist": {
-  "gap": "needs primitive: extra action or feat granted for a turn",
-  "sha256": "2234878fe711860838ce945c6befbc9c1c0187c16a42cf16bb7086510422edc4"
- },
  "utterance|Tome of Magic (Truename Magic)|Thwart the Traveler": {
   "gap": "source: the text defers to another spell's text",
   "sha256": "d874b60e485fd8fe37036fb363e10ca2709405dd63f7f776f48eed7182f3e4ad"
@@ -2522,10 +2418,6 @@
  "utterance|Tome of Magic (Truename Magic)|Transmute Weapon": {
   "gap": "needs primitive: object or item effects",
   "sha256": "1f37378216973c09e0bb9bc81cbc1daa0648c2796a10df82ee32833c568d01ca"
- },
- "utterance|Tome of Magic (Truename Magic)|Universal Aptitude": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
-  "sha256": "72e8661da1140994c06e1b1bff747d660be8b343e6acbde701ee8e37e679a963"
  },
  "utterance|Tome of Magic (Truename Magic)|Vision Sharpened": {
   "gap": "needs primitive: senses, climbing or non-combat movement",
@@ -2575,10 +2467,6 @@
   "gap": "needs primitive: created or summoned creature",
   "sha256": "0c1e271963ebe825fc486b16de17aba658af9354e3056087253fef916c825206"
  },
- "vestige|Tome of Magic (Pact Magic)|Andromalius": {
-  "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
-  "sha256": "df6a9c7ecca80eaa129fe1089506c65ad3f336a49a34995cdf8d19104ae64a38"
- },
  "vestige|Tome of Magic (Pact Magic)|Aym": {
   "gap": "needs primitive: lasting natural attack or weapon enchantment",
   "sha256": "f1110bfdb757a63711ac8531e98132885416d280d8cf3bdde5180b1832664fc0"
@@ -2615,10 +2503,6 @@
   "gap": "needs primitive: utility effect with no combat mechanic in the engine",
   "sha256": "05dc252de1f80f6ab1e0a71aaa444bd0c413d76eb7ecb74e169741e94c885d97"
  },
- "vestige|Tome of Magic (Pact Magic)|Leraje": {
-  "gap": "needs primitive: granted feats, skills or immunities",
-  "sha256": "71b4c43c036027a8b93dea74f37fc20586baf857854f84cf548ff7b77387c1ca"
- },
  "vestige|Tome of Magic (Pact Magic)|Malphas": {
   "gap": "needs primitive: bonus conditioned on the opponent (alignment, size, footing, creature type)",
   "sha256": "e003f522945a9306b554a9df8d0dee8fcf113d670ca93fafe3d1d4166b1c1a25"
@@ -2630,10 +2514,6 @@
  "vestige|Tome of Magic (Pact Magic)|Naberius": {
   "gap": "needs primitive: utility effect with no combat mechanic in the engine",
   "sha256": "31ce2073d40aa94f340c4bb0c341257e8dd06cf0be6ff8451e02b45bc6466c74"
- },
- "vestige|Tome of Magic (Pact Magic)|Paimon": {
-  "gap": "needs primitive: ability damage or drain",
-  "sha256": "4be1d6882de299a0e689a8aadf63087093f0b7a874e3712c203bde98e72c6d75"
  },
  "vestige|Tome of Magic (Pact Magic)|Ronove": {
   "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",

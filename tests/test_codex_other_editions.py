@@ -92,7 +92,7 @@ class Tables(unittest.TestCase):
     def test_counts(self):
         s = c.summary()
         self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 430)
-        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 121)
+        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 128)
         self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 14)
         self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 4)
         self.assertGreaterEqual(s["ad2e_spell"]["converted"], 3)
@@ -251,6 +251,32 @@ class Parameters(unittest.TestCase):
         self.assertTrue(c.codex_gap("5e", "dnd5e_item", "Baldur's Gate: Descent into Avernus (5e)",
                                     "BATTLE STANDARD OF INFERNAL POWER").startswith(
                                         "needs owner ruling: DR bypass"))
+
+    def test_corpus_batch_three_items(self):
+        mtmm = "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)"
+        dd = "Diabolical Designs (5e, 3pp)"
+        rule, _ = c.compile_entry("dnd5e_item", "Tasha's Cauldron of Everything (5e)", "BLOODWELL VIAL")
+        self.assertEqual((rule["effects"][0]["stat"], rule["effects"][0]["value"]), ("spell_dc", 1))
+        rule, _ = c.compile_entry("dnd5e_item", dd, "Infernal Flame Staff")
+        self.assertEqual(rule["effects"][0]["value"], 2)
+        rule, _ = c.compile_entry("dnd5e_item", "Drizzt's Travelogue of Everything (5e, 3pp)",
+                                  "Backpack of Flying")
+        self.assertEqual(rule["cost"], {"Backpack of Flying": 2})
+        self.assertEqual((rule["effects"][0]["value"], rule["effects"][0]["radius"]), ("1d4+2", 5))
+        rule, _ = c.compile_entry("dnd5e_item", mtmm, "Belt of Naked Invisibility")
+        self.assertEqual((rule["effects"][0]["stat"], rule["effects"][0]["group"]),
+                         ("invisible", "invisibility"))
+        rule, _ = c.compile_entry("dnd5e_item", "Darkhold: Secrets of the Zhentarim (5e, 3pp)",
+                                  "Booster Hook", attack=6, mod=3)
+        (e,) = rule["effects"]
+        self.assertEqual((e["accuracy"], e["dice"], e["bonus"], e["ranged"]), (6, "1d10", 3, True))
+        rule, _ = c.compile_entry("dnd5e_item", mtmm, "Candle of Protection")
+        (area,) = rule["effects"]
+        self.assertEqual(area["effects"][0]["only"], {"types": ["undead"]})
+        rule, _ = c.compile_entry("dnd5e_item", dd, "Infernal Amulet of Blood Pact")
+        self.assertEqual({e["stat"] for e in rule["effects"]}, {"accuracy", "fort", "ref", "will"})
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item", mtmm, "Bagpipes of Droning").startswith(
+            "needs primitive: hit-point pool effect"))
 
     def test_psionic_power_check(self):
         rule, _ = c.compile_entry("ad2e_psionic", PSI, "Displacement", power_score=14)
