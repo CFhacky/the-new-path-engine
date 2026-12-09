@@ -1262,7 +1262,7 @@ EXTRA = {
     "replace_ac": {"value"},
     "dodge_ac": {"value"},
     "check": {"modifier", "effects"},
-    "test": {"stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees",
+    "test": {"stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees", "retest",
              "opposed", "fail_on"},
     "power_roll": {"dice", "bonus", "threshold", "step", "effects", "fail", "degrees"},
     "remove": {"group"},
@@ -1572,11 +1572,19 @@ def gurps_success(total, target):
 # ``fail_degrees`` tier. Tiers are alternatives, not cumulative, so a rule
 # whose effect grows with Degrees lists each step whole (a tier of min 0 is
 # the whole outcome at no Degrees, beside an empty ``effects``).
+#
+# RETEST (``retest: true``): a failed test's ``fail`` modifiers hold until the
+# tester passes the same test again, rolled at the start of each of its own
+# turns ("They may test to overcome the effects this talent each round until
+# they either make it", WFRP 2e Unsettling, vendor/wfrp2e-foundry/packs/
+# talents.db). The fail list is plain modifiers on the tester, each with its
+# own group, lasting the encounter; a pass removes those groups. The tester
+# carries the pending test as a "retests" record (Turn.retest_tick).
 TEST_STATS = ("test", "test_reroll", "test_pass")
 TEST_NAME = re.compile(r"[a-z][a-z_]*")
 DOS_STYLES = ("tens", "plus_one")
 TEST_KEYS = {"op", "target", "stat", "modifier", "kind", "dos", "effects", "fail", "degrees",
-             "fail_degrees", "opposed", "fail_on"}
+             "fail_degrees", "opposed", "fail_on", "retest"}
 
 
 def validate_tiers(tiers, pools, depth):
@@ -1608,6 +1616,21 @@ def validate_test(e, pools, depth):
     for key in ("degrees", "fail_degrees"):
         if key in e:
             validate_tiers(e[key], pools, depth)
+    if "retest" in e:
+        tester = e.get("target", "self")
+        require(
+            e["retest"] is True
+            and not {"opposed", "fail_degrees", "fail_on"} & set(e)
+            and isinstance(e.get("fail"), list) and e["fail"]
+            and all(
+                isinstance(m, dict) and m.get("op") == "mod" and m.get("until") == "encounter"
+                and isinstance(m.get("group"), str) and m["group"]
+                and m.get("target", "self") == tester
+                and not set(m) - {"op", "target", "stat", "value", "until", "group"}
+                for m in e["fail"])
+            and len({m["group"] for m in e["fail"]}) == len(e["fail"]),
+            "a retest holds plain grouped encounter modifiers on the tester until it passes",
+        )
     if "opposed" in e:
         o = e["opposed"]
         require(isinstance(o, dict) and set(o) <= {"stat", "modifier", "kind"} and o.get("stat") in CHARACTERISTICS
@@ -4454,6 +4477,30 @@ class Turn:
         if keep:
             self.u[j]["dots"] = keep
 
+    def retest_tick(self, j):
+        """Start of j's turn: each pending RETEST rolls again, in order; a
+        pass removes the modifier groups its failure left."""
+        keep = []
+        for record in self.u[j].pop("retests", []):
+            if self.done() or not self.present(j):
+                keep.append(record)
+                continue
+            event = dict(actor=j, tester=j, test=record["stat"], retest=record["groups"][0])
+            if "kind" in record:
+                event["kind"] = record["kind"]
+            success, _, _, _ = self.d100_roll(
+                j, record["stat"], record.get("kind"), record["modifier"], record["dos"], event)
+            self.events.append(event)
+            if success:
+                u = self.u[j]
+                u["mods"] = [m for m in u["mods"] if m["group"] not in record["groups"]]
+                self.sync_scores(j)
+            else:
+                keep.append(record)
+        keep += self.u[j].pop("retests", [])
+        if keep:
+            self.u[j]["retests"] = keep
+
     def quick_contest(self, i, j, e):
         """A resisted spell (GURPS Basic Set 3e revised p. 150-151, Resisted
         Spells): the caster rolls the spell skill; a failure is the end of it
@@ -4552,6 +4599,13 @@ class Turn:
         self.events.append(event)
         for sub in e.get("effects" if success else "fail", []):
             self.effect(i, sub)
+        if e.get("retest") and not success:
+            # RETEST: keys in sorted order, as the kernel's records print.
+            groups = [m["group"] for m in e["fail"]]
+            record = dict(dos=style, groups=groups, **({"kind": e["kind"]} if "kind" in e else {}),
+                          modifier=e.get("modifier", 0), source=i, stat=e["stat"])
+            kept = [r for r in self.u[j].get("retests", []) if r["groups"] != groups]
+            self.u[j]["retests"] = kept + [record]
         chosen = tier(e.get("degrees" if success else "fail_degrees"), degrees)
         for sub in chosen["effects"] if chosen else ():
             self.effect(i, sub)
@@ -5491,6 +5545,7 @@ class Turn:
                 else:
                     self.effect(i, hold["pulse"])
             self.dot_tick(i)
+            self.retest_tick(i)
             if not skipped and not self.done():
                 spent_main = self.prepare_action(plan)
                 desired = plan.get("form", self.form(i).get("auto"))
