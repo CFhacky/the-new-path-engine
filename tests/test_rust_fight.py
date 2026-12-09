@@ -259,8 +259,8 @@ class RustFight(unittest.TestCase):
         self.assertTrue(out.getvalue().startswith("hobgoblin vs dire-rat, seeds 0-1"), out.getvalue()[:200])
 
     def test_what_stays_with_python_is_refused_by_name(self):
-        for words, said in ((["arik", "rilvyr"], "python fight.py arik rilvyr"),
-                            (["examples/characters/retsu.json", "hobgoblin"], "sheet .json path"),
+        # Arik against Rilvyr, the scripted pit, runs here: tests/test_rust_pit.py.
+        for words, said in ((["examples/characters/retsu.json", "hobgoblin"], "sheet .json path"),
                             (["hobgoblin", "dire-rat", "--markdown"], "python fight.py"),
                             (["no-such-fighter", "hobgoblin"], "unknown fighter")):
             done = self.rust(words)

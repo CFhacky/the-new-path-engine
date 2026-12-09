@@ -2009,6 +2009,59 @@ pub fn outlook(state: Value, sheets: Rc<Value>, order: Value) -> Result<Outlook,
     Ok(Outlook { actor: i, present: true, enemies })
 }
 
+/// `roster.Turn(state)` as a planner reads it before declaring a turn: the
+/// pit's scripted planner (pit.choose) asks who sees whom, which limbs are
+/// crippled, the nonlethal condition, whether a disarm is open, and what the
+/// terrain holds. Nothing is rolled and the caller's state is not changed.
+pub struct Scout(Turn);
+
+pub fn scout(state: Value, sheets: Rc<Value>, order: Value) -> Result<Scout, Stop> {
+    Turn::new(state, sheets, order).map(Scout)
+}
+
+impl Scout {
+    /// Turn.i: the roster index of the creature about to act.
+    pub fn actor(&self) -> usize {
+        self.0.i
+    }
+    /// Turn.s as the turn holds it once built (units, actors, dropped).
+    pub fn state(&self) -> &Value {
+        &self.0.s
+    }
+    /// Turn.rules[k]: the sheet's compiled rules.
+    pub fn rules(&self, k: usize) -> &Value {
+        &self.0.sheets[k]["rules"]
+    }
+    /// roster.Turn.sees.
+    pub fn sees(&self, a: usize, b: usize) -> bool {
+        self.0.sees(a, b)
+    }
+    /// abilities.Turn.adaptive.
+    pub fn adaptive(&self, k: usize) -> bool {
+        self.0.adaptive[k]
+    }
+    /// Defender.crippled: the crippled limbs.
+    pub fn crippled(&self, k: usize) -> Vec<String> {
+        self.0.nat(k, "crippled").as_array().into_iter().flatten().filter_map(Value::as_str).map(String::from).collect()
+    }
+    /// Defender.nonlethal_condition.
+    pub fn nonlethal_condition(&mut self, k: usize) -> Option<String> {
+        self.0.condition(k)
+    }
+    /// roster.Turn.disarm_available.
+    pub fn disarm_available(&mut self, attacker: usize, defender: usize) -> bool {
+        self.0.disarm_available(attacker, defender)
+    }
+    /// terrain.tags(Turn.zones, p).
+    pub fn tags(&self, p: &Value) -> Vec<String> {
+        self.0.tags(p)
+    }
+    /// terrain.clear(Turn.zones, a, b, blocked).
+    pub fn clear(&self, a: &Value, b: &Value, blocked: &[&str]) -> bool {
+        self.0.clear(a, b, blocked)
+    }
+}
+
 /// What abilities.initiative adds to the card's fused initiative: an initial
 /// Dexterity change (D35E entity.js:3051) and the unit's initial
 /// "initiative" modifiers, consolidated by bonus type.
