@@ -1272,6 +1272,40 @@
    "missile charged over 1-3 seconds, thrown in one main action"
   ]
  },
+ "gurps_spell|GURPS Magic|Deflect": {
+  "sha256": "832336c3f2546baeb053d0293e1da7664478aa5473385cf7fe1c029fa9d003e6",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Deflect",
+  "params": [
+   "db"
+  ],
+  "sample": {
+   "db": 1
+  },
+  "limits": {
+   "db": [
+    1,
+    5
+   ]
+  },
+  "rule": {
+   "time": "initial",
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "defense",
+     "value": "{db}",
+     "until": "encounter",
+     "group": "g4.deflect"
+    }
+   ]
+  },
+  "omitted": [
+   "an enchanted item: its bonus is active from the start of the fight; the enchanting energy (100 to 20,000 by DB) is not charged",
+   "recasting at a higher level"
+  ]
+ },
  "gurps_spell|GURPS Magic|Deflect Missile": {
   "sha256": "18c1231c1e1cea733e7af8e8f7a4872139b867bd0ae75da8c8c13e5043e240d7",
   "family": "gurps_spell",

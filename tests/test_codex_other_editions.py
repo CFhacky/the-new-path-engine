@@ -92,7 +92,7 @@ class Tables(unittest.TestCase):
     def test_counts(self):
         s = c.summary()
         self.assertGreaterEqual(s["dnd5e_creature"]["converted"], 430)
-        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 115)
+        self.assertGreaterEqual(s["dnd5e_item"]["converted"], 121)
         self.assertGreaterEqual(s["dnd5e_spell"]["converted"], 14)
         self.assertGreaterEqual(s["ad2e_psionic"]["converted"], 4)
         self.assertGreaterEqual(s["ad2e_spell"]["converted"], 3)
@@ -230,6 +230,27 @@ class Parameters(unittest.TestCase):
         self.assertEqual((e["accuracy"], e["bonus"], e["dice"]), (9, 7, "2d6"))
         self.assertEqual(e["riders"], [{"kind": "fire", "value": "2d6"}])
         self.assertEqual(receipt["base_weapon"], "Greatsword")
+
+    def test_corpus_batch_two_items(self):
+        mtmm = "Mordenkainen's Tome of Marvelous Magic (5e, 3pp)"
+        rule, receipt = c.compile_entry("dnd5e_item", "Drizzt's Travelogue of Everything (5e, 3pp)",
+                                        "Scimitar of the Arcanaweave", attack=5, damage_bonus=3)
+        (e,) = rule["effects"]
+        self.assertEqual((e["accuracy"], e["bonus"], e["dice"]), (7, 5, "2d4"))
+        self.assertEqual(e["riders"], [{"kind": "necrotic", "value": "2d6"}])
+        rule, _ = c.compile_entry("dnd5e_item", mtmm, "Screaming Lantern")
+        (area,) = rule["effects"]
+        self.assertEqual((area["op"], area["radius"], area["pulse"]), ("area", 20, "occupant"))
+        self.assertEqual(area["effects"][0]["kind"], "sonic")
+        rule, receipt = c.compile_entry("dnd5e_item", "Tasha's Cauldron of Everything (5e)",
+                                        "BABA YAGA'S MORTAR AND PESTLE", attack=4, damage_bonus=2)
+        self.assertEqual((rule["effects"][0]["accuracy"], rule["effects"][0]["bonus"]), (7, 5))
+        self.assertEqual(receipt["base_weapon"], "Quarterstaff")
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item", mtmm, "Bone of Animation").startswith(
+            "needs primitive: summoning from an item"))
+        self.assertTrue(c.codex_gap("5e", "dnd5e_item", "Baldur's Gate: Descent into Avernus (5e)",
+                                    "BATTLE STANDARD OF INFERNAL POWER").startswith(
+                                        "needs owner ruling: DR bypass"))
 
     def test_psionic_power_check(self):
         rule, _ = c.compile_entry("ad2e_psionic", PSI, "Displacement", power_score=14)
