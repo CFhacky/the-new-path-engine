@@ -7,7 +7,8 @@
 
 Names before ``vs`` fight names after it. Without ``vs`` the first name fights
 the rest. ``arik+codex-spell-haste`` gives a fighter any converted Codex
-spell, power, maneuver or metamagic feat (several with more ``+``).
+spell, power, maneuver or metamagic feat (several with more ``+``);
+``ogre-wfrp+mutation-vile`` gives it a converted WFRP mutation.
 ``python fight.py --list`` shows every name, including every creature the
 D35E import converts (``python fight.py arik owlbear``). Arik against Rilvyr is
 the dated measured pit with its scripted choices; every other pairing uses
@@ -321,9 +322,47 @@ def graft_table(report, donor_name):
     return [item["name"]]
 
 
+def graft_mutation(report, donor_name):
+    """Give a fighter a converted WFRP mutation (``ogre-wfrp+mutation-vile``,
+    scripts/importers/codex_recovered_warhammer.py): its card fragment joins
+    the card (apply_fragment), so Fear points add to the fighter's total and
+    the talent the total grants replaces the one it held. A mutation with a
+    natural attack or a rolled characteristic change needs the fighter's own
+    values and is refused here (give it in a sheet file)."""
+    from importers import codex_recovered_warhammer as wfrp
+
+    want = donor_name[len("mutation-"):]
+    rows = [r for r in wfrp.rows() if r["fam"] == "wfrp_mutation" and slug(r["name"]) == want]
+    if not rows:
+        raise SystemExit(f"no WFRP mutation named {want!r}")
+    try:
+        parsed = wfrp.mutation_parsed(rows[0])
+        if parsed["attack"] or any(c["least"] != c["most"] for c in parsed["characteristics"]):
+            raise SystemExit(f"{rows[0]['name']} needs the fighter's attack or a rolled characteristic; "
+                             "give it in a sheet file")
+        fragment, receipt = wfrp.compile_row(rows[0])
+    except wfrp.Unsupported as exc:
+        raise SystemExit(f"{rows[0]['name']} does not convert: {exc.tag}")
+    card = report["card"]
+    before = set(card.get("abilities", {}))
+    card["abilities"] = dict(card.get("abilities", {}))
+    wfrp.apply_fragment(card, fragment)
+    gone = before - set(card["abilities"])
+    added = [k for k in card["abilities"] if k not in before]
+    report["rules"] = {**{k: copy.deepcopy(card["abilities"][k]) for k in added},
+                       **{k: v for k, v in report.get("rules", {}).items() if k not in gone}}
+    policy = [k for k in card.get("policy") or [] if k not in gone]
+    card["policy"] = first_or_last(policy, added, report["rules"])
+    card["name"] = f"{card['name']} with {rows[0]['name']}"
+    LEFT_OUT.extend(f"{rows[0]['name']}: {x}" for x in receipt.get("omitted", []))
+    return added
+
+
 def graft(report, donor_name):
     if donor_name.startswith("table-"):
         return graft_table(report, donor_name)
+    if donor_name.startswith("mutation-"):
+        return graft_mutation(report, donor_name)
     for prefix, _title, _fn in ADDABLE:
         if donor_name.startswith(prefix):
             row = addable(prefix).get(donor_name)
