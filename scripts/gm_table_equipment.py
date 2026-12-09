@@ -512,13 +512,13 @@ def _step(step, rule, state, projection, request, sources, context):
             "trigger": event_id, "remaining": {"windows": payment, "pools": dict(state["pools"])}}
 
 
-def _declaration_gate(request, context):
+def _declaration_gate(request, context, run_gate):
     if "player_declaration" not in request:
         return None, {}
     supplied = _map(request["player_declaration"])
     if supplied.get("context") != context:
         raise ValueError("Player declaration belongs to a different checkpoint")
-    receipt = gate_player_declaration(supplied)
+    receipt = run_gate(supplied)
     if receipt.get("status") == "invalid_request":
         raise ValueError(f"Player declaration failed validation: {receipt.get('error')}")
     eligible = {
@@ -553,17 +553,21 @@ def preflight_turn_budget(request: dict) -> dict:
     gate is recomputed when supplied. Every step needs its eligible step_id,
     matching literal action, and a sourced rule binding that action.
     """
+    return _preflight_turn_budget(request, gate_player_declaration, project_paper_doll)
+
+
+def _preflight_turn_budget(request, run_gate, run_paper_doll):
     try:
         context, actor, sources = _packet(request)
+        gate, eligible = _declaration_gate(request, context, run_gate)
         state = _read_budget(_map(request["budget"]), sources, context)
         repertoire = _map(request["abilities"])
-        gate, eligible = _declaration_gate(request, context)
         projection = {}
         if "paper_doll" in request:
             paper = _map(request["paper_doll"])
             if paper.get("context") != context or paper.get("actor") != actor or paper.get("mode", "checkpoint") != request.get("mode", "checkpoint"):
                 raise ValueError("Paper doll is from a different actor or checkpoint")
-            projection = project_paper_doll(paper)
+            projection = run_paper_doll(paper)
             if projection["status"] != "projected":
                 raise ValueError("Use an unambiguous source-backed paper doll")
         steps = []

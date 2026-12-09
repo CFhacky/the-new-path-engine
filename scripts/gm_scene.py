@@ -106,7 +106,12 @@ def decide_npc(lane:str,subject:str,at:int,ask:dict,area:dict|None=None,role:str
     """
     r=engage_npc(lane,subject,at,role,area,area_key)
     if "error" in r:return r
-    return engine("decide",profile=r["profile"],episodes=rows(lane,subject,at),at=at,ask=ask)
+    return decide_engaged_npc(lane, subject, at, r["profile"], ask)
+
+
+def decide_engaged_npc(lane, subject, at, profile, ask):
+    """Evaluate a request using a profile already retrieved at this subject and cutoff."""
+    return engine("decide", profile=profile, episodes=rows(lane, subject, at), at=at, ask=ask)
 def run_gm_procedure(procedure:str,lane:str,subject:str,at:int,facts:dict)->dict:
     """Run a registered DMG procedure in GM-only preview, returning scoped observations where applicable."""
     if procedure not in PROCEDURES:raise ValueError("Unknown procedure. Use scene_tool_index")

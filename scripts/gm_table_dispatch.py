@@ -306,6 +306,10 @@ def permissions(items):
 
 def preview_delegated_order(request: dict) -> dict:
     """Build a nonexecuting task brief and show which decisions belong to its designated subordinate."""
+    return _preview_delegated_order(request, check_office_mandate, trace_dispatch_delivery)
+
+
+def _preview_delegated_order(request, run_mandate, run_delivery):
     try:
         fields(request, SCOPE_FIELDS | {"order", "grant"}, {"mandate", "delivery"})
         context, clock, at, sources = scope(request)
@@ -345,7 +349,7 @@ def preview_delegated_order(request: dict) -> dict:
                 elif not grant_opens <= opens < closes <= grant_closes:
                     reason = "the grant does not span the full order window"
                 elif mandate is not None:
-                    mandate_result = check_office_mandate({**{key: request[key] for key in SCOPE_FIELDS}, **mandate,
+                    mandate_result = run_mandate({**{key: request[key] for key in SCOPE_FIELDS}, **mandate,
                         "actor": order["issuer"], "action": pair[0], "target": pair[1]})
                     require(mandate_result["status"] != "invalid_request", mandate_result.get("error", "invalid mandate"))
                     shares[step["id"]] = mandate_result
@@ -363,7 +367,7 @@ def preview_delegated_order(request: dict) -> dict:
                 require((packet.get("id"), packet.get("sender"), packet.get("recipient"), packet.get("document_id")) == (
                     order["dispatch_id"], order["issuer"], order["subordinate"], order["id"]),
                     "order delivery must identify the matching dispatch, document, sender and receipt holder")
-                checked = trace_dispatch_delivery({**{key: request[key] for key in SCOPE_FIELDS}, **delivery})
+                checked = run_delivery({**{key: request[key] for key in SCOPE_FIELDS}, **delivery})
                 require(checked["status"] != "invalid_request", checked.get("error", "invalid delivery ledger"))
                 delivery_state = "read" if checked.get("delivered") and order["subordinate"] in checked.get("readers", {}) else "unverified"
                 delivery_receipt = checked["receipt_sha256"]

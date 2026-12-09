@@ -71,22 +71,42 @@ def adventures(path):
     return out
 
 
+def _markdown_link_labels(body):
+    """Keep the Notion host's child-page and inline link labels before text cleanup."""
+    child = re.compile(r'<page url="(https://[^" ]+)"[^>]*>\s*([^<\n]+?)\s*</page>')
+    links = [{"url": ref, "label": label, "kind": "child_page", "line": label}
+             for ref, label in child.findall(body)]
+    patterns = (re.compile(r"\[([^\]\n]+)\]\((https://[^\s()]+)\)"),
+                re.compile(r'<mention url="(https://[^" ]+)"[^>]*>([^<]+)</mention>'))
+    for line in body.splitlines():
+        links.extend({"url": ref, "label": label, "kind": "reference", "line": line}
+                     for label, ref in patterns[0].findall(line))
+        links.extend({"url": ref, "label": label, "kind": "reference", "line": line}
+                     for ref, label in patterns[1].findall(line))
+    return links
+
+
 def open_source(url, packets):
     from .gm_notion import page_text
     from .gm_tools import github_file, notion_call, ProviderError
     supplied = (packets or {}).get(url)
+    linked, labeled = [], []
     if supplied is not None:
         if not isinstance(supplied, dict) or not isinstance(supplied.get("text"),str) or not supplied["text"].strip():
             return "", {"url":url,"method":"host","complete":False,"error":"No page text supplied"}
         body = supplied["text"]
         complete = supplied.get("complete") is True
         method = "host-supplied source read"
+        labeled = _markdown_link_labels(body)
     else:
         try:
             p = urlsplit(url)
             if p.hostname == "app.notion.com" and re.fullmatch(r"/p/[a-fA-F0-9]{32}",p.path):
-                _, _, blocks, complete = page_text(notion_call,p.path.rsplit("/",1)[-1])
-                body = "\n".join(x["text"] for x in blocks)
+                _, _, blocks, complete = page_text(notion_call, p.path.rsplit("/",1)[-1],
+                                                    include_structural_links=True)
+                body = "\n".join(x["text"] for x in blocks if x["text"])
+                linked = [url for block in blocks for url in block.get("links", ())]
+                labeled = [dict(link, line=block["text"]) for block in blocks for link in block.get("link_labels", ())]
                 method = "Notion API"
             elif p.hostname == "github.com" and (m:=re.fullmatch(r"/([^/]+/[^/]+)/blob/([^/]+)/(.+)",p.path)):
                 body, _, _ = github_file(*m.groups())
@@ -95,8 +115,13 @@ def open_source(url, packets):
                 raise ValueError("Open this governing source with the connected host")
         except (ProviderError, ValueError, KeyError, OSError) as e:
             return "", {"url":url,"method":"unavailable","complete":False,"error":str(e)}
+    linked.extend(re.findall(r"https://[^\s<>'\"()]+", body))
+    notion_links = list(dict.fromkeys(ref for ref in linked if ref.startswith(("https://app.notion.com/",
+                                                                               "https://www.notion.so/",
+                                                                               "https://notion.so/"))))
     return html.unescape(re.sub("<[^>]+>","",body)), {"url":url,"method":method,"complete":bool(body.strip() and complete),
-             "sha256":hashlib.sha256(body.encode()).hexdigest(), "characters_read":len(body)}
+             "sha256":hashlib.sha256(body.encode()).hexdigest(), "characters_read":len(body), "notion_links":notion_links,
+             "notion_link_labels":[link for link in labeled if link["url"] in notion_links]}
 
 
 def route(lane, location, clock, facts=None, source_reads=None, reviews=None):
@@ -166,8 +191,10 @@ def route(lane, location, clock, facts=None, source_reads=None, reviews=None):
                 why.append("GM assessment: "+str(review["state_evidence"]))
             else:
                 why.append("Check the source gate against current state" if not proof else "Rule wording changed; review the source")
+        source_receipt = {key: value for key, value in receipt.items()
+                          if key not in {"notion_links", "notion_link_labels"}}
         item = dict(row,status=status,failed=failed,missing=missing,reasons=why,
-                    source_receipt=receipt,skill=r["skill"],governing_excerpt=(proof if text_matches else body[:1200]))
+                    source_receipt=source_receipt,skill=r["skill"],governing_excerpt=(proof if text_matches else body[:1200]))
         if receipt["complete"] and text_matches and not any(x.startswith("clock.") for x in failed+missing):
             if status == "available":
                 item["stage"] = "Eligible to present in this preview"

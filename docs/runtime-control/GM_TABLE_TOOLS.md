@@ -27,6 +27,8 @@ These twenty read-only tools are available through the private GM server and its
 
 ## Evidence and sequence
 
+For campaign play with Arik or Shi’van, start with `run_gm_workflow`. It opens the campaign, lane, resume and operations authorities, reads the applicable recordkeeping procedure, and loads the matching master file, arc references and specialist packages through the pinned skill loader. Use the material it returns before preparing the individual checks. The table tools below can also run on their own for development and inspection.
+
 Every request includes `context` with `universe`, `lane`, and the precise checkpoint `id`, plus a `sources` object keyed by the source IDs used in the body. A source carries `kind`, `url`, and `locator`. Supply the attested `context` on the source for checkpoint claims. The GM reads the actual linked page, message, ledger, or saved encounter before preparing this packet. The server checks the supplied evidence and receipts. Demo packets use synthetic evidence or explicitly hypothetical sheet state.
 
 1. Gate the original declaration. Pass the stable step IDs and literal action text into turn preflight when checking action costs. Provide a sourced rule binding for each step. Pass the paper-doll request into preflight when equipped items, conditions, or form matter.

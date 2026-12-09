@@ -30,6 +30,7 @@ from .gm_ordinary_writer import keep_gm_record, plan_gm_record
 from .gm_record_check import check as check_ordinary_record
 from .gm_impact import ruling_impact_report
 from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
+from .gm_workflow import run_gm_workflow
 
 PLANNING_TOOLS = (check_adventure_branch, check_continuity, npc_decision_brief,
                   trace_information, ruling_impact_report, reconcile_session_close)
@@ -367,9 +368,14 @@ def validate_gm_record(readback: str | dict, expected_source: str | None = None,
 def serve():
     try:
         from mcp.server.fastmcp import FastMCP
+        from mcp.types import ToolAnnotations
     except ImportError:
         raise SystemExit("Install the Python mcp package to serve these tools.") from None
     server = FastMCP("new-path-gm-tools", instructions=(
+        "For Arik or Shi'van, use run_gm_workflow for table decisions. Start without inputs "
+        "to read the matching campaign sources and skill files. Use that skill procedure "
+        "and those records to prepare inputs. Follow the native record destination "
+        "and its normal write and readback procedure for a played outcome. "
         "During campaign play, when the player engages a civilian, call engage_npc "
         "and use decide_npc for their decision. If it returns consider_responses, "
         "complete its follow-up yourself before narrating. Keep private evidence "
@@ -394,6 +400,8 @@ def serve():
     server.add_tool(plan_gm_record)
     server.add_tool(keep_gm_record)
     server.add_tool(inspect_nemesis_npc)
+    server.add_tool(run_gm_workflow, annotations=ToolAnnotations(
+        readOnlyHint=True, destructiveHint=False, openWorldHint=False))
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
     register_table_tools(server)
@@ -424,6 +432,7 @@ def main():
         "plan-gm-record": plan_gm_record,
         "keep-gm-record": keep_gm_record,
         "inspect-nemesis-npc": inspect_nemesis_npc,
+        "run-gm-workflow": run_gm_workflow,
         **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS)},
     }
     for name in extra:
@@ -456,7 +465,7 @@ def main():
         print(render_paper_doll(result))
     else:
         print(json.dumps(result, indent=2))
-    if extra.get(args.command) in TABLE_TOOLS and result.get("status") == "invalid_request":
+    if (extra.get(args.command) in TABLE_TOOLS or args.command == "run-gm-workflow") and result.get("status") == "invalid_request":
         return 1
     return 1 if result.get("complete") is False or "error" in result or result.get("status") in {
         "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation",

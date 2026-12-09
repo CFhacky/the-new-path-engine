@@ -9,6 +9,8 @@ for the six scene interfaces and twelve conditional procedures. See [adventure p
 for the six planning and review tools, the Rust branch evaluator, and worked examples.
 See the [twenty read-only table tools](GM_TABLE_TOOLS.md) for play and encounter checks,
 dispatch and delegation, logistics, forecasts, investigations, and cross-GM receipts.
+Use [the routed workflow](GM_WORKFLOW.md) in the private campaign client to bind
+those table checks to the existing skill files and Notion authorities.
 Run any tool through a local MCP client or the Python CLI. They use the
 [Play Contract](https://app.notion.com/p/3c4e821484b0818f93c0df1da2e52043)
 and the [engine authority order](../../AUTHORITY.md). The tools return GM-only

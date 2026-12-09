@@ -37,7 +37,7 @@ def query_rows(call, source, body, limit=300):
     return rows, False
 
 
-def page_text(call, identifier, limit=600):
+def page_text(call, identifier, limit=600, *, include_structural_links=False):
     """Read nested authored blocks, retaining linkable block IDs."""
     page = call(f"/pages/{identifier}")
     blocks, pending, visited = [], [(identifier, None, None)], 0
@@ -55,15 +55,36 @@ def page_text(call, identifier, limit=600):
             parts = data.get("rich_text", data.get("caption", []))
             if kind == "table_row":
                 text = " | ".join(plain(cell) for cell in data["cells"])
+                if include_structural_links:
+                    parts = [entry for cell in data["cells"] for entry in cell]
             else:
                 text = plain(parts)
+            links = [part["href"] for part in parts if part.get("href")]
+            if include_structural_links:
+                labeled = []
+                for part in parts:
+                    url = part.get("href")
+                    if not url and part.get("mention", {}).get("type") == "page":
+                        url = f"https://app.notion.com/p/{part['mention']['page']['id'].replace('-', '')}"
+                    if url:
+                        labeled.append({"url": url, "label": plain([part]), "kind": "reference"})
+                if kind == "child_page":
+                    labeled.append({"url": f"https://app.notion.com/p/{identifier.replace('-', '')}",
+                                    "label": data.get("title", ""), "kind": "child_page"})
+                if kind == "link_to_page" and data.get("type") == "page_id":
+                    labeled.append({"url": f"https://app.notion.com/p/{data['page_id'].replace('-', '')}",
+                                    "label": "", "kind": "reference"})
+                links = [link["url"] for link in labeled]
             if kind.startswith("heading_"):
                 heading = text
-            if text:
-                blocks.append({
+            if text or (include_structural_links and links):
+                passage = {
                     "heading": heading, "text": text, "url": f"{page['url'].split('?')[0]}#{identifier.replace('-', '')}",
-                    "links": [part["href"] for part in parts if part.get("href")],
-                })
+                    "links": links,
+                }
+                if include_structural_links:
+                    passage["link_labels"] = labeled
+                blocks.append(passage)
             if block["has_children"] and kind not in {"child_page", "child_database"}:
                 children.append((identifier, None, heading))
         if response["has_more"]:
