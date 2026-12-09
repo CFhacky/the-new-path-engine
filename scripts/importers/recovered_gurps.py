@@ -254,6 +254,7 @@ def _card(k, e, fused):
         "saves": {kk: int(v) for kk, v in fused["saves"].items()},
         "abilities": abilities,
         "omitted": omitted,
+        "native_attributes": {k: spec[k] for k in ("st", "dx", "iq", "ht") if type(spec.get(k)) is int},
         "notes": [f"GURPS ST {spec['st']}, DX {spec['dx']}, IQ {spec['iq']}, HT {spec['ht']}; "
                   f"HP from {spec['hp_from']}; Dodge from {spec['dodge_from']}",
                   "no parry derived: hybrid defense set to the Dodge"],

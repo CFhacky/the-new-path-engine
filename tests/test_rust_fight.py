@@ -87,7 +87,7 @@ STOPPED = [
     "hobgoblin@dire-rat troll",
     "hobgoblin+owlbear troll",
     "hobgoblin+prc8-heal+prc8-heal troll",
-    "hobgoblin+prc8-fist-of-stone troll",
+    "aasimar-ad2e+prc8-fist-of-stone troll",
     "hobgoblin+table-no-such-entry troll",
     # A turn with no legal declaration (a ranged spell at a sheet with no
     # Dodge score): both stop with the rule's reason, fight.py with no traceback.

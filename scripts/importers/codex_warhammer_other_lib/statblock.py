@@ -760,5 +760,9 @@ def tabletop_card(row, system):
         "abilities": abilities,
         "omitted": omitted,
         "notes": [],
+        # The printed 1-10 profile, for the translator's WFB tables
+        # (translator_scores.from_wfb).
+        "wfb_profile": {k.lower(): v for k, v in (("S", vals["S"]), ("T", vals["T"]), ("I", extra["I"]),
+                                               ("Ld", extra["Ld"])) if type(v) is int},
     }
     return card, gaps, dict(speed=speed_ft(extra["M"] or 4))

@@ -191,8 +191,13 @@ class Fight(unittest.TestCase):
         stats = [e.get("stat") for e in report["rules"]["Towering Oak"]["effects"]]
         self.assertNotIn("str", stats)
         self.assertTrue(fight.LEFT_OUT)
+        # The hobgoblin has its printed scores (translator_scores.CONTROLS)
+        # and takes the Strength change; an AD&D 2e monster prints none.
+        report, _actor = fight.sheet("hobgoblin+prc8-fist-of-stone", {})
+        self.assertIn("str", [e.get("stat") for e in report["rules"]["Fist Of Stone"]["effects"]])
+        self.assertEqual(report["card"]["attributes"]["str"], 13)
         with self.assertRaises(SystemExit):
-            fight.sheet("hobgoblin+prc8-fist-of-stone", {})
+            fight.sheet("aasimar-ad2e+prc8-fist-of-stone", {})
 
     def test_spells_slower_than_a_round_go_last(self):
         report, _actor = fight.sheet("hobgoblin+codex-spell-abyssal-army", {})

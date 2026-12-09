@@ -255,7 +255,7 @@ const CARD_KEYS: &[&str] = &[
     "audit_feats", "contests", "grapple", "slow_fall_ft", "inventory",
     "passive_feats", "training", "prepared_limit", "feat_selections", "reference_pins", "level",
     "proficiencies", "enhanced_parry", "cp_ledger", "notes", "skill_ranks", "fighter_first_selections",
-    "mastery", "combat_reflexes", "native_attributes", "cp", "parry_skill", "native_hp", "native_skills",
+    "mastery", "combat_reflexes", "native_attributes", "wfb_profile", "cp", "parry_skill", "native_hp", "native_skills",
     "senses",
     // Recorded by the sheet translators (5e, AD&D, 3.5 legacy); no turn reads them.
     "class_level", "stat_mod", "hd", "thac0", "proficiency", "legacy_saves", "edition_data",
