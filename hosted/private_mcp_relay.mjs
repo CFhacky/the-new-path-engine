@@ -4,6 +4,9 @@ import { setTimeout as sleep } from 'node:timers/promises';
 import { fixtureOAuth } from './fixture_mcp_oauth.mjs';
 
 const maxBytes = 128_000;
+// A recovery includes authenticated source readback and the actual pinned skill
+// instructions. Keep the larger bound confined to that live client and job.
+const maxRecoveryBytes = 1_048_576;
 const maxPending = 8;
 const tools = new Set(['preview_gm_rule', 'read_gm_npc', 'preview_gm_continuity']);
 const recoveryTool = 'route_campaign_recovery';
@@ -32,15 +35,24 @@ function send(response, status, content, challenge = 'Bearer') {
   response.end(content ? JSON.stringify(content) : undefined);
 }
 
-async function read(request) {
+async function read(request, limit = maxBytes) {
   const chunks = [];
   let size = 0;
+  let oversized = false;
   for await (const chunk of request) {
     size += chunk.length;
-    if (size > maxBytes) throw new Error('body too large');
-    chunks.push(chunk);
+    if (size > limit) {
+      oversized = true;
+      chunks.length = 0;
+    }
+    if (!oversized) chunks.push(chunk);
   }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  if (oversized) {
+    const error = new Error('body too large');
+    error.status = 413;
+    throw error;
+  }
+  return { body: JSON.parse(Buffer.concat(chunks).toString('utf8')), bytes: size };
 }
 
 function rpcError(response, status, request, message) {
@@ -109,7 +121,14 @@ export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
       if (completion) {
         const job = jobs.get(completion[1]);
         if (!job?.claimed) return send(response, 404);
-        const result = await read(request);
+        let result;
+        try {
+          ({ body: result } = await read(request,
+            job.live && isRecovery(job.request) ? maxRecoveryBytes : maxBytes));
+        } catch (error) {
+          rpcError(job.response, 502, job.request, 'Private GM backend returned an invalid or oversized response.');
+          return send(response, error.status === 413 ? 413 : 400);
+        }
         if (result.status === 202) {
           send(job.response, 202);
         } else if (result.status === 200 && result.body?.jsonrpc === '2.0') {
@@ -123,12 +142,15 @@ export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
         }
         return send(response, 204);
       }
-      const payload = await read(request);
+      const live = Boolean(liveClientDigest && authorized(request, [liveClientDigest]));
+      const { body: payload, bytes } = await read(request, live ? maxRecoveryBytes : maxBytes);
       if (payload?.jsonrpc !== '2.0' || !methods.has(payload.method)) {
         return rpcError(response, 400, payload, 'Unsupported MCP request.');
       }
-      const live = Boolean(liveClientDigest && authorized(request, [liveClientDigest]));
       const recovery = isRecovery(payload);
+      if (bytes > maxBytes && !recovery) {
+        return rpcError(response, 413, payload, 'This MCP request exceeds the ordinary request size limit.');
+      }
       if (payload.method === 'tools/call') {
         const scope = payload.params?.arguments?.scope;
         const inLiveScope = scope === 'universe-2-readonly' && live;
@@ -150,8 +172,8 @@ export function relay(clientDigests, workerDigest, oauth, liveClientDigest) {
         jobs.delete(id);
       });
       return dispatch();
-    } catch {
-      if (!response.headersSent) send(response, 400);
+    } catch (error) {
+      if (!response.headersSent) send(response, error.status === 413 ? 413 : 400);
     }
   });
 }

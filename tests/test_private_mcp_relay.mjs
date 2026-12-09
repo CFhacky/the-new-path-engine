@@ -30,14 +30,14 @@ async function fixture(t) {
   }
   return {
     request: (who, method, params) => post('/mcp', who, { jsonrpc: '2.0', id: 1, method, params }),
-    async respond(result) {
+    async respond(result, expectedStatus = 204) {
       const queued = await post('/worker/next', 'worker', {});
       assert.equal(queued.status, 200);
       const job = await queued.json();
       const accepted = await post(`/worker/result/${job.id}`, 'worker', {
         status: 200, body: { jsonrpc: '2.0', id: job.request.id, result },
       });
-      assert.equal(accepted.status, 204);
+      assert.equal(accepted.status, expectedStatus);
       return job.request;
     },
   };
@@ -56,6 +56,55 @@ test('tool discovery preserves the original fixture tools and only advertises th
     assert.deepEqual(packet.result.tools.map(tool => tool.name),
       caller === 'live' ? [...originalNames, recoveryName] : originalNames);
   }
+});
+
+test('live recovery transports full source readback and skill text above the ordinary limit', async t => {
+  const server = await fixture(t);
+  const source = 'Authenticated source excerpt. '.repeat(6000);
+  const content = 'Pinned skill instruction. '.repeat(8000);
+  const pending = server.request('live', 'tools/call', {
+    name: recoveryName,
+    arguments: { scope: 'universe-2-readonly', request: 'Recover the held point.',
+      source_readback: { pages: { source } } },
+  });
+  const result = { structuredContent: { status: 'prepared', skills: [{ files: [{ content }] }],
+    writes: 0, rolls: 0, time_advanced: false, played: false } };
+  const request = await server.respond(result);
+  assert.equal(request.params.arguments.source_readback.pages.source, source);
+  const response = await pending;
+  assert.equal(response.status, 200);
+  assert.deepEqual((await response.json()).result, result);
+});
+
+test('the larger body limit cannot be used by fixtures or ordinary live tools', async t => {
+  const server = await fixture(t);
+  const request = 'x'.repeat(140_000);
+  for (const caller of ['fixture', 'oauth']) {
+    const response = await server.request(caller, 'tools/call', {
+      name: recoveryName, arguments: { scope: 'universe-2-readonly', request },
+    });
+    assert.equal(response.status, 413);
+  }
+  const ordinary = await server.request('live', 'tools/call', {
+    name: 'read_gm_npc', arguments: { scope: 'universe-2-readonly', npc_id: request },
+  });
+  assert.equal(ordinary.status, 413);
+  const tooLarge = await server.request('live', 'tools/call', {
+    name: recoveryName,
+    arguments: { scope: 'universe-2-readonly', request: 'Recover.', source_readback: 'x'.repeat(1_048_576) },
+  });
+  assert.equal(tooLarge.status, 413);
+});
+
+test('worker responses retain the ordinary limit outside a live recovery job', async t => {
+  const server = await fixture(t);
+  const pending = server.request('fixture', 'tools/call', {
+    name: 'read_gm_npc', arguments: { scope: 'hosted-acceptance', npc_id: 'mara' },
+  });
+  await server.respond({ structuredContent: { unexpected: 'x'.repeat(140_000) } }, 413);
+  const response = await pending;
+  assert.equal(response.status, 502);
+  assert.match((await response.json()).error.message, /oversized/);
 });
 
 test('only the authenticated live scope can call campaign recovery', async t => {
