@@ -644,7 +644,7 @@
   "sha256": "96872285ec84fc26a53a2d77a9964361e8aabdf4fae490114d154d4cddf70cb7"
  },
  "power|Complete Psionic|Affinity Field, Pain": {
-  "gap": "needs primitive: shared damage and healing link",
+  "gap": "needs primitive: shared damage and healing link (creatures in a 20-ft. emanation take all damage the manifester takes and share its penalties, not its healing, Fortitude negates)",
   "sha256": "5473662564e1d3b4c7ca6656c8da92b1be900940bd43f9944fde4c8eb47d87c3"
  },
  "power|Complete Psionic|Analyze Dweomer, Psionic": {
@@ -652,19 +652,19 @@
   "sha256": "c342f6625e5e699884d2de696b483499940766cb0d0721544222885ca2b9eb40"
  },
  "power|Complete Psionic|Animate Plants, Psionic": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs primitive: animated plants as created creatures (as animate plants)",
   "sha256": "e49a3031d716feb970b692d2f96b4012df4338d848f45a32c5c0f847ecdd3cff"
  },
  "power|Complete Psionic|Anticipatory Strike": {
-  "gap": "needs primitive: initiative change",
+  "gap": "needs primitive: acting out of initiative order (the manifester takes its round's actions at once, as an immediate action)",
   "sha256": "eea16ec284983a48d6d1d908c11d5b91cedb7674ebfc4e1cd6fe3827c7254fc9"
  },
  "power|Complete Psionic|Astral Construct": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs card: astral construct (the summon op needs the created creature's card)",
   "sha256": "236fb492ed71c60464f098430b5774c66339d83b348b4a5e55b8ebc5c11dc76e"
  },
  "power|Complete Psionic|Blackstone Hammer": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: petrification on a weapon hit (Fortitude negates, flesh creatures only)",
   "sha256": "d76dca661267d54736268cbb8279906214c78f0a10b246aa04893a27d265cb22"
  },
  "power|Complete Psionic|Breathless": {
@@ -676,48 +676,44 @@
   "sha256": "a95bd7c5e15daa21367103bd4c5b6df1199b1ffc8c2f7692a94c216b0dd5bf60"
  },
  "power|Complete Psionic|Cerebral Phantasm": {
-  "gap": "needs primitive: one saving throw gating several modifiers",
+  "gap": "needs primitive: nonlethal damage and one Will save gating both 3d6 nonlethal damage and dazed for 1d4 rounds",
   "sha256": "a9a89030c1eee60201f32187659129e5992bb0e02f9a95602d91bd5c5a621f0b"
  },
  "power|Complete Psionic|Chaos Fissure": {
-  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "gap": "needs primitive: wild surge and wild magic on all manifesting and casting in an area",
   "sha256": "e57c5a90054b3dffd519b7e478fca85ad616acd7977135b2312dc251c8c820db"
  },
  "power|Complete Psionic|Claws Of Darkness": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: two natural claw attacks granted for 1 round/level (1d4 cold plus Strength for a Medium creature), slow on a grapple and +5 ft. reach as a swift action",
   "sha256": "28d4f565cf0ae9791191e523f0e0bda328a44525ec6d67aec5b1d0861bb94149"
  },
  "power|Complete Psionic|Damp Power": {
-  "gap": "needs primitive: minimise the next incoming effect",
+  "gap": "needs primitive: minimize the variable numbers of the next power or spell that affects you",
   "sha256": "c0de40a592d833be92f9c72f5a3773b991313010a7cd90b6fbcccba4b2c78b8f"
  },
  "power|Complete Psionic|Dark Despair": {
-  "gap": "needs primitive: one saving throw gating several modifiers",
+  "gap": "needs primitive: an aura with one Will save gating -2 on attack rolls, saves, checks and weapon damage, plus damage to good creatures only and +2 AC and saves against good creatures",
   "sha256": "e5468b6eab0e3ce334f1954d853986c51c2c4dbb0aa387f1c33850e784ca22ae"
  },
  "power|Complete Psionic|Deaden Blow": {
-  "gap": "needs primitive: nonlethal damage conversion",
+  "gap": "needs primitive: nonlethal damage conversion of one weapon's damage",
   "sha256": "ff899e67768930e7953fa6a2865612d652590f15309c0c812940c3e63982d85a"
  },
  "power|Complete Psionic|Death Knell, Psionic": {
-  "gap": "needs primitive: temporary hit points",
+  "gap": "needs primitive: slaying a dying creature by touch for temporary hit points, +2 Strength and +1 caster level (as death knell)",
   "sha256": "6ad0f4392e3ba9cddb7ea67a25ed570cb398669a0ed497858f8cb3da3c9831aa"
  },
  "power|Complete Psionic|Detain Ectoplasm": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs primitive: dismissing ectoplasmic creatures and effects, and an ectoplasmic reserve (+1 manifester level to the next metacreativity power)",
   "sha256": "ed131ee83d39ccd3c85b6f23501247bd0349f8957035321d61db52ad9f5763cf"
  },
  "power|Complete Psionic|Dimension Door, Psionic": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: teleportation of the manifester and touched creatures (as dimension door)",
   "sha256": "ad87f813cc580a4f7304ffdd8d4252be609633aae885323b7c9f2868c446fcfb"
  },
  "power|Complete Psionic|Dimension Hop": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: teleport 10 ft. as a swift action",
   "sha256": "bbbb442092e3c561969a2f91aee1f9030abf62111754063d9c7629835e43551d"
- },
- "power|Complete Psionic|Dimension Twister": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
-  "sha256": "1f2bcdcaf67ca7537cc1c11ebd6c2cb144de3865b08c2498d36edf5b1f3dd820"
  },
  "power|Complete Psionic|Dimensional Pocket": {
   "gap": "needs primitive: utility effect with no combat mechanic in the engine",
@@ -728,7 +724,7 @@
   "sha256": "f12bdedb2f084a0828935a3c0a6704683c1b0b67d7b7a999f7244daca065ea5a"
  },
  "power|Complete Psionic|Distracting Shout": {
-  "gap": "needs primitive: losing one kind of action (standard, move, full attack, AoO)",
+  "gap": "needs primitive: provoking attacks of opportunity from every threatening foe on a failed save",
   "sha256": "a39dc08be86d6219cea5dd57214d823dd5ca911ba0c06603bc8a7190ff01cebc"
  },
  "power|Complete Psionic|Earth Walk": {
@@ -736,11 +732,11 @@
   "sha256": "a98ef05266d0e292931a8a37f2c8f81e3fcecf3e93ab7c0ab7f621135a3f224e"
  },
  "power|Complete Psionic|Earthquake, Psionic": {
-  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "gap": "needs primitive: earthquake terrain effects (as earthquake)",
   "sha256": "62ddb82abe11f71114449c73df083fd8c1ac9ebc5218eb8505ae602726bd2416"
  },
  "power|Complete Psionic|Ectoplasmic Swarm": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs card: ectoplasmic swarm (the summon op needs the swarm's card, it attacks every creature in its area)",
   "sha256": "fbf79da65a5b0262dea1039793905fefb801220ceba732154923f42194719b90"
  },
  "power|Complete Psionic|Eidetic Lock": {
@@ -748,39 +744,35 @@
   "sha256": "d1224b9c4aa3f106d84b87aa159bef11d8baef3e7718c12ea51681bdc22fa9bf"
  },
  "power|Complete Psionic|Elemental Steward": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs card: elemental steward (the summon op needs the summoned creature's card)",
   "sha256": "6ed0afe967574c04986a90a735c89117e427aa149270074ffafadad78da57f92"
  },
  "power|Complete Psionic|Empathic Transfer, Hostile": {
-  "gap": "needs primitive: transfer damage to the target",
+  "gap": "needs primitive: transfer damage to the target (up to the damage taken, healed by the same amount, Will half)",
   "sha256": "fab161e1d1d8dee5efdd9d9896f03db2fc800378d35c962784866b46e26bd3eb"
  },
  "power|Complete Psionic|Empower Weapon": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: a power stored in a weapon and manifested from it later without cost",
   "sha256": "b6c4281125741889fa7e8e75b71d1cacb45d241cd5822da136fa610d0598eb43"
  },
  "power|Complete Psionic|Endure Elements, Psionic": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "gap": "no combat effect: as endure elements (comfortable in hot or cold environments)",
   "sha256": "79020bfd7bedd66726dd27931b502115f90dcb6aaf84229165157d430489c08e"
  },
  "power|Complete Psionic|Energy Claw": {
-  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "gap": "needs primitive: a created claw that grapples (touch +12, grapple 17 + Int, 3d6 energy each round)",
   "sha256": "d60e525974703d3b729b92d682ac4015675bb1c0ea081d649429a7c44b7f33d9"
  },
- "power|Complete Psionic|Energy Emanation": {
-  "gap": "needs primitive: damage over time on every creature in an area",
-  "sha256": "4a9ced6579a69ecefa32c694e2f4f250ad3a810b3d5339ace106fef5a5ec00e7"
- },
  "power|Complete Psionic|Energy Manipulation": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: +/- 5 damage dice on another creature's energy effect (immediate action)",
   "sha256": "f49fdf0564f14c68242a7109687629171ac5e452c7a2795bf959d7826054642a"
  },
  "power|Complete Psionic|Energy Nullification Field": {
-  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "gap": "needs primitive: null psionics field limited to one energy descriptor",
   "sha256": "c4a2bf7d58658a8dda55681bb11ac0990e8f91cddc93b61b58f3ecd4031b1574"
  },
  "power|Complete Psionic|Ethereal Abduction": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: forcing a creature onto the Ethereal Plane (Will negates)",
   "sha256": "8b70e1e3c5417232ee6f26fd9acb69a90f23277195e4b90eaf49dc48699a6668"
  },
  "power|Complete Psionic|Ethereal Agent": {
@@ -788,15 +780,15 @@
   "sha256": "59c7e872e177126c0b81703ecb973720091e34171fa83b1e02b84ea45ad2ee2b"
  },
  "power|Complete Psionic|Ethereal Volley": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: ghost touch projectiles (force missiles that strike incorporeal creatures)",
   "sha256": "8358f3b4eaf5a0633b5fcbbae78b0bdbcd0a8820acfc66b181ed433da038b5a8"
  },
  "power|Complete Psionic|Evade Attack": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: negating one attack of opportunity provoked by the manifester's movement",
   "sha256": "b4bc1a282acefd93ba956b0513668f468b0b2ec6cc0ef5de7cb20e92ca1ed224"
  },
  "power|Complete Psionic|Exhalation Of The Bronze Dragon": {
-  "gap": "needs primitive: fear (frightened, panicked, fleeing)",
+  "gap": "needs primitive: compelled to move away for 1d4 rounds (cone, Will negates)",
   "sha256": "9bcd996d174162d47253bcf3fc910bf931dbd18c4864592809f2d4b932f3fff9"
  },
  "power|Complete Psionic|Extend Range": {
@@ -804,23 +796,23 @@
   "sha256": "0985237da8629983d46a24326fcc356e08d07dd343dda036dacf228e4c4fc325"
  },
  "power|Complete Psionic|Extend Reach": {
-  "gap": "needs primitive: reach or size change",
+  "gap": "needs primitive: weapon reach +5 ft. that no longer threatens adjacent squares",
   "sha256": "5647c00f6b3b4bf02332d27fa588c63598af3f291e903b2c237701513753af65"
  },
  "power|Complete Psionic|Eyes Of The Basilisk": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: petrifying gaze (one creature per round, Fortitude negates, averting eyes gives concealment)",
   "sha256": "7988f6642de566ff6759a6de81b0bfafc41be7c6e9e23dd8c27a69dba28e57e6"
  },
  "power|Complete Psionic|From The Brink": {
-  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "gap": "needs primitive: stabilizing a dying creature at range",
   "sha256": "50d34aeb708b360ea740a0ca16c919b6b693e34539abb83ca601ce761b75dcb0"
  },
  "power|Complete Psionic|Glyph Of Warding, Psionic": {
-  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "gap": "needs primitive: a triggered glyph (trap) laid over 10 minutes (as glyph of warding)",
   "sha256": "95d97788d32ec179f49686249d1fee3024aa9951d92789e3cce3719b46a1e9bb"
  },
  "power|Complete Psionic|Greater Glory": {
-  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "gap": "needs primitive: allies (good creatures gain one smite, +2 AC and saves against evil, and nauseate evil attackers)",
   "sha256": "63a78feae47fe31493c6009002c0f8406394306de4d4336f6a771c20671d1037"
  },
  "power|Complete Psionic|Heavy Earth": {
@@ -1080,11 +1072,11 @@
   "sha256": "def4900ee94a71bb015233ca61768785453dae86f2e601463b3d8b91b1967edb"
  },
  "power|Expanded Psionics Handbook|Animal Affinity": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: ability score change (+4 enhancement bonus to one chosen ability score for 1 min./level)",
   "sha256": "35bc2f21ceb4905f35a109d26ce178423c12016a27ffc777d9e092e86f84a53d"
  },
  "power|Expanded Psionics Handbook|Apopsi": {
-  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "gap": "needs primitive: deleting 1d4 powers from a psionic creature's repertoire (Fortitude negates)",
   "sha256": "23b6cd3734961b2910e01c01721508837f3c6233f24a52d6f0ac492c9a1ee1d1"
  },
  "power|Expanded Psionics Handbook|Astral Caravan": {
@@ -1092,11 +1084,11 @@
   "sha256": "8c91632c8f85f4eefd0567b3525eb87285a8f9ed8975d9246d0e7c29a3112ecd"
  },
  "power|Expanded Psionics Handbook|Astral Construct": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs card: astral construct (the summon op needs the created creature's card)",
   "sha256": "c1e2a2d584243e7eec9091f98981d49b9421bdd15cf2291d88906ecf24e19fa6"
  },
  "power|Expanded Psionics Handbook|Astral Seed": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "no combat effect: a soul-storage crystal that acts only after the manifester's death, over days",
   "sha256": "7db227336a04e879723f0682590bffb62342e1f9a1b83378561c4084cb50ccf9"
  },
  "power|Expanded Psionics Handbook|Astral Traveler": {
@@ -1104,7 +1096,7 @@
   "sha256": "cd4d7ae887c5e04671f76f34b196c9f2d29a4de60506c126909274a23891b1d3"
  },
  "power|Expanded Psionics Handbook|Attraction": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: implanted attraction compulsion outside combat (+4 on interaction checks with the subject, Will negates)",
   "sha256": "d756c84b8064f09f93e56d32d4231e57a62915702c4eb2b3e244f5d5e9157ce8"
  },
  "power|Expanded Psionics Handbook|Aura Alteration": {
@@ -1116,11 +1108,11 @@
   "sha256": "96e9b613f8639d1b2b23998f08cbbc924e0ad915d0fe50f6f2dcdda7b8ce1a98"
  },
  "power|Expanded Psionics Handbook|Aversion": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: implanted aversion compulsion (the subject avoids a chosen creature, object or action, -2 on attack rolls and checks when forced into it, Will negates)",
   "sha256": "e5eac2a72ab0688e5433a7696b628177939be5c0e0d1247935e6a75dd95272fe"
  },
  "power|Expanded Psionics Handbook|Banishment, Psionic": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: banishing extraplanar creatures (as banishment, Will negates)",
   "sha256": "aab0b461bcb39aac208b0ee8af09f2b05beb1b73b624c10a3ce8444317f6796c"
  },
  "power|Expanded Psionics Handbook|Bend Reality": {
@@ -1128,43 +1120,39 @@
   "sha256": "c024c0c9e1803f7b5d1ad1f353e69c836118c51b3dfdb0636531d94d05ab383a"
  },
  "power|Expanded Psionics Handbook|Bestow Power": {
-  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "gap": "needs primitive: granting power points to another psionic creature",
   "sha256": "e4331c76ab3b1f0ed719a478c0307b74fc537c30ce7f078bb8a73100c9845661"
  },
- "power|Expanded Psionics Handbook|Biofeedback": {
-  "gap": "needs primitive: temporary damage reduction",
-  "sha256": "230e3ffd39ef0135faff242056c87ffb9ce8091b15a429c48373bab300248b50"
- },
  "power|Expanded Psionics Handbook|Bite of the Wolf": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: a natural bite attack granted for 1 min./level (1d8 for a Medium creature, extra 1d8 per 5 psychic warrior levels)",
   "sha256": "8967fc3be1c0c7d910049f1e653b0454e09a4d75de8e97e20798e108d6c988fb"
  },
  "power|Expanded Psionics Handbook|Body Equilibrium": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: walking on liquid and unfirm surfaces, and halved falling damage",
   "sha256": "185fd4b8f7db47a888c0b38f9e36f9d0ad7020013a73f6e4269004b5016863df"
  },
  "power|Expanded Psionics Handbook|Body Purification": {
-  "gap": "needs primitive: curing ability damage",
+  "gap": "needs primitive: healing ability damage (2 points to one ability score)",
   "sha256": "9a5bac5801c9e93b0dffee08a6ae63ec4135a3699396399dbf5fe5bc3579b209"
  },
  "power|Expanded Psionics Handbook|Bolt": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: created ammunition (2d4 bolts, arrows or bullets with +1 enhancement on attack and damage rolls with them)",
   "sha256": "c375c00513d4a775a2ce4f57617e759eb8b14b541f551240d44586e60df5d3f3"
  },
  "power|Expanded Psionics Handbook|Burst": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: land speed modifier (+10 ft. enhancement bonus for 1 round, swift action)",
   "sha256": "073aee2570bddb7e729d1c8e61ccb06861c3e2b07f2c75ace7cfffaf45e73e3d"
  },
  "power|Expanded Psionics Handbook|Call Weaponry": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: a conjured weapon of a chosen kind, counted as magic against damage reduction (the DR-bypass ruling is pending)",
   "sha256": "366d03d2fce987de52408e58053d14aac6054fad87de750f6b16aba711a76f75"
  },
  "power|Expanded Psionics Handbook|Call to Mind": {
-  "gap": "needs primitive: divination or information",
+  "gap": "no combat effect: a new Knowledge check at +4 after a failed one",
   "sha256": "71dfb01a264e8bd129fdd40cd87568f3079317366df7551b52558e275c00de49"
  },
  "power|Expanded Psionics Handbook|Catapsi": {
-  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "gap": "needs primitive: raising other manifesters' power point costs by 4 in an area (Will negates each manifestation) and psi-like abilities as full-round actions",
   "sha256": "fe77ae4a64c4ce4a02dc49ed1e3500c155d85c63bda27cbe8fcccb3b6811a78b"
  },
  "power|Expanded Psionics Handbook|Catfall": {
@@ -1172,47 +1160,47 @@
   "sha256": "82f4df86e9e41c7a5fcd7e47f67d84f6b2f7245ce01f93eb41aa891cbd202b98"
  },
  "power|Expanded Psionics Handbook|Charm, Psionic": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: charm (as charm person, Will negates)",
   "sha256": "53f198459b907156fc73ab130b3c2d1976e6f51f0e262e406166a59aa4d1b74d"
  },
  "power|Expanded Psionics Handbook|Clairtangent Hand": {
-  "gap": "needs primitive: divination or information",
+  "gap": "no combat effect: far hand at a distance through clairvoyant sense (the telekinetic attack options are augmentations)",
   "sha256": "50d1eafbdbdf5cb01eae559cb9b78df91830356c92b78df80efa352bc1835fd0"
  },
  "power|Expanded Psionics Handbook|Clairvoyant Sense": {
-  "gap": "needs primitive: divination or information",
+  "gap": "no combat effect: a remote scrying sensor",
   "sha256": "06ec6f590ff1e730f9f7615c19e8ccc35203499e443d73df2a1db0fa12be4375"
  },
  "power|Expanded Psionics Handbook|Claw of Energy": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: lasting energy rider on an existing claw attack (+1d6 cold, electricity or fire, more on a critical hit)",
   "sha256": "f593afe08f1d237505e2a909e1aa92cd7cec65567afaaa55c2f2a2670ed680b4"
  },
  "power|Expanded Psionics Handbook|Claws of the Beast": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: two natural claw attacks granted for 1 hour/level (1d4 plus Strength for a Medium creature)",
   "sha256": "d912bd357c58fb1bebcc025f3162e3d9819c5c467169a6dc254e7519e12bd7a2"
  },
  "power|Expanded Psionics Handbook|Claws of the Vampire": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: healing half the base damage of each claw hit on a living creature",
   "sha256": "b4b9951f4584d2b9dc3e7727620f2c84b5875edf14dda0a5adab57409d2a3a6f"
  },
  "power|Expanded Psionics Handbook|Cloud Mind": {
-  "gap": "needs primitive: invisible to one creature after its save",
+  "gap": "needs primitive: invisible and undetectable to one creature after its failed save (new save on obvious actions, ends on attacking it)",
   "sha256": "a7041e474af719a868c1408338145849208281f6a66c132e5023f4fd421604aa"
  },
  "power|Expanded Psionics Handbook|Cloud Mind, Mass": {
-  "gap": "needs primitive: invisible to one creature after its save",
+  "gap": "needs primitive: invisible and undetectable to each of several creatures after its failed save",
   "sha256": "cffa0b8366fa438b9c9e807e9c353c77334010ea24f44b9131788f6c7ed5c760"
  },
  "power|Expanded Psionics Handbook|Co-Opt Concentration": {
-  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "gap": "needs primitive: taking control of another manifester's concentration power",
   "sha256": "2e46a35aab4a9375dad203528b547925d46176d926b99eb26805149c255335b6"
  },
  "power|Expanded Psionics Handbook|Compression": {
-  "gap": "needs primitive: size change",
+  "gap": "needs primitive: size change (one size smaller: +2 Dex, -2 Str, +1 size bonus on attack rolls and AC, smaller weapon damage and reach)",
   "sha256": "18068516ec181ba008de337b54d0085af48099f6549327aa54ac5121091b389d"
  },
  "power|Expanded Psionics Handbook|Conceal Thoughts": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: conditional bonuses (+10 Bluff only against Sense Motive to discern intent, +4 on saves only against mind-reading powers)",
   "sha256": "88d2de37f1a0d86960aadf47cdf1b0bbedda5ef44e3bca673d651a8cd1de0834"
  },
  "power|Expanded Psionics Handbook|Contingency, Psionic": {
@@ -1220,11 +1208,11 @@
   "sha256": "b24ad780d13379d0599ade74c3650ed108048ff1b134e7f4c19d98151d698dd8"
  },
  "power|Expanded Psionics Handbook|Control Air": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: wind speed and direction (creatures blown away, knocked down or checked by the DMG wind table)",
   "sha256": "a8f7bb1547a98da333f217156225aec241326664a4ed1a6eb485148250d05b5b"
  },
  "power|Expanded Psionics Handbook|Control Body": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: controlling a creature's body (the manifester moves it, holds it helpless or attacks with it, Fortitude negates)",
   "sha256": "6e74b4f327a2929c7d420603bc2a9af5d1d61f76df74ae74ded9b6e9b7647a95"
  },
  "power|Expanded Psionics Handbook|Control Flames": {
@@ -1236,63 +1224,59 @@
   "sha256": "1563a967b2fbb99156c25dc0e3157d3f0024459da7da220b90dfa9583ae81e91"
  },
  "power|Expanded Psionics Handbook|Control Object": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: an animated object under the manifester's control (slam 1d6 + Int, attack = base attack + Int)",
   "sha256": "b613057480377f9a513d4374be353cb76a7167b647f9660a49d8c46ee550c088"
- },
- "power|Expanded Psionics Handbook|Control Sound": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
-  "sha256": "e45dd809293f4d43f642c4ba6fb51183b7ac032a9ced440466b9c68be425db60"
  },
  "power|Expanded Psionics Handbook|Correspond": {
   "gap": "needs primitive: utility effect with no combat mechanic in the engine",
   "sha256": "f9bc67d11264cc72f720e437791463434c38c0396523bb20291f12c77c170ed5"
  },
  "power|Expanded Psionics Handbook|Create Sound": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "no combat effect: created sounds and words",
   "sha256": "40c8766a4597dd282bb1afc8e6c24f81632a3c1a8ec6ce8469600dc5b900e13f"
  },
  "power|Expanded Psionics Handbook|Crisis of Breath": {
-  "gap": "needs primitive: suffocation",
+  "gap": "needs primitive: suffocation (a standard action each round to breathe, else a Fortitude save each round against falling to 0 then -1 hit points, Will negates)",
   "sha256": "41af63a03e2a69362ef380785744803b1bf38bd23cac381fa3551e46e3b5a9f8"
  },
  "power|Expanded Psionics Handbook|Crisis of Life": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: instant death by Hit Dice limit (11 HD or less dies on a failed Fortitude save, otherwise 7d6 damage)",
   "sha256": "b6703c622284d860037fe5f573ac8346e3ad9197ccb53747fa9807ad7c4c95f0"
  },
  "power|Expanded Psionics Handbook|Crystallize": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: permanent crystallization (as petrification, Fortitude negates)",
   "sha256": "d21e1c1c12f448de27b5a0637621fb7c37690591f07cd59381603b73ec1076ff"
  },
  "power|Expanded Psionics Handbook|Danger Sense": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: bonuses against traps (+4 insight on Reflex saves and AC against traps)",
   "sha256": "5150fe4c8a948e45dff8bdfd75a00544f12b0145e54a3ecee42d247ae0d67831"
  },
  "power|Expanded Psionics Handbook|Darkvision, Psionic": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: darkvision granted by an effect",
   "sha256": "f307c18c2664e37f500a5fe7c06840b291ee84d3d85742c900503bb7f65f3903"
  },
  "power|Expanded Psionics Handbook|Daze, Psionic": {
-  "gap": "needs primitive: Hit Dice limit on the target",
+  "gap": "needs primitive: Hit Dice limit on the target (as daze: a humanoid of 4 HD or less is dazed 1 round, Will negates)",
   "sha256": "abf7b5f57f838230bbf539835596d2fab317b786dcd0bfb951e2dc330bb542e2"
  },
  "power|Expanded Psionics Handbook|Death Urge": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: a compulsion to attack oneself (an automatic critical hit with its own weapon, Will negates)",
   "sha256": "32f3354cb73ff158cbced53fbe9cffede8bb53b6fd00c4a807afbb78c562a1f5"
  },
  "power|Expanded Psionics Handbook|Deceleration": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: speed halved (Reflex negates)",
   "sha256": "4c4272c17babd27b16f70c84f492d482b9cbee64e543655567c9c5f84ab1074f"
  },
  "power|Expanded Psionics Handbook|Decerebrate": {
-  "gap": "needs primitive: instant death, petrification or banishment",
+  "gap": "needs primitive: removing a creature's cerebral function (helpless and senseless, death in 1d4 days, Fortitude negates)",
   "sha256": "cf3054ab4d2b8ebdadad9eab3b2873f2eee4b72c3b6bdd45d3eefaea32cad0fe"
  },
  "power|Expanded Psionics Handbook|Deja Vu": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: forcing a creature to repeat its previous turn's actions (Will negates)",
   "sha256": "4bbc313ce5603b400dbad51ca4687e41254bb2f892e1a47d4c6557c94b190be5"
  },
  "power|Expanded Psionics Handbook|Demoralize": {
-  "gap": "needs primitive: one saving throw gating several modifiers",
+  "gap": "needs primitive: one saving throw gating several modifiers on each creature in an area (shaken: -2 attack rolls, saves and checks, Will negates)",
   "sha256": "ccbec0b033d854c5454c65713281ac79a62da8a9283e5e0a8be0b6468b53b11b"
  },
  "power|Expanded Psionics Handbook|Detect Hostile Intent": {
@@ -1300,23 +1284,23 @@
   "sha256": "4867dbf6b0636c0bd51510215c470616af0c9073db417f9c20d5cd653110673b"
  },
  "power|Expanded Psionics Handbook|Dimension Slide": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: teleport within close range without provoking attacks of opportunity",
   "sha256": "a91fd1dfa153dfa68112baa38717f9573e62044f7f252d7ba44624b5fb68cc7f"
  },
  "power|Expanded Psionics Handbook|Dimension Swap": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: swapping positions with an ally",
   "sha256": "d266ca8b793b55f7945572777bc0b8690d66b56134d599d57035e8ddf729e840"
  },
  "power|Expanded Psionics Handbook|Dimensional Anchor, Psionic": {
-  "gap": "needs primitive: movement or position in the turn (charge path, move, step, teleport)",
+  "gap": "needs primitive: barring teleportation and extradimensional travel (as dimensional anchor, ray)",
   "sha256": "6028062b6ec2d8b4e605ad21fefb285162e34fdc46831e5dea69f30002b9126d"
  },
  "power|Expanded Psionics Handbook|Disable": {
-  "gap": "needs primitive: Hit Dice limit on the target",
+  "gap": "needs primitive: Hit Dice-limited compulsion to act as disabled (4 HD total, broken by a standard action or damage, Will negates)",
   "sha256": "e1d91110a527654d65d3d41ceba482a509b194294fd0b839a04480c83eb170d5"
  },
  "power|Expanded Psionics Handbook|Dismiss Ectoplasm": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs primitive: dismissing ectoplasmic creatures, objects and effects (Will negates)",
   "sha256": "2cad939261c4d5c1151066b2ba996559c75f901b774038c0e3bc84ceacdb250a"
  },
  "power|Expanded Psionics Handbook|Dispel Psionics": {
@@ -1324,15 +1308,15 @@
   "sha256": "85c2a245e8589ad75370af5cc6ecb2506516a8f0aaba85e746cdbc4cf69a2e12"
  },
  "power|Expanded Psionics Handbook|Dispelling Buffer": {
-  "gap": "needs primitive: dispel",
+  "gap": "needs primitive: dispel (+5 to the DC of dispel checks against the subject's effects)",
   "sha256": "cb86eab000cab6b42b17ab9dfeadb7d8bfbcfdb39c706f7a3b59d5c73a3443e4"
  },
  "power|Expanded Psionics Handbook|Dissolving Weapon": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: a charge held on the weapon until the next successful attack, which then deals dissolving touch's 4d6 acid",
   "sha256": "898c565a633ae83bb3a06621db2117fa131325c95b7575083445bfb3a6d7c8a7"
  },
  "power|Expanded Psionics Handbook|Distract": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
+  "gap": "needs primitive: one saving throw gating several modifiers (-4 on Listen, Spot, Search and Sense Motive checks, Will negates)",
   "sha256": "c09132366d2fe6078a223cf1e86bf0635af30bd29f3d2139c60ca7e505f46fcd"
  },
  "power|Expanded Psionics Handbook|Divert Teleport": {
@@ -1344,7 +1328,7 @@
   "sha256": "0439affa74222d7a1bbf70f921b998582b55e3f1a4cc8ff1dacd9dd400c2d4c3"
  },
  "power|Expanded Psionics Handbook|Dominate, Psionic": {
-  "gap": "needs primitive: charm, compulsion or mind control",
+  "gap": "needs primitive: domination (as dominate person, Will negates)",
   "sha256": "de4290ab7aa282762576dc287c697d4363043f7d3f3db457d156efa1b5eccdaf"
  },
  "power|Expanded Psionics Handbook|Dream Travel": {
@@ -1352,83 +1336,79 @@
   "sha256": "6cc49305e4ce38725c2db476f3a434a225f83a0062abe6ebff913475790d07cf"
  },
  "power|Expanded Psionics Handbook|Duodimensional Claw": {
-  "gap": "needs primitive: lasting natural attack or weapon enchantment",
+  "gap": "needs primitive: keen threat range (19-20) on an existing claw attack",
   "sha256": "d76e45f68b7f12b718e6afbb4ee665352f9373b38191099799d5b829be2b316c"
  },
  "power|Expanded Psionics Handbook|Ecto Protection": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs primitive: created creature (astral construct) bonuses on dispel checks and against dismiss ectoplasm",
   "sha256": "ce9f5e5c9be45ad124c69b7750ddb1fad24226a063196a7152c350395f96fafb"
  },
  "power|Expanded Psionics Handbook|Ectoplasmic Cocoon, Mass": {
-  "gap": "needs primitive: one saving throw gating several modifiers",
+  "gap": "needs primitive: a modifier applied to every creature in a burst on one failed save (cocooned and helpless for 1 hour/level, Reflex negates)",
   "sha256": "fe29a740aca06569216cc5ea5b206ce8ce82b92228ed2c704bace78bdf665572"
  },
  "power|Expanded Psionics Handbook|Ectoplasmic Form": {
-  "gap": "needs primitive: temporary damage reduction",
+  "gap": "needs primitive: damage reduction 10/psionics (the DR-bypass ruling is pending), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight",
   "sha256": "483bac6dbf7ca18a5b9ffc3ef96d2178a2ecb01996a1be3bf07996153a234cf1"
  },
  "power|Expanded Psionics Handbook|Ectoplasmic Shambler": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs primitive: a moving ectoplasmic area (1 point per two manifester levels each round, vision 5 ft., Concentration DC 15 + level to manifest inside)",
   "sha256": "29c6cfac17b988b96916731d7a2d062d698ac670689eaee3024bc4241aa11fab"
  },
  "power|Expanded Psionics Handbook|Empathic Feedback": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: retaliation damage on each melee hit taken (equal to the damage dealt, at most 5, ignoring damage reduction)",
   "sha256": "2c1fc9e664cacca1e44bb671413653bae66642328341aebc716ae723479857e9"
  },
  "power|Expanded Psionics Handbook|Empathic Transfer, Hostile": {
-  "gap": "needs primitive: transfer damage to the target",
+  "gap": "needs primitive: transfer damage to the target (up to the damage taken, healed by the same amount, Will half)",
   "sha256": "ef6f0bbc448435dfe562b51706b7c0a938b7496ad3e148cad4392428c9ecc384"
  },
  "power|Expanded Psionics Handbook|Empathic Transfert": {
-  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "gap": "needs primitive: healing an ally by touch while taking half the amount as damage",
   "sha256": "f089c69d6f0e397918cb4fae48b65a2e4e44c6a2b3543ada6892feb869a5dae6"
  },
- "power|Expanded Psionics Handbook|Empathy": {
-  "gap": "needs primitive: senses, climbing or non-combat movement",
-  "sha256": "94fd1a5c111fb8681a56b3e8944f94e35a6c55db5e5dc4f0d7b619980f02b075"
- },
  "power|Expanded Psionics Handbook|Energy Adaptation": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "gap": "needs primitive: energy resistance as an effect (resist 10 acid, cold, electricity, fire and sonic, 20 at 9th and 30 at 13th manifester level)",
   "sha256": "b467456ea3aacb129fc1a3b80af9333c9794127ad746908a7b062a0d5e789899"
  },
  "power|Expanded Psionics Handbook|Energy Conversion": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "gap": "needs primitive: energy resistance as an effect, storing the damage resisted for later rays of that damage",
   "sha256": "84b77d2adfdd021ce05428640f5f2a9d809a6e4ccc4ffa5b1ce242ba6ac8d6af"
  },
  "power|Expanded Psionics Handbook|Energy Retort": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: a lasting retort field (once per round, after the first successful attack against the manifester, a free 4d6 energy ranged touch attack at its source)",
   "sha256": "a14a98160c12fbea8658976806fe1c42070762e7d360e535446847b525500240"
  },
  "power|Expanded Psionics Handbook|Energy Wall": {
-  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "gap": "needs primitive: a wall of energy (2d6 within 10 ft. and 1d6 to 20 ft. of one side each round, 2d6 + level to those passing through)",
   "sha256": "70e218d769e81a6a8c8623952e4d766a98d40ef6d781fdea99ef66f8a86913c9"
  },
  "power|Expanded Psionics Handbook|Enerqu Adaptation, Specified": {
-  "gap": "needs primitive: energy resistance or immunity as an effect",
+  "gap": "needs primitive: energy resistance as an effect (resist 10 against one chosen energy type)",
   "sha256": "7dc18d41a1dbe63ad70f5a24dd303ee735219c76c2edc090cbf5a02704d50fa4"
  },
  "power|Expanded Psionics Handbook|Eradicate Invisibility": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "needs primitive: ending invisibility on every creature in a burst (Reflex negates)",
   "sha256": "d6e6a0e4129f99374bd36cafe423c2219bdf5c287122b96f9f2c53347b5b5da6"
  },
  "power|Expanded Psionics Handbook|Escape Detection": {
-  "gap": "needs primitive: divination or information",
+  "gap": "no combat effect: protection against clairsentience powers",
   "sha256": "1789ab81fa850ad39da51c64947748787295828f441e3817546fb308e9028f7d"
  },
  "power|Expanded Psionics Handbook|Ethereal Jaunt, Psionic": {
-  "gap": "needs primitive: incorporeal or total concealment",
+  "gap": "needs primitive: ethereal state (as ethereal jaunt)",
   "sha256": "7b4037a6c8bcd935a9e6f201b35af1bbe62b5b293200ca33ca7da3aed360c8fa"
  },
  "power|Expanded Psionics Handbook|Etherealness, Psionic": {
-  "gap": "needs primitive: incorporeal or total concealment",
+  "gap": "needs primitive: ethereal state for the manifester and linked creatures (as etherealness)",
   "sha256": "8a475c007f3d8c2e93da83612d34e3682a283ebc9f8b91e234acbb249a61f54a"
  },
  "power|Expanded Psionics Handbook|Evade Burst": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: evasion on one Reflex save as an immediate action",
   "sha256": "411d6212cf40cc09fcb1a82ee6969f7e3e635ea67e5eaa2789b9fc7941cbff2c"
  },
  "power|Expanded Psionics Handbook|Expansion": {
-  "gap": "needs primitive: size change",
+  "gap": "needs primitive: size change (one size larger: +2 Str, -2 Dex, -1 size penalty on attack rolls and AC, larger weapon damage and reach)",
   "sha256": "0477eb99e2516cbd0cbd0b2ce0b6c520d09cb61da8a19c6a07ecc39b16dde203"
  },
  "power|Expanded Psionics Handbook|Fabricate, Greater Psionic": {
@@ -1444,35 +1424,31 @@
   "sha256": "10f2d721329fb5a2bf49d121ac58674b801df64ded5605bc950ff30025cf792a"
  },
  "power|Expanded Psionics Handbook|Far Hand": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "no combat effect: telekinetic movement of an unattended 5-lb. object",
   "sha256": "68878c8f65c4b5412372104c6687a312a8711be2649cb637bb57357461783db6"
  },
  "power|Expanded Psionics Handbook|Fate Link": {
-  "gap": "needs primitive: shared damage and healing link",
+  "gap": "needs primitive: shared damage and healing link between two creatures (Will negates)",
   "sha256": "7ae8e42f9c4b15ecf8378016dbbc10a0094c565f7bef1e9ab492df4521dbf6c9"
  },
  "power|Expanded Psionics Handbook|Feat Leech": {
-  "gap": "needs primitive: power points, psionic focus or powers of the target",
+  "gap": "needs primitive: borrowing another creature's psionic feats",
   "sha256": "d34dc4a661800c4cc31e92d3907aee2365c331c95c61a6e3c07b169bb5a078d3"
  },
  "power|Expanded Psionics Handbook|Fiery Discorporation": {
-  "gap": "needs primitive: trigger on an event the engine has no window for",
+  "gap": "needs primitive: escaping death by discorporating (Will save DC 5 + damage when reduced to 0 hit points)",
   "sha256": "de55b2244c22dae565dc2c8e127d828864124784a439866020020c60103f6d0a"
  },
  "power|Expanded Psionics Handbook|Fission": {
-  "gap": "needs primitive: created or summoned creature",
+  "gap": "needs primitive: a duplicate of the manifester as a created creature",
   "sha256": "2e6cd906502d99fd6d83a934967a345b3cbc743eccda5ba1d4c2646af102930c"
  },
  "power|Expanded Psionics Handbook|Float": {
   "gap": "needs primitive: senses, climbing or non-combat movement",
   "sha256": "2e60f2847f3a9951ba533a71117dae3627500b772f3903c92d493a9e72bb64f7"
  },
- "power|Expanded Psionics Handbook|Form of Doom": {
-  "gap": "needs primitive: fear (frightened, panicked, fleeing)",
-  "sha256": "fe328ad7678a3baddad230b4058b9b7b99d82a028b4ceabc2accaa4d65b612c2"
- },
  "power|Expanded Psionics Handbook|Freedom of Movement, Psionic": {
-  "gap": "needs primitive: bull rush, overrun, grapple or sunder",
+  "gap": "needs primitive: freedom of movement (as the spell: grapple escape and immunity to movement impediments)",
   "sha256": "87e72edf6d24aa1c794a34b31bd43817d5c9c98312ffda0f8f9b9e868549d4d3"
  },
  "power|Expanded Psionics Handbook|Fuse Flesh": {
@@ -1480,15 +1456,15 @@
   "sha256": "66e8675fd25e5c866d456c2ace576065b9777ff70d02ed2424d937c5e607b8bb"
  },
  "power|Expanded Psionics Handbook|Fusion": {
-  "gap": "needs primitive: allies (the effect only helps or targets allies)",
+  "gap": "needs primitive: fusing two creatures into one",
   "sha256": "947afbe2f17a68b757eadcd84efdc8b01760a0322cc8559fbd803405f59ea04b"
  },
  "power|Expanded Psionics Handbook|Genesis": {
-  "gap": "needs primitive: utility effect with no combat mechanic in the engine",
+  "gap": "no combat effect: creating a demiplane over a week",
   "sha256": "d048634f543f25171956811f704ae9e910c018fef92b721447230aaec199190c"
  },
  "power|Expanded Psionics Handbook|Grease, Psionic": {
-  "gap": "needs primitive: area of continuing damage (walls, zones)",
+  "gap": "needs primitive: an area that knocks creatures prone on a failed Reflex save each round (as grease)",
   "sha256": "551997b6c91d2fb7f9355adde7872a8e400c7a2c49b517a3a6ed40c3e73f6c25"
  },
  "power|Expanded Psionics Handbook|Grip of Iron": {
