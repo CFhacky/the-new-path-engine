@@ -1426,6 +1426,29 @@ fn within_cone(origin: P, aim: P, point: P, ko: [bool; 3], ka: [bool; 3], kp: [b
     axis_length > 0.0 && distance <= length && projection >= axis_length * distance / std::f64::consts::SQRT_2
 }
 
+/// terrain.within_line (LINE_AREA): a line `width` feet wide from `origin`
+/// toward `aim`, `length` feet long; the lengths and projection as in
+/// within_cone.
+#[allow(clippy::too_many_arguments)]
+fn within_line(origin: P, aim: P, point: P, ko: [bool; 3], ka: [bool; 3], kp: [bool; 3], length: f64, width: f64) -> bool {
+    let axis_length = dist(aim, origin);
+    let distance = dist(point, origin);
+    let items: Vec<(f64, bool)> = (0..3)
+        .map(|c| ((aim[c] - origin[c]) * (point[c] - origin[c]), ko[c] && ka[c] && kp[c]))
+        .collect();
+    let projection = pysum(&items);
+    if !(axis_length > 0.0) || projection < 0.0 {
+        return false;
+    }
+    let along = projection / axis_length;
+    let across = distance * distance - along * along;
+    let half = width / 2.0;
+    along <= length && across <= half * half
+}
+
+/// terrain.LINE_WIDTH.
+const LINE_WIDTH: f64 = 5.0;
+
 /// roster.range_entry; `ka`, `kb`, `kc` mark the integer coordinates of
 /// `a`, `b` and `centre`, which decide how Python's `sum` adds.
 fn range_entry(a: P, b: P, centre: P, radius: Option<f64>, ka: [bool; 3], kb: [bool; 3], kc: [bool; 3]) -> Option<f64> {
@@ -3064,7 +3087,7 @@ impl Turn {
                             && l.iter().all(|x| {
                                 x.get("target") == Some(&json!("other"))
                                     && matches!(x.get("op").and_then(Value::as_str), Some("energy" | "mod" | "entangle"))
-                                    && ["radius", "cone", "packets", "max_range", "reflect_tag"].iter().all(|k| x.get(*k).is_none())
+                                    && ["radius", "cone", "line", "packets", "max_range", "reflect_tag"].iter().all(|k| x.get(*k).is_none())
                             })
                     });
                     let ok = e.keys().all(|k| {
@@ -6526,6 +6549,16 @@ impl Turn {
                     return no("cone requires a nonzero direction");
                 }
             }
+            if e.get("line").is_some_and(truthy) {
+                let (a, b) = (&self.s["actors"][j]["position"], &self.s["actors"][k]["position"]);
+                let same = match (coords(a), coords(b)) {
+                    (Some(p), Some(q)) => p == q,
+                    _ => a == b,
+                };
+                if same {
+                    return no("line requires a nonzero direction");
+                }
+            }
             let max_range = e.get("max_range").and_then(Value::as_f64);
             match e["op"].as_str() {
                 Some("energy" | "area")
@@ -7387,6 +7420,12 @@ impl Turn {
             }
             return self.cone(i, e);
         }
+        if e.get("line").is_some() {
+            if op != "energy" {
+                return unsupported("line effect");
+            }
+            return self.line(i, e);
+        }
         if op == "energy" && e.get("radius").is_some() {
             return self.burst(i, e);
         }
@@ -7706,6 +7745,70 @@ impl Turn {
         Ok(())
     }
 
+    /// roster.Turn.cone_effect with shape "line" (LINE_AREA): aimed at the
+    /// opponent, every present creature on the user's plane but the user,
+    /// in the line and in clear line of effect, in turn order; one damage
+    /// roll for them all, then the ordinary effect against each.
+    fn line(&mut self, i: usize, e: &Value) -> R<()> {
+        // abilities.validate_type_filters: one roll covers every target.
+        if e.get("by_type").is_some() {
+            return unsupported("by_type on a line");
+        }
+        let Some(aim) = self.other(i) else {
+            return unsupported("line without an aim");
+        };
+        let length = match e.get("line") {
+            Some(v) if v.is_number() => v.as_f64().unwrap_or(0.0),
+            _ => return unsupported("line length"),
+        };
+        let width = match e.get("line_width") {
+            None => LINE_WIDTH,
+            Some(v) if v.is_number() => v.as_f64().unwrap_or(0.0),
+            _ => return unsupported("line length"),
+        };
+        let where_ = |t: &Turn, k: usize| (t.pos(k), kinds(&t.s["actors"][k]["position"]));
+        let (origin, ko) = where_(self, i);
+        let (target, ka) = where_(self, aim);
+        let order: Vec<usize> = self.s["order"]
+            .as_array()
+            .map(|o| o.iter().filter_map(|x| x.as_u64().map(|x| x as usize)).collect())
+            .unwrap_or_default();
+        let from = self.s["actors"][i]["position"].clone();
+        let targets: Vec<usize> = order
+            .into_iter()
+            .filter(|&j| {
+                let (point, kp) = where_(self, j);
+                j != i
+                    && self.present(j)
+                    && self.same_plane(i, j)
+                    && within_line(origin, target, point, ko, ka, kp, length, width)
+                    && self.clear(&from, &self.s["actors"][j]["position"], &["solid", "barrier"])
+            })
+            .collect();
+        let value = match &e["value"] {
+            Value::String(x) => self.effect_roll(x, e)?,
+            v => self.roll_value(v)?,
+        };
+        let ids: Vec<Value> = targets.iter().map(|&j| json!(self.ids[j])).collect();
+        self.event(json!({"actor": i, "line": e["line"], "damage_roll": value, "targets": ids}));
+        let mut packet = e.clone();
+        packet["value"] = json!(value);
+        let fields = packet.as_object_mut().expect("effect record");
+        fields.remove("line");
+        fields.remove("line_width");
+        let old = self.pair;
+        for j in targets {
+            self.pair = Some((i, j));
+            let result = self.base_effect(i, &packet, "energy");
+            if result.is_err() {
+                self.pair = old;
+                return result;
+            }
+        }
+        self.pair = old;
+        Ok(())
+    }
+
     /// abilities.Turn.characteristic: j's characteristic under its "char.<k>" modifiers.
     fn characteristic(&self, j: usize, k: &str) -> R<i64> {
         Ok(base_characteristic(&self.sheets[j]["card"], k)? + self.mod_sum(j, &format!("char.{k}")))
@@ -7942,7 +8045,7 @@ impl Turn {
                 || alt.get("op").and_then(Value::as_str).map_or(true, |o| {
                     (o == "profile") != profile || matches!(o, "guard" | "summon" | "dismiss" | "disarm" | "dream_call")
                 })
-                || ["radius", "cone", "reflect_tag", "only", "except", "by_type"].iter().any(|k| alt.get(*k).is_some())
+                || ["radius", "cone", "line", "reflect_tag", "only", "except", "by_type"].iter().any(|k| alt.get(*k).is_some())
             {
                 return unsupported("by_type branch");
             }

@@ -1653,6 +1653,51 @@
    "skill -1 per yard of distance to the nearest edge of the area (fold into level)"
   ]
  },
+ "gurps_spell|GURPS Magic|Great Healing": {
+  "sha256": "7aa7e9ec9f00788b059bbd395427bd38bc85d38a93e3622b5ad58292ab262aa4",
+  "family": "gurps_spell",
+  "book": "GURPS Magic",
+  "name": "Great Healing",
+  "params": [
+   "level",
+   "hp"
+  ],
+  "sample": {
+   "level": 12,
+   "hp": 10
+  },
+  "limits": {
+   "hp": [
+    1,
+    200
+   ]
+  },
+  "rule": {
+   "time": "main",
+   "manual": true,
+   "fatigue": 20,
+   "seconds": 60,
+   "effects": [
+    {
+     "op": "native_check",
+     "skill": "{level}",
+     "effects": [
+      {
+       "op": "heal",
+       "value": "{hp}"
+      }
+     ]
+    }
+   ]
+  },
+  "omitted": [
+   "heals the subject's whole HP score: hp is the subject's HP (healing is capped at the maximum, so every missing HP returns)",
+   "1 minute to cast: 60 engine turns",
+   "once per day per subject",
+   "no cure for disease, poison or crippling",
+   "Physician 15+ softens a critical failure"
+  ]
+ },
  "gurps_spell|GURPS Magic|Hail": {
   "sha256": "9b05239376d8e1d48f8f34cb803b61fb167e6cb01e52b5e83df147a85ec6174e",
   "family": "gurps_spell",

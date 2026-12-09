@@ -75,7 +75,7 @@ class Table(unittest.TestCase):
                                             "Flame Tongue"))
         gap = cx.codex_gap("35", "magic_item", "Dungeon Master's Guide v3.5",
                            "Javelin of Lightning")
-        self.assertEqual(gap, "needs primitive: line area")
+        self.assertEqual(gap, "source: full text unreadable (OCR): the bolt's damage dice")
 
     def test_flame_tongue(self):
         rules, receipt = cx.compile_item("Flame Tongue", attack=6, damage_bonus=3)

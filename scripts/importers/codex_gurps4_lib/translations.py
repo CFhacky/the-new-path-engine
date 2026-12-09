@@ -1359,3 +1359,220 @@ VERDICTS.update({("gurps_spell", name): v for name, v in {
     "Bless": "needs primitive: die-roll modifier (+1 to +3 to all the subject's rolls) that "
         "ends when it averts one serious danger, at the GM's choice",
 }.items()})
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 6): Great Healing converts; named verdicts for
+# the GURPS Magic spells Block to Wisdom and the Basic Set traits
+# Absent-Mindedness to Chauvinistic, each read from the row's full text.
+# ---------------------------------------------------------------------------
+SPELLS.update({
+    # Regular, 1 minute to cast, 20 energy: restores all missing HP.
+    "Great Healing": spell(
+        dict(time=MAIN, manual=True, fatigue=20, seconds=60,
+             effects=[dict(op="native_check", skill="{level}",
+                           effects=[dict(op="heal", value="{hp}")])]),
+        params=("level", "hp"), sample=dict(level=12, hp=10), limits=dict(hp=[1, 200]),
+        omitted=["heals the subject's whole HP score: hp is the subject's HP (healing is "
+                 "capped at the maximum, so every missing HP returns)",
+                 "1 minute to cast: 60 engine turns",
+                 "once per day per subject", "no cure for disease, poison or crippling",
+                 "Physician 15+ softens a critical failure"]),
+})
+
+SINGLE_DEFENSE = "needs primitive: a bonus to one defense roll or against one attack"
+FOOTING = "needs primitive: knockdown and footing"
+BLINDING = "needs primitive: blinding attack resisted by HT"
+ATTRIBUTE = "needs primitive: GURPS attribute modifier"
+FP_POOL = "needs primitive: FP pool (the engine counts fatigue without a pool)"
+IMMUNE = ("needs primitive: damage-type immunity granted by a rule (resistance is a card "
+          "field)")
+SIZE = "needs primitive: size change"
+VERDICTS.update({("gurps_spell", name): v for name, v in {
+    "Block": SINGLE_DEFENSE + " (Blocking: +1 DB per energy, up to 5, for one defense "
+        "roll; not cumulative with Shield)",
+    "Capturing Vines": "needs primitive: binding attack (Area: Binding 15, Environmental, "
+        "Persistent; from the ground only foot parries or Dodge-3; 4 seconds to cast)",
+    "Climbing": NC + "+2 Climbing skill per energy (1 to 3)",
+    "Create (Air) Elemental": "needs primitive: summoned ally built to order (the caster "
+        "alters the elemental template; casting seconds equal its character points)",
+    "Create Animal": "needs primitive: summoned ally of any familiar species (no statblock "
+        "in the row; seconds to cast equal the cost, 2 x (1 + SM))",
+    "Create Object": NC + "creates a simple object (2 energy and 1 second per 5 lb.)",
+    "Curse": "needs primitive: die-roll modifier (-1 to -3 to all the subject's rolls) that "
+        "ends after one notable success, at the GM's choice (2, 4 or 6 seconds to cast)",
+    "Darkness": DARK + " (pitch darkness in the area: attacks into it are penalized, "
+        "attacks out of it are not, B394; Dark Vision sees through)",
+    "Deathtouch": "needs primitive: melee touch spell whose damage ignores DR (1d per "
+        "energy, 1 to 3; affects the undead)",
+    "Deflect Energy": "needs primitive: blocking spell limited to energy attacks (beams, "
+        "Fireball, Lightning; cost 1; counts as a parry)",
+    "Devitalize Air": "needs primitive: suffocation (FP loss, B436) in an area of "
+        "unbreathable air",
+    "Duplicate": NC + "copies a held object (3 energy and 1 second per 5 lb.)",
+    "Earthquake": FOOTING + " (DX roll, or DX-3 for a severe quake, each second to keep "
+        "one's feet; 30 seconds to cast)",
+    "Enlarge": SIZE + " (ST, HP and Basic Move x1.5 per +1 SM, +1 DR per 2 SM; 5 seconds "
+        "to cast)",
+    "Ethereal Body": "needs primitive: insubstantial state (immune to physical attacks "
+        "and most magic, cannot wield weapons, -5 to spells; 30 seconds to cast)",
+    "Final Rest": NC + "protects a corpse from necromancy (cast ceremonially, 10 minutes)",
+    "Fire Cloud": "needs primitive: burning damage that armor protects against (1 per "
+        "second per energy of base cost, 1 to 5; 1 to 5 seconds to cast)",
+    "Fog": "needs primitive: area that blocks vision (one yard of fog blocks sight) and "
+        "takes 1 damage per yard from a crossing Fireball",
+    "Force Wall": BARRIER + " (4 yards high, 2 energy per yard of length; physical forces "
+        "and missile spells cannot cross)",
+    "Forest Defense": SINGLE_DEFENSE + " (Blocking: DR 3 per energy, 1 to 3, from plants "
+        "within 2 yards)",
+    "Freedom": SKILL_MOD + " (+1 per 2 energy, up to +5, to rolls to avoid or break "
+        "grapples and to resist Glue, Levitation or Paralysis)",
+    "Gloom": DARK + " (torchlight to total darkness by base cost; light sources still "
+        "work; lasts 2d days)",
+    "Grace": ATTRIBUTE + " (+1 DX per 4 energy, up to +5: DX-based skills and Basic Speed)",
+    "Grease": FOOTING + " (DX-2 per yard moved or fall) and a GURPS skill penalty in an "
+        "area (-3 to melee and active defenses, -2 to other physical skills)",
+    "Great Haste": "needs primitive: extra maneuver per turn (one level of Altered Time "
+        "Rate for 10 seconds; the subject loses 5 FP at the end)",
+    "Hardiness": SINGLE_DEFENSE + " (Blocking: +1 DR per energy, up to 5, against one "
+        "attack; not cumulative with Armor)",
+    "Hold Fast": "needs primitive: knockback (Blocking: negates 1 yard of knockback per "
+        "energy)",
+    "Ice Slick": FOOTING + " (DX-2 per yard or fall) and a GURPS skill penalty in an area "
+        "(-3 to melee and active defenses, -2 to other physical skills; 2 seconds per "
+        "yard to cast)",
+    "Icy Breath": "source: range and damage type not printed (1d+1 per energy, 1 to 4; "
+        "DX-4 or Innate Attack to hit; 2 seconds to cast)",
+    "Icy Touch": "needs primitive: immobilizing encasement broken by a ST roll (-1 per "
+        "1/4 inch of ice) and thermal-shock FP loss (HT roll)",
+    "Improved Firewood": NC + "firewood burns longer and without smoke",
+    "Inspired Creation": NC + "one craft work of higher quality",
+    "Jump": NC + "+2 Basic Move for jumping per energy (1 to 3)",
+    "Keen (Sense)": "needs primitive: Sense roll modifier (+1 per energy, up to +5)",
+    "Lend Energy": FP_POOL + " (the caster's energy becomes the subject's FP)",
+    "Light Jet": BLINDING.replace(" resisted by HT", "") + " (DX-4 or Innate Attack, face "
+        "at -5: -4 to combat skills next turn, -1 for the rest of the combat; only in "
+        "darkness of -5 or worse)",
+    "Lightning Armor": "source: cross-reference only (as listed under Weather Spells, "
+        "p. 198); the row holds no rule of its own",
+    "Locksmith": NC + "+5 Lockpicking",
+    "Maintain Spell": NC + "an energy pool that maintains another spell",
+    "Might": ATTRIBUTE + " (+1 ST per 2 energy, up to +5: damage, HP and encumbrance)",
+    "Missile Shield": "needs primitive: missile immunity for a duration (every missile "
+        "misses the subject for 1 minute; 5 energy)",
+    "Mud Jet": BLINDING + " (face hit: blind 1 second per energy, then -3 to combat "
+        "skills for 1d seconds) and knockback (1d per energy)",
+    "Mystic Mist": FRIGHT + " on entering and a defense modifier between natives and "
+        "intruders (+1/-1); 5 minutes to cast",
+    "Neutralize Poison": "needs primitive: GURPS poison to remove (30 seconds to cast)",
+    "Poison": "source: the row holds the tail of Instant Neutralize Poison (name split "
+        "from its heading)",
+    "Protection from (Ethical Category)": "needs primitive: DR and Magic Resistance "
+        "against attackers of one ethical alignment (+1 DR and +2 MR per energy, up to 5)",
+    "Purify Water": NC + "purifies water",
+    "Radiation Jet": RADIATION + " (10 rads per energy, 1 to 3; DX-4 or Innate Attack)",
+    "Rain of Fire": "needs primitive: burning damage that armor protects against (1d-1 "
+        "per second in the area, 2d-2 at double cost; one minute to cast)",
+    "Razor Grass": "needs primitive: area damage only while moving (1d-3 cutting per "
+        "second of movement; 10 seconds to cast)",
+    "Rebuild/TL": NC + "rebuilds an object from a fragment",
+    "Recover Energy": NC + "faster FP recovery while resting",
+    "Regeneration": NC + "regrows a limb or eye over a month",
+    "Rejoin": NC + "temporarily fixes a broken object",
+    "Repair": NC + "repairs a broken object",
+    "Repel": "needs primitive: forced movement away from a point (as Pull, which the row "
+        "does not hold; 1 energy per 2 ST; 5 seconds to cast)",
+    "Resist Acid": IMMUNE + " (immune to acid)",
+    "Resist Cold": IMMUNE + " (immune to cold, not falling ice or ice spears)",
+    "Resist Fire": IMMUNE + " (immune to heat and fire, not electricity)",
+    "Resist Lightning": IMMUNE + " (immune to lightning and electricity)",
+    "Resist Pain": "needs primitive: pain and stun immunity (no stun, no shock penalty)",
+    "Resist Sound": IMMUNE + " (immune to sound: deafening, sonic damage, Sound Jet stun)",
+    "Resist Water": IMMUNE + " (immune to dampness; DR 2 against acid spills only)",
+    "Restoration": NC + "restores a crippled limb over a month",
+    "Reverse Missiles": "needs primitive: ranged attacks reflected onto the attacker for "
+        "a duration (7 energy, 1 minute)",
+    "Ruin": "needs primitive: DR and HP loss on an object (1 each per minute; 5 seconds "
+        "per pound to cast)",
+    "Sand Jet": BLINDING + " (face hit: blind 1 second per energy, then -3 to combat "
+        "skills for 1d seconds; no injury)",
+    "Sandstorm": "needs primitive: GURPS vision penalty in an area (-2 per yard of storm) "
+        "and blinding resisted by HT each second; Windstorm by reference",
+    "Shape Air": "needs primitive: knockback-only damage (1d per 2 energy each second; "
+        "stream 5 yards per energy)",
+    "Shapeshifting": "needs primitive: alternate form (animal form; the row holds the "
+        "Permanent variant, 1 minute to cast)",
+    "Share Energy": FP_POOL + " (FP lent to another wizard's spell)",
+    "Share Vitality": "needs primitive: HP transfer from caster to subject (1 second per HP)",
+    "Shrink": SIZE + " (ST, HP and Move x2/3 per -1 SM, -1 DR per 2 SM; 5 seconds to cast)",
+    "Skull-Spirit": "needs primitive: summoned ally built from a GURPS template "
+        "(Skull-Spirit box: Toxic Attack 2, Injury Tolerance Diffuse; 24 hours; 20 energy)",
+    "Smoke": "needs primitive: area that blocks vision and incapacitates on a failed HT "
+        "roll (tear gas: cough and weep)",
+    "Snow Jet": BLINDING + " (face hit: blind 1 second per energy, then -3 to combat "
+        "skills for 1d seconds) and knockback (1d per energy)",
+    "Sound Jet": "needs primitive: stun resisted by HT minus energy (+1 HT per 5 DR), "
+        "with a recovery roll each turn",
+    "Spark Cloud": "needs primitive: burning damage that armor protects against (1 per "
+        "second per energy of base cost, 1 to 5; 1 to 5 seconds to cast)",
+    "Steal Energy": "needs primitive: FP drained to the caster from a willing or helpless "
+        "subject (1 minute per 3 FP)",
+    "Steal Vitality": "needs primitive: HP drained to the caster from a willing or "
+        "helpless subject (1 minute per 3 HP)",
+    "Strengthen Will": ATTRIBUTE + " (+1 Will per energy, up to +5)",
+    "Thunderclap": "needs primitive: deafness resisted by HT (everyone within 3 yards, 6 "
+        "indoors)",
+    "Timeslip": "needs primitive: skipped turns (Blocking: the caster leaves for 1 second "
+        "per energy and reappears; Body Sense roll to act)",
+    "Timeslip Other": "needs primitive: skipped turns (Blocking: the subject leaves for 1 "
+        "second per energy and reappears)",
+    "Turn Blade": "needs primitive: blade hits turned to crushing damage and the weapon "
+        "unreadied (cost 1; combined with a normal defense)",
+    "Turn Zombie": "needs primitive: DR-ignoring damage to Zombie-animated beings only "
+        "(1d in the area) and a 1-in-6 flight per zombie; 4 seconds to cast",
+    "Undergrowth Ambush": "needs primitive: GURPS grapple, takedown and pin by animated "
+        "roots (DX 13, ST 4 x tree SM) each turn in the area",
+    "Vigor": ATTRIBUTE + " (+1 HT per 2 energy, up to +5: Basic Speed, FP, resistance)",
+    "Volcano": NC + "a growing volcano over days (an hour to cast)",
+    "Wallwalker": SKILL_MOD + " (-2 to combat for the wallwalker and his foe) and wall "
+        "movement",
+    "Wisdom": ATTRIBUTE + " (+1 IQ per 4 energy, up to +5; skills, not spells)",
+}.items()})
+
+VERDICTS.update({("gurps_trait", name): v for name, v in {
+    "Absent-Mindedness": NC + "-5 to IQ rolls off the current task",
+    "Absolute Direction": NC + "+3 to Body Sense and Navigation",
+    "Acute Hearing": NC + "a bonus to Hearing rolls",
+    "Acute Touch": NC + "a bonus to touch rolls",
+    "Acute Vision": NC + "a bonus to Vision rolls",
+    "Affliction": AFFLICTION + " (ranged, Acc 3, 1/2D 10, Max 100; HT+1-level resisted, "
+        "+DR; stun by default)",
+    "Alcohol Intolerance": NC + "-2 to HT rolls for drinking",
+    "Alcohol Tolerance": NC + "+2 to HT rolls for drinking",
+    "Altered Time Rate": "needs primitive: extra maneuver per turn (one per level)",
+    "Alternate Form": "needs primitive: alternate form (switches to another racial "
+        "template)",
+    "Animal Friend": NC + "a talent for animal skills and animal reactions",
+    "Arm ST": "needs primitive: per-arm ST for damage and lifting",
+    "Attentive": NC + "+1 on lengthy tasks, -3 to notice interruptions",
+    "Bad Grip": SKILL_MOD + " (-2 per level, up to 3, to melee weapon use, climbing and "
+        "catching)",
+    "Bad Smell": NC + "-2 reactions",
+    "Bad Temper": NC + "a self-control roll against losing one's temper",
+    "Berserk": "needs primitive: berserk state (self-control roll on losing 1/4 HP in a "
+        "second; All-Out Attack each turn, immune to stun and shock, +4 HT to stay "
+        "conscious)",
+    "Binding": "needs primitive: binding attack (ranged; grappled and rooted, -4 DX; ST "
+        "equals level; Quick Contest of ST or Escape to break free)",
+    "Blessed": ATTRIBUTE + " (Heroic Feats: +1d to ST, DX or HT for 3d seconds, once per "
+        "session); visions and reactions otherwise",
+    "Blindness": "needs primitive: GURPS blindness (-6 to combat skills, -10 if newly "
+        "blind; no hit-location targeting)",
+    "Bloodlust": NC + "a self-control roll to accept surrender or take prisoners",
+    "Bowlegged": NC + "-1 Jumping",
+    "Brachiator": NC + "+2 Climbing; half Move while brachiating",
+    "Bully": NC + "-2 reactions and a self-control roll",
+    "Callous": NC + "skill and reaction modifiers in social use",
+    "Chameleon": NC + "+1 or +2 per level to Stealth",
+    "Charisma": NC + "reaction and Influence bonuses",
+    "Chauvinistic": NC + "an occasional -1 reaction",
+}.items()})

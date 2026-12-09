@@ -180,6 +180,10 @@ class KernelParity(unittest.TestCase):
                     # Fixture scores: an entanglement's Dexterity penalty needs a
                     # base score (abilities.check_ability_mod); the control has none.
                     target["card"]["attributes"] = dict(str=10, dex=12, con=12, int=16, wis=10, cha=10)
+                if '"only"' in json.dumps(rule) or '"except"' in json.dumps(rule):
+                    # A creature type filter reads the target's type; the
+                    # control records none (abilities.creature_type_gate).
+                    target["card"]["type"] = dict(type="humanoid", subtypes=["human"])
                 for seed in range(2):
                     with self.subTest(row=key, seed=seed):
                         state = r.start(
