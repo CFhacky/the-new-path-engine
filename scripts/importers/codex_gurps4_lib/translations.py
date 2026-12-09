@@ -1576,3 +1576,225 @@ VERDICTS.update({("gurps_trait", name): v for name, v in {
     "Charisma": NC + "reaction and Influence bonuses",
     "Chauvinistic": NC + "an occasional -1 reaction",
 }.items()})
+
+# ---------------------------------------------------------------------------
+# Corpus-translator pass (batch 7): the Healing advantage converts; named
+# verdicts for the Basic Set traits Chummy to Shrinking, each read from the
+# row's full text.
+# ---------------------------------------------------------------------------
+OTHER.update({
+    # Concentrate one second, IQ roll, heal any number of HP at 1 FP per 2 HP.
+    ("gurps_trait", "Healing"): entry(
+        "gurps_trait",
+        dict(time=MAIN, manual=True, fatigue="{(hp+1)//2}",
+             effects=[dict(op="native_check", skill="{iq}",
+                           effects=[dict(op="heal", value="{hp}")])]),
+        params=("iq", "hp"), sample=dict(iq=12, hp=4), limits=dict(hp=[1, 200]),
+        omitted=["physical contact with the subject", "-2 if the subject is unconscious "
+                 "(fold into iq)", "failure costs 1d FP; critical failure does 1d damage to "
+                 "the recipient", "-3 per earlier successful healing of the subject that day",
+                 "crippled-limb repair at -6 and Cure Disease (GM-set modifier, FP twice the "
+                 "penalty)", "own and similar races only unless enhanced"]),
+})
+
+LIMBS = "needs primitive: missing-limb rules"
+HEAL_RATE = "needs primitive: rule-granted healing rate (the engine's regeneration is a card field)"
+SURVIVAL = "needs primitive: GURPS survival or consciousness roll modifier"
+VERDICTS.update({("gurps_trait", name): v for name, v in {
+    "Chummy": NC + "+2 reactions, -1 to IQ-based skills when alone",
+    "Clerical Investment": NC + "+1 reaction from co-religionists and a title",
+    "Clueless": NC + "-4 Savoir-Faire, -2 reactions, +4 to resist Sex Appeal",
+    "Cold-Blooded": "needs primitive: ambient temperature (-1 Basic Speed and DX per 10 "
+        "degrees below the threshold after 30 minutes of cold; HT roll or 1 HP below "
+        "freezing); +2 HT against temperature",
+    "Colorblindness": NC + "-1 on most Artist, Chemistry, Driving, Merchant, Piloting and "
+        "Tracking rolls",
+    "Combat Paralysis": "needs primitive: freeze roll when harm is imminent (HT roll, 13 or "
+        "less, or mentally stunned; HT roll each second at a cumulative +1 to recover) and "
+        "-2 to Fright Checks",
+    "Constriction Attack": "needs primitive: grapple then contest damage (after a grapple, a "
+        "Quick Contest of ST against the victim's higher of ST and HT each turn; damage "
+        "equals the margin of victory; victim SM no larger)",
+    "Control": "needs primitive: element control (an unarmed touch and IQ roll, or "
+        "Concentrate and IQ roll, to shape and move matter or energy; 10 x level squared "
+        "lb. or a radius of level yards)",
+    "Cowardice": SELF_CONTROL + " (refuse physical danger, at -5 to risk death) and a "
+        "Fright Check penalty by self-control number (-4 at 6 to -1 at 15)",
+    "Create": "needs primitive: element creation (Concentrate and IQ roll, 2 FP per attempt; "
+        "10 x level squared lb. of solid or liquid, or gas or energy around the user)",
+    "Daredevil": "needs primitive: situational modifier (+1 to all skill rolls while taking "
+        "an unnecessary risk, the GM's call) and a reroll of critical failures",
+    "Destiny": NC + "a fate the GM sets in secret, no roll or modifier stated",
+    "Discriminatory Hearing": NC + "+4 to hearing tasks and to Shadowing a noisy target",
+    "Discriminatory Smell": NC + "+4 to smell tasks and Tracking",
+    "Discriminatory Taste": NC + "+4 to taste tasks",
+    "Distinctive Features": NC + "-1 Disguise and Shadowing, +1 to others identifying or "
+        "following",
+    "Distractible": NC + "-1 on long tasks",
+    "Disturbing Voice": NC + "the effects of Stuttering (p. 157), which the row does not hold",
+    "Double-Jointed": SKILL_MOD + " (+5 to Climbing, Erotic Art and Escape and to break free "
+        "of grapples; ignores up to -5 close-quarters penalties)",
+    "Dreamer": NC + "-1 on long tasks",
+    "Dwarfism": "needs primitive: size modifier and reach (SM -1, -1 Basic Move, reach 1 yard "
+        "shorter); -2 Disguise or Shadowing",
+    "Easy to Kill": SURVIVAL + " (-1 per level to HT rolls to survive at -HP or below, "
+        "HT 3 minimum)",
+    "Easy to Read": NC + "+4 to others' Empathy, Body Language, Psychology and "
+        "lie-detecting rolls against you",
+    "Elastic Skin": NC + "+4 Disguise, copies another's features in 10 seconds",
+    "Empathy": NC + "an IQ roll to read people and spot lies",
+    "Extra Arms": "needs primitive: extra limb attacks (each arm can strike for thrust-1 "
+        "crushing; extra arms in one combat maneuver; shield and weapon together)",
+    "Fashion Sense": NC + "+1 reactions in social situations",
+    "Fat": "needs primitive: knockback (+2 ST to resist knockback); -2 Disguise or "
+        "Shadowing, +3 Swimming, HT 15 maximum",
+    "Fearfulness": FRIGHT + " (-1 Will per level to Fright Checks and to resist "
+        "Intimidation and fear powers; +1 per level to Intimidation against you)",
+    "Fearlessness": FRIGHT + " (+1 Will per level to Fright Checks and to resist "
+        "Intimidation and fear powers; -1 per level to Intimidation against you)",
+    "Fit": SURVIVAL + " (+1 to all HT rolls: consciousness, death, disease, poison) "
+        "and FP recovered at twice the rate",
+    "Flexibility": SKILL_MOD + " (+3 to Climbing, Escape and Erotic Art and to break free "
+        "in close combat; ignores up to -3 close-quarters penalties)",
+    "Fragile": "needs primitive: catastrophic wound effects (Brittle limbs break off, "
+        "Combustible, Explosive, Flammable or Unnatural by type)",
+    "Gigantism": "needs primitive: size modifier and reach (SM +1, +1 Basic Move); -2 "
+        "Disguise or Shadowing",
+    "Green Thumb": NC + "a talent for plant skills and plant reactions",
+    "Gregarious": NC + "+4 reactions, -2 to IQ-based skills when alone",
+    "Growth": SIZE + " (+1 SM per level at 1 second per step; reach by SM, ST bought with "
+        "it)",
+    "Gullibility": NC + "a self-control roll to see through lies",
+    "Gunslinger": "needs primitive: Aim bonus without an Aim maneuver (full Acc with "
+        "one-handed single shots, half Acc two-handed or automatic; guns and beams only)",
+    "Ham-Fisted": NC + "-3 or -6 to fine DX work and Fast-Draw",
+    "Hard of Hearing": NC + "-4 to Hearing and to understanding speech",
+    "Hard to Kill": SURVIVAL + " (+1 per level to HT rolls to survive at -HP or below; "
+        "the user collapses apparently dead when it saves him)",
+    "Hard to Subdue": SURVIVAL + " (+1 per level to HT rolls to avoid unconsciousness)",
+    "Healer": NC + "a talent for medical skills and patient reactions",
+    "Hemophilia": "needs primitive: bleeding (an untreated wound bleeds its original damage "
+        "every minute; impaling torso wounds bleed internally)",
+    "Hidebound": NC + "-2 to creative and inventive tasks",
+    "High Manual Dexterity": NC + "+1 per level to fine DX work, never to combat rolls",
+    "High Pain Threshold": "needs primitive: shock penalty (none for this trait) and +3 to "
+        "HT rolls against knockdown and stunning",
+    "Higher Purpose": "needs primitive: situational modifier (+1 to all rolls that pertain "
+        "directly to a stated cause, e.g. Slay all demons, the GM's call)",
+    "Honest Face": NC + "+1 Acting to act innocent, seldom spot-checked",
+    "Horrible Hangovers": NC + "-3 more to hangover penalties, three hours longer",
+    "Hunchback": "needs primitive: GURPS attribute modifier (-1 DX in ill-fitting armor "
+        "unless it is made to fit); -1 reactions, -3 Disguise or Shadowing",
+    "Hyperspectral Vision": SEES + " (no vision or combat penalties in any light; "
+        "Infravision in total darkness); +3 Vision, search and Tracking",
+    "Illusion": "needs primitive: illusion contested by IQ against Perception (Concentrate; "
+        "light and sound images in a two-yard radius)",
+    "Impulsiveness": NC + "a self-control roll to act rather than deliberate",
+    "Incompetence": NC + "one skill unlearnable, default at an extra -4",
+    "Incurious": NC + "a self-control roll to notice strange things, -1 reactions to new "
+        "things",
+    "Infectious Attack": "needs primitive: supernatural infection (as Dominance, which the "
+        "row does not hold, without control of the infected)",
+    "Injury Tolerance": "needs primitive: GURPS injury tolerance (Diffuse, Homogenous, "
+        "No Blood, No Brain, No Vitals or Unliving: wound and crippling rules, p. 380)",
+    "Innumerate": NC + "no mathematical skills, -4 to notice being cheated",
+    "Insubstantiality": "needs primitive: insubstantial state (physical and energy attacks "
+        "pass through both ways; psi and magic at -3; moves through solids)",
+    "Intolerance": NC + "-1 to -5 reactions between you and the people you dislike",
+    "Jealousy": NC + "-2 to -4 reactions toward rivals",
+    "Killjoy": NC + "-3 Carousing, Connoisseur, Erotic Art and Gambling, -1 to -3 "
+        "reactions",
+    "Lame": LIMBS + " (Crippled Legs: -3 to melee and unarmed combat and leg skills, Basic "
+        "Move half Basic Speed; Missing Legs -6; Legless and Paraplegic)",
+    "Leech": "needs primitive: drain (1 HP per second per level from a grappled, pinned or "
+        "helpless victim; heals 1 HP per 3 drained)",
+    "Lifebane": NC + "kills grass and insects nearby, -2 reactions",
+    "Lifting ST": "needs primitive: GURPS attribute modifier (ST for lifting and steady "
+        "pressure such as grappling and choking, not damage or HP)",
+    "Low Empathy": NC + "-3 to skills that rely on understanding emotion",
+    "Low Pain Threshold": "needs primitive: shock penalty (doubled shock) and -4 to resist "
+        "knockdown, stunning and torture; a Will roll not to cry out",
+    "Low Self-Image": "needs primitive: situational modifier (-3 to all skill rolls when the "
+        "odds seem against you, the GM's call)",
+    "Luck": "needs primitive: reroll of any roll (once per hour of play, or every 30 or 10 "
+        "minutes: reroll one bad roll twice and take the best)",
+    "Lunacy": NC + "-2 to Will and self-control rolls at the full moon, Laziness at the new "
+        "moon",
+    "Magery": "needs primitive: spellcasting power (Magery added to IQ for spells and to "
+        "spell skill; Magery 0 senses magic items)",
+    "Magic Resistance": "needs primitive: Magic Resistance (subtracted from the caster's "
+        "skill and added to resistance rolls, except Missile spells)",
+    "Magic Susceptibility": "needs primitive: Magic Resistance (Magic Susceptibility added "
+        "to the caster's skill and subtracted from resistance rolls, except Missile spells)",
+    "Mana Damper": "needs primitive: local mana level (one step lower per level, up to "
+        "three, for the user; Area Effect widens it)",
+    "Mana Enhancer": "needs primitive: local mana level (one step higher per level, up to "
+        "two, for the user)",
+    "Mind Control": "needs primitive: control of the subject's actions (Concentrate, Quick "
+        "Contest of IQ against Will at range penalties; obeyed while concentrating)",
+    "Morph": "needs primitive: alternate form (any living racial template within Morph's "
+        "point limit)",
+    "Nervous Stomach": NC + "-3 to HT rolls against rich food and drink",
+    "Neurological Disorder": NC + "-2 or -4 to fine manipulation and social skills",
+    "Neutralize": "needs primitive: psi negation (touch with an Attack maneuver, Quick "
+        "Contest of Will; psionic powers off for minutes equal to the margin)",
+    "Nictitating Membrane": "needs primitive: hit-location DR (DR 1 per level on the eyes "
+        "only, +1 per level to HT rolls against eye damage)",
+    "No Depth Perception": "needs primitive: GURPS attribute modifier (as One Eye: -1 DX in "
+        "combat, -3 on ranged attacks unless Aiming)",
+    "No Fine Manipulators": "needs primitive: no weapon use (cannot wield weapons, repair, "
+        "pick locks or grasp firmly)",
+    "No Legs": "needs primitive: hit-location targeting (no legs to strike, cannot kick); "
+        "Aerial, Aquatic, Sessile, Slithers or Tracked movement",
+    "No Manipulators": "needs primitive: no weapon use (no limbs; objects pushed with the "
+        "body or head)",
+    "No Sense of Humor": NC + "-2 reactions where it shows",
+    "Noisy": NC + "+2 per level to Sense rolls to hear you, or -2 per level to Stealth",
+    "Oblivious": NC + "-1 to use or resist Influence skills",
+    "Obscure": "needs primitive: sense penalty in an area (-1 per level to one sense within "
+        "two yards; ten levels block it)",
+    "On the Edge": SELF_CONTROL + " each turn in combat (failure: an All-Out Attack or "
+        "other suicidal act)",
+    "One Arm": LIMBS + " (no two-handed weapons, two weapons or weapon and shield; -4 on "
+        "two-armed tasks such as most Wrestling)",
+    "One Eye": "needs primitive: GURPS attribute modifier (-1 DX in combat and hand-eye "
+        "tasks, -3 on ranged attacks unless Aiming)",
+    "One Hand": LIMBS + " (as One Arm; unarmed parries with the handless arm; a hook or "
+        "claw is an undroppable large knife)",
+    "Outdoorsman": NC + "a talent for wilderness skills and explorer reactions",
+    "Overconfidence": NC + "a self-control roll against caution, +2 or -2 reactions",
+    "Overweight": "needs primitive: knockback (+1 ST to resist knockback); -1 Disguise or "
+        "Shadowing, +1 Swimming",
+    "Pacifism": "needs primitive: target-dependent attack penalty (Reluctant Killer: -4 to "
+        "hit a person whose face is visible, no Aim; other forms forbid or limit attacks)",
+    "Paranoia": NC + "-2 reactions, -4 toward strangers for a paranoid NPC",
+    "Penetrating Voice": NC + "+3 to others' Hearing over noise, +1 Intimidation when "
+        "yelling",
+    "Perfect Balance": FOOTING + " (+4 to DX rolls in combat to keep one's feet or avoid "
+        "knockdown; +6 on slippery surfaces); +1 Acrobatics, Climbing and Piloting",
+    "Pitiable": NC + "+3 reactions from those who see you as helpless or in need",
+    "Possession": "needs primitive: control of the subject's actions (Concentrate and touch, "
+        "Quick Contest of IQ against Will, +5 if the victim is fighting you; mentally "
+        "stunned 1d seconds on a loss)",
+    "Post-Combat Shakes": NC + "a self-control roll after the battle ends, Fright Check "
+        "table on a failure",
+    "Power Investiture": "needs primitive: spellcasting power (Power Investiture added to "
+        "IQ for one deity's clerical spells)",
+    "Proud": NC + "-1 reactions to orders and slights",
+    "Rapid Healing": NC + "+5 effective HT on rolls to recover lost HP or crippling",
+    "Regeneration": HEAL_RATE + " (1 HP per 12 hours, hour or minute; Very Fast 1 HP per "
+        "second, Extreme 10 HP per second)",
+    "Regrowth": NC + "regrows lost body parts over weeks or months",
+    "Resistant": "needs primitive: resistance bonus by category (+3 or +8 to HT rolls "
+        "against disease, poison or similar noxious effects and attacks using them; "
+        "immunity at the top level)",
+    "Sadism": NC + "a self-control roll against cruelty, -3 reactions",
+    "Sanitized Metabolism": NC + "-1 to track you by scent, +1 reactions in close quarters",
+    "Selfish": NC + "a self-control roll against social slights, reaction penalties",
+    "Shadow Form": "needs primitive: alternate form (two-dimensional shadow: half damage "
+        "from physical attacks, +50% from light; no physical attacks)",
+    "Shapeshifting": "needs primitive: alternate form (10 seconds of concentration to "
+        "change; HP and FP losses scale to the new form)",
+    "Shrinking": SIZE + " (-1 SM per level at 1 second per step; Move, reach, damage, HP "
+        "and DR reduced with height)",
+}.items()})

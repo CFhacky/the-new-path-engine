@@ -232,6 +232,16 @@ class Contract(unittest.TestCase):
         self.assertEqual((heal["op"], heal["value"]), ("heal", 12))
         self.assertTrue(any("once per day" in o for o in receipt["omitted"]))
 
+    def test_healing_advantage(self):
+        """Corpus-translator batch 7: an IQ roll that heals any HP at 1 FP per 2 HP."""
+        from importers.codex_gurps4_lib import translations
+        item = translations.OTHER[("gurps_trait", "Healing")]
+        rule = c.compile_item(item, dict(iq=13, hp=5))
+        self.assertEqual(rule["fatigue"], 3)
+        check = rule["effects"][0]
+        self.assertEqual((check["op"], check["skill"]), ("native_check", 13))
+        self.assertEqual(check["effects"][0], dict(op="heal", value=5))
+
     def test_named_verdicts(self):
         from importers.codex_gurps4_lib import translations
         for (family, name), tag in translations.VERDICTS.items():
