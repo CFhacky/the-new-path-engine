@@ -1,0 +1,128 @@
+import hashlib
+import unittest
+
+from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _original_page, individual_inspection_tools
+from scripts.gm_workflow_sources import PAGES
+from test_gm_inspection_historical import EXCERPTS
+from test_gm_workflow_sources import CLOSE, CONTEXT, HELL_CARD, workflow_source_packets
+
+
+SHEET = "https://app.notion.com/p/" + "8" * 32
+
+
+def original(url, content, title="Synthetic authority", *, include_id=True):
+    result = {"url": url, "title": title, "metadata": {"type": "page"},
+              "text": f'<page url="{url}">\n<content>\n{content}\n</content>\n</page>'}
+    if include_id:
+        result["id"] = url.rsplit("/", 1)[1]
+    return result
+
+
+def skill_loader(*, skill, arc=None, references=None):
+    body = (skill + " original instructions\n") * 350
+    return {"skill": skill, "revision": "1" * 40, "complete": True, "files": [
+        {"url": "https://example.com/skill", "path": f"{skill}/SKILL.md", "git_blob_sha": "f" * 40,
+         "sha256": hashlib.sha256(body.encode()).hexdigest(), "content": body},
+    ]}
+
+
+class InspectionRouteTests(unittest.TestCase):
+    def setUp(self):
+        self.sessions = InspectionSessions(skill_loader=skill_loader, historical_sheet_url=SHEET)
+        self.addCleanup(lambda: [self.sessions._expire(token) for token in list(self.sessions.entries)])
+
+    def consume(self, result, bodies):
+        delivered = []
+        for _ in range(30):
+            if result["status"] not in {"collecting_sources", "reading_skills"}:
+                return result, delivered
+            args = result["next_call"]["arguments"]
+            if result["status"] == "collecting_sources":
+                args["source_readback"]["pages"] = {row["url"]: bodies[row["url"]] for row in result["next_reads"]}
+            else:
+                delivered.extend(result["segments"])
+            result = self.sessions.route(**args)
+        self.fail("The read-only inspection did not finish.")
+
+    def test_twelve_natural_selectors_and_cli_registration(self):
+        prompts = {
+            "Which readied response can interrupt Arik now?": "inspect_reaction_windows",
+            "Does the ward survive this crossing?": "inspect_persistent_effects",
+            "Reconstruct the historical state at Arik Hell S076": "inspect_historical_state",
+            "Who has Latchmail?": "inspect_artifact_custody",
+            "Check whether Tempest demands an Ego contest": "inspect_intelligent_item",
+            "Does this breach Klauth's bargain?": "inspect_oath_bargain",
+            "Who gets the credit from this dispatch?": "inspect_attribution",
+            "What remains in the cleared rooms?": "inspect_expedition_site",
+            "Can Arik enter the hall?": "inspect_access_permissions",
+            "The close failed midway, which records already accepted it?": "inspect_partial_close",
+            "Reconcile Arik's XP and CP": "inspect_advancement",
+            "Compare these two branches side by side": "compare_hypothetical_branches",
+        }
+        for wording, tool in prompts.items():
+            with self.subTest(wording=wording):
+                self.assertEqual(_find(wording), [tool])
+        self.assertEqual({tool.__name__ for tool in individual_inspection_tools()}, set(prompts.values()))
+
+    def test_context_and_wrong_scope_stop_before_source_read(self):
+        denied = self.sessions.route("hosted-acceptance", "Inspect the partially filed close")
+        unresolved = self.sessions.route(LIVE_SCOPE, "Inspect the partially filed close")
+        mismatch = self.sessions.route(LIVE_SCOPE, "Inspect the partially filed close for Arik Hell S076",
+                                       source_readback={"context": CONTEXT | {"id": "S081"}})
+        self.assertEqual([denied["status"], unresolved["status"], mismatch["status"]],
+                         ["not_configured", "context_required", "invalid_request"])
+        self.assertFalse(self.sessions.entries)
+
+    def test_original_page_and_database_identity_and_completeness(self):
+        url = PAGES["artifacts"]
+        obj = original(url, "Complete source", include_id=False)
+        self.assertEqual(_original_page(url, obj)["text"], "Complete source")
+        with self.assertRaises(ValueError):
+            _original_page(url, obj | {"complete_section": True})
+        with self.assertRaises(ValueError):
+            _original_page(PAGES["locations"], obj)
+        db = obj | {"metadata": {"type": "database"},
+                    "text": f'<database url="{url}">Original database description</database>'}
+        self.assertIn("Original database description", _original_page(url, db)["text"])
+        with self.assertRaises(ValueError):
+            _original_page(url, db | {"truncated": True})
+
+    def test_s076_natural_request_opens_authority_delivers_skills_then_reconstructs(self):
+        packets = {url: original(url, packet["text"]) for url, packet in workflow_source_packets().items()}
+        packets[PAGES["lane_router"]] = original(PAGES["lane_router"], EXCERPTS["lane_router"], "Lane Router")
+        snapshot = f"\nSnapshot authority. Read [recorded close]({CLOSE})."
+        packets[HELL_CARD] = original(HELL_CARD, EXCERPTS["resume_card"] + snapshot, "Arik — Avernus S076")
+        packets[CLOSE] = original(CLOSE, EXCERPTS["recovered_close"], "Arik Session S076 Recovered Canon Close")
+        packets[SHEET] = original(SHEET, EXCERPTS["sheet"], "Ratified Arik sheet")
+
+        first = self.sessions.route(LIVE_SCOPE, "Reconstruct the historical state at Arik Hell S076")
+        self.assertEqual(first["status"], "collecting_sources")
+        changed = self.sessions.route(LIVE_SCOPE, "Reconstruct a different historical state at Arik Hell S076",
+                                      source_readback={"inspection_id": first["inspection_id"]})
+        self.assertEqual(changed["status"], "invalid_request")
+        result, delivered = self.consume(first, packets)
+        self.assertEqual(result["status"], "inspected", result)
+        self.assertEqual(result["operation_status"], "partial", result)
+        self.assertEqual(result["result"]["state"]["sheet"]["bab"]["value"], 14)
+        self.assertEqual(result["result"]["state"]["sheet"]["hp_current"]["status"], "unknown")
+        self.assertEqual((result["writes"], result["rolls"], result["time_advanced"], result["played"]), (0, 0, False, False))
+        self.assertEqual({row["skill"] for row in delivered}, {
+            "campaign-dispatch", "surface-campaign-master-gm", "campaign-session-protocol"})
+        self.assertEqual(sum(len(row["content"]) for row in delivered),
+                         max(row["end"] for row in result["skill_manifest"]))
+        self.assertFalse(result["host_read_or_application_verified"])
+
+    def test_typed_inputs_demand_opened_evidence_binding(self):
+        bodies = {url: original(url, data["text"]) for url, data in workflow_source_packets().items()}
+        name = "inspect_advancement"
+        request = "Reconcile earned advancement"
+        start = self.sessions.route(LIVE_SCOPE, request, inspection=name, source_readback={"context": CONTEXT})
+        result, _ = self.consume(start, bodies)
+        self.assertEqual(result["status"], "inputs_required", result)
+        args = result["next_call"]["arguments"]
+        args["source_readback"] |= {"inputs": {"context": CONTEXT, "sources": {
+            "ghost": {"kind": "checkpoint", "url": CLOSE, "locator": "Old close"}}},
+            "bindings": {"ghost": "No such statement appears in the original."}}
+        refused = self.sessions.route(**args)
+        self.assertEqual(refused["status"], "invalid_request", refused)
+        self.assertIn("missing from its opened source", refused["error"])

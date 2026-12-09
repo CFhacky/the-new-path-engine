@@ -32,6 +32,7 @@ from .gm_impact import ruling_impact_report
 from .gm_planning import check_adventure_branch, check_continuity, npc_decision_brief, trace_information
 from .gm_workflow import run_gm_workflow
 from .gm_s076_hosted import route_campaign_recovery
+from .gm_campaign_inspections import add_campaign_inspection_tool, individual_inspection_tools
 
 PLANNING_TOOLS = (check_adventure_branch, check_continuity, npc_decision_brief,
                   trace_information, ruling_impact_report, reconcile_session_close)
@@ -405,6 +406,9 @@ def serve():
         readOnlyHint=True, destructiveHint=False, openWorldHint=False))
     server.add_tool(route_campaign_recovery, annotations=ToolAnnotations(
         readOnlyHint=True, destructiveHint=False, openWorldHint=False))
+    add_campaign_inspection_tool(server, {"universe-2-readonly": {"campaign_inspections": True}})
+    for tool in individual_inspection_tools():
+        server.add_tool(tool, annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False))
     for tool in (*PLANNING_TOOLS, *SCENE_TOOLS):
         server.add_tool(tool)
     register_table_tools(server)
@@ -437,7 +441,9 @@ def main():
         "inspect-nemesis-npc": inspect_nemesis_npc,
         "run-gm-workflow": run_gm_workflow,
         "route-campaign-recovery": route_campaign_recovery,
-        **{tool.__name__.replace("_", "-"): tool for tool in (*PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS)},
+        **{tool.__name__.replace("_", "-"): tool for tool in (
+            *PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS, *individual_inspection_tools(),
+        )},
     }
     for name in extra:
         command = commands.add_parser(name)
