@@ -679,3 +679,203 @@ G.update({
     "feat|PHB2|SHORT HAFT": "needs primitive: reach weapons threatening adjacent squares",
 })
 del G["feat|Complete_Psionic|FAVORED IN GUILD"]
+
+
+# ---------------------------------------------------------------- corpus pass 2
+# Rows read in the corpus-translator pass (lane dnd35_feat, batch 2).
+#
+# REPAIR: rows whose own text is OCR-damaged ("44 bones" for "+4 bonus"). The
+# numbers were read against the same feat in a second scan of the book; build
+# --repair stores that section privately and the table keeps its hash.
+ELH_SCAN = "_text/D&D 3.5e/DM Toolkits/Epic Level Handbook.md"
+REPAIR = {
+    "epic_feat|Epic Level Handbook|Epic Reputation":
+        dict(scan=ELH_SCAN, heading="Epic Reputation [Epic]", lines=5),
+    "epic_feat|Epic Level Handbook|Epic Spell Penetration":
+        dict(scan=ELH_SCAN, heading="Epic Spell Penetration [Epic]", lines=23),
+}
+add("epic_feat|Epic Level Handbook|Epic Reputation",
+    skills("Epic Reputation", 4, "bluff", "diplomacy", "gather_information", "intimidate", "perform"))
+add("epic_feat|Epic Level Handbook|Epic Spell Penetration",
+    modifier("Epic Spell Penetration", ("spell_penetration", 6),
+             omits="overlaps Spell Penetration and Greater Spell Penetration: opt in this one alone"))
+_sc = modifier("Supernatural Crusader", ("accuracy", 1), ("bonus", 1),
+               scope="condition: the foe has a supernatural special ability",
+               omits="weapon damage only, not spell or other damage")
+for _e in _sc["rule"]["effects"]:
+    _e["bonus"] = "insight"
+add("feat|Tome_of_Magic|SUPERNATURAL CRUSADER", _sc)
+add("feat|Complete_Champion|BATTLE BLESSING",
+    meta("quicken", 0, omits="paladin spells only; a standard-action spell becomes swift, "
+                             "a full-round spell becomes standard (not swift)"))
+
+_PHB2_FOCUS = "needs primitive: combat focus state (PHB2 combat form feats)"
+_DR = "needs primitive: untyped weapon damage rider (DR treatment awaits an owner ruling)"
+_BARD = "needs primitive: bardic music"
+_WILD = "needs primitive: wild shape"
+_DEFLECT = "needs primitive: Deflect Arrows (deflecting ranged attacks)"
+G.update({
+    # Proficiency feats: the -4 non-proficient penalty is a sheet attack total.
+    "feat|SRD 3.5|Tower Shield Proficiency": "engine built-in: proficiency is a sheet total",
+    "feat|Unearthed_Arcana|Weapon Group (Exotic Double Weapons)":
+        "engine built-in: proficiency is a sheet total",
+    "feat|Complete_Psionic|TWO-BLADED MIND BLADE": "needs primitive: mind blade shapes (soulknife)",
+    "feat|Tome_of_Magic|SUPERNATURAL":
+        "needs primitive: save bonus against a descriptor (supernatural special attacks)",
+    "feat|Tome_of_Battle|The blood of":
+        "needs primitive: unarmed damage die by character level (row spans two feats)",
+    "feat|PHB2|UNGING STRIKE": "needs primitive: weapon reach and positioning",
+    "feat|PHB2|VERSATILE UNARMED STRIKE": "needs primitive: chosen damage type (DR ruling pending)",
+    "feat|Tome_of_Battle|VITAL REGOVERY": "needs primitive: martial maneuver recovery",
+    "feat|PHB2|When you maint": _PHB2_FOCUS + "; fast healing",
+    "feat|Complete_Warrior|Wield Oversized Weapon": "needs primitive: weapon size category",
+    "epic_feat|Epic Level Handbook|Bonus Domain":
+        "source: no combat effect (domain spell list access; text damaged)",
+    "feat|Complete_Divine|Bonus Domain": "source: no combat effect (domain spell list access)",
+    "epic_feat|Epic Level Handbook|Great Smiting": "needs primitive: smite modifier",
+    "epic_feat|Epic Level Handbook|Improved Aura of Despair":
+        "needs primitive: aura of despair class feature (save penalty to foes)",
+    "epic_feat|Epic Level Handbook|Improved Manifestation":
+        "needs primitive: metapsionic power point cost cap (text damaged)",
+    "feat|Expanded_Psionics_Handbook|Improved Manifestation":
+        "needs primitive: power point reserve increase (sheet total)",
+    "epic_feat|Epic Level Handbook|Lingering Damage": "needs primitive: precision damage modifier",
+    "epic_feat|Epic Level Handbook|Swarm of Arrows":
+        "needs primitive: one ranged attack against every foe in range",
+    "epic_feat|Epic Level Handbook|Tenacious Magic": "needs primitive: dispelling and suppression",
+    "epic_feat|Epic Level Handbook|Thundering Rage": "needs primitive: rage state; thundering weapon",
+    "epic_feat|Epic Level Handbook|Zone of Animation":
+        "needs primitive: turn or rebuke undead (animating corpses)",
+    "feat|PHB2|COMBAT DEFENSE": _PHB2_FOCUS,
+    "feat|PHB2|COMBAT STRIKE": _PHB2_FOCUS,
+    "feat|Complete_Arcane|DRACONIC CLAW":
+        "needs primitive: natural weapon grant; swift-action attack after casting",
+    "feat|Complete_Arcane|DRACONIC RESISTANCE":
+        "needs primitive: energy resistance modifier (scales with draconic feats)",
+    "feat|Races_of_the_Dragon|DRACONIC RESISTANCE":
+        "needs primitive: energy resistance modifier (scales with draconic feats)",
+    "feat|Dragon_Magic|DRACONIC VIGOR": "needs primitive: healing triggered by casting a spell",
+    "feat|Races_of_the_Dragon|DRAGON TAIL": "needs primitive: natural weapon grant (tail slap)",
+    "feat|Dragon_Magic|DRAGONFIRE ASSAULT":
+        "needs primitive: Power Attack damage dealt as an energy type",
+    "feat|Expanded_Psionics_Handbook|GREATER PSIONIC FIST": "needs primitive: psionic focus state",
+    "feat|Expanded_Psionics_Handbook|GREATER PSIONIC WEAPON": "needs primitive: psionic focus state",
+    "feat|SRD 3.5|Great Cleave": "needs primitive: cleave (extra attack after dropping a foe)",
+    "feat|Complete_Adventurer|Improved Skirmish":
+        "needs primitive: precision damage modifier (skirmish; text truncated)",
+    "feat|Complete_Warrior|QUICK STAFF":
+        "needs primitive: Combat Expertise dodge bonus raised by 2 (quarterstaff)",
+    # Epic Level Handbook: the export's OCR is damaged; verdicts read what survives.
+    "epic_feat|Epic Level Handbook|Augmented Alchemy": NO_FIGHT.format("item creation"),
+    "epic_feat|Epic Level Handbook|Automatic Quicken Spell":
+        "needs primitive: metamagic applied automatically to low-level spells",
+    "epic_feat|Epic Level Handbook|Automatic Silent Spell":
+        "needs primitive: metamagic applied automatically to low-level spells",
+    "epic_feat|Epic Level Handbook|Automatic Still Spell":
+        "needs primitive: metamagic applied automatically to low-level spells",
+    "epic_feat|Epic Level Handbook|Bane of Enemies": _DR + "; favored enemies only",
+    "epic_feat|Epic Level Handbook|Beast Companion": "needs primitive: companion or summoned creature",
+    "epic_feat|Epic Level Handbook|Beast Wild Shape": _WILD,
+    "epic_feat|Epic Level Handbook|Blinding Speed":
+        "needs primitive: self haste for rounds per day (text damaged)",
+    "epic_feat|Epic Level Handbook|Bulwark of Defense":
+        "needs primitive: defensive stance class feature",
+    "epic_feat|Epic Level Handbook|Combat Archery":
+        "needs primitive: attack of opportunity trigger (ranged attacks provoking)",
+    "epic_feat|Epic Level Handbook|Deafening Song": _BARD,
+    "epic_feat|Epic Level Handbook|Death of Enemies":
+        "needs primitive: favored-enemy condition; critical-hit save-or-die rider",
+    "epic_feat|Epic Level Handbook|Devastating Critical":
+        "needs primitive: critical-hit save-or-die rider",
+    "epic_feat|Epic Level Handbook|Diminutive Wild Shape": _WILD,
+    "epic_feat|Epic Level Handbook|Dire Charge": "needs primitive: charge",
+    "epic_feat|Epic Level Handbook|Distant Shot": "needs primitive: range increments",
+    "epic_feat|Epic Level Handbook|Dragon Wild Shape": _WILD,
+    "epic_feat|Epic Level Handbook|Energy Resistance": "needs primitive: energy resistance modifier",
+    "epic_feat|Epic Level Handbook|Enhance Spell":
+        "needs primitive: metamagic raising a spell's damage-dice cap",
+    "epic_feat|Epic Level Handbook|Epic Endurance":
+        NO_FIGHT.format("checks for prolonged exertion: running, swimming, held breath"),
+    "epic_feat|Epic Level Handbook|Epic Inspiration": _BARD,
+    "epic_feat|Epic Level Handbook|Epic Leadership": NO_FIGHT.format("cohort and followers"),
+    "epic_feat|Epic Level Handbook|Epic Speed": "needs primitive: movement speed modifier",
+    "epic_feat|Epic Level Handbook|Epic Spellcasting": "needs primitive: epic spellcasting",
+    "epic_feat|Epic Level Handbook|Epic Toughness": "needs primitive: hit point modifier",
+    "epic_feat|Epic Level Handbook|Exceptional Deflection": _DEFLECT,
+    "epic_feat|Epic Level Handbook|Familiar Spell":
+        "needs primitive: companion or summoned creature (familiar)",
+    "epic_feat|Epic Level Handbook|Fast Healing": "needs primitive: fast healing",
+    "epic_feat|Epic Level Handbook|Gargantuan Wild Shape": _WILD,
+    "epic_feat|Epic Level Handbook|Group Inspiration": _BARD,
+    "epic_feat|Epic Level Handbook|Hindering Song": _BARD,
+    "epic_feat|Epic Level Handbook|Holy Strike": _DR,
+    "epic_feat|Epic Level Handbook|Ignore Material Components":
+        "needs primitive: material components",
+    "epic_feat|Epic Level Handbook|Improved Alignment-Based Casting":
+        "needs primitive: caster level modifier (alignment descriptor)",
+    "epic_feat|Epic Level Handbook|Improved Arrow of Death":
+        "needs primitive: arrow of death class feature",
+    "epic_feat|Epic Level Handbook|Improved Combat Casting":
+        "needs primitive: attack of opportunity trigger (casting while threatened)",
+    "epic_feat|Epic Level Handbook|Improved Combat Reflexes":
+        "needs primitive: attack of opportunity trigger",
+    "epic_feat|Epic Level Handbook|Improved Elemental Wild Shape": _WILD,
+    "epic_feat|Epic Level Handbook|Improved Favored Enemy": "needs primitive: favored-enemy condition",
+    "epic_feat|Epic Level Handbook|Improved Heighten Spell":
+        "needs primitive: heighten above 9th level",
+    "epic_feat|Epic Level Handbook|Improved Ki Strike":
+        "needs primitive: DR bypass by enhancement (owner ruling pending)",
+    "epic_feat|Epic Level Handbook|Improved Manyshot":
+        "needs primitive: Manyshot (several arrows in one attack)",
+    "epic_feat|Epic Level Handbook|Improved Metamagic":
+        "needs primitive: metamagic slot cost reduction",
+    "epic_feat|Epic Level Handbook|Improved Sneak Attack": "needs primitive: precision damage modifier",
+    "epic_feat|Epic Level Handbook|Infinite Deflection": _DEFLECT,
+    "epic_feat|Epic Level Handbook|Inspire Excellence": _BARD,
+    "epic_feat|Epic Level Handbook|Instant Reload": "needs primitive: crossbow reload actions",
+    "epic_feat|Epic Level Handbook|Intensify Spell":
+        "needs primitive: metamagic doubling maximized effects",
+    "epic_feat|Epic Level Handbook|Keen Strike":
+        "needs primitive: critical threat range modifier (keen unarmed strike)",
+    "epic_feat|Epic Level Handbook|Lasting Inspiration": _BARD,
+    "epic_feat|Epic Level Handbook|Legendary Climber": NO_FIGHT.format("climbing"),
+    "epic_feat|Epic Level Handbook|Legendary Commander": NO_FIGHT.format("followers"),
+    "epic_feat|Epic Level Handbook|Legendary Leaper": NO_FIGHT.format("jumping"),
+    "epic_feat|Epic Level Handbook|Legendary Rider": "needs primitive: mounted combat",
+    "epic_feat|Epic Level Handbook|Legendary Tracker": NO_FIGHT.format("tracking"),
+    "epic_feat|Epic Level Handbook|Legendary Wrestler":
+        "needs primitive: grapple check modifier",
+    "epic_feat|Epic Level Handbook|Master Staff":
+        "needs primitive: item charges paid with spell slots",
+    "epic_feat|Epic Level Handbook|Master Wand":
+        "needs primitive: item charges paid with spell slots",
+    "epic_feat|Epic Level Handbook|Mighty Rage": "needs primitive: rage state",
+    "epic_feat|Epic Level Handbook|Mobile Defense":
+        "needs primitive: defensive stance class feature",
+    "epic_feat|Epic Level Handbook|Multispell":
+        "needs primitive: extra quickened spell per round",
+    "epic_feat|Epic Level Handbook|Multiweapon Rend": "needs primitive: two-weapon fighting (rend)",
+    "epic_feat|Epic Level Handbook|Music of the Gods": _BARD,
+    "epic_feat|Epic Level Handbook|Negative Energy Burst":
+        "needs primitive: turn or rebuke undead (negative level burst)",
+    "epic_feat|Epic Level Handbook|Overwhelming Critical":
+        "needs primitive: critical-hit bonus damage by multiplier",
+    "epic_feat|Epic Level Handbook|Penetrate Damage Reduction":
+        "needs primitive: DR bypass by enhancement (owner ruling pending)",
+    "epic_feat|Epic Level Handbook|Perfect Health":
+        "needs primitive: immunity to nonmagical disease and weak poisons",
+    "epic_feat|Epic Level Handbook|Perfect Multiweapon Fighting":
+        "needs primitive: two-weapon fighting",
+    "epic_feat|Epic Level Handbook|Perfect Two-Weapon Fighting":
+        "needs primitive: two-weapon fighting",
+    "epic_feat|Epic Level Handbook|Planar Turning":
+        "needs primitive: turn or rebuke undead (outsiders)",
+    "epic_feat|Epic Level Handbook|Plant Wild Shape": _WILD,
+    "epic_feat|Epic Level Handbook|Positive Energy Aura":
+        "needs primitive: turn or rebuke undead (automatic aura)",
+    "epic_feat|Epic Level Handbook|Ranged Inspiration": _BARD,
+    "epic_feat|Epic Level Handbook|Rapid Inspiration": _BARD,
+    "epic_feat|Epic Level Handbook|Reactive Countersong": _BARD,
+    "epic_feat|Epic Level Handbook|Reflect Arrows": _DEFLECT,
+    "epic_feat|Epic Level Handbook|Righteous Strike": _DR,
+})
