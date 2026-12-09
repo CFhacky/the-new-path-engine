@@ -136,6 +136,11 @@ PDF's own page:
   committed entry carries only `text_source` and `text_sha256`. Summary rows
   with no fuller text anywhere (Deathwatch Training, Hammer Blow) stay gapped
   as `source: summary-only row`.
+* Batch 3 read Rite of Pure Thought (DH, DW) and Unarmed Warrior (DW) from
+  the OCR the same way, and Unarmed Master (OW, BC) from the Deadly Natural
+  Weapons and Natural Weapons trait paragraphs the talent points to (1d10+SB,
+  not Primitive). Unarmed Warrior in Only War and Black Crusade grants
+  Natural Weapons, which is Primitive (7): gapped as the damage die cap.
 
 ## Counts
 
@@ -151,26 +156,24 @@ an OCR column shift).
 |---|---:|---:|
 | wh40krp_adversary | 657 | 631 |
 | wh40krp_weapon | 657 | 164 |
-| wh40krp_talent | 840 | 55 |
+| wh40krp_talent | 840 | 69 |
 | wh40krp_psychic | 420 | 7 |
 
 | Gap | Rows | Examples |
 |---|---:|---|
-| wh40krp_talent: no combat effect in the engine vocabulary | 89 | Ambidextrous; Bulging Biceps; Concealed Cavity |
-| wh40krp_talent: no combat effect: social, knowledge or technical test | 85 | Disturbing Voice; Electro Graft Use; Logis Implant |
 | wh40krp_weapon: needs primitive: weapon parry modifier | 84 | Axe; Great Weapon; Hammer |
 | wh40krp_psychic: needs primitive: degrees-of-success riders | 79 | Personal Augury; Soul Sight; Mind Probe |
 | wh40krp_psychic: needs primitive: overbleed (effects scaled by the Power Roll margin) | 71 | Call Creatures; Dull Pain; Fearful Aura |
-| wh40krp_talent: no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows) | 65 | Corpus Conversion; Discipline Focus; Mental Rage |
-| wh40krp_talent: no engine effect: weapon proficiency (the engine has no untrained-weapon penalty) | 62 | Arms Master; Basic Weapon Training; Exotic Weapon Training |
+| wh40krp_talent: no combat effect: social, knowledge or technical test | 69 | Disturbing Voice; Electro Graft Use; Logis Implant |
+| wh40krp_talent: no combat effect in the engine vocabulary | 68 | Ambidextrous; Bulging Biceps; Concealed Cavity |
 | wh40krp_talent: needs primitive: Fate or Infamy points | 56 | Blessed Radiance; Divine Ministration; Master Enginseer |
 | wh40krp_weapon: needs converter: Tearing (drop_lowest) under the idiom table's doubled dice | 55 | Chain Axe; Naval Pistol (Mars); Boltgun (Locke) |
 | wh40krp_talent: needs primitive: fear, pinning, frenzy, insanity or corruption | 54 | Armour of Contempt; Battle Rage; Dark Soul |
 | wh40krp_talent: needs primitive: charge action | 41 | Berserk Charge; Energy Cache; Hard Target |
+| wh40krp_talent: no engine effect alone: grants psychic powers or Psy Rating (powers are separate rows) | 35 | Mental Rage; Psy Rating 3; Psy Rating 4 |
 | wh40krp_weapon: needs primitive: weapon destruction on parry | 35 | Power Blade; Omnissian Axe (Sollex); Power Axe (Mezoa) |
 | wh40krp_psychic: needs primitive: area effect with 40K riders | 34 | Chameleon; Psychometry; Holocaust |
 | wh40krp_psychic: no combat effect: test modifier, sensing or utility | 34 | Float; Wall Walk; Dowsing |
-| wh40krp_talent: no combat effect: skill or characteristic test modifier | 34 | Air of Authority; Binary Chatter; Double Team |
 | wh40krp_psychic: needs primitive: effects on allies | 32 | Inspiring Aura; Inspire; Delude |
 | wh40krp_talent: needs primitive: 40K reaction economy (extra or modified Parry and Dodge) | 30 | Counter-attack; Deflect Shot; Step Aside |
 | wh40krp_weapon: needs primitive: area weapon (Blast) | 30 | Frag; Fire Bomb; Multi-Melta (Mars) |
@@ -178,15 +181,18 @@ an OCR column shift).
 | wh40krp_talent: needs primitive: wound or damage rule outside the attack profile | 29 | Autosanguine; Catfall; Prosanguine |
 | wh40krp_psychic: needs primitive: 40K weapon quality on a power | 28 | Burning Fist; Call Flame; Wall of Fire |
 | wh40krp_talent: needs primitive: 40K critical damage | 27 | Crack Shot; Crippling Strike; Street Fighting |
+| wh40krp_talent: needs primitive: called shots (choosing the hit location; random locations exist) | 27 | Deadeye Shot; Precise Blow; Sharpshooter |
 | wh40krp_weapon: source: damage cell not a plain NdM+B type | 27 | Sling; Brass Knuckles; Improvised |
-| wh40krp_talent: needs primitive: called shots (choosing the hit location; random locations exist) | 26 | Deadeye Shot; Precise Blow; Sharpshooter |
+| wh40krp_talent: no engine effect: weapon proficiency (the engine has no untrained-weapon penalty) | 26 | Arms Master; Basic Weapon Training; Exotic Weapon Training |
 | wh40krp_weapon: needs primitive: area weapon and burning (Flame) | 25 | Hand Flamer; Flamer; Hand Flamer (Mezoa) |
 | wh40krp_weapon: needs primitive: range-dependent damage (Scatter) | 25 | Shotgun; Pump-Action Shotgun; Combat Shotgun |
 | wh40krp_psychic: needs primitive: damage outside a single-target energy packet | 24 | Lucky; Cellular Control; Regenerate |
 | wh40krp_weapon: needs primitive: weapon jam | 24 | Flintlock Pistol; Musket; Plasma Pistol (Ryza) |
+| wh40krp_talent: no combat effect: skill or characteristic test modifier | 23 | Air of Authority; Binary Chatter; Double Team |
 | wh40krp_psychic: needs primitive: psychic damage with Penetration (a Focus Power hit dealing 40K Damage less Armour minus Pen and TB; energy applies the full DR and a profile needs an attack roll) | 22 | Force Shards; Assail; Crush |
 | wh40krp_psychic: needs primitive: fear, pinning, insanity or corruption | 21 | Mind Scan; Terrify; Puppet Master |
 | wh40krp_weapon: needs primitive: damage die cap (Primitive X) | 20 | Hand Bow; Flintlock Pistol; Flintlock Musket |
+| wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces) | 17 | Gunslinger; Two-Weapon Wielder; Ambidextrous |
 | wh40krp_weapon: needs primitive: automatic fire (degrees of success) | 17 | Heavy Stubber; Heavy Bolter; Heavy Stubber (Orthlack) |
 | wh40krp_talent: needs primitive: degrees-of-success riders | 15 | Catfall; Hotshot Pilot; Infused Knowledge |
 | wh40krp_talent: needs primitive: fatigue levels | 15 | Electrical Succour; Luminen Blast; Luminen Shock |
@@ -196,9 +202,10 @@ an OCR column shift).
 | wh40krp_weapon: needs primitive: stun on hit (Shocking) | 12 | Shock Maul; Officer s Cutlass; Shock Glove |
 | wh40krp_weapon: needs primitive: unparryable attack | 11 | Flail; Electro-Flail; Groxwhip |
 | wh40krp_psychic: needs converter: power with Penetration awaiting hand translation (profile pen exists; sustained, multi-hit and area powers do not fit one rule) | 10 | Precision Telekinesis; Smite; Fury of the Wolf Spirits |
-| wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces) | 10 | Gunslinger; Ambidextrous; Gunslinger |
 | wh40krp_weapon: source: range cell not metres | 10 | Knife; Chain-Stick; Double Flail |
 | wh40krp_talent: needs primitive: armour or Toughness Bonus modifier | 9 | Decadence; Armour-Monger; Enemy |
+| wh40krp_talent: no combat effect: grants a psychic power, arcana or discipline (each power is its own row) | 8 | Minor Psychic Power; Navigator Power; Psychic Discipline |
+| wh40krp_talent: needs primitive: Hordes (magnitude damage) | 7 | Storm of Iron; Whirlwind of Death; Storm of Iron |
 | wh40krp_talent: needs primitive: ganging up (the outnumbering bonus in melee) | 7 | Combat Master; Combat Master; Double Team |
 | wh40krp_psychic: no combat effect in the engine vocabulary | 6 | Psychic Stench; Long-range Telepathy; Augury |
 | wh40krp_weapon: needs primitive: Penetration doubled at Short Range (Melta) | 6 | Digi-melta; Inferno Pistol; Legion Meltagun |
@@ -207,11 +214,11 @@ an OCR column shift).
 | wh40krp_talent: needs converter: situational Penetration change (profile pen exists; All Out Attack, vehicle targets and once-per-combat rounds are not modelled) | 5 | Hammer Blow; Weapon-Tech; Double Team |
 | wh40krp_talent: needs primitive: 40K action economy (a Full Move and a single shot as one Full Action; the hybrid turn has no Full Action to lift) | 5 | Hip Shooting; Hip Shooting; Hip Shooting |
 | wh40krp_talent: needs primitive: 40K obscured-vision attack penalties (halved by this talent) | 5 | Blind Fighting; Blind Fighting; Blind Fighting |
-| wh40krp_talent: needs primitive: Hordes (magnitude damage) | 5 | Storm of Iron; Whirlwind of Death; Hit and Run |
 | wh40krp_talent: needs primitive: a Toughness Test to ignore being Stunned | 5 | Iron Jaw; Iron Jaw; Iron Jaw |
 | wh40krp_talent: needs primitive: a free half move after a melee attack on an Acrobatics Test, provoking no free attack | 5 | Assassin Strike; Assassin Strike; Assassin Strike |
 | wh40krp_talent: needs primitive: an attack modifier against one named enemy group (40K factions are not creature types) | 5 | Hatred; Hatred; Hatred |
 | wh40krp_talent: needs primitive: re-roll of the attacker's own missed attack (once per Round, bladed weapons) | 5 | Blademaster; Blademaster; Blademaster |
+| wh40krp_talent: no combat effect: sets Psy Rating, the pr parameter every psychic power row reads | 5 | Psy Rating 1; Psy Rating 2; Psy Rating |
 | wh40krp_talent: source: no combat rule in the text (calls an unsecured metal object to the hand) | 5 | Ferric Summons; Ferric Summons; Ferric Summons |
 | wh40krp_weapon: needs primitive: ignore Unnatural Toughness (Felling) | 5 | Long Las; Long-Las; Reaver Long Rifl e |
 | wh40krp_weapon: needs primitive: post-hit wound damage (Crippling) | 5 | Harpoon Gun; Axon Razor; Membrane Dagger |
@@ -221,26 +228,40 @@ an OCR column shift).
 | wh40krp_weapon: source: weapon quality ame | 5 | Flamer; Hand Flamer; Heavy Flamer |
 | wh40krp_psychic: needs primitive: Unnatural characteristic change | 4 | Life Leech; Iron Arm; Warptime |
 | wh40krp_psychic: no combat effect: Navigator or astropathic power | 4 | Mental Bond; Flicker; Inward View |
+| wh40krp_talent: needs primitive: the 40K shooting-into-melee penalty (40K profiles carry none to waive) | 4 | Target Selection; Target Selection; Target Selection |
 | wh40krp_talent: needs primitive: the Flame quality (an Agility Test to avoid catching fire, at -20 against this attacker) | 4 | Cleanse and Purify; Cleanse and Purify; Cleanse and Purify |
 | wh40krp_weapon: needs primitive: degrees-of-success riders (Razor Sharp doubles Pen) | 4 | Eviscerator; Flensing Blade; Chain Glaive |
 | wh40krp_weapon: needs primitive: fire every other round (Recharge) | 4 | Plasma Pistol; Plasma Gun; Kronos |
 | wh40krp_weapon: source: weapon quality aximal | 4 | Legion Plasma Gun; Legion Plasma Pistol; Plasma Gun |
+| wh40krp_talent: needs primitive: 40K range bands (the long and extended range penalties this talent removes) | 3 | Marksman; Marksman; Marksman |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test hits with both weapons | 3 | Dual Shot; Dual Strike; Dual Shot |
+| wh40krp_talent: needs primitive: degrees-of-success extra hits (the Only War and Black Crusade Swift and Lightning Attack actions, Half Actions printed in the combat chapter) | 3 | Lightning Attack; Swift Attack; Lightning Attack |
+| wh40krp_talent: needs primitive: readying a weapon (the Ready action this talent makes Free; cards start armed) | 3 | Quick Draw; Quick Draw; Quick Draw |
+| wh40krp_talent: no combat effect: Social Conflict (an Opposed Test in a debate) | 3 | Mimic; Nerves of Steel; Polygot |
 | wh40krp_talent: no combat effect: social test (-10 Fellowship with one group) | 3 | Enemy; Enemy; Enemy |
+| wh40krp_talent: no engine effect: weapon proficiency (melee weapon groups) | 3 | Melee Weapon Training; Melee Weapon Training; Melee Weapon Training |
 | wh40krp_weapon: needs primitive: bonus damage against daemons (Sanctified) | 3 | Purgatus Crossbow; Hellax Infernus; Malleus Psycannon |
 | wh40krp_weapon: needs primitive: minimum damage die (Proven) | 3 | Hell Hammer Lascannon; Cavalry Spear; Rod of Covenant (Ranged) |
 | wh40krp_adversary: source: horde profile (Magnitude 30 in place of Wounds); needs primitive: 40K horde Magnitude | 2 | Mutating Tide (Horde); Frenzied Mob (Horde) |
 | wh40krp_adversary: source: no full-text stat block in the export | 2 | Murderfiend Servitor; Stigmartus Offi cer-Bishop |
 | wh40krp_adversary: source: passive-mode profile (WS -, no weapon); it attacks only in its active profile | 2 | Arco-flagellant (Passive Mode); Arco-Flagellant Passive Mode |
 | wh40krp_psychic: needs primitive: control of an animal (a simple command each Round by Reaction) | 2 | Beastmaster; Beastmaster |
+| wh40krp_talent: needs primitive: 40K Full Move and Run actions (Agility Bonus extra metres, a doubled Run, Fatigue on consecutive use; read from the OCR) | 2 | Sprint; Sprint |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); targets more than 10m apart | 2 | Independent Targeting; Independent Targeting |
 | wh40krp_talent: needs primitive: Tearing on the doubled-dice idiom (awaiting owner ruling); this talent rolls two extra damage dice and drops the two lowest | 2 | Flesh Render; Chain Weapon Expertise |
+| wh40krp_talent: needs primitive: a stun attack (a hit deals no Damage; the target makes a Toughness Test or is Stunned for 1 Round) | 2 | Takedown; Takedown |
 | wh40krp_talent: needs primitive: an Armour Point bonus on the locations the armour covers (a dr modifier ignores Penetration and reaches unarmoured locations) | 2 | Armour-Monger; Armour-Monger |
 | wh40krp_talent: needs primitive: an extra melee attack by Reaction after a hit | 2 | Furious Assault; Furious Assault |
+| wh40krp_talent: needs primitive: characteristic changes that re-derive the card (S and T +10, Ag and Fel -5) and mechadendrite-mounted weapons | 2 | Machinator Array; Machinator Array |
+| wh40krp_talent: needs primitive: damage die cap (Primitive X): the Natural Weapons trait the talent grants is 1d10+SB, Primitive (7) | 2 | Unarmed Warrior; Unarmed Warrior |
 | wh40krp_talent: needs primitive: effects on allies (grants Hatred to listeners on a Charm Test) | 2 | Inspire Wrath; Inspire Wrath |
+| wh40krp_talent: needs primitive: immunity to Daemonic Presence and Daemonic Mastery Tests (its effective Psy Rating 4 is the pr parameter) | 2 | Master Sorcerer; Master Sorcerer |
 | wh40krp_talent: needs primitive: swap places with an ally and take the attacks aimed at it | 2 | Guardian; Guardian |
+| wh40krp_talent: no combat effect: counts as awake for Awareness Tests and surprise while asleep (fights in the engine start awake) | 2 | Light Sleeper; Light Sleeper |
 | wh40krp_talent: no combat effect: social test (immune to seduction, resistant to charm) | 2 | Chem Geld; Chem Geld |
+| wh40krp_talent: no engine effect: weapon proficiency (mechadendrites) | 2 | Mechadendrite Use; Mechadendrite Use |
 | wh40krp_talent: no engine effect: weapon proficiency (one exotic weapon) | 2 | Exotic Weapon Training; Exotic Weapon Training |
+| wh40krp_talent: no engine effect: weapon proficiency (one weapon group) | 2 | Weapon Training; Weapon Training |
 | wh40krp_talent: source: summary-only row (the core book's talent table line); the full description is in neither the export nor the OCR | 2 | Deathwatch Training; Hammer Blow |
 | wh40krp_weapon: needs primitive: bonus damage against daemons (Holy) | 2 | Catechist; Daemon Pike |
 | wh40krp_weapon: needs primitive: entangle on hit (Snare) | 2 | Man-Catcher; Bola Launcher |
@@ -292,32 +313,74 @@ an OCR column shift).
 | wh40krp_psychic: source: no combat rule in the text (projects the mind to speak with a known creature across a solar system) | 1 | Projection |
 | wh40krp_psychic: untranslated | 1 | Holocaust of Torment |
 | wh40krp_talent: needs primitive: 40K two-weapon fighting (the off-hand and Two-Weapon Wielder penalties this talent reduces); one Test fires both pistols | 1 | Gunfighter Saint |
+| wh40krp_talent: needs primitive: Fate Points spent for extra Degrees on an Opposed psychic Test | 1 | Mental Maze |
 | wh40krp_talent: needs primitive: Indirect weapons and scatter | 1 | Bombardier |
+| wh40krp_talent: needs primitive: Only War Comrades and Orders (+1 Damage per Comrade in a Ranged Volley Order, max +3, with las weapons) | 1 | Lasgun Volley |
+| wh40krp_talent: needs primitive: Only War Comrades and Orders (+5 to Volley and Close Quarters Orders) | 1 | Veteran Comrade |
 | wh40krp_talent: needs primitive: Proven, Felling and Razor-Sharp weapon qualities and Elite or Master creature tiers | 1 | Honour or Death |
+| wh40krp_talent: needs primitive: Pushing psychic powers and Psychic Phenomena (+1 Psy Rating when Pushing) | 1 | Child of the Warp |
+| wh40krp_talent: needs primitive: a Power Roll modifier from a talent (power rows read only Psy Rating and Willpower Bonus) (+1 per selection; read from the OCR) | 1 | Power Well |
+| wh40krp_talent: needs primitive: a Power Roll modifier from a talent (power rows read only Psy Rating and Willpower Bonus) (+2 for one Discipline) | 1 | Discipline Focus |
+| wh40krp_talent: needs primitive: a Power Roll modifier from a talent (power rows read only Psy Rating and Willpower Bonus) (Willpower Bonus added per 2 Damage self-inflicted; read from the OCR) | 1 | Corpus Conversion |
+| wh40krp_talent: needs primitive: a Willpower Test to ignore a psychic power aimed at the character (an Infamy Point spent; Frenzy on a failure) | 1 | Blood God’s Contempt |
+| wh40krp_talent: needs primitive: a per-casting Psy Rating bonus (+1 for a Half Action longer Focus Power Test), Psychic Phenomena and Perils of the Warp; row truncated, read from the OCR | 1 | Blasphemous Incantation |
+| wh40krp_talent: needs primitive: a re-roll of a failed arcana for 1d5 self-Damage, -20 to resist disease and poison and +1d10 from Toxic hits | 1 | Fuelled by Flesh |
+| wh40krp_talent: needs primitive: a temporary Psy Rating with chosen powers (Psy Rating 4 for 10 Rounds; an automatic Wound per 9 rolled) | 1 | Power of the Warp |
+| wh40krp_talent: needs primitive: a warded area that strips the Daemonic trait from a chosen daemon and bars it (Very Hard Willpower Test to cross) | 1 | Rite of Banishment |
+| wh40krp_talent: needs primitive: a weapon range modifier (melta range + 2 x Ballistic Skill Bonus metres) | 1 | Melta Weapon Expertise |
 | wh40krp_talent: needs primitive: a weapon striking its own wielder (Eviscerator self-hits) | 1 | Chain Weapon Expert |
+| wh40krp_talent: needs primitive: an attack and damage bonus against daemons (+10 Weapon Skill and +2 melee Damage, read from the OCR; 40K cards carry no daemon type) | 1 | Slayer of Daemons |
+| wh40krp_talent: needs primitive: an attack modifier against one declared enemy (+10 Weapon Skill) and effects on allies | 1 | Transcendent Hate |
+| wh40krp_talent: needs primitive: automatic fire (semi- and full-auto extra hits allocated within 5m) | 1 | Storm of Iron |
+| wh40krp_talent: needs primitive: bonus Degrees on a Focus Power Test paid with Toughness Damage and Corruption | 1 | Corpus Conversion |
 | wh40krp_talent: needs primitive: characteristic changes that re-derive the card (S and T +10 change damage and DR) and the Machine (7) trait | 1 | Exemplar of Metal |
+| wh40krp_talent: needs primitive: control of an enemy's actions (commands a Machine creature of Intelligence 20 or less on an Opposed Tech-Use Test) | 1 | Subversive Programming |
 | wh40krp_talent: needs primitive: degrees-of-success riders (+1 Damage per two extra Degrees with las weapons) | 1 | Las Weapon Mastery |
 | wh40krp_talent: needs primitive: degrees-of-success riders (+2 Degrees in a one-on-one melee) | 1 | Duelist |
+| wh40krp_talent: needs primitive: degrees-of-success riders (+2 Penetration per two extra Degrees with melta weapons) | 1 | Melta Weapon Mastery |
 | wh40krp_talent: needs primitive: degrees-of-success riders (-5 to the target's Dodge per extra Degree with las weapons) | 1 | Las Weapon Expertise |
 | wh40krp_talent: needs primitive: degrees-of-success riders (one extra Degree on semi- or full-auto Bolt fire without a Move Action) | 1 | Bolter Drill |
 | wh40krp_talent: needs primitive: degrees-of-success riders (one extra Degree on semi- or full-auto Las fire without a Move Action) | 1 | Lasgun Barrage |
+| wh40krp_talent: needs primitive: effects on allies (extends Hatred's +10 Weapon Skill against the hated group to allies on a Charm Test) | 1 | Litany of Hate |
 | wh40krp_talent: needs primitive: frenzy (characteristic swings, immunity to fear, pinning and stun, forced melee), charge bonus, and an extra attack by Reaction on All-Out Attack hits | 1 | Berserker |
+| wh40krp_talent: needs primitive: ganging up (the outnumbering bonus in melee) (allies take none of its penalties for a Round; +10 to armsmen in a boarding action) | 1 | Master & Commander |
+| wh40krp_talent: needs primitive: minions who take hits for the character (an Agility Test within Agility Bonus metres) | 1 | Unholy Devotion |
 | wh40krp_talent: needs primitive: re-roll of the attacker's own missed attack, a second Parry Reaction, a riposte after a Parry, ganging up and a free move after attacking | 1 | Blade Dancer |
+| wh40krp_talent: needs primitive: retaliatory damage on a psyker who targets this character (the psyker's Willpower Test or 1d10 + Willpower Bonus Damage); plus +10 to resist psychic effects and re-rolls against mind powers | 1 | Mental Aegis |
+| wh40krp_talent: needs primitive: retaliatory damage on a psyker who targets this character (the psyker's Willpower Test or 1d10 + Willpower Bonus Damage); the row is the summary line, the effect read from the OCR of the book page | 1 | Mental Fortress |
+| wh40krp_talent: needs primitive: talent grants chosen by career (each granted talent is its own row; the Imperial Psyker gains one Wound) | 1 | Sicarius Tutoring |
 | wh40krp_talent: needs primitive: talent grants chosen by cult type (skills, +5 Fellowship and talents such as Hardy or Frenzy, each its own row) | 1 | Cult Briefing |
+| wh40krp_talent: needs primitive: the Aim action (a Free Aim once per encounter with the chosen group; the row's text continues in the Modify Payload row) | 1 | Ranged Weapon Expert |
+| wh40krp_talent: needs primitive: the Blast and Smoke qualities (a Tech-Use Test raises a prepared grenade's Damage and Blast); the row's tail is Ranged Weapon Expert's text | 1 | Modify Payload |
+| wh40krp_talent: needs primitive: the Blood Loss condition and First Aid | 1 | Swift Suture |
+| wh40krp_talent: needs primitive: the Maximal quality (a fire mode adding Damage, Penetration and Blast) | 1 | Plasma Weapon Mastery |
+| wh40krp_talent: needs primitive: the Overheats quality (overheats only on 96+ or a Jam) | 1 | Plasma Weapon Expertise |
+| wh40krp_talent: needs primitive: the Proven (X) quality (X = half Ballistic Skill Bonus) | 1 | Solid Projectile Weapon Mastery |
+| wh40krp_talent: needs primitive: the Shocking quality (cybernetic-limb attacks gain it for Intelligence Bonus Rounds on a Tech-Use Test) | 1 | Rite of Static Overload |
 | wh40krp_talent: needs primitive: vehicle targets (BS Bonus added to Penetration against vehicles only) | 1 | Tank Hunter |
+| wh40krp_talent: needs primitive: vehicles (bike Dodge without the size penalty, 180-degree turns) | 1 | Born in the Saddle |
 | wh40krp_talent: needs primitive: weapon jams (the talent makes Flame weapons Reliable) | 1 | Flame Weapon Expert |
+| wh40krp_talent: needs primitive: weapon jams (un-jams by touch, or Intelligence Bonus weapons in 10m on a Test); the rest are out-of-fight Tech-Use, Inquiry and Lore bonuses | 1 | Machine Spirit Empathy |
+| wh40krp_talent: needs primitive: weapon jams and reloading (clearing a jam also reloads and loses one Round, not the clip) | 1 | Solid Projectile Weapon Expertise |
 | wh40krp_talent: needs primitive: weapon parry modifier (the improvised-weapon profile is Unbalanced) | 1 | Creative Killer |
 | wh40krp_talent: no combat effect: Social Conflict (Willpower sapped in a debate) | 1 | Demagogue |
+| wh40krp_talent: no combat effect: divination (a Lore Test once per session) | 1 | Emperor's Tarot |
 | wh40krp_talent: no combat effect: grav-chute landing Test and falling distance | 1 | Drop Trooper |
+| wh40krp_talent: no combat effect: investigation and Inquiry test bonus | 1 | Whispers |
 | wh40krp_talent: no combat effect: natural healing rate | 1 | Hardy |
 | wh40krp_talent: no combat effect: resistance to drugs and alcohol | 1 | Decadence |
 | wh40krp_talent: no combat effect: social test modifiers and Insanity bookkeeping | 1 | Cold Soul |
+| wh40krp_talent: no combat effect: starship gunnery (+10 Ballistic Skill to fire a starship's guns; no starship combat in the engine) | 1 | Void Tactician |
 | wh40krp_talent: no combat effect: stealth Test penalties of power armour removed | 1 | Guerilla Training |
+| wh40krp_talent: no combat effect: the Navigator gene (Navigator Powers are their own rows) | 1 | Navigator |
 | wh40krp_talent: no engine effect: weapon proficiency (Astartes weapons; the row's heal clause is the next table line, Autosanguine) | 1 | Astartes Weapon Training |
 | wh40krp_talent: no engine effect: weapon proficiency (Flame weapons) | 1 | Flame Weapon Training |
+| wh40krp_talent: no engine effect: weapon proficiency (every group but Exotic) | 1 | Legion Weapon Training |
 | wh40krp_talent: no engine effect: weapon proficiency (lends a Weapon Training talent on a Command Test) | 1 | Drill Instruction |
 | wh40krp_talent: no engine effect: weapon proficiency (one Basic weapon group) | 1 | Basic Weapon Training |
 | wh40krp_talent: no engine effect: weapon proficiency (one Heavy weapon group) | 1 | Heavy Weapon Training |
+| wh40krp_talent: no engine effect: weapon proficiency (pistol groups) | 1 | Pistol Weapon Training |
+| wh40krp_talent: no engine effect: weapon proficiency (thrown weapons) | 1 | Thrown Weapon Training |
 | wh40krp_talent: no engine effect: weapon proficiency (untrained weapons at -10 instead of -20; row text truncated, read from the OCR of the book page) | 1 | Arms Master |
 | wh40krp_talent: source: no combat rule in the text (lifts or calls unsecured metal objects; cannot attack with them) | 1 | Call of Iron |
 | wh40krp_weapon: needs primitive: alternate fire mode (Maximal) | 1 | Plasma Pistol |

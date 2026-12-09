@@ -4752,11 +4752,48 @@
    },
    "sha256": "075338d5e7003da0732b356a4a5a6240e33cad33493e1e5905babae760fbecf2"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Acolyte of the Fist": {
+   "edition": "35",
+   "fields_sha256": "04db1d9c7a3614a032b51f7e2b87865291315704d8ae0809ab3420bb34fa5a58",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
+   "sha256": "0490fb628faf649b86fbb8d7345e23556f6722a2a95ba6021d690b39917ebf72"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Aerial Avenger": {
    "edition": "35",
    "fields_sha256": "b62fb470332cae1a6f3b7e775a620a8b99a41edcd50a8e0e66aff4c3f5068b0c",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "68890cf85ea4505fd66d63503d89f54135caa7e61b281114f47cb56addf0814b",
+    "source": "hand correction: Dragon Magazine/Dragon Magazine #319.md line 8994 (the issue OCR the row was recovered from): heading restored, only the level-table rows whose four cells read cleanly"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "poor"
+   },
    "sha256": "860aaff8507c709713e8c8f7d7b1bbc128cd861a03dc6755ae4739f67b4e4885"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Aeromancer": {
@@ -4776,15 +4813,49 @@
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ancestral Avenger": {
    "edition": "35",
    "fields_sha256": "f1e395439b89e27e72ab93cebd0bff1ed12ce1924b870ee4b83b97e753e840da",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "840034e406c64553c2ecc8ed1e92862113fcf0ca163a591c2e992e36c823f45e",
+    "source": "hand correction: Dragon Magazine/Dragon Magazine #279.md line 8785 (the issue OCR the row was recovered from): heading restored, only the level-table rows whose four cells read cleanly"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
    "sha256": "9068a592d7d03651ec8301ecf0df5ad366ba86acc1a1050dc1b6179142c72519"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Arcanopath Monk": {
    "edition": "35",
    "fields_sha256": "8935555b70110e9dbc3ed915bca69fcebc05687e858b35cd93a123d9bfdf96b5",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "e27f86b22bf7e644c121bcc1913857b464c396768855ced7354bdfe08ecdd345",
+    "source": "hand correction: Dragon Magazine/Dragon Magazine #281.md line 3598 (the issue OCR the row was recovered from): heading restored, only the level-table rows whose four cells read cleanly"
+   },
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
    "sha256": "c3946662589af40eb6c119d270c5dac4e6b1035e5084a8325df236a0beacbcc7"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Artist's Vengeance": {
@@ -4829,6 +4900,46 @@
    "rule": null,
    "sha256": "ffcbcd90897a8afdeb800fd78cf130d2e8283f887d2139688e57f9a3eccb118b"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Bloodsister": {
+   "edition": "35",
+   "fields_sha256": "65c47b368fef7d1628fcd2c27d03b052bbb0f662a2c37739c080ccaa4276391d",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 2,
+    "will": "poor"
+   },
+   "sha256": "b7210f1b7d4007aedfb5961856c614f7d6a84a82887c3ce455f6c119a8e3a7c9"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Boge of Nomog-Geaya": {
+   "edition": "35",
+   "fields_sha256": "6abef4ed74974114d78d8de0b38d1c24be6da3deeac1a927fa388b7f04ec1b72",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "10edfa2938879443a1eadb27c55ce203264fd5621714d7cd50a073e6a5366e3e"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Bowman Charger": {
    "edition": "35",
    "fields_sha256": "9da6958216947fd25adfa5567713e836230b68388e83f44ccdcc50637d4f460e",
@@ -4848,6 +4959,26 @@
     "will": "poor"
    },
    "sha256": "6ea4e0651ad4f356b33f2892b25bfc5419f8962383d424e1e578058a5405bd93"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Brawler": {
+   "edition": "35",
+   "fields_sha256": "0ae7100ffc411d6ebd7ef5a5a6a4243c8bbf9f13757969b94ce3c2d2a73f0222",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 2,
+    "will": "poor"
+   },
+   "sha256": "89b42588ffc727a3f6e8e568c7d4cd1767b625ac719b9e07ffa0fed089abf4fe"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Cave Stalker": {
    "edition": "35",
@@ -4876,6 +5007,26 @@
    "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "24125e7faacc9d814338d282e9f125f579ca85ac3fbaaaa39245e312b2c5e9d1"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Companion of the Dead": {
+   "edition": "35",
+   "fields_sha256": "7a37e019436af68d1b4c8cf3e6058bc9287bf3ec5cb78ab6039f470656b8cd6e",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 12,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "37c1939785ea6a87150ce90966a4f33d312c4a803d5eec99b26cc3d306ef177c"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Corsair": {
    "edition": "35",
@@ -4937,12 +5088,52 @@
    "rule": null,
    "sha256": "5a8be2399eebbc5882371560689d6a5331145aa96401fc1b138d35d9abf80de4"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deep Avenger": {
+   "edition": "35",
+   "fields_sha256": "ebf1c6ebad44c6bec7c98845540ef5f5200ec5885567cd27609378b08db26030",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "a68defd989a61ddd8f974fe4c12223510e692108fb271cc38e2ac877938e4e08"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Deep Thrall": {
    "edition": "35",
    "fields_sha256": "506e5af0ab8524ea57c8a44ac4f8cda99d3bc9c1d6707c6746bc080e476b089c",
    "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "aa957dc54e6e724e6defba28690015d4af3ca8256805aa7c1037ac5290279648"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragon Warrior": {
+   "edition": "35",
+   "fields_sha256": "15937cc1a21fd69ae8e9821a0e561b4b59f44c726e711e67e01d987fed1b7f4c",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "1b423bdd06f26d2095e79e1b53594c5b10756e4148a8359246d9c924c66ebbc8"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonkith": {
    "edition": "35",
@@ -4957,6 +5148,26 @@
    "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "19927e72ec83ed6b3be885e588c9f558ce8207cad636f7a4c8b651eec93e64e0"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dragonscribe": {
+   "edition": "35",
+   "fields_sha256": "ead2727271e76a73f3295f8bf46a2255c13a6576852a9c58936129cacd231e84",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "e62bee80c054b7b92f116c0737109053e75801396b5573009b69bda8248a1518"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Dreadmaster": {
    "edition": "35",
@@ -5013,6 +5224,26 @@
    "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "de3dd44ea83f63af4f1d8dd14a3efaebff48fff9c9fabe01a981cc00afad4f8a"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Fierce Grappler": {
+   "edition": "35",
+   "fields_sha256": "dd7e5249244459ee8ecd83185abc4378956d347fe297868a9598f6449c054fe8",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
+   "sha256": "7cc7ff16c7a0abaa2cdf76fd52a8ab8c570f8614c93d21fe3e8c6bc0e0db7dc3"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Firestorm Berserker": {
    "edition": "35",
@@ -5094,12 +5325,69 @@
    },
    "sha256": "a0cd47a38246e3c21db7cbe545e265e058baac077ce4e2042d64dafec6c5d33c"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Gloomblade": {
+   "edition": "35",
+   "fields_sha256": "184813754da664bc70c6f008a727c55b803d36c90557cc1f58d8fc533bbb6090",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 6,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 8,
+    "will": "poor"
+   },
+   "sha256": "45ee24addf6a44efbc97545f8d4e32ee086f27307da8c3cb6edf0c13256e9cae"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Gnome Giant-Killer": {
    "edition": "35",
    "fields_sha256": "73b3d6479ac2d2a7c682609cb9e3b9e4ea84d1f5fb15fd5ae096603a29760529",
-   "gap": "source: recovered text has no heading for this class (text of another entry)",
-   "rule": null,
+   "kind": "class_progression",
+   "repair": {
+    "sha256": "cb3cd2cd43f52e70d4ee0123dba1acb1a1cbe028c95edc1a1022d92e6b6c6a4e",
+    "source": "hand correction: Dragon Magazine/Dragon Magazine #291.md line 9516 (the issue OCR the row was recovered from): heading restored, only the level-table rows whose four cells read cleanly"
+   },
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "poor"
+   },
    "sha256": "bdffb8891a9a3ae650c8255f523ce3aa15968ba99d50e27930acfabb5c174e88"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Gray Sage": {
+   "edition": "35",
+   "fields_sha256": "da1d599197e2c9b471c4130472186067c3a00bfd543cdfd9caf6f707d8f97aba",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "poor",
+    "fort": "poor",
+    "hit_die": 4,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "6e01630c0188414355c39f0ced43ad11816450e601deb3f9f482f5441d009456"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Green Hunter": {
    "edition": "35",
@@ -5239,6 +5527,33 @@
    },
    "sha256": "5d377761f1dc0f3b3373dd34c157c4519ba68ed7e333362330f34fba29009fd6"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Kabuki Warrior": {
+   "edition": "35",
+   "fields_sha256": "5f68d29edd98c94554c9ab3d6cae97fddeae16be112f2208b6f49b1b6acd3584",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "b065c4ddf5d9a8110d7751ac9577bd4e161dacb090e29c41335da86df16d3074"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Knight of the Scale": {
+   "edition": "35",
+   "fields_sha256": "9d1b17f2a09945911abbde8e1096a0ba20ab82a42ba3e58df1363e254db74ce1",
+   "gap": "needs primitive: nonstandard base attack or save progression (the table fits no PH progression)",
+   "rule": null,
+   "sha256": "9f00cdc082745da187bef2a770c4957430a224bebecb88668fcf061f0818b03c"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Lifedrinker": {
    "edition": "35",
    "fields_sha256": "807385a85c0aaa16e2e47c91fe5215c789b21fc462aacb5f7e7193a8a87c6a78",
@@ -5309,6 +5624,46 @@
    "rule": null,
    "sha256": "58352552f140be7829f6351e263467dda98ff4e2c86c6cb108cc09ebc7a809a9"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Monk of the Enabled Hand": {
+   "edition": "35",
+   "fields_sha256": "c9d9ebc06d8ed8799fad8f24b5a6bbb9d681b53cfa3174f8f8fd027365e338f3",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
+   "sha256": "8ca7809dc5cdaf7e3aad990615565b0e8acb21a142fceabcfd6fd32967ac7ce8"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Moon Drover of Cormyr": {
+   "edition": "35",
+   "fields_sha256": "8030bdd138c47a627ddf87e8f4ed567b1c62d6cc1bc6c4aa704e4d6e0d38554c",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 3,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "good"
+   },
+   "sha256": "6100378e8249bf351150431d445cc8dd38d37afe676e14de1b268d381de1413d"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Mourner": {
    "edition": "35",
    "fields_sha256": "ddda0749ce52e2b1105fc8efb7483b16e9853bbfd53901fd39dc8b673b95271a",
@@ -5347,6 +5702,26 @@
    },
    "sha256": "c9e8e8291b3750ebd4196303f5647312072885763b87b2cf4208718c6d5d977b"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightshade": {
+   "edition": "35",
+   "fields_sha256": "a286a3b939adbf2f7a9614c2266e438e105639584ff526be04593d8719a781da",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "poor"
+   },
+   "sha256": "26c48163c034db002ee57aa1ce91412ed8eb278a6dadac89060c59557ce0cfad"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Nightsong Infiltrator": {
    "edition": "35",
    "fields_sha256": "f2f198055da2449b744791a0345f650705573e8812b837d86121505710c9371e",
@@ -5371,6 +5746,26 @@
     "will": "poor"
    },
    "sha256": "43638451e845bfeafe75d69d3be84d33cdd667428e97847b8c50b57a8fd05ba5"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Noble Adventurer of Cormyr": {
+   "edition": "35",
+   "fields_sha256": "c094597d44f0449bfcf55bf41898b992e41ec5390a785cb4526f2ee78abc8947",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 4,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 6,
+    "will": "good"
+   },
+   "sha256": "08859e30205c64b6a1fc66401d810673bab0ea92d85314ae214b5635924a0250"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Occult Slayer": {
    "edition": "35",
@@ -5441,6 +5836,26 @@
    "rule": null,
    "sha256": "210ee98d06f301a0f2374f2b9779bfacdf1db2053de66947354b54daa292dc3f"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Primal Rager": {
+   "edition": "35",
+   "fields_sha256": "d58e21739b2a2e8c8de6beae089a9a5be52729fe1345ca54217c6a1ffd181d3b",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "poor"
+   },
+   "sha256": "cbc8c57fe102a8161aed53b1b70d6c4eb9dd69287986a73f65a677f45fdddc4a"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Psi-Hunter": {
    "edition": "35",
    "fields_sha256": "62c478354af166460b11d9cec7ec1995084da6216c2f9bc35d8ab2120ff401ac",
@@ -5504,12 +5919,52 @@
    },
    "sha256": "18e9fdf99685b6264a5e07b9a026870a37867168b007998c3177b06880c842bc"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ranger Knight of Furyondy": {
+   "edition": "35",
+   "fields_sha256": "790af1bcc2ac364002c3494ad1c9237c098ecfa2679b7ceecd88db50d744de52",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "poor"
+   },
+   "sha256": "5948bd0cdbeacbc2e44332fd490910d3548ceb833c3b243b495ea181349e5f74"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Ranger of the Night's Watch": {
    "edition": "35",
    "fields_sha256": "3e48c4ce1539c6858c4e9af559d6537cfe634caeec56c2831b34b1fa9abc7971",
    "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "f470564ae6d9149810282153f690fae25289abfbe4e8988ed8ef94d78156d038"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Reaper's Child": {
+   "edition": "35",
+   "fields_sha256": "90fe80458a532bfc62524bf7b62db37a624c50009b470520f783579cdcbf7e43",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 4,
+    "will": "good"
+   },
+   "sha256": "994b04cfd886ecc61d5d38ab6978b6b96935ef5e185eff0ad2119924f002f075"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Reaping Mauler": {
    "edition": "35",
@@ -5525,12 +5980,52 @@
    "rule": null,
    "sha256": "f64c73c37a8053bbab292985204f009ee3d2804c6b2b93ecd0901663ac97f638"
   },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Royal Scout of Cormyr": {
+   "edition": "35",
+   "fields_sha256": "8b236d26b6c3757479f069540890256b8542ecac2bfa4792272769684f80f3a0",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 5,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "good",
+    "skill_points": 6,
+    "will": "poor"
+   },
+   "sha256": "09224ad06a1557e1acf13044d6ec1a85f08c8b82d4a6cc57075b3bbc3be560f4"
+  },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shaper of Form": {
    "edition": "35",
    "fields_sha256": "ff71147564630d06f0e7c279c8cf5c3bfbfc5624aedc438a8e024cdde348dea6",
    "gap": "source: level table unreadable in the recovered text (fewer than three rows with base attack and three saves)",
    "rule": null,
    "sha256": "9238418352ad6fe8e1d3116d990a7b6de9e1559315b1a3fe4db9eda26f8377e7"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shark Cultist": {
+   "edition": "35",
+   "fields_sha256": "aae215555e8d257cd5b9ee241cf922bfb9a22470c35c8130e1ef05e2977ceda7",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "good",
+    "fort": "poor",
+    "hit_die": 8,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 4,
+    "will": "good"
+   },
+   "sha256": "2f8d9dc28afb29e6c4b668e92c5cea7da69f77db4760e9c615b7c4745eb34cf5"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shen (Crane)": {
    "edition": "35",
@@ -5580,6 +6075,26 @@
    "gap": "source: recovered text has no heading for this class (text of another entry)",
    "rule": null,
    "sha256": "b040cd038790c25c692339acc22dc50a38d7e6736f8e5085aa5ef1e295a92fad"
+  },
+  "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shining Blade of Heironeous": {
+   "edition": "35",
+   "fields_sha256": "6740665417c12075adfd47003bb2eb9ded8c9bfce0d0e537127e8b9cb98541a3",
+   "kind": "class_progression",
+   "rule": {
+    "bab": "avg",
+    "fort": "good",
+    "hit_die": 10,
+    "levels": 10,
+    "omitted": [
+     "class features by level",
+     "spellcasting or manifesting advancement",
+     "entry requirements"
+    ],
+    "ref": "poor",
+    "skill_points": 2,
+    "will": "good"
+   },
+   "sha256": "a5ab346444cde4c670444ce093433ed6e3532952214439d9690737bd2cc6a2de"
   },
   "prestige_class|Dragon Magazine Prestige Class Compendium (Issues 274-353)|Shoal Servant": {
    "edition": "35",

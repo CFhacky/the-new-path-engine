@@ -324,8 +324,28 @@ def weapon_range(name, ranges):
     for k in sorted(ranges, key=len, reverse=True):
         if base == k or base.endswith(" " + k):
             increment, thrown = ranges[k]
+            if increment == STATED:
+                return thrown, None
             return increment * (5 if thrown else 10), increment
     return None
+
+
+STATED = "stated"
+STATED_RANGE = re.compile(
+    r"(?m)^([A-Z][A-Za-z' ]{2,30}?) \((?:Ex|Su|Sp)\):?([^\n]*(?:\n(?![A-Z][A-Za-z' ]{2,30} "
+    r"\((?:Ex|Su|Sp)\))[^\n]*){0,3})")
+
+
+def stated_ranges(text):
+    """{attack name: (STATED, feet)} for a ranged natural attack whose ability
+    paragraph states its range ("Light Ray (Ex): A lantern archon's light rays
+    have a range of 30 feet.")."""
+    out = {}
+    for m in STATED_RANGE.finditer(text):
+        r = re.search(r"\branges? of (\d+) (?:feet|ft\.?)", _flat(m[2]))
+        if r:
+            out[singular(m[1].strip().lower())] = (STATED, int(r[1]))
+    return out
 
 
 def profile(item, damage_text, omitted, ranges=None):
@@ -349,7 +369,8 @@ def profile(item, damage_text, omitted, ranges=None):
     base = singular(label)
     if reach is not None:
         effect.update(ranged=True, max_range=reach[0])
-        note = f"{label}: range increment {reach[1]} ft. penalties are not modelled"
+        note = (f"{label}: range increment {reach[1]} ft. penalties are not modelled"
+                if reach[1] else f"{label}: range {reach[0]} ft. as its ability text states")
         if note not in omitted:
             omitted.append(note)
     elif base in NATURAL or base.split()[-1:] and base.split()[-1] in NATURAL:
@@ -572,6 +593,9 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
     if not text or not text.strip():
         raise Unsupported("source: no full text")
     text = normalise(text)
+    stated = stated_ranges(text)
+    if stated:
+        ranges = dict(ranges or {}, **stated)
     kind = layout(text)
     if kind == "5e":
         if dnd5e is None:
@@ -675,10 +699,16 @@ def _parse(text, name, dnd5e, ranges, fix_ocr):
         sr_m = re.search(r"\bSR\s+(\d+)", defence)
         dr_m = re.findall(r"\bDR\s+" + DR_VALUE, defence)
         ranged_text = _flat(f.get("Ranged") or "")
-    ac_m = re.match(r"(\d+)\b.*?touch\s+(\d+).*?flat-?\s?footed\s+(\d+)", ac_text, re.I)
+    # Touch AC can be negative (Colossal, Dex 4 animated object: "touch -1"),
+    # which the engine cannot hold yet: such a block is a named gap.
+    ac_m = re.match(r"(\d+)\b.*?touch\s+([-–—]?\d+).*?flat-?\s?footed\s+(\d+)",
+                    ac_text, re.I)
     if not ac_m:
         raise Unsupported("source: armor class not in stat-block form")
-    ac, touch = int(ac_m[1]), int(ac_m[2])
+    ac, touch = int(ac_m[1]), int(re.sub("[–—]", "-", ac_m[2]))
+    if touch < 0:
+        # The engine's sheet validation takes AC totals from 0 up.
+        raise Unsupported("needs primitive: negative touch AC")
     parts = re.search(r"^\d+\s*\(([^)]*)\)", ac_text)
     if parts:
         comps = [c.strip() for c in parts[1].split(",") if c.strip()]

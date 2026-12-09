@@ -45,7 +45,7 @@ class Table(unittest.TestCase):
     def test_counts(self):
         counts, _ = c.summary()
         rows = {f: counts[f]["rows"] for f in counts}
-        self.assertEqual(rows, {"ad2e_monster": 96, "prestige_class": 114,
+        self.assertEqual(rows, {"ad2e_monster": 96, "prestige_class": 137,
                                 "terms_and_affixes": 143, "teatd_realm": 55,
                                 "whfb_wargame": 73, "wh40k_wargame": 18})
         done = {f: counts[f]["converted"] for f in counts}
@@ -53,7 +53,7 @@ class Table(unittest.TestCase):
         self.assertGreaterEqual(done["whfb_wargame"], 55)
         self.assertGreaterEqual(done["wh40k_wargame"], 7)
         self.assertGreaterEqual(done["terms_and_affixes"], 7)
-        self.assertGreaterEqual(done["prestige_class"], 8)
+        self.assertGreaterEqual(done["prestige_class"], 40)
         self.assertEqual(done.get("teatd_realm", 0), 0)
 
     def test_table_holds_engine_values_and_receipts_only(self):
@@ -84,6 +84,7 @@ class Table(unittest.TestCase):
     @unittest.skipUnless(HAVE_EXPORT, NO_EXPORT)
     def test_committed_table_is_the_converter_output(self):
         rows, _ = c.recovered_rows(EXPORT)
+        rows += c.texted_rows(EXPORT)
         names = c.context(EXPORT)
         table = c.table_cache()
         from importers import _source_repair
@@ -150,6 +151,36 @@ class Parsers(unittest.TestCase):
             c.adnd2_overlay(dict(base, thac0="16", hit_dice="4", no_of_attacks="Special"))
         with self.assertRaisesRegex(c.Unsupported, "THAC0 not a fixed value"):
             c.adnd2_overlay(dict(base, thac0="Varies (16)", hit_dice="4"))
+
+    def test_prestige_markdown_table(self):
+        text = ("Made-up prose.\nSkill Points at Each Additional Level: 4 + Int modifier.\n"
+                "| Level | Base Attack Bonus | Fort. Save | Ref. Save | Will Save | Special |\n"
+                "|---:|---:|---:|---:|---:|---|\n"
+                "| 1st | +0 | +2 | +0 | +2 | Invented feature |\n"
+                "| 2nd | +1 | +3 | +0 | +3 | |\n"
+                "| 3rd | +2 | +3 | +1 | +3 | |\n"
+                "| 4th | +3 | +4 | +1 | +4 | |\n\nMore prose.\n")
+        f = {"hit_die": "d8"}
+        rule = c.markdown_progression("Invented Class", f, text)
+        self.assertEqual({k: rule[k] for k in ("hit_die", "bab", "fort", "ref", "will",
+                                                "skill_points", "levels")},
+                         dict(hit_die=8, bab="avg", fort="good", ref="poor", will="good",
+                              skill_points=4, levels=4))
+        c.validate_progression(rule)
+        with self.assertRaisesRegex(c.Unsupported, "nonstandard"):
+            c.markdown_progression("Invented Class", f,
+                                   text.replace("| 3rd | +2 | +3 |", "| 3rd | +2 | +2 |"))
+        with self.assertRaisesRegex(c.Unsupported, "run 1, 2, 3"):
+            c.markdown_progression("Invented Class", f, text.replace("| 2nd |", "| 5th |"))
+        with self.assertRaisesRegex(c.Unsupported, "no level table"):
+            c.markdown_progression("Invented Class", f, "No table here.")
+        with self.assertRaisesRegex(c.Unsupported, "base class"):
+            c.markdown_progression("Invented Class", {"hit_die": "d12 (a) / d8 (b)"}, text)
+        # A texted compendium row's chassis is in the table.
+        dragon = ("prestige_class",
+                  "Dragon Magazine Prestige Class Compendium (Issues 274-353)")
+        self.assertEqual(c.progression(*dragon, "Bloodsister", 3),
+                         dict(hit_die=10, skill_points=2, bab=3, fort=1, ref=3, will=1))
 
     def test_prestige_level_table(self):
         text = ("Invented heading line\nWARDEN OF NOWHERE\nClass Base Fort Ref Will\n"
