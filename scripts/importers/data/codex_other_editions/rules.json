@@ -3095,6 +3095,49 @@
    "arrow hold"
   ]
  },
+ "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Scimitar of the Arcanaweave": {
+  "sha256": "1c00e47d19212b06931b120594a3c1086177a3fb57d15b78c35fdd06b727f5a8",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "2d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "riders": [
+      {
+       "kind": "necrotic",
+       "value": "2d6"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 2
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 2
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic scimitar: the wielder's attack and damage bonus plus 2; 2d4 slashing and 2d6 necrotic on a hit",
+  "base": "Scimitar",
+  "omitted": [
+   "the bonus-action melee attack after the Attack action (1d4 slashing and 1d6 necrotic)",
+   "1d6 added to a skill check, once until dusk",
+   "sentience: a living spell that disagrees leaves it a +1 scimitar"
+  ]
+ },
  "dnd5e_item|Drizzt's Travelogue of Everything (5e, 3pp)|Seryl the Laughing Bow": {
   "sha256": "7414e7c165c99d4ad8bb2f91feaa02e7524cead57a3e6db852658c7c0be58917",
   "rule": {
@@ -3255,6 +3298,86 @@
   "activation": "passive",
   "scope": "while worn, for the encounter",
   "omitted": []
+ },
+ "dnd5e_item|Mordenkainen's Tome of Marvelous Magic (5e, 3pp)|Screaming Lantern": {
+  "sha256": "052721af3c204c74a1302bef79443eefb2f453c687b715281712c9910e66fe41",
+  "rule": {
+   "time": "swift",
+   "cost": {
+    "Screaming Lantern": 1
+   },
+   "effects": [
+    {
+     "op": "area",
+     "target": "other",
+     "center": "self",
+     "radius": 20,
+     "rounds": 600,
+     "pulse": "occupant",
+     "effects": [
+      {
+       "op": "energy",
+       "value": 1,
+       "kind": "sonic",
+       "target": "other"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [],
+  "activation": "item",
+  "pools": {
+   "Screaming Lantern": {
+    "max": 1,
+    "reset": "encounter"
+   }
+  },
+  "scope": "20-ft. area around the holder: 1 thunder (sonic) to each enemy that starts its turn inside while the lantern screams",
+  "omitted": [
+   "the area stays where the shutters were opened (the lantern does not carry it)",
+   "creatures that cannot hear are unaffected; the holder and allies inside also take it (engine areas strike enemies)",
+   "opening the shutters is an object interaction (the rule spends a swift action, once per fight)",
+   "the scream lasts until the shutters close (the rule: 600 rounds)"
+  ]
+ },
+ "dnd5e_item|Tasha's Cauldron of Everything (5e)|BABA YAGA'S MORTAR AND PESTLE": {
+  "sha256": "377500c7b339933e41caeb11e2341cc09665d4ade1a7effd2408daa889d7f8bb",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d6",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "one_hand"
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 3
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 3
+   }
+  ],
+  "activation": "attack",
+  "scope": "the pestle extended as a magic quarterstaff: the wielder's attack and damage bonus plus 3",
+  "base": "Quarterstaff",
+  "omitted": [
+   "up to 3 of the pestle's 12 charges on a melee hit for 1d8 force each",
+   "versatile two-handed damage (1d8)",
+   "random artifact properties (Dungeon Master's Guide tables)",
+   "the mortar's grinding, material, tool and travel properties"
+  ]
  },
  "dnd5e_item|Tasha's Cauldron of Everything (5e)|DEVOTEE'S CENSER": {
   "sha256": "6f62546db1426884173b73346dea3fa1cc2e26f1be3a21019beca400a172e616",
