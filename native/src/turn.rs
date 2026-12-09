@@ -1060,7 +1060,7 @@ const NONCOMBAT_RECORD_KEYS: &[&str] = &[
 ];
 const NONCOMBAT_CATEGORIES: &[&str] = &[
     "utility", "divination", "information", "social", "knowledge", "technical", "test_modifier",
-    "sensory", "movement", "proficiency", "background", "descriptive", "item",
+    "sensory", "movement", "proficiency", "background", "descriptive", "item", "table_resolved",
 ];
 const NONCOMBAT_TIMING: &[&str] = &[
     "casting_time", "range", "area", "target", "effect", "duration", "saving_throw",

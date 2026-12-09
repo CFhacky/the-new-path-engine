@@ -41,8 +41,8 @@ of 8 December 2026 (13:33).
 | dnd5e_creature | 517 | 19 (dnd5e.py, SRD 5.1) | 471 (19 + 452) | 46 |
 | dnd5e_item | 575 | 0 | 134 | 441 |
 | dnd5e_spell | 102 | 0 | 21 | 81 |
-| ad2e_psionic | 150 | 0 | 5 | 145 |
-| ad2e_spell | 72 | 0 | 3 | 69 |
+| ad2e_psionic | 150 | 0 | 6 | 144 |
+| ad2e_spell | 72 | 0 | 5 | 67 |
 | dnd4e_creature | 64 (registry only) | 0 | 0 | 64 |
 
 The 4e rows have no rules text in the Codex (index only); each is recorded
@@ -199,14 +199,55 @@ Molecular Manipulation), damage only to mindless undead and objects
 spells stay blocked on a spirit scaled by spell level; the boons and wreaths
 on weapon riders and damage auras.
 
+## Corpus-translator batch 6 (9 December 2026)
+
+The next 120 rows in rank order (the AD&D 2e spells held for a combat re-check
+and the Complete Psionics Handbook powers already blocked), each re-read in
+full: **3 converted, 36 non-combat, 81 blocked** with a precise gap.
+
+Converted. Acid Bolt (FOR2) compiles its direct hit: a ranged attack roll
+against one creature within 200 yards for 4d4 acid; the 2d4 splash in the
+20-foot danger zone and the later-round damage (the row's text breaks off
+there) are omitted. Spellsong (FOR2) compiles its healing form, 1d4+1 hit
+points to the caster. Combat Mind is an `initial` initiative modifier of +1
+(the 2e "-1 bonus" on a low-rolls-first die): initial effects cannot spend
+PSPs or roll a check, so the rule stands for the power already maintained
+when initiative is rolled, and the sheet pays the 5 PSPs and makes the power
+check before the fight. The bonus for the psionicist's whole side is omitted.
+
+Non-combat (36). Of the 2e spells held for a combat re-check: movement and
+climbing (Air Tread, Cling, Spider Climb, Improved Spider Climb, Passweb,
+Spider Leap, Stone Walk, Skyhook), concealment and disguise (Conceal Item,
+Masque Mask), divination and messages (Corpse Whisper, Eyes of the Undead,
+Mindtouch, Spidereyes), Construction, Continual Faerie Fire (paints light on
+an object or area), Soul Freedom (an alignment change) and Zone of Deception.
+Telepathic powers whose effect is information or communication only (ESP,
+Identity Penetration, Incarnation Awareness, Mindlink, Probe, Post-Hypnotic
+Suggestion, Daydream, False Sensory Input, Telempathic Projection, Psychic
+Drain on sleeping hosts) no longer wait on the psionic-combat primitive.
+
+Blocked. New gaps name what the rows need: protection against teleportation
+(Time/Space Anchor), morale and flight (Call of Despair, Song of Battle),
+contingent healing at 6 hit points (Cloak of Gaer), immunity to
+mind-affecting effects, conditions, entanglement or poison (Cloak of
+Insanity, Feign Undead, Immunity to Adherence, Venom Immunity), poison- and
+charm-only save bonuses (Immunity to Spider Venom, Deceive Prying), forced
+movement (Repulsion), compelled attacks on allies (Discord), turning undead
+(Living Ward, Revenance), a gaze aura (Nymph's Aura), slowing and Strength
+loss in an area (Web of Shadows), the 2e save vs. paralyzation (Ultrablast).
+Two rows whose heading the extraction lost (their text is Spellweb and
+Zin-carla, split across columns) stay blocked as damaged sources: the row
+name cannot be repaired from the converter. The remaining psionic and
+Menzoberranzan/FOR2 rows keep their earlier gaps after re-reading.
+
 ## Top gaps
 
 `python scripts/importers/codex_other_editions.py --gaps` lists all of them.
 
 | Rows | Reason |
 |---:|---|
-| 282 | source: no combat effect |
-| 39 | needs primitive: 2e psionic combat (contact, attack and defense modes) |
+| 266 | source: no combat effect |
+| 28 | needs primitive: 2e psionic combat (contact, attack and defense modes) |
 | 27 | needs primitive: attack damage type necrotic |
 | 26 | needs primitive: advantage or disadvantage |
 | 25 | needs primitive: casting a spell from an item |
@@ -214,9 +255,9 @@ on weapon riders and damage auras.
 | 15 | needs primitive: halving damage resistance |
 | 13 | source: ability scores not in the row |
 | 9 | needs primitive: summoned ally scaled by spell level |
+| 8 | source: summoned creature's stat block is not in the entry |
 | 8 | needs primitive: frightened condition |
 | 7 | needs primitive: conjured weapon over a duration |
-| 7 | source: summoned creature's stat block is not in the entry |
 
 Converted creatures still list what their cards leave out (special
 abilities, legendary actions, reactions, halving resistances); a "Recharge

@@ -3091,6 +3091,38 @@
    "psychokinesis"
   ]
  },
+ "power|Complete Psionic|Telekinetic Buffer": {
+  "omits": [
+   "creatures of Large or smaller size moving through the field are slowed to half speed",
+   "the buffer radius (0 to 15 ft.)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 9
+   },
+   "effects": [
+    {
+     "group": "telekinetic_buffer.ac",
+     "op": "mod",
+     "stat": "ac",
+     "turns": "{level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "536fcd5313101d06fa4c290eb0f86a874796ce2f30e8458a4ba64a5a920ce371",
+  "spell_level": 5,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
  "power|Complete Psionic|Touch Of Health": {
   "omits": [
    "damage to undead"
@@ -4018,6 +4050,37 @@
    "psychometabolism"
   ]
  },
+ "power|Expanded Psionics Handbook|Inertial Barrier": {
+  "omits": [
+   "half damage from falls"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "group": "inertial_barrier.dr",
+     "op": "mod",
+     "stat": "dr",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 5
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "2f5e818624101590a3f6812fb419de62b485ab4eeb297c5d18265c5795182277",
+  "spell_level": 4,
+  "tags": [
+   "psychokinesis"
+  ]
+ },
  "power|Expanded Psionics Handbook|Inflict Pain": {
   "omits": [
    "skill and ability check penalties"
@@ -4102,6 +4165,45 @@
   "tags": [
    "telepathy",
    "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Metaphysical Claw": {
+  "omits": [
+   "needs a claw or bite attack: the +1 applies to every attack the fighter makes (the text: one natural weapon)"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "metaphysical_claw.accuracy",
+     "op": "mod",
+     "stat": "accuracy",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 1
+    },
+    {
+     "group": "metaphysical_claw.bonus",
+     "op": "mod",
+     "stat": "bonus",
+     "turns": "{10*level}",
+     "until": "start",
+     "value": 1
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "f932a47297dfb2ffab6cb3a3b95c6cba8abdac346eec323b905d644ad357f8f7",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
   ]
  },
  "power|Expanded Psionics Handbook|Metaphysical Weapon": {
@@ -4236,6 +4338,86 @@
   "tags": [
    "telepathy",
    "mind_affecting"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Steadfast Perception": {
+  "omits": [
+   "immunity to figments and glamers (such as invisibility)",
+   "a new saving throw against false sensory input"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 7
+   },
+   "effects": [
+    {
+     "group": "steadfast.spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 6
+    },
+    {
+     "group": "steadfast.search",
+     "op": "mod",
+     "stat": "skill.search",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 6
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "9209f87f570a9fae39fa7764b3bb8343cd636cd6682b233ce013ab11e58050ff",
+  "spell_level": 4,
+  "tags": [
+   "clairsentience"
+  ]
+ },
+ "power|Expanded Psionics Handbook|Synesthete": {
+  "omits": [
+   "sense chosen: feeling light (the +4 Listen mode and the swift-action shift between senses)",
+   "sight while blinded, and immunity to gaze attacks"
+  ],
+  "params": [
+   "level"
+  ],
+  "rule": {
+   "cost": {
+    "pp": 1
+   },
+   "effects": [
+    {
+     "group": "synesthete.spot",
+     "op": "mod",
+     "stat": "skill.spot",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 4
+    },
+    {
+     "group": "synesthete.search",
+     "op": "mod",
+     "stat": "skill.search",
+     "turns": "{100*level}",
+     "until": "start",
+     "value": 4
+    }
+   ],
+   "manual": true,
+   "provokes": "cast a spell (1 action casting time)",
+   "time": "main"
+  },
+  "sha256": "a5f8800847c960e5f9c1c1724fcdac0b823ca5d975945654fbbe90e825a9122a",
+  "spell_level": 1,
+  "tags": [
+   "psychometabolism"
   ]
  },
  "power|Expanded Psionics Handbook|Telekinetic Maneuver": {
