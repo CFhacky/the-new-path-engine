@@ -49,8 +49,9 @@ recorded events, NPC roles, character knowledge boundary, trigger dispositions,
 deferred records, storage routes, skill instructions and content hashes.
 
 Eligibility in a lane is not authority to execute. A held Mode A continuation
-does not rerun Phase 0 or settle an overdue event. Later-session results and
-other lanes stay context only. Existing recorded firings remain recorded.
+does not rerun Phase 0 or settle an overdue event. Results from other checkpoints
+remain context only unless the current lane authority explicitly authorizes a
+carryover. Existing recorded firings remain recorded.
 An NPC knows what the source establishes they witnessed or received; the GM
 reading a page does not deliver its information to the character.
 
