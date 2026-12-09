@@ -66,8 +66,12 @@ def base_text(name):
     return field_spells.records()[base.casefold()]["text"]
 
 
-def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None):
-    """Require explicit cast parameters and payment. Never infer spell ownership."""
+def compile_spell(name, level, *, spell_level, concentration, cost, attack=None, dc=None,
+                  count=None):
+    """Require explicit cast parameters and payment. Never infer spell ownership.
+
+    ``count`` picks a summoning spell's lower-level option by its dice
+    ("1d3" or "1d4+1"), which the spell's own SRD text must offer."""
     digest = evidence(name)
     if name in CURES:
         evidence("Cure Light Wounds")
@@ -85,6 +89,8 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         raise ValueError("explicit positive casting cost required")
     if dc is not None and name not in CONES:
         raise ValueError("this spell does not accept a save DC")
+    if count is not None and name not in BASES:
+        raise ValueError("this spell has no lower-level summoning option")
     rule = dict(
         time="main",
         manual=True,
@@ -137,9 +143,18 @@ def compile_spell(name, level, *, spell_level, concentration, cost, attack=None,
         scope = "one creature the encounter declares from the spell's list"
         if name in BASES:
             # "one creature from the Nth-level list, 1d3 creatures ... or
-            # 1d4+1 creatures ...": the engine summons one declared creature.
-            scope = ("one creature the encounter declares from the spell's own-level list"
-                     " (the 1d3 and 1d4+1 lower-level options are not modelled)")
+            # 1d4+1 creatures ...": each option is its own rule; ``count``
+            # takes a lower-level one (SUMMON_COUNT).
+            options = re.findall(r"\b(1d3|1d4\+1) (?:\w+-level )?creatures\b",
+                                 field_spells.records()[name.casefold()]["text"])
+            if count is None:
+                scope = "one creature the encounter declares from the spell's own-level list"
+            elif count in options:
+                effect["count"] = count
+                scope = (f"{count} creatures of one kind the encounter declares"
+                         " from a lower-level list")
+            else:
+                raise ValueError(f"{name} offers no {count} option")
     elif name in VOLLEYS:
         if attack is not None:
             raise ValueError("Magic Missile does not use an attack bonus")

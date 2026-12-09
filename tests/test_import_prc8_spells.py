@@ -95,7 +95,9 @@ class Extraction(unittest.TestCase):
             if item["status"] == "unsupported":
                 self.assertTrue(item["tag"], item["name"])
         tags = Counter(i["tag"] for i in results if i["status"] == "unsupported")
-        self.assertIn("needs primitive: persistent area of effect", tags)
+        # Areas of effect convert, or name what their scripts need.
+        self.assertNotIn("needs primitive: persistent area of effect", tags)
+        self.assertIn("needs primitive: wall (persistent area of effect)", tags)
 
     def test_converted_rules_validate(self):
         from abilities import validate_effect

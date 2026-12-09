@@ -23,7 +23,7 @@ The receipts list what a converted profile leaves to the engine: the d100 test, 
 | Family | Recovered rows | Converted | Gap |
 |---|---:|---:|---:|
 | wfrp_gear | 104 | 54 | 50 |
-| wfrp_mutation | 505 | 31 | 474 |
+| wfrp_mutation | 505 | 33 | 472 |
 | wh40krp_armour | 140 | 112 | 28 |
 | wh40krp_forcefield | 13 | 0 | 13 |
 | wh40krp_gear | 587 | 0 | 587 |
@@ -60,14 +60,14 @@ The receipts list what a converted profile leaves to the engine: the d100 test, 
 | 27 | needs primitive: percentile hit negation (Protection Rating) with overload roll | 13 | Astartes Combat Shield; Astartes Storm Shield; Iron Halo |
 | 28 | needs primitive: stun on hit (Shocking) | 13 | Shock Maul; Officer s Cutlass; Shock Glove |
 | 29 | needs primitive: critical value modifier (Precise) | 12 | Fangs; Fangs; Piercing Tongue |
-| 30 | needs primitive: granted companion, steed, item or death effect | 12 | Chaos Spawn; Multiplication; Multiplication |
-| 31 | needs primitive: stun on hit (Concussive) | 11 | Krak Grenade; Hunting Lance; Cruciform of the Crusade |
-| 32 | needs converter: characteristic halved, averaged or set to a value | 10 | Cyclops; Cyclops; Puny |
-| 33 | needs converter: natural weapon or limb rule beyond a plain attack | 10 | Burning Body; Burning Body; Prehensile Tail |
-| 34 | needs converter: repeat-gain table for a natural attack | 10 | Horns; Horns; Horns |
-| 35 | needs primitive: Insanity, Corruption or Fear | 10 | Amasec; De-Tox; Frenzon |
-| 36 | needs primitive: WFRP skill grant | 10 | Extra Mouth; Extra Mouth; Extra Mouth |
-| 37 | needs primitive: damage that ignores Armour Points | 10 | Acid Excretion; Acid Excretion; Brightly Patterned Skin |
+| 30 | needs primitive: damage that ignores Armour Points | 12 | Acid Excretion; Acid Excretion; Breathe Fire |
+| 31 | needs primitive: granted companion, steed, item or death effect | 12 | Chaos Spawn; Multiplication; Multiplication |
+| 32 | needs primitive: stun on hit (Concussive) | 11 | Krak Grenade; Hunting Lance; Cruciform of the Crusade |
+| 33 | needs converter: characteristic halved, averaged or set to a value | 10 | Cyclops; Cyclops; Puny |
+| 34 | needs converter: natural weapon or limb rule beyond a plain attack | 10 | Burning Body; Burning Body; Prehensile Tail |
+| 35 | needs converter: repeat-gain table for a natural attack | 10 | Horns; Horns; Horns |
+| 36 | needs primitive: Insanity, Corruption or Fear | 10 | Amasec; De-Tox; Frenzon |
+| 37 | needs primitive: WFRP skill grant | 10 | Extra Mouth; Extra Mouth; Extra Mouth |
 | 38 | needs primitive: hit locations | 10 | Enormous Head; Enormous Head; Limb Transference |
 | 39 | needs primitive: toxin | 10 | Re-Breather; Rebreather; Shipboard Emergency Kit |
 | 40 | source: rule given in another chapter or book | 10 | Chaos Spawn; Daemon Weapon; Daemonic Name |
@@ -90,39 +90,38 @@ The receipts list what a converted profile leaves to the engine: the d100 test, 
 | 57 | needs converter: characteristic change not a stated amount | 4 | Growth; Growth; Growth |
 | 58 | needs converter: natural ranged attack | 4 | Invisibility; Invisibility; Quadruped/Biped |
 | 59 | needs converter: weapon with both melee and thrown profiles | 4 | Spear; Knife; Hesht |
-| 60 | needs primitive: attack recharge after a random number of rounds | 4 | Breathe Fire; Breathe Fire; Spit Acid |
-| 61 | needs primitive: crewed war machine | 4 | Bellybow; Bolt Thrower; Oxybeles |
-| 62 | needs primitive: degrees-of-success riders (Razor Sharp doubles Pen) | 4 | Eviscerator; Flensing Blade; Chain Glaive |
-| 63 | needs primitive: two hits per success (Twin-Linked) | 4 | Reaper Autocannon; Combi-Bolter; Legion Combi- bolter |
-| 64 | needs converter: Armour Points cell not one number | 3 | Astartes Power Armour; Primitive Armour; Volcanis Shroud |
-| 65 | needs primitive: bonus damage against daemons (Sanctified) | 3 | Purgatus Crossbow; Hellax Infernus; Malleus Psycannon |
-| 66 | needs primitive: d100 Parry test modifier (Defensive) | 3 | Sword; Quarterstaff; Shield |
-| 67 | needs primitive: fire every other round (Recharge) | 3 | Plasma Pistol; Plasma Gun; Foul Sceptre |
-| 68 | needs primitive: off-hand Parry (Balanced) | 3 | Buckler; Main Gauche; Sword-breaker |
-| 69 | needs primitive: percentile hit negation (force field) | 3 | Sandbags; Immateria Ward; Crown of Prospero |
-| 70 | needs primitive: psychic channelling (Force) | 3 | Force Staff; Staff of Change; Force Dagger |
-| 71 | needs primitive: vehicle-mounted weapon | 3 | Astartes Chainfist; Hellstrike Missiles; Hunter-Killer Missile |
-| 72 | needs converter: damage depends on grip (one or two hands) | 2 | White Wolf Hammer; Orc Choppa |
-| 73 | needs primitive: WFRP critical value modifier | 2 | Long Neck; Long Neck |
-| 74 | needs primitive: WFRP damage effect | 2 | Blood Substitution; Blood Substitution |
-| 75 | needs primitive: WFRP initiative modifier | 2 | Eyestalks; Eyestalks |
-| 76 | needs primitive: extra damage on Righteous Fury (Volatile) | 2 | Astartes Plasma Gun (Ragefire); Astartes Plasma Pistol |
-| 77 | needs primitive: machine disruption field (Haywire) | 2 | Static Repeater; Haywire Rifle |
-| 78 | needs primitive: minimum damage die (Proven) | 2 | Hell Hammer Lascannon; Cavalry Spear |
-| 79 | source: Armour Points 0 (utility item) | 2 | Great Wolf Pelt; Salamanders’ Mantle |
-| 80 | source: armour carries a further rule in its notes | 2 | Obsidian Armour; Mantle of Hate |
-| 81 | source: no Armour Points value | 2 | Advanced Helmet Systems; Masking Screen |
-| 82 | source: quality cell holds other columns (OCR) | 2 | Shotcannon; Ryza-pattern Plasma Gun |
-| 83 | needs converter: qualities depend on grip (one or two hands) | 1 | Claymore |
-| 84 | needs primitive: Impact only in the first round (Tiring) | 1 | Morning Star |
-| 85 | needs primitive: alternate fire mode (Maximal) | 1 | Plasma Pistol |
-| 86 | needs primitive: area weapon (Shrapnel) | 1 | Blunderbuss |
-| 87 | needs primitive: bonus damage against daemons (Holy) | 1 | Daemon Pike |
-| 88 | needs primitive: ignore mundane armour (Warp Weapon) | 1 | Fang Dagger |
-| 89 | needs primitive: living weapon (Living Weapon) | 1 | Snappa Gun |
-| 90 | needs primitive: smoke cloud (Smoke) | 1 | Blind Grenade |
-| 91 | needs primitive: variable damage multiplier (Unstable) | 1 | Morgauth Burn Caster |
-| 92 | source: granted mutation not in the export | 1 | Neiglish Rot |
+| 60 | needs primitive: crewed war machine | 4 | Bellybow; Bolt Thrower; Oxybeles |
+| 61 | needs primitive: degrees-of-success riders (Razor Sharp doubles Pen) | 4 | Eviscerator; Flensing Blade; Chain Glaive |
+| 62 | needs primitive: two hits per success (Twin-Linked) | 4 | Reaper Autocannon; Combi-Bolter; Legion Combi- bolter |
+| 63 | needs converter: Armour Points cell not one number | 3 | Astartes Power Armour; Primitive Armour; Volcanis Shroud |
+| 64 | needs primitive: bonus damage against daemons (Sanctified) | 3 | Purgatus Crossbow; Hellax Infernus; Malleus Psycannon |
+| 65 | needs primitive: d100 Parry test modifier (Defensive) | 3 | Sword; Quarterstaff; Shield |
+| 66 | needs primitive: fire every other round (Recharge) | 3 | Plasma Pistol; Plasma Gun; Foul Sceptre |
+| 67 | needs primitive: off-hand Parry (Balanced) | 3 | Buckler; Main Gauche; Sword-breaker |
+| 68 | needs primitive: percentile hit negation (force field) | 3 | Sandbags; Immateria Ward; Crown of Prospero |
+| 69 | needs primitive: psychic channelling (Force) | 3 | Force Staff; Staff of Change; Force Dagger |
+| 70 | needs primitive: vehicle-mounted weapon | 3 | Astartes Chainfist; Hellstrike Missiles; Hunter-Killer Missile |
+| 71 | needs converter: damage depends on grip (one or two hands) | 2 | White Wolf Hammer; Orc Choppa |
+| 72 | needs primitive: WFRP critical value modifier | 2 | Long Neck; Long Neck |
+| 73 | needs primitive: WFRP damage effect | 2 | Blood Substitution; Blood Substitution |
+| 74 | needs primitive: WFRP initiative modifier | 2 | Eyestalks; Eyestalks |
+| 75 | needs primitive: extra damage on Righteous Fury (Volatile) | 2 | Astartes Plasma Gun (Ragefire); Astartes Plasma Pistol |
+| 76 | needs primitive: machine disruption field (Haywire) | 2 | Static Repeater; Haywire Rifle |
+| 77 | needs primitive: minimum damage die (Proven) | 2 | Hell Hammer Lascannon; Cavalry Spear |
+| 78 | source: Armour Points 0 (utility item) | 2 | Great Wolf Pelt; Salamanders’ Mantle |
+| 79 | source: armour carries a further rule in its notes | 2 | Obsidian Armour; Mantle of Hate |
+| 80 | source: no Armour Points value | 2 | Advanced Helmet Systems; Masking Screen |
+| 81 | source: quality cell holds other columns (OCR) | 2 | Shotcannon; Ryza-pattern Plasma Gun |
+| 82 | needs converter: qualities depend on grip (one or two hands) | 1 | Claymore |
+| 83 | needs primitive: Impact only in the first round (Tiring) | 1 | Morning Star |
+| 84 | needs primitive: alternate fire mode (Maximal) | 1 | Plasma Pistol |
+| 85 | needs primitive: area weapon (Shrapnel) | 1 | Blunderbuss |
+| 86 | needs primitive: bonus damage against daemons (Holy) | 1 | Daemon Pike |
+| 87 | needs primitive: ignore mundane armour (Warp Weapon) | 1 | Fang Dagger |
+| 88 | needs primitive: living weapon (Living Weapon) | 1 | Snappa Gun |
+| 89 | needs primitive: smoke cloud (Smoke) | 1 | Blind Grenade |
+| 90 | needs primitive: variable damage multiplier (Unstable) | 1 | Morgauth Burn Caster |
+| 91 | source: granted mutation not in the export | 1 | Neiglish Rot |
 <!-- end generated -->
 
 

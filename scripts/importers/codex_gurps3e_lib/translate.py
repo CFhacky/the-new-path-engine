@@ -38,6 +38,26 @@ the caller folds into ``skill``, as with weapon Accuracy.
 
 import re
 
+# Gap tags for rows the engine's d20 modifiers do not cover. The ability-score
+# modifier (abilities.ABILITIES, D35E modDiffs) moves d20 values derived from
+# a card's D&D scores, and the skill modifier names D35E skills
+# (skill_check.SKILL_NAMES); GURPS attributes and skills derive other values
+# (thrust and swing damage, hit points, Basic Speed, skill levels), native
+# checks read no modifier, and no GURPS-to-d20 attribute or skill conversion
+# is approved (migration/GM_RULINGS_REQUIRED.md).
+def attribute_gap(names):
+    return ("needs primitive: GURPS attribute modifier (" + names
+            + "; no approved conversion to the d20 ability-score modifier)")
+
+
+SKILL_GAP = ("needs primitive: GURPS skill modifier (the d20 skill modifier names D35E skills; "
+             "GURPS native checks read no modifier)")
+# Area-class spells: the area is bought per hex of radius and lasts GURPS
+# seconds or minutes; the persistent-area primitive ticks once per engine
+# turn, and there is no GURPS second to engine turn mapping.
+AREA_GAP = ("needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine "
+            "turn mapping for its duration)")
+
 SPELLS = {
     # Grimoire (3e). Touch spells: "Caster must touch the subject"; damage
     # per point of energy, cost 1 to 3, no casting time (1 second).
@@ -146,7 +166,8 @@ SPELL_GAPS = {
     "Spit Acid": "needs primitive: multi-second casting (2 seconds)",
     "Breathe Radiation": "needs primitive: radiation dose",
     "Radiation Jet": "needs primitive: radiation dose",
-    "Ball of Lightning": "needs primitive: persistent area of effect",
+    "Ball of Lightning": ("needs primitive: moving area steered by the caster "
+                          "(explodes on contact or command)"),
     "Mud Jet": "needs primitive: knockback",
     "Snow Jet": "needs primitive: knockback",
     "Flaming Armor": "needs primitive: damage aura (backlash on melee hit)",
@@ -168,14 +189,14 @@ SPELL_GAPS = {
     "Sound Jet": "needs primitive: stun on a failed HT roll",
     "Thunderclap": "needs primitive: deafening on a failed HT roll",
     "Missile Shield": "needs primitive: immunity to missiles",
-    "Might": "needs primitive: GURPS attribute modifier (ST)",
-    "Dexterity": "needs primitive: GURPS attribute modifier (DX)",
-    "Vigor": "needs primitive: GURPS attribute modifier (HT)",
+    "Might": attribute_gap("ST"),
+    "Dexterity": attribute_gap("DX"),
+    "Vigor": attribute_gap("HT"),
     "Resist Pain": "needs primitive: stun and shock immunity",
     "Shatter": "source: affects objects only",
     "Curse-Missile": "needs primitive: missile carrying another spell (thrown before the resistance roll)",
     # Recovered-text rows of GURPS Magic (3e) the class/time fallback calls utility.
-    "Wisdom": "needs primitive: GURPS attribute modifier (IQ)",
+    "Wisdom": attribute_gap("IQ"),
     "Alertness": "needs primitive: sense roll modifier",
     "Reverse Missiles": "needs primitive: missile reflection",
     "Winged Knife": "source: damage and energy depend on the thrown weapon",
@@ -331,18 +352,18 @@ ITEM_GAPS = {
     "Bomb-Prodd": "needs primitive: thrown missile with an area burst",
     "Gremlin Gems": "needs primitive: thrown missile with an area burst",
     "Animate Armor": "needs primitive: animated servant (Golem)",
-    "Demon Armor": "needs primitive: GURPS attribute modifier (ST, HT)",
-    "Equestrian Armor": "needs primitive: GURPS attribute modifier (ST, HT, DX)",
+    "Demon Armor": attribute_gap("ST, HT"),
+    "Equestrian Armor": attribute_gap("ST, HT, DX"),
     "Evasive Armor": "needs primitive: DR against one damage type (chainmail vs. impaling)",
-    "Sun King's Armor": "needs primitive: GURPS attribute modifier (ST)",
+    "Sun King's Armor": attribute_gap("ST"),
     "Scabbard": "source: component spells only (PD and DR not stated)",
     "Dragonhide": "source: PD and DR set by the source dragon's age",
     "Elven Silversilk": "needs primitive: DR against one damage type (chainmail vs. impaling)",
-    "Satyr's Feet": "needs primitive: GURPS attribute modifier (DX)",
-    "Brawler's Gauntlets": "needs primitive: GURPS attribute modifier (ST)",
-    "Gawain's Belt": "needs primitive: GURPS attribute modifier (ST, HT)",
-    "Pugilist's Gloves": "needs primitive: skill modifier",
-    "Kickboxer's Shirt": "needs primitive: skill modifier",
+    "Satyr's Feet": attribute_gap("DX"),
+    "Brawler's Gauntlets": attribute_gap("ST"),
+    "Gawain's Belt": attribute_gap("ST, HT"),
+    "Pugilist's Gloves": SKILL_GAP,
+    "Kickboxer's Shirt": SKILL_GAP,
     "Stonefist Bracers": "needs primitive: per-weapon modifier (unarmed damage by ST)",
     "Hotfinger Ring": "needs primitive: per-weapon modifier (unarmed burning damage)",
     "Frenzy": "needs primitive: forced All-Out Attack (no active defense)",
@@ -355,23 +376,23 @@ ITEM_GAPS = {
     "Swashbuckler’s Boots": "needs primitive: per-weapon modifier (kick)",
     "Bowsword": "source: Accuracy and Puissance not quantified",
     "Tortoise Shell": "needs primitive: PD bonus capped at a maximum",
-    "Cruel Cesti": "needs primitive: GURPS attribute modifier (ST)",
-    "Bearclaw Cesti": "needs primitive: GURPS attribute modifier (ST)",
-    "Heddsmann's Axe": "needs primitive: GURPS attribute modifier (DX, ST)",
+    "Cruel Cesti": attribute_gap("ST"),
+    "Bearclaw Cesti": attribute_gap("ST"),
+    "Heddsmann's Axe": attribute_gap("DX, ST"),
     "Magical Masks": "source: three different masks in one entry",
     # Recovered-text rows of Magic Items 2 and 3 (3e): armor and helms whose PD
     # and DR come with more than ARMOR converts.
     "Armor of the Grand Caliph": "needs primitive: energy resistance (fire and heat)",
-    "Nimble Plate": "needs primitive: GURPS attribute modifier (DX)",
+    "Nimble Plate": attribute_gap("DX"),
     "Rainbow Chainmail": "needs primitive: DR against one damage type (chainmail vs. impaling)",
     "Rubber Armor": "needs primitive: attack rebound (swinging attacks turned on the attacker)",
-    "Strombolt’s Armor": "needs primitive: GURPS attribute modifier (ST, HT)",
+    "Strombolt’s Armor": attribute_gap("ST, HT"),
     "Helm of Awareness": "needs primitive: hit-location DR (head)",
     "Helm of Command": "needs primitive: hit-location DR (head)",
     "Helm of Fortitude": "needs primitive: hit-location DR (head)",
     "Medusa Helm": "needs primitive: hit-location DR (head)",
     "Wondrous Waterhelm": "needs primitive: hit-location DR (head)",
-    "Ogre’s Shoulders": "needs primitive: GURPS attribute modifier (ST)",
+    "Ogre’s Shoulders": attribute_gap("ST"),
     "Chainmail Bikini": "source: protection given as chainmail (PD and DR not stated)",
     "Watch Spider": "needs primitive: animated servant (Golem)",
     "Animate Furniture": "needs primitive: animated servant (Golem)",
@@ -393,8 +414,8 @@ ITEM_GAPS = {
     "One-Stroke Axe": "source: damage applies to plants only",
     "Peacemaker’s Staff": "needs primitive: forced Pacifism over an area (Contest of Wills)",
     "Centaur’s Bow": "needs primitive: mounted-combat modifiers",
-    "Swashbuckler’s Cloak": "needs primitive: skill modifier",
-    "Juggling Gloves": "needs primitive: skill modifier",
+    "Swashbuckler’s Cloak": SKILL_GAP,
+    "Juggling Gloves": SKILL_GAP,
 }
 
 
@@ -416,7 +437,7 @@ def spell_gap(name, fields):
     if "resist" in resist:
         return resisted_gap(name, f)
     if "area" in klass or "area" in resist:
-        return "needs primitive: persistent area of effect"
+        return AREA_GAP
     if any(w in time for w in ("minute", "hour")) or (
             "second" in time and not time.startswith("1 ")):
         # Only a plain "<n> <unit>" casting time goes into the tag; any longer
@@ -443,11 +464,11 @@ RESISTED_GAPS = {
     "Reptile Control": CONTROL,
     "Hybrid Control": CONTROL,
     "Plant Control": CONTROL,
-    "Clumsiness": "needs primitive: GURPS attribute modifier (DX)",
-    "Fatigue": "needs primitive: GURPS attribute modifier (ST)",
-    "Foolishness": "needs primitive: GURPS attribute modifier (IQ)",
-    "Frailty": "needs primitive: GURPS attribute modifier (HT)",
-    "Itch": "needs primitive: GURPS attribute modifier (DX)",
+    "Clumsiness": attribute_gap("DX"),
+    "Fatigue": attribute_gap("ST"),
+    "Foolishness": attribute_gap("IQ"),
+    "Frailty": attribute_gap("HT"),
+    "Itch": attribute_gap("DX"),
     "Weaken Will": "needs primitive: Will modifier against spells",
     "Weaken Blood": "needs primitive: bleeding",
     "Rooted Feet": "needs primitive: resistance roll each turn to break free",
@@ -511,7 +532,7 @@ def resisted_gap(name, fields):
             return "needs primitive: resistance by a choice or sum of attributes"
         return "source: resisting attribute not named"
     if "area" in klass or "area" in resist:
-        return "needs primitive: persistent area of effect"
+        return AREA_GAP
     if any(w in time for w in ("minute", "hour")) or (
             "second" in time and not time.startswith("1 ")):
         plain = re.fullmatch(r"(\d+ (?:seconds?|minutes?|hours?))\.?", time)

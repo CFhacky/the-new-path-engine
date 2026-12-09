@@ -249,6 +249,8 @@ def mod_effects(prim, rounds, *, group, target):
     stat = prim["stat"]
     if prim.get("versus"):
         raise Unsupported("needs primitive: modifier against a creature type or alignment")
+    if prim.get("miss_type") is not None:
+        raise Unsupported("needs primitive: miss chance against one attack kind")
     value = prim["value"]
     if stat == "bonus":
         name = value.name if isinstance(value, Sym) else None
@@ -290,6 +292,8 @@ def mod_effects(prim, rounds, *, group, target):
         stats = (stat,)
     if isinstance(value, bool) or not isinstance(value, int):
         raise Unsupported("source: modifier value not resolved", interp._why(value))
+    if stat == "concealment" and not 1 <= value <= 100:
+        raise Unsupported("source: concealment outside 1-100")
     value = abs(value) * prim["sign"]
     if value == 0:
         raise Unsupported("source: zero modifier")

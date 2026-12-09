@@ -276,6 +276,10 @@ def parse(fields, text):
     if body is None:
         return None, ["source: no stat block in the Codex text"]
     rec = {"name": None, "size": fields.get("size"), "type": (fields.get("type") or "").casefold()}
+    if fields.get("alignment"):
+        # The row's structured alignment, as 5e-database writes it ("neutral
+        # evil", "unaligned"); creatures.overlay keeps a single one.
+        rec["alignment"] = fields["alignment"]
     try:
         ac = int(re.match(r"\d+", str(fields["ac"]))[0])
         hp = int(re.match(r"\d+", str(fields["hp"]))[0])

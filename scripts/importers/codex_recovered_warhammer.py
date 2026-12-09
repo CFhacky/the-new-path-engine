@@ -34,7 +34,9 @@ d100 and d20 is applied, because none is ratified):
 * mutations (wfrp_mutation) whose every sentence is a melee natural attack
   with a stated damage (SB+N, or a Damage N hit: 1d10+N) or the Natural
   Weapons talent (a hand weapon, SB: vendor/wfrp2e-foundry/packs/
-  talents.db:108 and weapons.db:18), Armour Points on all locations, a
+  talents.db:108 and weapons.db:18), a natural ranged attack with a stated
+  range and damage (a full action takes the whole turn; a rolled wait between
+  uses is the engine's recharge lock), Armour Points on all locations, a
   rolled or fixed change to a main-profile characteristic (WS, BS, S, T, Ag,
   Int, WP, Fel), a repeat-gain rule for these, or plain description, and that
   carry no Fear points, become a card fragment: the attack is a profile as
@@ -683,11 +685,28 @@ GAME_TERM = re.compile(
     r"minions?|warhounds?|hounds|spawn|slain|dies?|death|NPC)\b", re.I)
 MUT_DAMAGE_LEAD = re.compile(
     r"\b(?:on )?(?:a|an|each) (?:successful )?(?:hit|attack),?(?: you)?(?=\s|$)", re.I)
+# A natural ranged attack: the bearer spits or hurls something at an
+# opponent within a stated number of yards, resolved with Ballistic Skill.
+# The range is that maximum in feet (1 yd = 3 ft, as for weapons); a full
+# action takes the whole turn (WFRP 2e's two half actions), the rule's
+# full_round.
+MUT_RANGED = re.compile(
+    r"\b(?:as an? (full|half) action, )?you (?:can|may) (?:spit|hurl|throw|spray) [^.]*?"
+    r"\bat an opponent up to (\d+) yards(?: \(\d+ squares?\))? away", re.I)
+MUT_BALLISTIC = re.compile(r"\buse Ballistic Skill to resolve the attack", re.I)
+# A rolled wait between uses (NdM rounds): the rolled lock of the engine's
+# recharge ({"rounds": dice}, abilities.validate_recharge, ported from
+# PRC8's breath weapon lock, vendor/prc8/nwn/nwnprc/trunk/include/
+# prc_inc_breath.nss:233-243), rolled on use and lifted that many of the
+# bearer's turns later.
+MUT_WAIT = re.compile(
+    r"\b(?:you )?must wait (\d+d\d+) rounds (?:between uses|before you can [^.]*)", re.I)
 MUT_REFERENCE = re.compile(r"\b(?i:gain) the ([A-Z][\w'-]*(?: [A-Z][\w'-]*)*) mutation\b")
 MUT_QUALITY = re.compile(r"\b([A-Z][a-z]+(?: [A-Z][a-z]+)?) Quality\b")
 # The gap of the sentences the converter does not read, first match first.
 MUT_RESIDUE_GAPS = (
-    (r"\bignores? (?:all )?Armour Points|\bregardless of (?:armour|toughness)",
+    (r"\bignores? (?:all )?Armour Points|\bregardless of (?:armour|toughness)|"
+     r"\bbypass(?:es)? armour",
      "needs primitive: damage that ignores Armour Points"),
     (r"\b(?:once every|wait) \d+d\d+ rounds|\b\d+d\d+ rounds before",
      "needs primitive: attack recharge after a random number of rounds"),
@@ -837,6 +856,7 @@ def parse_mutation(row, _seen=()):
         if re.search(pattern, text):
             raise Unsupported(tag)
     dr, attack, damage, per_gain, residue, changes = 0, False, None, 0, [], []
+    ranged, full_round, recharge, ballistic = None, False, None, False
     for sentence in _sentences(text):
         repeat = MUT_REPEAT.match(sentence)
         if repeat:
@@ -850,6 +870,20 @@ def parse_mutation(row, _seen=()):
         if MUT_ATTACK.search(rest):
             attack = True
             rest = MUT_ATTACK.sub(" ", rest)
+        m = MUT_RANGED.search(rest)
+        if m:
+            if ranged is not None:
+                raise Unsupported("needs converter: mutation states two ranged attacks")
+            attack, ranged = True, int(m[2]) * FEET_PER_YARD
+            full_round = (m[1] or "").casefold() == "full"
+            rest = MUT_RANGED.sub(" ", rest)
+        if MUT_BALLISTIC.search(rest):
+            ballistic = True
+            rest = MUT_BALLISTIC.sub(" ", rest)
+        m = MUT_WAIT.search(rest)
+        if m:
+            recharge = m[1]
+            rest = MUT_WAIT.sub(" ", rest)
         m = MUT_DAMAGE.search(rest)
         if m:
             if damage is not None:
@@ -868,6 +902,10 @@ def parse_mutation(row, _seen=()):
                 raise Unsupported(WFRP_QUALITY[quality], quality)
         raise Unsupported(_first_gap(joined, MUT_RESIDUE_GAPS,
                                      "needs converter: mutation rule sentence not read"))
+    if ballistic and ranged is None:
+        raise Unsupported("needs converter: natural ranged attack")
+    if recharge and damage is None:
+        raise Unsupported("needs converter: attack recharge without a stated attack")
     if natural:
         if damage is not None:
             raise Unsupported("needs converter: Natural Weapons talent with a stated damage")
@@ -885,6 +923,16 @@ def parse_mutation(row, _seen=()):
         raise Unsupported("no combat rule: descriptive or roleplaying effect")
     if damage is not None:
         damage["per_gain"] = per_gain
+        if ranged is not None:
+            if damage["strength_bonus"]:
+                # Ranged weapons add no Strength Bonus (module docstring).
+                raise Unsupported(
+                    "needs converter: natural ranged attack with Strength Bonus damage")
+            damage["range_feet"] = ranged
+        if full_round:
+            damage["full_round"] = True
+        if recharge:
+            damage["recharge"] = recharge
     return dict(dr=dr, attack=damage, characteristics=changes)
 
 
@@ -927,12 +975,20 @@ def _mutation(row, attack, strength_bonus, gains, rolls):
         fragment["dr"] = parsed["dr"]
     if parsed["attack"]:
         a = parsed["attack"]
-        weapon = dict(dice="1d10", bonus=a["bonus"] + a["per_gain"] * (gains - 1), ranged=False,
-                      strength_bonus=a["strength_bonus"])
+        weapon = dict(dice="1d10", bonus=a["bonus"] + a["per_gain"] * (gains - 1),
+                      ranged="range_feet" in a, strength_bonus=a["strength_bonus"])
+        if "range_feet" in a:
+            weapon["range_feet"] = a["range_feet"]
         rule = dict(time="main", effects=[_profile(weapon, attack, strength_bonus)])
+        if a.get("full_round"):
+            rule["full_round"] = True
+        if a.get("recharge"):
+            rule["recharge"] = dict(rounds=a["recharge"])
         _validate(rule)
         fragment["abilities"] = {row["name"]: rule}
         omitted += ["d100 attack test and hit location", "Ulric's Fury (the engine's Fury applies)"]
+        if "range_feet" in a:
+            omitted.append("range-band test modifiers")
         if parsed["attack"] == dict(NATURAL_WEAPON, per_gain=0):
             omitted.append("natural weapons cannot parry or be disarmed (Natural Weapons talent)")
     if applied:
@@ -1030,10 +1086,12 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
 
 def _validate(rule):
     sys.path.insert(0, str(ROOT / "scripts"))
-    from abilities import validate_effect
+    from abilities import validate_effect, validate_recharge
 
     for effect in rule["effects"]:
         validate_effect(effect, {})
+    if "recharge" in rule:
+        validate_recharge(rule)
 
 
 SAMPLE = dict(attack=5, strength_bonus=3)

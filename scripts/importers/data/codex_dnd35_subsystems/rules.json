@@ -467,10 +467,10 @@
      "on_hit": [
       {
        "dc": "{15+str}",
-       "group": "daze.skip",
+       "group": "daze.dazed",
        "op": "mod",
        "save": "fort",
-       "stat": "skip",
+       "stat": "dazed",
        "target": "other",
        "until": "end",
        "value": 1
@@ -2056,11 +2056,11 @@
     {
      "cl": "{level}",
      "dc": "{11+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -2858,11 +2858,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "turns": 2,
      "until": "end",
@@ -2875,56 +2875,6 @@
   },
   "sha256": "52245a34d46869363db0e11bdac2702406026e8934a760a86e6712a466276e9f",
   "spell_level": 2
- },
- "power|Expanded Psionics Handbook|Concealing Amorpha": {
-  "params": [
-   "level"
-  ],
-  "rule": {
-   "cost": {
-    "pp": 3
-   },
-   "effects": [
-    {
-     "group": "amorpha.phase",
-     "op": "mod",
-     "stat": "phase",
-     "turns": "{10*level}",
-     "until": "start",
-     "value": 20
-    }
-   ],
-   "manual": true,
-   "provokes": "cast a spell (1 action casting time)",
-   "time": "main"
-  },
-  "sha256": "cc2753e19e018099b65813484cffd1ce8fb079ec1b7be5acefb198997a3061f8",
-  "spell_level": 2
- },
- "power|Expanded Psionics Handbook|Concealing Amorpha, Greater": {
-  "params": [
-   "level"
-  ],
-  "rule": {
-   "cost": {
-    "pp": 5
-   },
-   "effects": [
-    {
-     "group": "amorpha.phase",
-     "op": "mod",
-     "stat": "phase",
-     "turns": "{level}",
-     "until": "start",
-     "value": 50
-    }
-   ],
-   "manual": true,
-   "provokes": "cast a spell (1 action casting time)",
-   "time": "main"
-  },
-  "sha256": "27ae9c7999a07fc05f55c90353da3468fbb9bf9f28e922bd64ab1613fa1a3a68",
-  "spell_level": 3
  },
  "power|Expanded Psionics Handbook|Crystals": {
   "params": [],
@@ -3131,11 +3081,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -3285,7 +3235,7 @@
  "power|Expanded Psionics Handbook|Entangling Ectoplasm": {
   "omits": [
    "the ranged touch attack",
-   "entangled movement limits"
+   "Medium or smaller targets only"
   ],
   "params": [],
   "rule": {
@@ -3294,22 +3244,10 @@
    },
    "effects": [
     {
-     "group": "entangled.accuracy",
-     "op": "mod",
-     "stat": "accuracy",
-     "target": "other",
-     "turns": 5,
-     "until": "end",
-     "value": -2
-    },
-    {
-     "group": "entangled.ac",
-     "op": "mod",
-     "stat": "ac",
-     "target": "other",
-     "turns": 5,
-     "until": "end",
-     "value": -2
+     "group": "entangling_ectoplasm",
+     "op": "entangle",
+     "rounds": 5,
+     "target": "other"
     }
    ],
    "manual": true,
@@ -3546,11 +3484,11 @@
     {
      "cl": "{level}",
      "dc": "{12+key}",
-     "group": "daze.skip",
+     "group": "daze.dazed",
      "op": "mod",
      "save": "will",
      "sr": true,
-     "stat": "skip",
+     "stat": "dazed",
      "target": "other",
      "until": "end",
      "value": 1
@@ -4297,7 +4235,7 @@
     "effects": [
      {
       "op": "mod",
-      "stat": "phase",
+      "stat": "concealment",
       "until": "encounter",
       "value": 50
      }
@@ -4336,7 +4274,7 @@
     "effects": [
      {
       "op": "mod",
-      "stat": "phase",
+      "stat": "concealment",
       "until": "encounter",
       "value": 20
      }

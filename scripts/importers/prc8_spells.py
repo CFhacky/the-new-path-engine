@@ -79,6 +79,140 @@ def _run(rid, level, world):
     return run
 
 
+@lru_cache(maxsize=4096)
+def _run_area(name, level, rid, local_items):
+    """An area's script (OnEnter or heartbeat) run for one creature, with the
+    locals its spell set on the area (interp.Run area_locals)."""
+    path = sources.script_index().get(name.casefold())
+    if path is None:
+        raise Unsupported("source: area script missing", name)
+    try:
+        return interp.execute(path, level, rid, "enemy", label_ids(), dict(local_items))
+    except nss.ParseError as exc:
+        raise Unsupported("source: script does not parse", str(exc)) from None
+    except (interp.Budget, RecursionError) as exc:
+        raise Unsupported("source: script exceeds the extractor budget", str(exc)) from None
+
+
+def area_app(apps):
+    """The application that lays an area of effect at the spell's location,
+    or None."""
+    for a in apps:
+        if emit.target_of(a["obj"]) == "location" and any(
+                p.get("name") == "EffectAreaOfEffect" and "args" in p for p in a["prims"]):
+            return a
+    return None
+
+
+@lru_cache(maxsize=1)
+def _persistent_rows():
+    table = sources.twoda_table("vfx_persistent") or {}
+    return table, {(r.get("LABEL") or "").upper(): r for r in table.values()}
+
+
+def _occupant(app, radius):
+    """A heartbeat that loops over a sphere centred on the area itself
+    (MyFirstObjectInShape(SHAPE_SPHERE, <the area's radius>,
+    GetLocation(OBJECT_SELF))) visits the area's occupants: one enemy
+    inside, as the OnEnter script's entering creature is."""
+    obj = app["obj"]
+    if not emit.is_area(obj):
+        return app
+    shape, size, loc = obj.area
+    if not (isinstance(loc, interp.Loc) and loc.kind == "aoe object"):
+        raise Unsupported("needs primitive: burst inside a persistent area")
+    name = shape.name if isinstance(shape, interp.Sym) else str(shape)
+    if name not in emit.CIRCLE or emit.feet(size) != radius:
+        raise Unsupported("needs primitive: area of another size inside a persistent area")
+    return dict(app, obj=interp.Obj("target"))
+
+
+def persistent_area(rid, row, level, run, apps, *, attack, dc, key):
+    """A spell whose effect is an area of effect at its target location
+    (EffectAreaOfEffect) as an abilities "area" effect, from the area's
+    vfx_persistent.2da row and scripts (vendor/prc8 .../2das/vfx_persistent.2da:
+    SHAPE, RADIUS in metres, ONENTER, HEARTBEAT, ONEXIT; script names passed
+    to EffectAreaOfEffect replace the row's). The OnEnter script (NWN runs it
+    for each creature the area holds when laid and each that enters it later)
+    and the heartbeat script (each round, for each creature inside) are each
+    run for one enemy; damage that both apply alike converts to an area that
+    acts when cast, at each of the caster's turn starts and on each entry
+    (pulse "owner", enter "each"); a heartbeat alone gives no entry.
+    Returns (effects, extra, scope, needs) like emit.harmful."""
+    app = area_app(apps)
+    if any(a is not app for a in apps):
+        raise Unsupported("needs primitive: persistent area with another effect on casting")
+    args = next(p["args"] for p in app["prims"] if p.get("name") == "EffectAreaOfEffect")
+    table, labels = _persistent_rows()
+    which = args[0] if args else None
+    if type(which) is int:
+        area = table.get(which)
+    elif isinstance(which, str) and which.startswith("AOE_PER_"):
+        area = labels.get("VFX_PER_" + which[len("AOE_PER_"):])
+    else:
+        area = None
+    if area is None:
+        raise Unsupported("source: area of effect row not resolved", str(which))
+    if area.get("SHAPE") != "C":
+        raise Unsupported("needs primitive: wall (persistent area of effect)")
+    rounds = emit.rounds_of(app)
+    if rounds is None:
+        raise Unsupported("needs primitive: permanent area of effect")
+    try:
+        metres = float(area.get("RADIUS"))
+    except (TypeError, ValueError):
+        raise Unsupported("source: area size not resolved", area.get("RADIUS")) from None
+    radius = emit.feet(metres)
+    scripts = {}
+    for slot, column in ((1, "ONENTER"), (2, "HEARTBEAT"), (3, "ONEXIT")):
+        named = args[slot] if len(args) > slot else ""
+        name = named if isinstance(named, str) and named else area.get(column)
+        scripts[column] = None if sources.blank(name) else name
+    local_items = tuple(sorted(run.locals_set.items(), key=lambda kv: kv[0]))
+    found, needs, everyone = {}, set(), False
+    for column in ("ONENTER", "HEARTBEAT"):
+        if scripts[column] is None:
+            continue
+        on_enemy, on_side = emit.classify(_run_area(scripts[column], level, rid, local_items).apps)
+        if not on_enemy:
+            everyone |= bool(on_side)
+            continue
+        on_enemy = [_occupant(a, radius) for a in on_enemy]
+        effects, _, _, used = emit.harmful(on_enemy, row, level, attack=attack, dc=dc, key=key)
+        needs |= used
+        for e in effects:
+            if set(e) & {"radius", "cone", "packets"}:
+                raise Unsupported("needs primitive: burst inside a persistent area")
+        found[column] = effects
+    if not found and everyone:
+        # Fog Cloud and Obscuring Mist: concealment on every creature inside,
+        # allies included (the engine's cloud is a zone, not an effect).
+        raise Unsupported("needs primitive: area script effect on every creature inside")
+    if not found:
+        raise Unsupported("source: no combat effect in area scripts")
+    if "HEARTBEAT" not in found:
+        raise Unsupported("needs primitive: area that acts only on entry")
+    if "ONENTER" in found and found["ONENTER"] != found["HEARTBEAT"]:
+        raise Unsupported("needs primitive: area whose entry effect differs from its pulse")
+    inner = [dict(e) for e in found["HEARTBEAT"]]
+    if scripts["ONEXIT"] is not None and any(e["op"] == "mod" for e in inner):
+        raise Unsupported("needs primitive: modifier removed on leaving an area")
+    reach = {e.pop("max_range", None) for e in inner}
+    if len(reach) != 1:
+        raise Unsupported("several ranges in one area")
+    reach = reach.pop()
+    effect = dict(op="area", target="other", center="other", radius=radius, rounds=rounds,
+                  effects=inner)
+    if reach is not None:
+        effect["max_range"] = reach
+    entry = "ONENTER" in found
+    if entry:
+        effect["enter"] = "each"
+    scope = (f"{radius}-ft. area on an enemy for {rounds} rounds: each enemy inside when cast, "
+             "at each of the caster's turn starts" + (" and on entering" if entry else ""))
+    return [effect], dict(needs_sight=True), scope, needs
+
+
 def _other_prims(apps):
     out = []
     for a in apps:
@@ -130,8 +264,12 @@ def compile_row(rid, level, *, spell_level, concentration, cost, attack=None, dc
     harm_gap = None
     if on_enemy:
         try:
-            effects, extra, scope, needs = emit.harmful(on_enemy, row, level, attack=attack,
-                                                        dc=dc, key=key)
+            if area_app(on_enemy) is not None:
+                effects, extra, scope, needs = persistent_area(rid, row, level, enemy, on_enemy,
+                                                               attack=attack, dc=dc, key=key)
+            else:
+                effects, extra, scope, needs = emit.harmful(on_enemy, row, level, attack=attack,
+                                                            dc=dc, key=key)
             if any(emit.target_of(a["obj"]) == "caster" for a in on_side):
                 raise Unsupported("effect on the caster as well as the enemy")
             world = "enemy"

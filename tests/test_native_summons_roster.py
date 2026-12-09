@@ -200,7 +200,7 @@ class KernelSummonsRoster(unittest.TestCase):
                 self.assertEqual(list(final["summons"]), ["Zed", "Abe"])
         self.assertGreater(hob_first, 0)
 
-    def test_the_first_summoning_rule_in_sheet_order(self):
+    def test_the_summoning_rule_that_fired_is_recorded(self):
         for seed in range(4):
             with self.subTest(seed=seed):
                 final, events = self.parity(summoner(seed, gap=5, rats=1, second_rule=True),

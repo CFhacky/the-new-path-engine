@@ -301,7 +301,7 @@
    "status": "unsupported"
   },
   "epic_spell|rain of fire": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: persistent area with another effect on casting",
    "kind": null,
    "row": 4054,
    "status": "unsupported"
@@ -457,7 +457,7 @@
    "status": "unmatched"
   },
   "spell|acid fog": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 0,
    "status": "unsupported"
@@ -1009,7 +1009,7 @@
    "status": "unsupported"
   },
   "spell|avascular mass": {
-   "gap": "effects on several target groups",
+   "gap": "needs primitive: persistent area with another effect on casting",
    "kind": null,
    "row": 2852,
    "status": "unsupported"
@@ -1303,13 +1303,13 @@
    "status": "unsupported"
   },
   "spell|black tentacles": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "condition: comparison call GetCreatureFlag != int",
    "kind": null,
    "row": 375,
    "status": "unsupported"
   },
   "spell|blackfire": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: wall (persistent area of effect)",
    "kind": null,
    "row": 18364,
    "status": "unsupported"
@@ -1327,7 +1327,7 @@
    "status": "unmatched"
   },
   "spell|blade barrier": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: wall (persistent area of effect)",
    "kind": null,
    "row": 5,
    "status": "unsupported"
@@ -1453,7 +1453,7 @@
    "status": "unmatched"
   },
   "spell|blink": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: EffectSpellFailure",
    "kind": null,
    "row": 1575,
    "status": "unsupported"
@@ -1519,10 +1519,10 @@
    "status": "unmatched"
   },
   "spell|blur": {
-   "gap": "needs primitive: EffectConcealment",
-   "kind": null,
+   "gap": null,
+   "kind": "buff",
    "row": 3208,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|bodak\u2019s glare": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -1873,7 +1873,7 @@
    "status": "unsupported"
   },
   "spell|caustic mire": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "condition: call GetCreatureFlag",
    "kind": null,
    "row": 18122,
    "status": "unsupported"
@@ -2107,7 +2107,7 @@
    "status": "converted"
   },
   "spell|cloud of bewilderment": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectBlindness",
    "kind": null,
    "row": 569,
    "status": "unsupported"
@@ -2131,7 +2131,7 @@
    "status": "unmatched"
   },
   "spell|cloudkill": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "condition: target hit dice",
    "kind": null,
    "row": 23,
    "status": "unsupported"
@@ -2269,7 +2269,7 @@
    "status": "unmatched"
   },
   "spell|consecrate": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: damage bonus not resolved",
    "kind": null,
    "row": 2167,
    "status": "unsupported"
@@ -2479,7 +2479,7 @@
    "status": "unsupported"
   },
   "spell|creeping doom": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 364,
    "status": "unsupported"
@@ -2683,7 +2683,7 @@
    "status": "unsupported"
   },
   "spell|darkness": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectDarkness",
    "kind": null,
    "row": 36,
    "status": "unsupported"
@@ -2863,7 +2863,7 @@
    "status": "unsupported"
   },
   "spell|deeper darkness": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectDarkness",
    "kind": null,
    "row": 3207,
    "status": "unsupported"
@@ -2917,7 +2917,7 @@
    "status": "unmatched"
   },
   "spell|delayed blast fireball": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: area of another size inside a persistent area",
    "kind": null,
    "row": 39,
    "status": "unsupported"
@@ -2947,7 +2947,7 @@
    "status": "unmatched"
   },
   "spell|desecrate": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectTurnResistanceIncrease",
    "kind": null,
    "row": 2342,
    "status": "unsupported"
@@ -3793,7 +3793,7 @@
    "status": "unmatched"
   },
   "spell|entangle": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area script missing",
    "kind": null,
    "row": 53,
    "status": "unsupported"
@@ -3817,7 +3817,7 @@
    "status": "unmatched"
   },
   "spell|entropic shield": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: miss chance against one attack kind",
    "kind": null,
    "row": 418,
    "status": "unsupported"
@@ -4225,7 +4225,7 @@
    "status": "unmatched"
   },
   "spell|fire trap": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: permanent area of effect",
    "kind": null,
    "row": 3679,
    "status": "unsupported"
@@ -4405,7 +4405,7 @@
    "status": "unmatched"
   },
   "spell|fog cloud": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: area script effect on every creature inside",
    "kind": null,
    "row": 1998,
    "status": "unsupported"
@@ -4705,7 +4705,7 @@
    "status": "unmatched"
   },
   "spell|ghoul touch": {
-   "gap": "effects on several target groups",
+   "gap": "needs primitive: persistent area with another effect on casting",
    "kind": null,
    "row": 64,
    "status": "unsupported"
@@ -4837,7 +4837,7 @@
    "status": "unmatched"
   },
   "spell|grease": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "condition: comparison call GetCreatureFlag != int",
    "kind": null,
    "row": 66,
    "status": "unsupported"
@@ -5539,10 +5539,10 @@
    "status": "unmatched"
   },
   "spell|incendiary cloud": {
-   "gap": "needs primitive: persistent area of effect",
-   "kind": null,
+   "gap": null,
+   "kind": "area",
    "row": 89,
-   "status": "unsupported"
+   "status": "converted"
   },
   "spell|incendiary slime": {
    "gap": "source: no PRC8 spells.2da row of this name",
@@ -6757,7 +6757,7 @@
    "status": "unsupported"
   },
   "spell|mind fog": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: area that acts only on entry",
    "kind": null,
    "row": 118,
    "status": "unsupported"
@@ -7087,7 +7087,7 @@
    "status": "converted"
   },
   "spell|obscuring mist": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: area script effect on every creature inside",
    "kind": null,
    "row": 3085,
    "status": "unsupported"
@@ -7741,7 +7741,7 @@
    "status": "unsupported"
   },
   "spell|prismatic sphere": {
-   "gap": "effects on several target groups",
+   "gap": "needs primitive: persistent area with another effect on casting",
    "kind": null,
    "row": 3695,
    "status": "unsupported"
@@ -7753,7 +7753,7 @@
    "status": "unsupported"
   },
   "spell|prismatic wall": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: wall (persistent area of effect)",
    "kind": null,
    "row": 3693,
    "status": "unsupported"
@@ -8845,7 +8845,7 @@
    "status": "unmatched"
   },
   "spell|sequester": {
-   "gap": "needs primitive: EffectConcealment",
+   "gap": "needs primitive: EffectInvisibility",
    "kind": null,
    "row": 3661,
    "status": "unsupported"
@@ -9229,7 +9229,7 @@
    "status": "unsupported"
   },
   "spell|sleet storm": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectBlindness",
    "kind": null,
    "row": 3686,
    "status": "unsupported"
@@ -9301,7 +9301,7 @@
    "status": "unmatched"
   },
   "spell|snare": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: permanent area of effect",
    "kind": null,
    "row": 3711,
    "status": "unsupported"
@@ -9343,7 +9343,7 @@
    "status": "unmatched"
   },
   "spell|solid fog": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 1808,
    "status": "unsupported"
@@ -9655,7 +9655,7 @@
    "status": "unsupported"
   },
   "spell|spike growth": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectMovementSpeedDecrease",
    "kind": null,
    "row": 454,
    "status": "unsupported"
@@ -9829,7 +9829,7 @@
    "status": "unmatched"
   },
   "spell|stinking cloud": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectDazed",
    "kind": null,
    "row": 171,
    "status": "unsupported"
@@ -9895,7 +9895,7 @@
    "status": "unsupported"
   },
   "spell|stonehold": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectParalyze",
    "kind": null,
    "row": 547,
    "status": "unsupported"
@@ -9931,7 +9931,7 @@
    "status": "unmatched"
   },
   "spell|storm of vengeance": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: EffectStunned",
    "kind": null,
    "row": 173,
    "status": "unsupported"
@@ -10327,37 +10327,37 @@
    "status": "unmatched"
   },
   "spell|symbol of death": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2481,
    "status": "unsupported"
   },
   "spell|symbol of fear": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2482,
    "status": "unsupported"
   },
   "spell|symbol of insanity": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2484,
    "status": "unsupported"
   },
   "spell|symbol of pain": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2485,
    "status": "unsupported"
   },
   "spell|symbol of persuasion": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2486,
    "status": "unsupported"
   },
   "spell|symbol of sleep": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2487,
    "status": "unsupported"
@@ -10369,13 +10369,13 @@
    "status": "unmatched"
   },
   "spell|symbol of stunning": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2483,
    "status": "unsupported"
   },
   "spell|symbol of weakness": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "source: area of effect row not resolved",
    "kind": null,
    "row": 2488,
    "status": "unsupported"
@@ -11137,7 +11137,7 @@
    "status": "unmatched"
   },
   "spell|wall of fire": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: wall (persistent area of effect)",
    "kind": null,
    "row": 191,
    "status": "unsupported"
@@ -11155,7 +11155,7 @@
    "status": "unmatched"
   },
   "spell|wall of gloom": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: wall (persistent area of effect)",
    "kind": null,
    "row": 18119,
    "status": "unsupported"
@@ -11167,7 +11167,7 @@
    "status": "unmatched"
   },
   "spell|wall of greater dispel magic": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "needs primitive: wall (persistent area of effect)",
    "kind": null,
    "row": 2096,
    "status": "unsupported"
@@ -11335,7 +11335,7 @@
    "status": "unmatched"
   },
   "spell|web": {
-   "gap": "needs primitive: persistent area of effect",
+   "gap": "condition: comparison call GetCreatureFlag != int",
    "kind": null,
    "row": 192,
    "status": "unsupported"

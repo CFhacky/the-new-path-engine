@@ -48,6 +48,59 @@
    "a roll of 20 hurls the object at the psionicist"
   ]
  },
+ "ad2e_psionic|Complete Psionics Handbook (2e)|Biofeedback": {
+  "sha256": "508b3469af09cec157e54c137baf0e9325336b6ed13eab14e964503873fbd8d7",
+  "rule": {
+   "time": "main",
+   "cost": {
+    "psp": 9
+   },
+   "effects": [
+    {
+     "op": "check",
+     "modifier": "$power_score",
+     "dc": 21,
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "dr",
+       "value": 2,
+       "until": "end",
+       "turns": 2,
+       "group": "biofeedback.dr"
+      },
+      {
+       "op": "mod",
+       "stat": "ac",
+       "value": 1,
+       "until": "end",
+       "turns": 2,
+       "group": "biofeedback.ac"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "power_score",
+    "input": "power_score"
+   }
+  ],
+  "activation": "psionic",
+  "scope": "the psionicist: 2 fewer points from each physically injuring attack (a dr modifier) and AC 1 better; this round and the next (initial cost 6 + one round's maintenance 3)",
+  "pools": {
+   "psp": {
+    "max": 100,
+    "reset": "day"
+   }
+  },
+  "omitted": [
+   "a power check equal to the score improves AC by 3",
+   "a roll of 20 costs 10% of hit points",
+   "maintenance past the next round (recast to renew)"
+  ]
+ },
  "ad2e_psionic|Complete Psionics Handbook (2e)|Cell Adjustment": {
   "sha256": "bbb677d88d6562823fccf434208910a92b361118945f49bc15ad0ff5e78458f9",
   "rule": {
@@ -446,6 +499,64 @@
   "omitted": [
    "the +4 AC lasts until the start of the user's next turn (the rule applies it to the triggering attack)",
    "shatters on a d20 of 10 or less after each use"
+  ]
+ },
+ "dnd5e_item|Baldur's Gate: Items and Encounters (5e, 3pp)|Knight": {
+  "sha256": "66faf8116a56416121464f6ede82ad19b159ff0b67d6519a0c0cfbc71279df46",
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "profile",
+     "accuracy": "$accuracy",
+     "dice": "1d4",
+     "bonus": "$bonus",
+     "critical": 20,
+     "multiplier": 2,
+     "power_category": "light",
+     "by_type": [
+      {
+       "alignments": [
+        "evil"
+       ],
+       "effect": {
+        "op": "profile",
+        "accuracy": "$accuracy",
+        "dice": "1d4",
+        "bonus": "$bonus",
+        "critical": 20,
+        "multiplier": 2,
+        "power_category": "light",
+        "riders": [
+         {
+          "kind": "radiant",
+          "value": "2d6"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   {
+    "name": "accuracy",
+    "input": "attack",
+    "plus": 0
+   },
+   {
+    "name": "bonus",
+    "input": "damage_bonus",
+    "plus": 0
+   }
+  ],
+  "activation": "attack",
+  "scope": "magic dagger: the wielder's attack and damage bonus; +2d6 radiant on a hit against an evil creature (alignment by_type branch)",
+  "base": "Dagger",
+  "omitted": [
+   "4 charges: 2 to heal 2d8 and cure disease and poison by touch, 4 to teleport up to 1 mile",
+   "attunement by a good creature"
   ]
  },
  "dnd5e_item|Chains of Asmodeus (5e, 3pp)|Bracers of Asmodeus": {

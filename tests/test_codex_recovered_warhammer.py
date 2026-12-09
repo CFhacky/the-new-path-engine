@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
-            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 31})
+            "wh40krp_gear": 0, "wh40krp_forcefield": 0, "wfrp_mutation": 33})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -151,7 +151,7 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 31)
+        self.assertEqual(len(rows), 33)
         try:
             for row in rows:
                 fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
@@ -322,14 +322,17 @@ class KernelParity(unittest.TestCase):
                 self.assertTrue(hob["ready"], hob["errors"])
                 label = next((k for k, rule in fragment.get("abilities", {}).items()
                               if rule["time"] == "main"), "Longsword")
+                # A recharging attack is locked after its use: one round.
+                rounds = 1 if fragment.get("abilities", {}).get(label, {}).get("recharge") else 3
                 with self.subTest(mutation=row["name"], book=row["book"]):
-                    logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0)
+                    logs = self.fight([copy.deepcopy(self.evoker), hob], [{"main": label}, {}], 0,
+                                      rounds=rounds)
                     self.assertTrue(any(e.get("ability") == label for e in logs[0]["events"]),
                                     label)
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 31)
+        self.assertEqual(count, 33)
 
 
 def invented(effect, fear="0"):

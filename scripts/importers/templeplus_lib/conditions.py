@@ -458,7 +458,10 @@ def _python_mods(spec):
         for _, value in body.adds:
             mods += [(s, value) for s in stats]
     if skip:
-        mods.append(("skip", 1))
+        # An emptied turn with no other hook: no actions, defenses kept
+        # (abilities.py DAZED). A condition that also makes its bearer
+        # helpless or loses Dexterity to AC needs a hook this reader gaps.
+        mods.append(("dazed", 1))
     if not mods:
         raise Gap("needs primitive: condition with no combat modifier")
     return mods
@@ -586,7 +589,11 @@ def _cs_mods(spec):
         if dtype in ("ConditionAdd", "ConditionRemove", "BeginRound") and _cs_cosmetic(callback):
             continue
         if dtype == "TurnBasedStatusInit" and callback == CS_NO_ACTIONS:
-            mods.append(("skip", 1))
+            # turnBasedStatusInitNoActions (CommonConditionCallbacks.cs:
+            # 992-1000) empties the turn; QUE_Helpless and GetAC handlers gap
+            # above, so what converts is abilities.py DAZED (sp-Daze,
+            # SpellEffects.cs:1046-1063).
+            mods.append(("dazed", 1))
             continue
         raise Gap(f"needs primitive: OpenTemple {dtype} callback {callback}")
     if not mods:

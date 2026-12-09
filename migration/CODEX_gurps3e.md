@@ -46,7 +46,7 @@ table. The largest gaps:
 |---|---:|
 | source: no combat rule in the text (utility or plot item) | 628 |
 | source: no combat rule in the text (utility spell) | 134 |
-| needs primitive: persistent area of effect | 113 |
+| needs primitive: GURPS Area spell (radius bought per hex; no GURPS second to engine turn mapping for its duration) | 113 |
 | source: damage not legible in the stat block (OCR) | 79 |
 | source: information spell (no combat effect) | 51 |
 | needs primitive: enchantment (item creation) | 49 |

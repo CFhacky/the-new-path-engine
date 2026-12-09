@@ -108,7 +108,7 @@ add("feat|Magic_of_Incarnum|MIDNIGHT AUGMENTATION",
     dict(modifier("Midnight Augmentation", ("ac", "$essentia")), params=["essentia"],
          sample={"essentia": 2}, scope="duel", omits="the essentia point the feat grants"))
 add("feat|Tome_of_Magic|WORD GIVEN FORM",
-    modifier("Word Given Form", ("phase", 50), scope="duel",
+    modifier("Word Given Form", ("concealment", 50), scope="duel",
              omits="other consequences of total concealment"))
 
 # ---------------------------------------------------------------- saves
