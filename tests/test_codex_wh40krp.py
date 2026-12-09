@@ -268,6 +268,44 @@ class HandRead(unittest.TestCase):
                                           "Psychic Power").startswith("no combat effect"))
 
 
+    def test_batch_five_rows(self):
+        dh = "Dark Heresy — Core Rulebook (WH40K Roleplay)"
+        # Force Bolt: a Willpower Test hits for 1d10 + WP Bonus Impact
+        # (doubled scale), +1 per 5 points of Overbleed; range 10 m x WPB.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Force Bolt", dh, pr=3, wpb=4)
+        roll = rule["effects"][0]
+        self.assertEqual((roll["threshold"], roll["step"]), (13, 5))
+        self.assertEqual([t["effects"][0]["effects"][0]["value"] for t in roll["degrees"]],
+                         ["2d10+8", "2d10+10", "2d10+12", "2d10+14", "2d10+16"])
+        # Force Barrage: one bolt per WP Bonus, one more per 5 Overbleed.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Force Barrage", dh, pr=3, wpb=4)
+        self.assertEqual([len(t["effects"]) for t in rule["effects"][0]["degrees"]], [4, 5, 6])
+        # Psychic Crush: Opposed Willpower against Toughness, +2 per Degree.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Psychic Crush", dh, pr=3, wpb=4)
+        test = rule["effects"][0]["effects"][0]
+        self.assertEqual(test["opposed"], {"stat": "t"})
+        self.assertEqual([t["effects"][0]["value"] for t in test["degrees"][:3]],
+                         ["2d10+8", "2d10+12", "2d10+16"])
+        # Inflict Pain: the target's failed Willpower Test, -10 to all Tests.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Inflict Pain", dh, pr=3, wpb=4)
+        test = rule["effects"][0]["effects"][0]
+        self.assertEqual((test["target"], test["stat"]), ("other", "wp"))
+        self.assertEqual(test["fail"][0]["stat"], "test.all")
+        # Iron Arm (Only War): Unnatural S and T of half Psy Rating, rounded up.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Iron Arm", "Only War — Core Rulebook (WH40K Roleplay)",
+                                  pr=3)
+        self.assertEqual([(e["stat"], e["value"]) for e in rule["effects"][0]["effects"]],
+                         [("char.tb", 2), ("char.sb", 2), ("char.ag", -10)])
+        # Might of Heroes: Strength + 5 x Psy Rating, at most 95.
+        rule, _ = c.compile_entry("wh40krp_psychic", "Might of Heroes",
+                                  "Deathwatch — Core Rulebook (WH40K Roleplay)", pr=8, s=70)
+        self.assertEqual(rule["effects"][0]["effects"][0]["value"], 25)
+        self.assertEqual(translate.verdict("wh40krp_psychic", "Rogue Trader — Core Rulebook",
+                                           "Force Bolt"), translate.BOLT_DODGE
+                         + "; knocked prone 1d5 m back on 3 Degrees")
+        self.assertTrue(translate.verdict("wh40krp_psychic", "Deathwatch — Core Rulebook",
+                                          "Mind Probe").startswith("source: no combat rule"))
+
 
 class Weapons(unittest.TestCase):
     def test_lasgun(self):
@@ -436,7 +474,10 @@ class KernelParity(unittest.TestCase):
                     # with it in force.
                     self.turn(report, {})
                 else:
-                    opposed = '"opposed"' in json.dumps(rule)
+                    # An opposed test, or a test the opponent makes (a
+                    # resisting Willpower Test), rolls its characteristics.
+                    text = json.dumps(rule)
+                    opposed = '"opposed"' in text or '"target": "other", "stat"' in text
                     log = self.turn(report, {"main" if rule["time"] == "main" else "swift": name},
                                     hurt=entry.get("kind") == "healing",
                                     opponent=self.hob_d100 if opposed else None)

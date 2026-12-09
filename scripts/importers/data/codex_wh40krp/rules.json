@@ -41,35 +41,35 @@
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Flicker": {
   "sha256": "f317429d861fd7784a1fe596b1e86c9919ccdff3445cca2fce0ef766bb7a5a0a",
-  "gap": "no combat effect: Navigator or astropathic power"
+  "gap": "needs primitive: the Incorporeal trait gained mid-fight (and Psy Rating as Agility Bonus for movement)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Force Bolt": {
   "sha256": "9595b681d35c38857c4e7d8e27c5e8f64073ae1b795ec12adaa7e8dfa9c3ecb2",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: the Psychic Bolt attack (the Focus Power Test as the hit roll, answered by the target's Dodge; an energy packet cannot be dodged); thrown 1d5 m and prone on 4 Degrees"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Force Storm": {
   "sha256": "e7d8f31cbbba64c6b356fc0fd5b08a302780a4790c7360bed03f4c4866c2d930",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: the Psychic Storm attack (one hit per Degree of Success, as full-auto fire, each dodgeable)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Foul Cage": {
   "sha256": "2128a84d70e255108503040e584739114d522c80fde023fe2618ce3b46c07378",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: the Crippling, Snare and Tearing qualities on a Psychic Blast (1d10+3 R in a Psy Rating radius); the row breaks at a page, its tail read from the OCR"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Gholam Curse": {
   "sha256": "dc16043005019b6703379ad04257cde17cc043bcd46879270d147b521afe2f77",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: control of an enemy's actions (a simple command for one Round, or the psyker splitting his Actions with the target, on an Opposed Willpower Test)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Gift of Chaos": {
   "sha256": "84d08d9f264d420746182d1de74627f244acff36c68c6d0b126d08b668333192",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: damage scaled by the target's Degrees of Failure in an Opposed Test (the engine reads the tester's own Degrees); and a random mutation on four Degrees"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Glimpse": {
   "sha256": "4f37193a7d83f341e257cc935a3d7c1da524427338040f3c41c45216c46f6602",
-  "gap": "needs primitive: fear, pinning, insanity or corruption"
+  "gap": "needs primitive: a one-use bonus on the next single Skill Test (+5 x Psy Rating on the first non-Evasion Skill Test; the row's tail is a table, the effect read from the OCR)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Hatestorm": {
   "sha256": "b5a2a2f527fc5b6595318ec40cb0e1be4126b8f44c0abf5a689446cecc0091cd",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: the Frenzied state (Frenzy talent) imposed by a power (everyone in the radius)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Hellish Blast": {
   "sha256": "958495af6fd95d9ddd2de2eba137147a5bc1b67810f0701616d1c72f282b6aea",
@@ -77,79 +77,144 @@
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Hellshriek": {
   "sha256": "e0299a1bf3e3e0207523e2bc68afd7dc2b9ed09095346e120718d65c6a076663",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: the Concussive and Warp Weapon qualities on a Psychic Blast"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Host of Fiends": {
   "sha256": "0ba159d7d075143721f825084f93d8f1fe19429cd66f4ee527d71caa42ac7bba",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: Corruption Points per Degree of Failure on every failed Willpower Test in an area"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Inspire": {
   "sha256": "73867f6be4c7d56a6d2d2208a08dcb3171a8f549e37a0e8c64eb3655e7bf838e",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (Pinning removed, +10 against Fear; the row's description, read from the OCR, follows a table)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Inviolable Flesh": {
   "sha256": "7b353bc795b0c078e6ac9718e4e767f6596049f8b9479c8c14d2320408d775cf",
-  "gap": "needs primitive: Unnatural characteristic change"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "wp",
+     "kind": "focus_power",
+     "modifier": "={5*pr-20}",
+     "dos": "plus_one",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "char.tb",
+       "value": "$pr",
+       "until": "encounter",
+       "group": "inviolable-flesh.tb"
+      },
+      {
+       "op": "mod",
+       "stat": "char.ag",
+       "value": -10,
+       "until": "encounter",
+       "group": "inviolable-flesh.ag"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr"
+  ],
+  "kind": "toughness buff",
+  "omitted": [
+   "the Agility penalty's change to Dodge and movement (the card's Dodge and move are fixed when it is built; Agility Tests take it)"
+  ]
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Lash of Submission": {
   "sha256": "ba54fe00fd0cf4fc041057f1b94c314bbb36769032c3d4a578a72a2d05777a75",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: control of an enemy's actions (it attacks the nearest target with its best weapon for Psy Rating Turns); the row breaks at a page, its tail read from the OCR"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Maelstrom of Rage": {
   "sha256": "e6163ca017ccc3eeaae7fdaad271674b39472abda77181e971faa3675f31a85c",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: the Frenzied state (Frenzy talent) imposed by a power and Hatred (everyone in the radius); the row's tail is the next power's text"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Mantle of Lies": {
   "sha256": "8d6a07d2926ac8537f430ba9266009b38c6e3f9753bf8a229997b6635b548a2f",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: swapped appearance (the psyker and a target look like each other)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Mind Link": {
   "sha256": "ed1320d061d6df1865fe88d65ec8c14ef01befa88b22d70add388ba674162f16",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "source: no combat rule in the text (a telepathic link to talk)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Mind Over Matter": {
   "sha256": "7745171658e5025fde7fecec2d43d7d6f2dbdd9669831b85172479f365f6e800",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: knockback (thrown Psy Rating metres on an Opposed Strength Test); an available object to throw (damage set by its weight)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Mind Probe": {
   "sha256": "dc2e5a8740d5032bb534e04e70e973377f49da4a653dc5c0a7fb2de272ce4c8c",
-  "gap": "needs primitive: fear, pinning, insanity or corruption"
+  "gap": "source: no combat rule in the text (reads a mind or senses minds: information only)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Mindscourge": {
   "sha256": "a04378d2b842fa52c4b752bfb587a0847361abcfc5f31ca53072f5995da7ecca",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: the Warp Weapon quality (ignores mundane Armour, not TB); with Shocking and rolled characteristic damage each Turn per Degree"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Nurgle’s Rot": {
   "sha256": "658da5d5470df4009811b6b852af68a56e4f4eea4ca25af9302980ec3da48b10",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: a damage aura with the Toxic (4) and Tainted qualities, ignoring unsealed Armour"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Precision Telekinesis": {
   "sha256": "8081ded5cdec6bc172521ab0838c1ed3a03efe2f4e736b44a499539ffbdb1126",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: a telekinetic stand-in using Willpower for every Characteristic Test and Psy Rating as Strength Bonus"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Precognition": {
   "sha256": "5593ee529e28fb2e844c131fa85ffabb40302488e5c71d3a4523eb071fc18633",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "per",
+     "kind": "psyniscience",
+     "modifier": "={10+5*pr}",
+     "dos": "plus_one",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "dodge",
+       "value": "={pr//5}",
+       "until": "encounter",
+       "group": "bc-precognition.dodge"
+      },
+      {
+       "op": "mod",
+       "stat": "defense",
+       "value": "={pr//5}",
+       "until": "encounter",
+       "group": "bc-precognition.parry"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr"
+  ],
+  "kind": "defense buff"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Precognitive Dodge": {
   "sha256": "cf12c698c2094e49b6c9b8ccf91286b8bd0154db25bdfa27317921ce03086258",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: 40K reaction economy (a Focus Power Test in place of an Evasion Test)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Precognitive Strike": {
   "sha256": "26f9375ac2c4c1596a825f62e2f38a103dc1f5a2e2f83b2860f1e1fb6b4ce261",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: a bonus on only the first attack of the Turn (+5 x Psy Rating)"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Preternatural Awareness": {
   "sha256": "4cd568f09245f492ca33e3fa8f6cecae2306636fd061c0ed0c4aa15b588fbebf",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: an Initiative change mid-fight (Degrees of Success to Initiative) and Unnatural Perception"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Protean Form": {
   "sha256": "cd7e730256f869af7484644c37b7710aa6d46680dfafc55ae245c203509a1cfe",
-  "gap": "needs primitive: 40K stun with Toughness test and duration"
+  "gap": "needs primitive: Unnatural Characteristics or Traits chosen mid-fight, and Warp Instability"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Psychic Scream": {
   "sha256": "5f33849b0f5f01703f65ff4bc4cb6f3bef19e080714efe9afca373dfa39f1db5",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: the Shocking quality (a Toughness Test or Stunned); with Warp Weapon and a forced head hit"
  },
  "wh40krp_psychic|Black Crusade — Core Rulebook (WH40K Roleplay)|Psyphon": {
   "sha256": "587be34a71f5749654a03a6c6bdd7b81882469f9528bf93804a7074e45b92507",
@@ -383,19 +448,19 @@
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Hex of Decrepitude": {
   "sha256": "9d7ed65bd5f0c2d6ff4ee6ca428c9f12f04279f651a945ec4d58cb0eb724f303",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: rolled characteristic damage on the target (1d10 Strength, Toughness and Agility per Degree, less the target's Degrees on a Toughness Test)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Incendiary of Tzeentch": {
   "sha256": "02faff6a59f88161e51bbecb096ee0c2edd1cb71c9b3d5da01db546a3c8bf4bc",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: enchanted ammunition (Warp Weapon and Blast on one shell)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Incinerate": {
   "sha256": "929f5e203912a18685280a12b063a953c414b31d1d177e1def6ba6379c556976",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: damage that grows each sustained Round (ignoring Armour), ending on any Reaction"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Labyrinthine Conundrum": {
   "sha256": "7ea0b658ad07db354c1307631e13f7fc25dabe3a4ab33d83c3155ebd341520a7",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: rolled characteristic damage on the target (1d10 Intelligence each Turn) and 40K Stunned (no Actions or Reactions, +20 to hit the target)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Last Breath": {
   "sha256": "a7a16b452eae8363ba538516d7500bbb1de2112fc75acaeaa7b7756eadc9f648",
@@ -403,7 +468,7 @@
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Manifest Flame": {
   "sha256": "3dd547a46e8d37ccc8552f5eda1699c4a4e5179ddb0e4c90511ed49256ddc293",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "source: no combat rule in the text (a light source and an Open Flame; too unwieldy to be a weapon)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Mask of Deceit": {
   "sha256": "1f5d6413b2bc0a32b6b2f927214bc250c847bad1e68f02565ff0e68b633a95f4",
@@ -411,7 +476,7 @@
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Molten Man": {
   "sha256": "c6dc527795df6f5dfdb490619727e88eb7a02a34c94059b089bc3d95923f2e55",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: sustained self-transformation (fire damage reduction, damage aura, Deadly Natural Weapons, Unnatural Toughness 3)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Neural Storm": {
   "sha256": "f117a5c3f2706eb6e359755068e2a633d8150e7c7a86e823b7967880e57c55ad",
@@ -419,15 +484,15 @@
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|One with the Flame": {
   "sha256": "2fe6819384d98da2fb5e94822d3c48aa747163fb2483e62d2e1493f754ed1beb",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: the Open Flame rule (a source of fire within Psy Rating metres the power originates from)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Pangs of Misery": {
   "sha256": "eee5933fa297571030c77eb0e32a25d54674437a94ca245df819fe9f3ffc53fa",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: rolled characteristic damage on the target (2d10 Willpower) with Fatigue and the Shocking quality on a triggered Opposed Test"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Phantom Parry": {
   "sha256": "f9345ce7c472b99d0d6101a5cedabaa3cf7cab6f8bdd2b0dc9806c9ae81fa5a6",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: Psychic Phenomena and Perils of the Warp (forced on an enemy psyker by Reaction)"
  },
  "wh40krp_psychic|Black Crusade — Tome of Fate (WH40K Roleplay)|Regeneration": {
   "sha256": "56e8bf63d5ce0a308d33d8f7ae1ffa90e27d05b8918b586f3fa4be5a836d7a54",
@@ -553,51 +618,94 @@
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Hammer of Witches": {
   "sha256": "29614d09352d829f2209dc2062420348a50f00d3247f1f91e41b4af448842374",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: Psychic Phenomena and Perils of the Warp (forced on a target psyker)"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|His Will Be Done": {
   "sha256": "f6c1af1cd6564de7900a54840452be713ec5a9c5c7125becd985e8326a28b61f",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: effects on allies (allies make an immediate Standard Attack)"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Inferno": {
   "sha256": "a496f2650dde83b9d8fa735b92a74c28f49e1e7ab3f77113c2a51c99c2a37015",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: catching fire automatically, in an area that grows each sustained Round"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Lift": {
   "sha256": "70a1b5bd0e53d0d928e8c1898fdc67d8dfd79f4de8332f00ad4191886d535385",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: an available object to throw (damage set by its weight); or the Fly trait"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Lightning Arc": {
   "sha256": "7fb331c1cf9d912e3ff79eb7246e094253bc89574fca631c2b327b5f431fab6e",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: the Shocking quality (a Toughness Test or Stunned); with psychic Pen 3"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Lightning Field": {
   "sha256": "1c0b809bda98dd6f3b40e411188a728c2ec0eea85e9a734ab205ed05f28b50ca",
-  "gap": "needs primitive: 40K stun with Toughness test and duration"
+  "gap": "needs primitive: retaliatory damage on anyone who hits the psyker in melee (with the Shocking quality)"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Lightning Storm": {
   "sha256": "c86deb2c3112447a828c96ddcf9f4ef9a81c9f6af7062fcac05c03de0e4616d7",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: the Shocking quality (a Toughness Test or Stunned); with psychic Pen 5 on every opponent in range"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Malleus Hammerhand": {
   "sha256": "273a798688c7e151a46380165710b1b94cb5bed2ee118e7993e85cee6cc8c003",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: a sustained change to the unarmed profile (2d10 + 2 x SB Impact, Power Field, two-weapon attacks)"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|My Will, Known": {
   "sha256": "3c9de572e49253e1e4342bbd7f84f28c1d5a7ebd3cad5ce095df547abb55e29b",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "power_roll",
+     "dice": "={pr}d10",
+     "bonus": "$wpb",
+     "threshold": 20,
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "accuracy",
+       "value": 2,
+       "until": "encounter",
+       "group": "my-will-known.attack"
+      },
+      {
+       "op": "mod",
+       "stat": "dodge",
+       "value": 1,
+       "until": "encounter",
+       "group": "my-will-known.dodge"
+      },
+      {
+       "op": "mod",
+       "stat": "defense",
+       "value": 1,
+       "until": "encounter",
+       "group": "my-will-known.parry"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "wpb"
+  ],
+  "kind": "attack and defense buff",
+  "omitted": [
+   "sensing the locations and surface thoughts of creatures in range",
+   "sharing the bonus with one ally (no effects on allies)",
+   "Overbleed range and allies"
+  ]
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|My Will, Manifest": {
   "sha256": "4f0303fb517734e8f1aae35aff6d6c0aff33286aad301c3b54c526fde18822e0",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: the Incorporeal trait gained mid-fight (the psyker's astral form)"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|My Will, Obeyed": {
   "sha256": "bafb93b3df57333f21dd181db200eb3bbb14f832e550e62403cce0d9962e1792",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: possessing a willing ally's body"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Precognition": {
   "sha256": "ebb74ffe1165570332d92274e03cc84b381ba3986041b2b185d955b17c5ed454",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: re-rolls of failed attack and defence rolls (40K card attacks are not d100 Tests)"
  },
  "wh40krp_psychic|Dark Heresy — Ascension (WH40K Roleplay)|Purgatus": {
   "sha256": "90d44d1806140886c297585643be9f77cce87aa856b7e3f4964a2c6f528b8b6a",
@@ -901,7 +1009,7 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Fling": {
   "sha256": "9a3df8ae83f71affc6a9ec442b7ed5b0118554ec4f2d6df17cb7291110f88243",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: an available object to throw (damage set by its weight)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Float": {
   "sha256": "e3b06b684cc109e6a3c12dea0fa807309ac84d8e2fb11b9a842cb8e83e850e8b",
@@ -909,19 +1017,109 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Force Barrage": {
   "sha256": "45917986e6fd417bf06be08be140792a19abc8a018b058ef09394ef3399bbd0d",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "power_roll",
+     "dice": "={pr}d10",
+     "bonus": "$wpb",
+     "threshold": 21,
+     "step": 5,
+     "degrees": {
+      "$tiers": {
+       "from": 0,
+       "effects": [
+        {
+         "$repeat": {
+          "times": "={wpb+k}",
+          "effects": [
+           {
+            "op": "test",
+            "stat": "wp",
+            "kind": "psychic_bolt",
+            "modifier": 0,
+            "dos": "tens",
+            "effects": [
+             {
+              "op": "energy",
+              "target": "other",
+              "kind": "physical",
+              "value": "={2}d10{2*(wpb)}",
+              "max_range": "={feet(10*wpb)}"
+             }
+            ]
+           }
+          ]
+         }
+        }
+       ],
+       "upto": "={(10*pr+wpb-21)//5}"
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "wpb"
+  ],
+  "kind": "psychic bolt",
+  "omitted": [
+   "bolts at different targets (the engine's target is the one opponent)"
+  ]
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Force Bolt": {
   "sha256": "e07b6764f585a4bf89f754c55139e9b5cbfde3a1cbf878c2c67a47763df15eed",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "power_roll",
+     "dice": "={pr}d10",
+     "bonus": "$wpb",
+     "threshold": 13,
+     "step": 5,
+     "degrees": {
+      "$tiers": {
+       "from": 0,
+       "effects": [
+        {
+         "op": "test",
+         "stat": "wp",
+         "kind": "psychic_bolt",
+         "modifier": 0,
+         "dos": "tens",
+         "effects": [
+          {
+           "op": "energy",
+           "target": "other",
+           "kind": "physical",
+           "value": "={2}d10{2*(wpb+k)}",
+           "max_range": "={feet(10*wpb)}"
+          }
+         ]
+        }
+       ],
+       "upto": "={(10*pr+wpb-13)//5}"
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "wpb"
+  ],
+  "kind": "psychic bolt"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Forget Me": {
   "sha256": "4d000f44a607eef55cc839a471d6f863ebedc0286b631827574cd56109b230a6",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "source: no combat rule in the text (the target forgets meeting the psyker)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Glimpse": {
   "sha256": "ab6018ef07c1a3bf60512c16746edac08b3c54b5081359bbeeb7f343afeac754",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: a one-use bonus on the next single Skill Test (+30)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Hammerhand": {
   "sha256": "246b46fee3e0b742b3e15b5f07c2339b4ea418476d2fd215391a771cf7670205",
@@ -953,23 +1151,84 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Holocaust": {
   "sha256": "48bfd104ef0f77d738e6a9546aefb5381511031612dbf9c7f18079e28dc4db7f",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: a sustained damage aura (each Round) that also burns the psyker"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Incinerate": {
   "sha256": "cb0bd3e4fbff6c9ac063d0a017c1079548a4de55d6b7de13b319b3b2a28075fb",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: damage that grows each sustained Round (ignoring Armour and Toughness)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Inflict Pain": {
   "sha256": "96d21d7b146e273e70fa87da01c951da62b405d9c259a52bceb9da456cb542c7",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "power_roll",
+     "dice": "={pr}d10",
+     "bonus": "$wpb",
+     "threshold": 8,
+     "effects": [
+      {
+       "op": "test",
+       "target": "other",
+       "stat": "wp",
+       "modifier": 0,
+       "dos": "tens",
+       "fail": [
+        {
+         "op": "mod",
+         "target": "other",
+         "stat": "test.all",
+         "value": -10,
+         "until": "encounter",
+         "group": "inflict-pain.test.all"
+        },
+        {
+         "op": "mod",
+         "target": "other",
+         "stat": "accuracy",
+         "value": -2,
+         "until": "encounter",
+         "group": "inflict-pain.accuracy"
+        },
+        {
+         "op": "mod",
+         "target": "other",
+         "stat": "defense",
+         "value": -1,
+         "until": "encounter",
+         "group": "inflict-pain.defense"
+        },
+        {
+         "op": "mod",
+         "target": "other",
+         "stat": "dodge",
+         "value": -1,
+         "until": "encounter",
+         "group": "inflict-pain.dodge"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "wpb"
+  ],
+  "kind": "test penalty",
+  "omitted": [
+   "another target per 10 points of Overbleed (the engine's target is the one opponent)"
+  ]
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Inspire": {
   "sha256": "77a6f15ffba93f38c93d6272e94d2365194126cfd2183bbb6dc8956f870449a4",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (Pinning and Fear immunity)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Inspiring Aura": {
   "sha256": "4d37c5fd6dc38542655ac953ec6268b6b187cac596c3443e4220529f766b6c90",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (+20 to resist Fear and Pinning)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Knack": {
   "sha256": "cfc4405ee10cce1d4887b8d5a9e8287febca620c56f0632c57dbb2d900260090",
@@ -977,15 +1236,15 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Lucky": {
   "sha256": "c928431db05b4ea29141d355ebba66117e320804f61687724bdba1627c79927c",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: a re-roll of any one dice roll (Damage included)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Mind Scan": {
   "sha256": "5e74834d32e8d3819a87c576a5d933fa6ec06cf6fbeda4c56ad3c2261cfe8004",
-  "gap": "needs primitive: fear, pinning, insanity or corruption"
+  "gap": "source: no combat rule in the text (reads a mind or senses minds: information only)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Personal Augury": {
   "sha256": "f162156fa4ade1c90d4ecd5a258e6301adf3d17552b3671900d28bdcb830d1f9",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (a reading that answers one question)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Precognition": {
   "sha256": "c69db243506c097d01a66908ab8f8e563f7fb6de19771da3c917f913d86431dc",
@@ -1023,7 +1282,7 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Precognitive Dodge": {
   "sha256": "307d4e2fb2b6d76d6d9e93937cb3a4a40f6e5180a6c72265368d28a6c2cdac57",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: modifier to ranged attacks against the bearer only (-30 until the end of the next Turn)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Precognitive Strike": {
   "sha256": "8b3d9ba3ba905f8b22d0e5380e4dd6bb086fb4a8039742a38548741ab4fbd376",
@@ -1071,11 +1330,55 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Psychic Crush": {
   "sha256": "1e8c63c9ae2874357cb4108f26286c4d748a39845ea1b4c85c4e8c33e7857eea",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "power_roll",
+     "dice": "={pr}d10",
+     "bonus": "$wpb",
+     "threshold": 17,
+     "effects": [
+      {
+       "op": "test",
+       "stat": "wp",
+       "modifier": 0,
+       "dos": "tens",
+       "opposed": {
+        "stat": "t"
+       },
+       "degrees": {
+        "$tiers": {
+         "from": 0,
+         "upto": 9,
+         "effects": [
+          {
+           "op": "energy",
+           "target": "other",
+           "kind": "physical",
+           "value": "={2}d10{2*(wpb+2*k)}",
+           "max_range": 33
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "wpb"
+  ],
+  "kind": "psychic damage",
+  "omitted": [
+   "+10 m of range per 5 points of Overbleed (the power keeps the base 10 m)"
+  ]
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Psychic Shriek": {
   "sha256": "f1353f0a7a4bd69dc3d5b96031b732115ce2d61d550e46ed146bbf1805846d25",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: 40K Fatigue levels (Willpower Bonus levels on all in range)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Psychic Stench": {
   "sha256": "4154c7168082b298c6e328f1856bce44118fbbe032e97bbba4ee4729293174e5",
@@ -1083,7 +1386,7 @@
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Psychometry": {
   "sha256": "f3278afca03c7ff296c2ec6050f8fec38d3520bb1952b56f972c2b742c59a330",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "source: no combat rule in the text (reads psychic impressions over many Rounds)"
  },
  "wh40krp_psychic|Dark Heresy — Core Rulebook (WH40K Roleplay)|Push": {
   "sha256": "0591813ed6c7ed1830bfb82e55644e43fb8b6e5d5c2667960e3ea040811d9be8",
@@ -1281,11 +1584,11 @@
  },
  "wh40krp_psychic|Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)|Hellish Blast": {
   "sha256": "2a2e0641c20550a86429a8985b757853722915a43ace8c1c5d8356fe4d20e3c3",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: the Warp Weapon quality (ignores mundane Armour, not TB)"
  },
  "wh40krp_psychic|Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)|Mask of Flesh": {
   "sha256": "50d882eac2385baea59132573b28725a19906da8cecc7b60209229a28e065e13",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "source: no combat rule in the text (a physical disguise)"
  },
  "wh40krp_psychic|Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)|Molten Man": {
   "sha256": "fdfd5fb937c0536c701b4b64b9b70add7ae22a9763864c702f4430e9fd876d3d",
@@ -1293,11 +1596,11 @@
  },
  "wh40krp_psychic|Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)|Open Wounds": {
   "sha256": "85b26c4700c2554b46be3fc40935ba9fcbac654aaac2a7c1bdffe26ea719f3c7",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: an effect only on an already wounded target (and Blood Loss)"
  },
  "wh40krp_psychic|Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)|Psychokinetic Storm": {
   "sha256": "5e17fadf39d74cfcbe946dc6915aebf1e5cc6b48f5d7080d2bd2f5b44e8533bc",
-  "gap": "needs primitive: overbleed (effects scaled by the Power Roll margin)"
+  "gap": "needs primitive: an area penalty on everyone else in the radius (-10 to \"physical actions\", not a Test set the engine names)"
  },
  "wh40krp_psychic|Dark Heresy — Disciples of the Dark Gods (WH40K Roleplay)|Revelation of Truth": {
   "sha256": "8efc3285c5e841d060d1416c4197bebd7695af811075b3c70a6db2eb13fb75fd",
@@ -1417,79 +1720,104 @@
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Force Barrier": {
   "sha256": "1defc8cc5d9b336c56c52bdb091435bd8a5cec34d1e49de38ff358a72788ba9c",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: Armour Points added mid-fight while the psyker does not move (3 x Psy Rating on all locations; a dr modifier ignores Penetration) and Pen 0 for all ranged attacks at Psy Rating 5+"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Force Dome": {
   "sha256": "68f135d9d474064ab4c9103899bdd87ceee151c913bdc97c56aad561d3044af4",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (2 x Psy Rating Armour Points against ranged attacks only, in a sphere around the psyker)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Fury of the Ancients": {
   "sha256": "fa090bdc9b980336712b86ca7fd96a925e1e53436b71a579b15d21f71dd88bea",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: a line area (the beast's charge) and Pinning Tests"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Fury of the Wolf Spirits": {
   "sha256": "0a35cb31f80e52cbb3b7b4f1a2d185f0ca77db2cbc61df311474576674d27ebb",
-  "gap": "needs converter: power with Penetration awaiting hand translation (profile pen exists; sustained, multi-hit and area powers do not fit one rule)"
+  "gap": "needs primitive: two sustained spectral attackers that hit unless Dodged or Parried (Rending, Pen 3 x Psy Rating) and the Shock Table; the row's tail is the next power's text"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Glory of the Emperor": {
   "sha256": "3ed4bfde2d9c30f079987adf365ab76de69ca2bdcc476eb3fd79addba158728c",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (Wounds healed on Psy Rating allies; the row's tail is the next power's text)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Hammer of the Emperor": {
   "sha256": "19e4d4484beaf6b77254965cac5e0a1fb7bcd1be5054763b63b2b0684f94c283",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: structure damage and an earthquake (a Hard Agility Test to stay standing) over an Extended (5) Action"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Hellfire": {
   "sha256": "a95d5fa542b1100838325cbe8f934a4850a10ef051284588bd2b6f648187fe69",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: catching fire (an Agility Test or set on fire) in a blast of 1d10 x Psy Rating Energy"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Inspire": {
   "sha256": "4c24fbd2d31fd3889f3fa5a7f7760f145e0753ded3bac3dbd470888e9aa4bf1b",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (Pinning removed, +10 against Fear)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Iron Arm": {
   "sha256": "d4d0b86396a3f6f811e0a9a3bf906e8083e3f88f9fbc3364698e2fe544b028d2",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: 40K reaction economy (an extra Reaction that may only Parry, at +3 x Psy Rating)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Long-range Telepathy": {
   "sha256": "f934f811fb2c71f2a604ad1e2d77d422a7cf907f4321a0e1056a916822d36ac1",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "source: no combat rule in the text (telepathic messages)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Machine Curse": {
   "sha256": "80a0dcd8f45101b130f0663b3151a68d88884daa250be5c56749b1fd1d37004a",
-  "gap": "no combat effect in the engine vocabulary"
+  "gap": "needs primitive: vehicles and weapon jams"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Mark of Scorn": {
   "sha256": "688d241d54ed7082f8c65cd42e49e52fb0f06fc1ce6c3d3d3d76200171278097",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: a Damage bonus on every melee attack against a marked target (and automatic Righteous Fury)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Mask of Shadows": {
   "sha256": "f9f3c3942572dfb58b83a987f5950f440355c892c6c88f87c734fd8fa7af7fcb",
-  "gap": "needs primitive: fear, pinning, insanity or corruption"
+  "gap": "needs primitive: immunity to Telepathy powers by Willpower comparison, and to Fear's effects"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Might of Heroes": {
   "sha256": "5430f0c667e01750fdfd74781a56d54c3168aaa63735bb152c0d943b623b32c1",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "wp",
+     "kind": "focus_power",
+     "modifier": "={5*pr}",
+     "dos": "tens",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "char.s",
+       "value": "={min(5*pr, 95-s)}",
+       "until": "encounter",
+       "group": "might-of-heroes.s"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr",
+   "s"
+  ],
+  "kind": "strength buff"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Might of the Ancients": {
   "sha256": "25b6e4048580a533322babf61461a47c954ff195c2d695ee92a687b87b5ef9fd",
-  "gap": "needs primitive: damage outside a single-target energy packet"
+  "gap": "needs primitive: a Penetration bonus on the psyker's own melee attacks while sustained (with +Psy Rating Damage)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Mind Probe": {
   "sha256": "ed1dadd276256d04a70592ec59e46011b4c6aa7bc486af644e1a3dc87d0f025c",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "source: no combat rule in the text (reads a mind or senses minds: information only)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Mind Scan": {
   "sha256": "fc35aff0b6d8f1fb79a6fb360404d5a8cdfc9cd2c93cc6e2a64fe5a32fffc2b8",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "source: no combat rule in the text (reads a mind or senses minds: information only)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Mind Worm": {
   "sha256": "cb728c5579cbd09b727585e7d514816973c297b652de4a911fdbf9e4a0717375",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "needs primitive: a sustained penalty the target may end with an Opposed Willpower Test each Turn (-5 x Psy Rating to WS, BS, S, Ag, Int, Fel)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Paragon": {
   "sha256": "34ae60dc78025451a1a71436e43f5dfda3523471689d154fe7c387f410d5d7e5",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (allies use the Librarian's characteristic)"
  },
  "wh40krp_psychic|Deathwatch — Core Rulebook (WH40K Roleplay)|Psychometry": {
   "sha256": "bbc26b8c54de6eac676728c77c583f0d7b0fac33d03ede4ad5a940ac6b94b8f8",
@@ -1573,7 +1901,7 @@
  },
  "wh40krp_psychic|Deathwatch — First Founding (WH40K Roleplay)|Heat of the Furnace": {
   "sha256": "4246b98c90308c264f7503f06507bf8fc674596ccd327907b3c8bb4df324883a",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: 40K Fatigue levels (an aura Toughness Test) and catching fire on the psyker's melee hits"
  },
  "wh40krp_psychic|Deathwatch — First Founding (WH40K Roleplay)|Nocturne’s Fire": {
   "sha256": "4e9eb3f179c24ce2e674e27d10ce646060e8b6345c890e036cbbee237e2481e6",
@@ -1641,7 +1969,7 @@
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Forewarning": {
   "sha256": "148a6be13b6a1a02f41bc9b8f6faa023cff869915e5475bcbd533392f80ae2cd",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (+2 x Psy Rating to Evasion Tests)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Frazzle": {
   "sha256": "2ed814ff31682ce72f63f69c9b49d8bb52e63bbd7163a771c2b5a8424c6eb26a",
@@ -1653,15 +1981,15 @@
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Haemorrhage": {
   "sha256": "d212338908ee5daf2b6c1ec22e09a78ee8df0c886c2061fa338a73dc56281cef",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: damage scaled by the target's Degrees of Failure in an Opposed Test (the engine reads the tester's own Degrees); recast on a kill"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Hallucination": {
   "sha256": "cc59285f132ea6611c8496fb0749516fbeda6f361806c91692546ec718043700",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: the Hallucinogenic Effects table"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Inferno": {
   "sha256": "0c99949b3d03b659977242529771c156f94a304eb05ca6d9f17a9fe6400b114d",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: the Flame quality (an Agility Test or catch fire) on a Psychic Blast"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Invisibility": {
   "sha256": "6b04c8ba69f88785a4093ad39c531c58e1f501f995ed2102eeb15923fb8c3d59",
@@ -1669,15 +1997,56 @@
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Iron Arm": {
   "sha256": "dea164c1fc19f6262a4d71e1196f32eb18d075ba523d873cf18ef243074a240c",
-  "gap": "needs primitive: Unnatural characteristic change"
+  "rule": {
+   "time": "main",
+   "effects": [
+    {
+     "op": "test",
+     "stat": "wp",
+     "kind": "focus_power",
+     "modifier": "={5*pr-20}",
+     "dos": "plus_one",
+     "effects": [
+      {
+       "op": "mod",
+       "stat": "char.tb",
+       "value": "={(pr+1)//2}",
+       "until": "encounter",
+       "group": "iron-arm.tb"
+      },
+      {
+       "op": "mod",
+       "stat": "char.sb",
+       "value": "={(pr+1)//2}",
+       "until": "encounter",
+       "group": "iron-arm.sb"
+      },
+      {
+       "op": "mod",
+       "stat": "char.ag",
+       "value": -10,
+       "until": "encounter",
+       "group": "iron-arm.ag"
+      }
+     ]
+    }
+   ]
+  },
+  "params": [
+   "pr"
+  ],
+  "kind": "strength and toughness buff",
+  "omitted": [
+   "the Agility penalty's change to Dodge and movement (the card's Dodge and move are fixed when it is built; Agility Tests take it)"
+  ]
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Life Leech": {
   "sha256": "6dde69a51c40f2e2daa5e28759eb037a9167e0a99e9fd90551100879cdfe3462",
-  "gap": "needs primitive: Unnatural characteristic change"
+  "gap": "needs primitive: rolled characteristic damage on the target (1d10 + Psy Rating Toughness) and Unnatural Toughness scaled by it"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Mental Fortitude": {
   "sha256": "fc16a944bbe65a721edaaa0097e3519695c3068756c8fcd7d511b2918dc6f1ac",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (the Fearless talent)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Misfortune": {
   "sha256": "03910b16a20403bcdf03f3a2f1e81463e7abab4f8fbac28abd33041eacc9248f",
@@ -1689,23 +2058,23 @@
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Objuration Mechanicum": {
   "sha256": "58c29e4fad205f75bda91d852791501d9e0cda1daf7cf0ef220bc79d08fa6648",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "needs primitive: the Haywire Field (weapons jam, machines seize)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Perfect Timing": {
   "sha256": "1075c2103b3653d8d985263ca1bb30d1c695be971ee2b07bd9afa7143e908d04",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (ignore cover; the row breaks at a page, its tail is in the Haemorrhage row)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Precognition": {
   "sha256": "1dd5672ca08b61369bfcfbcf5148778057921bdca4295fe16b9b89d16e2529b2",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: effects on allies (Psy Rating re-rolls of Tests and Damage)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Prescience": {
   "sha256": "89115616578ac05ec121eb3eb686a689f6fe8f99cc9623d0de6f3f1461e56e6f",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (+2 x Psy Rating WS and BS)"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Psychic Shriek": {
   "sha256": "be771e44d117b93e5f5f8d6cb8062d1e6e00717758d313240eca7c7fd94d81bd",
-  "gap": "needs primitive: 40K weapon quality on a power"
+  "gap": "needs primitive: the Concussive quality (a Toughness Test or Stunned) on a Psychic Bolt"
  },
  "wh40krp_psychic|Only War — Core Rulebook (WH40K Roleplay)|Puppet Master": {
   "sha256": "ddcb7b8a5f164de6f1e12fdc71ff7613953e3185ad820e0025b056d74c34e10e",
@@ -1785,7 +2154,7 @@
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Force Bolt": {
   "sha256": "64d0b87f0aca9637542a7518e5c84da4782fe884be4d4d89f09343bdb26d91ee",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: the Psychic Bolt attack (the Focus Power Test as the hit roll, answered by the target's Dodge; an energy packet cannot be dodged); knocked prone 1d5 m back on 3 Degrees"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Force Shards": {
   "sha256": "9428ab745fe40495021cc5573d1bfd8986664bb01d2a6fed7adfab9e61c67b6b",
@@ -1801,7 +2170,7 @@
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Inspire": {
   "sha256": "db85e6f62408c2a85ad59f8675ae87d8c25115f3c75952a1762936a1119a2e5d",
-  "gap": "needs primitive: effects on allies"
+  "gap": "needs primitive: effects on allies (the psyker and Psy Rating allies in range) (Pinning removed, +10 against Fear)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Mental Bond": {
   "sha256": "2514e175a0a830657dfe3f3edbf0321e2c4cf1434d75494b695e756ace25bb89",
@@ -1809,15 +2178,15 @@
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Mind Link": {
   "sha256": "9c7df68b40487cc994a50f3d0cbb8d8274b6972e68420d5b6b1e7da6c9a5b3a2",
-  "gap": "no combat effect: test modifier, sensing or utility"
+  "gap": "source: no combat rule in the text (a telepathic link to talk)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Mind Probe": {
   "sha256": "486ba7d28f6a405314600380416dcaa9ad6dae6b35513f434d4e074045928e58",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (reads a mind or senses minds: information only)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Mind Scan": {
   "sha256": "3aa78ec93ff0c1d03ae7d23e1bdd47fda861fdd505e573d50877abe7087997cf",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (reads a mind or senses minds: information only)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Mind’s Eye": {
   "sha256": "556521b795a7bda67f11a079ab9a800a1233258ede73c04c5167f18b639b870b",
@@ -1825,19 +2194,19 @@
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Precision Telekinesis": {
   "sha256": "7c7f250c9f1619a795e2485a472df6f35c837f95ef8bec5890231a8ebcf84602",
-  "gap": "needs converter: power with Penetration awaiting hand translation (profile pen exists; sustained, multi-hit and area powers do not fit one rule)"
+  "gap": "source: no combat rule in the text (fine manipulation at range; the row's tail is the Telekinetic Weapon power's text)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Psychic Scream": {
   "sha256": "2996a41b561fdfaf7fe5b16a2711f1445e643ee75b2c01e18cffccad38e4c25b",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: damage ignoring Armour but not Toughness Bonus; and 40K Stunned (no Actions or Reactions, +20 to hit the target)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Psycholocation": {
   "sha256": "78130c6b2d71d3d995c01acd2dc79cbfc21145d39c64c3d6ad8424592ecb0073",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (locates a familiar object or person)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Psychometry": {
   "sha256": "6ce2f7e0a3366b98a6ee9797794ae13b9ae9110e9038f78af6d3a1e7b267b673",
-  "gap": "needs primitive: area effect with 40K riders"
+  "gap": "source: no combat rule in the text (reads psychic impressions over many Rounds)"
  },
  "wh40krp_psychic|Rogue Trader — Core Rulebook (WH40K Roleplay)|Puppet Master": {
   "sha256": "fa40db9b60ce07c8122fc204f3196d6bf0aa3ca44864270523df42b75263e800",
@@ -1936,7 +2305,7 @@
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Levitation": {
   "sha256": "38e594c8c89e0b83fde04b854fa08587997a2611a86acc070fc0d6cd4efc8853",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: no combat rule in the text (vertical movement up to Psy Rating metres)"
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Mental Alacrity": {
   "sha256": "c0d90fb97bf44f075d316fd4c7846d75ef0c14e333a949977153cd2bf90047c8",
@@ -1944,11 +2313,11 @@
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Mind Ward": {
   "sha256": "014c2765794489b25611f2ce509d1821b3b237c1784ab695d9cf9bd96aebb5b0",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "source: the protection is Table 6-1: Mind Ward, which is not in the row"
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Psycho-kinetic Mist": {
   "sha256": "d8479c48f1ef037265ad8aeaa606189b6d8af18937f2fc4865167c52376f03c1",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: an obscuring area penalising melee and ranged attacks apart (-10 WS, -20 BS) for Degrees-of-Success Rounds"
  },
  "wh40krp_psychic|Rogue Trader — Into the Storm (WH40K Roleplay)|Psycho-kinetic Shield": {
   "sha256": "7af51c7723851eea787e7f011a8983c7d91fd3271d56060b2f694b167676c7f1",
@@ -2052,7 +2421,7 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Frazzle": {
   "sha256": "df71cde3c05eaf4d3a5a64e179e2c5df7d51ecc4f4bf9b125fe2ac7fe22c051b",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: the Shocking quality (a Toughness Test or Stunned); half Damage to another target within 3 m per Degree of Success"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Freeze the Soul": {
   "sha256": "c002e978885232e3387e3e2fefb66abaf9ea0c2c54e6dcec4bafb8b2f3a87876",
@@ -2060,7 +2429,7 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Glory of the Just": {
   "sha256": "3245d21a1931aa160df5056f69550e9eb449d88f3ad69f8bdcfacd7038d65c5f",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: effects on allies (+5 Strength and Toughness per two Degrees on allies)"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Heresy’s Price": {
   "sha256": "84906d4da96a3c655aa01dafbfad697af4ca32d523196b88f1e3b9c00443da37",
@@ -2068,7 +2437,7 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Incite Rage": {
   "sha256": "e83444bee46a98212403a2913a2eeaafa6d57bec5fac76eb789c1d0dc9c9f8b4",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: the Frenzied state (Frenzy talent) imposed by a power (spreading to another target per Degree)"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Inward View": {
   "sha256": "c30b695dd569e9aaa92b090f9d5e5fbc15607e455247ff19171d081d8b202564",
@@ -2076,11 +2445,11 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|I’z Gunna Squig Ya!": {
   "sha256": "3e935ed924855356b808c79dff517c2a9083f60c5fb48df126a9d032f8ab7e5f",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: transformation of the target into another creature (a Squig, on Damage over twice its TB)"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Know Thy Place": {
   "sha256": "545a72bdb9c01e07fbf877a02452bbf3d2792be5686fc6e4c29734934508cbcc",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: 40K Stunned (no Actions or Reactions, +20 to hit the target) and a Fear rating on the psyker"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Krump ‘em All": {
   "sha256": "f3134e9015fba33d8a8ed40b767ca1c9bf359617c1a9a663d9d1c7f774ff699b",
@@ -2088,7 +2457,7 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Mental Force": {
   "sha256": "80abec49a469b34db0df6730421253b1ec9aa452a4d5a7e50fe6841df23870f0",
-  "gap": "needs primitive: degrees-of-success riders"
+  "gap": "needs primitive: a dodgeable psychic hit with the Unstable quality"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Mind’s Shadow": {
   "sha256": "0f5663b90532a50e817e564030cfffb8d8f80b6cd3b0857379f5b8f0c58cbf7c",
@@ -2130,7 +2499,7 @@
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Pass Unscathed": {
   "sha256": "59bb729c4ebdde6e409e365ea096bca7ae00106839c281a4829580be148ef580",
-  "gap": "needs primitive: fear, pinning, insanity or corruption"
+  "gap": "source: no combat rule in the text (fewer Corruption Points gained)"
  },
  "wh40krp_psychic|Rogue Trader — The Navis Primer (WH40K Roleplay)|Quest for Warmth": {
   "sha256": "94f46928429eb1e7cfff83298a759c2f8d78be3c1675167e6151679cdd344959",
