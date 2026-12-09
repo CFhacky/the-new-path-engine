@@ -1096,6 +1096,7 @@ EXTRA = {
         "max_range",
         "close_range",
         "riders",
+        "crit_riders",
         "ray_cl",
         "damage_kind",
         "nonlethal_packets",
@@ -1606,6 +1607,43 @@ def blocking_rule(effects):
             and all(blocking_cancel(effects[0], s) for s in effects[0]["effects"]))
 
 
+# CRIT_RIDERS: a profile's "crit_riders" are typed damage packets that land
+# only on a confirmed critical hit, after the profile's other riders: the
+# 3.5 burst properties (DMG v3.5 p. 225, Flaming Burst: "+1d10 points of
+# bonus fire damage on a successful critical hit. If the weapon's critical
+# multiplier is x3, add an extra 2d10 points of fire damage instead, and if
+# the multiplier is x4, add an extra 3d10"; Thundering, Icy and Shocking
+# Burst the same). ``{kind, value}`` rolls value as written; with
+# ``per_multiplier`` the value is plain dice "NdS" rolled (multiplier - 1)
+# times N dice, the profile's own critical multiplier (2 when unset). A
+# creature immune to critical hits never takes them (no confirmed critical).
+# Each packet carries "critical": true in the strike's "riders".
+def validate_crit_riders(e):
+    riders = e.get("crit_riders", [])
+    require(isinstance(riders, list), "crit_riders is a list")
+    for rider in riders:
+        require(isinstance(rider, dict) and set(rider) in ({"kind", "value"}, {"kind", "value", "per_multiplier"})
+                and isinstance(rider["kind"], str) and rider["kind"], "invalid critical rider")
+        amount(rider["value"])
+        if "per_multiplier" in rider:
+            m = DICE.fullmatch(str(rider["value"]))
+            require(rider["per_multiplier"] is True and m is not None and not m[3]
+                    and e.get("multiplier", 2) >= 2,
+                    "a per-multiplier critical rider is plain dice on a multiplier of 2 or more")
+
+
+def crit_rider_parts(e):
+    """The packets a confirmed critical adds (CRIT_RIDERS), in order."""
+    parts = []
+    for rider in e.get("crit_riders", []):
+        value = rider["value"]
+        if rider.get("per_multiplier"):
+            n, sides = value.split("d")
+            value = f"{int(n) * (e.get('multiplier', 2) - 1)}d{sides}"
+        parts.append(dict(kind=rider["kind"], value=value, critical=True))
+    return parts
+
+
 def validate_effect(e, pools, depth=0):
     require(depth < 5, "effects nested too deeply")
     op = e["op"]
@@ -1873,6 +1911,7 @@ def validate_effect(e, pools, depth=0):
                 set(rider) == {"kind", "value"} and isinstance(rider["kind"], str), "invalid rider"
             )
             amount(rider["value"])
+        validate_crit_riders(e)
         if "max_range" in e:
             integer(e["max_range"], 1)
         if "close_range" in e:
@@ -4616,6 +4655,8 @@ class Turn:
                     dream["precision"] = False
                 if self.mod(i, "sovereignty") and e.get("primary"):
                     parts.append(dict(kind="negative", value="4d6"))
+                if hooks.confirmed_crit:
+                    parts += crit_rider_parts(e)
                 for part in parts:
                     kind = part["kind"]
                     raw = max(0, roll(part["value"]) - int(beyond_close and part is e["riders"][0]))
@@ -4628,13 +4669,10 @@ class Turn:
                         resistance = 0
                     if self.mod(j, "sovereignty") and kind not in ("radiant", "force", "divine"):
                         resistance = "immune"
-                    packets.append(
-                        dict(
-                            kind=kind,
-                            raw=raw,
-                            applied=f.typed_damage(raw, resistance),
-                        )
-                    )
+                    packet = dict(kind=kind, raw=raw, applied=f.typed_damage(raw, resistance))
+                    if part.get("critical"):
+                        packet["critical"] = True
+                    packets.append(packet)
                 return packets
 
             phase = max(self.mod(j, "phase"), self.form(j).get("phase", 0))
@@ -4700,6 +4738,7 @@ class Turn:
                     and (
                         punishing
                         or e.get("riders")
+                        or e.get("crit_riders")
                         or e.get("precision")
                         or self.mod(i, "sovereignty")
                         or dream.get("precision")

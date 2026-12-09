@@ -622,6 +622,8 @@ class StrikeHooks:
     extra_weapon_damage: Any = None
     nonlethal_base: bool = False
     nonlethal_fury: bool = False
+    # Set by resolve_strike before the riders hook (abilities CRIT_RIDERS).
+    confirmed_crit: bool = False
 
 
 def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
@@ -806,6 +808,7 @@ def resolve_strike(attacker: Attacker, defender: Defender, strike: Strike,
         final_damage = entry["base_packet"]["applied"]
     base_nonlethal = final_damage if getattr(hooks, "nonlethal_base", False) else 0
     if hooks and getattr(hooks, "riders", None):
+        hooks.confirmed_crit = bool(confirmed_crit)
         entry["riders"] = hooks.riders()
         final_damage += sum(x["applied"] for x in entry["riders"])
     defender.take_mixed_packet(final_damage - base_nonlethal, base_nonlethal)

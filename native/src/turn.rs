@@ -320,7 +320,7 @@ const PRECISION_WHEN: &str = "denied_or_flanked";
 const PROFILE_KEYS: &[&str] = &[
     "best_pair", "deceptive", "bypass_electric", "check_bonus", "close_range", "confirm", "contact", "declare",
     "extra_slots", "fatigue_exempt", "flurry_slots", "offsets", "point_blank", "precision", "precision_when", "primary",
-    "requires_limb", "riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
+    "requires_limb", "riders", "crit_riders", "scale", "paid_slot", "on_hit", "once", "deflectable",
     "only", "except", "by_type", "spell",
     "op",
     "accuracy",
@@ -2970,6 +2970,23 @@ impl Turn {
             }
             if let Some(k) = e.keys().find(|k| !PROFILE_KEYS.contains(&k.as_str())) {
                 return unsupported(format!("profile key {k} on {name}"));
+            }
+            // abilities.validate_crit_riders: {kind, value[, per_multiplier]}.
+            if !e.get("crit_riders").map_or(true, |c| {
+                c.as_array().is_some_and(|c| {
+                    c.iter().all(|r| {
+                        r.as_object().is_some_and(|r| {
+                            r.keys().all(|k| matches!(k.as_str(), "kind" | "value" | "per_multiplier"))
+                                && r.get("kind").and_then(Value::as_str).is_some_and(|k| !k.is_empty())
+                                && r.get("value").is_some_and(|v| v.is_string() || is_int(v))
+                                && r.get("per_multiplier").map_or(true, |p| {
+                                    p == &json!(true) && r.get("value").is_some_and(Value::is_string)
+                                })
+                        })
+                    })
+                })
+            }) {
+                return unsupported(format!("critical riders on {name}"));
             }
             // abilities.validate: denied_or_flanked is the only gate.
             if !e.get("precision_when").map_or(true, |w| w == &json!(PRECISION_WHEN)) {
@@ -9618,7 +9635,7 @@ impl Turn {
             // The riders hook.
             let dreaming = self.dream(i);
             let has_riders = !substituted
-                && (punishing || truthy(e.get("riders")) || truthy(e.get("precision")) || favored
+                && (punishing || truthy(e.get("riders")) || truthy(e.get("crit_riders")) || truthy(e.get("precision")) || favored
                     || dreaming["precision"] == json!(true));
             if has_riders {
                 let mut parts: Vec<Value> = e.get("riders").and_then(Value::as_array).cloned().unwrap_or_default();
@@ -9637,6 +9654,25 @@ impl Turn {
                 if favored && e.get("primary") == Some(&json!(true)) {
                     parts.push(json!({"kind": "negative", "value": "4d6"}));
                 }
+                // abilities.crit_rider_parts (CRIT_RIDERS): on a confirmed
+                // critical only, after every other rider.
+                if confirmed {
+                    let multiplier = e.get("multiplier").and_then(Value::as_i64).unwrap_or(2);
+                    for r in e.get("crit_riders").and_then(Value::as_array).cloned().unwrap_or_default() {
+                        let mut value = r["value"].clone();
+                        if r.get("per_multiplier") == Some(&json!(true)) {
+                            let text = value.as_str().unwrap_or("");
+                            let Some((n, sides)) = text.split_once('d') else {
+                                return unsupported("per-multiplier critical rider dice");
+                            };
+                            let Ok(n) = n.parse::<i64>() else {
+                                return unsupported("per-multiplier critical rider dice");
+                            };
+                            value = json!(format!("{}d{}", n * (multiplier - 1), sides));
+                        }
+                        parts.push(json!({"kind": r["kind"].clone(), "value": value, "critical": true}));
+                    }
+                }
                 let first = e.get("riders").and_then(Value::as_array).map_or(0, Vec::len);
                 let mut list = Vec::new();
                 for (n, part) in parts.iter().enumerate() {
@@ -9651,7 +9687,11 @@ impl Turn {
                         resistance = json!("immune");
                     }
                     let applied = self.typed(raw, &resistance)?;
-                    list.push(json!({"kind": kind, "raw": raw, "applied": applied}));
+                    let mut rider = json!({"kind": kind, "raw": raw, "applied": applied});
+                    if part.get("critical") == Some(&json!(true)) {
+                        rider["critical"] = json!(true);
+                    }
+                    list.push(rider);
                     packet += applied;
                 }
                 x.insert("riders".into(), json!(list));
