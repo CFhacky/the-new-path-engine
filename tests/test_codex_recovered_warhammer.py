@@ -101,8 +101,8 @@ class Conversion(unittest.TestCase):
     def test_converted_counts(self):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
-            "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
-            "wh40krp_gear": 18, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
+            "wh40krp_weapon": 161, "wh40krp_armour": 119, "wfrp_gear": 54,
+            "wh40krp_gear": 22, "wh40krp_forcefield": 0, "wfrp_mutation": 49})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -263,6 +263,13 @@ class HandTable(unittest.TestCase):
         sweep = rows["Black Crusade — Tome of Excess", "Sweep"]
         rule, receipt = m.compile_row(sweep)
         self.assertEqual(receipt["tests"], {"test.ag": -10, "test.per": -10})
+        plate = rows["Dark Heresy — The Inquisitor's Handbook", "Heavy Plate"]
+        self.assertEqual(m.compile_row(plate)[0], {"dr": 6, "armour": {"points": 6, "primitive": True}})
+        glove = rows["Dark Heresy — The Inquisitor's Handbook", "Hardened Body Glove"]
+        card, receipt = m.compile_row(glove)
+        self.assertEqual(card, {"dr": 3, "armour": {"points": dict(head=0, arms=3, body=3, legs=3),
+                                                     "table": "40k"}})
+        self.assertTrue(receipt["hand"])
 
     @unittest.skipUnless(m.available(), SKIP)
     def test_hand_translated_gear_compiles_on_a_sheet(self):
@@ -270,7 +277,7 @@ class HandTable(unittest.TestCase):
         tmp = ROOT / "tests" / "_recovered_hand.json"
         rows = [r for r in m.rows() if r["fam"] == "wh40krp_gear" and m.hand_entry(r)
                 and m.row_result(r)[0]]
-        self.assertEqual(len(rows), 6)
+        self.assertEqual(len(rows), 10)
         try:
             for row in rows:
                 sheet = copy.deepcopy(base)
@@ -382,7 +389,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 153)
+        self.assertEqual(count, 160)
 
     def test_converted_mutations_fight_identically(self):
         """The hobgoblin bears each converted mutation: its natural attack is
