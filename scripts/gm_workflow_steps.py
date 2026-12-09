@@ -2,11 +2,13 @@
 
 from subprocess import SubprocessError
 
+from .gm_catalog import norm
 from .gm_scene import decide_engaged_npc, engage_npc
 from .gm_table_dispatch import _preview_delegated_order
 from .gm_table_equipment import _preflight_turn_budget
 from .gm_table_evidence import evidence_digest, object_fields, require, validate_context
 from .gm_table_tools import TABLE_TOOLS
+from .gm_workflow_sources import workflow_lane
 
 
 _TOOL = {tool.__name__: tool for tool in TABLE_TOOLS}
@@ -109,7 +111,23 @@ def _decide_npc(request, profile):
     return result | {"status": status, "writes": 0}
 
 
-def _verify_companion(workflow, packets):
+def _verify_journal_lane(context, lane):
+    def universe(value):
+        scoped = norm(value)
+        return "u2" if scoped in {"u2", "universe 2", "the new path universe 2"} else scoped
+
+    require(isinstance(lane, str), "Supply a journal key with universe, exact lane and clock")
+    parts = [part.strip() for part in lane.split("/")]
+    require(len(parts) in {3, 4} and all(norm(part) for part in parts),
+            "Supply a journal key with universe, exact lane and clock")
+    require(universe(parts[0]) == universe(context["universe"])
+            and workflow_lane(" ".join(parts[1:-1])) == workflow_lane(context["lane"]),
+            "The scene journal key is outside this workflow's universe or lane")
+
+
+def _verify_companion(workflow, context, packets):
+    if workflow == "npc_scene" and "engage_npc" in packets:
+        _verify_journal_lane(context, packets["engage_npc"].get("lane"))
     if workflow == "npc_scene" and "decide_npc" in packets:
         engaged, decision = (packets[name] for name in ("engage_npc", "decide_npc"))
         require(all(engaged.get(key) == decision.get(key) for key in ("lane", "subject", "at")),
@@ -133,7 +151,7 @@ def run_workflow_steps(workflow: str, context: dict, inputs: dict) -> dict:
         selected, packets, missing = _packets(workflow, context, inputs)
         if missing:
             return report | {"status": "needs_input", "required_inputs": missing}
-        _verify_companion(workflow, packets)
+        _verify_companion(workflow, context, packets)
     except (KeyError, TypeError, ValueError) as exc:
         return report | {"status": "invalid_request", "reason": str(exc)}
 

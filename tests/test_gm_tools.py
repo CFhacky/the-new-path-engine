@@ -1,9 +1,46 @@
 import base64
 import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
 from scripts import gm_tools
+
+
+class DesktopCliTests(unittest.TestCase):
+    def invoke(self, command, payload, *, settings=None):
+        env = dict(os.environ)
+        if settings is not None:
+            env["GM_TOOLS_SETTINGS"] = str(settings)
+            for field in ("GM_TOOLS_ADVENTURE_INDEX", "GM_TOOLS_ROUTE_PROFILE"):
+                env.pop(field, None)
+        result = subprocess.run([sys.executable, "-m", "scripts.gm_tools", command],
+                                cwd=Path(__file__).resolve().parents[1], env=env,
+                                input=json.dumps(payload), text=True, capture_output=True, timeout=15)
+        return result.returncode, json.loads(result.stdout)
+
+    def test_typed_cli_accepts_bare_packet_and_wrapped_request(self):
+        bare = self.invoke("inspect-installed-capabilities", {})
+        wrapped = self.invoke("inspect-installed-capabilities", {"request": {}})
+        self.assertEqual(bare, wrapped)
+        self.assertEqual((bare[1]["status"], bare[1]["mcp_operation_count"]), ("unprobed", 0))
+
+    def test_cli_loads_the_existing_desktop_settings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            index, profile, settings = (root / name for name in ("index.md", "profile.json", "settings.json"))
+            source = "https://app.notion.com/p/" + "b" * 32
+            index.write_text(f"| Witness test | Day 1 | Gated | Check | Arik | [Source]({source}) |", encoding="utf-8")
+            profile.write_text(json.dumps({"Witness test": {"lanes": ["Arik"], "places": ["Quay"], "skill": "world-texture-engine"}}), encoding="utf-8")
+            settings.write_text(json.dumps({"GM_TOOLS_ADVENTURE_INDEX": str(index), "GM_TOOLS_ROUTE_PROFILE": str(profile)}), encoding="utf-8")
+            code, response = self.invoke("check-adventure-branch", {"lane": "Arik", "location": "Quay", "clock": {},
+                "load_skills": False, "source_reads": {source: {"text": "Test location", "complete": True}}}, settings=settings)
+            self.assertEqual((code, response["index_entries"], response["matches"][0]["title"]), (0, 1, "Witness test"))
 
 
 class SkillTests(unittest.TestCase):

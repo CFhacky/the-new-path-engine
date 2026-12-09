@@ -78,6 +78,21 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(result["status"], "skill_required")
         self.assertEqual(result["results"], {})
 
+    def test_resume_holds_a_different_checkpoint_before_loading_skills(self):
+        from scripts.gm_catalog import open_source
+
+        context = {"universe": "Universe 2", "lane": "Arik–Span", "id": "S099"}
+        result = execute_workflow({"context": context, "workflow": "resume", "source_reads": workflow_source_packets()},
+                                  opener=open_source, load_skill=lambda **_: self.fail("Checkpoint must be matched first"))
+        self.assertEqual((result["status"], result["controlling_checkpoint"]["id"], result["results"]),
+                         ("checkpoint_mismatch", "S900", {}))
+
+    @patch("scripts.gm_workflow.read_workflow_sources", return_value=AUTHORITY)
+    def test_shivan_waterdeep_alias_uses_its_arc(self, _authority):
+        result = execute_workflow({"context": CONTEXT | {"lane": "Shi’van Waterdeep"}, "workflow": "resume"},
+                                  opener=None, load_skill=skill_loader)
+        self.assertEqual((result["status"], result["arc"]), ("sources_ready", "shivan-waterdeep"))
+
     @unittest.skipUnless(importlib.util.find_spec("mcp"), "MCP SDK required")
     def test_host_readback_route_through_real_mcp_transport(self):
         from mcp import ClientSession, StdioServerParameters

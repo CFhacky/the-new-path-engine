@@ -3,7 +3,7 @@
 from .gm_catalog import norm, open_source
 from .gm_table_evidence import evidence_digest, object_fields, require, text, validate_context
 from .gm_workflow_skills import WORKFLOW_SKILLS, load_workflow_skills
-from .gm_workflow_sources import read_workflow_sources
+from .gm_workflow_sources import read_workflow_sources, workflow_lane
 from .gm_workflow_steps import run_workflow_steps
 
 
@@ -30,7 +30,7 @@ def execute_workflow(request, *, opener, load_skill):
         workflow = request["workflow"]
         require(norm(context["universe"]) in {"u2", "universe 2"},
                 "This workflow uses the Universe 2 campaign routers")
-        lane = norm(context["lane"])
+        lane = workflow_lane(context["lane"])
         require(lane in LANE_SKILLS, "Use the exact Arik or Shi’van lane in the Campaign Lane Router")
         require(text(workflow) and workflow in WORKFLOW_SKILLS, "Choose a registered GM workflow")
         require(isinstance(request.get("source_reads", {}), dict), "Source reads must be keyed by their exact URLs")
@@ -46,6 +46,10 @@ def execute_workflow(request, *, opener, load_skill):
         receipt["authority"] = sources
         if not sources["complete"]:
             return _receipt(receipt | {"status": "source_required", "results": {}})
+        checkpoint = sources.get("checkpoint")
+        if checkpoint and context["id"].casefold() != checkpoint["id"].casefold():
+            return _receipt(receipt | {"status": "checkpoint_mismatch", "controlling_checkpoint": checkpoint,
+                                       "results": {}})
 
         skills = load_workflow_skills(workflow, master, arc, options, load_skill)
         if not skills["complete"]:

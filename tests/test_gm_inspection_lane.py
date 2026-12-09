@@ -1,11 +1,13 @@
 import copy
+import hashlib
 import json
 import unittest
 from pathlib import Path
 
 from scripts.gm_inspection_lane import (
+    JORMUN_PARLEY_RULING, JORMUN_PARLEY_STATE,
     attest_lane_inputs, inspect_deferred_check_queue, inspect_interrupted_handoff, inspect_multi_lane_resume,
-    preview_debrief_delivery, resolve_live_resume_context,
+    preview_debrief_delivery, resolve_live_resume_context, resume_extra_sources,
 )
 from scripts.gm_table_evidence import evidence_digest
 from scripts.gm_workflow_sources import PAGES, notion, read_workflow_sources
@@ -19,13 +21,17 @@ def ref(name, context=CONTEXT):
     return {"kind": "fixture", "url": f"fixture:{name}", "locator": name, "context": context}
 
 
+def resume_pages():
+    return {PAGES[role]: {"text": f"# {role}", "title": role, "complete": True}
+            for role in ("campaign_router", "lane_router", "resume_router", "play_contract",
+                         "session_operations", "recordkeeping", "handoff_format")}
+
+
 def span_readbacks():
     card = notion("a" * 32)
     event = notion("b" * 32)
     ruling = notion("c" * 32)
-    pages = {PAGES[role]: {"text": f"# {role}", "title": role, "complete": True}
-             for role in (*("campaign_router", "lane_router", "resume_router", "play_contract",
-                           "session_operations", "recordkeeping"), "handoff_format")}
+    pages = resume_pages()
     pages[PAGES["lane_router"]]["text"] = (
         f'| <b>Span / ROC</b> (isolated lane) | Day 2 · summer window, no calendar day. Dawn; closed 12 Oct (S180). '
         f'Isolated lane; <mention url="{ruling}">RULINGS</mention>; '
@@ -64,6 +70,8 @@ class LaneInspections(unittest.TestCase):
         self.assertEqual(result["roles"][0]["record"], "Lio (lookout)")
         self.assertEqual(result["roles"][0]["role_evidence"][0]["record"], "Lio stood lookout.")
         self.assertEqual(result["linked_triggers"][0]["recorded_status"], "Fired")
+        self.assertEqual(result["trigger_coverage"]["status"], "linked_records_only")
+        self.assertFalse(result["trigger_coverage"]["full_trigger_register_checked"])
         self.assertEqual(result["held_events"][0]["record"], "East gate HELD")
         self.assert_read_only(result)
         wrong = inspect_multi_lane_resume({"context": CONTEXT | {"id": "S181"}}, authority=authority,
@@ -72,6 +80,74 @@ class LaneInspections(unittest.TestCase):
         self.assertEqual(wrong["controlling_checkpoint"], "S180")
         pages[PAGES["lane_router"]]["text"] += "changed after reading"
         self.assertIsNone(resolve_live_resume_context("Arik–Span", authority, pages))
+
+    def test_shivan_later_phase_zero_binds_decision_without_reopening_rolls(self):
+        pages = resume_pages()
+        checkpoint = {"universe": "Universe 2", "lane": "Shi’van Waterdeep", "id": "S232"}
+        card = notion("a" * 32)
+        phase = notion("b" * 32)
+        pages[PAGES["resume_router"]]["text"] = f'<page url="{card}">\nShi’van — Waterdeep\n</page>'
+        pages[card] = {"title": "Shi’van — Waterdeep, Day 911", "complete": True,
+                       "text": "Snapshot authority. Read the old prompt.\nExact resume point. Open the cellar."}
+        pages[PAGES["session_operations"]]["text"] = f'[Universe 2 GM desk]({PAGES["gm_desk"]})'
+        pages[PAGES["gm_desk"]] = {"title": "GM Desk", "complete": True,
+                                    "text": f'<page url="{PAGES["shivan_adventure_index"]}">\nWaterdeep\n</page>'}
+        title = "S232 — Phase 0 (Day 911, the Nethpranter cellar) [IN PROGRESS]"
+        pages[PAGES["shivan_adventure_index"]] = {"title": "Adventure index", "complete": True,
+            "text": f'## Nethpranter holding cellar\nResume from binding S232 Phase 0. <mention url="{phase}">{title}</mention>.'}
+        pages[phase] = {"title": title, "complete": True,
+                        "text": "Logged at roll time. Binding. No rerolls.\n## Triggered Deferred Dice\n"
+                                "| Check | Roll | Result |\n| A prior check | 3 | An existing result |\n"
+                                "Still owed at this open: check later.\n"
+                                "Six options presented. Scene frozen at her decision point — not resolved.",
+                        "ancestor_page_ids": [PAGES["session_logs"].rsplit("/", 1)[-1]],
+                        "native_properties": {"Global Seq": "S232", "Status": "In Progress", "Lane": "Shi’van",
+                                              "In-Game Date": "Day 911 · dawn", "NPCs Involved": "Vantry, Callum",
+                                              "Next Session Hooks": "The player chooses before either witness acts."}}
+        authority = read_workflow_sources(checkpoint, "resume", source_reads=pages)
+        self.assertFalse(authority["complete"])
+        self.assertEqual(resolve_live_resume_context(checkpoint["lane"], authority, pages), checkpoint)
+        result = inspect_multi_lane_resume({"context": checkpoint}, authority=authority, pages=pages, skill_manifest=[])
+        self.assertEqual(result["status"], "partial_coverage")
+        self.assertEqual(result["checkpoint_state"], "frozen_phase_zero")
+        self.assertEqual(result["boundary_source"], phase)
+        self.assertFalse(result["phase_zero_readback"]["reroll_allowed"])
+        self.assertEqual(result["phase_zero_readback"]["recorded_rolls"][0]["recorded_roll"], "3")
+        self.assertEqual(result["trigger_coverage"]["status"], "unread")
+        self.assert_read_only(result)
+        pages[phase]["native_properties"]["In-Game Date"] = "Day 91 · dawn"
+        self.assertIsNone(resolve_live_resume_context(checkpoint["lane"], authority, pages))
+        pages[phase]["native_properties"]["In-Game Date"] = "Day 911 · dawn"
+        pages[phase]["native_properties"]["Lane"] = "Arik"
+        self.assertIsNone(resolve_live_resume_context(checkpoint["lane"], authority, pages))
+
+    def test_jormun_replay_proof_never_creates_a_global_session_id(self):
+        pages = resume_pages()
+        context = {"universe": "Universe 2", "lane": "Jörmun", "id": "not-yet-bound"}
+        card = notion("d" * 32)
+        pages[PAGES["resume_router"]]["text"] = f'<page url="{card}">\nJörmun — Eastern Anauroch\n</page>'
+        pages[card] = {"title": "Jörmun — Eastern Anauroch", "complete": True,
+                       "text": "Ruling: Canon Change Log 3c9e8214-84b0-81a6.\n"
+                               "Snapshot authority. Read the restaged parley authority.\n"
+                               "Exact resume point. Replay Session 16 — the Thayan Parley — fresh."}
+        pages[JORMUN_PARLEY_RULING] = {"title": "Owner ruling", "complete": True, "text": "Owner ruling",
+                                    "native_properties": {"Entry ID": "LOG-767", "Author": "Chad",
+                                                          "Summary": "Session 16 is to be replayed fresh."}}
+        pages[JORMUN_PARLEY_STATE] = {"title": "Thayan Parley — Session 16 Opening", "complete": True,
+                                   "text": "Session 16 is to be replayed fresh.\nStill unplayed: the negotiation."}
+        authority = read_workflow_sources(context, "resume", source_reads=pages)
+        sources = resume_extra_sources(context, authority, pages)
+        self.assertEqual(sources, {"jormun_parley_ruling": JORMUN_PARLEY_RULING, "jormun_parley_state": JORMUN_PARLEY_STATE})
+        authority["reads"].extend({"role": role, "url": url, "complete": True,
+                                   "sha256": hashlib.sha256(pages[url]["text"].encode()).hexdigest()}
+                                  for role, url in sources.items())
+        result = inspect_multi_lane_resume({"context": context}, authority=authority, pages=pages, skill_manifest=[])
+        self.assertEqual(result["status"], "partial_coverage")
+        self.assertEqual(result["local_session"], "Session 16")
+        self.assertIsNone(result["checkpoint_id"])
+        self.assertEqual(result["rulings"][0]["locator"], "LOG-767")
+        self.assertIsNone(resolve_live_resume_context("Jörmun", authority, pages))
+        self.assert_read_only(result)
 
     def test_deferred_phase_cutoff_and_existing_roll(self):
         entry = {"id": "roll-1", "actor": "Lio", "clock": CLOCK, "phases": ["Session open"], "source": "row",

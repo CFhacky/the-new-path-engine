@@ -90,3 +90,39 @@ class WorkflowSourceTests(unittest.TestCase):
         _, lane = open_source(PAGES["lane_router"], packets)
         self.assertEqual(resume["notion_link_labels"][0]["kind"], "child_page")
         self.assertIn("Span / ROC", lane["notion_link_labels"][0]["line"])
+
+    def test_accepts_complete_original_notion_readback_and_checks_provider_id(self):
+        packets = workflow_source_packets()
+        url = PAGES["play_contract"]
+        body = packets[url]["text"]
+        raw = {"id": url.rsplit("/", 1)[-1], "markdown": body, "truncated": False, "unknown_block_ids": []}
+        packets[url] = raw
+        result = read_workflow_sources(CONTEXT, "resume", source_reads=packets)
+        self.assertTrue(result["complete"], result["errors"])
+        receipt = next(row for row in result["reads"] if row["role"] == "play_contract")
+        self.assertEqual(receipt["method"], "host-supplied Notion readback")
+
+        for bad in (raw | {"id": "f" * 32}, raw | {"truncated": True, "complete": True}):
+            with self.subTest(bad=bad):
+                result = read_workflow_sources(CONTEXT, "resume", source_reads=packets | {url: bad})
+                self.assertFalse(result["complete"])
+                self.assertIn("play_contract", {row["role"] for row in result["errors"]})
+
+    def test_shivan_resume_follows_the_linked_phase_zero_without_filling_the_old_snapshot_gap(self):
+        card, phase, unrelated = ("https://app.notion.com/p/" + key * 32 for key in "789")
+        packets = workflow_source_packets()
+        packets[PAGES["resume_router"]] = _packet(f'<page url="{card}">Shi’van — Waterdeep fixture</page>')
+        packets[card] = _packet("Snapshot authority\nThree older governing pages are named separately.")
+        packets[PAGES["session_operations"]] = _packet(f'[GM Desk]({PAGES["gm_desk"]})')
+        packets[PAGES["gm_desk"]] = _packet(f'[Shi’van adventures]({PAGES["shivan_adventure_index"]})')
+        heading = "S082 — Phase 0 (Day 911, the Nethpranter cellar) [IN PROGRESS]"
+        packets[PAGES["shivan_adventure_index"]] = _packet("## Nethpranter holding cellar\n"
+            f'Resume from the binding S082 Phase 0. <mention url="{phase}">{heading}</mention>\n'
+            f'## Unrelated test scene\n[Another phase-zero note]({unrelated})')
+        packets[phase] = _packet("Synthetic fixture Phase 0 document")
+        r = read_workflow_sources(CONTEXT | {"lane": "Shi’van Waterdeep", "id": "S082"}, "resume", source_reads=packets)
+        opened = {row["role"]: row["url"] for row in r["reads"] if row["complete"]}
+        self.assertEqual((opened["shivan_phase_zero"], r["checkpoint"]["id"]), (phase, "S082"))
+        self.assertFalse(r["complete"])
+        self.assertEqual([gap["role"] for gap in r["errors"]], ["snapshot"])
+        self.assertNotIn(unrelated, opened.values())

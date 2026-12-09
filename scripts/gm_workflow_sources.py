@@ -45,6 +45,8 @@ PAGES = {key: notion(identifier) for key, identifier in {
     "artifacts": "42ae280934254a639dd3c81e28396bf6",
     "locations": "3530d09ebe4242acb8e89252fc6ff9de",
     "business_registry": "8ba47f60efe14c839fe14561543e07d1",
+    "gm_desk": "430e821484b081f5bb52ff685b650ca7",
+    "shivan_adventure_index": "430e821484b081e68818d9d2b6cc2dd8",
 }.items()}
 BASE_ROLES = ("campaign_router", "lane_router", "resume_router", "play_contract", "session_operations", "recordkeeping")
 
@@ -93,6 +95,14 @@ _NOTION_ID = re.compile(r"(?i)(?<![a-f0-9])([a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]
 _FREEZE = re.compile(r"\b(?:exact (?:live freeze|resume point|scene boundary)|recovery boundary)\b", re.I)
 _PHASE_ZERO = re.compile(r"\b(?:no (?:phase\s*0 rerun|rerun of phase\s*0)|(?:do not|never) rerun phase\s*0)\b", re.I)
 _DATE = re.compile(r"\b(?:no date advance|do not advance (?:the )?date)\b", re.I)
+_SESSION = re.compile(r"\bS[0-9]{3,}\b", re.I)
+_RECOVERY_BOOT = re.compile(r"\bpost[ -](S[0-9]{3,})\s+recovery boot\b", re.I)
+_RECOVERED_CLOSE = re.compile(r"\bsession (S[0-9]{3,})\s+recovered canon close\b", re.I)
+
+
+def workflow_lane(value):
+    lane = norm(value)
+    return LANE_ALIASES.get(lane, lane)
 
 
 def _page_key(url):
@@ -145,6 +155,47 @@ def _named_snapshot(body):
     return None
 
 
+def _current_checkpoint(lane, expected_id, bodies, labels, *, phase_zero=None):
+    """Derive a current checkpoint only from the controlling route or card."""
+    if lane == "arik span":
+        anchors = [item for item in labels["lane_router"]
+                   if item["id"] == expected_id and _span_row(item)]
+        ids = {found[0].upper() for item in anchors if (found := _SESSION.match(item["label"]))}
+        source, locator = PAGES["lane_router"], "Span / ROC checkpoint link"
+    elif lane == "arik hell":
+        refs = _snapshot_refs(lane, labels)
+        boots = {found[1].upper() for ref in refs if (found := _RECOVERY_BOOT.search(_label(ref["label"])))}
+        closes = {found[1].upper() for ref in refs if (found := _RECOVERED_CLOSE.search(_label(ref["label"])))}
+        ids = boots & closes if _FREEZE.search(bodies["lane"]) else set()
+        source, locator = notion(expected_id), "Snapshot authority and Exact live freeze"
+    elif lane == "shivan" and phase_zero and "shivan_phase_zero" in bodies:
+        ids = {phase_zero["session"]}
+        source, locator = PAGES["shivan_adventure_index"], "Nethpranter holding cellar Phase 0 link"
+    else:
+        exact = [line for line in bodies["lane"].splitlines()
+                 if re.match(r"^[#* ]*exact (?:live freeze|resume point|scene boundary)\b", line, re.I)]
+        ids = {found[0].upper() for line in exact for found in _SESSION.finditer(line)}
+        source, locator = notion(expected_id), "Exact resume boundary"
+    if len(ids) == 1:
+        return {"id": next(iter(ids)), "source": source, "locator": locator}
+    return None
+
+
+def _shivan_phase_zero(labels, body):
+    section = re.search(r"(?m)^## Nethpranter holding cellar\s*\n([\s\S]*?)(?=^## |\Z)", body)
+    if not section:
+        return None
+    match = re.search(r"\bbinding (S[0-9]{3,}) Phase 0\b", section[1], re.I)
+    if not match:
+        return None
+    session = match[1].upper()
+    links = {row["id"] for row in labels if _label(row["label"]).startswith(f"{session.lower()} phase 0 ")
+             and row["label"] in section[1] and "nethpranter cellar" in _label(row["label"])}
+    if len(links) == 1:
+        return {"session": session, "url": notion(next(iter(links)))}
+    return None
+
+
 def read_workflow_sources(context, workflow, *, lane_source=None, source_reads=None, options=None, opener=open_source):
     """Open the lane and its exact governing authorities without writing to them."""
     context = validate_context(context)
@@ -164,12 +215,25 @@ def read_workflow_sources(context, workflow, *, lane_source=None, source_reads=N
             if canonical in packets and packets[canonical] != packet:
                 raise ValueError("Conflicting reads for the same Notion page")
             packets[canonical] = packet
-    lane = norm(context["lane"])
-    lane = LANE_ALIASES.get(lane, lane)
+    lane = workflow_lane(context["lane"])
     reads, errors, bodies, edges, labels = [], [], {}, {}, {}
 
     def read(role, url):
-        body, proof = opener(url, packets)
+        source = packets.get(url)
+        original = isinstance(source, dict) and any(key in source for key in ("id", "markdown", "metadata", "content", "structuredContent"))
+        try:
+            if original:
+                from .gm_campaign_inspections import _original_page
+
+                body, proof = opener(url, packets | {url: _original_page(url, source)})
+                if isinstance(proof, dict) and proof.get("method") == "host-supplied source read":
+                    proof = proof | {"method": "host-supplied Notion readback"}
+            else:
+                body, proof = opener(url, packets)
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            if not original:
+                raise
+            body, proof = "", {"method": "host-supplied Notion readback", "error": str(exc)}
         if (isinstance(body, str) and isinstance(proof, dict) and body.strip()
                 and proof.get("complete") is True and proof.get("url") == url
                 and re.fullmatch(r"[a-f0-9]{64}", str(proof.get("sha256")))):
@@ -182,7 +246,8 @@ def read_workflow_sources(context, workflow, *, lane_source=None, source_reads=N
         else:
             reads.append({"role": role, "url": url, "complete": False,
                           "method": proof.get("method") if isinstance(proof, dict) else None})
-            errors.append({"role": role, "url": url, "reason": "Open the complete governing source."})
+            error = proof.get("error") if isinstance(proof, dict) else None
+            errors.append({"role": role, "url": url, "reason": error or "Open the complete governing source."})
 
     for role in BASE_ROLES:
         read(role, PAGES[role])
@@ -212,6 +277,16 @@ def read_workflow_sources(context, workflow, *, lane_source=None, source_reads=N
             role = f"snapshot_authority_{i}"
             snapshot_roles.append(role)
             read(role, notion(identifier))
+
+    phase_zero = None
+    if lane == "shivan" and workflow == "resume" and "lane" in bodies:
+        for parent, role in (("session_operations", "gm_desk"), ("gm_desk", "shivan_adventure_index")):
+            if _page_key(PAGES[role]) in edges.get(parent, set()):
+                read(role, PAGES[role])
+        if "shivan_adventure_index" in bodies:
+            phase_zero = _shivan_phase_zero(labels["shivan_adventure_index"], bodies["shivan_adventure_index"])
+        if phase_zero:
+            read("shivan_phase_zero", phase_zero["url"])
 
     workflow_pages = WORKFLOW_PAGES[workflow]
     if lane == "arik hell" and workflow in {"delegation", "project", "downtime"}:
@@ -245,5 +320,9 @@ def read_workflow_sources(context, workflow, *, lane_source=None, source_reads=N
                 freeze["prohibitions"].append(rule)
     if lane == "arik span" and "lane" in bodies and freeze["status"] == "unconfirmed":
         freeze.update(status="accepted_close", source=notion(expected_id))
-    return {"complete": not errors, "reads": reads, "errors": errors, "destinations": destinations,
-            "freeze": freeze, "writes": 0}
+    result = {"complete": not errors, "reads": reads, "errors": errors, "destinations": destinations,
+              "freeze": freeze, "writes": 0}
+    if "lane" in bodies and (checkpoint := _current_checkpoint(lane, expected_id, bodies, labels,
+                                                                phase_zero=phase_zero)):
+        result["checkpoint"] = checkpoint
+    return result

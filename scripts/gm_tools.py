@@ -19,6 +19,7 @@ from urllib.request import Request, urlopen
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     __package__ = "scripts"
+if __name__ == "__main__":
     sys.modules["scripts.gm_tools"] = sys.modules[__name__]
 
 from . import gm_evidence, gm_recorder, gm_rules
@@ -51,7 +52,7 @@ from . import gm_catalog
 # Explicit host settings (including an isolated test register) always win.
 def _desk_settings():
     p = Path(os.getenv("GM_TOOLS_SETTINGS") or Path(__file__).with_name("gm_desk.private.json"))
-    if p.is_file() and (not __package__ or sys.argv[1:2] == ["serve"]):
+    if p.is_file() and (__name__ == "__main__" or sys.argv[1:2] == ["serve"]):
         allowed = {"GM_TOOLS_ADVENTURE_INDEX", "GM_TOOLS_ROUTE_PROFILE", "GM_TOOLS_SKILL_INDEX",
                    "GM_TOOLS_SKILL_CACHE", "GM_TOOLS_SHARED_CLOSE_URL", "GM_TOOLS_RECORD_PAGES"}
         for key, value in json.loads(p.read_text(encoding="utf-8-sig")).items():
@@ -431,6 +432,7 @@ def main():
     canon.add_argument("--in-world-date")
     canon.add_argument("--actor")
     canon.add_argument("--governing-page")
+    inspections = {tool.__name__.replace("_", "-"): tool for tool in individual_inspection_tools()}
     extra = {
         "check-triggers": check_triggers,
         "resolve-rule": resolve_rule,
@@ -442,8 +444,9 @@ def main():
         "run-gm-workflow": run_gm_workflow,
         "route-campaign-recovery": route_campaign_recovery,
         **{tool.__name__.replace("_", "-"): tool for tool in (
-            *PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS, *individual_inspection_tools(),
+            *PLANNING_TOOLS, *SCENE_TOOLS, *TABLE_TOOLS,
         )},
+        **inspections,
     }
     for name in extra:
         command = commands.add_parser(name)
@@ -466,7 +469,13 @@ def main():
     else:
         try:
             payload = json.loads(args.input.read_text(encoding="utf-8-sig") if args.input else sys.stdin.read())
-            result = extra[args.command](**payload)
+            if args.command in inspections:
+                if not isinstance(payload, dict):
+                    raise ValueError("Provide a typed inspection object or the existing request envelope")
+                request = payload["request"] if set(payload) == {"request"} else payload
+                result = inspections[args.command](request)
+            else:
+                result = extra[args.command](**payload)
         except (KeyError, OSError, TypeError, ValueError) as exc:
             result = {"status": "invalid_request", "error": str(exc)}
 
@@ -475,11 +484,12 @@ def main():
         print(render_paper_doll(result))
     else:
         print(json.dumps(result, indent=2))
-    if (extra.get(args.command) in TABLE_TOOLS or args.command == "run-gm-workflow") and result.get("status") == "invalid_request":
+    if (extra.get(args.command) in TABLE_TOOLS or args.command in inspections or args.command == "run-gm-workflow"
+            ) and result.get("status") == "invalid_request":
         return 1
     return 1 if result.get("complete") is False or "error" in result or result.get("status") in {
         "ruling_required", "writer_waiting", "blocked", "incomplete", "needs_reconciliation",
-        "needs_review", "conflict", "artifact_pending",
+        "needs_review", "conflict", "artifact_pending", "checkpoint_mismatch",
     } else 0
 
 

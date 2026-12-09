@@ -1,5 +1,9 @@
 """Load the active campaign skill and the routed specialists for a GM workflow."""
 
+import re
+
+from .gm_catalog import norm
+
 
 SURFACE_MASTER = "surface-campaign-master-gm"
 SURFACE_ARCS = {"arik-north", "shivan-waterdeep"}
@@ -69,9 +73,60 @@ WORKFLOW_REFERENCES = {
     ("logistics", "world-texture-engine"): ("references/travel-communication.md",),
 }
 
+COMBAT_REFERENCE = "references/continuation-discipline.md"
+HOSTED_REFERENCES = {
+    "compare_combat_parity": {"run-source-backed-combat": (COMBAT_REFERENCE,)},
+    "inspect_adventure_itinerary": {"world-texture-engine": ("references/travel-communication.md",)},
+}
+HOSTED_INTELLIGENCE_INSPECTIONS = {
+    "inspect_attribution", "preview_debrief_delivery", "replay_npc_belief_corrections",
+}
+HOSTED_SKILL_SCOPE = {
+    "campaign-dispatch": "campaign_selection",
+    SURFACE_MASTER: "active_arc_procedure",
+    "campaign-session-protocol": "session_close_reference",
+}
+
 
 def load_workflow_skills(workflow, master, arc, options, load_skill):
     """Use the existing catalog loader to read a routed, ordered GM skill bundle."""
+    return _load_bundle(workflow, master, arc, options, load_skill)
+
+
+def load_hosted_inspection_skills(inspection, workflow, master, arc, load_skill, request=None):
+    """Open the exact applicable pinned procedures for a read-only inspection.
+
+    The selected operation controls the base bundle. An explicit specialty in
+    the original wording can refine it. The bundle guides evidence inspection
+    without authorizing any skill's turn, reroll, or session-close actions.
+    """
+    wording = norm(request) if isinstance(request, str) else ""
+    extras = HOSTED_REFERENCES.get(inspection, {})
+    options = {}
+    if inspection == "inspect_ability_bindings":
+        translation = re.search(r"\b(?:out of combat|outside (?:of )?combat|"
+                                r"(?:3 5e|gurps) (?:to|into) (?:3 5e|gurps))\b", wording)
+        exact_turn = re.search(r"\b(?:active combat|current encounter|current turn|combat replay|"
+                               r"recorded dice|fused (?:round|resolver)|turn budget)\b", wording)
+        if translation and not exact_turn:
+            extras = {"hybrid-35e-conversion": ()}
+        else:
+            extras = {"run-source-backed-combat": (COMBAT_REFERENCE,)}
+    elif inspection == "inspect_advancement" and re.search(r"\b(?:training|study hours|apprenticeship)\b", wording):
+        extras = {"hybrid-downtime-training": ()}
+    elif inspection == "inspect_expedition_site" and re.search(r"\b(?:dungeon|cleared rooms?)\b", wording):
+        extras = {"dungeon-crawl-engine": ()}
+    elif (inspection in HOSTED_INTELLIGENCE_INSPECTIONS
+          and re.search(r"\b(?:veils? (?:operation|operatives?|intelligence|network|briefing)|"
+                        r"counter ?intelligence)\b", wording)):
+        options = {"specialty": "intelligence"}
+    elif (inspection in {"inspect_npc_substitutions", "inspect_atlas_geometry"}
+          and re.search(r"\b(?:(?:military|garrison|legion) (?:watch|duty|deployment|logistics))\b", wording)):
+        options = {"specialty": "military"}
+    return _load_bundle(workflow, master, arc, options, load_skill, extras=extras)
+
+
+def _load_bundle(workflow, master, arc, options, load_skill, *, extras=None):
     result = {"complete": False, "skills": [], "errors": []}
     if not isinstance(workflow, str) or workflow not in WORKFLOW_SKILLS:
         result["errors"].append({"reason": "Unknown GM workflow"})
@@ -91,15 +146,20 @@ def load_workflow_skills(workflow, master, arc, options, load_skill):
             return result
         specialists = SPECIALTY_SKILLS[(workflow, specialty)]
 
-    for name in ("campaign-dispatch", master, "campaign-session-protocol", *specialists):
+    extra_references = extras or {}
+    package_names = ("campaign-dispatch", master, "campaign-session-protocol", *specialists, *extra_references)
+    for name in dict.fromkeys(package_names):
         kwargs = {"skill": name}
         if name == master:
             kwargs["arc"] = arc
         references = SPECIALTY_REFERENCES.get((workflow, specialty, name),
-                                             WORKFLOW_REFERENCES.get((workflow, name)))
+                                             WORKFLOW_REFERENCES.get((workflow, name), ()))
+        references = dict.fromkeys((*references, *extra_references.get(name, ())))
         if references:
             kwargs["references"] = {name: list(references)}
         receipt = load_skill(**kwargs)
+        if extras is not None and isinstance(receipt, dict):
+            receipt = receipt | {"skill_scope": HOSTED_SKILL_SCOPE.get(name, "inspection_reference")}
         result["skills"].append(receipt)
         if not isinstance(receipt, dict) or not receipt.get("complete") or not receipt.get("files"):
             result["errors"].append({

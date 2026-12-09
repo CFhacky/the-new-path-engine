@@ -107,6 +107,19 @@ class WorkflowStepsTests(unittest.TestCase):
             self.assertEqual([step["status"] for step in result["steps"]], ["engaged", "consider_responses", "decided"])
             self.assertEqual(result["earlier_results"]["decide_npc"][0]["status"], "consider_responses")
 
+    def test_civilian_journal_key_must_belong_to_the_workflow_scope(self):
+        context = {"universe": "Universe 2", "lane": "Arik–Hell", "id": "S076"}
+        base = {"context": context, "subject": "clerk-2", "at": 12}
+        with patch("scripts.gm_workflow_steps.engage_npc", return_value={"profile": {"name": "Test clerk"}}) as engine:
+            for lane in ("U2/Shi’van/clock", "U1/Arik–Hell/day", "U2/Arik–Hell/foreign-branch/day"):
+                with self.subTest(lane=lane):
+                    result = run_workflow_steps("npc_scene", context, {"engage_npc": base | {"lane": lane}})
+                    self.assertEqual((result["status"], result["steps"]), ("invalid_request", []))
+            engine.assert_not_called()
+            result = run_workflow_steps("npc_scene", context, {"engage_npc": base | {"lane": "U2/Arik/Hell/day"}})
+            self.assertEqual(result["status"], "completed")
+            engine.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

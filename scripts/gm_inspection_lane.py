@@ -15,13 +15,18 @@ from .gm_table_evidence import (
     evidence_digest, integer, object_fields as fields, require, source_reference, text,
     unique_text_list, validate_context,
 )
-from .gm_workflow_sources import LANE_ALIASES, PAGES, _exact_lane, _page_key, _span_row
+from .gm_workflow_sources import PAGES, _exact_lane, _page_key, _span_row, notion, workflow_lane
 
 
 EFFECTS = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False,
            "writes_authorized": False}
 SESSION = re.compile(r"\bS\d{3,}\b", re.I)
 HTML = re.compile(r"<[^>]+>")
+NATIVE_DAY = re.compile(r"\bday (\d+)(?: (\d+ [a-z]+ \d+ dr))?\b")
+S076_LANDING_TRIGGER = notion("413e821484b08144a42bcd42360e376f")
+JORMUN_PARLEY_RULING = notion("3c9e821484b081a6a337f2b348d339b9")
+JORMUN_PARLEY_STATE = notion("34ce821484b081b4b88cdbf89c96c6c2")
+JORMUN_RED_SEASON_STATE = notion("42ce821484b081499860d6144c2ddf82")
 
 
 def _result(status, **result):
@@ -49,8 +54,7 @@ def _properties(packet):
 
 
 def _resume_pointer(context, authority, pages):
-    lane_key = norm(context["lane"])
-    lane_key = LANE_ALIASES.get(lane_key, lane_key)
+    lane_key = workflow_lane(context["lane"])
     reads = {row["role"]: row for row in authority["reads"] if row.get("complete") is True}
     read = reads["lane"]
     labels = {}
@@ -64,6 +68,44 @@ def _resume_pointer(context, authority, pages):
     index_ref = reads[index]
     card = _read_page(read, pages)
     return lane_key, reads, index_ref, read, card, labels[index]
+
+
+def resume_extra_sources(context, authority, pages):
+    """Identify fixed live readers only after confirming their governing lane card."""
+    try:
+        lane, _, _, _, card, _ = _resume_pointer(context, authority, pages)
+        original = norm(card["text"])
+        if lane == "arik hell" and "post s076 recovery boot" in original and "gorge team landing" in original:
+            return {"s076_landing_trigger": S076_LANDING_TRIGGER}
+        if lane == "jormun" and "3c9e8214 84b0 81a6" in original and "restaged parley authority" in original:
+            links = {_page_key(ref["url"]) for ref in _markdown_link_labels(card["text"])}
+            result = {"jormun_parley_ruling": JORMUN_PARLEY_RULING,
+                      "jormun_parley_state": JORMUN_PARLEY_STATE}
+            if _page_key(JORMUN_RED_SEASON_STATE) in links:
+                result["jormun_red_season_state"] = JORMUN_RED_SEASON_STATE
+            return result
+    except (KeyError, TypeError, ValueError, AttributeError, IndexError):
+        pass
+    return {}
+
+
+def _linked_trigger(source, doc, lane):
+    fields = _properties(doc)
+    if not all(fields.get(name) for name in ("Trigger", "Status", "userDefined:ID")):
+        return None
+    require(any(norm(arc) == lane for arc in fields.get("Arc", [])),
+            "The linked trigger is not scoped to the governing lane")
+    return {"id": fields["userDefined:ID"], "title": _plain(fields["Trigger"]),
+            "recorded_status": fields["Status"], "clock": fields.get("Clock"),
+            "check_at": fields.get("Check At", []), "condition": _plain(fields.get("Fires When")),
+            "ruling_notes": _plain(fields.get("Notes")), "recorded_fired_log": _plain(fields.get("Fired log")),
+            "source": source["url"], "properties_sha256": evidence_digest(fields)}
+
+
+def _trigger_coverage(links):
+    return {"status": "linked_records_only" if links else "unread", "linked_record_count": len(links),
+            "full_trigger_register_checked": False, "full_deferred_dice_checked": False,
+            "interpretation": "Recorded trigger state only. Each due check needs the lane's own query and exact phase."}
 
 
 def _span_resume(index, read, card, links, snapshots):
@@ -88,16 +130,7 @@ def _span_resume(index, read, card, links, snapshots):
                 break
             held.extend({"record": part.strip(), "source": read["url"], "locator": "Active clocks"}
                         for part in row.split("·") if re.search(r"\b(?:held|undecided|not yet told)\b", part, re.I))
-    calls = []
-    for source, doc in snapshots:
-        fields = _properties(doc)
-        if fields.get("Trigger") and fields.get("Status") and fields.get("userDefined:ID"):
-            require(any(norm(lane) == "arik span" for lane in fields.get("Arc", [])),
-                    "The linked trigger is not scoped to the Span lane")
-            calls.append({"id": fields["userDefined:ID"], "title": _plain(fields["Trigger"]),
-                          "recorded_status": fields["Status"], "check_at": fields.get("Check At", []),
-                          "condition": _plain(fields.get("Fires When")), "ruling_notes": _plain(fields.get("Notes")),
-                          "source": source["url"], "properties_sha256": evidence_digest(fields)})
+    calls = [trigger for source, doc in snapshots if (trigger := _linked_trigger(source, doc, "arik span"))]
     roster = _plain(properties.get("NPCs Involved"))
     first_reference = roster.partition("Referenced:")
     scene_roles = [(row.split(".", 1)[0], re.split(r"(?<=[.;])\s+", row)) for row in scene_lines
@@ -147,7 +180,8 @@ def _other_resume(lane, index, read, card, snapshots):
                 "roles": roles, "next_decision": {"recorded_opening": frozen["opening_state"],
                                                  "source": frozen["sources"]["recovered_close"]},
                 "held_events": [{"record": row, "source": frozen["sources"]["recovery_boot"]}
-                                for row in frozen["boundary"]], "missing": []}
+                                for row in frozen["boundary"]],
+                "missing": ["full S076 trigger and deferred-dice readbacks through the dedicated recovery route"]}
     title = SESSION.search(card.get("title", ""))
     boundary_lines = [row for raw in card["text"].splitlines() if (row := _plain(raw))
                       and re.match(r"(?:[#* ]*)exact (?:live freeze|resume point|scene boundary)\b", row, re.I)]
@@ -160,6 +194,85 @@ def _other_resume(lane, index, read, card, snapshots):
             "next_decision": None, "missing": ["recorded roles", "held events", "verified next decision"]}
 
 
+def _phase_zero_rolls(lines, source):
+    start = next((i for i, line in enumerate(lines) if norm(line) == "triggered deferred dice"), None)
+    if start is None:
+        return []
+    rows = []
+    for line in lines[start + 1:]:
+        if line.startswith("#"):
+            break
+        columns = [part.strip() for part in line.strip("|").split("|", maxsplit=2)]
+        if line.startswith("|") and len(columns) == 3 and re.fullmatch(r"\d+(?:\s*[,=+]\s*\d+)*", columns[1]):
+            rows.append({"check": columns[0], "recorded_roll": columns[1], "recorded_result": columns[2],
+                         "source": source, "locator": "Triggered Deferred Dice"})
+    return rows
+
+
+def _shivan_resume(card, reads, pages):
+    read = reads["shivan_phase_zero"]
+    original = _read_page(read, pages)
+    native = _properties(original)
+    session = SESSION.match(original.get("title", ""))
+    require(session and native.get("Global Seq") == session[0].upper()
+            and norm(native.get("Lane", "")) == "shivan" and native.get("Status") == "In Progress",
+            "The linked Phase 0 has no matching in-progress Shi’van session identity")
+    require(_page_key(PAGES["session_logs"]) in original.get("ancestor_page_ids", []),
+            "Use the authenticated original Phase 0 from the session logs")
+    day = NATIVE_DAY.search(norm(native.get("In-Game Date", "")))
+    card_day = NATIVE_DAY.search(norm(card.get("title", "")))
+    require(day and card_day and day.groups() == card_day.groups() and "nethpranter" in norm(original["title"]),
+            "The linked Phase 0 does not agree with the governed cellar and native clock")
+    lines = [_plain(line) for line in original["text"].splitlines()]
+    freeze = [line for line in lines if "scene frozen at her decision point" in norm(line)
+              and "not resolved" in norm(line)]
+    no_reroll = [line for line in lines if "logged at roll time" in norm(line) and "no rerolls" in norm(line)]
+    require(len(freeze) == len(no_reroll) == 1, "The original does not establish a single still-frozen Phase 0 decision")
+    owed = [line for line in lines if norm(line).startswith("still owed at this open ")]
+    held = [{"record": line, "source": read["url"], "locator": "Recorded Phase 0 duties"} for line in owed]
+    roles = [{"record": item.strip(), "source": read["url"], "locator": "NPCs Involved"}
+             for item in _plain(native.get("NPCs Involved")).split(",") if item.strip()]
+    require(roles and text(native.get("Next Session Hooks")), "The current Phase 0 lacks the exact roles or decision slate")
+    return {"checkpoint_id": session[0].upper(), "checkpoint_state": "frozen_phase_zero",
+            "boundary": native["In-Game Date"] + " · Nethpranter holding cellar", "boundary_source": read["url"],
+            "roles": roles, "held_events": held, "next_decision": {"recorded_opening": freeze[0],
+            "recorded_hooks": _plain(native["Next Session Hooks"]), "source": read["url"]},
+            "phase_zero_readback": {"recorded": True, "reroll_allowed": False, "record": no_reroll[0],
+                                    "recorded_rolls": _phase_zero_rolls(lines, read["url"]),
+                                    "source": read["url"], "earlier_pointer_source": reads["lane"]["url"]},
+            "missing": ["full Shi’van trigger and deferred-dice register readbacks"]}
+
+
+def _jormun_resume(read, card, reads, pages):
+    require({"jormun_parley_ruling", "jormun_parley_state"} <= reads.keys(),
+            "Open the exact owner ruling and restaged parley authority named by the lane card")
+    ruling = reads["jormun_parley_ruling"]
+    original = _properties(_read_page(ruling, pages))
+    require(ruling["url"] == JORMUN_PARLEY_RULING and original.get("Entry ID") == "LOG-767"
+            and original.get("Author") == "Chad" and not original.get("Superseded By")
+            and "replayed" in norm(original.get("Summary", "")), "The opened entry is not the controlling owner replay ruling")
+    opening = reads["jormun_parley_state"]
+    parley = _read_page(opening, pages)
+    require(opening["url"] == JORMUN_PARLEY_STATE and "replayed fresh" in norm(parley["text"]),
+            "The restaged parley does not corroborate the owner ruling")
+    boundaries = [_plain(line) for line in card["text"].splitlines()
+                  if norm(_plain(line)).startswith("exact resume point replay session 16 ")]
+    require(len(boundaries) == 1, "The current Jörmun card must identify one exact local replay boundary")
+    held = [{"record": _plain(line), "source": opening["url"], "locator": "Still unplayed"}
+            for line in parley["text"].splitlines() if norm(_plain(line)).startswith("still unplayed ")]
+    if "jormun_red_season_state" in reads:
+        red = reads["jormun_red_season_state"]
+        state = [_plain(line) for line in _read_page(red, pages)["text"].splitlines()
+                 if norm(_plain(line)).startswith("gate disposition ")]
+        if (red["url"] == JORMUN_RED_SEASON_STATE and len(state) == 1 and "not fired" in norm(state[0])):
+            held.append({"record": state[0], "source": red["url"], "locator": "Gate disposition"})
+    return {"checkpoint_id": None, "checkpoint_state": "local_replay_only", "local_session": "Session 16",
+            "boundary": boundaries[0], "boundary_source": read["url"], "roles": [], "held_events": held,
+            "next_decision": {"recorded_opening": boundaries[0], "source": read["url"]},
+            "rulings": [{"record": _plain(original["Summary"]), "source": ruling["url"], "locator": "LOG-767"}],
+            "missing": ["accepted global session checkpoint", "governed Jörmun skill bundle and live register readbacks"]}
+
+
 def inspect_multi_lane_resume(request, *, authority=None, pages=None, skill_manifest=None):
     """Resolve the controlling cursor with its exact lane, checkpoint, and pinned resume sources."""
     try:
@@ -168,7 +281,7 @@ def inspect_multi_lane_resume(request, *, authority=None, pages=None, skill_mani
             return _result("evidence_required", context=context,
                            missing=["live lane router and linked checkpoint", "pinned resume skill files"])
         cursor, index, reads = _resume_cursor(context, authority, pages)
-        if cursor["checkpoint_id"] != context["id"].upper():
+        if cursor["checkpoint_id"] is not None and cursor["checkpoint_id"] != context["id"].upper():
             return _result("checkpoint_mismatch", context=context, controlling_checkpoint=cursor["checkpoint_id"],
                            source=index["url"])
         missing = cursor["missing"] + [row["reason"] for row in authority.get("errors", [])]
@@ -183,9 +296,22 @@ def _resume_cursor(context, authority, pages):
     lane, reads, index, read, card, links = _resume_pointer(context, authority, pages)
     snapshots = [(row, _read_page(row, pages)) for role, row in reads.items()
                  if role.startswith("snapshot_authority_")]
-    cursor = (_span_resume(index, read, card, links, snapshots) if lane == "arik span"
-              else _other_resume(lane, index, read, card, snapshots))
-    return cursor, index, reads
+    if lane == "arik span":
+        cursor = _span_resume(index, read, card, links, snapshots)
+    elif lane == "shivan" and "shivan_phase_zero" in reads:
+        cursor = _shivan_resume(card, reads, pages)
+    elif lane == "jormun":
+        cursor = _jormun_resume(read, card, reads, pages)
+    else:
+        cursor = _other_resume(lane, index, read, card, snapshots)
+    triggers = cursor.get("linked_triggers", [])
+    if lane == "arik hell" and "s076_landing_trigger" in reads:
+        trigger = reads["s076_landing_trigger"]
+        linked = _linked_trigger(trigger, _read_page(trigger, pages), "arik hell")
+        require(trigger["url"] == S076_LANDING_TRIGGER and linked and linked["id"] == "TR-17",
+                "Use the original scoped TR-17 Trigger Register row")
+        triggers = [linked]
+    return cursor | {"linked_triggers": triggers, "trigger_coverage": _trigger_coverage(triggers)}, index, reads
 
 
 def resolve_live_resume_context(lane, authority, pages):
@@ -193,7 +319,7 @@ def resolve_live_resume_context(lane, authority, pages):
     context = {"universe": "Universe 2", "lane": lane, "id": "awaiting-live-readback"}
     try:
         cursor, _, _ = _resume_cursor(validate_context(context), authority, pages)
-        return context | {"id": cursor["checkpoint_id"]}
+        return context | {"id": cursor["checkpoint_id"]} if cursor["checkpoint_id"] else None
     except (KeyError, TypeError, ValueError, AttributeError, IndexError):
         return None
 
