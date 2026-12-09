@@ -7181,14 +7181,14 @@
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Armor Divisor": {
    "edition": "gurps4",
    "fields_sha256": "41f682946847f8494abdff1f3a44f4045d146d9a89e9b73fe245f280e1602898",
-   "gap": "needs primitive: DR bypass (armor divisor divides the target's DR; owner ruling pending)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "f3c4b646fdc91f718cd63dd1181a7512a0b7868e1564a47c3f27e6baba2c2a37"
   },
   "terms_and_affixes|GURPS 4e - Basic Set - Characters|Armor Divisor#2": {
    "edition": "gurps4",
    "fields_sha256": "dfd0972665ac3072aeba1412c7d48f26c2faee8be7467443b182e6315429d488",
-   "gap": "needs primitive: DR bypass (armor divisor divides the target's DR; owner ruling pending)",
+   "gap": "source: converted by gurps_power_modifiers (gcs_gurps.apply_power_modifiers)",
    "rule": null,
    "sha256": "f9894345e9714283fa31829ac0b6ca41fff9c43dbd05cb12c427dc48a04bf37e"
   },

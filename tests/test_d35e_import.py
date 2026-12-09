@@ -482,8 +482,9 @@ class Bestiary(unittest.TestCase):
         self.assertIn("no Con score (nonability)", zombie["omitted"])
         devil, gaps = d.creature_card("Barbed Devil", defense=10)
         self.assertEqual(devil["resistance"], {"fire": "immune", "acid": 10, "cold": 10})
-        self.assertIn("DR 10/good", devil["omitted"])
-        self.assertEqual(gaps["damage reduction"], 1)
+        # DR-bypass ruling (2026-12-09): one DR entry with a known label is kept.
+        self.assertEqual((devil["dr"], devil["dr_bypass"]), (10, "good"))
+        self.assertNotIn("damage reduction", gaps)
         with self.assertRaises(ValueError):
             d.creature_card("Owlbear", defense=None)
 

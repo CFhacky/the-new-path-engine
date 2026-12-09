@@ -1484,7 +1484,7 @@
  "spell|Complete Mage|Heart Of Earth": {
   "sha256": "da330ae74f5651f3419d0ad82cdee54c424c67369a66e34da529a1bdf9494d30",
   "spell_level": 4,
-  "gap": "needs primitive: temporary hit points; damage reduction (DR-bypass ruling pending)",
+  "gap": "needs primitive: temporary hit points; stoneskin DR that ends after absorbing a damage total",
   "tags": [
    "transmutation",
    "earth"
@@ -2247,7 +2247,7 @@
  "spell|Complete Mage|Transcend Mortality": {
   "sha256": "e170d69d86fef6ed10a6795b8c51adf7ad8e7eac911972eebc4c292fa00b1740",
   "spell_level": 9,
-  "gap": "needs primitive: spell resistance grant; damage reduction (DR-bypass ruling pending)",
+  "gap": "needs primitive: spell resistance and energy resistance grants; immunities; death when the spell ends",
   "tags": [
    "transmutation"
   ]
@@ -3629,9 +3629,46 @@
  "spell|SRD 3.5|Align Weapon": {
   "sha256": "d082df95a2e0187063d801c9b85078a183629ae0ac209b074527a0dd04a1c776",
   "spell_level": 2,
-  "gap": "needs primitive: aligned weapon to bypass damage reduction (DR-bypass ruling pending)",
   "tags": [
    "transmutation"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "overcome.$alignment",
+     "value": 1,
+     "group": "codex.align_weapon.overcome",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 10
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost",
+   "alignment"
+  ],
+  "choices": {
+   "alignment": [
+    "good",
+    "evil",
+    "lawful",
+    "chaotic"
+   ]
+  },
+  "omitted": [
+   "fifty projectiles instead of one weapon (aligns the caster's strikes)"
   ]
  },
  "spell|SRD 3.5|Analyze Dweomer": {
@@ -4059,7 +4096,7 @@
  "spell|SRD 3.5|Bless Weapon": {
   "sha256": "933e56538178c0662c3f939d2ee078426918667e91eb3a69ea4660e09d3cbf90",
   "spell_level": 1,
-  "gap": "needs primitive: good and magic against evil foes' DR; auto-confirmed crits on evil foes (DR-bypass ruling pending)",
+  "gap": "needs primitive: modifiers against evil foes only (+1 enhancement vs their DR, automatic critical confirmation)",
   "tags": [
    "transmutation"
   ]
@@ -9969,7 +10006,7 @@
  "spell|Spell Compendium|Align Fang": {
   "sha256": "5255aa1ac3ed1898ba7eb89746e990ba33dca2cab20b6e236e4b9ef7e923fcab",
   "spell_level": 2,
-  "gap": "needs primitive: aligned natural weapons to bypass damage reduction (DR-bypass ruling pending)",
+  "gap": "needs primitive: modifier on natural weapons only (aligned natural weapons of a touched creature)",
   "tags": [
    "transmutation"
   ]
@@ -9985,7 +10022,7 @@
  "spell|Spell Compendium|Align Weapon, Mass": {
   "sha256": "0f9f1a5fa88e8feca31ebc613591967754337ca5cb9bbd234101e2f607d7dda2",
   "spell_level": 3,
-  "gap": "needs primitive: aligned weapons to bypass damage reduction (DR-bypass ruling pending)",
+  "gap": "needs primitive: several chosen targets (one weapon per caster level, aligned)",
   "tags": [
    "transmutation"
   ]
@@ -10045,10 +10082,39 @@
  "spell|Spell Compendium|Angelskin": {
   "sha256": "d72898c18b0efb282cd2b29a695517ab4d072a883e596ed539c67649a7ac272a",
   "spell_level": 2,
-  "gap": "needs primitive: damage reduction 5/evil (DR-bypass ruling pending)",
   "tags": [
    "abjuration",
    "good"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 5,
+     "group": "codex.angelskin.dr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "dr_bypass": "evil"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "touch, lawful good creature: the rule protects the caster"
   ]
  },
  "spell|Spell Compendium|Anger Of The Noonday Sun": {
@@ -10899,7 +10965,7 @@
  "spell|Spell Compendium|Bless Weapon, Swift": {
   "sha256": "2d7c706adc7dfd5fec91c9aa01f66d842f79393ba90fa030b453d11c016a8b7f",
   "spell_level": 1,
-  "gap": "needs primitive: good and magic against evil foes' DR; auto-confirmed crits on evil foes (DR-bypass ruling pending)",
+  "gap": "needs primitive: modifiers against evil foes only (+1 enhancement vs their DR, automatic critical confirmation)",
   "tags": [
    "transmutation"
   ]
@@ -10915,10 +10981,36 @@
  "spell|Spell Compendium|Blessing Of Bahamut": {
   "sha256": "39a1f7633b888a2a126565d41497b972478038cd27c89d120a648f71bfffc3e7",
   "spell_level": 3,
-  "gap": "needs primitive: damage reduction 10/magic (DR-bypass ruling pending)",
   "tags": [
    "abjuration",
    "good"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "dr",
+     "value": 10,
+     "group": "codex.blessing_of_bahamut.dr",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "dr_bypass": "magic"
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
   ]
  },
  "spell|Spell Compendium|Blinding Breath": {
@@ -11565,10 +11657,102 @@
  "spell|Spell Compendium|Checkmate’S Light": {
   "sha256": "fdcba85e6267caf48a09ebe63759f96b319370622da213734ecb031b49697473",
   "spell_level": 2,
-  "gap": "needs primitive: weapon counts as lawful against DR; fear save bonus in its light (DR-bypass ruling pending)",
   "tags": [
    "evocation",
    "lawful"
+  ],
+  "rule": {
+   "time": "main",
+   "verbal": true,
+   "effects": [
+    {
+     "op": "mod",
+     "stat": "accuracy",
+     "value": {
+      "$per": {
+       "per": 1,
+       "every": 3,
+       "max": 5
+      }
+     },
+     "group": "codex.checkmates_light.accuracy",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "bonus",
+     "value": {
+      "$per": {
+       "per": 1,
+       "every": 3,
+       "max": 5
+      }
+     },
+     "group": "codex.checkmates_light.bonus",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "enhancement",
+     "value": {
+      "$per": {
+       "per": 1,
+       "every": 3,
+       "max": 5
+      }
+     },
+     "group": "codex.checkmates_light.enhancement",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     },
+     "bonus": "enhancement"
+    },
+    {
+     "op": "mod",
+     "stat": "overcome.lawful",
+     "value": 1,
+     "group": "codex.checkmates_light.overcome",
+     "until": "end",
+     "turns": {
+      "$turns": {
+       "per": 1,
+       "every": 1,
+       "unit": 1
+      }
+     }
+    }
+   ]
+  },
+  "params": [
+   "level",
+   "spell_level",
+   "concentration",
+   "cost"
+  ],
+  "omitted": [
+   "optional glow: +1 morale on fear saves within 20 ft. (not modelled)",
+   "suppressed while out of the caster's grasp (no disarm in the rule)"
   ]
  },
  "spell|Spell Compendium|Chill Of The Grave": {
@@ -20337,7 +20521,7 @@
  "spell|Spell Compendium|Visage Of The Deity": {
   "sha256": "7a63e8db28edf5ec053877451b3a5f2ce997e052eb6cb779cf94302157fc8f3d",
   "spell_level": 6,
-  "gap": "needs primitive: energy resistance; damage reduction (DR-bypass ruling pending); spell resistance grant",
+  "gap": "source: DR and SR values unreadable (encoded glyphs); needs primitive: energy resistance and SR grants",
   "tags": [
    "transmutation",
    "evil",

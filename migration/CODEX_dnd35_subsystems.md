@@ -92,7 +92,7 @@ def _codex(family):
 | Family | Converted | Gap recorded |
 |---|---:|---:|
 | power | 59 | 321 |
-| maneuver | 66 | 108 |
+| maneuver | 69 | 105 |
 | mystery | 8 | 58 |
 | utterance | 3 | 53 |
 | soulmeld | 9 | 56 |
@@ -149,9 +149,6 @@ def _codex(family):
 | needs card: sibyllic guardian or cerebrilith (the summon op needs the summoned creature's card) | 1 |
 | needs primitive: +/- 5 damage dice on another creature's energy effect (immediate action) | 1 |
 | needs primitive: AC bonus against creatures larger than you (size condition); the +2 on Strength checks alone would drop it | 1 |
-| needs primitive: DR bypass (damage reduction 10/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending) | 1 |
-| needs primitive: DR bypass (damage reduction 20/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending) | 1 |
-| needs primitive: DR bypass (damage reduction 5/adamantine for 1 round when the attack hits; the DR-bypass ruling is pending) | 1 |
 | needs primitive: Hit Dice limit on the target (as daze: a humanoid of 4 HD or less is dazed 1 round, Will negates) | 1 |
 | needs primitive: Hit Dice-limited compulsion to act as disabled (4 HD total, broken by a standard action or damage, Will negates) | 1 |
 | needs primitive: a Spellcraft check to cast spells in an area | 1 |
@@ -160,7 +157,7 @@ def _codex(family):
 | needs primitive: a compulsion to attack oneself (an automatic critical hit with its own weapon, Will negates) | 1 |
 | needs primitive: a compulsion to attack the nearest creature, and then its last attacker, in a 15-ft. burst (Will negates) | 1 |
 | needs primitive: a conjured suit of armor or shield of a chosen kind, donned for the duration | 1 |
-| needs primitive: a conjured weapon of a chosen kind, counted as magic against damage reduction (the DR-bypass ruling is pending) | 1 |
+| needs primitive: a conjured weapon of a chosen kind (a magic weapon against damage reduction; augmented enhancement) | 1 |
 | needs primitive: a created claw that grapples (touch +12, grapple 17 + Int, 3d6 energy each round) | 1 |
 | needs primitive: a creature template as an effect (half-celestial or half-fiend spell-like abilities and a fly speed) | 1 |
 | needs primitive: a duplicate of the manifester as a created creature | 1 |
@@ -170,7 +167,6 @@ def _codex(family):
 | needs primitive: a moving 10-ft. emanation suppressing powers, psionic items and psi-like and supernatural abilities, winking out astral constructs and summoned creatures | 1 |
 | needs primitive: a moving ectoplasmic area (1 point per two manifester levels each round, vision 5 ft., Concentration DC 15 + level to manifest inside) | 1 |
 | needs primitive: a natural bite attack granted for 1 min./level (1d8 for a Medium creature, extra 1d8 per 5 psychic warrior levels) | 1 |
-| needs primitive: a natural weapon's damage dealt as force (no miss chance against incorporeal creatures, overcomes damage reduction as a spell: the DR-bypass ruling is pending) | 1 |
 | needs primitive: a new saving throw at +2 against a compulsion or charm already affecting the subject | 1 |
 | needs primitive: a parasitic personality that manifests the subject's own powers against it each round (Will negates) | 1 |
 | needs primitive: a persistent directed weapon (a 1d6 melee touch attack at +2 against a foe at range, a standard action each attack, 2 Intelligence lost while it lasts) | 1 |
@@ -186,7 +182,6 @@ def _codex(family):
 | needs primitive: a thrown weapon that returns to the thrower's hand at once, usable again the same turn (Will negates for an attended object) | 1 |
 | needs primitive: a triggered glyph (trap) laid over 10 minutes (as glyph of warding) | 1 |
 | needs primitive: a wall of energy (2d6 within 10 ft. and 1d6 to 20 ft. of one side each round, 2d6 + level to those passing through) | 1 |
-| needs primitive: a weapon's damage dealt as force (no miss chance against incorporeal creatures, overcomes damage reduction as a spell: the DR-bypass ruling is pending) | 1 |
 | needs primitive: ability damage (2 Constitution damage on the next claw hit, Fortitude negates) | 1 |
 | needs primitive: ability damage (2 Constitution damage on the next weapon hit, Fortitude negates) | 1 |
 | needs primitive: ability damage and disease (1d4 Intelligence damage at once and each day, Fortitude negates) | 1 |
@@ -209,7 +204,6 @@ def _codex(family):
 | needs primitive: an extra move action in the current round (swift action) | 1 |
 | needs primitive: animated plants as created creatures (as animate plants) | 1 |
 | needs primitive: area illumination level (each 25% less light gives +1 circumstance bonus on Hide checks in the area; more light can dazzle light-sensitive creatures) | 1 |
-| needs primitive: as iron body (damage reduction 15/adamantine, the DR-bypass ruling is pending, immunities and ability changes) | 1 |
 | needs primitive: attack and damage bonus against creatures larger than you (size condition) | 1 |
 | needs primitive: attack chain that stops at the first miss | 1 |
 | needs primitive: attacks of opportunity on any movement, including a 5-foot step | 1 |
@@ -243,8 +237,7 @@ def _codex(family):
 | needs primitive: critical-hit trigger or immunity | 1 |
 | needs primitive: damage conditioned on the target's remaining hit points | 1 |
 | needs primitive: damage over time on every creature in an area | 1 |
-| needs primitive: damage reduction 10/magic (the DR-bypass ruling is pending), immunity to critical hits and ability damage, half acid, electricity and fire damage, no physical attacks | 1 |
-| needs primitive: damage reduction 10/psionics (the DR-bypass ruling is pending), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight | 1 |
+| needs primitive: damage reduction 10/psionics (psionic attacks are not a 3.5 DR property the engine names), immunity to poison and critical hits, no physical attacks, 20 ft. perfect flight | 1 |
 | needs primitive: darkvision granted by an effect | 1 |
 | needs primitive: deleting 1d4 powers from a psionic creature's repertoire (Fortitude negates) | 1 |
 | needs primitive: destroying undead struck by the weapon on a failed Will save (as disruption) | 1 |
@@ -315,6 +308,7 @@ def _codex(family):
 | needs primitive: immediate-action shield bash that makes the target's next attack miss | 1 |
 | needs primitive: immobilized condition (Tome of Magic p.140) from an area save | 1 |
 | needs primitive: immunities as an effect (undead traits: mind-affecting effects, poison, paralysis, stunning, critical hits, Fortitude effects) | 1 |
+| needs primitive: immunity to critical hits and ability damage, half damage from acid, electricity and fire, no physical attacks (its damage reduction 10/magic is automatable) | 1 |
 | needs primitive: immunity to critical hits as an effect | 1 |
 | needs primitive: immunity to death effects, energy drain and negative energy (as death ward) | 1 |
 | needs primitive: immunity to fear effects for the manifester and allies within 20 ft. | 1 |
@@ -342,7 +336,6 @@ def _codex(family):
 | needs primitive: lasting energy rider on an existing claw attack (+1d6 cold, electricity or fire, more on a critical hit) | 1 |
 | needs primitive: lasting nonlethal rider on natural weapon hits (+1d6 nonlethal damage for 1 round/level) | 1 |
 | needs primitive: lasting weapon enchantment (as keen edge: doubled threat range for 10 min./level) | 1 |
-| needs primitive: lasting weapon enchantment against one creature type (undead bane: +2 enhancement and 2d6 extra damage against undead), and good-aligned against damage reduction (the DR-bypass ruling is pending) | 1 |
 | needs primitive: leaving the encounter by teleport (as greater teleport) | 1 |
 | needs primitive: leaving the encounter by teleport (as teleport) | 1 |
 | needs primitive: leaving the encounter for another plane (as plane shift) | 1 |
@@ -428,6 +421,8 @@ def _codex(family):
 | needs primitive: teleport up to one move each turn as a swift action, without provoking attacks of opportunity | 1 |
 | needs primitive: teleport within close range without provoking attacks of opportunity | 1 |
 | needs primitive: teleportation of the manifester and touched creatures (as dimension door) | 1 |
+| needs primitive: the next hit with a weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges) | 1 |
+| needs primitive: the next hit with one natural weapon deals force damage (no miss chance against incorporeal creatures, damage reduction does not apply as to a spell; discharged charges) | 1 |
 | needs primitive: time stop | 1 |
 | needs primitive: true seeing granted by an effect | 1 |
 | needs primitive: two natural claw attacks granted for 1 hour/level (1d4 plus Strength for a Medium creature) | 1 |
@@ -436,6 +431,7 @@ def _codex(family):
 | needs primitive: walking on walls and ceilings at half speed (no Climb checks, Dexterity bonus to AC kept, no jumping or running) | 1 |
 | needs primitive: wall effect (blocks line of sight; damage on passing through) | 1 |
 | needs primitive: weapon damage dice as one size larger | 1 |
+| needs primitive: weapon modifier against one creature type (undead bane: +2 enhancement and 2d6 extra damage against undead); its good alignment against DR is automatable | 1 |
 | needs primitive: weapon range increment multiplier (doubles the range increment of a thrown or ranged weapon) | 1 |
 | needs primitive: weapon reach +5 ft. that no longer threatens adjacent squares | 1 |
 | needs primitive: wild surge and wild magic on all manifesting and casting in an area | 1 |
@@ -466,5 +462,6 @@ def _codex(family):
 | no combat effect: telekinetic movement of an unattended 5-lb. object | 1 |
 | no combat effect: the manifester's mind germinates in a humanoid over one week | 1 |
 | no combat effect: travel through the Plane of Shadow (as shadow walk) | 1 |
+| source: the effects are only by reference to iron body (PH 245, not in the row); needs primitive: immunities and ability score changes of iron body | 1 |
 | source: the text defers to another spell's text (incendiary cloud, as cold) | 1 |
 <!-- end generated -->

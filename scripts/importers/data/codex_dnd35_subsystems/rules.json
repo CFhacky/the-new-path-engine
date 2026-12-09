@@ -1,4 +1,38 @@
 {
+ "maneuver|Tome of Battle|Adamantine Bones": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "dr_bypass": "adamantine",
+       "group": "adamantine_bones.dr",
+       "op": "mod",
+       "stat": "dr",
+       "until": "start",
+       "value": 20
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "c58d176e26495fa6ed85b6689257fa1134ce144d056d84d8a70811880fb73073"
+ },
  "maneuver|Tome of Battle|Adamantine Hurricane": {
   "omits": [
    "every adjacent foe: one foe in a duel"
@@ -901,6 +935,40 @@
   },
   "sha256": "a5917d993ee74759bf986e1be6334ee7f6afbe505905b0ed2505d83e43dc619e"
  },
+ "maneuver|Tome of Battle|Iron Bones": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "dr_bypass": "adamantine",
+       "group": "iron_bones.dr",
+       "op": "mod",
+       "stat": "dr",
+       "until": "start",
+       "value": 10
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "093815721045420ab998736dbe028f27cc73d7c4b8b8630724df440666fa2d79"
+ },
  "maneuver|Tome of Battle|Iron Heart Endurance": {
   "omits": [
    "character level taken as initiator level",
@@ -1635,6 +1703,40 @@
    "time": "main"
   },
   "sha256": "349352cc1ef713d0f1cd157f0b291a5046d23e288f1af1fa32ca0c7bf03b8087"
+ },
+ "maneuver|Tome of Battle|Stone Bones": {
+  "params": [
+   "attack",
+   "bonus",
+   "critical",
+   "dice",
+   "multiplier"
+  ],
+  "rule": {
+   "effects": [
+    {
+     "accuracy": "{attack}",
+     "bonus": "{bonus}",
+     "critical": "{critical}",
+     "dice": "{dice}",
+     "multiplier": "{multiplier}",
+     "on_hit": [
+      {
+       "dr_bypass": "adamantine",
+       "group": "stone_bones.dr",
+       "op": "mod",
+       "stat": "dr",
+       "until": "start",
+       "value": 5
+      }
+     ],
+     "op": "profile"
+    }
+   ],
+   "prepared": true,
+   "time": "main"
+  },
+  "sha256": "492d9cac1fd2dec83cba36b80f713e3c07e271b60bbec2d0d0fe75384980ef51"
  },
  "maneuver|Tome of Battle|Stone Dragon’s Fury": {
   "omits": [

@@ -197,7 +197,10 @@ class Table(unittest.TestCase):
             "needs primitive: epic spellcasting (Spellcraft DC 90)"))
         self.assertTrue(c.result(c.find("Slay", family="epic_spell"))[1].startswith(
             "epic seed spell: needs primitive: epic spell development"))
-        self.assertTrue(c.result(c.find("Align Weapon"))[1].endswith("(DR-bypass ruling pending)"))
+        # DR-bypass ruling (2026-12-09): Align Weapon grants overcome.<alignment>.
+        rule, _ = c.compile_entry("Align Weapon", 5, spell_level=2, concentration=10,
+                                  cost={"slot2": 1}, alignment="evil")
+        self.assertEqual(rule["effects"][0]["stat"], "overcome.evil")
 
     def test_batch_five_rows(self):
         rule, _ = c.compile_entry("Black Tentacles", 7, spell_level=4, concentration=10,
@@ -230,7 +233,8 @@ class Table(unittest.TestCase):
         rule, _ = c.compile_entry("Blistering Radiance", 7, spell_level=4, concentration=10,
                                   cost={"slot4": 1}, dc=17)
         self.assertEqual(rule["effects"][0]["effects"][0]["save"], "fort")
-        self.assertTrue(c.result(c.find("Blessing Of Bahamut"))[1].endswith("(DR-bypass ruling pending)"))
+        rule, _ = c.compile_entry("Blessing Of Bahamut", **c.sample_params(c.find("Blessing Of Bahamut")))
+        self.assertEqual(rule["effects"][0]["dr_bypass"], "magic")
         self.assertTrue(c.result(c.find("Chain Of Eyes"))[1].startswith("no combat effect"))
 
     def test_gaps_are_named(self):

@@ -4,7 +4,8 @@ The Codex's ``terms_and_affixes`` rows for GURPS 4e are the Basic Set's
 enhancements and limitations. A row converts when its modifier changes an
 attack in the fight turn the way its entry says: gcs_gurps.apply_power_modifiers
 holds the rules (Takes Extra Time, Increased Range, Reduced Range, Costs
-Fatigue, Reduced Fatigue Cost, Takes Recharge, Unreliable, Melee Attack). A
+Fatigue, Reduced Fatigue Cost, Takes Recharge, Unreliable, Melee Attack,
+Armor Divisor: the attack's armor_divisor, abilities DR_BYPASS). A
 sheet applies them to a GCS trait with an attack:
 
     "Fire Breath": {"gurps_trait": "Innate Attack (Burning)",
@@ -37,6 +38,8 @@ FAMILY = "terms_and_affixes"
 # A sample use of each modifier, compiled on the GCS Basic Set Innate Attack
 # (Burning) to prove the row runs.
 SAMPLE_TRAIT = "Innate Attack (Burning)"
+# Armor Divisor acts on DR, which the Burning attack's typed packet skips.
+SAMPLE_TRAITS = {"Armor Divisor": "Innate Attack (Impaling)"}
 SAMPLES = {
     "Takes Extra Time": dict(level=1),
     "Increased Range": dict(level=1),
@@ -46,6 +49,7 @@ SAMPLES = {
     "Takes Recharge": dict(level=1),
     "Unreliable": dict(activation=11),
     "Melee Attack": dict(reach="C"),
+    "Armor Divisor": dict(divisor=2),
 }
 
 
@@ -60,7 +64,8 @@ def sample(name):
     mods = [dict(SAMPLES[name], name=name)]
     if name == "Reduced Fatigue Cost":
         mods.insert(0, dict(name="Costs Fatigue", fp=2))
-    rules, receipt = gcs_gurps.compile_trait(SAMPLE_TRAIT, level=1, attack=5, modifiers=mods)
+    trait = SAMPLE_TRAITS.get(name, SAMPLE_TRAIT)
+    rules, receipt = gcs_gurps.compile_trait(trait, level=1, attack=5, modifiers=mods)
     return rules, receipt
 
 
