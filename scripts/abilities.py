@@ -1067,7 +1067,7 @@ EXTRA = {
     "dodge_ac": {"value"},
     "check": {"modifier", "effects"},
     "test": {"stat", "modifier", "kind", "dos", "effects", "fail", "degrees", "fail_degrees",
-             "opposed"},
+             "opposed", "fail_on"},
     "power_roll": {"dice", "bonus", "threshold", "step", "effects", "fail", "degrees"},
     "remove": {"group"},
     "relocate": {
@@ -1368,20 +1368,23 @@ def gurps_success(total, target):
 # wins when it succeeds and the other fails, or both succeed and it has more
 # Degrees of Success; equal Degrees go to the higher Characteristic Bonus,
 # then the lower roll; both failing is a stalemate, which the tester does not
-# win. Success applies ``effects`` and then the one ``degrees`` tier with the
+# win. ``fail_on``: a roll of that or more always fails, whatever the target
+# (Deathwatch core p. 186: "A Focus Power roll of 91-00 always fails").
+# Success applies ``effects`` and then the one ``degrees`` tier with the
 # highest ``min`` the Degrees reach; failure applies ``fail`` and the one
 # ``fail_degrees`` tier. Tiers are alternatives, not cumulative, so a rule
-# whose effect grows with Degrees lists each step whole.
+# whose effect grows with Degrees lists each step whole (a tier of min 0 is
+# the whole outcome at no Degrees, beside an empty ``effects``).
 TEST_STATS = ("test", "test_reroll", "test_pass")
 TEST_NAME = re.compile(r"[a-z][a-z_]*")
 DOS_STYLES = ("tens", "plus_one")
 TEST_KEYS = {"op", "target", "stat", "modifier", "kind", "dos", "effects", "fail", "degrees",
-             "fail_degrees", "opposed"}
+             "fail_degrees", "opposed", "fail_on"}
 
 
 def validate_tiers(tiers, pools, depth):
     require(isinstance(tiers, list) and tiers, "degree tiers are a non-empty list")
-    last = 0
+    last = -1
     for tier in tiers:
         require(isinstance(tier, dict) and set(tier) == {"min", "effects"}, "a tier is min and effects")
         integer(tier["min"], last + 1, 100)
@@ -1399,6 +1402,7 @@ def validate_test(e, pools, depth):
         require(isinstance(e["kind"], str) and TEST_NAME.fullmatch(e["kind"]) is not None
                 and e["kind"] not in CHARACTERISTICS and e["kind"] != "all", "invalid test kind")
     require(e.get("dos", "tens") in DOS_STYLES, "invalid Degrees of Success style")
+    integer(e.get("fail_on", 100), 2, 100)
     require(any(k in e for k in ("effects", "fail", "degrees", "fail_degrees")), "a test has an outcome")
     for key in ("effects", "fail"):
         require(isinstance(e.get(key, []), list), key + " is a list")
@@ -1442,10 +1446,11 @@ def validate_power_roll(e, pools, depth):
         validate_tiers(e["degrees"], pools, depth)
 
 
-def degrees_of(style, target, roll):
+def degrees_of(style, target, roll, fail_on=101):
     """(success, degrees) of a d100 roll against a target number (D100_TEST)."""
-    success = roll <= target
-    margin = (target - roll) if success else (roll - target)
+    success = roll <= target and roll < fail_on
+    # An automatic failure under the target (fail_on) has no margin.
+    margin = (target - roll) if success else max(0, roll - target)
     degrees = margin // 10
     if style == "plus_one":
         degrees += 1
@@ -4005,7 +4010,7 @@ class Turn:
     def fate_left(self, j):
         return self.c[j].get("fate", 0) + self.mod(j, "fate") - self.u[j].get("fate_spent", 0)
 
-    def d100_roll(self, j, k, kind, modifier, style, event, prefix=""):
+    def d100_roll(self, j, k, kind, modifier, style, event, prefix="", fail_on=101):
         """One tester's d100 test (D100_TEST): (success, degrees, target, roll)."""
         names = [k] + ([kind] if kind else [])
         total = modifier + self.mod(j, "test.all") + sum(self.mod(j, "test." + n) for n in names)
@@ -4017,7 +4022,7 @@ class Turn:
             event[prefix + "result"] = "passed"
             return True, 0, target, None
         face = self.die(100)
-        success, degrees = degrees_of(style, target, face)
+        success, degrees = degrees_of(style, target, face, fail_on)
         if not success:
             free = any(self.mod(j, "test_reroll." + n) > 0 for n in names)
             if free or self.fate_left(j) > 0:
@@ -4026,7 +4031,7 @@ class Turn:
                 event[prefix + "first_roll"] = face
                 event[prefix + "reroll"] = "talent" if free else "fate"
                 face = self.die(100)
-                success, degrees = degrees_of(style, target, face)
+                success, degrees = degrees_of(style, target, face, fail_on)
         event[prefix + "roll"] = face
         event[prefix + "result"] = "success" if success else "failure"
         event[prefix + "degrees"] = degrees
@@ -4039,7 +4044,7 @@ class Turn:
         if "kind" in e:
             event["kind"] = e["kind"]
         success, degrees, target, face = self.d100_roll(
-            j, e["stat"], e.get("kind"), e.get("modifier", 0), style, event)
+            j, e["stat"], e.get("kind"), e.get("modifier", 0), style, event, "", e.get("fail_on", 101))
         if "opposed" in e:
             o = e["opposed"]
             k = self.other(i)

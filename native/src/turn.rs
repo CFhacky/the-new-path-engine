@@ -541,9 +541,9 @@ fn test_kind(v: &Value) -> bool {
     v.as_str().is_some_and(|k| test_name(k) && !CHARACTERISTICS.contains(&k) && k != "all")
 }
 /// abilities.degrees_of: (success, Degrees) of a d100 roll against a target.
-fn degrees_of(style: &str, target: i64, roll: i64) -> (bool, i64) {
-    let success = roll <= target;
-    let margin = if success { target - roll } else { roll - target };
+fn degrees_of(style: &str, target: i64, roll: i64, fail_on: i64) -> (bool, i64) {
+    let success = roll <= target && roll < fail_on;
+    let margin = if success { target - roll } else { (roll - target).max(0) };
     (success, margin.div_euclid(10) + i64::from(style == "plus_one"))
 }
 /// abilities.tier: the tier with the highest min the degrees reach.
@@ -556,10 +556,10 @@ fn tier(tiers: Option<&Value>, degrees: i64) -> Vec<Value> {
     }
     chosen
 }
-/// abilities.validate_tiers: ascending mins 1..100, each with effects.
+/// abilities.validate_tiers: ascending mins 0..100, each with effects.
 fn tiers_ok(v: &Value) -> bool {
     let Some(list) = v.as_array().filter(|l| !l.is_empty()) else { return false };
-    let mut last = 0;
+    let mut last = -1;
     for t in list {
         let Some(t) = t.as_object() else { return false };
         let min = t.get("min").filter(|m| is_int(m)).and_then(Value::as_i64);
@@ -567,7 +567,7 @@ fn tiers_ok(v: &Value) -> bool {
             || !t.get("effects").and_then(Value::as_array).is_some_and(|l| !l.is_empty()) {
             return false;
         }
-        last = min.unwrap_or(0);
+        last = min.unwrap_or(-1);
     }
     true
 }
@@ -2701,7 +2701,8 @@ impl Turn {
                         }) && e.get("target").map_or(true, |t| t == "self")
                     });
                     let ok = e.keys().all(|k| matches!(k.as_str(), "op" | "target" | "stat" | "modifier" | "kind" | "dos"
-                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed"))
+                            | "effects" | "fail" | "degrees" | "fail_degrees" | "opposed" | "fail_on"))
+                        && e.get("fail_on").map_or(true, |f| is_int(f) && f.as_i64().is_some_and(|f| (2..=100).contains(&f)))
                         && e.get("target").map_or(true, |t| t == "self" || t == "other")
                         && e.get("stat").and_then(Value::as_str).is_some_and(|k| CHARACTERISTICS.contains(&k))
                         && modifier_ok(e.get("modifier"))
@@ -7422,7 +7423,7 @@ impl Turn {
     /// under ``prefix``; (success, degrees, roll or None).
     #[allow(clippy::too_many_arguments)]
     fn d100_roll(&mut self, j: usize, k: &str, kind: Option<&str>, modifier: i64, style: &str, event: &mut Value,
-                 prefix: &str) -> R<(bool, i64, Option<i64>)> {
+                 prefix: &str, fail_on: i64) -> R<(bool, i64, Option<i64>)> {
         let mut names = vec![k.to_string()];
         if let Some(kind) = kind {
             names.push(kind.to_string());
@@ -7438,7 +7439,7 @@ impl Turn {
             return Ok((true, 0, None));
         }
         let mut face = self.die(100)?;
-        let (mut success, mut degrees) = degrees_of(style, target, face);
+        let (mut success, mut degrees) = degrees_of(style, target, face, fail_on);
         if !success {
             let free = names.iter().any(|n| self.mod_sum(j, &format!("test_reroll.{n}")) > 0);
             if free || self.fate_left(j) > 0 {
@@ -7449,7 +7450,7 @@ impl Turn {
                 event[format!("{prefix}first_roll")] = json!(face);
                 event[format!("{prefix}reroll")] = json!(if free { "talent" } else { "fate" });
                 face = self.die(100)?;
-                (success, degrees) = degrees_of(style, target, face);
+                (success, degrees) = degrees_of(style, target, face, fail_on);
             }
         }
         event[format!("{prefix}roll")] = json!(face);
@@ -7470,7 +7471,9 @@ impl Turn {
         if let Some(kind) = &kind {
             event["kind"] = json!(kind);
         }
-        let (mut success, degrees, face) = self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "")?;
+        let fail_on = e.get("fail_on").and_then(Value::as_i64).unwrap_or(101);
+        let (mut success, degrees, face) =
+            self.d100_roll(j, &stat, kind.as_deref(), modifier, &style, &mut event, "", fail_on)?;
         if let Some(o) = e.get("opposed") {
             let Some(k) = self.other(i) else {
                 return unsupported("opposed test without an opponent");
@@ -7480,7 +7483,7 @@ impl Turn {
             let okind = o.get("kind").and_then(Value::as_str).map(str::to_string);
             let omod = o.get("modifier").and_then(Value::as_i64).unwrap_or(0);
             let (won, against, other_face) =
-                self.d100_roll(k, &ostat, okind.as_deref(), omod, &style, &mut event, "opposed_")?;
+                self.d100_roll(k, &ostat, okind.as_deref(), omod, &style, &mut event, "opposed_", 101)?;
             if success && won {
                 let mine = (degrees, self.characteristic(j, &stat)?.div_euclid(10), -face.unwrap_or(0));
                 let theirs = (against, self.characteristic(k, &ostat)?.div_euclid(10), -other_face.unwrap_or(0));

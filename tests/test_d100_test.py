@@ -98,9 +98,9 @@ class Validation(unittest.TestCase):
                      "fate", "insanity", "corruption", "char.per"):
             a.validate_effect(dict(op="mod", stat=stat, value=1, until="encounter"), {})
         bad = [test(stat="str"), test(kind="ws"), test(kind="all"), test(kind="Fear"),
-               test(dos="dh"), test(modifier="10"), test(save="will", dc=10),
+               test(dos="dh"), test(modifier="10"), test(fail_on=1), test(save="will", dc=10),
                dict(op="test", target="other", stat="t"),
-               test(degrees=[{"min": 0, "effects": [SLOW]}]),
+               test(degrees=[{"min": -1, "effects": [SLOW]}]),
                test(degrees=[{"min": 2, "effects": [SLOW]}, {"min": 1, "effects": [SLOW]}]),
                dict(test(), opposed={"stat": "wp"}),
                dict(op="power_roll", dice="2d10+1", threshold=9, effects=[SLOW]),
@@ -189,6 +189,12 @@ class D100Test(unittest.TestCase):
         (e,), groups, _ = self.run_scene(effect, [90, 95])
         self.assertIsNone(e["winner"])
 
+    def test_fail_on(self):
+        # Target 140, but a roll of 91-00 always fails (Deathwatch Focus Power).
+        (e,), groups, _ = self.run_scene(test(modifier=100, fail_on=91), [93])
+        self.assertEqual((e["target_number"], e["result"], e["degrees"]), (140, "failure", 0))
+        self.assertIn("d100.slow", groups)
+
     def test_power_roll_overbleed(self):
         effect = dict(op="power_roll", dice="2d10", bonus=4, threshold=9, step=5, effects=[copy.deepcopy(SLOW)],
                       degrees=[{"min": 1, "effects": [copy.deepcopy(HASTE)]},
@@ -213,7 +219,7 @@ class D100Test(unittest.TestCase):
 
     def test_kernel_refuses_bad_shapes(self):
         for effect in (test(stat="str"), test(kind="ws"), dict(test(), opposed={"stat": "wp"}),
-                       test(degrees=[{"min": 0, "effects": [SLOW]}]), test(dos="dh")):
+                       test(degrees=[{"min": -1, "effects": [SLOW]}]), test(dos="dh")):
             with self.subTest(effect=effect):
                 state = dict(scene(effect), tape=[], cursor=0)
                 with bridge.native(self.exe), self.assertRaises(bridge.Unsupported) as caught:

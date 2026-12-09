@@ -396,6 +396,9 @@ def creature_card(entry):
     parry_value = idioms.defense(parry) if parry is not None else None
     if s.get("move") is None:
         omitted.append("movement: not stated, speed 30 ft")
+    if any(s["unnatural"].get(k) for k in ("s", "t")):
+        omitted.append("Unnatural Strength or Toughness: a changed characteristic moves its "
+                       "bonus by the tens digit only")
     move = idioms.speed(s["move"][1]) if s.get("move") else 30
     card = {
         "name": entry["name"],
@@ -422,6 +425,9 @@ def creature_card(entry):
         "bab": max(r["effects"][0]["accuracy"] for r in abilities.values()),
         "saves": dict(fort=idioms.save(ch["t"]), ref=idioms.save(ch.get("ag") or 0),
                       will=idioms.save(ch.get("wp") or 0)),
+        # The block's own d100 characteristics, which a d100 test
+        # (abilities.D100_TEST) rolls against: no idiom touches them.
+        "characteristics": {k: v for k, v in ch.items() if v is not None},
         "abilities": abilities,
         "omitted": omitted + ["talents, traits, psychic powers and special rules not listed "
                               "above are not applied"],
