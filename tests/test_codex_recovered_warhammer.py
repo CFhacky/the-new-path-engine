@@ -36,7 +36,7 @@ def dumps(x):
 
 def least_rolls(row, gains=1):
     """The least legal roll of each characteristic change of a mutation."""
-    ranges = m.characteristic_ranges(m.parse_mutation(row), gains)
+    ranges = m.characteristic_ranges(m.mutation_parsed(row), gains)
     return {k: least for k, (least, _) in ranges.items()}
 
 
@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
-            "wh40krp_gear": 12, "wh40krp_forcefield": 0, "wfrp_mutation": 33})
+            "wh40krp_gear": 16, "wh40krp_forcefield": 0, "wfrp_mutation": 40})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -151,7 +151,7 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 33)
+        self.assertEqual(len(rows), 40)
         try:
             for row in rows:
                 fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
@@ -190,7 +190,7 @@ class Conversion(unittest.TestCase):
     def test_no_recovered_text_in_the_repository_files(self):
         """No 60-character run of any recovered text is in this converter's
         committed files."""
-        files = [Path(m.__file__), Path(__file__),
+        files = [Path(m.__file__), Path(__file__), m.HAND,
                  ROOT / "migration" / "IMPORT_codex_recovered_warhammer.md"]
         committed = "\n".join(p.read_text(encoding="utf8") for p in files)
         squash = lambda s: " ".join(s.split())  # noqa: E731
@@ -206,6 +206,82 @@ class Conversion(unittest.TestCase):
         start = text.index(marker)
         body = text[text.index("\n", start) + 1:text.index("<!-- end generated -->")]
         self.assertEqual(body.rstrip("\n"), m.markdown())
+
+
+class HandTable(unittest.TestCase):
+    """data/codex_recovered_warhammer/rules.json: rows translated by hand
+    from their text, committed as rules, numbers and sha256 receipts."""
+
+    def test_entries_are_well_formed(self):
+        table = m.hand_table()
+        self.assertGreater(len(table), 90)
+        for (family, _, name), entry in table.items():
+            with self.subTest(name=name):
+                self.assertIn(family, m.FAMILIES)
+                self.assertTrue(all(len(h) == 64 for h in entry["sha256"]))
+                if "gap" in entry:
+                    self.assertTrue(entry["gap"].startswith(GAP_PREFIXES), entry["gap"])
+                if "mutation" in entry:
+                    self.assertEqual(family, "wfrp_mutation")
+
+    @unittest.skipUnless(m.available(), SKIP)
+    def test_every_entry_matches_rows_in_the_export(self):
+        index = m.recovered()
+        for key, entry in m.hand_table().items():
+            with self.subTest(key=key):
+                rows = index.get(key)
+                self.assertTrue(rows, key)
+                self.assertEqual(sorted({m.digest(r["full"]) for r in rows}), entry["sha256"])
+                for row in rows:
+                    ok, gap = m.row_result(row)
+                    self.assertEqual(gap, entry.get("gap"))
+                    self.assertEqual(ok, "gap" not in entry)
+
+    @unittest.skipUnless(m.available(), SKIP)
+    def test_a_changed_text_drops_the_hand_translation(self):
+        row = next(r for r in m.rows() if r["name"] == "Immensity")
+        changed = dict(row, full=row["full"] + " ")
+        self.assertEqual(m.row_result(changed),
+                         (False, "source: text changed since its hand translation"))
+
+    @unittest.skipUnless(m.available(), SKIP)
+    def test_hand_translations_take_the_source_numbers(self):
+        rows = {(r["book"], r["name"]): r for r in m.rows()}
+        tongue = rows["WFRP: Tome of Corruption", "Biting Tongue"]
+        fragment, _ = m.compile_row(tongue, **FIXTURE, gains=2)
+        self.assertEqual(fragment["abilities"]["Biting Tongue"]["effects"], [dict(
+            op="profile", accuracy=5, dice="1d10", bonus=2, multiplier=1, sb_damage=False)])
+        immensity = rows["WFRP: Tome of Corruption", "Immensity"]
+        self.assertEqual(m.characteristic_ranges(m.mutation_parsed(immensity), 2),
+                         {"t": (20, 20), "ag": (-20, -20)})
+        eye = rows["Rogue Trader — Core Rulebook", "Baleful Eye"]
+        rule, receipt = m.compile_row(eye, **FIXTURE)
+        self.assertEqual(rule["effects"], [dict(op="profile", accuracy=5, dice="1d10", bonus=4,
+                                                multiplier=1, sb_damage=False, pen=7,
+                                                ranged=True, max_range=131)])
+        self.assertTrue(receipt["hand"])
+        sweep = rows["Black Crusade — Tome of Excess", "Sweep"]
+        rule, receipt = m.compile_row(sweep)
+        self.assertEqual(receipt["tests"], {"test.ag": -10, "test.per": -10})
+
+    @unittest.skipUnless(m.available(), SKIP)
+    def test_hand_translated_gear_compiles_on_a_sheet(self):
+        base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
+        tmp = ROOT / "tests" / "_recovered_hand.json"
+        rows = [r for r in m.rows() if r["fam"] == "wh40krp_gear" and m.hand_entry(r)
+                and m.row_result(r)[0]]
+        self.assertEqual(len(rows), 4)
+        try:
+            for row in rows:
+                sheet = copy.deepcopy(base)
+                sheet["characteristics"] = dict(CHARACTERISTICS)
+                rule, _ = m.compile_row(row, **FIXTURE)
+                sheet["abilities"].update(rule if "time" not in rule else {"Recovered " + row["name"]: rule})
+                tmp.write_text(json.dumps(sheet), encoding="utf8")
+                report = characters.compile_files([tmp])
+                self.assertTrue(report["ready"], (row["name"], report["errors"]))
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 @unittest.skipUnless(m.available(), SKIP)
@@ -332,7 +408,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 33)
+        self.assertEqual(count, 40)
 
 
 def invented(effect, fear="0"):
