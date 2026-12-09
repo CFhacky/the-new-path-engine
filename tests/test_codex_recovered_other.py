@@ -247,7 +247,18 @@ class Rules(unittest.TestCase):
                 card = c.apply_armor({"resistance": {}}, e["rule"])
                 self.assertTrue(all(v >= 1 for v in card["resistance"].values()))
             kinds[e["kind"]] += 1
-        self.assertEqual(kinds, Counter(weapon=2, armor=8))
+        self.assertEqual(kinds, Counter(weapon=5, armor=8))
+
+    def test_burst_affixes_add_critical_dice(self):
+        bursts = {key.split("|")[2]: e["rule"] for key, e in converted("weapon")
+                  if "crit_riders" in e["rule"]}
+        self.assertEqual(bursts, {
+            name: {"crit_riders": [{"kind": kind, "value": "1d10", "per_multiplier": True}]}
+            for name, kind in (("Flaming Burst", "fire"), ("Icy Burst", "cold"),
+                               ("Shocking Burst", "electricity"))})
+        profile = c.apply_weapon(dict(c.REFERENCE_PROFILE, multiplier=3), bursts["Icy Burst"])
+        self.assertEqual(abilities.crit_rider_parts(profile),
+                         [dict(kind="cold", value="2d10", critical=True)])
 
     def test_prestige_progressions_give_level_values(self):
         rows = converted("class_progression")

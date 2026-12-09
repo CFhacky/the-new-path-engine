@@ -71,6 +71,7 @@ def weapon_rule(reading, spec_weapon, omit):
     if w.get("unknown"):
         raise Gap("needs primitive: weapon property " + " ".join(w["unknown"]))
     riders = [dict(kind=k, value=v) for k, v in w.get("riders", [])]
+    crit_riders = []
     for prop in w.get("properties", []):
         if prop in parse.RIDERS:
             kind, value = parse.RIDERS[prop]
@@ -78,7 +79,11 @@ def weapon_rule(reading, spec_weapon, omit):
         elif prop in parse.BURSTS:
             kind, value = parse.RIDERS[parse.BURSTS[prop]]
             riders.append(dict(kind=kind, value=value))
-            omit.append(parse.OMIT[prop])
+            if prop in parse.BURST_CRIT:
+                kind, value = parse.BURST_CRIT[prop]
+                crit_riders.append(dict(kind=kind, value=value, per_multiplier=True))
+            else:
+                omit.append(parse.OMIT[prop])
         elif prop == "keen":
             threat = 21 - 2 * (21 - threat)
         elif parse.OMIT.get(prop):
@@ -91,6 +96,8 @@ def weapon_rule(reading, spec_weapon, omit):
         effect["power_category"] = category
     if riders:
         effect["riders"] = riders
+    if crit_riders:
+        effect["crit_riders"] = crit_riders
     if w.get("on_hit"):
         effect["on_hit"] = copy.deepcopy(w["on_hit"])
     label = f"+{w['enhancement']} {base}"
@@ -113,6 +120,10 @@ def property_rule(prop):
     riders = [dict(kind=k, value=int(v) if v.isdigit() else v) for k, v in prop.get("riders", [])]
     if riders:
         effect["riders"] = riders
+    # Critical-hit dice per step of the multiplier (abilities CRIT_RIDERS).
+    crit = [dict(kind=k, value=v, per_multiplier=True) for k, v in prop.get("crit_riders", [])]
+    if crit:
+        effect["crit_riders"] = crit
     if prop.get("precision"):
         effect["precision"] = prop["precision"]
         effect["precision_when"] = "denied_or_flanked"
@@ -268,7 +279,11 @@ def staff_rules(text, name, omit):
 TRIAGE = [
     (r"\bProperty: (?:Armor|Shield)|\+\d (?:[a-z]+ )?(?:full plate|half-plate|banded mail|breastplate|chain ?mail|chain shirt|leather|studded leather|scale mail|splint mail|hide|buckler|(?:light|heavy|tower) (?:steel |wooden )?shield|small steel shield|mithral shirt)\b",
      "armor item (max Dex and check penalty)"),
-    (r"(?:burst|on a successful critical hit|critical multiplier)", "needs primitive: critical-hit damage rider"),
+    # Keyword triage only: critical-hit damage dice exist (abilities
+    # CRIT_RIDERS, hand-translated in specs.py), so a row matched here has
+    # not been read yet.
+    (r"(?:burst|on a successful critical hit|critical multiplier)",
+     "needs review: burst or critical-hit wording (keyword triage)"),
     (r"against (?:any )?(?:evil|good|lawful|chaotic|undead|living|outsider|dragon|aberration|giant|elf|orc|plant)", "needs primitive: modifier limited by target type or alignment"),
     (r"enhancement bonus to (?:your )?(?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)", "needs primitive: ability score modifier"),
     (r"damage reduction|DR \d", "needs primitive: damage reduction modifier"),
