@@ -341,6 +341,22 @@ class Conversion(unittest.TestCase):
             if gap.startswith("source: no combat rule in the text ("):
                 self.assertNotIn("; ", gap)
 
+    def test_batch7_rows(self):
+        # Worn protection with a stated PD and DR for the whole wearer.
+        for name, pd, dr in (("Demon Armor", 5, 8), ("Equestrian Armor", 6, 12),
+                             ("Nimble Plate", 4, 6), ("Strombolt’s Armor", 5, 12),
+                             ("Wizardly Robe", 1, 6)):
+            rules, receipt = g.compile_item(name)
+            effs = rules[name]["effects"]
+            self.assertEqual([(e["stat"], e["value"]) for e in effs], [("defense", pd), ("dr", dr)])
+        _, receipt = g.compile_item("Demon Armor")
+        self.assertTrue(any("GURPS attribute modifier" in o for o in receipt["omitted"]))
+        self.assertTrue(t.item_gap("Superior Sledgehammer").startswith(
+            "source: no combat rule in the text ("))
+        self.assertEqual(t.item_gap("Sentry’s Helmet"),
+                         "needs primitive: hit-location DR (head: DR 4)")
+        self.assertTrue(t.item_gap("Nightwand").startswith("needs primitive: GURPS vision penalty"))
+
     def test_gaps_are_named(self):
         with self.assertRaises(g.Unsupported) as ctx:
             g.compile_spell("Choke", skill=12)

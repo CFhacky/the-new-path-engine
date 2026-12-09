@@ -1835,3 +1835,65 @@ _BATCH6 = {
     "Youth": _nc("removes months of age"),
 }
 SPELL_GAPS.update(_BATCH6)
+
+
+# Corpus-translator batch 7 (needs-feature magic items Brawler's Gauntlets to
+# Wound Wand and spells Accuracy to Create Animal, each read in the full-text
+# Codex export). Worn protection with a stated PD and DR for the whole wearer
+# joins ARMOR (its attribute spells listed as omitted, as for Titan's); the
+# rest name what they do or the primitive or source value they need. Rows
+# whose existing gap the text bears out keep it.
+ARMOR.update({
+    "Demon Armor": dict(pd=5, dr=8, omitted=[attribute_gap("ST +3, HT +3"),
+                                             "Combat Reflexes and High Pain Threshold",
+                                             "Berserker, Bloodlust and Bully disadvantages",
+                                             "reactions -3 (-5 from the holy, +3 from the "
+                                             "depraved)"]),
+    "Equestrian Armor": dict(pd=6, dr=12, omitted=[attribute_gap("Might +2, Vigor +2, "
+                                                                 "Dexterity +2"),
+                                                   "Missile Shield (needs primitive: "
+                                                   "immunity to missiles)",
+                                                   "Scrywall, Hide Thoughts, Hawk Vision and "
+                                                   "an Invisible helmet",
+                                                   "a misty steed that cannot fight (Move 16, "
+                                                   "Walk on Air)"]),
+    "Nimble Plate": dict(pd=4, dr=6, omitted=[attribute_gap("DX +4, including all Dodges"),
+                                              "half weight"]),
+    "Strombolt\u2019s Armor": dict(pd=5, dr=12, omitted=[attribute_gap("Might +4, Vigor +3"),
+                                                         "magic resistance (level not stated)",
+                                                         "a giant's-eye view from the helm",
+                                                         "fits only Halfling-sized wearers"]),
+    "Wizardly Robe": dict(pd=1, dr=6, omitted=["+2 on reactions from non-mages",
+                                               "cleans and repairs itself for fatigue"]),
+})
+for _n in ("Demon Armor", "Equestrian Armor", "Nimble Plate", "Strombolt\u2019s Armor"):
+    ITEM_GAPS.pop(_n, None)
+
+ITEM_GAPS.update({
+    "Octopus Harness": ("needs primitive: extra arms (four ST 12 arms flail at DX-2 for 1d "
+                        "crushing, reach C or 1, and give +6 to Grapple; each arm DR 2)"),
+    "Phial of Mystic Mists": FRIGHT + (" (anyone within a hex of the Mists; the Mists are "
+                                       "otherwise harmless)"),
+    "Sentry\u2019s Helmet": "needs primitive: hit-location DR (head: DR 4)",
+    "Gate Gun": ("source: the gun fired is the M134 minigun (p. HT109), not a Basic Set "
+                 "weapon (Accuracy and Snap Shot of the Walther PPK)"),
+    "Devastator Crossbow": ("source: the guns are Ultra-Tech (Storm Pistol, p. UT2 49), and "
+                            "the shaped-charge bolts' 6dx6(10) needs primitive: armor divisor"),
+    "The Mangier": ("needs primitive: change of a weapon's damage type (a two-handed maul "
+                    "doing swing impaling instead of crushing, never stuck)"),
+    "Theft-Proof Tapestries": SUFFOCATE + (" (animated tapestries enfold and smother a thief: "
+                                           "ST 30, DX 12, HT 16, DR 6)"),
+    "Undersea Golem": SUMMONED + " (a golem: ST 90, DX 12, HT 15/80, PD 3, DR 13, fist 10d)",
+    "Superior Sledgehammer": _nc("a siege hammer that will not strike living things"),
+    "Djinni Ring": ALT_FORM + (" (Body of Air and Etherealness, with Flight, Create Air and "
+                               "Shape Air)"),
+    "Nightwand": VISION_AREA + (" (Darkness up to 5 hexes across, seen through only by Dark "
+                                "Vision)"),
+    "Nightlight": VISION_AREA + " (Darkness in the user's hex and a 3-yard cone)",
+    "Narcissus Window": ("needs primitive: helplessness from viewing an object (Will to "
+                         "resist, lasts until Remove Curse)"),
+})
+SPELL_GAPS.update({
+    "Corpulence": ("needs primitive: girth level change (the Fat and Skinny disadvantages; "
+                   "rigid armor constricts for DR/3 crushing, then suffocation)"),
+})

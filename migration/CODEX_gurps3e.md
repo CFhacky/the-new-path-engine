@@ -37,7 +37,7 @@ Spells and magic items compile from code:
 | Codex family | Rows with text | Converted |
 |---|---:|---:|
 | gurps3e_creature | 853 | 673 |
-| gurps3e_item | 752 | 79 |
+| gurps3e_item | 752 | 84 |
 | gurps3e_spell | 766 | 47 |
 
 Run `python scripts/importers/codex_gurps3e.py --markdown` for the full gap
@@ -45,7 +45,7 @@ table. The largest gaps:
 
 | Gap | Rows |
 |---|---:|
-| source: no combat rule in the text (utility or plot item) | 270 |
+| source: no combat rule in the text (utility or plot item) | 259 |
 | source: no combat rule in the text (utility spell) | 77 |
 | source: damage not legible in the stat block (OCR) | 90 |
 | source: information spell (no combat effect) | 52 |
@@ -187,6 +187,28 @@ ITEM_GAPS and SPELL_GAPS updates under "batch 6" in
   creatures, facing, barriers, extra arms, hand-location DR, missiles that
   ignore cover, encasement, lasso and web grapples, thrown spells, golems
   and so on.
+
+Corpus-translator batch 7 (needs-feature magic items, Brawler's Gauntlets to
+Wound Wand, and spells, Accuracy to Create Animal, each read in the full-text
+export; the ARMOR, ITEM_GAPS and SPELL_GAPS updates under "batch 7" in
+`codex_gurps3e_lib/translate.py`):
+
+- **Translated (5 items):** Demon Armor (PD 5, DR 8), Equestrian Armor (PD 6,
+  DR 12), Nimble Plate (PD 4, DR 6), Strombolt's Armor (PD 5, DR 12) and the
+  Wizardly Robe (PD 1, DR 6) as worn protection with stated numbers; their
+  attribute spells stay listed as omitted (no approved GURPS attribute
+  conversion).
+- **Re-read verdicts:** the Superior Sledgehammer will not strike living
+  things (no combat). Rows the earlier default called utility now name what
+  they need: a Darkness globe (Nightwand, Nightlight), the Djinni Ring's Body
+  of Air, the Mystic Mists' Fright Check, the Sentry's Helmet's head DR, the
+  Undersea Golem and Theft-Proof Tapestries as created foes, the Narcissus
+  Window's helplessness, and the Gate Gun's and Devastator Crossbow's
+  non-Basic-Set guns. The Octopus Harness, The Mangier and Corpulence get
+  exact primitives (extra arms, damage-type change, girth level change).
+- **Kept gaps:** the other rows' gaps match the text (attribute and skill
+  modifiers, hit-location DR, armor divisors, golems, enchantments, alternate
+  forms, control, resistance by another spell and so on).
 
 ## How rows are converted
 
