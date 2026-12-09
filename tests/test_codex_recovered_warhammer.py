@@ -102,7 +102,7 @@ class Conversion(unittest.TestCase):
         counts, _, _ = m.report()
         self.assertEqual({f: c["converted"] for f, c in counts.items()}, {
             "wh40krp_weapon": 161, "wh40krp_armour": 112, "wfrp_gear": 54,
-            "wh40krp_gear": 16, "wh40krp_forcefield": 0, "wfrp_mutation": 40})
+            "wh40krp_gear": 18, "wh40krp_forcefield": 0, "wfrp_mutation": 45})
 
     def test_only_recovered_rows_are_claimed(self):
         import rule_sources
@@ -151,7 +151,7 @@ class Conversion(unittest.TestCase):
         base = json.loads((CONTROLS / "hobgoblin-warrior.json").read_text(encoding="utf8"))
         tmp = ROOT / "tests" / "_recovered_mutant.json"
         rows = list(converted("mutation"))
-        self.assertEqual(len(rows), 40)
+        self.assertEqual(len(rows), 45)
         try:
             for row in rows:
                 fragment, receipt = m.compile_row(row, **FIXTURE, rolls=least_rolls(row))
@@ -270,7 +270,7 @@ class HandTable(unittest.TestCase):
         tmp = ROOT / "tests" / "_recovered_hand.json"
         rows = [r for r in m.rows() if r["fam"] == "wh40krp_gear" and m.hand_entry(r)
                 and m.row_result(r)[0]]
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 6)
         try:
             for row in rows:
                 sheet = copy.deepcopy(base)
@@ -408,7 +408,7 @@ class KernelParity(unittest.TestCase):
                 count += 1
         finally:
             tmp.unlink(missing_ok=True)
-        self.assertEqual(count, 40)
+        self.assertEqual(count, 45)
 
 
 def invented(effect, fear="0"):
