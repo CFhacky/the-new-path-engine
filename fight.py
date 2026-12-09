@@ -331,6 +331,19 @@ def graft(report, donor_name):
             row = addable(prefix).get(donor_name)
             if row is None:
                 continue
+            if row.get("weapon"):
+                # A translated weapon: the fighter swings it with its own best
+                # attack total and Strength bonus (when its card has a score).
+                card = report["card"]
+                best = max((e["accuracy"] for r in report.get("rules", {}).values() if isinstance(r, dict)
+                            for e in r.get("effects", [])
+                            if e.get("op") == "profile" and type(e.get("accuracy")) is int),
+                           default=card.get("bab", 0))
+                strength = (card.get("attributes") or {}).get("str")
+                bonus = (strength - 10) // 2 if type(strength) is int else 0
+                if type(strength) is not int:
+                    LEFT_OUT.append(f"{row['name']}: Strength bonus to damage ({card['name']} has no Strength score)")
+                row = dict(row, rule=translated.weapon_rule(row["weapon"], attack=best, strength_bonus=bonus))
             _add_rule(report, row["name"], row["rule"], row.get("receipt"))
             report["card"]["name"] = f"{report['card']['name']} with {row['name']}"
             return [row["name"]]

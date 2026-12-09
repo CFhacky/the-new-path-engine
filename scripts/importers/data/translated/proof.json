@@ -87,5 +87,37 @@
    "Strike to Injure, Strike to Stun",
    "skills"
   ]
+ },
+ "wh40krp_weapon|Dark Heresy — Core Rulebook|Power Sword": {
+  "sha256": [
+   "691bf7597ee857afe7150e15eff806fa5ee79d595419b4c792eb9b36b105f3a3"
+  ],
+  "tier": 4,
+  "kind": "weapon",
+  "weapon": {
+   "dice": "1d8",
+   "bonus": 3,
+   "attack": 1,
+   "critical": 19,
+   "power_category": "one_hand",
+   "enhancement": 3
+  },
+  "gurps": {
+   "name": "Power Sword",
+   "skill": "Broadsword or Force Sword",
+   "damage": "sw+3 cut, armor divisor (5)",
+   "reach": "1",
+   "parry": "0",
+   "notes": "Gadget: Breakable (DR 6), Can Be Stolen"
+  },
+  "basis": [
+   "1d10+5 E, Pen 5 -> longsword frame 1d8 19-20 with +3 damage; Pen 5 -> +3 enhancement for overcoming DR (magic, cold iron, silver)",
+   "Balanced: +10 Parry = +1 (percentile table)",
+   "GURPS: Armor Divisor (5) for extreme penetration"
+  ],
+  "omitted": [
+   "Power Field: destroys a parried weapon 75% of the time",
+   "Balanced +1 Parry (not applied to a grafted weapon)"
+  ]
  }
 }

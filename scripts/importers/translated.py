@@ -15,6 +15,7 @@ JSON object keyed "family|book|name":
      "kind": "creature",         # or "rule"
      "sheet": {...},             # creature: a 3.5 sheet (examples/characters/controls)
      "rules": {label: rule},     # rule: abilities.py rules a fighter is given
+     "weapon": {...},            # weapon: dice, bonus, attack, strength (1, 1.5 or 0), critical...
      "pools": {pool: {...}},     # rule: the pools its costs spend, when any
      "gurps": {...},             # the GURPS 4e block (ST, DX, IQ, HT, HP, DR, attacks, points)
      "basis": [...],             # the exchange-rate lines used
@@ -40,8 +41,12 @@ import tempfile
 NAME = "translated"
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / "data" / "translated"
-KINDS = ("creature", "rule")
-ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "gurps", "basis", "omitted", "actor"}
+KINDS = ("creature", "rule", "weapon")
+ENTRY_KEYS = {"sha256", "tier", "kind", "sheet", "rules", "pools", "weapon", "gurps", "basis", "omitted", "actor"}
+# A weapon entry: the 3.5e weapon. "attack" is its own attack modifier
+# (enhancement, masterwork); the wielder supplies the rest (weapon_rule).
+WEAPON_KEYS = {"dice", "bonus", "attack", "strength", "critical", "multiplier", "ranged", "max_range",
+               "power_category", "enhancement", "overcomes", "aligned_dice", "extra_dice"}
 
 
 def _scripts(name):
@@ -97,6 +102,25 @@ def validate_rule(rule, pools):
         abilities.validate_effect(e, set(pools) | set(rule.get("cost", {})))
 
 
+def weapon_rule(entry, *, attack, strength_bonus):
+    """The attack rule of a translated weapon in a wielder's hands: the
+    wielder's attack total and Strength bonus, plus the weapon's own."""
+    w = entry.get("weapon")
+    if not isinstance(w, dict) or set(w) - WEAPON_KEYS or not isinstance(w.get("dice"), str):
+        raise ValueError("weapon needs dice and only weapon fields")
+    strength = w.get("strength", 0 if w.get("ranged") else 1)
+    if strength not in (0, 1, 1.5):
+        raise ValueError("strength must be 0, 1 or 1.5")
+    effect = dict(op="profile", accuracy=attack + int(w.get("attack", 0)), dice=w["dice"],
+                  bonus=int(w.get("bonus", 0)) + int(strength_bonus * strength))
+    for k in WEAPON_KEYS - {"dice", "bonus", "attack", "strength"}:
+        if k in w:
+            effect[k] = w[k]
+    rule = dict(time="main", effects=[effect])
+    validate_rule(rule, {})
+    return rule
+
+
 def check(entry):
     """Raise ValueError unless the entry is a complete, valid translation."""
     if not isinstance(entry, dict) or set(entry) - ENTRY_KEYS:
@@ -116,6 +140,8 @@ def check(entry):
         report = compile_sheet(entry["sheet"])
         if not report.get("ready"):
             raise ValueError("sheet does not compile: " + "; ".join(report.get("errors", []))[:300])
+    elif entry["kind"] == "weapon":
+        weapon_rule(entry, attack=0, strength_bonus=0)
     else:
         rules = entry.get("rules")
         if not isinstance(rules, dict) or not rules:
@@ -194,9 +220,13 @@ def convert_rules():
     """Rows for fight.py's ADDABLE: one per rule of every rule entry."""
     out = []
     for key, (written, entry) in sorted(table().items()):
-        if entry.get("kind") != "rule" or not valid(key):
+        if entry.get("kind") not in ("rule", "weapon") or not valid(key):
             continue
         name = written.split("|", 2)[2]
+        if entry["kind"] == "weapon":
+            out.append(dict(name=name, status="converted", weapon=entry, rule={"weapon": True},
+                            receipt=dict(omitted=list(entry.get("omitted", [])))))
+            continue
         for label, rule in entry["rules"].items():
             shown = name if len(entry["rules"]) == 1 else f"{name} {label}"
             out.append(dict(name=shown, status="converted", rule=rule,
