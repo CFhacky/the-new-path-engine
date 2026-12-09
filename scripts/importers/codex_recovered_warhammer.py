@@ -222,6 +222,30 @@ NO_ENGINE_EFFECT = {"reliable", "accurate", "inaccurate", "innacurate", "ogryn p
 APPLIED = {"primitive": ("primitive", True), "armour piercing": ("pen", 1),
            "tearing": ("drop_lowest", 1), "impact": ("drop_lowest", 1)}
 FORTY_K_ONLY = {"primitive", "tearing"}
+# Qualities that change the wielder's own d100 Parry (and attack) test, as
+# (Parry %, attack %). 40K: Balanced "+10 to Parry", Unbalanced "-10 when used
+# to Parry", Defensive "+15 to Parry, -10 to attacks" (Dark Heresy core,
+# weapon special qualities). WFRP: Defensive "+10% bonus on parry attempts"
+# (Old World Armoury p.43). The hybrid fight rolls no d100 Parry: by the
+# owner's percentile table (system-translator, 10 percentile points = 1
+# point) each full 10% is 1 point of the hybrid Parry rating or attack.
+PARRY_QUALITY = {
+    "wh40krp_weapon": {"balanced": (10, 0), "unbalanced": (-10, 0), "defensive": (15, -10)},
+    "wfrp_gear": {"defensive": (10, 0)},
+}
+
+
+def percent_points(percent):
+    """Whole hybrid points of a d100 modifier (10% = 1, toward zero)."""
+    return int(percent / 10)
+
+
+def parry_points(family, kept):
+    """(Parry points, attack points) the kept qualities give their wielder."""
+    table = PARRY_QUALITY.get(family, {})
+    parry = sum(table[q][0] for q in kept if q in table)
+    attack = sum(table[q][1] for q in kept if q in table)
+    return percent_points(parry), percent_points(attack)
 # Lines whose Primitive quality is the Dark Heresy (1st edition) rule: the
 # target's Armour Points doubled unless its armour is Primitive too (Rogue
 # Trader and Deathwatch core word it the same way), and whose Primitive
@@ -248,7 +272,7 @@ FORTY_K_QUALITY = {
     "unbalanced": "needs primitive: d100 Parry test modifier",
     "defensive": "needs primitive: d100 Parry test modifier",
     "unwieldy": "needs primitive: weapon cannot parry (Unwieldy)",
-    "fast": "needs primitive: d100 Parry test modifier",
+    "fast": "needs primitive: defender's Parry and Dodge modifier against this weapon (Fast)",
     "flexible": "needs primitive: unparryable attack (Flexible)",
     "power field": "needs primitive: weapon destruction on parry (Power Field)",
     "blast": "needs primitive: area weapon (Blast)",
@@ -285,8 +309,8 @@ FORTY_K_QUALITY = {
     "sanctified": "needs primitive: bonus damage against daemons (Sanctified)",
 }
 WFRP_QUALITY = {
-    "fast": "needs primitive: d100 Parry and Dodge modifier (Fast)",
-    "slow": "needs primitive: d100 Parry and Dodge modifier (Slow)",
+    "fast": "needs primitive: defender's Parry and Dodge modifier against this weapon (Fast)",
+    "slow": "needs primitive: defender's Parry and Dodge modifier against this weapon (Slow)",
     "defensive": "needs primitive: d100 Parry test modifier (Defensive)",
     "balanced": "needs primitive: off-hand Parry (Balanced)",
     "pummelling": "needs primitive: stun on hit (Pummelling)",
@@ -342,6 +366,9 @@ def _check_qualities(names, table):
             kept.append(q)
             continue
         if q in APPLIED and (q in FORTY_K_ONLY) == (table is FORTY_K_QUALITY):
+            kept.append(q)
+            continue
+        if q in PARRY_QUALITY["wh40krp_weapon" if table is FORTY_K_QUALITY else "wfrp_gear"]:
             kept.append(q)
             continue
         if q in table:
@@ -1301,7 +1328,15 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
     if k == "attack" or (entry is not None and "weapon" in entry):
         parsed = _hand_weapon(entry) if entry is not None else parse_weapon(row)
         effect = _profile(parsed, attack, strength_bonus)
-        rule = dict(time="main", effects=[effect])
+        parry, to_hit = parry_points(row["fam"], parsed["kept"])
+        effect["accuracy"] += to_hit
+        effects = [effect]
+        if parry:
+            # The wielder parries with the weapon it fights with: the
+            # modifier holds from its first use to the end of the fight.
+            effects.insert(0, dict(op="mod", stat="defense", value=parry, until="encounter",
+                                   group="wh." + fold(row["name"]).replace(" ", "-") + ".parry"))
+        rule = dict(time="main", effects=effects)
         if parsed.get("braced"):
             # Heavy weapons fire braced: bracing is a Half Action and "once
             # braced the firer cannot move" (Dark Heresy core, Bracing), so
@@ -1310,6 +1345,9 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
             rule["full_round"] = True
         _validate(rule)
         omitted = ["d100 attack test", "Righteous Fury (the engine's Fury applies)"]
+        if parry or to_hit:
+            omitted.append("the Parry modifier starts when the weapon is first used "
+                           "(10% = 1 point; a remainder under 10% is dropped)")
         if parsed.get("braced"):
             omitted.append("unbraced fire at -30 (the profile always braces)")
         if parsed["ranged"]:
@@ -1320,7 +1358,8 @@ def compile_row(row, *, attack=None, strength_bonus=None, gains=1, rolls=None):
         if entry is not None:
             omitted += entry.get("omitted", [])
         return rule, receipt(row, kind="attack", damage_type=parsed["damage_type"],
-                             no_engine_effect=[q for q in parsed["kept"] if q not in APPLIED],
+                             no_engine_effect=[q for q in parsed["kept"] if q not in APPLIED
+                                               and q not in PARRY_QUALITY.get(row["fam"], {})],
                              omitted=omitted, **extra)
     if k == "armour":
         if entry is not None and "armour" in entry:
