@@ -306,7 +306,7 @@ class Gaps(Contract):
             ({"shared_hp": "Nobody"}, {"error": "'Nobody' is not in list"}),
             ({"team": "Arik"}, {"error": "need opposing teams"}),
             ({"sustain": {"Single": {"rounds": 1, "range": 1, "effects": [{"op": "heal"}]}}},
-             {"unsupported": "start sustain effects"}),
+             {"unsupported": "start input missing key value"}),
             ({"team": 3}, {"unsupported": "start value team"}),
         ]
         for patch, expected in cases:

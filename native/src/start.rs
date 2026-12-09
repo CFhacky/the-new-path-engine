@@ -11,8 +11,6 @@
 //!
 //! - `start input {what}`: the reference stops with a Python error other
 //!   than ValueError (KeyError, TypeError, AttributeError) on this input;
-//! - `start sustain effects`: sustained effects need `abilities.validate_effect`,
-//!   which is not ported;
 //! - `start value {what}`: a value the reference accepts but never produces
 //!   (a non-string team, a non-integer seed or initiative, a message that
 //!   would need Python's repr of text the port does not classify).
@@ -20,6 +18,8 @@
 //! Validation follows `roster.start` statement by statement, in its order
 //! (Python's short-circuit evaluation included), so the first failure is the
 //! reference's first failure.
+
+mod effects;
 
 use crate::pyrandom::Random;
 use serde::de::{Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
@@ -1122,8 +1122,10 @@ fn actor(
         if let Some(cl) = opt(spec, "cl")? {
             integer(cl, 0, BIG)?;
         }
-        if !rows(idx(spec, "effects")?, "sustain effects")?.is_empty() {
-            return unsupported("start sustain effects");
+        // abilities.validate_effect over each effect, with the card's pools.
+        let no_pools = J::Obj(Vec::new());
+        for effect in rows(idx(spec, "effects")?, "sustain effects")? {
+            effects::validate_effect(effect, opt(card, "pools")?.unwrap_or(&no_pools), 0)?;
         }
     }
     if let Some(v) = x.get("exit") {

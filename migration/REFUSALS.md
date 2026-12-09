@@ -67,7 +67,7 @@ A checkpoint whose state key format is not this release's "new-path-encounter/1"
 
 Scope: **reference failure**.
 
-Encounter creation (start.rs, the start request): roster.start stops here with KeyError, TypeError or AttributeError (a missing key, a value of the wrong kind, an unhashable value), not a ValueError; the port refuses rather than imitate the crash.
+Encounter creation (start.rs, the start request): roster.start stops here with KeyError, TypeError or AttributeError (a missing key, a value of the wrong kind, an unhashable value), not a ValueError; the port refuses rather than imitate the crash. A sustained spell's effects are validated natively (start/effects.rs, the port of abilities.validate_effect) and refuse the same way where the reference crashes.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
@@ -77,21 +77,11 @@ Encounter creation (start.rs, the start request): roster.start stops here with K
 
 Scope: **input guard**.
 
-Encounter creation (start.rs): a value roster.start accepts but the reference never produces: a non-string team, a seed other than an integer or string, a non-boolean scoped, a non-integer initiative or (with Combat Reflexes) dexterity, an incapacitated trait without an integer own_turns_completed, or a ValueError message that would need Python's repr of text outside Latin-1, Latin Extended-A and General Punctuation.
+Encounter creation (start.rs): a value roster.start accepts but the reference never produces: a non-string team, a seed other than an integer or string, a non-boolean scoped, a non-integer initiative or (with Combat Reflexes) dexterity, an incapacitated trait without an integer own_turns_completed, or a ValueError message that would need Python's repr of text outside Latin-1, Latin Extended-A and General Punctuation, or the order of a Python set of several names (a sustained effect with more than one unknown field: abilities.validate_effect's 'unknown effect fields' message).
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `start::unported` | `start value {what}` | 1 | no |
-
-### start-sustain-effects
-
-Scope: **M2 port**.
-
-Encounter creation (start.rs): an actor's sustain entry with effects; roster.py start validates each with abilities.validate_effect, which start.rs does not port. Sustain entries without effects are validated natively.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `start::actor` | `start sustain effects` | 1 | no |
 
 ### actor-keys
 
@@ -255,17 +245,6 @@ The kernel admits tactics_revision 1 or 2, or a per-actor list of skill tiers (r
 | --- | --- | --- | --- |
 | `new` | `tactical revision` | 1 | no |
 
-### provoking-rows
-
-Scope: **M2 port**.
-Owner: WP3 (unassigned residual).
-
-Action-table rows beyond the six the kernel prices (turn.rs PROVOKING); roster.py:1580 provoke_action takes any skill_check.ACTIONS_TABLE row.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `provoke_threats_as` | `provoking action {reason}` | 1 | no |
-
 ### cone
 
 Scope: **input guard**.
@@ -425,25 +404,16 @@ roster.Turn.summon takes the sheet's first summoning rule in dict order (roster.
 | --- | --- | --- | --- |
 | `summon` | `summoning rules without their sheet order` | 1 | no |
 
-### infinite-distance
-
-Scope: **M2 explicit refusal**.
-
-Across planes roster.Turn.distance is math.inf (roster.py:808-810) and the reference logs it in the event; JSON has no infinity (serde would write null), so the kernel refuses rather than emit a different event.
-
-| Function | Reason | Sites | Reached by the grid |
-| --- | --- | --- | --- |
-| `prepare_action` | `infinite distance in event` | 1 | no |
-
 ### reference-failures
 
 Scope: **reference failure**.
 
-States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone or line without an aim reads self.people[None] (TypeError) at roster.py:1940.
+States where the reference fails with a Python error: summoning without a summoning rule raises StopIteration at roster.py:540-541 (roster.start's 'summoner has no summoning rule', roster.py:352-359, keeps it out of started states); a sustained spell without a target reads self.c[None] (TypeError) at roster.py:1645-1649; a cone or line without an aim reads self.people[None] (TypeError) at roster.py:1940; a rule whose provokes names the action table's citation key (_source, a string and no row) reads a string by key (TypeError) in roster.Turn.provoke_threats.
 
 | Function | Reason | Sites | Reached by the grid |
 | --- | --- | --- | --- |
 | `summon` | `summoning without a summoning rule` | 1 | no |
+| `provoke_threats_as` | `provoking action without a table row` | 1 | no |
 | `fire` | `sustained spell without a target` | 1 | no |
 | `cone` | `cone without an aim` | 1 | no |
 | `line` | `line without an aim` | 1 | no |
@@ -820,10 +790,9 @@ Shapes abilities.py validation rejects before a fight: validate_seconds (a main-
 
 ## Totals
 
-Sites: 319.
+Sites: 317.
 
-- M2 port: 2
-- M2 explicit refusal: 17
+- M2 explicit refusal: 16
 - input guard: 285
 - per value: 5
-- reference failure: 10
+- reference failure: 11
