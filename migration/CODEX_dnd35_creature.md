@@ -140,7 +140,7 @@ alignment; the sheet's `dr` is hybrid armor DR), flight, swim, climb and
 burrow speeds, and non-energy riders (poison, disease, ability damage,
 improved grab). The engine primitives that would convert the most further
 rows or features are 0-ft reach for swarms, swarm damage, ability damage,
-line areas, and DR with a bypass.
+and DR with a bypass. Line breath weapons convert (abilities LINE_AREA).
 
 ## Sheet opt-in
 

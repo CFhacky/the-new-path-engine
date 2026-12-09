@@ -151,6 +151,22 @@ class Compile(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.compile_feat("Unbelievable Luck", save="charisma")
 
+    def test_scaled_dice(self):
+        rule, receipt = c.compile_feat("Infernal Sorcerer Howl", spell_level=5, cha_mod=3)
+        howl = rule["effects"][0]
+        self.assertEqual((howl["value"], howl["dc"], howl["cone"]), ("5d6", 18, 30))
+        self.assertEqual(receipt["needs"], ["spell_slots"])
+        with self.assertRaises(ValueError):
+            c.compile_feat("Infernal Sorcerer Howl", spell_level=0, cha_mod=3)
+
+    def test_batch7_translations(self):
+        rule, _ = c.compile_feat("Insightful Reflexes", int_mod=4, dex_mod=1)
+        self.assertEqual(rule["effects"][0]["value"], 3)
+        rule, _ = c.compile_feat("Magic Devotion", character_level=9, ranged_touch_attack=7)
+        bolt = rule["effects"][0]
+        self.assertEqual((bolt["dice"], bolt["max_range"], bolt["touch"]), ("4d6", 50, True))
+        self.assertEqual(c.metamagic("Initiate of Garyx")[1:], (0, {"codex.initiate_of_garyx": 1}))
+
     def test_pools(self):
         card = c.opt_in(control("hobgoblin-warrior.json"), "Unbelievable Luck", save="will")
         card = c.opt_in(card, "Survivor's Luck")
