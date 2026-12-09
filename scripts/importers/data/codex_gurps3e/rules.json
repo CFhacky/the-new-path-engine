@@ -298,7 +298,17 @@
   "sha256": "d401a73b6d46dad1db4fb01f80964564066df0f68a172c2188a5a0b0809a3cc4"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
+  "armor": {
+   "dr": 8,
+   "omitted": [
+    "needs primitive: GURPS attribute modifier (ST +3, HT +3; no approved conversion to the d20 ability-score modifier)",
+    "Combat Reflexes and High Pain Threshold",
+    "Berserker, Bloodlust and Bully disadvantages",
+    "reactions -3 (-5 from the holy, +3 from the depraved)"
+   ],
+   "pd": 5
+  },
+  "params": [],
   "sha256": "ac9092140aa1150fb582f4c33dcd0f0081308d41ae0ad661cbcc1f26b943e203"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Demon Wand": {
@@ -436,7 +446,17 @@
   "sha256": "ebbc543008fcddbcaf25041316cd72a596035d526021309e5dfb9004249c9613"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Equestrian Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT, DX; no approved conversion to the d20 ability-score modifier)",
+  "armor": {
+   "dr": 12,
+   "omitted": [
+    "needs primitive: GURPS attribute modifier (Might +2, Vigor +2, Dexterity +2; no approved conversion to the d20 ability-score modifier)",
+    "Missile Shield (needs primitive: immunity to missiles)",
+    "Scrywall, Hide Thoughts, Hawk Vision and an Invisible helmet",
+    "a misty steed that cannot fight (Move 16, Walk on Air)"
+   ],
+   "pd": 6
+  },
+  "params": [],
   "sha256": "64b6fb61801a06d45f3b7934d09b1a5392b2e75c9a605eb558e061b7c51d17cd"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|Erindir's Endless Path": {
@@ -1423,7 +1443,7 @@
   "sha256": "99b9db735cfbc9ed81bbddf1d3e05eabf6273d8893ac228a92ad1ca3cedad90f"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|The Mangier": {
-  "gap": "needs primitive: damage that ignores armor",
+  "gap": "needs primitive: change of a weapon's damage type (a two-handed maul doing swing impaling instead of crushing, never stuck)",
   "sha256": "584dff7849b63942c785f066fcf8faa6951e118a4b47ea60180d0f2d650de711"
  },
  "gurps3e_item|GURPS Magic Items 1 (3e)|The Merciful Bow": {
@@ -2662,7 +2682,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Narcissus Window": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: helplessness from viewing an object (Will to resist, lasts until Remove Curse)",
   "sha256": "012a1fe595039f75d1818215f90374ffeeafa10ce88f59be3cd14a5b6a3ddf6a"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nightbloom": {
@@ -2670,11 +2690,19 @@
   "sha256": "7017ebd0306e5cba42d7c0fd91a4771ceb936eec713861a684343c822dbeb5b0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nightwand": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: GURPS vision penalty in an area (Darkness up to 5 hexes across, seen through only by Dark Vision)",
   "sha256": "6f750925c682c8225393c05edde6d7f03deb750b7d23574aa5a7f1b7aafe7478"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nimble Plate": {
-  "gap": "needs primitive: GURPS attribute modifier (DX; no approved conversion to the d20 ability-score modifier)",
+  "armor": {
+   "dr": 6,
+   "omitted": [
+    "needs primitive: GURPS attribute modifier (DX +4, including all Dodges; no approved conversion to the d20 ability-score modifier)",
+    "half weight"
+   ],
+   "pd": 4
+  },
+  "params": [],
   "sha256": "b91145364665e1f0eb1e6267383a8a2566835e350de059f7771b40ac622f1c46"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Nosferatu’s Nightmare": {
@@ -2698,7 +2726,7 @@
   "sha256": "21e01f45093eebc57deca5b8252ce589c6d247ed1ac4b5c795b23785fe16e5e0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Octopus Harness": {
-  "gap": "needs primitive: animated servant (Golem)",
+  "gap": "needs primitive: extra arms (four ST 12 arms flail at DX-2 for 1d crushing, reach C or 1, and give +6 to Grapple; each arm DR 2)",
   "sha256": "252450e16097d31805579f38eba2e8c953fe7bef8247f8ee1b119f19acce770c"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Ogre Club": {
@@ -2767,7 +2795,7 @@
   "sha256": "f842a9b0188a58e3611e80e8b4603db5262b830b8aa5427aff6ed04d4b0ced7c"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Phial of Mystic Mists": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: fright check (anyone within a hex of the Mists; the Mists are otherwise harmless)",
   "sha256": "cc17af2b7611eeaf65a079324dedee80c1b28542a682710f0a99aa85daf0520f"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Piteous Violin": {
@@ -2958,7 +2986,7 @@
   "sha256": "89df4b4ce21ee9548be5ecb1e6ee0c9f6f1c3f0ce55e367f8bf8623d82a66715"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sentry’s Helmet": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: hit-location DR (head: DR 4)",
   "sha256": "85536590dfe0de94ef03f816f431c80341b33d2535837f63a6deb63658b46754"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Seven Veils": {
@@ -3122,7 +3150,17 @@
   "sha256": "193c06530dbb6325f9041ab2b7ec6344796ad3366ef983cb10fcfd263a393aa2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Strombolt’s Armor": {
-  "gap": "needs primitive: GURPS attribute modifier (ST, HT; no approved conversion to the d20 ability-score modifier)",
+  "armor": {
+   "dr": 12,
+   "omitted": [
+    "needs primitive: GURPS attribute modifier (Might +4, Vigor +3; no approved conversion to the d20 ability-score modifier)",
+    "magic resistance (level not stated)",
+    "a giant's-eye view from the helm",
+    "fits only Halfling-sized wearers"
+   ],
+   "pd": 5
+  },
+  "params": [],
   "sha256": "10aa0dc5f64a4ff15842a13f2b9f445edce3f105c6f3f3d094e6fbb89ee589d2"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Sturdyfoot Ring": {
@@ -3168,7 +3206,7 @@
   "sha256": "9a2de9ea595f22a26a54e49bd35dd65f6f107eef32c0666f4ad1da4c420c445a"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Superior Sledgehammer": {
-  "gap": "needs primitive: animated servant (Golem)",
+  "gap": "source: no combat rule in the text (a siege hammer that will not strike living things)",
   "sha256": "5f89de37f29e183612d9d3f5e90feb3793531a8d1040bde6dc66a364fbedd020"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Swashbuckler’s Boots": {
@@ -3232,7 +3270,7 @@
   "sha256": "008597163459ef35f6c2a4026317d75b6d0e294755ad4fb852db513ea1e5ae66"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Theft-Proof Tapestries": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: suffocation (animated tapestries enfold and smother a thief: ST 30, DX 12, HT 16, DR 6)",
   "sha256": "be763ecf6f8a6e9292045e2acc24bf27f4f6ef6b09f144dc50e933cf1d097d6a"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Thrombolli’s Tamed Giant": {
@@ -3365,7 +3403,15 @@
   "sha256": "31e252dca9b0881ad4bddc8956fdb45889bb7fac9e59f7588c77f2c1190bb684"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Wizardly Robe": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "armor": {
+   "dr": 6,
+   "omitted": [
+    "+2 on reactions from non-mages",
+    "cleans and repairs itself for fatigue"
+   ],
+   "pd": 1
+  },
+  "params": [],
   "sha256": "dd99e06bc9b4b7a7b1963af57ae79a1b5b65099e5082cfb2c99b0e3203c4f6f0"
  },
  "gurps3e_item|GURPS Magic Items 2 (3e)|Wondrous Waterhelm": {
@@ -3567,7 +3613,7 @@
   }
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Devastator Crossbow": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "source: the guns are Ultra-Tech (Storm Pistol, p. UT2 49), and the shaped-charge bolts' 6dx6(10) needs primitive: armor divisor",
   "sha256": "b618ccf80119b73d258da13f708abd181b2936d24be158cb21fb47e1ffad1ddd"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Diamond Dagger": {
@@ -3575,7 +3621,7 @@
   "sha256": "b7417774d5be1af7756277db48de5d65854d85d59da013534193fdbe5c2d92b2"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Djinni Ring": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: alternate form (Body of Air and Etherealness, with Flight, Create Air and Shape Air)",
   "sha256": "f493d9eca987862632a513cf85bc3fb5dd6c5bfcf19b657f9f980667e5a78e46"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Dwarven Pick": {
@@ -3615,7 +3661,7 @@
   "sha256": "7ab8cc385d88d3ec125d4b530e8c79dea6ccc2f14d7002d9407b298f2553f39c"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Gate Gun": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "source: the gun fired is the M134 minigun (p. HT109), not a Basic Set weapon (Accuracy and Snap Shot of the Walther PPK)",
   "sha256": "6d37e2d4a0bdf594144b7c44f06c605571eecb04ffcbe163d0ff15dc4c47c37b"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Glass Armor": {
@@ -3769,7 +3815,7 @@
   "sha256": "bdd0c243fe5ef9e083f844f6a86ceb7ec1b3ae78eef5fa604629c9d217d02b87"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Nightlight": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: GURPS vision penalty in an area (Darkness in the user's hex and a 3-yard cone)",
   "sha256": "882376204d2e6b30d022365e3937e4bd7302f3c2bcac67ee5b789a2846496606"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Ninja Robe": {
@@ -3987,7 +4033,7 @@
   "sha256": "cbf6a02b0cfa1397a3bd9db8c47b0b05980d9381d197086c0d846e3d83b32ce9"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Undersea Golem": {
-  "gap": "source: no combat rule in the text (utility or plot item)",
+  "gap": "needs primitive: summoned or created ally (a golem: ST 90, DX 12, HT 15/80, PD 3, DR 13, fist 10d)",
   "sha256": "be2b066a0ba9960b7819b8a6960f040c9b0680f61298cb266242b317232c1b89"
  },
  "gurps3e_item|GURPS Magic Items 3 (3e)|Visual Armor": {
@@ -4418,7 +4464,7 @@
   "sha256": "309c854fd44e007dc186d966fb5e7f1b16afb9fed406922daf4ec8810d9b494c"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Corpulence": {
-  "gap": "needs primitive: GURPS attribute modifier",
+  "gap": "needs primitive: girth level change (the Fat and Skinny disadvantages; rigid armor constricts for DR/3 crushing, then suffocation)",
   "sha256": "1b9100b779bb01559c0703fa694af8f49bcc17b5c544458ba22152ff3083c1f9"
  },
  "gurps3e_spell|GURPS Grimoire (3e)|Create Acid": {
