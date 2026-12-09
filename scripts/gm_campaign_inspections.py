@@ -13,7 +13,7 @@ import time
 from .gm_catalog import norm, open_source
 from .gm_notion import page_id
 from .gm_ordinary_writer import page_md
-from .gm_s076_sources import _unwrap
+from .gm_s076_sources import _project_page, _recovery_scope, _unwrap
 from .gm_table_evidence import evidence_digest, object_fields, require, text, validate_context
 from .gm_workflow_skills import load_workflow_skills
 from .gm_workflow_sources import PAGES, _page_key, notion, read_workflow_sources
@@ -28,6 +28,7 @@ MAX_SINGLE_PAGE_BYTES = 320_000
 MAX_PAGES = 32
 BOUNDARY = {"writes": 0, "rolls": 0, "time_advanced": False, "played": False,
             "writes_authorized": False}
+READBACK_KEYS = {"inspection_id", "context", "pages", "skill_cursor", "preparation", "inputs", "bindings"}
 LANES = {"arik hell": "arik-north", "arik surface": "arik-north", "arik span": "arik-north",
          "shivan": "shivan-waterdeep", "shivan waterdeep": "shivan-waterdeep"}
 
@@ -192,6 +193,62 @@ def _manifest(skills):
     return metadata, files, offset
 
 
+def _s076_evidence_hold(name, context, authority, pages):
+    if (name not in {"inspect_reaction_windows", "inspect_partial_close"}
+            or norm(context["lane"]) != "arik hell" or context["id"].upper() != "S076"):
+        return None
+
+    from .gm_s076_router import _freeze
+
+    def recovered_page(url):
+        packet = pages[url]
+        return _project_page(url, {"url": url, "title": packet["title"], "text": packet["text"],
+                                   "complete_section": True})
+
+    try:
+        reads = {row["role"]: row for row in authority["reads"] if row["complete"]}
+        card = recovered_page(reads["lane"]["url"])
+        lane = recovered_page(reads["lane_router"]["url"])
+        scope, links = _recovery_scope(lane, card)
+        snapshots = {row["url"]: recovered_page(row["url"]) for role, row in reads.items()
+                     if role.startswith("snapshot_authority_") and row["url"] in links}
+        frozen, _, _ = _freeze({"pages": snapshots | {"lane": card}})
+    except (KeyError, TypeError, ValueError):
+        # An ordinary packet can still be inspected with exact operation
+        # evidence when these sources no longer prove this particular freeze.
+        return None
+
+    evidence = {"mode": frozen["mode"], "at": frozen["at"], "opening_boundary": scope["boundary"],
+                "debrief_occurred": False, "phase_zero_rerun_allowed": False,
+                "date_advance_allowed": False, "sources": frozen["sources"]}
+    if name == "inspect_reaction_windows":
+        return {"status": "evidence_required", "freeze": evidence, "next_windows": [],
+                "reason": "The verified freeze holds before landing and debrief. Its evidence supplies no pending combat event to inspect.",
+                "missing": ["original pending event and current checkpoint", "ratified reaction order and initiative",
+                            "complete Ready, immediate, defense, and counter window evidence"]}
+
+    from .gm_shared_close import state as register_state
+
+    register = reads.get("shared_close_register")
+    if register is None or register["url"] != PAGES["shared_close_register"]:
+        return None
+    try:
+        cursor, rows = register_state(pages[register["url"]]["text"])
+    except (KeyError, TypeError, ValueError):
+        return {"status": "coverage_needed", "freeze": evidence, "resume_plan": [],
+                "reason": "The opened authoritative register does not yield a valid full cursor and receipt sequence.",
+                "register": {"url": register["url"], "sha256": register["sha256"], "verified": False},
+                "missing": ["complete valid shared close register", "original approved review and native readbacks"]}
+    accepted = any(re.search(r"\bs0*76\b", norm(session)) for session, _ in rows)
+    return {"status": "coverage_needed", "freeze": evidence, "resume_plan": [],
+            "reason": ("The authoritative register contains an accepted S076 close. Supply the original approved review and reopen its exact destinations."
+                       if accepted else "The authoritative register contains no accepted S076 close receipt. The held scene supplies no approved filing to resume."),
+            "register": {"url": register["url"], "sha256": register["sha256"], "verified": True,
+                         "cursor": cursor, "accepted_receipt_count": len(rows), "accepted_s076_close_receipt": accepted},
+            "missing": ["original approved S076 review package and stable operation IDs",
+                        "independent readbacks from its exact reviewed destinations"]}
+
+
 class InspectionSessions:
     """Retain only bounded temporary readbacks for one authenticated inspection."""
 
@@ -219,7 +276,12 @@ class InspectionSessions:
         try:
             require(text(request) and len(request) <= 2200, "Give the original inspection request.")
             readback = source_readback if source_readback is not None else {}
-            object_fields(readback, set(), {"inspection_id", "context", "pages", "skill_cursor", "preparation", "inputs", "bindings"})
+            require(isinstance(readback, dict), "source_readback must be an object.")
+            unexpected = set(readback) - READBACK_KEYS
+            if unexpected:
+                names = ", ".join(sorted(str(key)[:40] for key in unexpected))[:100]
+                raise ValueError(f"Unexpected source_readback keys {names}. Accepted keys: "
+                                 "inspection_id, context, pages, skill_cursor, preparation, inputs, bindings.")
             limit = (MAX_SINGLE_PAGE_BYTES if isinstance(readback.get("pages"), dict)
                      and len(readback["pages"]) == 1 and set(readback) <= {"inspection_id", "pages"}
                      else MAX_BATCH_BYTES)
@@ -380,6 +442,14 @@ class InspectionSessions:
                                      "authority": authority, "skill_manifest": manifest,
                                      "host_read_or_application_verified": False,
                                      "operation_status": result.get("status"), "result": result})
+        if "inputs" not in readback:
+            hold = _s076_evidence_hold(name, context, authority, entry["pages"])
+            if hold is not None:
+                entry["complete"] = True
+                return _receipt(common | {"status": "inspected", "preparation": preparation,
+                                         "authority": authority, "skill_manifest": manifest,
+                                         "host_read_or_application_verified": False,
+                                         "operation_status": hold["status"], "result": hold})
         if "inputs" not in readback or readback.get("preparation") != preparation:
             return _receipt(common | {"status": "inputs_required", "preparation": preparation, "authority": authority,
                                      "input_fields": ["context", "sources", *INPUT_FIELDS[name]],

@@ -4,7 +4,7 @@ import unittest
 from scripts.gm_campaign_inspections import InspectionSessions, LIVE_SCOPE, _find, _original_page, individual_inspection_tools
 from scripts.gm_workflow_sources import PAGES
 from test_gm_inspection_historical import EXCERPTS
-from test_gm_workflow_sources import CLOSE, CONTEXT, HELL_CARD, workflow_source_packets
+from test_gm_workflow_sources import BOOT, CLOSE, CONTEXT, HELL_CARD, workflow_source_packets
 
 
 SHEET = "https://app.notion.com/p/" + "8" * 32
@@ -126,3 +126,49 @@ class InspectionRouteTests(unittest.TestCase):
         refused = self.sessions.route(**args)
         self.assertEqual(refused["status"], "invalid_request", refused)
         self.assertIn("missing from its opened source", refused["error"])
+
+    def held_packets(self, register="U2 CLOSE CURSOR 000000"):
+        bodies = {url: original(url, packet["text"]) for url, packet in workflow_source_packets().items()}
+        lane = PAGES["lane_router"]
+        bodies[lane] = original(lane, EXCERPTS["lane_router"] + "\nS076 Hell Day 7 is held at Skyreach.", "Lane Router")
+        card = (EXCERPTS["resume_card"] + f"\nSnapshot authority. Read [the S076 boot]({BOOT}) and [recovered close]({CLOSE})."
+                "\nRun Mode A. Do not rerun Phase 0 and do not advance the date.")
+        bodies[HELL_CARD] = original(HELL_CARD, card, "Arik — Avernus, Day 7 Hammer 1495 DR")
+        bodies[BOOT] = original(BOOT, "## Exact scene boundary\nThe team is inbound and has not yet landed.\n"
+                                "## Mode A — Continue S076 before formal close\nDo not rerun Phase 0. Do not advance the date.",
+                                "Arik — Post-S076 Recovery Boot")
+        bodies[CLOSE] = original(CLOSE, EXCERPTS["recovered_close"], "Arik Session S076 Recovered Canon Close")
+        url = PAGES["shared_close_register"]
+        bodies[url] = original(url, register, "Shared played close register")
+        return bodies
+
+    def test_held_s076_reactions_return_missing_evidence_receipt_without_fake_event(self):
+        start = self.sessions.route(LIVE_SCOPE, "What can interrupt Arik Hell S076?")
+        result, _ = self.consume(start, self.held_packets())
+        self.assertEqual((result["status"], result["operation_status"]), ("inspected", "evidence_required"), result)
+        self.assertEqual(result["result"]["next_windows"], [])
+        self.assertFalse(result["result"]["freeze"]["debrief_occurred"])
+        self.assertIn("original pending event", result["result"]["missing"][0])
+        self.assertEqual((result["writes"], result["rolls"], result["time_advanced"]), (0, 0, False))
+
+    def test_held_s076_partial_close_reopens_and_validates_register_before_claiming_absence(self):
+        for cursor, verified in (("U2 CLOSE CURSOR 000000", True), ("U2 CLOSE CURSOR 000001", False)):
+            with self.subTest(cursor=cursor):
+                start = self.sessions.route(LIVE_SCOPE, "What is left in the partially filed close at Arik Hell S076?")
+                result, _ = self.consume(start, self.held_packets(register=cursor))
+                self.assertEqual((result["status"], result["operation_status"]), ("inspected", "coverage_needed"), result)
+                self.assertEqual(result["result"]["resume_plan"], [])
+                register = result["result"]["register"]
+                self.assertEqual(register["verified"], verified)
+                if verified:
+                    self.assertEqual((register["cursor"], register["accepted_s076_close_receipt"]), (cursor, False))
+                else:
+                    self.assertNotIn("accepted_s076_close_receipt", register)
+                self.assertEqual((result["writes"], result["rolls"], result["time_advanced"]), (0, 0, False))
+
+    def test_wrong_readback_keys_name_the_field_and_correct_shape(self):
+        result = self.sessions.route(LIVE_SCOPE, "What can interrupt Arik Hell S076?",
+                                     source_readback={"packet": {}, "submit": True})
+        self.assertEqual(result["status"], "invalid_request")
+        self.assertIn("Unexpected source_readback keys packet, submit", result["error"])
+        self.assertIn("preparation, inputs, bindings", result["error"])

@@ -29,6 +29,8 @@ The inspection never opens a new turn, rolls dice, moves a clock, applies an eff
 
 For an interrupted close, the original approved packet stored at the designated source must match the submitted packet. Reopen each exact reviewed destination. The resulting plan is advisory and carries no write authorization. Native recorder evidence, already-applied effects, and the milestone retain their original IDs and receipts.
 
+At the verified S076 Hell Day 7 freeze, reaction inspection can return a sourced evidence hold when there is no exact pending event packet. Partial-close recovery reads the complete shared register and reports the current cursor and whether it contains an accepted S076 close receipt. This hold contains an empty resume plan and identifies the original review and readbacks needed for further inspection. Supplied typed inputs continue through the full evaluators.
+
 The temporary readback collector accepts at most eight active sessions on one MCP process, up to 32 readback sources and 1 MiB per session, and expires them after twenty minutes. Completed sessions can be evicted for a new inspection. No campaign state or temporary source content is written to durable storage. Continue on the transport that issued the token.
 
 ## Private desktop use
